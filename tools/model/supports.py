@@ -14,6 +14,7 @@
 * zero stop M: its pin stood in front of the top plate (y 101, the plate begins at y 110); a bridge over the
   margin strip and stops (z 103.6) carries it, the pin goes up into it.
 * pusher guide: two hangers from the selector comb.
+* Y rod eye (rev. 0.14, edge audit): an eye on a post from the base plate under the front of the escapement rod Y.
 * E-clips on the stop carrier rod (its outer end stops on the sector bracket) and the read lock axle."""
 import math
 import params as P
@@ -81,9 +82,23 @@ def parts(st, Part, COL):
         out.append(Part(f'stop carrier rod clip {k}', 'sectors', 'buy', cyl((169.5, y0, 99.0), (169.5, y1, 99.0), 3.0, 20) -
                         cyl((169.5, y0 - 1, 99.0), (169.5, y1 + 1, 99.0), 1.2, 12), COL['steel'], 'eclip2_3', 'сталь',
                         'стопорное кольцо на прутке каретки щупа (ред. 0.14)'))
+    out.append(y_rod_eye(Part, COL))
     out.append(Part('read lock axle clip', 'drive', 'buy', zcyl_(83.2, -14.1, 12.2, 12.7, 2.5) - zcyl_(83.2, -14.1, 11.0, 14.0, 0.8),
                     COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо на оси запора чтения (ред. 0.14)'))
     return out
+
+
+Y_EYE = dict(y=(-302.0, -298.0), slot_x=(-176.4, -173.6), slot_z=(56.8, 59.2))
+
+
+def y_rod_eye(Part, COL):
+    """rev. 0.14: the escapement rod Y had no support at its front end (the flat only leans on the W follower's roller);
+    an eye on a post from the base plate carries the round rod 25 mm behind the flat (clearance 0.2 mm up/down, 0.4 aside)."""
+    y0, y1 = Y_EYE['y']
+    eye = box(-180.0, -172.2, y0, y1, 55.5, 60.5) - box(*Y_EYE['slot_x'], y0 - 1, y1 + 1, *Y_EYE['slot_z'])
+    post = box(-184.0, -180.0, y0, y1, 0.0, 60.5) + box(-188.0, -176.0, y0 - 4.0, y1 + 4.0, 0.0, 3.0)
+    return Part('Y rod eye', 'sectors', 'print', eye + post, (110, 112, 120), 'y_rod_eye', 'PETG',
+                note='ушко тяги Y на стойке с основания (ред. 0.14)')
 
 
 def zcyl_(x, y, z0, z1, r):

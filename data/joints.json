@@ -72,6 +72,8 @@
   "lift summing lever 2",
   "mainspring",
   "paper",
+  "pinch spring +1",
+  "pinch spring -1",
   "pm-u eccentric",
   "ribbon",
   "rotate amplifier",
@@ -907,15 +909,15 @@
    "range": {
     "travel": [
      0.0,
-     170.0000000000001
+     170.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -0.0,
-     -0.0
+     1.9813742113707756e-10,
+     -6.801144039791107e-11
     ]
    },
    "fastener": null,
@@ -959,15 +961,15 @@
    "range": {
     "travel": [
      0.0,
-     170.0000000000001
+     170.00000000000006
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -0.0,
-     0.0
+     -4.383831659560181e-10,
+     1.4839752473370855e-10
     ]
    },
    "fastener": null,
@@ -1071,15 +1073,15 @@
    "range": {
     "travel": [
      0.0,
-     170.0000000000001
+     170.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -0.0,
-     -0.0
+     1.9813742113707756e-10,
+     -6.801144039791107e-11
     ]
    },
    "fastener": null,
@@ -1123,15 +1125,15 @@
    "range": {
     "travel": [
      0.0,
-     170.0000000000001
+     170.00000000000006
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -0.0,
-     0.0
+     -4.383831659560181e-10,
+     1.4839752473370855e-10
     ]
    },
    "fastener": null,
@@ -9709,14 +9711,14 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "лапка тяги спуска на блоке рычага, винт М2 (ред. 0.14)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
+   "fastener": "screw M2",
    "status": "described",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "cycle trip lever",
@@ -15766,18 +15768,44 @@
   },
   {
    "a": "escapement rod Y",
+   "b": "W wire bracket",
+   "gap": 0.2,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -12.000000000000119,
+     0.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -3.028185095792704e-12,
+     -1.0,
+     1.5177583057278897e-12
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "escapement rod Y",
    "b": "W latch rack",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "—",
-   "note": "детали одного движения (followW) касаются; чем скреплены — нет",
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "храповая планка лежит на площадке тяги Y, ушко на винте М2 (ред. 0.14)",
    "range": {},
    "type": "rigid",
-   "fastener": null,
-   "status": "missing",
-   "source": "manual:rule",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "fastener": "screw M2",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
    "cover_deg": 0.0
   },
   {
@@ -15796,6 +15824,47 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "escapement rod Y",
+   "b": "Y rod eye",
+   "gap": 0.2,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -12.000000000000119,
+     0.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -3.028185095792704e-12,
+     -1.0,
+     1.5177583057278897e-12
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "W wire clamp",
+   "b": "W latch rack",
+   "gap": 0.2,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "—",
+   "note": "детали одного движения (followW) касаются; чем скреплены — нет",
+   "range": {},
+   "type": "rigid",
+   "fastener": null,
+   "status": "missing",
+   "source": "manual:rule",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "W wire bracket",
@@ -16442,8 +16511,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.56030860904603,
-    "spread": 1311.278169926419
+    "ang": 48.56030860904605,
+    "spread": 1278.499654140094
    },
    "type": "contact_only",
    "fastener": null,
@@ -17450,18 +17519,19 @@
    "allow": false,
    "doc": "",
    "note": "",
-   "range": {},
+   "range": {
+    "ang": [
+     -180.0,
+     180.0
+    ],
+    "axis_spread": 2.2748467065386707e-14
+   },
    "type": "revolute",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "governor arbor в отверстии selector post +1 с зазором 0.2 мм (охват 337°); вращение модель не показывает",
-   "cover_deg": 337.5,
    "axis": {
     "p": [
-     182.6500015258789,
+     0.0,
      23.0,
-     22.5
+     22.499999999999996
     ],
     "d": [
      1.0,
@@ -17469,7 +17539,9 @@
      0.0
     ]
    },
-   "rod": "governor arbor",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
    "axial": "retained (геометрия: упоры у торцов)"
   },
   {
@@ -22427,32 +22499,15 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -180.0,
-     180.0
-    ],
-    "axis_spread": 7.829910354898362e-08
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -3.857687943822643e-17,
-     3.00000000206897,
-     22.499999991056033
-    ],
-    "d": [
-     1.0,
-     5.208956154249473e-18,
-     1.0200004874758866e-18
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
   },
   {
    "a": "read rocker",
@@ -22823,6 +22878,35 @@
   },
   {
    "a": "carriage end plate -1",
+   "b": "pinch roller shaft",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "конец оси в пазу торцевой стенки, к валику её тянет пружина (ред. 0.14)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage end plate -1",
+   "b": "pinch spring -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "carriage end plate -1",
    "b": "carriage rack",
    "gap": 0.0,
    "overlap": 172.8,
@@ -22861,7 +22945,7 @@
    "note": "",
    "range": {
     "travel": [
-     -170.0000000000001,
+     -170.00000000000003,
      0.0
     ]
    },
@@ -22869,8 +22953,8 @@
    "axis": {
     "d": [
      -1.0,
-     -0.0,
-     -0.0
+     4.1574384572095627e-10,
+     -1.4150251176307157e-10
     ]
    },
    "fastener": null,
@@ -22899,7 +22983,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 170.0000000000001
+    "trans": 170.00000000000003
    },
    "type": "contact_only",
    "fastener": null,
@@ -22983,6 +23067,35 @@
   },
   {
    "a": "carriage end plate +1",
+   "b": "pinch roller shaft",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "конец оси в пазу торцевой стенки, к валику её тянет пружина (ред. 0.14)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage end plate +1",
+   "b": "pinch spring +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "carriage end plate +1",
    "b": "carriage rack",
    "gap": 0.0,
    "overlap": 172.8,
@@ -23061,10 +23174,10 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "note": "прижимной ролик катится по валику через лист; прижим — пружины оси (ред. 0.14)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
@@ -23077,10 +23190,10 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "note": "прижимной ролик катится по валику через лист; прижим — пружины оси (ред. 0.14)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
@@ -23101,6 +23214,21 @@
   },
   {
    "a": "pinch roller -1",
+   "b": "pinch roller shaft",
+   "gap": 0.0,
+   "overlap": 3.582,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "pinch roller -1 в отверстии с натягом (пересечение 3.582 мм³)"
+  },
+  {
+   "a": "pinch roller -1",
    "b": "paper",
    "gap": 0.1,
    "overlap": 0.0,
@@ -23114,8 +23242,49 @@
   },
   {
    "a": "pinch roller +1",
+   "b": "pinch roller shaft",
+   "gap": 0.0,
+   "overlap": 3.582,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "pinch roller +1 в отверстии с натягом (пересечение 3.582 мм³)"
+  },
+  {
+   "a": "pinch roller +1",
    "b": "paper",
    "gap": 0.1,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "pinch roller shaft",
+   "b": "pinch spring -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "pinch roller shaft",
+   "b": "pinch spring +1",
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
@@ -24253,13 +24422,31 @@
    "overlap": 621.165,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "ось с пересечением 621.165 мм³ — посадка с натягом при подвижном соединении?",
+   "range": {
+    "ang": [
+     -6.56249969474598,
+     6.56249969474598
+    ],
+    "axis_spread": 6.269057638550216e-05
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -3.6499584846780465e-12,
+     -265.0000000909232,
+     65.00000658262755
+    ],
+    "d": [
+     -1.0,
+     1.360336359588963e-14,
+     -6.933403842176641e-16
+    ]
+   },
+   "fastener": null,
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "barrel arbor в отверстии с натягом (пересечение 621.165 мм³)"
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "barrel arbor",
@@ -24331,12 +24518,14 @@
    "allow": true,
    "doc": "",
    "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "range": {
+    "ang": 50.312500386808374,
+    "spread": 1.8130811019428756
+   },
+   "type": "contact_only",
+   "fastener": null,
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "int1 pinion в отверстии с натягом (пересечение 37.593 мм³)"
+   "source": "auto:pose"
   },
   {
    "a": "int1 shaft",
@@ -24374,15 +24563,32 @@
    "gap": 0.0981,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -43.74999477184088,
+     43.74999477184088
+    ],
+    "axis_spread": 0.00010431397097697145
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     -200.0172301597226,
+     41.79999506954956
+    ],
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "int1 shaft",
@@ -24390,15 +24596,32 @@
    "gap": 0.0981,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -43.74999477184088,
+     43.74999477184088
+    ],
+    "axis_spread": 0.00010431397097697145
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     -200.0172301597226,
+     41.79999506954956
+    ],
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "int1 gear",
@@ -24408,12 +24631,14 @@
    "allow": true,
    "doc": "",
    "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "range": {
+    "ang": 178.749999106961,
+    "spread": 8.505003196552513
+   },
+   "type": "contact_only",
+   "fastener": null,
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "int2 pinion в отверстии с натягом (пересечение 19.23 мм³)"
+   "source": "auto:pose"
   },
   {
    "a": "int2 shaft",
@@ -24451,15 +24676,32 @@
    "gap": 0.0981,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -175.00000432366556,
+     175.00000432366556
+    ],
+    "axis_spread": 4.217586334334067e-05
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     -177.04964876174927,
+     22.499998487664115
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "bevel pinion 12",
@@ -24497,15 +24739,32 @@
    "gap": 0.0981,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -180.0,
+     180.0
+    ],
+    "axis_spread": 1.2393828926713304e-13
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     213.99999999999997,
+     -3.251879125283268e-16,
+     22.5
+    ],
+    "d": [
+     1.5979113332536945e-18,
+     1.0,
+     -7.451161239095014e-19
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "free: lay shaft"
   },
   {
    "a": "bevel cycle 1:1",
@@ -24530,12 +24789,14 @@
    "allow": true,
    "doc": "",
    "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "range": {
+    "ang": 180.0,
+    "spread": 139.6122600527261
+   },
+   "type": "contact_only",
+   "fastener": null,
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "governor pinion в отверстии с натягом (пересечение 6.714 мм³)"
+   "source": "auto:pose"
   },
   {
    "a": "governor gear",
@@ -24590,18 +24851,19 @@
    "allow": true,
    "doc": "",
    "note": "",
-   "range": {},
+   "range": {
+    "ang": [
+     -180.0,
+     180.0
+    ],
+    "axis_spread": 2.5121479338940402e-14
+   },
    "type": "revolute",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "governor arbor в отверстии governor brake plate с зазором 0.05 мм (охват 337°); вращение модель не показывает",
-   "cover_deg": 337.5,
    "axis": {
     "p": [
-     182.6500015258789,
+     0.0,
      23.0,
-     22.5
+     22.500000000000004
     ],
     "d": [
      1.0,
@@ -24609,7 +24871,9 @@
      0.0
     ]
    },
-   "rod": "governor arbor",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
    "axial": "retained (геометрия: упоры у торцов)"
   },
   {
@@ -24618,13 +24882,13 @@
    "gap": 0.049,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "—",
+   "note": "детали одного движения (gov) касаются; чем скреплены — нет",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
+   "fastener": null,
+   "status": "missing",
+   "source": "manual:rule",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
   },
@@ -24634,13 +24898,13 @@
    "gap": 0.049,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "—",
+   "note": "детали одного движения (gov) касаются; чем скреплены — нет",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
+   "fastener": null,
+   "status": "missing",
+   "source": "manual:rule",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
   },
@@ -24650,13 +24914,13 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "—",
+   "note": "детали одного движения (gov) касаются; чем скреплены — нет",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
+   "fastener": null,
+   "status": "missing",
+   "source": "manual:rule",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
   },
@@ -24696,402 +24960,21 @@
    "gap": 0.1,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
-  },
-  {
-   "a": "governor sliding collar",
-   "b": "governor leaf spring 1",
-   "gap": 0.0,
-   "overlap": 0.029,
-   "allow": true,
    "doc": "",
    "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.029 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor sliding collar",
-   "b": "governor leaf spring 2",
-   "gap": 0.0,
-   "overlap": 0.029,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.029 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor sliding collar",
-   "b": "governor leaf spring 3",
-   "gap": 0.0,
-   "overlap": 0.029,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.029 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor fixed collar",
-   "b": "governor leaf spring 1",
-   "gap": 0.0,
-   "overlap": 0.028,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.028 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor fixed collar",
-   "b": "governor leaf spring 2",
-   "gap": 0.0,
-   "overlap": 0.027,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.027 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor fixed collar",
-   "b": "governor leaf spring 3",
-   "gap": 0.0,
-   "overlap": 0.027,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.027 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor leaf spring 1",
-   "b": "governor weight 1",
-   "gap": 0.0,
-   "overlap": 0.041,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.041 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor leaf spring 2",
-   "b": "governor weight 2",
-   "gap": 0.0,
-   "overlap": 0.041,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.041 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "governor leaf spring 3",
-   "b": "governor weight 3",
-   "gap": 0.0,
-   "overlap": 0.041,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 0.041 мм³ (запрессовка или вклейка по замыслу)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam lift",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
    "range": {
     "ang": [
      -180.0,
      180.0
     ],
-    "axis_spread": 1.6715834783340007e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -4.939922411445916e-16,
-     3.000000004797957,
-     22.499999987534057
-    ],
-    "d": [
-     -1.0,
-     -5.56687261567854e-17,
-     -1.4532713891950362e-17
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam rotate",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -180.0,
-     180.0
-    ],
-    "axis_spread": 1.6715832425597948e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -4.939922411445909e-16,
-     3.0000000047979403,
-     22.499999987533993
-    ],
-    "d": [
-     -1.0,
-     -5.56687261567854e-17,
-     -1.4532713891950362e-17
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam detent",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -180.0,
-     180.0
-    ],
-    "axis_spread": 1.7129274764959307e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     1.637460661184162e-16,
-     2.9999999977881213,
-     22.500000005330573
-    ],
-    "d": [
-     -1.0,
-     -3.792603178572562e-17,
-     1.2334407164632069e-17
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam hammer",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -179.99999914622634,
-     179.99999914622634
-    ],
-    "axis_spread": 3.055495534844021e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -2.645885929413669e-17,
-     2.99999999839071,
-     22.499999986105813
-    ],
-    "d": [
-     -1.0,
-     2.3048626451432185e-17,
-     -4.249099499778553e-18
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam ribbon",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -179.99999914622634,
-     179.99999914622634
-    ],
-    "axis_spread": 5.028751617850652e-08
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -1.3502911004670506e-16,
-     3.000000002152922,
-     22.499999999860414
-    ],
-    "d": [
-     1.0,
-     3.154982528419683e-17,
-     1.7946504053449082e-18
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam rotate return",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -180.0,
-     180.0
-    ],
-    "axis_spread": 1.621182567756651e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     3.3528343370966635e-17,
-     3.0000000071796737,
-     22.500000010777274
-    ],
-    "d": [
-     1.0,
-     1.9829567915582733e-17,
-     -4.134090985931074e-18
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cam lift return",
-   "gap": 0.0,
-   "overlap": 184.137,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 184.137 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -180.0,
-     180.0
-    ],
-    "axis_spread": 1.147699661778219e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -2.6276268182039573e-18,
-     2.9999999934743724,
-     22.49999999707009
-    ],
-    "d": [
-     1.0,
-     -2.8097609874527305e-17,
-     3.863131389689554e-18
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "cycle shaft",
-   "b": "cycle stop arm",
-   "gap": 0.0,
-   "overlap": 85.422,
-   "allow": true,
-   "doc": "",
-   "note": "ось с пересечением 85.422 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -180.0,
-     180.0
-    ],
-    "axis_spread": 3.249703694523527e-06
+    "axis_spread": 1.2809491335957507e-14
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     3.0000000000000018,
-     22.500000030204383
+     22.999999999999996,
+     22.499999999999996
     ],
     "d": [
      1.0,
@@ -25105,20 +24988,301 @@
    "axial": "retained (геометрия: упоры у торцов)"
   },
   {
+   "a": "governor sliding collar",
+   "b": "governor leaf spring 1",
+   "gap": 0.0,
+   "overlap": 0.482,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.482 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor sliding collar",
+   "b": "governor leaf spring 2",
+   "gap": 0.0,
+   "overlap": 0.482,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.482 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor sliding collar",
+   "b": "governor leaf spring 3",
+   "gap": 0.0,
+   "overlap": 0.482,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.482 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor fixed collar",
+   "b": "governor leaf spring 1",
+   "gap": 0.0,
+   "overlap": 0.209,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.209 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor fixed collar",
+   "b": "governor leaf spring 2",
+   "gap": 0.0,
+   "overlap": 0.205,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.205 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor fixed collar",
+   "b": "governor leaf spring 3",
+   "gap": 0.0,
+   "overlap": 0.205,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.205 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor leaf spring 1",
+   "b": "governor weight 1",
+   "gap": 0.0,
+   "overlap": 0.409,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.409 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor leaf spring 2",
+   "b": "governor weight 2",
+   "gap": 0.0,
+   "overlap": 0.409,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.409 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "governor leaf spring 3",
+   "b": "governor weight 3",
+   "gap": 0.0,
+   "overlap": 0.409,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.409 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam lift",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam rotate",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam detent",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam hammer",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam ribbon",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam rotate return",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cam lift return",
+   "gap": 0.0,
+   "overlap": 184.137,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
+   "a": "cycle shaft",
+   "b": "cycle stop arm",
+   "gap": 0.0,
+   "overlap": 85.422,
+   "allow": true,
+   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "setscrew M3",
+   "status": "described",
+   "source": "manual:rule",
+   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
+   "axis": null
+  },
+  {
    "a": "cycle shaft",
    "b": "cycle bearing block -153",
    "gap": 0.0991,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -180.0,
+     180.0
+    ],
+    "axis_spread": 2.608041320684155e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     23.0,
+     3.000000045945247,
+     22.5
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "manual:rule",
+   "basis": "вал вращается во втулке опоры (ред. 0.14)",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "cycle shaft",
@@ -25126,15 +25290,33 @@
    "gap": 0.0991,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -180.0,
+     180.0
+    ],
+    "axis_spread": 2.608041320684155e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     23.0,
+     3.000000045945247,
+     22.5
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "manual:rule",
+   "basis": "вал вращается во втулке опоры (ред. 0.14)",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "cycle shaft",
@@ -25142,15 +25324,33 @@
    "gap": 0.0991,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -180.0,
+     180.0
+    ],
+    "axis_spread": 2.608041320684155e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     23.0,
+     3.000000045945247,
+     22.5
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "manual:rule",
+   "basis": "вал вращается во втулке опоры (ред. 0.14)",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "cam lift",
@@ -25872,6 +26072,22 @@
    "status": "described",
    "source": "doc",
    "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "base plate",
+   "b": "Y rod eye",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "деталь на основании: винт М3 снизу во вставку (основание к профилю — М5 с Т-гайками)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3 + insert",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
+   "cover_deg": 267.7
   },
   {
    "a": "comb bridge",
@@ -29874,7 +30090,7 @@
    "range": {
     "travel": [
      0.0,
-     12.0
+     11.999999999999943
     ]
    },
    "type": "prismatic",
@@ -29882,7 +30098,7 @@
     "d": [
      -0.0,
      -1.0,
-     -0.0
+     -3.2293293170190375e-15
     ]
    },
    "fastener": null,

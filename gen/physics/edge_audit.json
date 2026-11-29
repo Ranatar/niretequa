@@ -1,0 +1,528 @@
+{
+ "counts": {
+  "face": 568,
+  "line/edge": 51,
+  "point/edge": 15,
+  "line": 29,
+  "point": 1
+ },
+ "attitudes": {
+  "рабочее": [
+   {
+    "body": 259,
+    "parts": [
+     "row detent wedge",
+     "row detent roller"
+    ],
+    "mass_g": 1.62,
+    "critical": [
+     {
+      "a": "row detent roller",
+      "b": "row detent link",
+      "kind": "line",
+      "ext": [
+       0.78,
+       0.0
+      ],
+      "crease_i": 22,
+      "crease_k": 0,
+      "edge": false
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "row detent roller",
+      "b": "row detent link",
+      "kind": "line",
+      "ext": [
+       0.78,
+       0.0
+      ],
+      "crease_i": 22,
+      "crease_k": 0,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 308,
+    "parts": [
+     "read rocker"
+    ],
+    "mass_g": 0.6,
+    "critical": [
+     {
+      "a": "read rocker",
+      "b": "read rocker axle",
+      "kind": "line",
+      "ext": [
+       1.09,
+       0.0
+      ],
+      "crease_i": 30,
+      "crease_k": 0,
+      "edge": true
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "read rocker",
+      "b": "read rocker axle",
+      "kind": "line",
+      "ext": [
+       1.09,
+       0.0
+      ],
+      "crease_i": 30,
+      "crease_k": 0,
+      "edge": true
+     }
+    ]
+   },
+   {
+    "body": 320,
+    "parts": [
+     "back pawl"
+    ],
+    "mass_g": 0.16,
+    "critical": [
+     {
+      "a": "back lever B",
+      "b": "back pawl",
+      "kind": "line",
+      "ext": [
+       4.0,
+       0.0
+      ],
+      "crease_i": 0,
+      "crease_k": 0,
+      "edge": false
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "escapement wheel and pinion",
+      "b": "back pawl",
+      "kind": "line",
+      "ext": [
+       4.0,
+       0.08
+      ],
+      "crease_i": 144,
+      "crease_k": 142,
+      "edge": true
+     },
+     {
+      "a": "back lever B",
+      "b": "back pawl",
+      "kind": "line",
+      "ext": [
+       4.0,
+       0.0
+      ],
+      "crease_i": 0,
+      "crease_k": 0,
+      "edge": false
+     },
+     {
+      "a": "back pawl",
+      "b": "back pawl guard",
+      "kind": "line",
+      "ext": [
+       4.0,
+       0.0
+      ],
+      "crease_i": 19,
+      "crease_k": 68,
+      "edge": true
+     }
+    ]
+   },
+   {
+    "body": 332,
+    "parts": [
+     "cam lift"
+    ],
+    "mass_g": 31.3,
+    "critical": [
+     {
+      "a": "cam lift",
+      "b": "cam rod lift",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam lift",
+      "b": "cam rod lift",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 333,
+    "parts": [
+     "cam rotate",
+     "cam detent",
+     "cam hammer"
+    ],
+    "mass_g": 35.67,
+    "critical": [],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam rotate",
+      "b": "cam rod rotate",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     },
+     {
+      "a": "cam rotate",
+      "b": "cam rod detent",
+      "kind": "point",
+      "ext": [
+       0.23,
+       0.0
+      ],
+      "crease_i": 6,
+      "crease_k": 90,
+      "edge": true
+     },
+     {
+      "a": "cam detent",
+      "b": "cam rod rotate",
+      "kind": "point",
+      "ext": [
+       0.15,
+       0.0
+      ],
+      "crease_i": 90,
+      "crease_k": 90,
+      "edge": true
+     },
+     {
+      "a": "cam detent",
+      "b": "cam rod detent",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     },
+     {
+      "a": "cam detent",
+      "b": "cam rod hammer",
+      "kind": "point",
+      "ext": [
+       0.23,
+       0.0
+      ],
+      "crease_i": 90,
+      "crease_k": 90,
+      "edge": true
+     },
+     {
+      "a": "cam hammer",
+      "b": "cam rod detent",
+      "kind": "point",
+      "ext": [
+       0.15,
+       0.0
+      ],
+      "crease_i": 90,
+      "crease_k": 90,
+      "edge": true
+     },
+     {
+      "a": "cam hammer",
+      "b": "cam rod hammer",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 334,
+    "parts": [
+     "cam ribbon"
+    ],
+    "mass_g": 2.92,
+    "critical": [
+     {
+      "a": "cam ribbon",
+      "b": "cam rod ribbon",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam ribbon",
+      "b": "cam rod ribbon",
+      "kind": "line",
+      "ext": [
+       5.0,
+       0.23
+      ],
+      "crease_i": 6,
+      "crease_k": 22,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 335,
+    "parts": [
+     "cam rotate return"
+    ],
+    "mass_g": 13.55,
+    "critical": [
+     {
+      "a": "cam rotate return",
+      "b": "return rod rotate",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 3,
+      "crease_k": 22,
+      "edge": false
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam rotate return",
+      "b": "return rod rotate",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 3,
+      "crease_k": 22,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 336,
+    "parts": [
+     "cam lift return"
+    ],
+    "mass_g": 26.89,
+    "critical": [
+     {
+      "a": "cam lift return",
+      "b": "return rod lift",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 3,
+      "crease_k": 22,
+      "edge": false
+     }
+    ],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam lift return",
+      "b": "return rod lift",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 3,
+      "crease_k": 22,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 344,
+    "parts": [
+     "return rod rotate"
+    ],
+    "mass_g": 1.15,
+    "critical": [],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam rotate return",
+      "b": "return rod rotate",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 3,
+      "crease_k": 22,
+      "edge": false
+     },
+     {
+      "a": "return rocker rotate",
+      "b": "return rod rotate",
+      "kind": "point",
+      "ext": [
+       0.0,
+       0.0
+      ],
+      "crease_i": 90,
+      "crease_k": 23,
+      "edge": true
+     },
+     {
+      "a": "return rod rotate",
+      "b": "return rocker post rotate",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 0,
+      "crease_k": 0,
+      "edge": false
+     }
+    ]
+   },
+   {
+    "body": 345,
+    "parts": [
+     "return rocker lift"
+    ],
+    "mass_g": 0.48,
+    "critical": [],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "lever space4",
+      "b": "return rocker lift",
+      "kind": "point",
+      "ext": [
+       0.0,
+       0.0
+      ],
+      "crease_i": 0,
+      "crease_k": 90,
+      "edge": true
+     },
+     {
+      "a": "cam rod lift",
+      "b": "return rocker lift",
+      "kind": "point",
+      "ext": [
+       0.0,
+       0.0
+      ],
+      "crease_i": 23,
+      "crease_k": 90,
+      "edge": true
+     },
+     {
+      "a": "return rocker lift",
+      "b": "return rod lift",
+      "kind": "point",
+      "ext": [
+       0.0,
+       0.0
+      ],
+      "crease_i": 90,
+      "crease_k": 23,
+      "edge": true
+     }
+    ]
+   },
+   {
+    "body": 346,
+    "parts": [
+     "return rod lift"
+    ],
+    "mass_g": 1.15,
+    "critical": [],
+    "needs_some_nonface": true,
+    "nonface": [
+     {
+      "a": "cam lift return",
+      "b": "return rod lift",
+      "kind": "line",
+      "ext": [
+       3.0,
+       0.0
+      ],
+      "crease_i": 3,
+      "crease_k": 22,
+      "edge": false
+     },
+     {
+      "a": "return rocker lift",
+      "b": "return rod lift",
+      "kind": "point",
+      "ext": [
+       0.0,
+       0.0
+      ],
+      "crease_i": 90,
+      "crease_k": 23,
+      "edge": true
+     },
+     {
+      "a": "return rod lift",
+      "b": "return rocker post lift",
+      "kind": "line",
+      "ext": [
+       3.11,
+       0.0
+      ],
+      "crease_i": 0,
+      "crease_k": 0,
+      "edge": false
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -111,6 +111,10 @@ def build():
                           source='ред. 0.14b: params.KRS_PRE — params.KEY_RETURN_N на клавише самого длинного рычага (узел A)',
                           status='modeled', part=f"key return spring {k['id']}",
                           note='3,5×0,3 мм под рычагом на планке; упор покоя — буртик штока с резиновой прокладкой 0,5 мм под гребёнкой'))
+    for s_ in (-1, +1):
+        out.append(sp(f'pinch spring {s_:+d}', 'pinch roller shaft', f'carriage end plate {s_:+d}', 'extension', preload=P.PINCH_N,
+                      source='ред. 0.14: прижим листа к валику — params.PINCH_N на конец оси', status='decided', part=f'pinch spring {s_:+d}',
+                      note='2,4 мм, на внешней грани торцевой стенки: ось роликов к бобышке'))
     out.append(sp('ribbon vibrator return', 'ribbon vibrator', 'ribbon post -1', '?', preload=LJ['ribbon']['F_N'], source='links.json ribbon.F_N (0,6 Н — сила подъёма)',
                   status='missing', note='возврат вибратора — кулачок или вес? см. §4.8'))
     out.append(sp('cycle stop latch spring', 'cycle stop latch', 'cycle stop latch post', 'torsion', preload=0.3, source='ред. 0.14: защёлка на своей стойке', status='decided'))

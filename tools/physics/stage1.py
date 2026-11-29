@@ -26,6 +26,10 @@ LINEAR = ('MGN12H', 'MGN7H', 'LM8UU')
 STIFF_SPRINGS = ('governor leaf spring 1', 'governor leaf spring 2', 'governor leaf spring 3')
 
 
+REST_GAP = 0.25     # mm: a pair farther apart at rest is no support (the audit-only driving pairs: hammer-paper 7.6 mm,
+                    # feelers-comb 11..15 mm, W pawl-rack 6.5 mm...); a pair within it touches after settling by its gap
+
+
 def is_flex(name):
     if name in STIFF_SPRINGS:
         return False
@@ -294,6 +298,10 @@ def setup(mode, S=None, J=None, pairs=None, P=None, M=None):
     pairs = pairs or json.load(open(os.path.join(U.GEN, 'pairs.json')))
     M = M or json.load(open(os.path.join(U.GEN, 'mass.json')))['parts']
     P = P or all_patches(S, J, pairs, os.path.join(U.GEN, 'patches_rest.pkl'))
+    gap = {}
+    for pr in pairs:
+        gap[(pr['a'], pr['b'])] = gap[(pr['b'], pr['a'])] = pr['gap']
+    P = [c for c in P if gap.get((c['a'], c['b']), 0.0) <= REST_GAP]     # rev. 0.14: no phantom supports
     body, nb = bodies(S, J, mode)
     cont = []
     for c in P:

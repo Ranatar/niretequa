@@ -74,11 +74,17 @@ SAFE = lambda t: ''.join(c if (c.isascii() and (c.isalnum() or c in '_+.-')) els
 for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: (kv[0][0], kv[1]['names'][0], kv[1]['piece']))):
     num_ = i + 1
     m = u['mesh']
+    rear = None
+    if u['bom'] in ('keycap', 'spacebar'):          # rev. 0.14: the number goes to the cap's rear face, the top keeps the legend
+        m, rear = relief.number_rear(m, num_)
     rot, dims, fits = checks.bed_fit(m, keep_up=u['keep'])
     mm = m.rotate((rot[0], rot[1], 0)).rotate((0, 0, rot[2]))
     b = mm.bounding_box(); mm = mm.translate((-b[0], -b[1], -b[2]))
     # rev. 0.9c: the running number debossed into the top face (or the face on the bed), and the one-body check
-    mm, where = relief.number_part(mm, num_, bottom_only=u['bom'].startswith('case'))   # rev. 0.12: the case's faces stay clean
+    if rear:
+        where = rear
+    else:
+        mm, where = relief.number_part(mm, num_, bottom_only=u['bom'].startswith('case'))   # rev. 0.12: the case's faces stay clean
     bodies = len(mm.decompose())
     assert bodies == 1, f'{u["names"][0]}: {bodies} bodies'
     base = SAFE(u['names'][0].replace(' ', '_'))
@@ -102,7 +108,7 @@ grp_of = {p.name: p.group for p in parts}
 TT = lambda t: t.replace('_', '\\_').replace('&', '\\&').replace('#', '\\#')
 with open(os.path.join(gen, 'tab_part_numbers.tex'), 'w') as f_:
     for r in fit_rows:
-        where = {'top': 'сверху', 'bottom': 'снизу', None: '—'}[r['number_on']]
+        where = {'top': 'сверху', 'bottom': 'снизу', 'rear': 'сзади', None: '—'}[r['number_on']]
         g_ = assembly.TITLES.get(grp_of.get(r['first'], ''), '')
         f_.write(f"{r['num']} & \\texttt{{\\footnotesize {TT(r['first'])}}} & {r['qty']} & {g_} & {where} \\\\\n")
 print('assembly sheets', len(asm), round(time.time() - t0))
@@ -242,6 +248,7 @@ num = dict(parts=len(parts), unique_print=len(uniq), rest_interferences=len(rest
            contacts_failed=sum(1 for r in cont if not r['ok']), strike=len(strk), strike_failed=sum(1 for r in strk if not r['ok']),
            numbered=sum(1 for r in fit_rows if r['number_on']),
            numbered_top=sum(1 for r in fit_rows if r['number_on'] == 'top'),
+           numbered_rear=sum(1 for r in fit_rows if r['number_on'] == 'rear'),
            scen={k: len(v) for k, v in scen.items()}, nstates=nstates,
            footprint=[2 * P.FRAME_X, P.FRAME_Y1 - P.FRAME_Y0],
            height=round(max(p.mesh.bounding_box()[5] for p in parts), 1),

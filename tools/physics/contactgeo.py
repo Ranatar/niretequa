@@ -71,6 +71,10 @@ def patch(S, i, j, tol, Ti=None, Tj=None, key=None):
     # edge-on-edge contacts have no vertex on the other surface: add FCL's contacts (touching) or nearest points (gap)
     Xe, Ne = _fcl_points(S, i, j, Ti, Tj, tol)
     if len(Xe):
+        # rev. 0.14: FCL puts the contacts of long triangles (rods, strips, beams) anywhere along them, up to 400 mm off
+        # the place where the parts meet; a far point is a lever the parts do not have -- clip to the common box
+        lo = np.maximum(lo_i, lo_j) - tol; hi = np.minimum(hi_i, hi_j) + tol
+        Xe = np.clip(Xe, lo, np.maximum(lo, hi))
         X = np.r_[X, Xe]; N = np.r_[N, Ne]; side = np.r_[side, np.ones(len(Xe), int)]
     return X, N, side
 

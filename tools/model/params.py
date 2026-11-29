@@ -136,6 +136,7 @@ TUBE = (38.0, ZP - 52.0, 15.0)   # (y, z, r)
 CAR_X_START, CAR_X_END = 88.0, -82.0
 CAR_HALF = 118.0
 ROLLER = (7.0, ZP + 95.0, 7.0)   # rear feed roller (y, z, r); pinch rollers in front
+PINCH_N = 1.5                    # rev. 0.14: each spring of the pinch rollers' shaft, N (feed: about 1.2 N of grip per roller at mu 0.8)
 
 def info():
     return {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float, list, tuple))}

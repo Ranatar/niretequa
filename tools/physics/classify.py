@@ -162,6 +162,24 @@ def bore_cover(S, ir, io, gap):
     return float(360 - gaps.max()), c, d
 
 
+def shaft_override(S, pa, pb, rec):
+    """rev. 0.14: the cams and the stop arm sit on flats of the cycle shaft (set screws M3) and the shaft turns in its
+    bearing blocks. The model now turns the shaft with them (parts.drive_motion), so the motion alone gives 'rigid' and
+    'revolute'; this names the fastener and the axis. (Before, the shaft stood still in the model, and the registry put
+    every cam on an axle of its own and screwed the shaft to its blocks.)"""
+    names = {pa['name'], pb['name']}
+    if 'cycle shaft' not in names:
+        return
+    o = pb if pa['name'] == 'cycle shaft' else pa
+    if (o['name'].startswith('cam ') and not o['name'].startswith('cam rod')) or o['name'] == 'cycle stop arm':
+        rec.update(type='rigid', fastener='setscrew M3', status='described', source='manual:rule', axis=None,
+                   basis='на лыске вала, установочный винт М3 (ред. 0.14)', note='', doc='main.tex §«Цикловой вал» (ред. 0.14)')
+    elif o['name'].startswith('cycle bearing block'):
+        V = S.V[S.idx['cycle shaft']]; c = V.mean(0)
+        rec.update(type='revolute', fastener=None, status='modeled', source='manual:rule', axis=dict(p=c.tolist(), d=[1.0, 0.0, 0.0]),
+                   basis='вал вращается во втулке опоры (ред. 0.14)', note='')
+
+
 def main():
     S = MS.Snap()
     pairs = json.load(open(os.path.join(U.GEN, 'pairs.json')))
@@ -220,6 +238,7 @@ def main():
         else:
             k = 'cam' if (a, b) in audit else 'contact_only'
             rec.update(type=k, fastener=None, status='modeled', source='auto:pose')
+        shaft_override(S, pa, pb, rec)
         if (a, b) in audit:
             rec['audit'] = audit[(a, b)]
         joints.append(rec)

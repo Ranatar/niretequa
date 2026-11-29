@@ -255,11 +255,13 @@ def governor_brake(yD, zC):
         a = math.radians(90.0 + 120.0 * i)
         cy, cz = math.cos(a), math.sin(a)
         r_end, r_mid = 4.6, 7.0
-        p0 = (xs1, yD + r_end * cy, zC + r_end * cz); p1 = (xm, yD + r_mid * cy, zC + r_mid * cz); p2 = (xf0, yD + r_end * cy, zC + r_end * cz)
+        # rev. 0.14: the ends go into the collars (soldered in holes), not against their faces
+        p0 = (xs0 + 0.4, yD + r_end * cy, zC + r_end * cz); p1 = (xm, yD + r_mid * cy, zC + r_mid * cz); p2 = (xf1 - 0.4, yD + r_end * cy, zC + r_end * cz)
         leaf = cyl(p0, p1, 0.35, 8) + cyl(p1, p2, 0.35, 8)
         out.append(Part(f'governor leaf spring {i + 1}', 'drive', 'buy', leaf, COL['steel'], 'gov_leaf', 'сталь',
                         note='плоская пружина 0,1×2 мм между муфтами'))
-        w = Manifold.sphere(2.0, 20).translate((xm, yD + 9.0 * cy, zC + 9.0 * cz)) + cyl(p1, (xm, yD + 8.0 * cy, zC + 8.0 * cz), 0.6, 8)
+        w = Manifold.sphere(2.0, 20).translate((xm, yD + 9.0 * cy, zC + 9.0 * cz)) + \
+            cyl((xm, yD + 6.4 * cy, zC + 6.4 * cz), (xm, yD + 8.0 * cy, zC + 8.0 * cz), 0.6, 8)    # rev. 0.14: the stem rivets through the leaf
         out.append(Part(f'governor weight {i + 1}', 'drive', 'buy', w, (190, 160, 80), 'gov_weight', 'латунь',
                         note='грузик регулятора: латунный шарик Ø4 мм на пружине'))
     return out
@@ -342,8 +344,9 @@ def levers(st):
                       note='спуск цикла: рамка R или O на 15,5 мм; храповая собачка полного хода на тех же рамках'))
     tl = box(124.5, 126.3, yt - 1.5, CAM_Y - 42.0, 26.0, 28.5) + box(124.5, 182.0, CAM_Y - 45.0, CAM_Y - 42.0, 26.0, 28.5) + \
         box(179.0, 182.0, CAM_Y - 45.0, CAM_Y - 42.0, 26.0, 32.0) + box(179.0, 182.0, CAM_Y - 45.0, CAM_Y - 21.0, 29.5, 32.0) + \
-        box(LK.LANES['O'] + 5, 126.3, yt - 1.5, yt + 1.5, 23.0, 28.5)
-    parts.append(Part('cycle trip link', 'levers', 'cut', tl, COL['steel'], 'strip2x2_5', 'сталь', 'тяга спуска цикла к защёлке'))
+        box(LK.LANES['O'] + 2, 126.3, yt - 1.5, yt + 1.5, 23.0, 28.5)        # rev. 0.14: the foot lies on the lever's block (was beside it)
+    parts.append(Part('cycle trip link', 'levers', 'cut', tl, COL['steel'], 'strip2x2_5', 'сталь',
+                      'тяга спуска цикла к защёлке; лапка на блоке рычага, винт М2 (ред. 0.14)'))
     race = box(xl0 - 2, xl1 + 2, RACE_Y - 4, RACE_Y + 4, P.LEVER_Z0 - FIN_H - 14, P.LEVER_Z0 - FIN_H - 0.5)
     race = race - box(xl0 - 1, xl1 + 1, RACE_Y - 3, RACE_Y + 3, P.LEVER_Z0 - FIN_H - 13, P.LEVER_Z0 - FIN_H - 1.5)
     race = race - box(xl0 - 1, xl1 + 1, RACE_Y - 1.2, RACE_Y + 1.2, P.LEVER_Z0 - FIN_H - 2, P.LEVER_Z0)
@@ -685,7 +688,7 @@ def escape_link(st):
     d = th - LK.THETA0
     r = LK.FOLLOW_R
     # bracket from the left frame side
-    br = box(-230.0, -176.0, ys - 5, ys + 5, 20.0, 24.0) + box(-182.0, -178.0, ys - 5, ys + 5, 20.0, zs + 5) - \
+    br = box(-248.0, -176.0, ys - 5, ys + 5, 20.0, 24.0) + box(-182.0, -178.0, ys - 5, ys + 5, 20.0, zs + 5) - \
         cyl((-183, ys, zs), (-177, ys, zs), 2.05, 16)
     parts.append(Part('W follower bracket', 'sectors', 'print', br, (110, 112, 120), 'wfol_bracket', 'PETG'))
     parts.append(Part('W follower axis', 'sectors', 'buy', cyl((-180.0, ys, zs), (-110.0, ys, zs), 2.0, 16), COL['steel'], 'rod4x70', 'сталь',
@@ -721,12 +724,18 @@ def escape_link(st):
                       'зажим троса W на площадке тяги Y (винт нуля)', mov='followW'))
     yh = yf - 1.5 - P.K_STEP * 12 - 2.5 - 9.0          # housing end: the clamp stops 6 mm short of it at w = 16
     brk = box(-182.0, -178.0, yh - 6.0, ys - 5.0, zs + 1.0, zs + 5.0) + box(-182.0, ESC_ROD_X + 6.0, yh - 6.0, yh, zs + 1.0, zw + 5.0)
+    # rev. 0.14: a wall beside the flat's lower half, 0.2 mm off its left face, along the whole travel: the flat, the clamp
+    # and the strip hang 0.4 mm to the right of the round rod, and without it the rod rolls in its eye until the flat
+    # leans on this bracket 13 deg over (stage 1); under the flat there is no room -- the follower's roller goes to z 47
+    brk = brk + box(-178.0, ESC_ROD_X - 1.2, yh, ys - 5.4, zs + 2.5, zs + 8.2)
     brk = brk - cyl((ESC_ROD_X + 1.0, yh - 7.0, zw), (ESC_ROD_X + 1.0, yh + 1.0, zw), 1.8, 12)
     parts.append(Part('W wire bracket', 'sectors', 'print', brk, (110, 112, 120), 'w_wire_bracket', 'PETG',
-                      note='кронштейн оболочки троса W и собачки тяги Y на стойке повторителя W'))
-    rack = box(ESC_ROD_X - 1.0, ESC_ROD_X + 3.0, yf - 1.5 - 14.0, yf - 1.5, zs + P.K_STEP * 0 + 18.0, zs + 20.0)
+                      note='кронштейн оболочки троса W и собачки тяги Y на стойке повторителя W; стенка вдоль площадки тяги — от проворота (ред. 0.14)'))
+    # rev. 0.14: the strip lies on the flat's top and a lug goes down its front face (M2 screw); it met the flat by one edge
+    rack = box(ESC_ROD_X - 1.0, ESC_ROD_X + 3.0, yf - 1.5 - 14.0, yf, zs + 18.0, zs + 20.0) + \
+        box(ESC_ROD_X - 1.0, ESC_ROD_X + 3.0, yf - 3.0, yf - 1.5, zs + 13.7, zs + 18.0)
     parts.append(Part('W latch rack', 'sectors', 'print', rack.translate((0, -s, 0)), COL['esc'], 'w_latch_rack', 'PETG',
-                      note='храповая планка на площадке тяги Y, шаг 1 мм', mov='followW'))
+                      note='храповая планка на площадке тяги Y, шаг 1 мм; ушко на винте М2 (ред. 0.14)', mov='followW'))
     pawl = box(ESC_ROD_X - 1.0, ESC_ROD_X + 8.0, yh, yh + 3.0, zs + 20.0, zs + 22.0) + box(ESC_ROD_X + 6.0, ESC_ROD_X + 8.0, yh - 2.0, yh + 3.0, zs + 5.0, zs + 22.0)
     parts.append(Part('W latch pawl', 'sectors', 'print', pawl, COL['esc'], 'w_latch_pawl', 'PETG',
                       note='собачка тяги Y: держит считанную ширину до подачи'))
@@ -774,7 +783,9 @@ def frame(st):
     for yr in P.RAIL_Y:
         for sx in (-1, 1):
             x0 = X - E if sx > 0 else -X
-            ext(f'beam post {yr:.0f} {sx:+d}', box(x0, x0 + E, yr - E / 2, yr + E / 2, E, P.RAIL_Z - E), P.RAIL_Z - 2 * E)
+            # rev. 0.14: the post rises to the beam's top -- the beam's end face stands on the post's side (20x20, corner
+            # bracket M5 + T-nuts); before, the beam lay between the posts' top edges and met them by one edge only
+            ext(f'beam post {yr:.0f} {sx:+d}', box(x0, x0 + E, yr - E / 2, yr + E / 2, E, P.RAIL_Z), P.RAIL_Z - E)
         ext(f'beam {yr:.0f}', box(-X + E, X - E, yr - E / 2, yr + E / 2, P.RAIL_Z - E, P.RAIL_Z), 2 * X - 2 * E)
         parts.append(Part(f'rail MGN12 {yr:.0f}', 'frame', 'buy', box(-150, 150, yr - 6, yr + 6, P.RAIL_Z, P.RAIL_Z + 8),
                           COL['buy'], 'MGN12_300', 'сталь', 'линейная направляющая MGN12, 300 мм'))
@@ -1760,6 +1771,10 @@ def end_plate_profile():
             (-6, P.ROLLER[1] - 8), (0, P.ROLLER[1] - 12), (0, P.ZP - 77), (30, P.ZP - 87)]
 
 
+PINCH_Y, PINCH_R = -3.6, 1.0           # rev. 0.14: pinch rollers' shaft (y of its axis, radius)
+PINCH_POST_Y = 12.0                   # the spring's boss on the end plate's outer face
+
+
 def carriage(st):
     parts = []; xc = st.car
     yl, zl = P.CAR_RAIL_LO; yh, zh = P.CAR_RAIL_HI
@@ -1768,8 +1783,14 @@ def carriage(st):
         x = xc + sx * P.CAR_HALF
         m = prof.extrude(6).transform(np.array([[0, 0, 1, x - 3], [1, 0, 0, 0], [0, 1, 0, 0]], float))
         m = m - cyl((x - 4, yl, zl), (x + 4, yl, zl), 4.2, 24) - cyl((x - 4, yh, zh), (x + 4, yh, zh), 4.2, 24)
+        # rev. 0.14: the pinch rollers' shaft runs in a slot along Y (0.2 mm in front, 1 mm behind for the rubber's wear);
+        # a boss on the outer face takes the far hook of its spring
+        ry_, rz_ = P.ROLLER[0], P.ROLLER[1]
+        m = m - box(x - 4, x + 4, PINCH_Y - PINCH_R - 0.2, PINCH_Y + PINCH_R + 1.0, rz_ - PINCH_R - 0.1, rz_ + PINCH_R + 0.1)
+        xo = x + 3 * sx                                            # outer face
+        m = m + cyl((xo - 0.01 * sx, PINCH_POST_Y, rz_), (xo + 3.5 * sx, PINCH_POST_Y, rz_), 1.5, 16)
         parts.append(Part(f'carriage end plate {sx:+d}', 'carriage', 'print', m, COL['carriage'], 'car_end', 'PETG',
-                          mov='carriage'))
+                          mov='carriage', note='торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14)'))
         for (yy, zz) in ((yl, zl), (yh, zh)):
             bb = cyl((x - 15 * sx - 3 * sx, yy, zz), (x - 3 * sx, yy, zz), 7, 24) - cyl((x - 20 * sx, yy, zz), (x, yy, zz), 4.05, 24)
             parts.append(Part(f'carriage bushing {sx:+d} {zz:.0f}', 'carriage', 'buy', bb, COL['buy'], 'LM8UU', 'сталь',
@@ -1794,10 +1815,25 @@ def carriage(st):
     ry, rz, rr = P.ROLLER
     parts.append(Part('feed roller', 'carriage', 'buy', cyl((xc - P.CAR_HALF + 3, ry, rz), (xc + P.CAR_HALF - 3, ry, rz), rr, 32),
                       (60, 60, 60), 'roller14', 'сталь+резина', 'вал 6 мм с резиновой трубкой 14 мм', mov='carriage'))
+    # rev. 0.14 (edge audit): the pinch rollers had no axle -- the registry screwed them to the feed roller, which they
+    # touch by a line. Now: a bail as on office typewriters -- a 2 mm steel shaft across the carriage through both
+    # rollers (pressed on), its ends in slots of the end plates, two extension springs on the plates' outer faces pull
+    # it toward the feed roller (PINCH_N each)
     for sx in (-1, 1):
         parts.append(Part(f'pinch roller {sx:+d}', 'carriage', 'buy',
-                          cyl((xc + sx * 80 - 6, -3.6, rz), (xc + sx * 80 + 6, -3.6, rz), 3.5, 24), (60, 60, 60), 'pinch7', 'резина',
-                          'прижимной ролик 7 мм', mov='carriage'))
+                          cyl((xc + sx * 80 - 6, PINCH_Y, rz), (xc + sx * 80 + 6, PINCH_Y, rz), 3.5, 24) -
+                          cyl((xc + sx * 80 - 7, PINCH_Y, rz), (xc + sx * 80 + 7, PINCH_Y, rz), PINCH_R - 0.05, 16),
+                          (60, 60, 60), 'pinch7', 'резина', 'прижимной ролик 7 мм, надет на ось с натягом', mov='carriage'))
+    xs0, xs1 = xc - P.CAR_HALF - 3.0 - 3.0, xc + P.CAR_HALF + 3.0 + 3.0
+    parts.append(Part('pinch roller shaft', 'carriage', 'buy', cyl((xs0, PINCH_Y, rz), (xs1, PINCH_Y, rz), PINCH_R, 16), COL['steel'],
+                      f'rod2x{int(round(xs1 - xs0))}', 'сталь',
+                      f'ось прижимных роликов 2 мм, {xs1 - xs0:.0f} мм, концы в пазах торцевых стенок, канавки под пружины (ред. 0.14)',
+                      mov='carriage'))
+    for sx in (-1, 1):
+        xsp = xc + sx * (P.CAR_HALF + 3.0 + 1.6)
+        parts.append(Part(f'pinch spring {sx:+d}', 'carriage', 'buy',
+                          cyl((xsp, PINCH_Y + PINCH_R + 0.05, rz), (xsp, PINCH_POST_Y - 1.55, rz), 1.2, 12), COL['steel'], 'ext_spring_2_4',
+                          'сталь', f'пружина растяжения 2,4 мм: ось роликов к бобышке стенки, натяг {P.PINCH_N:.1f} Н (ред. 0.14)', mov='carriage'))
     # rack along the back, teeth toward +Y
     rack_y = 110.0
     teeth = []
@@ -2501,7 +2537,51 @@ def build(st):
     if st.case:
         import case as CASE
         out += CASE.parts()
-    return press_all(out, st)
+    return press_all(drive_motion(out, st), st)
+
+
+# rev. 0.14: the drive turns in the model as on the page (webexport.TRAIN): the cycle shaft with its gears, the governor
+# with its brake, the train back to the barrel -- angles from the cycle shaft's angle (the winding side stays). Before,
+# the model drew the shaft and the gears still and turned only the cams, and the joint registry put every cam on an
+# axle of its own and screwed the shaft to its blocks.
+def drive_axes():
+    ax = train_axes()
+    k2 = ZG['bevpin'] / ZG['bevel']
+    k1 = k2 * ZG['pin'] / ZG['int1']
+    kb = k1 * ZG['pin'] / ZG['barrel']
+    zlay = ax['int2'][1]
+    rot = {}
+    for n in ('cycle shaft', 'governor gear', 'bevel cycle 1:1'):
+        rot[n] = ('x', CYC, -1.0, 'cycle')
+    for n in ('bevel lay 1:1', 'lay shaft', 'bevel pinion 12'):
+        rot[n] = ('y', (X_LAY, zlay), 1.0, 'train')
+    for n in ('bevel gear 24', 'int2 shaft', 'int2 pinion'):
+        rot[n] = ('x', tuple(ax['int2']), k2, 'train')
+    for n in ('int1 gear', 'int1 shaft', 'int1 pinion'):
+        rot[n] = ('x', tuple(ax['int1']), -k1, 'train')
+    for n in ('barrel gear', 'spring barrel', 'spring barrel lid'):
+        rot[n] = ('x', tuple(ax['barrel']), kb, 'train')
+    gov = ZG['gov'] / ZG['govpin']
+    yd = CYC[0] + (ZG['gov'] + ZG['govpin']) / 2
+    for n in ('governor pinion', 'governor fan', 'governor arbor', 'governor flywheel', 'governor sliding collar', 'governor fixed collar',
+              'governor leaf spring 1', 'governor leaf spring 2', 'governor leaf spring 3', 'governor weight 1', 'governor weight 2',
+              'governor weight 3'):
+        rot[n] = ('x', (yd, CYC[1]), -gov, 'gov')
+    return rot
+
+
+def drive_motion(out, st):
+    rot = drive_axes()
+    for p in out:
+        r = rot.get(p.name)
+        if r is None:
+            continue
+        a, (u, v), k, mov = r
+        p.mov = mov
+        ang = -(st.cycle or 0.0) * k
+        if abs(ang) > 1e-9:
+            p.mesh = rotx(p.mesh, ang, u, v) if a == "x" else geo.roty(p.mesh, ang, u, v)
+    return out
 
 
 def press_all(out, st):
@@ -2636,7 +2716,7 @@ def o_link(st):
     parts.append(Part('O bellcrank bracket', 'frame', 'print', box(bxo - 4, bxo + 4, byo - 4, P.RAIL_Y[0] - 10, 86, 90) +
                       zcyl(bxo, byo, 90, 91.8, 3.0, 16), (110, 112, 120), 'o_bc_br', 'PETG', note='кронштейн на переднем брусе'))
     parts.append(Part('O bellcrank pin', 'frame', 'buy', zcyl(bxo, byo, 86, 97, 1.5, 12), COL['steel'], 'rod3x20', 'сталь'))
-    post = box(-143, -126, -181, -165, 99, P.UF_Z) + box(-143, -137, -181, -172, 92, 99)
+    post = box(-143, -126, -181, -157, 99, P.UF_Z) + box(-143, -137, -181, -172, 92, 99)   # rev. 0.14: 8 mm under the plate (was its edge)
     parts.append(Part('O post', 'uframe', 'print', post.translate((-d, 0, 0)), COL['uframe'], 'o_post', 'PETG',
                       note='упор на плите узла под рычагом отвода', mov='uframe'))
     return parts

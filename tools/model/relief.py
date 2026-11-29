@@ -184,6 +184,25 @@ def _number_part(mesh, n, bottom_only=False):
     return mesh, None
 
 
+def number_rear(mesh, n, height=3.0):
+    """rev. 0.14: the running number of a key cap debossed into its rear face (toward the machine, hidden from the
+    typist), read from behind; the top keeps only the legend. Works on the cap in model coordinates."""
+    lo, hi = np.array(mesh.bounding_box()).reshape(2, 3)
+    y1 = hi[1]
+    # the cap block: the top 8 mm (the stem below is narrower and is not on this face)
+    z1 = hi[2]; z0 = z1 - 8.0
+    h = min(height, (z1 - z0) - 2 * MARGIN - 0.6)
+    g = text_geom(str(n), SANS, h)
+    if g is None:
+        return mesh, None
+    b = g.bounds
+    g = affinity.translate(g, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2)
+    g = affinity.scale(g, -1, 1, origin=(0, 0))             # read from behind: the reader's right is -x
+    xc = (lo[0] + hi[0]) / 2; zc = (z0 + z1) / 2
+    cut = geo.shapely_to_cs(g).extrude(DEPTH + 1.0).transform(np.array([[1, 0, 0, xc], [0, 0, -1, y1 + 1.0], [0, 1, 0, zc]], float))
+    return mesh - cut, 'rear'
+
+
 # ------------------------------------------------------------------ key legends
 SERVICE = {'shift': '⇧', 'bksp': '⌫', 'back': '⟲', 'space4': '4u', 'space6': '6u'}
 
@@ -195,26 +214,34 @@ def _smax(item):
 
 def key_legend(k, top_z):
     """2D legend of key k (dict from parts.key_list) in model x, y, for the cap top at height top_z."""
+    ps = key_legend_parts(k, top_z)
+    gs = [g for g in ps.values() if g is not None]
+    return unary_union(gs) if gs else None
+
+
+def key_legend_parts(k, top_z):
+    """rev. 0.14: the legend's pieces {'lo', 'up', 'svc'} (shapely, model x, y) -- the page paints exactly these."""
     w = k['w']; d = 14.0 if k['kind'] == 'space' else w
     x0, x1 = k['x'] - w / 2 + 1.6, k['x'] + w / 2 - 1.6
     y0, y1 = k['y'] - d / 2 + 1.6, k['y'] + d / 2 - 1.6
+    out = dict(lo=None, up=None, svc=None)
     if k['kind'] == 'char':
         lo, up = D.ROWS[k['r']][k['c']]
-        gs = []
         if lo is not None:
             g = tengwar_geom(lo, 9.0)
             if g is not None and not g.is_empty:
-                gs.append(fit_box(g, x0, y0, x0 + 9.5, y0 + 9.5, 'll', _smax(lo)))
+                out['lo'] = fit_box(g, x0, y0, x0 + 9.5, y0 + 9.5, 'll', _smax(lo))
         if up is not None:
             g = tengwar_geom(up, 5.5)
             if g is not None and not g.is_empty:
-                gs.append(fit_box(g, x1 - 5.5, y1 - 5.5, x1, y1, 'ur', _smax(up)))
-        return unary_union(gs) if gs else None
+                out['up'] = fit_box(g, x1 - 5.5, y1 - 5.5, x1, y1, 'ur', _smax(up))
+        return out
     sym = SERVICE.get(k['id'])
     if sym is None:
-        return None
+        return out
     if k['kind'] == 'space':
         g = text_geom(sym, SANS, 6.0)
     else:
         g = text_geom(sym, SYM, 11.0, cap=False)
-    return fit_box(g, x0, y0, x1, y1, 'c') if g is not None else None
+    out['svc'] = fit_box(g, x0, y0, x1, y1, 'c') if g is not None else None
+    return out

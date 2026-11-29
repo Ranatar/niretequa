@@ -187,7 +187,7 @@ def motion(p):
         return dict(t='car')
     if m == 'esc':
         return dict(t='esc')
-    if n == 'governor fan' or n == 'governor pinion' or n == 'governor arbor':
+    if m == 'gov' or n == 'governor fan' or n == 'governor pinion' or n == 'governor arbor':   # rev. 0.14: with the brake's collars and weights
         return dict(t='gov')
     if n in TRAIN:
         return TRAIN[n]
@@ -216,6 +216,7 @@ TRAIN = {
     'int1 pinion': dict(t='rot', a='x', p=list(_ax['int1']), k=-_k1),
     'barrel gear': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     'spring barrel': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
+    'spring barrel lid': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     'barrel arbor': dict(t='wind', a='x', p=list(_ax['barrel']), k=1.0),
     'winding gear': dict(t='wind', a='x', p=list(_ax['barrel']), k=1.0),
     'winding pinion': dict(t='wind', a='x', p=[_yw, _zw], k=-3.0),
@@ -281,12 +282,28 @@ def item_json(k):
     return d
 
 
+def _rings(g):
+    # rev. 0.14: the debossed legend of a cap as polygons (model x, y, mm): the page paints exactly these
+    if g is None or g.is_empty:
+        return []
+    g = g.simplify(0.02)
+    polys = list(g.geoms) if hasattr(g, 'geoms') else [g]
+    out = []
+    for q in polys:
+        if q.geom_type != 'Polygon' or q.is_empty:
+            continue
+        out.append([[[round(x, 2), round(y, 2)] for x, y in r.coords] for r in [q.exterior, *q.interiors]])
+    return out
+
+
+import relief as RL_
 kj = []
 for k in PT.key_list():
     e = dict(n=k['n'], id=k['id'], kind=k['kind'], r=k['r'], c=k['c'], label=k['label'])
     if k['kind'] == 'char':
         lo, up = D.ROWS[k['r']][k['c']]
         e.update(lo=item_json(lo), up=item_json(up))
+    e['leg'] = {kk: _rings(g) for kk, g in RL_.key_legend_parts(k, k['top']).items()}
     kj.append(e)
 
 C = dict(U=P.U, EM=P.EM, AXIS_Y=P.AXIS_Y, STEP_DEG=P.STEP_DEG, NPOS=P.NPOS, NROWS=P.NROWS, RH=P.RH, HOME_ROW=P.HOME_ROW, REST_ROW=P.REST_ROW, ROW_CODE=[P.ROW_CODE[r] for r in range(4)], RIB_DROP=P.RIBBON_DROP, VIB_X=PT.VIB_X,

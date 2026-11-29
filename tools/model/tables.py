@@ -210,7 +210,7 @@ num = dict(parts=N['parts'], printfiles=len(PR), printpieces=tot_q, printmass=f(
            bcatch=f(LK['back']['b_catch'], 1), bdrop=f(LK['back']['b_drop'], 1), mplay=f(LK['back']['m_play'], 1), bkspdeg=f(LK['back']['bksp_deg'], 1),
            rockbk=f(LK['back']['detail']['back']['rock_deg'], 0), rockbs=f(LK['back']['detail']['bksp']['rock_deg'], 0),
            ncont=str(N['contacts']), ncontbad=str(N['contacts_failed']), nstrike=str(N['strike']), nstrikebad=str(N['strike_failed']), nprint=str(N['unique_print']), nnum=str(N['numbered']),
-           nnumtop=str(N['numbered_top']), nnumbot=str(N['numbered'] - N['numbered_top']), nnonum=str(N['unique_print'] - N['numbered']),
+           nnumtop=str(N['numbered_top']), nnumbot=str(N['numbered'] - N['numbered_top'] - N.get('numbered_rear', 0)), nnumrear=str(N.get('numbered_rear', 0)), nnonum=str(N['unique_print'] - N['numbered']),
            nescst=str(N['nstates']['escape']),
            # rev. 0.12: the case
            casepieces=str(N['case_parts']), caseinlays=str(N['case_inlays']), casemass=f(N['case_mass_g'] / 1000, 1),

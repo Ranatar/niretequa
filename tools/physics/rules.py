@@ -63,6 +63,15 @@ def rule(pa, pb):
     if any(n.startswith('code comb') for n in both) and any(n.startswith('comb pin') for n in both):
         return dict(type='prismatic_pins', fastener=None, status='described', doc='§«Чтение»: «полоса … на двух стальных штифтах Ø2»',
                     note='гребёнка надета на штифты с зазором: сдвиг вдоль штифтов держит только «прижим к поясу»')
+    # --- rev. 0.14: the pinch rollers' bail (shaft in slots of the end plates, pulled by two springs to the feed roller)
+    if 'pinch roller shaft' in both and any(n.startswith('pinch roller ') and n != 'pinch roller shaft' for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R14, note='резиновый ролик надет на ось с натягом (ред. 0.14)')
+    if 'pinch roller shaft' in both and any(n.startswith('carriage end plate') for n in both):
+        return dict(type='contact_only', fastener=None, status='described', doc=R14,
+                    note='конец оси в пазу торцевой стенки, к валику её тянет пружина (ред. 0.14)')
+    if 'feed roller' in both and any(n.startswith('pinch roller') for n in both):
+        return dict(type='contact_only', fastener=None, status='described', doc=R14,
+                    note='прижимной ролик катится по валику через лист; прижим — пружины оси (ред. 0.14)')
     # --- carriage: plates, bushings, tube, roller -- carriage frame
     if ga == 'carriage' and gb == 'carriage':
         return dict(type='rigid', fastener='screw M3', status='described', doc=R14,
@@ -75,6 +84,13 @@ def rule(pa, pb):
                         note='каретки MGN12H на винтах М3 (по 4) — в модели нет')
         return dict(type='rigid', fastener='screw M3', status='described', doc=R14,
                     note='деталь на плите узла: винты М3 в резьбу плиты Д16Т (ред. 0.14)')
+    # --- rev. 0.14 (edge audit): parts that met by one edge now lie on a face and are screwed
+    if both == {'W latch rack', 'escapement rod Y'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R14,
+                    note='храповая планка лежит на площадке тяги Y, ушко на винте М2 (ред. 0.14)')
+    if both == {'cycle trip lever', 'cycle trip link'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R14,
+                    note='лапка тяги спуска на блоке рычага, винт М2 (ред. 0.14)')
     # --- the frame and its posts, brackets, cheeks: 2020 profiles
     fixed = pa['mov'] == 'fixed' and pb['mov'] == 'fixed'
     if fixed:

@@ -256,6 +256,57 @@ def render_body(D, b, path, arrow=None, out=None, near=8.0):
     img.save(out)
 
 
+def edge_joints(D):
+    """rev. 0.14 (edge audit): rigid joints whose parts meet only by an edge or a point -- nothing to fasten them on --
+    and the parts that hang on such joints alone (cut from the rest of their rigid group without them)."""
+    import edge_audit as EA
+    import collections
+    S = D['S']
+    pp = {}
+    for c in D['P']:
+        pp[(c['a'], c['b'])] = pp[(c['b'], c['a'])] = c
+    pr = {}
+    for p in D['pairs']:
+        pr[(p['a'], p['b'])] = pr[(p['b'], p['a'])] = p
+    rig = [j for j in D['J']['joints'] if j['type'] == 'rigid' and not S1.is_flex(j['a']) and not S1.is_flex(j['b'])]
+    bad = []
+    for j in rig:
+        if j.get('fastener') == 'print' and j['status'] == 'modeled':
+            continue
+        c = pp.get((j['a'], j['b'])); q = pr.get((j['a'], j['b']))
+        if q and ((q['overlap'] or 0) > 0.5 or (j.get('fastener') == 'press' and (q['overlap'] or 0) > 0)):
+            continue                     # embedded: a press fit or a soldered end holds over its buried surface
+        sh = EA.shape(S, c) if c is not None else dict(kind='none', ext=[0, 0])
+        if sh['kind'] != 'face':
+            bad.append(dict(a=j['a'], b=j['b'], status=j['status'], fastener=j.get('fastener'), kind=sh['kind'], ext_mm=sh['ext']))
+    keys = {(r['a'], r['b']) for r in bad}
+    nodes = {x for j in rig for x in (j['a'], j['b'])} | set(D['J']['ground'])
+
+    def comps(edges):
+        par = {n: n for n in nodes}
+
+        def f(x):
+            while par[x] != x:
+                par[x] = par[par[x]]; x = par[x]
+            return x
+        g0 = D['J']['ground'][0]
+        for a, b in list(edges) + [(g0, g) for g in D['J']['ground'][1:]]:
+            par[f(a)] = f(b)
+        return {n: f(n) for n in nodes}
+    full = comps((j['a'], j['b']) for j in rig)
+    good = comps((j['a'], j['b']) for j in rig if (j['a'], j['b']) not in keys)
+    groups = collections.defaultdict(list)
+    for n in nodes:
+        groups[full[n]].append(n)
+    hanging = []
+    for g in groups.values():
+        cnt = collections.Counter(good[n] for n in g)
+        if len(cnt) > 1:
+            main = cnt.most_common(1)[0][0]
+            hanging += sorted(n for n in g if good[n] != main)
+    return dict(edge_only=bad, hanging=hanging)
+
+
 def tex_table(st):
     L = []
     d = st['readings']['design']; dc = st['readings']['declared']
@@ -274,6 +325,8 @@ def tex_table(st):
     if worst:
         L.append(f"крепёж: наименьший запас под весом & {worst['margin']:.0f} ({worst['part'].replace('_', ' ')}) \\\\".replace('.', '{,}'))
     L.append(f"мест «работает весом» & {len(st['gravity_work'])} \\\\")
+    ej = st['edge_joints']
+    L.append(f"жёстких стыков только по ребру или точке / деталей, держащихся только на них & {len(ej['edge_only'])} / {len(ej['hanging'])} \\\\")
     L.append(f"строк в списке недостающего крепежа & {st['n_missing']} \\\\")
     return '\n'.join(L) + '\n'
 
@@ -302,6 +355,8 @@ def main():
     st['mobility'] = mobility(Dd)
     st['fastener_loads'] = fastener_loads(Dd, Dd['J'])
     st['gravity_work'] = gravity_work(Dd, st['readings']['design']['attitudes'], springs)
+    st['edge_joints'] = edge_joints(Dd)
+    print('edge-only rigid joints', len(st['edge_joints']['edge_only']), 'hanging on them', st['edge_joints']['hanging'], flush=True)
     miss = missing_list(Dd['J'], st['readings']['design']['attitudes'], st['mobility'], Dd)
     st['n_missing'] = len(miss)
     # axial retention of the revolute joints (step D) from the mobility of the bodies on both sides

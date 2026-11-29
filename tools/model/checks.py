@@ -45,7 +45,7 @@ ALLOW = [
     ('read cable end', 'U-frame base'), ('read slide', 'memory sleeve'), ('read slide', 'read slide stop'),
     ('read slide', 'guides'), ('read slide stop', 'guides'), ('cam read', 'cycle shaft'), ('read rocker', 'cam read'),
     ('read rocker', 'read rocker axle'), ('read rocker bracket', 'read rocker axle'), ('W wire clamp', 'escapement rod Y'),
-    ('W latch rack', 'escapement rod Y'), ('W latch pawl', 'W latch rack'), ('W latch pawl', 'W wire bracket'),
+    ('W latch rack', 'escapement rod Y'), ('Y rod eye', 'escapement rod Y'), ('Y rod eye', 'base plate'), ('W latch pawl', 'W latch rack'), ('W latch pawl', 'W wire bracket'),
     ('W wire bracket', 'W follower bracket'), ('feeler', 'code comb'),
     # rev. 0.9c: escapement rebuilt -- pins pressed into the levers, ball joints, shafts in bores, the tape on the drum
     ('tail pin', 'lever '), ('rocker axle', 'rocker'), ('rocker axle', 'rocker bracket'), ('escapement tape', 'escapement stop'),
@@ -110,7 +110,8 @@ ALLOW = [
     ('carriage end plate', 'carriage bushing'), ('carriage bushing', 'carriage rod'), ('paper tube', 'carriage end plate'),
     ('feed roller', 'carriage end plate'), ('paper guide', 'carriage end plate'), ('carriage rack', 'carriage end plate'),
     ('paper', 'feed roller'), ('paper', 'paper guide'), ('paper', 'paper rest'), ('paper', 'pinch roller'),
-    ('pinch roller', 'carriage end plate'), ('paper rest', 'carriage end plate'),
+    ('pinch roller', 'carriage end plate'), ('pinch roller shaft', 'pinch roller'), ('pinch roller shaft', 'carriage end plate'), ('pinch spring', 'pinch roller shaft'),
+    ('pinch spring', 'carriage end plate'), ('paper rest', 'carriage end plate'),
     ('escapement shaft', 'escapement'), ('escapement wheel', 'carriage rack'), ('escapement bracket', 'frame back'),
     ('escapement dog', 'escapement wheel'), ('escapement stop', 'escapement wheel'),
     ('pusher ', 'lever '), ('push rod', 'pusher '), ('push rod', 'pusher comb'), ('pusher comb post', 'pusher comb'),
