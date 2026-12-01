@@ -657,35 +657,6 @@ async function loadModel() {
     return (FONTS[id] = { name: F.name, paths: F.paths, bbox: F.bbox, layout: F.LAYOUT, keys: F.keys, parts: F.parts,
       geoms: F.geoms, Q: F.Q, buf, geo: {} });
   }
-  // draw a legend into a box (x, y = top-left, w, h) of a 2D context
-  function drawLegend(ctx, it, x, y, w, h, color, carrierColor) {
-    const L = legend(it);
-    if (!L) return;
-    const [x0, x1] = legendBox(L),
-      s = Math.min(h / (Y1 - Y0), w / Math.max(x1 - x0, 1)),
-      cx = (x0 + x1) / 2;
-    ctx.save();
-    ctx.translate(x + w / 2 - cx * s, y + Y1 * s);
-    ctx.scale(s, -s);
-    if (L.carrier) {
-      ctx.strokeStyle = carrierColor;
-      ctx.lineWidth = 24;
-      ctx.setLineDash([32, 36]);
-      ctx.beginPath();
-      ctx.arc(0, 200, 165, 0, 2 * Math.PI);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    ctx.fillStyle = color;
-    for (const [g, dx] of L.parts) {
-      ctx.save();
-      ctx.translate(dx, 0);
-      ctx.fill(path2d(g));
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-
   // ---------------------------------------------------------------- legends on the model's key caps (one atlas)
   const ATL = 2048,
     CELL = 256,
@@ -705,13 +676,6 @@ async function loadModel() {
     polygonOffsetFactor: -2,
     polygonOffsetUnits: -2,
   });
-  const SERVICE_TEXT = {
-    shift: ['РЕГ.', ''],
-    bksp: ['ЗАБОЙ', '1u'],
-    back: ['НАЗАД', 'на литеру'],
-    space4: ['пробел 4u'],
-    space6: ['пробел 6u'],
-  };
   let cell = 0;
   for (const k of D.keys) {
     const cap = caps[k.n];
@@ -719,48 +683,37 @@ async function loadModel() {
     const bb = cap.geometry.boundingBox,
       cx = (bb.min.x + bb.max.x) / 2,
       cy = (bb.min.y + bb.max.y) / 2;
-    const w = (bb.max.x - bb.min.x) * 0.9,
-      h = (bb.max.y - bb.min.y) * 0.9;
+    // rev. 0.14: the plane covers the whole cap top and the legend is painted from the model's own debossed contours
+    // (D.keys[].leg, mm): the picture sits exactly in the recesses (before, the page laid the glyphs out by itself)
+    const w = bb.max.x - bb.min.x,
+      h = bb.max.y - bb.min.y;
     const ci = cell++,
       u0 = (ci % NCOL) * CELL,
       v0 = Math.floor(ci / NCOL) * CELL;
     const ch = Math.round(CELL * Math.min(1, h / w)); // used height of the cell (space bars are long)
-    const ix = u0 + 10,
-      iy = v0 + 10,
-      iw = CELL - 20,
-      ih = ch - 20;
     const ink = '#efe6cf',
-      faint = 'rgba(239,230,207,.45)',
       dead = '#b9d3ef';
+    const sx = CELL / w,
+      sy = ch / h;
+    const paint = (polys, color) => {
+      if (!polys || !polys.length) return;
+      actx.fillStyle = color;
+      actx.beginPath();
+      for (const rings of polys)
+        for (const ring of rings)
+          ring.forEach(([x, y], i) => {
+            const px = u0 + (x - bb.min.x) * sx,
+              py = v0 + (bb.max.y - y) * sy;
+            if (i) actx.lineTo(px, py);
+            else actx.moveTo(px, py);
+          });
+      actx.fill('evenodd');
+    };
+    const L = k.leg || {};
     if (k.kind === 'char') {
-      const deadKey = k.lo && !isAdv(k.lo);
-      // lower register large at the bottom left, upper register small at the top right, as on typewriter keys
-      drawLegend(actx, k.lo, ix, iy + ih * 0.28, iw * 0.7, ih * 0.72, deadKey ? dead : ink, faint);
-      if (k.up)
-        drawLegend(actx, k.up, ix + iw * 0.55, iy, iw * 0.45, ih * 0.45, k.up && !isAdv(k.up) ? dead : ink, faint);
-      actx.fillStyle = faint;
-      actx.font = `500 ${Math.round(ih * 0.17)}px "IBM Plex Mono", monospace`;
-      actx.textAlign = 'right';
-      actx.textBaseline = 'alphabetic';
-      actx.fillText(D.legends[k.r][k.c].toUpperCase(), ix + iw, iy + ih);
-    } else {
-      const t = SERVICE_TEXT[k.id] || [k.label];
-      actx.fillStyle = ink;
-      actx.textAlign = 'center';
-      actx.textBaseline = 'middle';
-      if (k.kind === 'space') {
-        actx.font = `500 ${Math.round(ih * 0.55)}px "IBM Plex Sans", sans-serif`;
-        actx.fillText(t[0], u0 + CELL / 2, v0 + ch / 2);
-      } else {
-        actx.font = `600 ${Math.round(ih * 0.24)}px "IBM Plex Sans Condensed", sans-serif`;
-        actx.fillText(t[0], u0 + CELL / 2, v0 + ch * 0.42);
-        if (t[1]) {
-          actx.fillStyle = faint;
-          actx.font = `500 ${Math.round(ih * 0.17)}px "IBM Plex Sans", sans-serif`;
-          actx.fillText(t[1], u0 + CELL / 2, v0 + ch * 0.7);
-        }
-      }
-    }
+      paint(L.lo, k.lo && !isAdv(k.lo) ? dead : ink);
+      paint(L.up, k.up && !isAdv(k.up) ? dead : ink);
+    } else paint(L.svc, ink);
     const g = new THREE.PlaneGeometry(w, h);
     const uv = g.attributes.uv; // plane uv (0..1) -> this cell; canvas y runs down, texture v up (flipY)
     for (let i = 0; i < uv.count; i++)
@@ -772,12 +725,7 @@ async function loadModel() {
     scene.add(m);
     meshes.push(m);
   }
-  // web fonts may arrive after the first paint: redraw the service-key text once they do
   atlasTex.needsUpdate = true;
-  if (document.fonts && document.fonts.ready)
-    document.fonts.ready.then(() => {
-      atlasTex.needsUpdate = true;
-    });
 
   // ---------------------------------------------------------------- machine state and motions
   const HOMEP = (C.NPOS - 1) / 2;
@@ -2293,10 +2241,11 @@ async function loadModel() {
       }
     dirty = true;
   });
-  // rev. 0.12a: the owner's device is a picture on its plaque (a decal on the machine): a texture, projected from above
+  // rev. 0.14: the owner's device is a relief insert; the page paints it with the decal's picture, projected from above
+  // (the colours it is to be painted in). rev. 0.12a: a decal on a flat plaque.
   if (C.DEVICE_TEX)
     for (const m of meshes)
-      if (m.userData.n === 'case device plaque') {
+      if (m.userData.n === 'case device relief') {
         const g = m.geometry;
         g.computeBoundingBox();
         const bb = g.boundingBox, P = g.attributes.position, uv = new Float32Array(P.count * 2);
