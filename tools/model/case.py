@@ -390,19 +390,32 @@ def _build():
              'side -1 b': sbox(-XI - 1, -121.0, -COURT[0], COURT[2]), 'side +1 b': sbox(COURT[0], -121.0, XI + 1, COURT[2]),
              'pit -1': sbox(-XI - 1, PIT[1], -PIT[0], PIT[2]), 'pit +1': sbox(PIT[0], PIT[1], XI + 1, PIT[2]),
              'back -1': sbox(-XI - 1, PIT[2], -87.0, YB0), 'back 0': sbox(-87.0, PIT[2], 87.0, YB0), 'back +1': sbox(87.0, PIT[2], XI + 1, YB0)}
-    # rev. 0.12a: the device's plaque is a raised lozenge of the left tower's deck; the device itself is a picture on it
-    # (a printed decal from data/device/*.svg, or the top layers in colour), not parts: the page draws it as a texture
+    # rev. 0.14: the device is a relief (data/device/mire_nolmeo_v12_relief.stl, 112 mm, the author's v12) -- a separate
+    # printed insert in a lozenge opening of the left tower's deck, on a ledge under the deck: its field stands 1.1 mm
+    # over the deck, the stones up to 5.2 mm. The page paints it with the decal (data/device/*.svg, projected from above);
+    # a flat insert of the same size for the decal (data/device/mire_nolmeo_plain_insert.stl) is the fallback.
+    # (rev. 0.12a: a raised lozenge of the deck with a decal on it.)
     D = device_regions()
     sc = 56.0 / D['half_diagonal']
     lz = affinity.translate(affinity.scale(Polygon([(0, 270), (270, 0), (0, -270), (-270, 0)]), sc, sc, origin=(0, 0)), *dev_c)
-    plaque = geo.shapely_to_cs(lz).extrude(2.4).translate((0, 0, ZT))
     _CACHE['decal'] = (D, sc, dev_c)
+    hole = lozenge_at(dev_c, DEV_HALF + DEV_CLEAR)
+    ledge = geo.shapely_to_cs(lozenge_at(dev_c, DEV_HALF + 4.0).difference(lozenge_at(dev_c, DEV_HALF - 4.0))).extrude(DEV_LEDGE) \
+        .translate((0, 0, ZT - TD - DEV_LEDGE))
+    walls_ = [q.mesh for q in out if q.name.startswith(('case tower wall', 'case left wall', 'case tower front'))]
+    if walls_:
+        ledge = ledge - geo.union(walls_)               # the lozenge's corner comes near the tower's wall
     for nm, cell in cells.items():
-        extra = [plaque] if nm == 'tower -1' else []
-        _deck_piece(add, f'case top {nm}', tdeck.intersection(cell), orn.intersection(cell), topf, 'case_top', z0=ZT - TD, extra=extra)
-        if extra:
-            add('case device plaque', plaque, None, (20, 20, 20), 'inlay',
-                note='щит с гербом Mírë Nolmeo: часть деки левой башни; рисунок — наклейка из data/device/*.svg (112 мм) или цветная печать верхних слоёв')
+        g = tdeck.intersection(cell)
+        if nm == 'tower -1':
+            g = g.difference(hole)
+        _deck_piece(add, f'case top {nm}', g, orn.intersection(cell).difference(hole), topf, 'case_top', z0=ZT - TD,
+                    extra=[ledge] if nm == 'tower -1' else [])
+        if nm == 'tower -1':
+            add('case top tower -1 ledge', ledge, None, BODY, 'inlay')
+    add('case device relief', device_relief(dev_c, ZT - TD), 'device_relief', (28, 34, 70),
+        note='герб Mírë Nolmeo рельефом (ред. 0.14): вставка в гнездо деки левой башни на уступе; роспись или многоцветная печать; '
+             'запасной вариант — плоская вставка с наклейкой (data/device/mire_nolmeo_plain_insert.stl)')
     # stiffening lips under the free edges (court, pit)
     lips = [geo.box(-COURT[0] - 3.0, COURT[0] + 3.0, COURT[1] - 3.0, COURT[1], ZT - TD - 6.0, ZT - TD)]
     for sx in (-1, 1):
@@ -476,6 +489,57 @@ def _lay(m, axis):
     return f
 
 
+DEV_HALF = 56.0        # rev. 0.14: the relief's half-diagonal, mm
+DEV_CLEAR = 0.2        # gap around it in the deck's opening
+DEV_LEDGE = 1.2        # the ledge under the deck that carries it
+DEV_SINK = 0.1         # the shells on the base are sunk this much (in the file the rays hover 0.06 mm over the field,
+                       # the central crystal 0.02 mm over its stone) so the insert prints as one body
+
+
+def lozenge_at(c, h):
+    return Polygon([(c[0], c[1] + h), (c[0] + h, c[1]), (c[0], c[1] - h), (c[0] - h, c[1])])
+
+
+def _relief_file(web=False):
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'device')
+    return os.path.join(d, 'mire_nolmeo_v12_relief_web.stl' if web else 'mire_nolmeo_v12_relief.stl')
+
+
+def device_relief(c, z_bottom, web=False):
+    """rev. 0.14: the relief insert in model coordinates, its base's bottom at z_bottom (the ledge's top). The file is
+    the base and 46 shells on it; they are sunk DEV_SINK into it and joined (one printed body). web: the page's lighter
+    copy (20k triangles), placed the same way."""
+    key = ('relief', web, c, z_bottom)
+    if key in _CACHE:
+        return _CACHE[key]
+    import trimesh
+    m = trimesh.load(_relief_file(web))
+    z0 = float(m.bounds[0][2])
+    if web:
+        V = m.vertices - [0, 0, z0]
+        out = (V + [c[0], c[1], z_bottom], np.asarray(m.faces))
+    else:
+        shells = sorted(m.split(only_watertight=False), key=lambda b: -b.volume)
+        parts = [geo.from_arrays(shells[0].vertices, shells[0].faces)]
+        for b in shells[1:]:
+            parts.append(geo.from_arrays(b.vertices - [0, 0, DEV_SINK], b.faces))
+        out = geo.union(parts)
+        # a shell that still stands apart (the central crystal over the socket of its stone) gets a hidden stem down
+        # to the base's field, under its own footprint
+        comps = sorted(out.decompose(), key=lambda q: -q.volume())
+        if len(comps) > 1:
+            ztop = float(shells[0].bounds[1][2])
+            stems = []
+            for q in comps[1:]:
+                bb = q.bounding_box(); cx, cy = (bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2
+                r = 0.3 * min(bb[3] - bb[0], bb[4] - bb[1])
+                stems.append(geo.cyl((cx, cy, ztop - 0.2), (cx, cy, bb[2] + 0.3), r, 24))
+            out = geo.union([out] + stems)
+        out = out.translate((c[0], c[1], z_bottom - z0))
+    _CACHE[key] = out
+    return out
+
+
 def _deck_piece(add, name, g, orn, face, bom, z0=None, extra=()):
     g = polys_only(g)
     if g is None:
@@ -526,6 +590,30 @@ def decal_meshes():
         g = affinity.translate(affinity.scale(g, sc, sc, origin=(0, 0)), *c)
         m = geo.shapely_to_cs(g).extrude(0.05).translate((0, 0, ZT + 2.4))
         out.append((m, tuple(int(r['color'][i:i + 2], 16) for i in (1, 3, 5))))
+    return out
+
+
+def relief_painted():
+    """rev. 0.14: the relief insert painted as the decal (each face takes the colour of the decal's region over it, the
+    last one drawn winning, as in the SVG): for the document's pictures; the page does the same with a texture."""
+    import shapely
+    parts()
+    D, sc, c = _CACHE['decal']
+    V, F = device_relief(c, ZT - TD, web=True)
+    import trimesh
+    V, F = trimesh.remesh.subdivide_to_size(V, F, max_edge=1.0)   # the light copy's field is a few huge triangles
+    C = V[F].mean(1)
+    col = np.zeros(len(F), np.int64) - 1
+    cols = []
+    for k, r in enumerate(D['regions']):
+        g = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in r['polys']])
+        g = affinity.translate(affinity.scale(g, sc, sc, origin=(0, 0)), *c)
+        col[shapely.contains_xy(g, C[:, 0], C[:, 1])] = k
+        cols.append(tuple(int(r['color'][i:i + 2], 16) for i in (1, 3, 5)))
+    out = []
+    for k in np.unique(col):
+        sel = F[col == k]
+        out.append((V, sel, cols[k] if k >= 0 else (20, 20, 20)))
     return out
 
 

@@ -250,7 +250,7 @@ Rb = PT.BARREL['r'] - 2.5; Ra = 9.0; tsp = 0.8; bsp = PT.BARREL['x1'] - PT.BARRE
 Lsp = math.pi * (Rb ** 2 - Ra ** 2) / 2 / tsp
 rw = math.sqrt(Lsp * tsp / math.pi + Ra ** 2); ru = math.sqrt(Rb ** 2 - Lsp * tsp / math.pi)
 N_turns = (rw - Ra) / tsp - (Rb - ru) / tsp
-SIG = 1500.0; E_ST = 206000.0
+SIG = P.SPRING_SIG; E_ST = 206000.0          # rev. 0.14: 2000 MPa (was 1500)
 U_theory = (SIG ** 2 / (6 * E_ST)) * Lsp * bsp * tsp * 1e-3
 U_use = 0.5 * U_theory
 M_max = SIG * bsp * tsp ** 2 / 6 / 1000.0

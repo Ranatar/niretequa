@@ -14,7 +14,7 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 889
+  "parts": 890
  },
  "readings": {
   "design": {
@@ -45002,7 +45002,7 @@
    }
   },
   "model": {
-   "nbodies": 621,
+   "nbodies": 622,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -53188,7 +53188,18 @@
    "to": "winding pinion",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 19.4,
+   "mass_g": 240.1,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 5.0,
+   "margin": null
+  },
+  {
+   "part": "winding pinion",
+   "to": "winding crank",
+   "fastener": "press",
+   "status": "modeled",
+   "mass_g": 26.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -53516,6 +53527,17 @@
   {
    "part": "case left wall 3",
    "to": "case top tower -1",
+   "fastener": "screw M3 + insert",
+   "status": "described",
+   "mass_g": 46.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 100.0,
+   "margin": null
+  },
+  {
+   "part": "case left wall 3",
+   "to": "case top tower -1 ledge",
    "fastener": "screw M3 + insert",
    "status": "described",
    "mass_g": 46.0,
@@ -54475,7 +54497,7 @@
    "to": "case tower front -1",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 30.0,
+   "mass_g": 17.9,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -54486,7 +54508,7 @@
    "to": "case tower front -1 inlay",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 30.0,
+   "mass_g": 17.9,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -54497,7 +54519,7 @@
    "to": "case tower wall -1",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 30.0,
+   "mass_g": 17.9,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -54508,7 +54530,7 @@
    "to": "case fascia 1",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 30.0,
+   "mass_g": 17.9,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -54519,7 +54541,7 @@
    "to": "case top band -1",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 30.0,
+   "mass_g": 17.9,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -54530,7 +54552,18 @@
    "to": "case top side -1 a",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 30.0,
+   "mass_g": 17.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 100.0,
+   "margin": null
+  },
+  {
+   "part": "case top tower -1",
+   "to": "case device relief",
+   "fastener": "screw M3 + insert",
+   "status": "described",
+   "mass_g": 17.9,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -55107,6 +55140,17 @@
    "attitude": "",
    "allow_N": 100.0,
    "margin": null
+  },
+  {
+   "part": "case device relief",
+   "to": "case top tower -1 ledge",
+   "fastener": "screw M3 + insert",
+   "status": "described",
+   "mass_g": 18.3,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 100.0,
+   "margin": null
   }
  ],
  "gravity_work": [
@@ -55235,6 +55279,17 @@
     "ext_mm": [
      42.12,
      0.06
+    ]
+   },
+   {
+    "a": "case left wall 3",
+    "b": "case top tower -1 ledge",
+    "status": "described",
+    "fastener": "screw M3 + insert",
+    "kind": "line",
+    "ext_mm": [
+     1.2,
+     0.0
     ]
    },
    {
@@ -55625,6 +55680,6 @@
   ],
   "hanging": []
  },
- "n_missing": 467,
- "time_s": 330.2
+ "n_missing": 471,
+ "time_s": 329.2
 }

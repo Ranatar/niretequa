@@ -2255,14 +2255,19 @@ def drive(st):
     parts.append(Part('spring barrel lid', 'drive', 'print', lid, (150, 120, 90), 'barrel_lid', 'PETG', note='крышка барабана, на шести винтах М3'))
     parts.append(Part('mainspring', 'drive', 'buy', cyl((X0 + 3, yb, zb), (X1 - 3, yb, zb), R - 3, 64) -
                       cyl((X0 + 2, yb, zb), (X1 - 2, yb, zb), 9, 32), (90, 90, 100), 'mainspring', 'сталь',
-                      'заводная пружина 32×0,8 мм, около 6 м'))
+                      f'заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба {P.SPRING_SIG:.0f} МПа (ред. 0.14)'))
     parts.append(Part('barrel arbor', 'drive', 'buy', cyl((X0 - 16, yb, zb), (P.FRAME_X + 14, yb, zb), 5.0, 24), COL['steel'],
                       'rod10x100', 'сталь', 'вал 10 мм — ось барабана'))
     # winding: crank on a pinion outside the frame, 1:3 to a gear on the arbor
     xc = P.FRAME_X + 4
-    parts.append(Part('winding gear', 'drive', 'print', gear_x(54, 1.5, yb, zb, xc, 6), (150, 120, 90), 'wind_gear', 'PETG'))
+    # rev. 0.14: the winding pair carries the spring's full torque while winding (6.8 N m with the better steel: 60 MPa
+    # in a 6 mm printed tooth); between the frame and the case's wall there is no room to widen it, so both wheels are
+    # bought, steel (were printed)
+    parts.append(Part('winding gear', 'drive', 'buy', gear_x(54, 1.5, yb, zb, xc, 6), COL['steel'], 'gear54_m15_steel', 'сталь',
+                      'колесо 54 зуба m 1,5, ширина 6 мм, сталь, покупное (ред. 0.14)'))
     yw, zw = yb, zb + 1.5 * (54 + 18) / 2
-    parts.append(Part('winding pinion', 'drive', 'print', gear_x(18, 1.5, yw, zw, xc, 6, 0.17), (150, 120, 90), 'wind_pinion', 'PETG'))
+    parts.append(Part('winding pinion', 'drive', 'buy', gear_x(18, 1.5, yw, zw, xc, 6, 0.17), COL['steel'], 'pinion18_m15_steel', 'сталь',
+                      'шестерня 18 зубьев m 1,5, ширина 6 мм, сталь, покупная (ред. 0.14)'))
     crank = cyl((xc - 2, yw, zw), (xc + 20, yw, zw), 4, 24) + box(xc + 14, xc + 18, yw - 5, yw + 5, zw - 5, zw + 90) + \
         cyl((xc + 18, yw, zw + 85), (xc + 45, yw, zw + 85), 6, 24)
     parts.append(Part('winding crank', 'drive', 'print', crank, (60, 62, 70), 'crank', 'PETG',
@@ -2270,13 +2275,20 @@ def drive(st):
     # stage 1 (m 1.5) and stage 2 (m 1)
     y1, z1 = ax['int1']; y2, z2 = ax['int2']
     gx = X0 - 10.0
-    parts.append(Part('barrel gear', 'drive', 'print', gear_x(ZG['barrel'], ZG['m1'], yb, zb, gx, 8), (150, 120, 90), 'gear_barrel', 'PETG',
-                      note='m = 1,5; ширина 8 мм'))
+    # rev. 0.14: the wound machine holds the spring's full torque on every stage to the cycle stop, so the stages are
+    # sized for it: the pinions bought, steel; the printed wheels wider (stage 1: 8 -> 9.8 mm toward the barrel (the motor
+    # cheek is on the other side), 18 MPa; stage 2: 5 -> 8 mm,
+    # 15 MPa at 6.8 N m on the barrel; PETG creeps under a standing load)
+    parts.append(Part('barrel gear', 'drive', 'print', gear_x(ZG['barrel'], ZG['m1'], yb, zb, gx, 9.8), (150, 120, 90), 'gear_barrel', 'PETG',
+                      note='m = 1,5; ширина 9,8 мм (ред. 0.14; было 8)'))
     parts.append(Part('int1 shaft', 'drive', 'buy', cyl((gx - 22, y1, z1), (P.FRAME_X - 18, y1, z1), 3.0, 16), COL['steel'], 'rod6x60', 'сталь'))
-    parts.append(Part('int1 pinion', 'drive', 'print', gear_x(ZG['pin'], ZG['m1'], y1, z1, gx, 8, 0.13), (150, 120, 90), 'pinion12_m15', 'PETG'))
-    parts.append(Part('int1 gear', 'drive', 'print', gear_x(ZG['int1'], 1.0, y1, z1, gx - 14, 5), (150, 120, 90), 'gear_int1', 'PETG'))
+    parts.append(Part('int1 pinion', 'drive', 'buy', gear_x(ZG['pin'], ZG['m1'], y1, z1, gx, 9.8, 0.13), COL['steel'], 'pinion12_m15_steel',
+                      'сталь', 'шестерня 12 зубьев m 1,5, ширина 10 мм, сталь, покупная (ред. 0.14)'))
+    parts.append(Part('int1 gear', 'drive', 'print', gear_x(ZG['int1'], 1.0, y1, z1, gx - 17, 8), (150, 120, 90), 'gear_int1', 'PETG',
+                      note='m = 1; ширина 8 мм (ред. 0.14; было 5)'))
     parts.append(Part('int2 shaft', 'drive', 'buy', cyl((gx - 20, y2, z2), (X_LAY - 4, y2, z2), 2.0, 16), COL['steel'], 'rod4x60', 'сталь'))
-    parts.append(Part('int2 pinion', 'drive', 'print', gear_x(ZG['pin'], 1.0, y2, z2, gx - 14, 5, 0.13), (150, 120, 90), 'pinion12', 'PETG'))
+    parts.append(Part('int2 pinion', 'drive', 'buy', gear_x(ZG['pin'], 1.0, y2, z2, gx - 17, 8, 0.13), COL['steel'], 'pinion12_m1_steel', 'сталь',
+                      'шестерня 12 зубьев m 1, ширина 8 мм, сталь, покупная (ред. 0.14)'))
     # bevel int2 -> lay shaft, lay shaft along Y, bevel lay -> cycle shaft
     rb, rp = ZG['bevel'] / 2, ZG['bevpin'] / 2
     parts.append(Part('bevel gear 24', 'drive', 'print', bevel((X_LAY - rp - 6, y2, z2), (1, 0, 0), rb, rb - 6, 6), (150, 120, 90), 'bevel24', 'PETG'))

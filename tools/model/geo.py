@@ -136,3 +136,13 @@ def ratchet_profile(n, r_root, r_tip, cx=0, cy=0):
 def to_arrays(m):
     mesh = m.to_mesh()
     return np.asarray(mesh.vert_properties)[:, :3].astype(np.float64), np.asarray(mesh.tri_verts).astype(np.int64)
+
+
+def from_arrays(V, F):
+    """rev. 0.14: a Manifold from vertex and triangle arrays (a mesh read from a file, e.g. the device's relief)."""
+    import manifold3d
+    m = manifold3d.Mesh(vert_properties=np.asarray(V, np.float32), tri_verts=np.asarray(F, np.uint32))
+    out = Manifold(m)
+    if out.status() != manifold3d.Error.NoError:
+        raise ValueError(f'from_arrays: {out.status()}')
+    return out

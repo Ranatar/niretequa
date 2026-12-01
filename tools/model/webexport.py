@@ -227,8 +227,12 @@ TRAIN = {
 # geometry: quantised vertices (uint16 x 3, step Q from the part's own corner) and triangle indices, packed into one
 # binary file; identical shapes (key caps, grub screws, bars...) are stored once and shared
 out_parts, geoms, blob, seen = [], [], bytearray(), {}
+import case as CASE_
 for p in ps:
     V, F = geo.to_arrays(p.mesh)
+    if p.name == 'case device relief':           # rev. 0.14: the page takes the relief's lighter copy (20k triangles)
+        bb = p.mesh.bounding_box()
+        V, F = CASE_.device_relief(((bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2), bb[2], web=True)
     if len(F) == 0:
         continue
     o = V.min(0)

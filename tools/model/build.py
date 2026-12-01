@@ -128,11 +128,11 @@ scene.export(os.path.join(out, 'tpm2_assembly.glb'))
 # ------------------------------------------------------------------ pictures
 def objs(ps, clip=None, hide=(), case=False):
     res = []
-    if case and any(p.name == 'case device plaque' for p in ps):      # rev. 0.12a: the device as a picture on its plaque
+    if case and any(p.name == 'case device relief' for p in ps):      # rev. 0.14: the relief, painted as the decal
         import case as CASE
-        for k, (m, col) in enumerate(CASE.decal_meshes()):
-            V, F = geo.to_arrays(m)
+        for k, (V, F, col) in enumerate(CASE.relief_painted()):
             res.append((V, F, col, 100000 + k))
+        ps = [p for p in ps if p.name != 'case device relief']
     for i, p in enumerate(ps):
         if any(h == p.group or p.name.startswith(h) for h in hide):
             continue
@@ -239,8 +239,11 @@ _cp = [p for p in parts if p.group == 'case' and (p.name.startswith(('case fasci
                                                     or p.name.startswith('cap ') or p.name.startswith('stem '))]
 img, _ = render.render(objs([p for p in parts if p.group == 'case' and p.name.startswith('case fascia')], case=True),
                        ((0, -420, 160), (0, -236, 107)), W=2400, H=700, light=(-0.2, -0.8, 0.5)); save(img, 'case_fascia', crop=True)
-img, _ = render.render(objs([p for p in parts if p.name == 'case device plaque'], case=True), ((-201, -300.5, 600), (-201, -300.5, 140), (0, 1, 0)),
+img, _ = render.render(objs([p for p in parts if p.name == 'case device relief'], case=True), ((-201, -300.5, 600), (-201, -300.5, 140), (0, 1, 0)),
                        W=1400, H=1400, light=(-0.3, 0.3, 0.9)); save(img, 'case_device', crop=True)
+# rev. 0.14: the relief at a slant, to show it is a relief
+img, _ = render.render(objs([p for p in parts if p.name == 'case device relief' or p.name.startswith('case top tower -1')], case=True),
+                       ((-201, -420, 300), (-201, -300.5, 140)), W=1400, H=1000, light=(-0.4, -0.5, 0.8)); save(img, 'case_device_slant', crop=True)
 print('renders', round(time.time() - t0))
 
 # ------------------------------------------------------------------ numbers for the document

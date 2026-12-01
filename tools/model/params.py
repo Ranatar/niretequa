@@ -136,6 +136,7 @@ TUBE = (38.0, ZP - 52.0, 15.0)   # (y, z, r)
 CAR_X_START, CAR_X_END = 88.0, -82.0
 CAR_HALF = 118.0
 ROLLER = (7.0, ZP + 95.0, 7.0)   # rear feed roller (y, z, r); pinch rollers in front
+SPRING_SIG = 2000.0              # rev. 0.14: the mainspring's allowed bending stress, MPa (a better spring steel; was 1500)
 PINCH_N = 1.5                    # rev. 0.14: each spring of the pinch rollers' shaft, N (feed: about 1.2 N of grip per roller at mu 0.8)
 
 def info():
@@ -159,5 +160,5 @@ KRS_PRE = round(KEY_RETURN_N * (LEVER_PIVOT_Y - SPACE_Y) / (LEVER_PIVOT_Y - KRS_
 TAPE_PRELOAD_N = 16.0         # closed rotate tape's tensioner (was 10)
 COCK_ROD_N = 3.0              # cocking rod's return spring (was 2.5)
 GOV_T_FREE = 0.25             # s per free turn where the governor's centrifugal brake grips (speed cap)
-GOV_K_BRAKE = 0.05            # N m per rad/s above the cap (the brake's slope at the cycle shaft)
+GOV_K_BRAKE = 0.08            # N m per rad/s above the cap (the brake's slope at the cycle shaft); rev. 0.14: 0.08 (was 0.05) -- with the 2000 MPa spring the shaft ran faster at the top of the wind
 TAU_END = 0.0394              # N m at the cycle shaft at the end of the wind: the least that turns every character (+5 %)

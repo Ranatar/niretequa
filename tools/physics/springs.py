@@ -56,7 +56,7 @@ def build():
                   source='ред. 0.14 (ступень 1: клин и ролик фиксатора ряда падали)', status='modeled', part='row detent wedge spring'))
     s = MJ['spring']
     out.append(sp('mainspring', 'spring barrel', 'barrel arbor', 'spiral (заводная)', k=None, preload=s['M_max'], unit='N*m',
-                  source='motor.json spring (M_max 5,12 Н·м, M_avg 1,19 Н·м, 32×0,8 мм, ~6,3 м)', status='modeled', part='mainspring',
+                  source=f"motor.json spring (M_max {s['M_max']:.2f} Н·м, M_avg {s['M_avg']:.2f} Н·м, 32×0,8 мм, ~6,3 м; сталь {P.SPRING_SIG:.0f} МПа)", status='modeled', part='mainspring',
                   note='момент по заводу — motor.py; в цикле — на валу tau_C = 17 мН·м'))
     lt = LJ['selection']['latch']
     for b in ('r1', 'r2', 'r4', 'r8'):

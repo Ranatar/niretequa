@@ -1366,16 +1366,16 @@
   "dims": [
    122.0,
    129.0,
-   5.4
+   5.0
   ],
   "fits": true,
-  "vol": 62587.0,
-  "mass": 79.5,
+  "vol": 30733.0,
+  "mass": 39.0,
   "first": "case top tower -1",
   "names": [
    "case top tower -1"
   ],
-  "number_on": "bottom",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -2460,7 +2460,27 @@
  },
  {
   "num": 121,
-  "file": "121_esc_back_lever__back_lever_B.stl",
+  "file": "121_device_relief__case_device_relief.stl",
+  "bom": "device_relief",
+  "qty": 1,
+  "dims": [
+   79.2,
+   79.2,
+   8.1
+  ],
+  "fits": true,
+  "vol": 28758.0,
+  "mass": 36.5,
+  "first": "case device relief",
+  "names": [
+   "case device relief"
+  ],
+  "number_on": "bottom",
+  "bodies": 1
+ },
+ {
+  "num": 122,
+  "file": "122_esc_back_lever__back_lever_B.stl",
   "bom": "esc_back_lever",
   "qty": 1,
   "dims": [
@@ -2479,8 +2499,8 @@
   "bodies": 1
  },
  {
-  "num": 122,
-  "file": "122_esc_back_pawl__back_pawl.stl",
+  "num": 123,
+  "file": "123_esc_back_pawl__back_pawl.stl",
   "bom": "esc_back_pawl",
   "qty": 1,
   "dims": [
@@ -2499,8 +2519,8 @@
   "bodies": 1
  },
  {
-  "num": 123,
-  "file": "123_esc_bellcrank__escapement_bellcrank.stl",
+  "num": 124,
+  "file": "124_esc_bellcrank__escapement_bellcrank.stl",
   "bom": "esc_bellcrank",
   "qty": 1,
   "dims": [
@@ -2519,8 +2539,8 @@
   "bodies": 1
  },
  {
-  "num": 124,
-  "file": "124_esc_bksp_arm__backspace_arm_K.stl",
+  "num": 125,
+  "file": "125_esc_bksp_arm__backspace_arm_K.stl",
   "bom": "esc_bksp_arm",
   "qty": 1,
   "dims": [
@@ -2539,8 +2559,8 @@
   "bodies": 1
  },
  {
-  "num": 125,
-  "file": "125_esc_bracket__escapement_bracket.stl",
+  "num": 126,
+  "file": "126_esc_bracket__escapement_bracket.stl",
   "bom": "esc_bracket",
   "qty": 1,
   "dims": [
@@ -2559,8 +2579,8 @@
   "bodies": 1
  },
  {
-  "num": 126,
-  "file": "126_esc_dog__escapement_dog.stl",
+  "num": 127,
+  "file": "127_esc_dog__escapement_dog.stl",
   "bom": "esc_dog",
   "qty": 1,
   "dims": [
@@ -2579,8 +2599,8 @@
   "bodies": 1
  },
  {
-  "num": 127,
-  "file": "127_esc_finger__escapement_stop_finger.stl",
+  "num": 128,
+  "file": "128_esc_finger__escapement_stop_finger.stl",
   "bom": "esc_finger",
   "qty": 1,
   "dims": [
@@ -2599,8 +2619,8 @@
   "bodies": 1
  },
  {
-  "num": 128,
-  "file": "128_esc_guard__back_pawl_guard.stl",
+  "num": 129,
+  "file": "129_esc_guard__back_pawl_guard.stl",
   "bom": "esc_guard",
   "qty": 1,
   "dims": [
@@ -2619,8 +2639,8 @@
   "bodies": 1
  },
  {
-  "num": 129,
-  "file": "129_esc_memory__memory_lever_M.stl",
+  "num": 130,
+  "file": "130_esc_memory__memory_lever_M.stl",
   "bom": "esc_memory",
   "qty": 1,
   "dims": [
@@ -2639,8 +2659,8 @@
   "bodies": 1
  },
  {
-  "num": 130,
-  "file": "130_esc_mpawl__memory_holding_pawl.stl",
+  "num": 131,
+  "file": "131_esc_mpawl__memory_holding_pawl.stl",
   "bom": "esc_mpawl",
   "qty": 1,
   "dims": [
@@ -2659,8 +2679,8 @@
   "bodies": 1
  },
  {
-  "num": 131,
-  "file": "131_esc_msector__memory_ratchet_sector.stl",
+  "num": 132,
+  "file": "132_esc_msector__memory_ratchet_sector.stl",
   "bom": "esc_msector",
   "qty": 1,
   "dims": [
@@ -2679,8 +2699,8 @@
   "bodies": 1
  },
  {
-  "num": 132,
-  "file": "132_esc_stop__escapement_stop.stl",
+  "num": 133,
+  "file": "133_esc_stop__escapement_stop.stl",
   "bom": "esc_stop",
   "qty": 1,
   "dims": [
@@ -2699,8 +2719,8 @@
   "bodies": 1
  },
  {
-  "num": 133,
-  "file": "133_esc_wedge__memory_coupling_wedge.stl",
+  "num": 134,
+  "file": "134_esc_wedge__memory_coupling_wedge.stl",
   "bom": "esc_wedge",
   "qty": 1,
   "dims": [
@@ -2719,8 +2739,8 @@
   "bodies": 1
  },
  {
-  "num": 134,
-  "file": "134_esc_wheel__escapement_wheel_and_pinion.stl",
+  "num": 135,
+  "file": "135_esc_wheel__escapement_wheel_and_pinion.stl",
   "bom": "esc_wheel",
   "qty": 1,
   "dims": [
@@ -2739,8 +2759,8 @@
   "bodies": 1
  },
  {
-  "num": 135,
-  "file": "135_fork_bracket__lift_fork_bracket.stl",
+  "num": 136,
+  "file": "136_fork_bracket__lift_fork_bracket.stl",
   "bom": "fork_bracket",
   "qty": 1,
   "dims": [
@@ -2759,18 +2779,18 @@
   "bodies": 1
  },
  {
-  "num": 136,
-  "file": "136_gear_barrel__barrel_gear.stl",
+  "num": 137,
+  "file": "137_gear_barrel__barrel_gear.stl",
   "bom": "gear_barrel",
   "qty": 1,
   "dims": [
    123.0,
    123.0,
-   8.0
+   9.8
   ],
   "fits": true,
-  "vol": 89796.0,
-  "mass": 114.0,
+  "vol": 110000.0,
+  "mass": 139.7,
   "first": "barrel gear",
   "names": [
    "barrel gear"
@@ -2779,8 +2799,8 @@
   "bodies": 1
  },
  {
-  "num": 137,
-  "file": "137_gear_gov__governor_gear.stl",
+  "num": 138,
+  "file": "138_gear_gov__governor_gear.stl",
   "bom": "gear_gov",
   "qty": 1,
   "dims": [
@@ -2799,18 +2819,18 @@
   "bodies": 1
  },
  {
-  "num": 138,
-  "file": "138_gear_int1__int1_gear.stl",
+  "num": 139,
+  "file": "139_gear_int1__int1_gear.stl",
   "bom": "gear_int1",
   "qty": 1,
   "dims": [
    50.0,
    50.0,
-   5.0
+   8.0
   ],
   "fits": true,
-  "vol": 8939.0,
-  "mass": 11.4,
+  "vol": 14302.0,
+  "mass": 18.2,
   "first": "int1 gear",
   "names": [
    "int1 gear"
@@ -2819,8 +2839,8 @@
   "bodies": 1
  },
  {
-  "num": 139,
-  "file": "139_gov_brake_plate__governor_brake_plate.stl",
+  "num": 140,
+  "file": "140_gov_brake_plate__governor_brake_plate.stl",
   "bom": "gov_brake_plate",
   "qty": 1,
   "dims": [
@@ -2839,8 +2859,8 @@
   "bodies": 1
  },
  {
-  "num": 140,
-  "file": "140_governor__governor_fan.stl",
+  "num": 141,
+  "file": "141_governor__governor_fan.stl",
   "bom": "governor",
   "qty": 1,
   "dims": [
@@ -2859,8 +2879,8 @@
   "bodies": 1
  },
  {
-  "num": 141,
-  "file": "141_guide_cheek__paper_guide_cheek_-1_x2.stl",
+  "num": 142,
+  "file": "142_guide_cheek__paper_guide_cheek_-1_x2.stl",
   "bom": "guide_cheek",
   "qty": 2,
   "dims": [
@@ -2880,8 +2900,8 @@
   "bodies": 1
  },
  {
-  "num": 142,
-  "file": "142_guide_lift__lift_guide_plate.stl",
+  "num": 143,
+  "file": "143_guide_lift__lift_guide_plate.stl",
   "bom": "guide_lift",
   "qty": 1,
   "dims": [
@@ -2900,8 +2920,8 @@
   "bodies": 1
  },
  {
-  "num": 143,
-  "file": "143_guide_rotate__rotate_guide_plate.stl",
+  "num": 144,
+  "file": "144_guide_rotate__rotate_guide_plate.stl",
   "bom": "guide_rotate",
   "qty": 1,
   "dims": [
@@ -2920,8 +2940,8 @@
   "bodies": 1
  },
  {
-  "num": 144,
-  "file": "144_hammer__hammer.stl",
+  "num": 145,
+  "file": "145_hammer__hammer.stl",
   "bom": "hammer",
   "qty": 1,
   "dims": [
@@ -2936,12 +2956,12 @@
   "names": [
    "hammer"
   ],
-  "number_on": null,
+  "number_on": "bottom",
   "bodies": 1
  },
  {
-  "num": 145,
-  "file": "145_hammer_collar__hammer_collar.stl",
+  "num": 146,
+  "file": "146_hammer_collar__hammer_collar.stl",
   "bom": "hammer_collar",
   "qty": 1,
   "dims": [
@@ -2960,8 +2980,8 @@
   "bodies": 1
  },
  {
-  "num": 146,
-  "file": "146_hammer_link__hammer_trip_link.stl",
+  "num": 147,
+  "file": "147_hammer_link__hammer_trip_link.stl",
   "bom": "hammer_link",
   "qty": 1,
   "dims": [
@@ -2980,8 +3000,8 @@
   "bodies": 1
  },
  {
-  "num": 147,
-  "file": "147_hammer_lock_guide__hammer_lock_guide.stl",
+  "num": 148,
+  "file": "148_hammer_lock_guide__hammer_lock_guide.stl",
   "bom": "hammer_lock_guide",
   "qty": 1,
   "dims": [
@@ -3000,8 +3020,8 @@
   "bodies": 1
  },
  {
-  "num": 148,
-  "file": "148_hammer_sear__hammer_sear.stl",
+  "num": 149,
+  "file": "149_hammer_sear__hammer_sear.stl",
   "bom": "hammer_sear",
   "qty": 1,
   "dims": [
@@ -3020,8 +3040,8 @@
   "bodies": 1
  },
  {
-  "num": 149,
-  "file": "149_keycap__cap_back.stl",
+  "num": 150,
+  "file": "150_keycap__cap_back.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3040,8 +3060,8 @@
   "bodies": 1
  },
  {
-  "num": 150,
-  "file": "150_keycap__cap_bksp.stl",
+  "num": 151,
+  "file": "151_keycap__cap_bksp.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3060,8 +3080,8 @@
   "bodies": 1
  },
  {
-  "num": 151,
-  "file": "151_keycap__cap_k00.stl",
+  "num": 152,
+  "file": "152_keycap__cap_k00.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3080,8 +3100,8 @@
   "bodies": 1
  },
  {
-  "num": 152,
-  "file": "152_keycap__cap_k01.stl",
+  "num": 153,
+  "file": "153_keycap__cap_k01.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3100,8 +3120,8 @@
   "bodies": 1
  },
  {
-  "num": 153,
-  "file": "153_keycap__cap_k010.stl",
+  "num": 154,
+  "file": "154_keycap__cap_k010.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3120,8 +3140,8 @@
   "bodies": 1
  },
  {
-  "num": 154,
-  "file": "154_keycap__cap_k02.stl",
+  "num": 155,
+  "file": "155_keycap__cap_k02.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3140,8 +3160,8 @@
   "bodies": 1
  },
  {
-  "num": 155,
-  "file": "155_keycap__cap_k03.stl",
+  "num": 156,
+  "file": "156_keycap__cap_k03.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3160,8 +3180,8 @@
   "bodies": 1
  },
  {
-  "num": 156,
-  "file": "156_keycap__cap_k04.stl",
+  "num": 157,
+  "file": "157_keycap__cap_k04.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3180,8 +3200,8 @@
   "bodies": 1
  },
  {
-  "num": 157,
-  "file": "157_keycap__cap_k05.stl",
+  "num": 158,
+  "file": "158_keycap__cap_k05.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3200,8 +3220,8 @@
   "bodies": 1
  },
  {
-  "num": 158,
-  "file": "158_keycap__cap_k06.stl",
+  "num": 159,
+  "file": "159_keycap__cap_k06.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3220,8 +3240,8 @@
   "bodies": 1
  },
  {
-  "num": 159,
-  "file": "159_keycap__cap_k07.stl",
+  "num": 160,
+  "file": "160_keycap__cap_k07.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3240,8 +3260,8 @@
   "bodies": 1
  },
  {
-  "num": 160,
-  "file": "160_keycap__cap_k08.stl",
+  "num": 161,
+  "file": "161_keycap__cap_k08.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3260,8 +3280,8 @@
   "bodies": 1
  },
  {
-  "num": 161,
-  "file": "161_keycap__cap_k09.stl",
+  "num": 162,
+  "file": "162_keycap__cap_k09.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3280,8 +3300,8 @@
   "bodies": 1
  },
  {
-  "num": 162,
-  "file": "162_keycap__cap_k10.stl",
+  "num": 163,
+  "file": "163_keycap__cap_k10.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3300,8 +3320,8 @@
   "bodies": 1
  },
  {
-  "num": 163,
-  "file": "163_keycap__cap_k11.stl",
+  "num": 164,
+  "file": "164_keycap__cap_k11.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3320,8 +3340,8 @@
   "bodies": 1
  },
  {
-  "num": 164,
-  "file": "164_keycap__cap_k110.stl",
+  "num": 165,
+  "file": "165_keycap__cap_k110.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3340,8 +3360,8 @@
   "bodies": 1
  },
  {
-  "num": 165,
-  "file": "165_keycap__cap_k12.stl",
+  "num": 166,
+  "file": "166_keycap__cap_k12.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3360,8 +3380,8 @@
   "bodies": 1
  },
  {
-  "num": 166,
-  "file": "166_keycap__cap_k13.stl",
+  "num": 167,
+  "file": "167_keycap__cap_k13.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3380,8 +3400,8 @@
   "bodies": 1
  },
  {
-  "num": 167,
-  "file": "167_keycap__cap_k14.stl",
+  "num": 168,
+  "file": "168_keycap__cap_k14.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3400,8 +3420,8 @@
   "bodies": 1
  },
  {
-  "num": 168,
-  "file": "168_keycap__cap_k15.stl",
+  "num": 169,
+  "file": "169_keycap__cap_k15.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3420,8 +3440,8 @@
   "bodies": 1
  },
  {
-  "num": 169,
-  "file": "169_keycap__cap_k16.stl",
+  "num": 170,
+  "file": "170_keycap__cap_k16.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3440,8 +3460,8 @@
   "bodies": 1
  },
  {
-  "num": 170,
-  "file": "170_keycap__cap_k17.stl",
+  "num": 171,
+  "file": "171_keycap__cap_k17.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3460,8 +3480,8 @@
   "bodies": 1
  },
  {
-  "num": 171,
-  "file": "171_keycap__cap_k18.stl",
+  "num": 172,
+  "file": "172_keycap__cap_k18.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3480,8 +3500,8 @@
   "bodies": 1
  },
  {
-  "num": 172,
-  "file": "172_keycap__cap_k19.stl",
+  "num": 173,
+  "file": "173_keycap__cap_k19.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3500,8 +3520,8 @@
   "bodies": 1
  },
  {
-  "num": 173,
-  "file": "173_keycap__cap_k20.stl",
+  "num": 174,
+  "file": "174_keycap__cap_k20.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3520,8 +3540,8 @@
   "bodies": 1
  },
  {
-  "num": 174,
-  "file": "174_keycap__cap_k21.stl",
+  "num": 175,
+  "file": "175_keycap__cap_k21.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3540,8 +3560,8 @@
   "bodies": 1
  },
  {
-  "num": 175,
-  "file": "175_keycap__cap_k210.stl",
+  "num": 176,
+  "file": "176_keycap__cap_k210.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3560,8 +3580,8 @@
   "bodies": 1
  },
  {
-  "num": 176,
-  "file": "176_keycap__cap_k22.stl",
+  "num": 177,
+  "file": "177_keycap__cap_k22.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3580,8 +3600,8 @@
   "bodies": 1
  },
  {
-  "num": 177,
-  "file": "177_keycap__cap_k23.stl",
+  "num": 178,
+  "file": "178_keycap__cap_k23.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3600,8 +3620,8 @@
   "bodies": 1
  },
  {
-  "num": 178,
-  "file": "178_keycap__cap_k24.stl",
+  "num": 179,
+  "file": "179_keycap__cap_k24.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3620,8 +3640,8 @@
   "bodies": 1
  },
  {
-  "num": 179,
-  "file": "179_keycap__cap_k25.stl",
+  "num": 180,
+  "file": "180_keycap__cap_k25.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3640,8 +3660,8 @@
   "bodies": 1
  },
  {
-  "num": 180,
-  "file": "180_keycap__cap_k26.stl",
+  "num": 181,
+  "file": "181_keycap__cap_k26.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3660,8 +3680,8 @@
   "bodies": 1
  },
  {
-  "num": 181,
-  "file": "181_keycap__cap_k27.stl",
+  "num": 182,
+  "file": "182_keycap__cap_k27.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3680,8 +3700,8 @@
   "bodies": 1
  },
  {
-  "num": 182,
-  "file": "182_keycap__cap_k28.stl",
+  "num": 183,
+  "file": "183_keycap__cap_k28.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3700,8 +3720,8 @@
   "bodies": 1
  },
  {
-  "num": 183,
-  "file": "183_keycap__cap_k29.stl",
+  "num": 184,
+  "file": "184_keycap__cap_k29.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3720,8 +3740,8 @@
   "bodies": 1
  },
  {
-  "num": 184,
-  "file": "184_keycap__cap_k30.stl",
+  "num": 185,
+  "file": "185_keycap__cap_k30.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3740,8 +3760,8 @@
   "bodies": 1
  },
  {
-  "num": 185,
-  "file": "185_keycap__cap_k31.stl",
+  "num": 186,
+  "file": "186_keycap__cap_k31.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3760,8 +3780,8 @@
   "bodies": 1
  },
  {
-  "num": 186,
-  "file": "186_keycap__cap_k32.stl",
+  "num": 187,
+  "file": "187_keycap__cap_k32.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3780,8 +3800,8 @@
   "bodies": 1
  },
  {
-  "num": 187,
-  "file": "187_keycap__cap_k33.stl",
+  "num": 188,
+  "file": "188_keycap__cap_k33.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3800,8 +3820,8 @@
   "bodies": 1
  },
  {
-  "num": 188,
-  "file": "188_keycap__cap_k34.stl",
+  "num": 189,
+  "file": "189_keycap__cap_k34.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3820,8 +3840,8 @@
   "bodies": 1
  },
  {
-  "num": 189,
-  "file": "189_keycap__cap_k35.stl",
+  "num": 190,
+  "file": "190_keycap__cap_k35.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3840,8 +3860,8 @@
   "bodies": 1
  },
  {
-  "num": 190,
-  "file": "190_keycap__cap_k36.stl",
+  "num": 191,
+  "file": "191_keycap__cap_k36.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3860,8 +3880,8 @@
   "bodies": 1
  },
  {
-  "num": 191,
-  "file": "191_keycap__cap_k37.stl",
+  "num": 192,
+  "file": "192_keycap__cap_k37.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3880,8 +3900,8 @@
   "bodies": 1
  },
  {
-  "num": 192,
-  "file": "192_keycap__cap_k38.stl",
+  "num": 193,
+  "file": "193_keycap__cap_k38.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3900,8 +3920,8 @@
   "bodies": 1
  },
  {
-  "num": 193,
-  "file": "193_keycap__cap_k39_x2.stl",
+  "num": 194,
+  "file": "194_keycap__cap_k39_x2.stl",
   "bom": "keycap",
   "qty": 2,
   "dims": [
@@ -3921,8 +3941,8 @@
   "bodies": 1
  },
  {
-  "num": 194,
-  "file": "194_keycap__cap_shift.stl",
+  "num": 195,
+  "file": "195_keycap__cap_shift.stl",
   "bom": "keycap",
   "qty": 1,
   "dims": [
@@ -3941,8 +3961,8 @@
   "bodies": 1
  },
  {
-  "num": 195,
-  "file": "195_keystem__stem_back.stl",
+  "num": 196,
+  "file": "196_keystem__stem_back.stl",
   "bom": "keystem",
   "qty": 1,
   "dims": [
@@ -3961,8 +3981,8 @@
   "bodies": 1
  },
  {
-  "num": 196,
-  "file": "196_keystem__stem_bksp.stl",
+  "num": 197,
+  "file": "197_keystem__stem_bksp.stl",
   "bom": "keystem",
   "qty": 1,
   "dims": [
@@ -3981,8 +4001,8 @@
   "bodies": 1
  },
  {
-  "num": 197,
-  "file": "197_keystem__stem_k00_x11.stl",
+  "num": 198,
+  "file": "198_keystem__stem_k00_x11.stl",
   "bom": "keystem",
   "qty": 11,
   "dims": [
@@ -4011,8 +4031,8 @@
   "bodies": 1
  },
  {
-  "num": 198,
-  "file": "198_keystem__stem_k10_x11.stl",
+  "num": 199,
+  "file": "199_keystem__stem_k10_x11.stl",
   "bom": "keystem",
   "qty": 11,
   "dims": [
@@ -4041,8 +4061,8 @@
   "bodies": 1
  },
  {
-  "num": 199,
-  "file": "199_keystem__stem_k20_x11.stl",
+  "num": 200,
+  "file": "200_keystem__stem_k20_x11.stl",
   "bom": "keystem",
   "qty": 11,
   "dims": [
@@ -4071,8 +4091,8 @@
   "bodies": 1
  },
  {
-  "num": 200,
-  "file": "200_keystem__stem_k30_x12.stl",
+  "num": 201,
+  "file": "201_keystem__stem_k30_x12.stl",
   "bom": "keystem",
   "qty": 12,
   "dims": [
@@ -4102,8 +4122,8 @@
   "bodies": 1
  },
  {
-  "num": 201,
-  "file": "201_keystem__stem_space4.stl",
+  "num": 202,
+  "file": "202_keystem__stem_space4.stl",
   "bom": "keystem",
   "qty": 1,
   "dims": [
@@ -4122,8 +4142,8 @@
   "bodies": 1
  },
  {
-  "num": 202,
-  "file": "202_keystem__stem_space6.stl",
+  "num": 203,
+  "file": "203_keystem__stem_space6.stl",
   "bom": "keystem",
   "qty": 1,
   "dims": [
@@ -4142,8 +4162,8 @@
   "bodies": 1
  },
  {
-  "num": 203,
-  "file": "203_krs_post__key_return_bar_post_-1_x2.stl",
+  "num": 204,
+  "file": "204_krs_post__key_return_bar_post_-1_x2.stl",
   "bom": "krs_post",
   "qty": 2,
   "dims": [
@@ -4163,8 +4183,8 @@
   "bodies": 1
  },
  {
-  "num": 204,
-  "file": "204_latch_post__cycle_stop_latch_post.stl",
+  "num": 205,
+  "file": "205_latch_post__cycle_stop_latch_post.stl",
   "bom": "latch_post",
   "qty": 1,
   "dims": [
@@ -4183,8 +4203,8 @@
   "bodies": 1
  },
  {
-  "num": 205,
-  "file": "205_lay_bearing__lay_shaft_bearing.stl",
+  "num": 206,
+  "file": "206_lay_bearing__lay_shaft_bearing.stl",
   "bom": "lay_bearing",
   "qty": 1,
   "dims": [
@@ -4203,8 +4223,8 @@
   "bodies": 1
  },
  {
-  "num": 206,
-  "file": "206_lever__lever_back_p1.stl",
+  "num": 207,
+  "file": "207_lever__lever_back_p1.stl",
   "bom": "lever",
   "qty": 1,
   "dims": [
@@ -4223,8 +4243,8 @@
   "bodies": 1
  },
  {
-  "num": 207,
-  "file": "207_lever__lever_bksp_p1.stl",
+  "num": 208,
+  "file": "208_lever__lever_bksp_p1.stl",
   "bom": "lever",
   "qty": 1,
   "dims": [
@@ -4243,8 +4263,8 @@
   "bodies": 1
  },
  {
-  "num": 208,
-  "file": "208_lever__lever_bksp_p2_x2.stl",
+  "num": 209,
+  "file": "209_lever__lever_bksp_p2_x2.stl",
   "bom": "lever",
   "qty": 2,
   "dims": [
@@ -4264,8 +4284,8 @@
   "bodies": 1
  },
  {
-  "num": 209,
-  "file": "209_lever__lever_k00_p1_x11.stl",
+  "num": 210,
+  "file": "210_lever__lever_k00_p1_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4294,8 +4314,8 @@
   "bodies": 1
  },
  {
-  "num": 210,
-  "file": "210_lever__lever_k00_p2_x11.stl",
+  "num": 211,
+  "file": "211_lever__lever_k00_p2_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4324,8 +4344,8 @@
   "bodies": 1
  },
  {
-  "num": 211,
-  "file": "211_lever__lever_k10_p1_x11.stl",
+  "num": 212,
+  "file": "212_lever__lever_k10_p1_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4354,8 +4374,8 @@
   "bodies": 1
  },
  {
-  "num": 212,
-  "file": "212_lever__lever_k10_p2_x11.stl",
+  "num": 213,
+  "file": "213_lever__lever_k10_p2_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4384,8 +4404,8 @@
   "bodies": 1
  },
  {
-  "num": 213,
-  "file": "213_lever__lever_k20_p1_x11.stl",
+  "num": 214,
+  "file": "214_lever__lever_k20_p1_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4414,8 +4434,8 @@
   "bodies": 1
  },
  {
-  "num": 214,
-  "file": "214_lever__lever_k20_p2_x11.stl",
+  "num": 215,
+  "file": "215_lever__lever_k20_p2_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4444,8 +4464,8 @@
   "bodies": 1
  },
  {
-  "num": 215,
-  "file": "215_lever__lever_k30_p1_x11.stl",
+  "num": 216,
+  "file": "216_lever__lever_k30_p1_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4474,8 +4494,8 @@
   "bodies": 1
  },
  {
-  "num": 216,
-  "file": "216_lever__lever_k30_p2_x11.stl",
+  "num": 217,
+  "file": "217_lever__lever_k30_p2_x11.stl",
   "bom": "lever",
   "qty": 11,
   "dims": [
@@ -4504,8 +4524,8 @@
   "bodies": 1
  },
  {
-  "num": 217,
-  "file": "217_lever__lever_shift_p1.stl",
+  "num": 218,
+  "file": "218_lever__lever_shift_p1.stl",
   "bom": "lever",
   "qty": 1,
   "dims": [
@@ -4524,8 +4544,8 @@
   "bodies": 1
  },
  {
-  "num": 218,
-  "file": "218_lever__lever_shift_p2.stl",
+  "num": 219,
+  "file": "219_lever__lever_shift_p2.stl",
   "bom": "lever",
   "qty": 1,
   "dims": [
@@ -4544,8 +4564,8 @@
   "bodies": 1
  },
  {
-  "num": 219,
-  "file": "219_lever__lever_space4_p1_x2.stl",
+  "num": 220,
+  "file": "220_lever__lever_space4_p1_x2.stl",
   "bom": "lever",
   "qty": 2,
   "dims": [
@@ -4565,8 +4585,8 @@
   "bodies": 1
  },
  {
-  "num": 220,
-  "file": "220_lever__lever_space4_p2_x2.stl",
+  "num": 221,
+  "file": "221_lever__lever_space4_p2_x2.stl",
   "bom": "lever",
   "qty": 2,
   "dims": [
@@ -4586,8 +4606,8 @@
   "bodies": 1
  },
  {
-  "num": 221,
-  "file": "221_lift_collar__lift_collar.stl",
+  "num": 222,
+  "file": "222_lift_collar__lift_collar.stl",
   "bom": "lift_collar",
   "qty": 1,
   "dims": [
@@ -4606,8 +4626,8 @@
   "bodies": 1
  },
  {
-  "num": 222,
-  "file": "222_lift_fork__lift_fork.stl",
+  "num": 223,
+  "file": "223_lift_fork__lift_fork.stl",
   "bom": "lift_fork",
   "qty": 1,
   "dims": [
@@ -4626,8 +4646,8 @@
   "bodies": 1
  },
  {
-  "num": 223,
-  "file": "223_lock_guide__lock_bail_guide_-1_x2.stl",
+  "num": 224,
+  "file": "224_lock_guide__lock_bail_guide_-1_x2.stl",
   "bom": "lock_guide",
   "qty": 2,
   "dims": [
@@ -4647,8 +4667,8 @@
   "bodies": 1
  },
  {
-  "num": 224,
-  "file": "224_lock_lever__hammer_lock_lever.stl",
+  "num": 225,
+  "file": "225_lock_lever__hammer_lock_lever.stl",
   "bom": "lock_lever",
   "qty": 1,
   "dims": [
@@ -4667,8 +4687,8 @@
   "bodies": 1
  },
  {
-  "num": 225,
-  "file": "225_lock_lever__read_lock_lever.stl",
+  "num": 226,
+  "file": "226_lock_lever__read_lock_lever.stl",
   "bom": "lock_lever",
   "qty": 1,
   "dims": [
@@ -4687,8 +4707,8 @@
   "bodies": 1
  },
  {
-  "num": 226,
-  "file": "226_margin_ab__margin_abutment.stl",
+  "num": 227,
+  "file": "227_margin_ab__margin_abutment.stl",
   "bom": "margin_ab",
   "qty": 1,
   "dims": [
@@ -4707,8 +4727,8 @@
   "bodies": 1
  },
  {
-  "num": 227,
-  "file": "227_margin_stop__margin_stop_L_x2.stl",
+  "num": 228,
+  "file": "228_margin_stop__margin_stop_L_x2.stl",
   "bom": "margin_stop",
   "qty": 2,
   "dims": [
@@ -4728,8 +4748,8 @@
   "bodies": 1
  },
  {
-  "num": 228,
-  "file": "228_margin_strip__margin_strip.stl",
+  "num": 229,
+  "file": "229_margin_strip__margin_strip.stl",
   "bom": "margin_strip",
   "qty": 1,
   "dims": [
@@ -4748,8 +4768,8 @@
   "bodies": 1
  },
  {
-  "num": 229,
-  "file": "229_memory_pawl__memory_pawl_C_x2.stl",
+  "num": 230,
+  "file": "230_memory_pawl__memory_pawl_C_x2.stl",
   "bom": "memory_pawl",
   "qty": 2,
   "dims": [
@@ -4769,8 +4789,8 @@
   "bodies": 1
  },
  {
-  "num": 230,
-  "file": "230_motor_cheek__motor_cheek_175_p1_x2.stl",
+  "num": 231,
+  "file": "231_motor_cheek__motor_cheek_175_p1_x2.stl",
   "bom": "motor_cheek",
   "qty": 2,
   "dims": [
@@ -4790,8 +4810,8 @@
   "bodies": 1
  },
  {
-  "num": 231,
-  "file": "231_motor_cheek__motor_cheek_175_p2_x2.stl",
+  "num": 232,
+  "file": "232_motor_cheek__motor_cheek_175_p2_x2.stl",
   "bom": "motor_cheek",
   "qty": 2,
   "dims": [
@@ -4811,8 +4831,8 @@
   "bodies": 1
  },
  {
-  "num": 232,
-  "file": "232_nsel_br__stop_selector_bracket.stl",
+  "num": 233,
+  "file": "233_nsel_br__stop_selector_bracket.stl",
   "bom": "nsel_br",
   "qty": 1,
   "dims": [
@@ -4831,8 +4851,8 @@
   "bodies": 1
  },
  {
-  "num": 233,
-  "file": "233_nsel_lever__stop_selector_lever.stl",
+  "num": 234,
+  "file": "234_nsel_lever__stop_selector_lever.stl",
   "bom": "nsel_lever",
   "qty": 1,
   "dims": [
@@ -4851,8 +4871,8 @@
   "bodies": 1
  },
  {
-  "num": 234,
-  "file": "234_o_bc__O_bellcrank.stl",
+  "num": 235,
+  "file": "235_o_bc__O_bellcrank.stl",
   "bom": "o_bc",
   "qty": 1,
   "dims": [
@@ -4871,8 +4891,8 @@
   "bodies": 1
  },
  {
-  "num": 235,
-  "file": "235_o_bc_br__O_bellcrank_bracket.stl",
+  "num": 236,
+  "file": "236_o_bc_br__O_bellcrank_bracket.stl",
   "bom": "o_bc_br",
   "qty": 1,
   "dims": [
@@ -4891,8 +4911,8 @@
   "bodies": 1
  },
  {
-  "num": 236,
-  "file": "236_o_follower__O_follower.stl",
+  "num": 237,
+  "file": "237_o_follower__O_follower.stl",
   "bom": "o_follower",
   "qty": 1,
   "dims": [
@@ -4911,8 +4931,8 @@
   "bodies": 1
  },
  {
-  "num": 237,
-  "file": "237_o_post__O_post.stl",
+  "num": 238,
+  "file": "238_o_post__O_post.stl",
   "bom": "o_post",
   "qty": 1,
   "dims": [
@@ -4931,8 +4951,8 @@
   "bodies": 1
  },
  {
-  "num": 238,
-  "file": "238_o_rocker__O_rocker.stl",
+  "num": 239,
+  "file": "239_o_rocker__O_rocker.stl",
   "bom": "o_rocker",
   "qty": 1,
   "dims": [
@@ -4951,8 +4971,8 @@
   "bodies": 1
  },
  {
-  "num": 239,
-  "file": "239_paper_rest__paper_rest.stl",
+  "num": 240,
+  "file": "240_paper_rest__paper_rest.stl",
   "bom": "paper_rest",
   "qty": 1,
   "dims": [
@@ -4971,8 +4991,8 @@
   "bodies": 1
  },
  {
-  "num": 240,
-  "file": "240_pawl_lifter__memory_pawl_lifter.stl",
+  "num": 241,
+  "file": "241_pawl_lifter__memory_pawl_lifter.stl",
   "bom": "pawl_lifter",
   "qty": 1,
   "dims": [
@@ -4991,48 +5011,8 @@
   "bodies": 1
  },
  {
-  "num": 241,
-  "file": "241_pinion12__int2_pinion.stl",
-  "bom": "pinion12",
-  "qty": 1,
-  "dims": [
-   13.8,
-   13.8,
-   5.0
-  ],
-  "fits": true,
-  "vol": 547.0,
-  "mass": 0.7,
-  "first": "int2 pinion",
-  "names": [
-   "int2 pinion"
-  ],
-  "number_on": "top",
-  "bodies": 1
- },
- {
   "num": 242,
-  "file": "242_pinion12_m15__int1_pinion.stl",
-  "bom": "pinion12_m15",
-  "qty": 1,
-  "dims": [
-   20.7,
-   20.7,
-   8.0
-  ],
-  "fits": true,
-  "vol": 1970.0,
-  "mass": 2.5,
-  "first": "int1 pinion",
-  "names": [
-   "int1 pinion"
-  ],
-  "number_on": "top",
-  "bodies": 1
- },
- {
-  "num": 243,
-  "file": "243_pinion8__governor_pinion.stl",
+  "file": "242_pinion8__governor_pinion.stl",
   "bom": "pinion8",
   "qty": 1,
   "dims": [
@@ -5051,8 +5031,8 @@
   "bodies": 1
  },
  {
-  "num": 244,
-  "file": "244_pivot_bracket__pivot_bracket_-148_x2.stl",
+  "num": 243,
+  "file": "243_pivot_bracket__pivot_bracket_-148_x2.stl",
   "bom": "pivot_bracket",
   "qty": 2,
   "dims": [
@@ -5072,8 +5052,8 @@
   "bodies": 1
  },
  {
-  "num": 245,
-  "file": "245_pmu_detent__pm-u_detent.stl",
+  "num": 244,
+  "file": "244_pmu_detent__pm-u_detent.stl",
   "bom": "pmu_detent",
   "qty": 1,
   "dims": [
@@ -5092,8 +5072,8 @@
   "bodies": 1
  },
  {
-  "num": 246,
-  "file": "246_pmu_eccentric__pm-u_eccentric.stl",
+  "num": 245,
+  "file": "245_pmu_eccentric__pm-u_eccentric.stl",
   "bom": "pmu_eccentric",
   "qty": 1,
   "dims": [
@@ -5112,8 +5092,8 @@
   "bodies": 1
  },
  {
-  "num": 247,
-  "file": "247_pusher_guide__pusher_guide.stl",
+  "num": 246,
+  "file": "246_pusher_guide__pusher_guide.stl",
   "bom": "pusher_guide",
   "qty": 1,
   "dims": [
@@ -5132,8 +5112,8 @@
   "bodies": 1
  },
  {
-  "num": 248,
-  "file": "248_pusher_hanger__pusher_guide_hanger_-1_x2.stl",
+  "num": 247,
+  "file": "247_pusher_hanger__pusher_guide_hanger_-1_x2.stl",
   "bom": "pusher_hanger",
   "qty": 2,
   "dims": [
@@ -5153,8 +5133,8 @@
   "bodies": 1
  },
  {
-  "num": 249,
-  "file": "249_rack__carriage_rack.stl",
+  "num": 248,
+  "file": "248_rack__carriage_rack.stl",
   "bom": "rack",
   "qty": 1,
   "dims": [
@@ -5173,8 +5153,8 @@
   "bodies": 1
  },
  {
-  "num": 250,
-  "file": "250_read_head__reading_head.stl",
+  "num": 249,
+  "file": "249_read_head__reading_head.stl",
   "bom": "read_head",
   "qty": 1,
   "dims": [
@@ -5193,8 +5173,8 @@
   "bodies": 1
  },
  {
-  "num": 251,
-  "file": "251_read_lock_guide__read_lock_guide.stl",
+  "num": 250,
+  "file": "250_read_lock_guide__read_lock_guide.stl",
   "bom": "read_lock_guide",
   "qty": 1,
   "dims": [
@@ -5213,8 +5193,8 @@
   "bodies": 1
  },
  {
-  "num": 252,
-  "file": "252_read_post__reading_post.stl",
+  "num": 251,
+  "file": "251_read_post__reading_post.stl",
   "bom": "read_post",
   "qty": 1,
   "dims": [
@@ -5233,8 +5213,8 @@
   "bodies": 1
  },
  {
-  "num": 253,
-  "file": "253_read_rocker__read_rocker.stl",
+  "num": 252,
+  "file": "252_read_rocker__read_rocker.stl",
   "bom": "read_rocker",
   "qty": 1,
   "dims": [
@@ -5253,8 +5233,8 @@
   "bodies": 1
  },
  {
-  "num": 254,
-  "file": "254_read_rocker_bracket__read_rocker_bracket.stl",
+  "num": 253,
+  "file": "253_read_rocker_bracket__read_rocker_bracket.stl",
   "bom": "read_rocker_bracket",
   "qty": 1,
   "dims": [
@@ -5273,8 +5253,8 @@
   "bodies": 1
  },
  {
-  "num": 255,
-  "file": "255_read_slide_B__read_slide_B.stl",
+  "num": 254,
+  "file": "254_read_slide_B__read_slide_B.stl",
   "bom": "read_slide_B",
   "qty": 1,
   "dims": [
@@ -5293,8 +5273,8 @@
   "bodies": 1
  },
  {
-  "num": 256,
-  "file": "256_read_slide_C__read_slide_C.stl",
+  "num": 255,
+  "file": "255_read_slide_C__read_slide_C.stl",
   "bom": "read_slide_C",
   "qty": 1,
   "dims": [
@@ -5313,8 +5293,8 @@
   "bodies": 1
  },
  {
-  "num": 257,
-  "file": "257_read_slide_stop__read_slide_B_stop_x2.stl",
+  "num": 256,
+  "file": "256_read_slide_stop__read_slide_B_stop_x2.stl",
   "bom": "read_slide_stop",
   "qty": 2,
   "dims": [
@@ -5334,8 +5314,8 @@
   "bodies": 1
  },
  {
-  "num": 258,
-  "file": "258_read_stem__reading_stem_and_arm.stl",
+  "num": 257,
+  "file": "257_read_stem__reading_stem_and_arm.stl",
   "bom": "read_stem",
   "qty": 1,
   "dims": [
@@ -5354,8 +5334,8 @@
   "bodies": 1
  },
  {
-  "num": 259,
-  "file": "259_release_bracket__carriage_release_bracket.stl",
+  "num": 258,
+  "file": "258_release_bracket__carriage_release_bracket.stl",
   "bom": "release_bracket",
   "qty": 1,
   "dims": [
@@ -5374,8 +5354,8 @@
   "bodies": 1
  },
  {
-  "num": 260,
-  "file": "260_release_key__carriage_release_key.stl",
+  "num": 259,
+  "file": "259_release_key__carriage_release_key.stl",
   "bom": "release_key",
   "qty": 1,
   "dims": [
@@ -5394,8 +5374,8 @@
   "bodies": 1
  },
  {
-  "num": 261,
-  "file": "261_release_stop__dog_release_sheath_stop.stl",
+  "num": 260,
+  "file": "260_release_stop__dog_release_sheath_stop.stl",
   "bom": "release_stop",
   "qty": 1,
   "dims": [
@@ -5414,8 +5394,8 @@
   "bodies": 1
  },
  {
-  "num": 262,
-  "file": "262_rest_arm__paper_rest_arm_-1_x2.stl",
+  "num": 261,
+  "file": "261_rest_arm__paper_rest_arm_-1_x2.stl",
   "bom": "rest_arm",
   "qty": 2,
   "dims": [
@@ -5435,8 +5415,8 @@
   "bodies": 1
  },
  {
-  "num": 263,
-  "file": "263_ret_post__return_rocker_post_lift.stl",
+  "num": 262,
+  "file": "262_ret_post__return_rocker_post_lift.stl",
   "bom": "ret_post",
   "qty": 1,
   "dims": [
@@ -5455,8 +5435,8 @@
   "bodies": 1
  },
  {
-  "num": 264,
-  "file": "264_ret_post__return_rocker_post_rotate.stl",
+  "num": 263,
+  "file": "263_ret_post__return_rocker_post_rotate.stl",
   "bom": "ret_post",
   "qty": 1,
   "dims": [
@@ -5475,8 +5455,8 @@
   "bodies": 1
  },
  {
-  "num": 265,
-  "file": "265_ret_rocker_lift__return_rocker_lift.stl",
+  "num": 264,
+  "file": "264_ret_rocker_lift__return_rocker_lift.stl",
   "bom": "ret_rocker_lift",
   "qty": 1,
   "dims": [
@@ -5495,8 +5475,8 @@
   "bodies": 1
  },
  {
-  "num": 266,
-  "file": "266_ret_rocker_rotate__return_rocker_rotate.stl",
+  "num": 265,
+  "file": "265_ret_rocker_rotate__return_rocker_rotate.stl",
   "bom": "ret_rocker_rotate",
   "qty": 1,
   "dims": [
@@ -5515,8 +5495,8 @@
   "bodies": 1
  },
  {
-  "num": 267,
-  "file": "267_ribbon_guide__ribbon_guide_-1_x2.stl",
+  "num": 266,
+  "file": "266_ribbon_guide__ribbon_guide_-1_x2.stl",
   "bom": "ribbon_guide",
   "qty": 2,
   "dims": [
@@ -5536,8 +5516,8 @@
   "bodies": 1
  },
  {
-  "num": 268,
-  "file": "268_ribbon_post__ribbon_post_+1.stl",
+  "num": 267,
+  "file": "267_ribbon_post__ribbon_post_+1.stl",
   "bom": "ribbon_post",
   "qty": 1,
   "dims": [
@@ -5552,12 +5532,12 @@
   "names": [
    "ribbon post +1"
   ],
-  "number_on": null,
+  "number_on": "bottom",
   "bodies": 1
  },
  {
-  "num": 269,
-  "file": "269_ribbon_post__ribbon_post_-1.stl",
+  "num": 268,
+  "file": "268_ribbon_post__ribbon_post_-1.stl",
   "bom": "ribbon_post",
   "qty": 1,
   "dims": [
@@ -5576,8 +5556,8 @@
   "bodies": 1
  },
  {
-  "num": 270,
-  "file": "270_rocker_back__back_rocker.stl",
+  "num": 269,
+  "file": "269_rocker_back__back_rocker.stl",
   "bom": "rocker_back",
   "qty": 1,
   "dims": [
@@ -5596,8 +5576,8 @@
   "bodies": 1
  },
  {
-  "num": 271,
-  "file": "271_rocker_bksp__bksp_rocker.stl",
+  "num": 270,
+  "file": "270_rocker_bksp__bksp_rocker.stl",
   "bom": "rocker_bksp",
   "qty": 1,
   "dims": [
@@ -5616,8 +5596,8 @@
   "bodies": 1
  },
  {
-  "num": 272,
-  "file": "272_rocker_bracket__rocker_bracket.stl",
+  "num": 271,
+  "file": "271_rocker_bracket__rocker_bracket.stl",
   "bom": "rocker_bracket",
   "qty": 1,
   "dims": [
@@ -5636,8 +5616,8 @@
   "bodies": 1
  },
  {
-  "num": 273,
-  "file": "273_row_link__row_detent_link.stl",
+  "num": 272,
+  "file": "272_row_link__row_detent_link.stl",
   "bom": "row_link",
   "qty": 1,
   "dims": [
@@ -5656,8 +5636,8 @@
   "bodies": 1
  },
  {
-  "num": 274,
-  "file": "274_row_lug__row_detent_wedge_lug.stl",
+  "num": 273,
+  "file": "273_row_lug__row_detent_wedge_lug.stl",
   "bom": "row_lug",
   "qty": 1,
   "dims": [
@@ -5676,8 +5656,8 @@
   "bodies": 1
  },
  {
-  "num": 275,
-  "file": "275_row_post__row_detent_post.stl",
+  "num": 274,
+  "file": "274_row_post__row_detent_post.stl",
   "bom": "row_post",
   "qty": 1,
   "dims": [
@@ -5696,8 +5676,8 @@
   "bodies": 1
  },
  {
-  "num": 276,
-  "file": "276_sear_bracket__hammer_sear_bracket.stl",
+  "num": 275,
+  "file": "275_sear_bracket__hammer_sear_bracket.stl",
   "bom": "sear_bracket",
   "qty": 1,
   "dims": [
@@ -5716,8 +5696,8 @@
   "bodies": 1
  },
  {
-  "num": 277,
-  "file": "277_sector_bracket__sector_bracket.stl",
+  "num": 276,
+  "file": "276_sector_bracket__sector_bracket.stl",
   "bom": "sector_bracket",
   "qty": 1,
   "dims": [
@@ -5736,8 +5716,8 @@
   "bodies": 1
  },
  {
-  "num": 278,
-  "file": "278_sel_bar_l__selector_bar_l1_p1_x3.stl",
+  "num": 277,
+  "file": "277_sel_bar_l__selector_bar_l1_p1_x3.stl",
   "bom": "sel_bar_l",
   "qty": 3,
   "dims": [
@@ -5758,8 +5738,8 @@
   "bodies": 1
  },
  {
-  "num": 279,
-  "file": "279_sel_bar_l__selector_bar_l1_p2_x3.stl",
+  "num": 278,
+  "file": "278_sel_bar_l__selector_bar_l1_p2_x3.stl",
   "bom": "sel_bar_l",
   "qty": 3,
   "dims": [
@@ -5780,8 +5760,8 @@
   "bodies": 1
  },
  {
-  "num": 280,
-  "file": "280_sel_bar_r__selector_bar_r1_p1_x4.stl",
+  "num": 279,
+  "file": "279_sel_bar_r__selector_bar_r1_p1_x4.stl",
   "bom": "sel_bar_r",
   "qty": 4,
   "dims": [
@@ -5803,8 +5783,8 @@
   "bodies": 1
  },
  {
-  "num": 281,
-  "file": "281_sel_bar_r__selector_bar_r1_p2_x4.stl",
+  "num": 280,
+  "file": "280_sel_bar_r__selector_bar_r1_p2_x4.stl",
   "bom": "sel_bar_r",
   "qty": 4,
   "dims": [
@@ -5826,8 +5806,8 @@
   "bodies": 1
  },
  {
-  "num": 282,
-  "file": "282_sel_comb__selector_comb_p1.stl",
+  "num": 281,
+  "file": "281_sel_comb__selector_comb_p1.stl",
   "bom": "sel_comb",
   "qty": 1,
   "dims": [
@@ -5846,8 +5826,8 @@
   "bodies": 1
  },
  {
-  "num": 283,
-  "file": "283_sel_comb__selector_comb_p2.stl",
+  "num": 282,
+  "file": "282_sel_comb__selector_comb_p2.stl",
   "bom": "sel_comb",
   "qty": 1,
   "dims": [
@@ -5866,8 +5846,8 @@
   "bodies": 1
  },
  {
-  "num": 284,
-  "file": "284_sel_post__selector_post_+1.stl",
+  "num": 283,
+  "file": "283_sel_post__selector_post_+1.stl",
   "bom": "sel_post",
   "qty": 1,
   "dims": [
@@ -5886,8 +5866,8 @@
   "bodies": 1
  },
  {
-  "num": 285,
-  "file": "285_sel_post__selector_post_-1.stl",
+  "num": 284,
+  "file": "284_sel_post__selector_post_-1.stl",
   "bom": "sel_post",
   "qty": 1,
   "dims": [
@@ -5906,8 +5886,8 @@
   "bodies": 1
  },
  {
-  "num": 286,
-  "file": "286_shaft_hub__pulley_and_detent_wheel.stl",
+  "num": 285,
+  "file": "285_shaft_hub__pulley_and_detent_wheel.stl",
   "bom": "shaft_hub",
   "qty": 1,
   "dims": [
@@ -5926,8 +5906,8 @@
   "bodies": 1
  },
  {
-  "num": 287,
-  "file": "287_shuttle__shuttle.stl",
+  "num": 286,
+  "file": "286_shuttle__shuttle.stl",
   "bom": "shuttle",
   "qty": 1,
   "dims": [
@@ -5946,8 +5926,8 @@
   "bodies": 1
  },
  {
-  "num": 288,
-  "file": "288_sleeve_B__memory_sleeve_B.stl",
+  "num": 287,
+  "file": "287_sleeve_B__memory_sleeve_B.stl",
   "bom": "sleeve_B",
   "qty": 1,
   "dims": [
@@ -5966,8 +5946,8 @@
   "bodies": 1
  },
  {
-  "num": 289,
-  "file": "289_sleeve_C__memory_sleeve_C.stl",
+  "num": 288,
+  "file": "288_sleeve_C__memory_sleeve_C.stl",
   "bom": "sleeve_C",
   "qty": 1,
   "dims": [
@@ -5986,8 +5966,8 @@
   "bodies": 1
  },
  {
-  "num": 290,
-  "file": "290_sleeve_R__memory_sleeve_R.stl",
+  "num": 289,
+  "file": "289_sleeve_R__memory_sleeve_R.stl",
   "bom": "sleeve_R",
   "qty": 1,
   "dims": [
@@ -6006,8 +5986,8 @@
   "bodies": 1
  },
  {
-  "num": 291,
-  "file": "291_spacebar__cap_space4.stl",
+  "num": 290,
+  "file": "290_spacebar__cap_space4.stl",
   "bom": "spacebar",
   "qty": 1,
   "dims": [
@@ -6026,8 +6006,8 @@
   "bodies": 1
  },
  {
-  "num": 292,
-  "file": "292_spacebar__cap_space6.stl",
+  "num": 291,
+  "file": "291_spacebar__cap_space6.stl",
   "bom": "spacebar",
   "qty": 1,
   "dims": [
@@ -6046,8 +6026,8 @@
   "bodies": 1
  },
  {
-  "num": 293,
-  "file": "293_stop_arm__cycle_stop_arm.stl",
+  "num": 292,
+  "file": "292_stop_arm__cycle_stop_arm.stl",
   "bom": "stop_arm",
   "qty": 1,
   "dims": [
@@ -6066,8 +6046,8 @@
   "bodies": 1
  },
  {
-  "num": 294,
-  "file": "294_stop_bc__stop_bellcrank.stl",
+  "num": 293,
+  "file": "293_stop_bc__stop_bellcrank.stl",
   "bom": "stop_bc",
   "qty": 1,
   "dims": [
@@ -6086,8 +6066,8 @@
   "bodies": 1
  },
  {
-  "num": 295,
-  "file": "295_stop_bc_br__stop_bellcrank_bracket.stl",
+  "num": 294,
+  "file": "294_stop_bc_br__stop_bellcrank_bracket.stl",
   "bom": "stop_bc_br",
   "qty": 1,
   "dims": [
@@ -6106,8 +6086,8 @@
   "bodies": 1
  },
  {
-  "num": 296,
-  "file": "296_stop_carrier__stop_carrier.stl",
+  "num": 295,
+  "file": "295_stop_carrier__stop_carrier.stl",
   "bom": "stop_carrier",
   "qty": 1,
   "dims": [
@@ -6126,8 +6106,8 @@
   "bodies": 1
  },
  {
-  "num": 297,
-  "file": "297_stop_finger__stop_finger.stl",
+  "num": 296,
+  "file": "296_stop_finger__stop_finger.stl",
   "bom": "stop_finger",
   "qty": 1,
   "dims": [
@@ -6146,8 +6126,8 @@
   "bodies": 1
  },
  {
-  "num": 298,
-  "file": "298_stop_latch__cycle_stop_latch.stl",
+  "num": 297,
+  "file": "297_stop_latch__cycle_stop_latch.stl",
   "bom": "stop_latch",
   "qty": 1,
   "dims": [
@@ -6166,8 +6146,8 @@
   "bodies": 1
  },
  {
-  "num": 299,
-  "file": "299_stop_rod_br__stop_carrier_rod_bracket.stl",
+  "num": 298,
+  "file": "298_stop_rod_br__stop_carrier_rod_bracket.stl",
   "bom": "stop_rod_br",
   "qty": 1,
   "dims": [
@@ -6186,8 +6166,8 @@
   "bodies": 1
  },
  {
-  "num": 300,
-  "file": "300_tape_clamp__tape_clamp.stl",
+  "num": 299,
+  "file": "299_tape_clamp__tape_clamp.stl",
   "bom": "tape_clamp",
   "qty": 1,
   "dims": [
@@ -6206,8 +6186,8 @@
   "bodies": 1
  },
  {
-  "num": 301,
-  "file": "301_tape_tensioner__rotate_tape_tensioner.stl",
+  "num": 300,
+  "file": "300_tape_tensioner__rotate_tape_tensioner.stl",
   "bom": "tape_tensioner",
   "qty": 1,
   "dims": [
@@ -6226,8 +6206,8 @@
   "bodies": 1
  },
  {
-  "num": 302,
-  "file": "302_tier_carriage__tier_carriage_+1.stl",
+  "num": 301,
+  "file": "301_tier_carriage__tier_carriage_+1.stl",
   "bom": "tier_carriage",
   "qty": 1,
   "dims": [
@@ -6246,8 +6226,8 @@
   "bodies": 1
  },
  {
-  "num": 303,
-  "file": "303_tier_carriage__tier_carriage_-1.stl",
+  "num": 302,
+  "file": "302_tier_carriage__tier_carriage_-1.stl",
   "bom": "tier_carriage",
   "qty": 1,
   "dims": [
@@ -6266,8 +6246,8 @@
   "bodies": 1
  },
  {
-  "num": 304,
-  "file": "304_tower__shaft_tower.stl",
+  "num": 303,
+  "file": "303_tower__shaft_tower.stl",
   "bom": "tower",
   "qty": 1,
   "dims": [
@@ -6286,8 +6266,8 @@
   "bodies": 1
  },
  {
-  "num": 305,
-  "file": "305_trip_lever__cycle_trip_lever.stl",
+  "num": 304,
+  "file": "304_trip_lever__cycle_trip_lever.stl",
   "bom": "trip_lever",
   "qty": 1,
   "dims": [
@@ -6306,8 +6286,8 @@
   "bodies": 1
  },
  {
-  "num": 306,
-  "file": "306_trip_post__cycle_trip_post.stl",
+  "num": 305,
+  "file": "305_trip_post__cycle_trip_post.stl",
   "bom": "trip_post",
   "qty": 1,
   "dims": [
@@ -6326,8 +6306,8 @@
   "bodies": 1
  },
  {
-  "num": 307,
-  "file": "307_type_block_00__type_block_0.stl",
+  "num": 306,
+  "file": "306_type_block_00__type_block_0.stl",
   "bom": "type_block_00",
   "qty": 1,
   "dims": [
@@ -6342,12 +6322,12 @@
   "names": [
    "type block 0"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
-  "num": 308,
-  "file": "308_type_block_01__type_block_1.stl",
+  "num": 307,
+  "file": "307_type_block_01__type_block_1.stl",
   "bom": "type_block_01",
   "qty": 1,
   "dims": [
@@ -6366,8 +6346,8 @@
   "bodies": 1
  },
  {
-  "num": 309,
-  "file": "309_type_block_02__type_block_2.stl",
+  "num": 308,
+  "file": "308_type_block_02__type_block_2.stl",
   "bom": "type_block_02",
   "qty": 1,
   "dims": [
@@ -6386,8 +6366,8 @@
   "bodies": 1
  },
  {
-  "num": 310,
-  "file": "310_type_block_03__type_block_3.stl",
+  "num": 309,
+  "file": "309_type_block_03__type_block_3.stl",
   "bom": "type_block_03",
   "qty": 1,
   "dims": [
@@ -6406,8 +6386,8 @@
   "bodies": 1
  },
  {
-  "num": 311,
-  "file": "311_type_block_04__type_block_4.stl",
+  "num": 310,
+  "file": "310_type_block_04__type_block_4.stl",
   "bom": "type_block_04",
   "qty": 1,
   "dims": [
@@ -6426,8 +6406,8 @@
   "bodies": 1
  },
  {
-  "num": 312,
-  "file": "312_type_block_05__type_block_5.stl",
+  "num": 311,
+  "file": "311_type_block_05__type_block_5.stl",
   "bom": "type_block_05",
   "qty": 1,
   "dims": [
@@ -6446,8 +6426,8 @@
   "bodies": 1
  },
  {
-  "num": 313,
-  "file": "313_type_block_06__type_block_6.stl",
+  "num": 312,
+  "file": "312_type_block_06__type_block_6.stl",
   "bom": "type_block_06",
   "qty": 1,
   "dims": [
@@ -6466,8 +6446,8 @@
   "bodies": 1
  },
  {
-  "num": 314,
-  "file": "314_type_block_07__type_block_7.stl",
+  "num": 313,
+  "file": "313_type_block_07__type_block_7.stl",
   "bom": "type_block_07",
   "qty": 1,
   "dims": [
@@ -6482,12 +6462,12 @@
   "names": [
    "type block 7"
   ],
-  "number_on": null,
+  "number_on": "top",
   "bodies": 1
  },
  {
-  "num": 315,
-  "file": "315_type_block_08__type_block_8.stl",
+  "num": 314,
+  "file": "314_type_block_08__type_block_8.stl",
   "bom": "type_block_08",
   "qty": 1,
   "dims": [
@@ -6502,12 +6482,12 @@
   "names": [
    "type block 8"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
-  "num": 316,
-  "file": "316_type_block_09__type_block_9.stl",
+  "num": 315,
+  "file": "315_type_block_09__type_block_9.stl",
   "bom": "type_block_09",
   "qty": 1,
   "dims": [
@@ -6522,12 +6502,12 @@
   "names": [
    "type block 9"
   ],
-  "number_on": null,
+  "number_on": "top",
   "bodies": 1
  },
  {
-  "num": 317,
-  "file": "317_type_block_10__type_block_10.stl",
+  "num": 316,
+  "file": "316_type_block_10__type_block_10.stl",
   "bom": "type_block_10",
   "qty": 1,
   "dims": [
@@ -6542,12 +6522,12 @@
   "names": [
    "type block 10"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
-  "num": 318,
-  "file": "318_uframe_arm__U-frame_arm_and_hammer_post.stl",
+  "num": 317,
+  "file": "317_uframe_arm__U-frame_arm_and_hammer_post.stl",
   "bom": "uframe_arm",
   "qty": 1,
   "dims": [
@@ -6566,8 +6546,8 @@
   "bodies": 1
  },
  {
-  "num": 319,
-  "file": "319_w_follower__W_follower.stl",
+  "num": 318,
+  "file": "318_w_follower__W_follower.stl",
   "bom": "w_follower",
   "qty": 1,
   "dims": [
@@ -6586,8 +6566,8 @@
   "bodies": 1
  },
  {
-  "num": 320,
-  "file": "320_w_latch_pawl__W_latch_pawl.stl",
+  "num": 319,
+  "file": "319_w_latch_pawl__W_latch_pawl.stl",
   "bom": "w_latch_pawl",
   "qty": 1,
   "dims": [
@@ -6606,8 +6586,8 @@
   "bodies": 1
  },
  {
-  "num": 321,
-  "file": "321_w_latch_rack__W_latch_rack.stl",
+  "num": 320,
+  "file": "320_w_latch_rack__W_latch_rack.stl",
   "bom": "w_latch_rack",
   "qty": 1,
   "dims": [
@@ -6626,8 +6606,8 @@
   "bodies": 1
  },
  {
-  "num": 322,
-  "file": "322_w_wire_bracket__W_wire_bracket.stl",
+  "num": 321,
+  "file": "321_w_wire_bracket__W_wire_bracket.stl",
   "bom": "w_wire_bracket",
   "qty": 1,
   "dims": [
@@ -6646,8 +6626,8 @@
   "bodies": 1
  },
  {
-  "num": 323,
-  "file": "323_wfol_bracket__W_follower_bracket.stl",
+  "num": 322,
+  "file": "322_wfol_bracket__W_follower_bracket.stl",
   "bom": "wfol_bracket",
   "qty": 1,
   "dims": [
@@ -6666,48 +6646,8 @@
   "bodies": 1
  },
  {
-  "num": 324,
-  "file": "324_wind_gear__winding_gear.stl",
-  "bom": "wind_gear",
-  "qty": 1,
-  "dims": [
-   83.9,
-   84.0,
-   6.0
-  ],
-  "fits": true,
-  "vol": 30583.0,
-  "mass": 38.8,
-  "first": "winding gear",
-  "names": [
-   "winding gear"
-  ],
-  "number_on": "top",
-  "bodies": 1
- },
- {
-  "num": 325,
-  "file": "325_wind_pinion__winding_pinion.stl",
-  "bom": "wind_pinion",
-  "qty": 1,
-  "dims": [
-   29.8,
-   30.0,
-   6.0
-  ],
-  "fits": true,
-  "vol": 3345.0,
-  "mass": 4.2,
-  "first": "winding pinion",
-  "names": [
-   "winding pinion"
-  ],
-  "number_on": "top",
-  "bodies": 1
- },
- {
-  "num": 326,
-  "file": "326_wlever_lift_1__lift_summing_lever_1.stl",
+  "num": 323,
+  "file": "323_wlever_lift_1__lift_summing_lever_1.stl",
   "bom": "wlever_lift_1",
   "qty": 1,
   "dims": [
@@ -6726,8 +6666,8 @@
   "bodies": 1
  },
  {
-  "num": 327,
-  "file": "327_wlever_lift_2__lift_summing_lever_2.stl",
+  "num": 324,
+  "file": "324_wlever_lift_2__lift_summing_lever_2.stl",
   "bom": "wlever_lift_2",
   "qty": 1,
   "dims": [
@@ -6746,8 +6686,8 @@
   "bodies": 1
  },
  {
-  "num": 328,
-  "file": "328_wlever_rotate_1__rotate_summing_lever_1.stl",
+  "num": 325,
+  "file": "325_wlever_rotate_1__rotate_summing_lever_1.stl",
   "bom": "wlever_rotate_1",
   "qty": 1,
   "dims": [
@@ -6766,8 +6706,8 @@
   "bodies": 1
  },
  {
-  "num": 329,
-  "file": "329_wlever_rotate_2__rotate_summing_lever_2.stl",
+  "num": 326,
+  "file": "326_wlever_rotate_2__rotate_summing_lever_2.stl",
   "bom": "wlever_rotate_2",
   "qty": 1,
   "dims": [
@@ -6786,8 +6726,8 @@
   "bodies": 1
  },
  {
-  "num": 330,
-  "file": "330_wlever_rotate_3__rotate_summing_lever_3.stl",
+  "num": 327,
+  "file": "327_wlever_rotate_3__rotate_summing_lever_3.stl",
   "bom": "wlever_rotate_3",
   "qty": 1,
   "dims": [
@@ -6806,8 +6746,8 @@
   "bodies": 1
  },
  {
-  "num": 331,
-  "file": "331_y_rod_eye__Y_rod_eye.stl",
+  "num": 328,
+  "file": "328_y_rod_eye__Y_rod_eye.stl",
   "bom": "y_rod_eye",
   "qty": 1,
   "dims": [
@@ -6826,8 +6766,8 @@
   "bodies": 1
  },
  {
-  "num": 332,
-  "file": "332_zero_m_bridge__zero_stop_M_bridge.stl",
+  "num": 329,
+  "file": "329_zero_m_bridge__zero_stop_M_bridge.stl",
   "bom": "zero_m_bridge",
   "qty": 1,
   "dims": [
@@ -6846,8 +6786,8 @@
   "bodies": 1
  },
  {
-  "num": 333,
-  "file": "333_zero_stop__zero_stop.stl",
+  "num": 330,
+  "file": "330_zero_stop__zero_stop.stl",
   "bom": "zero_stop",
   "qty": 1,
   "dims": [

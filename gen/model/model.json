@@ -1,14 +1,14 @@
 {
  "numbers": {
-  "parts": 889,
-  "unique_print": 333,
+  "parts": 890,
+  "unique_print": 330,
   "rest_interferences": 0,
   "contacts": 84,
   "contacts_failed": 0,
   "strike": 87,
   "strike_failed": 0,
-  "numbered": 188,
-  "numbered_top": 88,
+  "numbered": 185,
+  "numbered_top": 83,
   "numbered_rear": 48,
   "scen": {
    "shuttle": 0,
@@ -49,9 +49,9 @@
     374.1
    ]
   ],
-  "case_parts": 64,
+  "case_parts": 65,
   "case_inlays": 34,
-  "case_mass_g": 2401.0,
+  "case_mass_g": 2397.0,
   "case_extent": [
    [
     -265.8,
@@ -72,7 +72,7 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 4979.0,
+  "print_mass_g": 4978.0,
   "not_fit": []
  },
  "bom": [
@@ -3397,7 +3397,7 @@
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
-   "note": "заводная пружина 32×0,8 мм, около 6 м",
+   "note": "заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба 2000 МПа (ред. 0.14)",
    "qty": 1,
    "vol": 318009.8876304273,
    "names": [
@@ -3417,11 +3417,11 @@
    ]
   },
   {
-   "id": "wind_gear",
-   "kind": "print",
+   "id": "gear54_m15_steel",
+   "kind": "buy",
    "group": "drive",
-   "mat": "PETG",
-   "note": "",
+   "mat": "сталь",
+   "note": "колесо 54 зуба m 1,5, ширина 6 мм, сталь, покупное (ред. 0.14)",
    "qty": 1,
    "vol": 30583.256025609833,
    "names": [
@@ -3429,11 +3429,11 @@
    ]
   },
   {
-   "id": "wind_pinion",
-   "kind": "print",
+   "id": "pinion18_m15_steel",
+   "kind": "buy",
    "group": "drive",
-   "mat": "PETG",
-   "note": "",
+   "mat": "сталь",
+   "note": "шестерня 18 зубьев m 1,5, ширина 6 мм, сталь, покупная (ред. 0.14)",
    "qty": 1,
    "vol": 3345.285334232787,
    "names": [
@@ -3457,9 +3457,9 @@
    "kind": "print",
    "group": "drive",
    "mat": "PETG",
-   "note": "m = 1,5; ширина 8 мм",
+   "note": "m = 1,5; ширина 9,8 мм (ред. 0.14; было 8)",
    "qty": 1,
-   "vol": 89796.2269743176,
+   "vol": 110000.37804353921,
    "names": [
     "barrel gear"
    ]
@@ -3477,13 +3477,13 @@
    ]
   },
   {
-   "id": "pinion12_m15",
-   "kind": "print",
+   "id": "pinion12_m15_steel",
+   "kind": "buy",
    "group": "drive",
-   "mat": "PETG",
-   "note": "",
+   "mat": "сталь",
+   "note": "шестерня 12 зубьев m 1,5, ширина 10 мм, сталь, покупная (ред. 0.14)",
    "qty": 1,
-   "vol": 1970.298397194881,
+   "vol": 2413.615536563733,
    "names": [
     "int1 pinion"
    ]
@@ -3493,9 +3493,9 @@
    "kind": "print",
    "group": "drive",
    "mat": "PETG",
-   "note": "",
+   "note": "m = 1; ширина 8 мм (ред. 0.14; было 5)",
    "qty": 1,
-   "vol": 8938.903056544632,
+   "vol": 14302.244890471413,
    "names": [
     "int1 gear"
    ]
@@ -3513,13 +3513,13 @@
    ]
   },
   {
-   "id": "pinion12",
-   "kind": "print",
+   "id": "pinion12_m1_steel",
+   "kind": "buy",
    "group": "drive",
-   "mat": "PETG",
-   "note": "",
+   "mat": "сталь",
+   "note": "шестерня 12 зубьев m 1, ширина 8 мм, сталь, покупная (ред. 0.14)",
    "qty": 1,
-   "vol": 547.3051103113603,
+   "vol": 875.6881764981765,
    "names": [
     "int2 pinion"
    ]
@@ -4246,7 +4246,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 13,
-   "vol": 304322.8547739062,
+   "vol": 285372.21477189625,
    "names": [
     "case top tower -1",
     "case top tower +1",
@@ -4261,6 +4261,18 @@
     "case top back -1",
     "case top back 0",
     "case top back +1"
+   ]
+  },
+  {
+   "id": "device_relief",
+   "kind": "print",
+   "group": "case",
+   "mat": "PETG",
+   "note": "герб Mírë Nolmeo рельефом (ред. 0.14): вставка в гнездо деки левой башни на уступе; роспись или многоцветная печать; запасной вариант — плоская вставка с наклейкой (data/device/mire_nolmeo_plain_insert.stl)",
+   "qty": 1,
+   "vol": 28758.07146031225,
+   "names": [
+    "case device relief"
    ]
   },
   {

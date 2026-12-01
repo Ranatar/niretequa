@@ -2241,10 +2241,11 @@ async function loadModel() {
       }
     dirty = true;
   });
-  // rev. 0.12a: the owner's device is a picture on its plaque (a decal on the machine): a texture, projected from above
+  // rev. 0.14: the owner's device is a relief insert; the page paints it with the decal's picture, projected from above
+  // (the colours it is to be painted in). rev. 0.12a: a decal on a flat plaque.
   if (C.DEVICE_TEX)
     for (const m of meshes)
-      if (m.userData.n === 'case device plaque') {
+      if (m.userData.n === 'case device relief') {
         const g = m.geometry;
         g.computeBoundingBox();
         const bb = g.boundingBox, P = g.attributes.position, uv = new Float32Array(P.count * 2);

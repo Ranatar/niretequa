@@ -18,7 +18,7 @@ def inlay_owner(name, names):
     """Parts that belong to another part of the same print (spec §4.3, step A; trap 11)."""
     if name.endswith(' inlay'):
         return name[:-6] if name[:-6] in names else None
-    if name == 'case device plaque':
+    if name == 'case top tower -1 ledge':          # rev. 0.14: the ledge under the device's opening is the deck's own
         return 'case top tower -1'
     m = re.match(r'case (pillar base|pillar capital|finial) ([+-]1)$', name)
     if m:

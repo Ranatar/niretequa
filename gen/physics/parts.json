@@ -7115,7 +7115,7 @@
 "kind": "buy",
 "bom": "mainspring",
 "mat": "сталь",
-"note": "заводная пружина 32×0,8 мм, около 6 м",
+"note": "заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба 2000 МПа (ред. 0.14)",
 "mov": "fixed",
 "nv": 192
 },
@@ -7132,20 +7132,20 @@
 {
 "name": "winding gear",
 "group": "drive",
-"kind": "print",
-"bom": "wind_gear",
-"mat": "PETG",
-"note": "",
+"kind": "buy",
+"bom": "gear54_m15_steel",
+"mat": "сталь",
+"note": "колесо 54 зуба m 1,5, ширина 6 мм, сталь, покупное (ред. 0.14)",
 "mov": "fixed",
 "nv": 648
 },
 {
 "name": "winding pinion",
 "group": "drive",
-"kind": "print",
-"bom": "wind_pinion",
-"mat": "PETG",
-"note": "",
+"kind": "buy",
+"bom": "pinion18_m15_steel",
+"mat": "сталь",
+"note": "шестерня 18 зубьев m 1,5, ширина 6 мм, сталь, покупная (ред. 0.14)",
 "mov": "fixed",
 "nv": 216
 },
@@ -7165,7 +7165,7 @@
 "kind": "print",
 "bom": "gear_barrel",
 "mat": "PETG",
-"note": "m = 1,5; ширина 8 мм",
+"note": "m = 1,5; ширина 9,8 мм (ред. 0.14; было 8)",
 "mov": "train",
 "nv": 960
 },
@@ -7182,10 +7182,10 @@
 {
 "name": "int1 pinion",
 "group": "drive",
-"kind": "print",
-"bom": "pinion12_m15",
-"mat": "PETG",
-"note": "",
+"kind": "buy",
+"bom": "pinion12_m15_steel",
+"mat": "сталь",
+"note": "шестерня 12 зубьев m 1,5, ширина 10 мм, сталь, покупная (ред. 0.14)",
 "mov": "train",
 "nv": 144
 },
@@ -7195,7 +7195,7 @@
 "kind": "print",
 "bom": "gear_int1",
 "mat": "PETG",
-"note": "",
+"note": "m = 1; ширина 8 мм (ред. 0.14; было 5)",
 "mov": "train",
 "nv": 576
 },
@@ -7212,10 +7212,10 @@
 {
 "name": "int2 pinion",
 "group": "drive",
-"kind": "print",
-"bom": "pinion12",
-"mat": "PETG",
-"note": "",
+"kind": "buy",
+"bom": "pinion12_m1_steel",
+"mat": "сталь",
+"note": "шестерня 12 зубьев m 1, ширина 8 мм, сталь, покупная (ред. 0.14)",
 "mov": "train",
 "nv": 144
 },
@@ -8557,7 +8557,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 8
+"nv": 16
 },
 {
 "name": "case top tower -1 inlay",
@@ -8570,14 +8570,14 @@
 "nv": 144
 },
 {
-"name": "case device plaque",
+"name": "case top tower -1 ledge",
 "group": "case",
 "kind": "inlay",
 "bom": null,
 "mat": "",
-"note": "щит с гербом Mírë Nolmeo: часть деки левой башни; рисунок — наклейка из data/device/*.svg (112 мм) или цветная печать верхних слоёв",
+"note": "",
 "mov": "fixed",
-"nv": 8
+"nv": 18
 },
 {
 "name": "case top tower +1",
@@ -8728,6 +8728,16 @@
 "note": "",
 "mov": "fixed",
 "nv": 10
+},
+{
+"name": "case device relief",
+"group": "case",
+"kind": "print",
+"bom": "device_relief",
+"mat": "PETG",
+"note": "герб Mírë Nolmeo рельефом (ред. 0.14): вставка в гнездо деки левой башни на уступе; роспись или многоцветная печать; запасной вариант — плоская вставка с наклейкой (data/device/mire_nolmeo_plain_insert.stl)",
+"mov": "fixed",
+"nv": 70366
 },
 {
 "name": "case lip 1",
