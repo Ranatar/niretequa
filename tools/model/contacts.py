@@ -88,10 +88,31 @@ def groups():
     out.append(('read', 'щупы на зубцах', rc((142, 148)),
                 [('feeler W', 'code comb 4', 'щуп W на зубце W'), ('feeler B', 'code comb 4', 'щуп B на зубце B'),
                  ('feeler C', 'code comb 4', 'щуп C на зубце C'), ('read slide B', 'memory sleeve B', 'ползунок → ролик повторителя B'),
-                 ('read slide C', 'memory sleeve C', 'ползунок → ролик повторителя C'), ('W latch pawl', 'W latch rack', 'собачка на храповой планке W')]))
+                 ('read slide C', 'memory sleeve C', 'ползунок → ролик повторителя C'), ('W latch pawl', 'W latch rack', 'собачка на храповой планке W'),
+                 ('feeler H', 'code comb 4', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
     out.append(('read', 'щупы втянуты', [('покой', PT.State())],
                 [('reading retract bar', 'feeler W', 'тяга отвода на лапке W'), ('reading retract bar', 'feeler B', '—'),
                  ('reading retract bar', 'feeler C', '—'), ('read slide B', 'memory sleeve B', 'ползунок в покое под роликом')]))
+    # rev. 0.15: the height of the tehta (heightblock.py): reading H over silme, the bar key, an above mark at H = 4 and 10,
+    # a mark below (the zero stop), the rest
+    import data as D, reader as RD, typeblocks as TB, heightblock as HB
+    TB.heights()
+    L = D.shuttle_layout()
+    sm, sr = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] == 0xE024)      # silme
+    out.append(('height', 'чтение H (silme)', [(f'{a}°', SC.cycle_state(float(a), sm, sr)) for a in (142, 148)],
+                [(f'feeler H', f'code comb {sm}', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
+    k310 = K['k310']
+    bar = PT.State(pressed={k310['n']: 1.0}, frames={b: v for b, v in SC.key_frames(k310, 0).items()}, slide_u=P.MARK_REF_U)
+    out.append(('height', 'клавиша черты', [('нажата', bar)],
+                [('grub k310 T0', 'bar pad', 'винт пластины на планке черты'), ('H slide T', 'H k_bar screw', 'ползунок T на винте k_bar'),
+                 ('H slide T', 'H sleeve', 'ползунок T → ролик повторителя T')]))
+    ab = [(f'H = {k}', PT.State(frames={'O': 16.0}, mem={'H': float(k), 'B': 4.0}, slide_u=P.MARK_REF_U + 4)) for k in (0, 4, 10)]
+    out.append(('height', 'надстрочный знак', ab, [('H finger', 'H sleeve', 'палец сдвига на ступени k'), ('shift rocker', 'shift drum', 'обойма качалки на диске')]))
+    out.append(('height', 'подстрочный знак', [('H = 10, N', PT.State(frames={'O': 16.0, 'N': 16.0}, mem={'H': 10.0, 'C': 4.0}, slide_u=P.MARK_REF_U + 4))],
+                [('H finger', 'H bracket', 'палец на нулевом упоре')]))
+    out.append(('height', 'покой', [('покой', PT.State())],
+                [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'), ('H slide T', 'H sleeve', 'ползунок под роликом T'),
+                 ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса')]))
     T = 5.053 * math.radians(6.0); car0 = P.CAR_X_START - 60 * T
     back = lambda d: car0 + 5.053 * math.radians(d)
     es = [('покой', PT.State(car=car0)), ('W = 6, U введён', PT.State(car=car0, frames={'W': 6.0}, u_in=True)),

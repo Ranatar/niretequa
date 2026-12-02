@@ -9,6 +9,7 @@ import parts as PT
 import data as D
 import geo
 import links as LK
+import typeblocks as TB, heightblock as HB, heights as HT
 
 st = PT.State()
 ps = PT.build(st)
@@ -116,6 +117,29 @@ def motion(p):
         if s_ == 'read':
             return dict(t='locklever', s=s_, a='z', p=[L, g['y'] + 1.0 - PT.LOCK_LEVER_R], ang=PT.lock_phi(g['travel']))
         return dict(t='locklever', s=s_, a='y', p=[L, g['z'] - 1.0 - PT.LOCK_LEVER_R], ang=-PT.lock_phi(g['travel']))
+    # rev. 0.15: the H block (heightblock.py), the bar pad, the rocker on the feed roller
+    if m == 'followH':
+        return dict(t='hsect', p=[HB.Y_H, HB.Z_H])
+    if m in ('hslideH', 'hslideT'):
+        return dict(t='hslide', s=m[-1])
+    if m == 'hpawl':
+        return dict(t='hpawl', p=list(HB.PAX))
+    if m in ('hcar', 'hfin'):
+        return dict(t=m)
+    if m == 'hcarS':
+        y1 = HB.ROD_Y[1] + 9.0
+        return dict(t='hcarS', y1=y1, L=y1 - (HB.CAR_Y[1] - 1.0))
+    if m == 'roller':
+        return dict(t='roller', p=[P.ROLLER[0], P.ROLLER[1]])
+    if n == 'paper':                                # the sheet let down by the rocker (hidden: the printed sheet replaces it)
+        return dict(t='paper')
+    if m == 'rockS':                                # the rocker's spring on the shift wire, between the arm and the cable end
+        ry, rz = P.ROLLER[0], P.ROLLER[1]
+        return dict(t='rockS', y0=ry + 2.0, y1=ry + 2.0 + HB.L_ROCK * math.sin(math.radians(25.0)) + 1.0, L=HB.L_ROCK)
+    if m == 'barpad':
+        return dict(t='barpad')
+    if m == 'barpadS':
+        return dict(t='barpadS', z1=P.BAIL_Z - 5.0)
     if m.startswith('kspring'):                     # rev. 0.14b: a key's return spring, compressed by its lever
         kn = int(m[7:]); k = keys[kn]
         z0 = PT.KRS_BAR_Z[1]
@@ -278,11 +302,11 @@ def item_json(k):
     it = D.ITEMS[k]
     d = dict(kind=it['kind'], label=it.get('label', ''), glyph=it['glyph'], ax=it['ax'], w=it.get('w', 0))
     if it['kind'] in D.ADV:
-        d.update(a=it['a'], b=it['b'], c=it['c'])
+        d.update(a=it['a'], b=it['b'], c=it['c'], h=it.get('h', 0))
         if it['kind'] == 'C':
             d.update(mark=it['mark'], max=D.MARK_AX[it['mark']])
     else:
-        d.update(below=bool(it.get('below')))
+        d.update(below=bool(it.get('below')), dy=round(TB.mark_dy(k), 3), bar=TB.is_bar(k))
     return d
 
 
@@ -319,6 +343,10 @@ C = dict(U=P.U, EM=P.EM, AXIS_Y=P.AXIS_Y, STEP_DEG=P.STEP_DEG, NPOS=P.NPOS, NROW
          GOV=(PT.ZG['gov'] / PT.ZG['govpin']), YD=PT.CYC[0] + (PT.ZG['gov'] + PT.ZG['govpin']) / 2,
          # rev. 0.9.2: what each block carries in each row: the page prints what is under the hammer, not the key's item
          LAYOUT=[[item_json(k) for k in row] for row in D.shuttle_layout()])
+TB.heights()
+# rev. 0.15: the height of the tehta -- sector H, the carrier, the finger, the rocker, the sheet (mirror of heightblock.py)
+C.update(HB=dict(KBAR=D.K_BAR, S0=HB.S0, DS=HB.DS, NGATE=HB.N_GATE, OARM2=HB.O_ARM2, HU=HT.HU, HMAX=HT.H_MAX, ROLL_R=P.ROLLER[2],
+                 PAWL_UP=6.0, TOVER=HB.T_OVER))
 def _esc2():
     """rev. 0.9c: numbers the page needs to move the escapement (machine frame; the design frame is mirrored)."""
     import escape as E, numpy as np

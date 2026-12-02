@@ -35,7 +35,7 @@ MARK_REF_U = 8
 TOP_CP = (0xE040, 0xE044, 0xE046, 0xE04A, 0xE04C)
 BOT_CP = (0xE045, 0xE043)
 # mark key -> codepoint (gen_shuttle.MARK_CP); the variant names are Alcarin's, used when the font has them
-MARK_CP = {'a': 0xE040, 'e': 0xE046, 'i': 0xE044, 'o': 0xE04A, 'u': 0xE04C, 'tilde': 0xE052, 'nas': 0xE050,
+MARK_CP = {'a': 0xE040, 'e': 0xE046, 'i': 0xE044, 'o': 0xE04A, 'u': 0xE04C, 'tilde': 0xE052, 'ddota': 0xE042, 'nas': 0xE050,
            'nasW': 0xE050, 'dotb': 0xE045, 'ddotb': 0xE043, 'dbl': 0xE051, 'dblW': 0xE051, 'dblL': 0xE051, 'ddotbL': 0xE043, 'lsd': 0xE07D}
 
 
@@ -178,7 +178,8 @@ DS_NP = {0xE070 + i: chr(0xF0 + i) for i in range(12)}            # numerals 0..
 DS_NP.update({0xE060: '=', 0xE061: '-', 0xE065: 'Á', 0xE066: 'À', 0xE067: 'Œ', 0xE06A: '«', 0xE06B: '»'})
 DS_V = {'a': '#EDC', 'e': '$RFV', 'i': '%TGB', 'o': '^YHN', 'u': '&UJM'}     # widths: wide, normal, narrow, narrowest
 DS_BELOW = 'ÈÉÊË'                               # dot below, four widths
-DS_MARK = {'a': 'E', 'e': 'R', 'i': 'T', 'o': 'Y', 'u': 'U', 'tilde': 'p', 'nas': '[', 'nasW': '{', 'dotb': 'É',
+DS_MARK = {'a': 'E', 'e': 'R', 'i': 'T', 'o': 'Y', 'u': 'U', 'tilde': 'p', 'ddota': 'Õ',      # rev. 0.15: Õ = two dots above, normal width (Ô Õ Ö ×)
+           'nas': '[', 'nasW': '{', 'dotb': 'É',
            'ddotb': 'Í', 'dbl': "'", 'dblW': '"', 'dblL': "'", 'ddotbL': 'Í'}           # the dead marks: the normal width
 
 
@@ -243,7 +244,7 @@ def raw_ds(path, f):
         if g is None:
             M.append(dict(key=key, kind=kind, role=role, missing=True)); continue
         bb = _bounds(gs, g)
-        ax = off_top[1] if key in DS_V else (off_bot[1] if key in ('dotb', 'ddotb') and off_bot[1] is not None else (bb[0] + bb[2]) / 2)
+        ax = off_top[1] if (key in DS_V or key == 'ddota') else (off_bot[1] if key in ('dotb', 'ddotb') and off_bot[1] is not None else (bb[0] + bb[2]) / 2)
         M.append(dict(key=key, glyph=g, kind=kind, role=role, bbox=bb, anchor=(ax, 0.0), length=bb[2] - bb[0], variant=False))
     # ara + vowel: the vowel in the width that fits ara
     ara = next((t for t in T if t['cp'] == 0xE02C and not t.get('missing')), None)

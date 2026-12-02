@@ -34,6 +34,21 @@ def reference():
         st = SC.cycle_state(float(a), 5, 0, lock_read=1.0, lock_hammer=1.0, frames={'W': 2.0, 'R': 16.0})
         add(f'idle space {a}', st, dict(pos=st.pos, row=st.row, detent=st.detent, rib=PT.ribbon_lift(st), hammer=st.hammer,
             cock=st.cock, lock=st.lock, phi=a, bits=list(st.bits), frames=dict(st.frames), lockRead=1, lockHammer=1, uIn=bool(st.u_in)))
+    # rev. 0.15: the H block -- a mark above at H = 4 and 10 (the sheet let down), below (the zero stop), the bar key, the
+    # reading of H, the reset
+    import heightblock as HB
+    for kh in (4, 10):
+        st = PT.State(frames={'O': 16.0}, mem={'H': float(kh), 'B': 4.0}, slide_u=P.MARK_REF_U + 4)
+        add(f'above H={kh}', st, dict(frames={'O': 16.0}, mem={'b': 4, 'c': 0, 'w': 0, 'h': kh}, slide=P.MARK_REF_U + 4))
+    st = PT.State(frames={'O': 16.0, 'N': 16.0}, mem={'H': 10.0, 'C': 4.0}, slide_u=P.MARK_REF_U + 4)
+    add('below H=10', st, dict(frames={'O': 16.0, 'N': 16.0}, mem={'b': 0, 'c': 4, 'w': 0, 'h': 10}, slide=P.MARK_REF_U + 4))
+    tb = P.TP - HB.t_gap()
+    st = PT.State(frames={'O': 16.0, 'T': tb}, slide_u=P.MARK_REF_U)
+    add('bar key', st, dict(frames={'O': 16.0, 'T': tb}, slide=P.MARK_REF_U))
+    st = PT.State(frames={'H': 7.0}, mem={'H': 7.0})
+    add('read H=7', st, dict(frames={'H': 7.0}, mem={'b': 0, 'c': 0, 'w': 0, 'h': 7}))
+    st = PT.State(mem={'H': 10.0, 'reset': 1.0})
+    add('reset', st, dict(mem={'b': 0, 'c': 0, 'w': 0, 'h': 10}, hReset=1))
     st = PT.State(pos=3.0, row=2.0, slide_u=10.0)
     add('shuttle 3/2, unit back 10u', st, dict(pos=3.0, row=2.0, slide=10.0))
     st = PT.State(car=P.CAR_X_START - 100.0)
@@ -44,10 +59,12 @@ def reference():
 JS = '''(s) => {
   const T = window.__tpm, st = T.st;
   Object.assign(st, {pos: 5, row: -1, detent: 0, rib: 0, hammer: 0, cock: 0, lock: 0, phi: 0, slide: 0, tier: 0,
-                    feel: {W: 0, B: 0, C: 0}, mem: {b: 0, c: 0, w: 0}, lockRead: 0, lockHammer: 0, uIn: false});
+                    feel: {W: 0, B: 0, C: 0, H: 0}, mem: {b: 0, c: 0, w: 0, h: 0}, lockRead: 0, lockHammer: 0, uIn: false, hReset: 0});
   st.car = T.C0; st.f = {}; st.bits = {}; for (const b of Object.keys(st.frames)) st.frames[b] = 0;
   for (const [k, v] of Object.entries(s)) {
-    if (k === 'bits') for (const b of v) st.bits[b] = 1; else st[k] = v;
+    if (k === 'bits') for (const b of v) st.bits[b] = 1;
+    else if (k === 'frames') Object.assign(st.frames, v);
+    else st[k] = v;
   }
   T.apply(); T.scene.updateMatrixWorld(true);
   const out = {};

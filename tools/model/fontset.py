@@ -28,6 +28,7 @@ os.makedirs(os.path.join(out, 'stl'), exist_ok=True)
 Q = 0.02
 
 # ---------------------------------------------------------------- codes of the cells and the machine's limits
+H_, K_BAR, MDY, HREP = TB.heights()          # rev. 0.15: the tehta's height of every letter and k_bar of the set
 L = D.shuttle_layout()
 cells, bad = [], []
 for r in range(P.NROWS):
@@ -38,8 +39,8 @@ for r in range(P.NROWS):
         it = D.ITEMS[k]
         c = dict(row=r + 1, pos=m, key=str(k), label=it['label'], kind=it['kind'], missing=bool(it.get('missing')))
         if it['kind'] in D.ADV:
-            c.update(w=it['w'], b=it['b'], c=it['c'])
-            ok = 4 <= it['w'] <= 16 and 0 <= it['b'] <= 8 and 0 <= it['c'] <= 9
+            c.update(w=it['w'], b=it['b'], c=it['c'], h=it.get('h', 0))
+            ok = 4 <= it['w'] <= 16 and 0 <= it['b'] <= 8 and 0 <= it['c'] <= 9 and 0 <= it.get('h', 0) <= 10
             if not ok:
                 bad.append(c)
         cells.append(c)
@@ -82,7 +83,10 @@ rep = dict(id=fid, name=D.FONTSET['name'], author=D.FONTSET['author'], lic=D.FON
            combs=dict(mass_g=round(float(mass), 1), I_kgmm2=round(float(inertia), 1)), blocks=dict(mass_g=round(float(mb), 1), I_kgmm2=round(float(ib), 1)),
            ranges=dict(w=[min(c['w'] for c in cells if 'w' in c), max(c['w'] for c in cells if 'w' in c)],
                        b=[min(c['b'] for c in cells if 'b' in c), max(c['b'] for c in cells if 'b' in c)],
-                       c=[min(c['c'] for c in cells if 'c' in c), max(c['c'] for c in cells if 'c' in c)]))
+                       c=[min(c['c'] for c in cells if 'c' in c), max(c['c'] for c in cells if 'c' in c)],
+                       h=[min(c['h'] for c in cells if 'h' in c), max(c['h'] for c in cells if 'h' in c)]),
+           height=dict(k_bar=K_BAR, k_bar_font=HREP['k_bar_font'], k_bar_clear=HREP['k_bar_clear'], anchored=HREP['anchored'],
+                       raised={v['label']: v['h'] for v in HREP['letters'].values() if v['h'] > 0}, notes=HREP['notes'], dy=MDY))
 rep['ok'] = not bad and not rep['window'] and n_bad_read == 0 and n_bad_strike == 0
 json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, indent=1)
 
@@ -125,11 +129,11 @@ def item_json(k):
     if it.get('missing'):
         d['missing'] = True
     if it['kind'] in D.ADV:
-        d.update(a=it['a'], b=it['b'], c=it['c'])
+        d.update(a=it['a'], b=it['b'], c=it['c'], h=it.get('h', 0))
         if it['kind'] == 'C':
             d.update(mark=it.get('mark'), max=D.MARK_AX.get(it.get('mark'), 0.0))
     else:
-        d.update(below=bool(it.get('below')))
+        d.update(below=bool(it.get('below')), dy=round(TB.mark_dy(k), 3), bar=TB.is_bar(k))
     return d
 
 
@@ -153,7 +157,7 @@ web = dict(id=fid, name=D.FONTSET['name'], author=D.FONTSET['author'], Q=Q, part
            info=dict(scale=(D.PROFILE or {}).get('scale', 1.0), missing=(D.PROFILE or {}).get('missing', []),
                      pad=len((D.PROFILE or {}).get('pad', [])), shift=len((D.PROFILE or {}).get('shift', [])),
                      shrunk=(D.PROFILE or {}).get('shrunk', []) if D.PROFILE else [], ok=rep['ok'],
-                     read=f"{len(aud) - n_bad_read}/{len(aud)}", strike=f"{len(sres) - n_bad_strike}/{len(sres)}", ranges=rep['ranges']))
+                     k_bar=K_BAR, read=f"{len(aud) - n_bad_read}/{len(aud)}", strike=f"{len(sres) - n_bad_strike}/{len(sres)}", ranges=rep['ranges']))
 if D.PROFILE:
     web['info']['shrunk'] = [x[0] for x in D.CODES.get('shrunk', [])]
 json.dump(web, open(os.path.join(out, 'web.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

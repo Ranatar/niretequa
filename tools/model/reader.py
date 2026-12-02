@@ -19,7 +19,7 @@ from geo import box, cyl, zcyl, rotz, union
 # ---------------------------------------------------------------------------------------------- geometry
 Z_READ = P.BLOCK_TOP - (P.HOME_ROW + 0.5) * P.RH      # centre of the printed row at the line (= ZP - 0.04)
 CH = P.READ_CH
-FEELER = (1.6, 2.0)            # steel strip, width (x) and height (z)
+FEELER = (1.6, 1.6)            # steel strip, width (x) and height (z); rev. 0.15: 1.6 high (was 2.0), four in the head
 FEELER_L = 22.0
 HEAD_Y = (13.0, 34.5)          # head block, radii along the strike ray (inside the tab tips at 36.5)
 HEAD_X = 3.4
@@ -32,13 +32,15 @@ POST_Y = (STEM_XY[1] - 3.5, STEM_XY[1] + 3.5)
 
 
 def code_v(item):
-    """(vW, vB, vC) of an advancing item, or None for dead marks and empty cells."""
+    """(vW, vB, vC, vH) of an advancing item, or None for dead marks and empty cells. rev. 0.15: vH -- the steps by which
+    the sheet goes down for a tehta over this letter (heights.py)."""
     if item is None:
         return None
     it = D.ITEMS[item]
     if it['kind'] not in D.ADV:
         return None
-    return (it['w'] - P.W_OFFSET, it['b'], it['c'])
+    TB.heights()
+    return (it['w'] - P.W_OFFSET, it['b'], it['c'], it.get('h', 0))
 
 
 def face_r(v):
@@ -174,13 +176,13 @@ def reader_parts(st, Part, COL):
     TU = lambda m: m.translate((dx, 0, 0))
     for m in range(P.NPOS):
         parts.append(Part(f'code comb {m}', 'shuttle', 'print', TS(_cached(f'comb{m}', lambda m=m: comb_home(m))), (200, 120, 160),
-                          f'code_comb_{m:02d}', 'PETG', note='кодовая гребёнка позиции: 8 клеток по три зубца W, B, C; печатается на ребре',
+                          f'code_comb_{m:02d}', 'PETG', note='кодовая гребёнка позиции: 8 клеток по четыре зубца W, B, C, H; печатается на ребре',
                           mov='shuttle', printable=lambda m=m: comb_print_bed(m)))
         for k in PIN_ROWS:
             parts.append(Part(f'comb pin {m} {k}', 'shuttle', 'buy', TS(_cached(f'cpin{m}{k}', lambda m=m, k=k: pin_home(m, k))), COL['steel'],
                               'pin2x5', 'сталь', 'штифт 2×5 мм (гребёнка на кольце)', mov='shuttle'))
     parts.append(Part('reading head', 'reader', 'print', TU(_cached('head', head_mesh)), (120, 140, 190), 'read_head', 'PETG',
-                      note='головка чтения: три паза щупов, пружины, тяга отвода', mov='uframe'))
+                      note='головка чтения: четыре паза щупов, пружины, тяга отвода', mov='uframe'))
     t = travels(st)
     for ch in CH:
         parts.append(Part(f'feeler {ch}', 'reader', 'buy', TU(feeler_mesh(ch, t[ch])), COL['steel'], 'feeler_strip', 'сталь',

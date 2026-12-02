@@ -7,6 +7,7 @@ Statuses: 'described' -- the document says how it is held (or says that the fast
 import re
 
 R14 = 'main.tex §«Физические проверки», «Крепёж» (ред. 0.14)'
+R15 = 'main.tex §«Высота техты» (ред. 0.15)'
 FRAME_NOTE = ('main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, '
               'но не назван и не построен')
 
@@ -84,6 +85,9 @@ def rule(pa, pb):
                         note='каретки MGN12H на винтах М3 (по 4) — в модели нет')
         return dict(type='rigid', fastener='screw M3', status='described', doc=R14,
                     note='деталь на плите узла: винты М3 в резьбу плиты Д16Т (ред. 0.14)')
+    # --- rev. 0.15: the eyelet of the N wire on the N lever's top bar
+    if both == {'N wire eyelet', 'stop selector lever'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R15, note='ушко троса N на верхней планке рычага N, винт М2 (ред. 0.15)')
     # --- rev. 0.14 (edge audit): parts that met by one edge now lie on a face and are screwed
     if both == {'W latch rack', 'escapement rod Y'}:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R14,

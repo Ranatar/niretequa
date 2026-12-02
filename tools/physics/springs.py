@@ -81,6 +81,18 @@ def build():
                       source='links.json sectors.ratchet.pawl_spring_N; note детали', status='described'))
         out.append(sp(f'sector return spring {m}', f'memory sleeve {m}', 'sector axis', 'torsion', source='main.tex рис. «Сектор памяти»: «пружина возвращает сектор в ноль»',
                       status='missing', note='числа нет нигде'))
+    # rev. 0.15: the H block (heightblock.py)
+    out.append(sp('memory pawl spring H', 'H pawl', 'H bracket', 'flat/torsion', preload=LJ['sectors']['ratchet']['pawl_spring_N'],
+                  source='как у B и C (heightblock.py)', status='described'))
+    out.append(sp('sector return spring H', 'H sleeve', 'H axle', 'torsion', preload=0.15, source='heightblock.py: «пружина к нулю 0,15 Н·мм»',
+                  status='described', note='меньше нагрузки щупа H (0,3 Н) на ролике 16 мм'))
+    out.append(sp('H carrier spring', 'H carrier', 'H bracket', 'extension', preload=0.5, source='heightblock.py: возврат каретки сдвига', status='described'))
+    out.append(sp('bar pad spring', 'bar pad', 'base plate', 'compression', preload=0.2,
+                  source='heightblock.py: возврат планки черты на направляющей', status='described'))
+    out.append(sp('shift rocker spring', 'shift rocker', 'shift cable end', 'compression', preload=0.3, source='heightblock.py: возврат качалки', status='described'))
+    out.append(sp('shift rocker clamp', 'shift rocker', 'shift drum', 'disc (трение)', preload=3.0,
+                  source='heightblock.py: обойма прижата к диску; момент проскальзывания больше сопротивления валика и меньше руки на ручке',
+                  status='described', note='подбор по стенду: валик поворачивается рукой с усилием около 2 Н на ручке'))
     out.append(sp('escapement dog spring', 'escapement dog', 'escapement bracket', 'compression', preload=0.3,
                   source='note детали escapement dog (0,3 Н)', status='described'))
     out.append(sp('back pawl spring', 'back pawl', 'back lever B', 'torsion/flat', preload=0.2, source='note детали back pawl (0,2 Н)', status='described'))

@@ -28,7 +28,7 @@ scen = scenarios.run(verbose=False)
 nstates = {'shuttle': 11 * 21, 'slide': 3 * 3 * 5, 'carriage': 18, 'keys': 2 * 2 * len(PT.key_list()), 'cycle': 36 * 4, 'marks': (9 + 10) * 3 * 2,
            'escape': len(scenarios.escape_states()),
            'read': 2 * sum(1 for m in range(P.NPOS) for r in range(P.NROWS) if __import__('reader').cell_code(m, r) is not None),
-           'idle': 36 * 3}
+           'idle': 36 * 3, 'height': 3 * 3 + 2 * 3 + 1 + 5}
 # rev. 0.9c: contact audit of the driving pairs
 cont = contacts.run()
 json.dump(cont, open(os.path.join(gen, 'contacts.json'), 'w'), ensure_ascii=False, indent=1)
@@ -41,6 +41,14 @@ strike.tex(strk, os.path.join(gen, 'tab_strike.tex'))
 print('strike', len(strk), 'failed', sum(1 for r in strk if not r['ok']))
 os.makedirs(os.path.join(out, 'renders'), exist_ok=True)
 strike.figure(os.path.join(out, 'renders', 'strike.png'))
+# rev. 0.15: the height of the tehta -- values of the font, the audit of the H block, the comparison figure
+import heightreport as HR
+_hrows, _hbars, _hk, _hrep = HR.table()
+_haud = __import__('heightblock').audit()
+json.dump(dict(letters=_hrows, bars=_hbars, k_bar=_hk, report=_hrep, audit=_haud), open(os.path.join(gen, 'height.json'), 'w'),
+          ensure_ascii=False, indent=1)
+print('height', HR.tex(_hrows, _hbars, _hk, _haud, _hrep, gen))
+HR.figure(os.path.join(out, 'renders', 'height_compare.png'))
 print('rest interferences', len(rest_int), {k: len(v) for k, v in scen.items()}, round(time.time() - t0))
 
 # ------------------------------------------------------------------ BOM
@@ -211,6 +219,18 @@ save(img, 'stops', crop=True)
 img, _ = render.render(objs([p for p in pm if p.name.startswith(('O ', 'W follower axis', 'bail O', 'lock bail guide -1', 'U-frame base'))],
                             clip=geo.box(-160, -100, -345, -150, 10, 112)), ((-560, -560, 300), (-125, -250, 60)), W=2000, H=1500)
 save(img, 'olink', crop=True)
+# rev. 0.15: the H block -- sector H by a letter of height 10 under a tehta (bracket hidden), and the shift rocker
+st_h = PT.State(slide_u=P.MARK_REF_U + 4, frames={'O': 16.0}, mem={'H': 10.0, 'B': 4.0})
+ph = PT.build(st_h)
+_loc = [p for p in ph if p.group == 'height' and p.name != 'H bracket' and p.mesh.bounding_box()[0] > -230 and p.mesh.bounding_box()[3] < -170]
+img, _ = render.render(objs(_loc), ((300, -100, 500), (-205, -300, 95)), W=2000, H=1600)
+save(img, 'hblock', crop=True)
+_rb = next(p for p in ph if p.name == 'shift rocker').mesh.bounding_box()
+_c = tuple((_rb[k] + _rb[k + 3]) / 2 for k in range(3))
+img, _ = render.render(objs([p for p in ph if p.name.startswith(('shift', 'feed roller'))],
+                            clip=geo.box(_c[0] - 15, _c[0] + 25, _c[1] - 45, _c[1] + 45, _c[2] - 45, _c[2] + 45)),
+                       ((_c[0] + 500, _c[1] - 300, _c[2] + 150), _c), W=1800, H=1500)
+save(img, 'hrocker', crop=True)
 # rev. 0.9c: the escapement, at rest and at back-a-letter (w = 8)
 import escape as ESCM
 _T = 5.053 * math.radians(6.0); _c0 = P.CAR_X_START - 60 * _T

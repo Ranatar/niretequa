@@ -399,6 +399,11 @@ def bar_y(zone, k, tier=0):
     return zone[0] + 4 + P.BAIL_PITCH * k + P.TIER_SHIFT * tier
 
 
+def bail_slot(bail):
+    """rev. 0.15: slot of a lug on the bail bars; 'T' (the bar pad) takes the free slot of the old frame B."""
+    return P.BAIL_ORDER.index('B' if bail == 'T' else bail)
+
+
 def plate_lugs(k):
     """[(bail name, tier, gap mm)] for the code plate of key k."""
     if k['kind'] == 'space':
@@ -419,6 +424,11 @@ def plate_lugs(k):
             out.append(('O', tier, 0.0))
             if it.get('below'):
                 out.append(('N', tier, 0.0))
+            if item in ('mark:nas', 'mark:nasW'):
+                # rev. 0.15: the bar pad at the free slot of the old frame B (heightblock.py); the grub reaches the pad for
+                # the last k_bar mm of the key's travel (+ T_OVER, taken by the wire), so slide T just meets its screw
+                import heightblock as HB_
+                out.append(('T', tier, HB_.t_gap()))
     return out
 
 
@@ -450,7 +460,7 @@ def plate_mesh(k):
     m = m + box(x - t, x + t, ys0, ys1, P.LEVER_Z0 - 3.0, P.LEVER_Z0)
     holes = [zcyl(x, ya, P.LEVER_Z0 - 4, P.LEVER_Z0 + 1, 0.8, 10)]
     for bail, tier, gap in plate_lugs(k):
-        yb = bar_y(zone, P.BAIL_ORDER.index(bail), tier)
+        yb = bar_y(zone, bail_slot(bail), tier)
         holes.append(zcyl(x, yb, P.BOSS_Z[0] - 1, P.BOSS_Z[1] + 1, 1.25, 12))
     return m - union(holes)
 
@@ -467,7 +477,7 @@ def plates(st):
                           'code_plate', 'PETG', mov=f"key{k['n']}", printable=lambda k=k: lay_flat_x(plate_mesh(k))))
         for bail, tier, gap in lugs:
             L, prot = grub_length(gap)
-            yb = bar_y(zone, P.BAIL_ORDER.index(bail), tier)
+            yb = bar_y(zone, bail_slot(bail), tier)
             ztip = P.BAIL_Z + gap
             g = zcyl(k['lx'], yb, ztip, ztip + L, 1.5, 12).translate((0, 0, dz))
             parts.append(Part(f"grub {k['id']} {bail}{tier}", 'plates', 'buy', g, COL['grub'], f'grubM3x{L}',
@@ -1813,7 +1823,7 @@ def carriage(st):
         parts.append(Part(f'paper guide cheek {sx:+d}', 'carriage', 'print', ch, COL['carriage'], 'guide_cheek', 'PETG',
                           note='щёчка направляющей бумаги на торцевой стенке, винт М3 (ред. 0.14)', mov='carriage'))
     ry, rz, rr = P.ROLLER
-    parts.append(Part('feed roller', 'carriage', 'buy', cyl((xc - P.CAR_HALF + 3, ry, rz), (xc + P.CAR_HALF - 3, ry, rz), rr, 32),
+    parts.append(Part('feed roller', 'carriage', 'buy', cyl((xc - 110.0, ry, rz), (xc + P.CAR_HALF - 3, ry, rz), rr, 32),   # rev. 0.15: rubber from -110 (the shift drum and rocker left of it)
                       (60, 60, 60), 'roller14', 'сталь+резина', 'вал 6 мм с резиновой трубкой 14 мм', mov='carriage'))
     # rev. 0.14 (edge audit): the pinch rollers had no axle -- the registry screwed them to the feed roller, which they
     # touch by a line. Now: a bail as on office typewriters -- a 2 mm steel shaft across the carriage through both
@@ -1853,7 +1863,9 @@ def carriage(st):
     pap = box(xc - 108, xc + 108, 0.0, 0.1, 150, rz)
     pap = pap + box(xc - 108, xc + 108, ry - 0.05, ry + 0.05, rz + rr, rz + rr + 0.1)
     rest = rotx(box(xc - 108, xc + 108, ry, ry + 90, rz + rr, rz + rr + 0.1), 25, ry, rz + rr)
-    parts.append(Part('paper', 'paper', 'ref', pap + rest, COL['paper'], None, mov='carriage'))
+    import heightblock as HB
+    sh = HB.sheet_shift(st)                      # rev. 0.15: let down by the rocker for a tehta over a tall letter or a bar
+    parts.append(Part('paper', 'paper', 'ref', (pap + rest).translate((0, 0, -sh)), COL['paper'], None, mov='carriage'))
     parts.append(Part('paper rest', 'carriage', 'print', rotx(box(xc - 100, xc + 100, ry + 6, ry + 80, rz + rr - 2.5, rz + rr - 0.5), 25, ry, rz + rr),
                       COL['carriage'], 'paper_rest', 'PETG', mov='carriage', printable=lambda: box(0, 200, 0, 74, 0, 2)))
     for sx, (u0, u1) in ((-1, (xc - P.CAR_HALF + 3, xc - 100)), (1, (xc + 100, xc + P.CAR_HALF - 3))):   # rev. 0.14
@@ -2542,7 +2554,7 @@ def lock_phi(push):
 def build(st):
     out = []
     for fn in (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle, reading, carriage,
-               escapement, carriage_release, ribbon, drive):
+               escapement, carriage_release, ribbon, drive, height):
         out += fn(st)
     import supports as SUP
     out += SUP.parts(st, Part, COL)                 # rev. 0.14: base plate, comb bridge, E-clips (physics checks)
@@ -2550,6 +2562,13 @@ def build(st):
         import case as CASE
         out += CASE.parts()
     return press_all(drive_motion(out, st), st)
+
+
+def height(st):
+    """rev. 0.15: the height of the tehta -- the H block, the bar pad, the rocker on the feed roller, the wires' ends
+    (heightblock.py)."""
+    import heightblock as HB
+    return HB.h_block(st, Part, COL) + HB.bar_pad(st, Part, COL) + HB.rocker_parts(st, Part, COL) + HB.wire_ends(st, Part, COL)
 
 
 # rev. 0.14: the drive turns in the model as on the page (webexport.TRAIN): the cycle shaft with its gears, the governor
@@ -2696,6 +2715,10 @@ def o_link(st):
     tube = cyl((-128, ys, zs), (-113, ys, zs), 3.0, 24) - cyl((-129, ys, zs), (-112, ys, zs), 2.05, 16)
     m = tube + follower_mesh(-LK.LANES['O'], ys, zs) + box(x - 1.5, x + 1.5, ys - 1.5, ys + 1.5, zs - LK.O_ARM - 2, zs) + \
         cyl((x - 1.5, ys, zs - LK.O_ARM), (x + 1.5, ys, zs - LK.O_ARM), 1.2, 12)
+    # rev. 0.15: second arm, 13 mm up, at the tube's right end: pulls the O wire of the H block (heightblock.py)
+    import heightblock as HB
+    xa = -114.5
+    m = m + box(xa - 1.5, xa + 1.5, ys - 1.5, ys + 1.5, zs, zs + HB.O_ARM2) + cyl((xa - 1.5, ys, zs + HB.O_ARM2), (xa + 1.5, ys, zs + HB.O_ARM2), 1.2, 12)
     parts.append(Part('O follower', 'sectors', 'print', rotx(m, dO, ys, zs), COL['sector'], 'o_follower', 'PETG',
                       note='повторитель O: ролик на балке O, плечо 12 мм вниз к тяге A', mov='followO'))
     ry, rz = OROCK

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.16)  28 NOV 2026 16:22
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.10)  2 DEC 2026 23:07
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -122,13 +122,8 @@ File: gloss-russian.ldf polyglossia: module for Russian
 Package: xpg-cyrillicnumbers 2019/11/15 v0.2 Formatting of Cyrillic alphabetic 
 numbers
 )
-
-Package polyglossia Warning: No hyphenation patterns were loaded for `russian'
-(polyglossia)                I will use \language=\l@nohyphenation instead on i
-nput line 22.
-
-\l@russian = a dialect from \language\l@nohyphenation 
 Package polyglossia Info: Option: Russian, numerals=arabic.
+
 (/usr/share/texlive/texmf-dist/tex/latex/polyglossia/babelsh.def
 File: babelsh.def 2022/06/21 Babel common definitions for shorthands
  Taken verbatim from babel files (2022/06/06 v3.76)
@@ -998,8 +993,8 @@ Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
 )
 \tgem=\skip72
 
-(./gen/model_num.tex) (./gen/read_num.tex) (./gen/freq_num.tex)
-(./gen/fonts_num.tex)) (./main.aux)
+(./gen/model_num.tex) (./gen/read_num.tex) (./gen/height_num.tex)
+(./gen/freq_num.tex) (./gen/fonts_num.tex)) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 2.
@@ -1164,53 +1159,17 @@ age=dflt;mapping=tex-text;"
 anguage=dflt;mapping=tex-text;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
 
- (./gen/fig_trace_q.tex)
-Underfull \hbox (badness 1158) in paragraph at lines 20--21
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 работу челнока даёт заводная пружина, ка
-к у граммофона. Все знаки и их коды
- []
-
-
-Underfull \hbox (badness 1142) in paragraph at lines 22--23
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 (стальные трибы и пара завода, печатные 
-колёса шире); герб на левой башне —
- []
-
-
-Underfull \hbox (badness 2173) in paragraph at lines 26--27
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 затем динамика шести узлов, сверенная с 
-расчётами проекта. Найдено: детали,
- []
-
-[1
+ (./gen/fig_trace_q.tex) [1
 
 ]
-Overfull \vbox (21.3369pt too high) has occurred while \output is active []
+Overfull \vbox (153.3369pt too high) has occurred while \output is active []
 
 
 [2] [3]
-Overfull \hbox (2.50468pt too wide) in paragraph at lines 36--37
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 открыты. На странице модели корпус можно
- показать, сделать стеклянным или скрыть. Транскриптор
- []
-
-
-Overfull \hbox (12.89664pt too wide) in paragraph at lines 36--37
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 страницы получил русский режим (§[]19[])
-; добавлены наборы шрифтов Tengwar Sindarin, Tengwar Telcontar
- []
-
-
-Overfull \hbox (1.33147pt too wide) in paragraph at lines 38--39
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10 Что нового в редакции 0.11. \TU/PT_Ser
-if-Web-Regular.ttf(1)/m/n/10 Холостой цикл построен: запоры чтения и удара для 
-мёртвых знаков
- []
-
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/m/n' will be
-(Font)              scaled to size 9.19998pt on input line 40.
+(Font)              scaled to size 9.19998pt on input line 42.
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 40.
+(Font)              scaled to size 10.07397pt on input line 42.
 
 Package fontspec Info: Font family 'PTMono.ttf(1)' created for font
 (fontspec)             'PTMono.ttf' with options
@@ -1231,87 +1190,20 @@ flt;"
 (fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
 
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/m/n' will be
-(Font)              scaled to size 9.19998pt on input line 40.
-
-Overfull \hbox (6.29068pt too wide) in paragraph at lines 40--41
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 детали, STL и проверки модели те же, что
- в 0.9.2. Страница выгружает челнок в позе покоя, а поднимала
- []
-
-
-Overfull \hbox (5.58714pt too wide) in paragraph at lines 40--41
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 Сверка страницы с моделью (\TU/PTMono.tt
-f(1)/m/n/10 tools/web/compare_model.py\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 : 
-одни и те же положения, точные габариты
- []
-
-
-Overfull \hbox (1.20741pt too wide) in paragraph at lines 40--41
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 всех деталей) нашла ещё три: цикловой ва
-л с кулачками вращался в обратную сторону, лента поворота
- []
-
-
-Overfull \hbox (25.5975pt too wide) in paragraph at lines 48--48
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 втулках, тяга от сектора W к спуску, взв
-од молотка, фиксатор ряда, вибратор ленты, блокировка клавиатуры
- []
-
-(./main.toc [1] [2] [3])
+(Font)              scaled to size 9.19998pt on input line 42.
+ (./main.toc [1] [2] [3])
 \tf@toc=\write5
 \openout5 = `main.toc'.
 
  [4]
 
 Package enumitem Warning: Negative labelwidth. This does not make much
-(enumitem)                sense, on input line 59.
-
-
-Overfull \hbox (8.17278pt too wide) in paragraph at lines 60--61
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ударов, исправление одним нажатием, р
-овный оттиск при любой силе нажатия, смена шрифта
- []
-
-
-Overfull \hbox (23.16241pt too wide) in paragraph at lines 61--62
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Положение каждого знака задаётся как 
-можно меньшим числом звеньев; каждое звено доводится
- []
-
-
-Overfull \hbox (7.39534pt too wide) in paragraph at lines 61--62
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 жёстким упором или фиксатором до цело
-й единицы; регулировка, от которой зависит посадка
- []
+(enumitem)                sense, on input line 61.
 
 [5]
 
 Package enumitem Warning: Negative labelwidth. This does not make much
-(enumitem)                sense, on input line 94.
-
-
-Overfull \hbox (30.65399pt too wide) in paragraph at lines 95--96
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 с полукругом вертикальных штифтов: на
-жатая клавиша поднимает штифт, челнок поворачивается
- []
-
-
-Overfull \hbox (23.65697pt too wide) in paragraph at lines 95--96
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 и останавливается на нём; затем сраба
-тывает молоток, штифт опускается, и челнок возвращается
- []
-
-
-Overfull \hbox (2.11739pt too wide) in paragraph at lines 96--97
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 четыре единицы в зависимости от нажат
-ой клавиши; спуск связан с молотком, чтобы каретка
- []
-
-
-Overfull \hbox (11.18398pt too wide) in paragraph at lines 97--98
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Механизм работает от пальца: клавиша 
-задаёт точку останова сектора и сама его поворачивает.
- []
+(enumitem)                sense, on input line 96.
 
 (./gen/fig_geometry.tex)
 
@@ -1319,63 +1211,11 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 [6]
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/m/n' will be
-(Font)              scaled to size 10.07397pt on input line 144.
-
-Overfull \hbox (1.879pt too wide) in paragraph at lines 144--145
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Модель ТПМ-2 (\TU/PTMono.ttf(1)/m/n
-/10.95 simulate_mech \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 в \TU/PTMono.ttf
-(1)/m/n/10.95 tools/gen_shuttle.py\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ) п
-рогоняется на обоих примерах
- []
-
-
-Overfull \hbox (7.25665pt too wide) in paragraph at lines 150--151
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 соседние задевались бы. Поэтому шаг —
- 19u (самая широкая клетка 16u плюс 3u промежутка).
- []
-
-(./gen/tab_trade.tex) [7]
-Overfull \hbox (1.63368pt too wide) in paragraph at lines 162--163
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 (высота лувы), «точка» (высота точки-тех
-ты), «отвод» (наибольший ход ползуна, 9u) — в миллиметрах.
- []
-
-
-Overfull \hbox (28.53798pt too wide) in paragraph at lines 166--167
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 пропорциональна массе литер и квадрат
-у пути, который проходит литера от исходного положения
- []
-
-
-Overfull \hbox (6.65332pt too wide) in paragraph at lines 166--167
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 до точки удара. При 4 рядах по 22 лит
-ера в среднем проходит по дуге почти четверть развёртки
- []
-
-
-Overfull \hbox (3.90578pt too wide) in paragraph at lines 166--167
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 для энергии радиус безразличен, а мен
-ьший челнок легче и компактнее. Исходное положение
- []
-
-
-Overfull \hbox (41.26364pt too wide) in paragraph at lines 174--175
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 два морфологических действия над конт
-уром литеры: размыкание (пропадает всё уже минимальной
- []
-
-(./gen/tab_fdmsim.tex) [8]
-Overfull \hbox (21.64pt too wide) in paragraph at lines 186--187
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 процентах площади; $\OML/cmm/m/it/10 n$ 
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 — сколько литер теряют или заплывают бол
-ьше чем на 5%. Сопло — в миллиметрах. 
- []
-
-
-Overfull \hbox (25.419pt too wide) in paragraph at lines 188--189
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Главная трудность — контраст.[] \T
-U/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Alcarin — книжный шрифт: дуга примыкает
- к ножке волосяной
+(Font)              scaled to size 10.07397pt on input line 146.
+ (./gen/tab_trade.tex) [7] (./gen/tab_fdmsim.tex) [8]
+Overfull \hbox (0.3089pt too wide) in paragraph at lines 190--191
+\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 0,4 мм дуга tinco отрывается от ножки
+, а метка младшего разряда пропадает целиком (рис. []2[]).
  []
 
 File: gen/fdm_panel.png Graphic file (type bmp)
@@ -1384,62 +1224,19 @@ File: gen/fdm_panel.png Graphic file (type bmp)
 File: gen/fdm_panel2.png Graphic file (type bmp)
 <gen/fdm_panel2.png>
  [9]
-Overfull \hbox (21.17299pt too wide) in paragraph at lines 220--221
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 давало наплыв (в редакции 0.4 — на ко
-нце акута). Теперь каждая ветвь скелета перед утолщением
- []
-
-
-Overfull \hbox (16.36421pt too wide) in paragraph at lines 220--221
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 укорачивается на радиус утолщения: ра
-звилки короче этого радиуса исчезают, а круг утолщения
- []
-
-
-Overfull \hbox (6.4352pt too wide) in paragraph at lines 220--221
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 на новом конце доходит ровно туда, гд
-е кончалась ветвь. Точки-техты при этом не пропадают:
- []
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-Overfull \hbox (4.66791pt too wide) in paragraph at lines 272--273
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Из чего состоит.[] \TU/PT_Serif-We
-b-Regular.ttf(1)/m/n/10.95 Остов по схеме Хаммонда (челнок на вертикальном валу
-, молоток, каретка
- []
-
-
-Overfull \hbox (11.89575pt too wide) in paragraph at lines 272--273
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 с пружинным двигателем, колесо спуска
-), пружинный двигатель с цикловым валом, коромысла
- []
-
-
-Overfull \hbox (12.50804pt too wide) in paragraph at lines 272--273
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 тремя щупами и тросами, пластины приз
-наков, четыре мерные рамки (R, W, О, N), два ползунка
- []
-
 (./gen/tab_visibility.tex) [10]
-Underfull \hbox (badness 5592) in paragraph at lines 301--302
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 к строке стоят частые ряды. Частоты о
-ценены транскрипцией в режиме тэхт
+Underfull \hbox (badness 1552) in paragraph at lines 303--304
+\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 из-под строки, и дальний ряд стал дал
+ьше. Чтобы средний путь не вырос, бли-
  []
 
 
-Underfull \hbox (badness 1231) in paragraph at lines 301--302
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 (\TU/PTMono.ttf(1)/m/n/10.95 tools/mo
-del/freq.py\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ) на 164 именах и коротких
- фразах квенья и синдарина —
- []
-
-
-Underfull \hbox (badness 1152) in paragraph at lines 301--302
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 нижний — 19,5%, верхний регистр — око
-ло 4%, цифровой ряд — почти ничего.
+Underfull \hbox (badness 1365) in paragraph at lines 303--304
+\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 же к строке стоят частые ряды. Частот
+ы оценены транскрипцией в режиме тэхт
  []
 
 [11]
@@ -1447,89 +1244,15 @@ File: gen/model/renders/view_before.png Graphic file (type bmp)
 <gen/model/renders/view_before.png>
 File: gen/model/renders/view_after.png Graphic file (type bmp)
 <gen/model/renders/view_after.png>
-
-Overfull \hbox (11.0561pt too wide) in paragraph at lines 323--324
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 второго рядов клавиатуры), l2 (первог
-о и четвёртого) и l4 (клавиша регистра). Ряды клавиатуры
- []
-
-
-Overfull \hbox (1.90277pt too wide) in paragraph at lines 325--326
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 машинках с шаровой головкой): поворот
-а (четыре разряда) и подъёма (три разряда). В начале
- []
-
-
-Overfull \hbox (6.6275pt too wide) in paragraph at lines 325--326
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Выход подъёма — вилка под ступицей че
-лнока: 11,43 мм на ряд. С ред. 0.14 толкатели поворота
- []
-
-
-Overfull \hbox (20.94398pt too wide) in paragraph at lines 325--326
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 зажат между кулачками на всём обороте
-. В выстое (122–196°), когда толкатель стоит, а фиксаторы
- []
-
-
-Overfull \hbox (6.70276pt too wide) in paragraph at lines 325--326
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 каретки ленты (пружина 10 Н). Челнок 
-прижат к кольцу подъёма держателем — двумя лапками
- []
-
-[12]
-Overfull \hbox (36.18286pt too wide) in paragraph at lines 327--328
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 клиновыми вырезами; в конце хода кула
-чок вводит в вырез стальной клин, и колесо доворачивается
- []
-
-
-Overfull \hbox (14.38577pt too wide) in paragraph at lines 331--332
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Расчёт коромысел.[] \TU/PT_Serif-W
-eb-Regular.ttf(1)/m/n/10.95 Разряд с поставленной защёлкой проходит $\OML/cmm/m
-/it/10.95 S \OT1/cmr/m/n/10.95 = 12$ \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 
-мм. Каждое коромысло
- []
-
-
-Overfull \hbox (25.26004pt too wide) in paragraph at lines 331--332
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 на ряд; рычаг 1,33 и вилка 1:5). Пост
-оянное смещение задаёт опора выходного рычага, сдвигаемая
- []
-
-(./gen/tab_whiffle.tex) (./gen/tab_whiffle.tex) (./gen/tab_whiffle.tex)
-Underfull \hbox (badness 3058) in paragraph at lines 347--348
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 «После настройки» — передаточное число и
- нуль выставлены регулировочными винтами по
- []
-
+ [12] (./gen/tab_whiffle.tex) (./gen/tab_whiffle.tex)
+(./gen/tab_whiffle.tex)
 File: gen/model/renders/print_unit.png Graphic file (type bmp)
 <gen/model/renders/print_unit.png>
-[13] (./gen/fig_shuttle.tex)
+ [13] (./gen/fig_shuttle.tex)
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[14] [15]
-Underfull \hbox (badness 1127) in paragraph at lines 384--385
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Два поля пластин.[] \TU/PT_Serif-W
-eb-Regular.ttf(1)/m/n/10.95 Рычаги идут с шагом 4,75 мм, а винту выступа нужна 
-бобышка
- []
-
-
-Underfull \hbox (badness 2409) in paragraph at lines 386--387
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Выступы.[] \TU/PT_Serif-Web-Regula
-r.ttf(1)/m/n/10.95 Выступ — установочный винт М3 с плоским концом, ввёрнутый сн
-изу в
- []
-
-[16] (./gen/tab_read.tex) (./gen/tab_read.tex) (./gen/tab_read.tex)
-Underfull \hbox (badness 4819) in paragraph at lines 444--446
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Куда идут тросы.[] \TU/PT_Serif-We
-b-Regular.ttf(1)/m/n/10.95 Каждый щуп после свободного хода $\OML/cmm/m/it/10.9
-5 c[]$ \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 тянет внутренний трос
- []
-
+[14] [15] [16] (./gen/tab_read.tex) (./gen/tab_read.tex) (./gen/tab_read.tex)
 [17]
 File: gen/model/renders/read_head.png Graphic file (type bmp)
 <gen/model/renders/read_head.png>
@@ -1541,281 +1264,85 @@ File: gen/model/renders/read_slides.png Graphic file (type bmp)
 File: gen/model/renders/read_comb.png Graphic file (type bmp)
 <gen/model/renders/read_comb.png>
  [19]
-Underfull \hbox (badness 1590) in paragraph at lines 472--473
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 на ось удара и пускает из конца каждо
-го щупа девять лучей вдоль оси: все должны
- []
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [20]
 File: gen/model/renders/idle_locks.png Graphic file (type bmp)
 <gen/model/renders/idle_locks.png>
-
-Underfull \hbox (badness 2932) in paragraph at lines 530--530
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 стоит на штыре (под ним рычажок на верти
-кальной оси). Справа — запор удара: штырь в
- []
-
-[21]
-Underfull \hbox (badness 3417) in paragraph at lines 541--542
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Шрифт задаёт только литерные блоки 
-и кодовые гребёнки, поэтому для другого
- []
-
-[22] (./gen/tab_fonts.tex) (./gen/tab_fonts.tex) (./gen/tab_fonts.tex)
-Underfull \hbox (badness 1152) in paragraph at lines 563--564
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 тяжелее: у узких шрифтов (Miriel) код
-ы меньше, зубцы длиннее; самая тяжёлая — на
- []
-
-[23]
+ [21] [22] (./gen/tab_fonts.tex) (./gen/tab_fonts.tex) (./gen/tab_fonts.tex) [2
+3]
 File: gen/fonts/annatar/axes.png Graphic file (type bmp)
 <gen/fonts/annatar/axes.png>
  [24]
 File: gen/fonts/telcontar/axes.png Graphic file (type bmp)
 <gen/fonts/telcontar/axes.png>
- [25] [26]
-Underfull \hbox (badness 3323) in paragraph at lines 629--630
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Назад на литеру \TU/PT_Serif-Web-Re
-gular.ttf(1)/m/n/10.95 — храповой толкатель поворачивает колесо спуска назад до
-
- []
-
-
-Underfull \hbox (badness 2351) in paragraph at lines 629--630
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 упора сектора W и сбрасывает память. 
-Если затем ударить ту же литеру через
- []
-
-[27]
-Underfull \hbox (badness 1735) in paragraph at lines 645--646
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 В редакции 0.7 часть звеньев была д
-ана в модели схематично — габаритами, без
- []
-
+ [25] [26] [27] (./gen/tab_height.tex) [28]
+File: gen/model/renders/height_compare.png Graphic file (type bmp)
+<gen/model/renders/height_compare.png>
+File: gen/model/renders/hblock.png Graphic file (type bmp)
+<gen/model/renders/hblock.png>
+File: gen/model/renders/hrocker.png Graphic file (type bmp)
+<gen/model/renders/hrocker.png>
+ [29]
 (./gen/tab_links_sel.tex) (./gen/tab_links_sel.tex) (./gen/tab_links_sel.tex)
-Underfull \hbox (badness 1043) in paragraph at lines 664--665
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Защёлки.[] \TU/PT_Serif-Web-Regula
-r.ttf(1)/m/n/10.95 Над каждым ползуном разряда — палец 3 мм с пружиной вниз. Ст
-ержень
- []
-
-
-Underfull \hbox (badness 1253) in paragraph at lines 664--665
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 приводной планки; планка уводит ползу
-н на 12 мм. Площадка пальца длиной 18 мм
- []
-
+[30]
 File: gen/model/renders/select_unit.png Graphic file (type bmp)
 <gen/model/renders/select_unit.png>
-[28] (./gen/tab_links_frames.tex) [29]
+ (./gen/tab_links_frames.tex) [31]
 File: gen/model/renders/frames.png Graphic file (type bmp)
 <gen/model/renders/frames.png>
- [30]
+ [32]
 File: gen/model/renders/hammer_cock.png Graphic file (type bmp)
 <gen/model/renders/hammer_cock.png>
 File: gen/model/renders/row_detent.png Graphic file (type bmp)
 <gen/model/renders/row_detent.png>
-
-Underfull \hbox (badness 5607) in paragraph at lines 718--719
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Пятого кулачка нет: клин фиксатора 
-ряда ведёт тяга фиксатора позиции через
- []
-
-[31]
+ [33]
 File: gen/model/renders/lock.png Graphic file (type bmp)
 <gen/model/renders/lock.png>
-
-Underfull \hbox (badness 10000) in paragraph at lines 739--740
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 каретка ленты поворота задевала фла
-нец шкива на крайних позициях —
- []
-
-
-Underfull \hbox (badness 1400) in paragraph at lines 740--741
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 вилка подъёма была построена с неве
-рной кинематикой: угол не соответствовал
- []
-
-[32] (./gen/tab_stops.tex)
+ [34] (./gen/tab_stops.tex)
+[35]
 File: gen/model/renders/stops.png Graphic file (type bmp)
 <gen/model/renders/stops.png>
 File: gen/model/renders/olink.png Graphic file (type bmp)
 <gen/model/renders/olink.png>
- [33]
-Underfull \hbox (badness 1983) in paragraph at lines 783--784
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Каждая рамка стоит на двух пружинах
- сжатия 5,2$\OMS/cmsy/m/n/10.95 ^^B$\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 0
-,5 мм, надетых на её задние
- []
-
 File: gen/model/renders/escapement.png Graphic file (type bmp)
 <gen/model/renders/escapement.png>
 File: gen/model/renders/escapement_back.png Graphic file (type bmp)
 <gen/model/renders/escapement_back.png>
-[34]
-Underfull \hbox (badness 1776) in paragraph at lines 802--803
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Рычажок $\OMS/cmsy/m/n/10.95 ^^F\OM
-L/cmm/m/it/10.95 u$ \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 стоит под осью уг
-лового рычага тяги W: эксцентрик 1 мм в трёх
- []
-
-[35] [36]
-Underfull \hbox (badness 2237) in paragraph at lines 823--824
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Указатель точки печати.[] \TU/PT_S
-erif-Web-Regular.ttf(1)/m/n/10.95 У обычной машинки точку печати показывают мет
-ки на
- []
-
-(./gen/tab_budget_fdm.tex)
+ [36] [37] [38] (./gen/tab_budget_fdm.tex)
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-Underfull \hbox (badness 2096) in paragraph at lines 872--873
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 С редакции 0.10 кодом служит не заз
-ор выступа, а ход щупа до зубца гребёнки;
- []
-
-
-Underfull \hbox (badness 7362) in paragraph at lines 872--873
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 рассуждение то же. Фиксатор доводит з
-начение до ближайшей единицы, поэтому
- []
-
-
-Underfull \hbox (badness 4168) in paragraph at lines 872--873
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ошибка зазора меньше половины ступени
- (0,5 мм) не вредит. Если ошибку зазора
- []
-
-[37] (./gen/tab_gap_fdm.tex)
-Underfull \hbox (badness 4341) in paragraph at lines 886--887
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 при $\OML/cmm/m/it/10.95 ^^[ \OT1/cmr
-/m/n/10.95 = 0[]1$ \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 мм промах бывает п
-римерно раз на 400 страниц, при 0,15 мм —
- []
-
-[38] (./gen/fig_slugs_adv.tex) (./gen/fig_slugs_dead.tex) [39]
-(./gen/keyboard.tex
+[39] (./gen/tab_gap_fdm.tex) [40] (./gen/fig_slugs_adv.tex)
+(./gen/fig_slugs_dead.tex) [41] (./gen/keyboard.tex
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/m/n' will be
 (Font)              scaled to size 5.51999pt on input line 2.
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/m/n' will be
 (Font)              scaled to size 5.51999pt on input line 2.
-) (./gen/tab_freq_rows.tex) [40] (./gen/tab_freq_top.tex)
-Underfull \hbox (badness 1776) in paragraph at lines 985--986
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 а под ними в нижнем ряду стоят носите
-ли telco и ára рядом с чертами удвоения и
- []
-
-
-Underfull \hbox (badness 2512) in paragraph at lines 985--986
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 носовыми чертами; в верхнем регистре 
-над техтами — литеры «ára + гласная». Это
- []
-
-(./gen/fig_trace_q.tex) [41] (./gen/tab_trace_q.tex) [42]
-(./gen/fig_trace_s.tex) (./gen/tab_trace_s.tex)
-Underfull \hbox (badness 1668) in paragraph at lines 1044--1045
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Систематические ошибки фиксированы дл
-я данной машинки (у каждой позиции или
- []
-
+) (./gen/tab_freq_rows.tex)
+[42] (./gen/tab_freq_top.tex) (./gen/fig_trace_q.tex) [43]
+(./gen/tab_trace_q.tex) [44] (./gen/fig_trace_s.tex) (./gen/tab_trace_s.tex)
 (./gen/tab_assume_fdm.tex) (./gen/tab_assume_fdm.tex) (./gen/tab_assume_fdm.tex
-) [43
+) [45
 
 ] (./gen/tab_mc_fdm_var.tex)
-Underfull \hbox (badness 1062) in paragraph at lines 1068--1069
+Underfull \hbox (badness 1062) in paragraph at lines 1120--1121
  []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Вывод.[] \TU/PT_Serif-Web-Regular.
 ttf(1)/m/n/10.95 Как напечатано, машинка держится на грани ориентира: 95-й проц
 ентиль —
  []
 
-
-Underfull \hbox (badness 2343) in paragraph at lines 1068--1069
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 на челноке, фиксатор колеса челнока и
- люфт подачи. Две меры снимают проблему:
- []
-
-
-Underfull \hbox (badness 1253) in paragraph at lines 1080--1081
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Нулевой упор ползуна. \TU/PT_Serif-
-Web-Regular.ttf(1)/m/n/10.95 Набрать «telco + точка сверху» и «ando + точка све
-рху»
- []
-
-[44] (./gen/fig_test.tex) (./gen/tab_test.tex) [45]
-Underfull \hbox (badness 2951) in paragraph at lines 1155--1156
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Блоки ставятся в печатное кольцо че
-лнока (дуга 106°, $\OML/cmm/m/it/10.95 R \OT1/cmr/m/n/10.95 = 60$ \TU/PT_Serif-
-Web-Regular.ttf(1)/m/n/10.95 мм) в гнёзда с
- []
-
-
-Underfull \hbox (badness 4217) in paragraph at lines 1157--1158
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 стола; слой 0,1 мм, сплошное заполнен
-ие. Отверстия под штифты Ø2 прогоняются
- []
-
-
-Underfull \hbox (badness 1215) in paragraph at lines 1161--1162
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 просвет (пробные штампы этапа Э1, см.
- ниже), усадку материала (отверстия и пазы).
- []
-
-[46]
-Underfull \hbox (badness 1226) in paragraph at lines 1167--1168
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Модель (\TU/PTMono.ttf(1)/m/n/10.95
- tools/model/\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ) собирает машинку из па
-раметров: кегль, шаг позиций, ход
- []
-
-
-Underfull \hbox (badness 2326) in paragraph at lines 1167--1168
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 уложенных на стол, сборку в формате G
-LB, рисунки этого раздела и интерактивную
- []
-
-
-Underfull \hbox (badness 1194) in paragraph at lines 1167--1168
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Måns Björkman, «Amanyë Tenceli»), пок
-азывает тенгвар и клавиши, которые нажмёт, и
- []
-
+[46] (./gen/fig_test.tex) (./gen/tab_test.tex) [47] [48]
 File: gen/model/renders/iso_front.png Graphic file (type bmp)
 <gen/model/renders/iso_front.png>
-[47]
+ [49]
 File: gen/model/renders/section_x0.png Graphic file (type bmp)
 <gen/model/renders/section_x0.png>
- [48] [49]
-Underfull \hbox (badness 6625) in paragraph at lines 1201--1202
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Детали проверяются попарно: пересеч
-ение объёмом больше 0,05 мм$[]$ считается
- []
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 1201--1202
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ошибкой, кроме оговорённых посадок (в
-ал в подшипнике, винт в бобышке, штифт в
- []
-
+ [50] [51]
 (./gen/tab_model_checks.tex) (./gen/tab_model_checks.tex)
-(./gen/tab_model_checks.tex)
-Underfull \hbox (badness 1194) in paragraph at lines 1218--1219
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Отсутствие пересечений ещё не значи
-т, что механизм работает: если толкатель не
- []
-
-
-Underfull \hbox (badness 2460) in paragraph at lines 1222--1223
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 кулачки отставали от роликов на пов
-оротах профиля: профиль теперь строится
- []
-
-[50]
-Overfull \hbox (0.54727pt too wide) in alignment at lines 1231--1235
+(./gen/tab_model_checks.tex) [52]
+Overfull \hbox (0.54727pt too wide) in alignment at lines 1283--1287
  [] [] [] [] [] 
  []
 
@@ -1825,55 +1352,38 @@ LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/m/n' will be
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/m/n' will be
 (Font)              scaled to size 8.27998pt on input line 2.
 )
-Overfull \hbox (0.54727pt too wide) in alignment at lines 1235--1238
+Overfull \hbox (0.54727pt too wide) in alignment at lines 1287--1290
  [] [] [] [] [] 
  []
 
-[51] [52]
-Underfull \hbox (badness 2253) in paragraph at lines 1247--1248
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ничто другое — ни соседние литеры, 
-ни тело блока — не должно подходить к
- []
-
+[53] [54]
 File: gen/model/renders/strike.png Graphic file (type bmp)
 <gen/model/renders/strike.png>
-
-Underfull \hbox (badness 1502) in paragraph at lines 1258--1259
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 на литерных блоках были отлиты толь
-ко ряды 1–4: верхний регистр (ряды 5–8)
- []
-
-
-Underfull \hbox (badness 1558) in paragraph at lines 1259--1260
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 блоки стояли на челноке в обратном 
-порядке: челнок, повёрнутый выборкой на
- []
-
-[53]
-Overfull \hbox (89.34283pt too wide) in alignment at lines 1269--1273
+ [55]
+Overfull \hbox (89.34283pt too wide) in alignment at lines 1321--1325
  [] [] [] [] [] [] [] [] [] 
  []
 
 (./gen/tab_strike.tex)
-Overfull \hbox (89.34283pt too wide) in alignment at lines 1273--1276
+Overfull \hbox (89.34283pt too wide) in alignment at lines 1325--1328
  [] [] [] [] [] [] [] [] [] 
  []
 
-[54]
-Underfull \hbox (badness 4254) in paragraph at lines 1281--1282
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 С редакции 0.13 модель проверяется 
-и как механизм под силами: держится ли
+[56]
+Underfull \hbox (badness 1796) in paragraph at lines 1333--1334
+\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 дая деталь, куда она уйдёт под собств
+енным весом, успевают ли узлы за цикл и не
  []
 
 
-Underfull \hbox (badness 1478) in paragraph at lines 1281--1282
+Underfull \hbox (badness 1478) in paragraph at lines 1333--1334
 \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 отскакивают ли. Порядок, допущения и 
 критерии — в \TU/PTMono.ttf(1)/m/n/10.95 docs/physics_checks_spec.md\TU/PT_Seri
 f-Web-Regular.ttf(1)/m/n/10.95 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1281--1282
+Underfull \hbox (badness 10000) in paragraph at lines 1333--1334
 \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 скрипты — в \TU/PTMono.ttf(1)/m/n/10.
 95 tools/physics/\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 , результаты — в \TU
 /PTMono.ttf(1)/m/n/10.95 gen/physics/\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 
@@ -1881,152 +1391,42 @@ Underfull \hbox (badness 10000) in paragraph at lines 1281--1282
  []
 
 
-Underfull \hbox (badness 2460) in paragraph at lines 1281--1282
+Underfull \hbox (badness 2460) in paragraph at lines 1333--1334
 \TU/PTMono.ttf(1)/m/n/10.95 docs/physics_checks_log.md\TU/PT_Serif-Web-Regular.
 ttf(1)/m/n/10.95 . В 0.13 проверки только искали; найденное исправлено
  []
 
-[55] (./gen/tab_stage1.tex) (./gen/tab_stage1.tex) (./gen/tab_stage1.tex
-Underfull \hbox (badness 1253) in paragraph at lines 3--3
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/it/10 тел в положении: падает или опрокиды
-вается / оседает до упора /
- []
-
-)
-Underfull \hbox (badness 1194) in paragraph at lines 1298--1299
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 чтения, кронштейн качалок) убраны сто
-порными кольцами DIN 6799 и упорами;
- []
-
-
-Underfull \hbox (badness 2368) in paragraph at lines 1299--1300
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Клавиши \TU/PT_Serif-Web-Regular.tt
-f(1)/m/n/10.95 (дополнение 0.14). В первой редакции 0.14 опрокидывались колпачк
-и
- []
-
-[56] [57]
-Underfull \hbox (badness 1472) in paragraph at lines 1307--1308
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 расчёт проекта в его допущениях (моло
-ток — \TU/PTMono.ttf(1)/m/n/10.95 links.py\TU/PT_Serif-Web-Regular.ttf(1)/m/n/1
-0.95 , цикл — \TU/PTMono.ttf(1)/m/n/10.95 motor.py\TU/PT_Serif-Web-Regular.ttf(
-1)/m/n/10.95 , подача —
- []
-
-(./gen/tab_stage2.tex) (./gen/tab_stage2.tex) (./gen/tab_stage2.tex
-Overfull \hbox (4.93216pt too wide) in paragraph at lines 7--8
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 накладкой|  
- []
-
-
-Overfull \hbox (5.59816pt too wide) in paragraph at lines 9--10
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 расчётный|  
- []
-
-) [58] [59]
-Underfull \hbox (badness 1888) in paragraph at lines 1331--1332
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 часы одни — цикловой вал, а ступень 2
- давала каждому узлу свой закон: узлы C и
- []
-
-
-Underfull \hbox (badness 2005) in paragraph at lines 1331--1332
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 D переводили градусы в миллисекунды р
-авномерно, по времени цикла из \TU/PTMono.ttf(1)/m/n/10.95 motor.py\TU/PT_Serif
--Web-Regular.ttf(1)/m/n/10.95 .
- []
-
+[57] (./gen/tab_stage1.tex) (./gen/tab_stage1.tex) (./gen/tab_stage1.tex)
+[58] [59] (./gen/tab_stage2.tex) (./gen/tab_stage2.tex) (./gen/tab_stage2.tex)
+[60] [61] [62]
 File: gen/physics/stage2b_omega.png Graphic file (type bmp)
 <gen/physics/stage2b_omega.png>
+ (./gen/tab_stage2b.tex
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-(./gen/tab_stage2b.tex)
-Underfull \hbox (badness 10000) in paragraph at lines 1344--1345
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Вал встаёт на взводе \TU/PT_Serif-W
-eb-Regular.ttf(1)/m/n/10.95 (ошибка замысла). На конце завода (18,5 мН$\OMS/cms
-y/m/n/10.95 ^^A$\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 м) вал
- []
-
-
-Underfull \hbox (badness 1194) in paragraph at lines 1344--1345
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 приходится подъём ленты (10 мДж на 75
-–155°); пик нагрузки — около 36 мН$\OMS/cmsy/m/n/10.95 ^^A$\TU/PT_Serif-Web-Reg
-ular.ttf(1)/m/n/10.95 м.
- []
-
-[60]
-Underfull \hbox (badness 10000) in paragraph at lines 1345--1346
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Регулятор не держит скорость \TU/PT
-_Serif-Web-Regular.ttf(1)/m/n/10.95 (ошибка замысла). Крыльчатка тормозит
- []
-
-[61]
+) [63]
 
 LaTeX Font Warning: Font shape `TU/PTMono.ttf(0)/b/n' undefined
-(Font)              using `TU/PTMono.ttf(0)/m/n' instead on input line 1354.
+(Font)              using `TU/PTMono.ttf(0)/m/n' instead on input line 1406.
 
 
 LaTeX Font Warning: Font shape `TU/PTMono.ttf(1)/b/n' undefined
-(Font)              using `TU/PTMono.ttf(1)/m/n' instead on input line 1354.
+(Font)              using `TU/PTMono.ttf(1)/m/n' instead on input line 1406.
 
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/b/n' will be
-(Font)              scaled to size 10.07397pt on input line 1354.
+(Font)              scaled to size 10.07397pt on input line 1406.
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/b/n' will be
-(Font)              scaled to size 10.07397pt on input line 1354.
-
-Underfull \hbox (badness 1189) in paragraph at lines 1354--1355
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 на рабочих заводах растут со скорость
-ю вала, поэтому главный вариант — регулятор,
- []
-
-(./gen/tab_stage2b_var.tex)
-Overfull \hbox (34.55214pt too wide) in paragraph at lines 1357--1364
+(Font)              scaled to size 10.07397pt on input line 1406.
+[64] (./gen/tab_stage2b_var.tex)
+Overfull \hbox (34.55214pt too wide) in paragraph at lines 1409--1416
  [] 
  []
 
-
-Underfull \hbox (badness 1789) in paragraph at lines 1369--1370
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 регулятор с ограничением скорости: 
-центробежный тормоз с уставкой 0,25 с на
- []
-
-[62]
-Underfull \hbox (badness 2671) in paragraph at lines 1378--1379
- []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Решения (ред. 0.14).[] \TU/PT_Seri
-f-Web-Regular.ttf(1)/m/n/10.95 Вопросы раздела 0.13 решены так, как надёжнее дл
-я работы
- []
-
-
-Underfull \hbox (badness 2285) in paragraph at lines 1380--1381
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 терял запас прижима, а каретка опазды
-вала уже с упругости накладки 0,26), кривая
- []
-
-
-Underfull \hbox (badness 2050) in paragraph at lines 1380--1381
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 U и защёлки) и резиновые прокладки уп
-ора покоя клавиш, стойкость втулки запора
- []
-
-[63]
+[65] [66]
 File: gen/model/renders/code_under.png Graphic file (type bmp)
 <gen/model/renders/code_under.png>
- [64]
-Underfull \hbox (badness 2229) in paragraph at lines 1400--1401
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Все печатные детали уложены на стол
- 220$\OMS/cmsy/m/n/10.95 ^^B$\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 220 мм: 
-укладка выбирает положение
- []
-
-
-Underfull \hbox (badness 1496) in paragraph at lines 1400--1401
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 с наименьшей высотой, литерные блоки 
-и кодовые пластины печатаются в заданном
- []
-
-(./gen/tab_model_print.tex) (./gen/tab_model_print.tex)
+ [67] (./gen/tab_model_print.tex) (./gen/tab_model_print.tex)
 (./gen/tab_model_print.tex
 Underfull \hbox (badness 1762) in paragraph at lines 8--8
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 печатающий узел: башня, коромысла, фи
@@ -2034,187 +1434,95 @@ Underfull \hbox (badness 1762) in paragraph at lines 8--8
  []
 
 )
-Overfull \hbox (6.43857pt too wide) in alignment at lines 1417--1421
+Overfull \hbox (6.43857pt too wide) in alignment at lines 1471--1475
  [] [] [] 
  []
 
 (./gen/tab_model_buy.tex)
-Overfull \hbox (6.43857pt too wide) in alignment at lines 1421--1424
+Overfull \hbox (6.43857pt too wide) in alignment at lines 1475--1478
  [] [] [] 
  []
 
-[65] [66] [67] (./gen/tab_motor_I.tex) [68]
-Underfull \hbox (badness 2951) in paragraph at lines 1454--1455
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 и втягивают щупы чтения, взводят и сп
-ускают молоток; в конце оборота дают ход
- []
-
-(./gen/fig_cycle.tex) [69] (./gen/tab_motor_sim.tex)
-(./gen/tab_motor_spring.tex) (./gen/tab_motor_spring.tex)
-(./gen/tab_motor_spring.tex
+[68] [69] [70] [71] (./gen/tab_motor_I.tex) (./gen/fig_cycle.tex) [72]
+(./gen/tab_motor_sim.tex) (./gen/tab_motor_spring.tex)
+(./gen/tab_motor_spring.tex) (./gen/tab_motor_spring.tex
 Underfull \hbox (badness 10000) in paragraph at lines 2--3
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 внутренний радиус
  []
 
-) [70]
+) [73]
 File: gen/model/renders/drive.png Graphic file (type bmp)
 <gen/model/renders/drive.png>
- [71]
-Underfull \hbox (badness 1043) in paragraph at lines 1527--1528
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 момент пружины постоянно стоит на все
-х ступенях до упора цикла, а PETG под
- []
-
-
-Underfull \hbox (badness 1163) in paragraph at lines 1528--1529
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Мерные рамки. \TU/PT_Serif-Web-Regu
-lar.ttf(1)/m/n/10.95 Стальной пруток 5 мм на пролёте 276 мм под нагрузкой 0,3 Н
-
- []
-
-[72]
+ [74] [75]
 File: gen/model/renders/case_iso_front.png Graphic file (type bmp)
 <gen/model/renders/case_iso_front.png>
- [73]
+ [76]
 File: gen/model/renders/case_fascia.png Graphic file (type bmp)
 <gen/model/renders/case_fascia.png>
- [74]
+ [77]
 File: gen/model/renders/case_device.png Graphic file (type bmp)
 <gen/model/renders/case_device.png>
 File: gen/model/renders/case_device_slant.png Graphic file (type bmp)
 <gen/model/renders/case_device_slant.png>
- [75]
+ [78]
 File: gen/model/renders/case_typist.png Graphic file (type bmp)
 <gen/model/renders/case_typist.png>
 File: gen/model/renders/case_iso_back.png Graphic file (type bmp)
 <gen/model/renders/case_iso_back.png>
- [76] [77] [78]
-Overfull \vbox (53.20232pt too high) has occurred while \output is active []
+ [79] [80] [81]
+Overfull \vbox (137.20232pt too high) has occurred while \output is active []
 
 
-[79]
-Underfull \hbox (badness 3229) in paragraph at lines 1639--1640
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Двигатель и цикл. \TU/PT_Serif-Web-
-Regular.ttf(1)/m/n/10.95 Барабан с пружиной, передача, регулятор, цикловой вал 
-с
- []
-
-(./gen/tab_stamps.tex) (./gen/tab_stamps.tex) (./gen/tab_stamps.tex
-Underfull \hbox (badness 10000) in paragraph at lines 1--1
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 строки на квенья и
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 4--4
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 строки на квенья и
- []
-
-)
+[82] (./gen/tab_stamps.tex) (./gen/tab_stamps.tex) (./gen/tab_stamps.tex)
 File: stl/tpm2_em13_nozzle04_sample.png Graphic file (type bmp)
 <stl/tpm2_em13_nozzle04_sample.png>
- [80]
-Underfull \hbox (badness 1077) in paragraph at lines 1671--1672
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 число зависит от КПД кулачков и трени
-я, которые пока приняты. Если окажется
- []
 
-
-Underfull \hbox (badness 2582) in paragraph at lines 1675--1676
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Точность гребёнок. \TU/PT_Serif-Web
--Regular.ttf(1)/m/n/10.95 Требование $\OML/cmm/m/it/10.95 ^^[ \OMS/cmsy/m/n/10.
-95 ^^T \OT1/cmr/m/n/10.95 0[]08$ \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 мм к
- ходу щупа (§[]10.4[]) по оценке
- []
-
-
-Underfull \hbox (badness 1776) in paragraph at lines 1675--1676
-\OML/cmm/m/it/10.95 k$ \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 придётся увели
-чить до 1,2–1,5 мм/u (гребёнки глубже, головка ближе к валу).
- []
-
-
-Underfull \hbox (badness 3098) in paragraph at lines 1680--1681
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Заправка листа. \TU/PT_Serif-Web-Re
-gular.ttf(1)/m/n/10.95 Молоток за листом — заправка неудобнее, чем на рычажной
- []
-
-
-Underfull \hbox (badness 4403) in paragraph at lines 1683--1684
-[]\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Физические проверки \TU/PT_Serif-We
-b-Regular.ttf(1)/m/n/10.95 (§[]19.5[]). Узлы ступени 2 по отдельности проходят 
-свои
- []
-
-
-Underfull \hbox (badness 1024) in paragraph at lines 1683--1684
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 вал вдвое быстрее); с тормозом регуля
-тора, моментом 39,4 мН$\OMS/cmsy/m/n/10.95 ^^A$\TU/PT_Serif-Web-Regular.ttf(1)/
-m/n/10.95 м в конце завода
- []
-
-
-Underfull \hbox (badness 1199) in paragraph at lines 1683--1684
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 и новыми числами пружин всё сходится.
- Риски: характеристика тормоза, кривая
- []
-
-[81]
-Underfull \hbox (badness 1748) in paragraph at lines 1684--1685
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 ролика или высоты балки сдвигает все 
-зубья сразу, поэтому повторитель нужно
- []
-
-
-Underfull \hbox (badness 1990) in paragraph at lines 1694--1695
-[]\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 замеры стенда Э2: силы пружин, трен
-ие, повторяемость упоров — они заменят
- []
-
+[83] [84]
 File: gen/model/renders/asm_frame.png Graphic file (type bmp)
 <gen/model/renders/asm_frame.png>
 File: gen/model/renders/asm_keys.png Graphic file (type bmp)
 <gen/model/renders/asm_keys.png>
-[82]
+ [85]
 File: gen/model/renders/asm_levers.png Graphic file (type bmp)
 <gen/model/renders/asm_levers.png>
- [83]
+ [86]
 File: gen/model/renders/asm_plates.png Graphic file (type bmp)
 <gen/model/renders/asm_plates.png>
- [84]
+ [87]
 File: gen/model/renders/asm_bails.png Graphic file (type bmp)
 <gen/model/renders/asm_bails.png>
- [85]
+ [88]
 File: gen/model/renders/asm_sectors.png Graphic file (type bmp)
 <gen/model/renders/asm_sectors.png>
- [86]
+ [89]
 File: gen/model/renders/asm_select.png Graphic file (type bmp)
 <gen/model/renders/asm_select.png>
- [87]
+ [90]
 File: gen/model/renders/asm_uframe.png Graphic file (type bmp)
 <gen/model/renders/asm_uframe.png>
- [88]
+ [91]
 File: gen/model/renders/asm_shuttle.png Graphic file (type bmp)
 <gen/model/renders/asm_shuttle.png>
- [89]
+ [92]
 File: gen/model/renders/asm_carriage.png Graphic file (type bmp)
 <gen/model/renders/asm_carriage.png>
- [90]
+ [93]
 File: gen/model/renders/asm_esc.png Graphic file (type bmp)
 <gen/model/renders/asm_esc.png>
- [91]
+ [94]
 File: gen/model/renders/asm_ribbon.png Graphic file (type bmp)
 <gen/model/renders/asm_ribbon.png>
- [92]
+ [95]
 File: gen/model/renders/asm_drive.png Graphic file (type bmp)
 <gen/model/renders/asm_drive.png>
- [93]
+ [96]
 File: gen/model/renders/asm_hammer.png Graphic file (type bmp)
 <gen/model/renders/asm_hammer.png>
- [94]
+ [97]
 File: gen/model/renders/asm_case.png Graphic file (type bmp)
 <gen/model/renders/asm_case.png>
- [95] [96]
-(./gen/tab_part_numbers.tex
+
+[98] [99] (./gen/tab_part_numbers.tex
 Underfull \hbox (badness 3364) in paragraph at lines 1--1
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
@@ -2225,13 +1533,13 @@ Underfull \hbox (badness 3364) in paragraph at lines 2--2
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 10--10
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+Underfull \hbox (badness 10000) in paragraph at lines 8--8
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 11--11
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+Underfull \hbox (badness 10000) in paragraph at lines 9--9
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
@@ -2245,102 +1553,162 @@ Underfull \hbox (badness 3364) in paragraph at lines 13--13
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 71--71
+Underfull \hbox (badness 3364) in paragraph at lines 14--14
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 119--119
+Underfull \hbox (badness 3364) in paragraph at lines 15--15
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 120--120
+Underfull \hbox (badness 3364) in paragraph at lines 73--73
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 136--136
+Underfull \hbox (badness 3364) in paragraph at lines 121--121
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 143--143
+Underfull \hbox (badness 3364) in paragraph at lines 122--122
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 144--144
+Underfull \hbox (badness 3364) in paragraph at lines 138--138
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 147--147
+Underfull \hbox (badness 3364) in paragraph at lines 145--145
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 148--148
+Underfull \hbox (badness 3364) in paragraph at lines 146--146
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 149--149
+Underfull \hbox (badness 10000) in paragraph at lines 147--147
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 149--149
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 150--150
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 151--151
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 152--152
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 153--153
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 156--156
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 222--222
+Underfull \hbox (badness 3364) in paragraph at lines 157--157
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 223--223
+Underfull \hbox (badness 3364) in paragraph at lines 158--158
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 225--225
+Underfull \hbox (badness 3364) in paragraph at lines 231--231
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 238--238
+Underfull \hbox (badness 3364) in paragraph at lines 232--232
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 272--272
+Underfull \hbox (badness 3364) in paragraph at lines 234--234
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 273--273
+Underfull \hbox (badness 10000) in paragraph at lines 242--242
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 243--243
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 249--249
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 274--274
+Underfull \hbox (badness 10000) in paragraph at lines 251--251
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 273--273
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 274--274
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 286--286
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 275--275
+Underfull \hbox (badness 3364) in paragraph at lines 287--287
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 299--299
+Underfull \hbox (badness 3364) in paragraph at lines 288--288
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 300--300
+Underfull \hbox (badness 3364) in paragraph at lines 289--289
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 303--303
+Underfull \hbox (badness 3364) in paragraph at lines 316--316
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
@@ -2350,43 +1718,47 @@ Underfull \hbox (badness 3364) in paragraph at lines 317--317
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 323--323
+Underfull \hbox (badness 3364) in paragraph at lines 320--320
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 324--324
+Underfull \hbox (badness 3364) in paragraph at lines 334--334
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 325--325
+Underfull \hbox (badness 3364) in paragraph at lines 340--340
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 326--326
+Underfull \hbox (badness 3364) in paragraph at lines 341--341
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 327--327
+Underfull \hbox (badness 3364) in paragraph at lines 342--342
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
-) [97] [98] [99] [100] [101] (./gen/tab_codes.tex) [102] [103]
-(./gen/tab_combs.tex) [104] [105]
+
+Underfull \hbox (badness 3364) in paragraph at lines 343--343
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 344--344
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+ []
+
+) [100] [101] [102] [103] [104] [105] (./gen/tab_codes.tex) [106] [107]
+(./gen/tab_combs.tex) [108]
 
 Package enumitem Warning: Negative labelwidth. This does not make much
-(enumitem)                sense, on input line 1751.
+(enumitem)                sense, on input line 1806.
 
-
-Underfull \hbox (badness 1297) in paragraph at lines 1752--1753
-\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 Карло — почти вдвое хуже посадка знак
-ов), сила удара зависит от пальца, раскладка
- []
-
-[106] [107] (./main.aux)
+[109] [110] [111] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -2396,15 +1768,15 @@ L3 programming layer <2024-01-22>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 60002936E78F019F4D9CEBB459D38BCE;16060.
+(rerunfilecheck)             Checksum: 7D063903709535687D8CDAEC9F4E5014;16215.
  ) 
 Here is how much of TeX's memory you used:
- 30427 strings out of 476846
- 659679 string characters out of 5803823
- 2050627 words of memory out of 5000000
- 51539 multiletter control sequences out of 15000+600000
+ 30483 strings out of 476104
+ 660942 string characters out of 5795239
+ 2058627 words of memory out of 5000000
+ 51595 multiletter control sequences out of 15000+600000
  564209 words of font info for 152 fonts, out of 8000000 for 9000
- 14 hyphenation exceptions out of 8191
+ 682 hyphenation exceptions out of 8191
  89i,13n,120p,3322b,1192s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (110 pages).
+Output written on main.pdf (114 pages).

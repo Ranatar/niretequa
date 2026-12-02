@@ -27,7 +27,7 @@ const TPM2_TR = (function () {
   }
   const bar = (name, kind) => (name === 'lambe' || name === 'alda' ? (kind === 'dbl' ? 'mark:dblL' : 'mark:nas')
     : WIDE.has(name) ? `mark:${kind}W` : `mark:${kind}`);
-  const tehta = (v) => 'mark:' + v;
+  const tehta = (v) => (v === 'y' ? 'mark:ddota' : 'mark:' + v); // rev. 0.15: y -- two dots above (Shift+«-»)
 
   // units of a word: {c: [letters], m: [marks], after: [letters after the tehta]} or {v, long} or {d: diphthong}
   function units(w, table, diphs) {
@@ -147,8 +147,7 @@ const TPM2_TR = (function () {
     let pend = null; // a short vowel waiting for the next consonant
     const flush = () => {
       if (!pend) return;
-      if (pend.v === 'y') out.push({ k: null, src: pend.src, warn: 'гласной y (две точки сверху) на челноке нет' });
-      else out.push({ k: TW.telco, src: pend.src }, { k: tehta(pend.v), src: '' });
+      out.push({ k: TW.telco, src: pend.src }, { k: tehta(pend.v), src: '' });
       pend = null;
     };
     for (let i = 0; i < U.length; i++) {
@@ -161,8 +160,7 @@ const TPM2_TR = (function () {
         letters.forEach((L, j) => out.push({ k: TW[L], src: j === letters.length - 1 ? u.src : '' }));
         for (const m of u.m) out.push({ k: m, src: '' });
         if (pend) {
-          if (pend.v === 'y') out.push({ k: null, src: pend.src, warn: 'гласной y (две точки сверху) на челноке нет' });
-          else out.push({ k: tehta(pend.v), src: pend.src });
+          out.push({ k: tehta(pend.v), src: pend.src });
           pend = null;
         }
         if (u.lab) out.push({ k: TW.vala, src: '', warn: 'завитка w на челноке нет: w записано валой' });
@@ -171,7 +169,7 @@ const TPM2_TR = (function () {
       flush();
       if (u.d) { const [L, v] = SDIPH[u.d]; out.push({ k: TW[L], src: u.d }, { k: tehta(v), src: '' }); continue; }
       if (u.long) {
-        if (u.v === 'y') out.push({ k: null, src: u.src, warn: 'долгой y на челноке нет' });
+        if (u.v === 'y') out.push({ k: 0xe02c, src: u.src }, { k: 'mark:ddota', src: '' }); // rev. 0.15: long y on the long carrier
         else out.push({ k: 'combo:ára+' + u.v, src: u.src });
         continue;
       }

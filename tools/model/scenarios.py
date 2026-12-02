@@ -129,7 +129,7 @@ def run(verbose=True):
             for lk in (0.0, 1.0):
                 su = P.MARK_REF_U if 'O' in fr else 0.0          # a dead mark retracts the unit to the step of memory 0
                 st = PT.State(pressed={k['n']: 1.0}, frames=fr, tier=tier, lock=lk, slide_u=su)
-                for r in check_moving(st, [f"key{k['n']}", f"kspring{k['n']}", 'bail', 'sel', 'bit', 'tier', 'follow', 'lock', 'spring', 'nsel', 'orod', 'orock',
+                for r in check_moving(st, [f"key{k['n']}", f"kspring{k['n']}", 'bail', 'sel', 'bit', 'tier', 'follow', 'lock', 'spring', 'nsel', 'orod', 'orock', 'barpad',
                                            'obc', 'stop', 'uframe']):
                     out.append((f"key {k['id']} tier {tier} lock {lk}",) + r)
     report['keys'] = out
@@ -179,10 +179,45 @@ def run(verbose=True):
                 continue
             for f in (0.5, 1.0):
                 feel, fr = RD.read_state(v, f)
-                st = PT.State(pos=float(m), row=float(r_), detent=1.0, feel=feel, frames=fr, mem={'B': float(v[1]) * f, 'C': float(v[2]) * f})
-                for r in check_moving(st, ['feel', 'slide', 'followB', 'followC', 'followW']):
+                st = PT.State(pos=float(m), row=float(r_), detent=1.0, feel=feel, frames=fr,
+                              mem={'B': float(v[1]) * f, 'C': float(v[2]) * f, 'H': float(v[3]) * f})
+                for r in check_moving(st, ['feel', 'slide', 'followB', 'followC', 'followW', 'followH', 'hslide']):
                     out.append((f'read {m}/{r_ + 1} at {f}',) + r)
     report['read'] = out
+    # rev. 0.15: the height of the tehta -- sector H at every value with an above mark struck (the sheet let down), a mark
+    # below (the finger on the zero stop), the bar key (slide T to its screw), the reading of H, the reset, and the
+    # rocker on the roller with the sheet down along the whole line
+    out = []
+    import heightblock as HB
+    MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rockS', 'barpad', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
+            'spring', 'follow']
+    k310 = next(k for k in PT.key_list() if k['id'] == 'k310')
+    for kh in (0, 2, 4, 6, 8, 10):
+        for f in (0.3, 1.0):
+            st = PT.State(slide_u=(P.MARK_REF_U + 4) * f, frames={'O': 16.0 * f}, mem={'H': float(kh), 'B': 4.0})
+            for r in check_moving(st, MOVH):
+                out.append((f'above H={kh} at {f}',) + r)
+        st = PT.State(frames={'H': float(kh)}, mem={'H': float(kh)})
+        for r in check_moving(st, MOVH):
+            out.append((f'read H={kh}',) + r)
+    for f in (0.5, 1.0):
+        st = PT.State(slide_u=(P.MARK_REF_U + 9) * f, frames={'O': 16.0 * f, 'N': 16.0 * f}, mem={'H': 10.0, 'C': 9.0})
+        for r in check_moving(st, MOVH):
+            out.append((f'below with H=10 at {f}',) + r)
+        for tier in (0, 1):
+            fr = key_frames(k310, tier)
+            fr = {kk: v * f for kk, v in fr.items()}
+            st = PT.State(pressed={k310['n']: f}, frames=fr, tier=tier, slide_u=P.MARK_REF_U * f, mem={'H': 0.0})
+            for r in check_moving(st, MOVH + [f"key{k310['n']}"]):
+                out.append((f'bar key tier {tier} at {f}',) + r)
+    st = PT.State(mem={'H': 10.0, 'reset': 1.0})
+    for r in check_moving(st, MOVH):
+        out.append(('reset',) + r)
+    for car in np.linspace(P.CAR_X_START, P.CAR_X_END, 5):
+        st = PT.State(car=float(car), frames={'O': 16.0}, mem={'H': 10.0}, slide_u=P.MARK_REF_U)
+        for r in check_moving(st, MOVH + ['carriage', 'esc']):
+            out.append((f'sheet down 10 car {car:.0f}',) + r)
+    report['height'] = out
     out = []
     for st, tag in escape_states():
         for r in check_moving(st, ['esc', 'follow', 'backB', 'rock', 'key46', 'key47', 'pmu', 'escdog', 'escM', 'carriage', 'paper', 'release']):

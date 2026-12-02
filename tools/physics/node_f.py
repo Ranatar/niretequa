@@ -23,6 +23,8 @@ def chain(ch):
     if ch == 'W':
         parts = ['feeler W', 'W wire clamp', 'escapement rod Y', 'W latch rack', 'escapement bellcrank', 'escapement rod X',
                  'escapement stop', 'escapement stop finger', 'escapement tape']
+    elif ch == 'H':                      # rev. 0.15: slide H and the sleeve of sector H in the H block
+        parts = ['feeler H', 'H slide H', 'H sleeve']
     else:
         parts = [f'feeler {ch}', f'read slide {ch}', f'memory sleeve {ch}']
     return sum(g(n) for n in parts) + WIRE_G, parts

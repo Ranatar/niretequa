@@ -61,15 +61,15 @@ READ_TRAVEL = READ_C0 + READ_K * 12 + 0.5   # full feeler stroke: v = 12 (W of t
 COMB_T = 1.6                     # comb spine (radial), against the ring's inner face
 COMB_W = 6.0                     # spine width along the ring, mm
 TAB_W = 3.0                      # tab width along the ring (the feeler is 1.6 mm wide)
-TAB_H = 2.6                      # tab height (z)
-READ_DZ = {'W': 3.6, 'B': 0.0, 'C': -3.6}   # tab rows of a cell, mm above the centre of the row
-READ_CH = ('W', 'B', 'C')
-READ_F_SPRING = {'W': 1.00, 'B': 0.75, 'C': 0.78}  # rev. 0.14 stage 2b (were 0.82 / 0.62 / 0.66): on the shaft's real law, with the speed-capping governor
+TAB_H = 2.2                      # tab height (z); rev. 0.15: 2.2 (was 2.6) for the fourth tab H
+READ_DZ = {'W': 3.9, 'B': 1.3, 'C': -1.3, 'H': -3.9}   # tab rows of a cell, mm above the centre of the row (rev. 0.15: four, 2.6 apart)
+READ_CH = ('W', 'B', 'C', 'H')   # rev. 0.15: H -- the height of the tehta over this letter (heights.py)
+READ_F_SPRING = {'W': 1.00, 'B': 0.75, 'C': 0.78, 'H': 0.78}  # rev. 0.14 stage 2b (were 0.82 / 0.62 / 0.66): on the shaft's real law, with the speed-capping governor
 READ_TIP_E = 0.15             # rev. 0.14 stage 2b: elastomer tip on each feeler (restitution on its tab; bare steel 0.5)
 _OLD_READ_F_SPRING = {'W': 0.82, 'B': 0.62, 'C': 0.66}  # N, feeler springs (long, nearly constant over the stroke); rev. 0.14: node F with the carbon rods and the flywheel (a light cycle 0.27 s)
                                                  # (physics checks, node F): 0.6/0.45/0.45 N did not bring the feelers
                                                  # to their tabs in the window; with the carbon rods Y and X they do
-READ_F_LOAD = {'W': 0.35, 'B': 0.3, 'C': 0.3}     # N, what each feeler drags out: the escapement return spring (0.2 N
+READ_F_LOAD = {'W': 0.35, 'B': 0.3, 'C': 0.3, 'H': 0.3}     # N, what each feeler drags out: the escapement return spring (0.2 N
                                                  # in rev. 0.10); on B and C the follower and its pawl (as the old
                                                  # frames: 0.3 N); the wire's friction in its housing
 READ_RAMP = (22.0, 47.0)                          # cam ramps: release before 'read'[0], return after 'read'[1]

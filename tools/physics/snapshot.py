@@ -93,7 +93,14 @@ def state_list(quick=False):
                 continue
             feel, fr = RD.read_state(v, 1.0)
             out.append((f'read {m}/{r_ + 1}', 'read', S(pos=float(m), row=float(r_), detent=1.0, feel=feel, frames=fr,
-                                                        mem={'B': float(v[1]), 'C': float(v[2])})))
+                                                        mem={'B': float(v[1]), 'C': float(v[2]), 'H': float(v[3])})))
+    # rev. 0.15: the H block -- every motion of its parts (sector H by slides H and T, the carrier and the finger, the pawl,
+    # the rocker and the sheet)
+    for kh in (0, 5, 10):
+        out.append((f'height above H={kh}', 'height', S(frames={'O': 16.0}, mem={'H': float(kh), 'B': 4.0}, slide_u=P.MARK_REF_U + 4)))
+        out.append((f'height read H={kh}', 'height', S(frames={'H': float(kh) * P.READ_K}, mem={'H': float(kh)})))
+    out.append(('height below', 'height', S(frames={'O': 16.0, 'N': 16.0}, mem={'H': 10.0, 'C': 4.0}, slide_u=P.MARK_REF_U + 4)))
+    out.append(('height reset', 'height', S(mem={'H': 10.0, 'reset': 1.0})))
     es = SC.escape_states()
     for i, (st, tag) in enumerate(es):
         if not quick or i % 4 == 0:

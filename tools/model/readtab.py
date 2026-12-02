@@ -29,13 +29,13 @@ for m in range(P.NPOS):
         glyph = ''.join(f'\\symbol{{"{c:X}}}' for c in cps) if cps else ''
         rf = [RD.face_r(x) for x in v]
         a = next(x for x in audit if x['pos'] == m and x['row'] == r + 1)
-        rows.append(f"{m} & {r + 1} & {{\\tgsmall {glyph}}} & {it['label']} & {it['w']} & {v[1]} & {v[2]} & "
-                    f"{f(rf[0], 1)} & {f(rf[1], 1)} & {f(rf[2], 1)} & {'да' if a['ok'] else '\\textbf{нет}'}\\\\\n")
+        rows.append(f"{m} & {r + 1} & {{\\tgsmall {glyph}}} & {it['label']} & {it['w']} & {v[1]} & {v[2]} & {v[3]} & "
+                    f"{f(rf[0], 1)} & {f(rf[1], 1)} & {f(rf[2], 1)} & {f(rf[3], 1)} & {'да' if a['ok'] else '\\textbf{нет}'}\\\\\n")
 open(os.path.join(gen, 'tab_combs.tex'), 'w').write(''.join(rows))
 
 # the channels
 rows = []
-for ch, name, rng in (('W', 'ширина $w - 4$', (0, 12)), ('B', 'отвод $b$', (1, 8)), ('C', 'отвод $c$', (1, 9))):
+for ch, name, rng in (('W', 'ширина $w - 4$', (0, 12)), ('B', 'отвод $b$', (1, 8)), ('C', 'отвод $c$', (1, 9)), ('H', 'высота техты $h$', (0, 10))):
     rows.append(f"{ch} & {name} & {rng[0]}--{rng[1]} & {f(RD.face_r(rng[0]))}--{f(RD.face_r(rng[1]))} & "
                 f"{f(P.READ_DZ[ch], 1)} & {f(P.READ_F_SPRING[ch], 2)} & {f(P.READ_F_LOAD[ch], 2)}\\\\\n")
 open(os.path.join(gen, 'tab_read.tex'), 'w').write(''.join(rows))

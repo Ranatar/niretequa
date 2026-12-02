@@ -21,7 +21,7 @@ for fs in FONTSETS:
     shr = len(set(x[0] for x in (pr.get('shrunk') or []))) if 'shrunk' in pr else 0
     rg = R['ranges']
     rows.append(f"{R['name'].replace('Tengwar ', '')} & {f2(pr['scale'])} & {rg['w'][0]}--{rg['w'][1]} & {rg['b'][0]}--{rg['b'][1]} & "
-                f"{rg['c'][0]}--{rg['c'][1]} & {len(pr.get('pad', []))} & {len(pr.get('shift', []))} & {shr} & "
+                f"{rg['c'][0]}--{rg['c'][1]} & {rg.get('h', [0, 0])[1]} & {R.get('height', {}).get('k_bar', '—')} & {len(pr.get('pad', []))} & {len(pr.get('shift', []))} & {shr} & "
                 f"{f1(R['combs']['mass_g'])} & {f1(R['combs']['I_kgmm2'])} & {R['read']['n'] - R['read']['bad']}/{R['read']['n']} & "
                 f"{R['strike']['n'] - R['strike']['bad']}/{R['strike']['n']}\\\\\n")
     n_ok += bool(R['ok'])

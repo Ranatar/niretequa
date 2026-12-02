@@ -27,17 +27,70 @@ def slug(name):
     return _slugs[name]
 
 
+_HEIGHTS = None
+
+
+def heights():
+    """rev. 0.15: (H, k_bar, dy, report) of the font (heights.py); also puts h into D.ITEMS and K_BAR / MARK_DY into D."""
+    global _HEIGHTS
+    if _HEIGHTS is None:
+        import heights as HT
+        _HEIGHTS = HT.load(D, slug)
+        H, k_bar, dy, rep = _HEIGHTS
+        for key, it in D.ITEMS.items():
+            if it.get('kind') in D.ADV:
+                it['h'] = H.get(key, 0)
+        D.K_BAR, D.MARK_DY, D.HEIGHTS = k_bar, dy, rep
+        # a mark raised by its dy must stay inside the hammer's window (one hammer for every set: fontprof.WIN_Z); a mark
+        # that would leave it is lowered to the window's top less 0.05 mm (the font's place is then that much lower)
+        if D.FONT_ID != 'alcarin':
+            import fontprof as FPR
+            s = P.EM / 1000
+            for mk in list(dy):
+                it = D.ITEMS.get('mark:' + mk)
+                if not it or it.get('missing') or it.get('glyph') is None or dy[mk] <= 0:
+                    continue
+                top = slug(it['glyph']).bounds[3] * s + dy[mk] * s
+                lim = FPR.WIN_Z[1] - 0.05
+                if top > lim:
+                    new = round(dy[mk] - (top - lim) / s, 1)
+                    rep['notes'].append(f"{it['label']}: dy {dy[mk]} -> {new} (окно молотка)")
+                    dy[mk] = new
+    return _HEIGHTS
+
+
+def mark_dy(k):
+    """rev. 0.15: vertical place (mm) of a dead mark on its type: its font height over an ordinary letter (dy), and for
+    a bar above, k_bar steps lower -- the bar key lets the sheet down by k_bar before the bar is struck."""
+    import heights as HT
+    H, k_bar, dy, rep = heights()
+    key = k.split(':', 1)[1] if isinstance(k, str) and k.startswith('mark:') else None
+    if key is None:
+        return 0.0
+    y = dy.get(key, 0.0) * P.EM / 1000
+    if key in HT.BARS:
+        y -= k_bar * HT.HU
+    return y
+
+
+def is_bar(k):
+    """rev. 0.15: the nasal bars above (their key also lets the sheet down by k_bar)."""
+    import heights as HT
+    return isinstance(k, str) and k.startswith('mark:') and k.split(':', 1)[1] in HT.BARS
+
+
 def item_glyphs(k):
-    """(glyph, origin x in mm relative to the hammer axis) for an item on the shuttle."""
+    """(glyph, origin x, origin y) in mm relative to the hammer axis and the type's line, for an item on the shuttle.
+    rev. 0.15: the y (dead marks: mark_dy)."""
     it = D.ITEMS[k]; s = P.EM / 1000
     if it.get('missing') or it.get('glyph') is None:       # rev. 0.11: a sign the font lacks: an empty cell
         return []
     if it['kind'] in D.ADV:
-        res = [(it['glyph'], it['a'] * P.U - it['ax'] * s)]
+        res = [(it['glyph'], it['a'] * P.U - it['ax'] * s, 0.0)]
         if it['kind'] == 'C':
-            res.append((it['mark'], it['a'] * P.U - D.MARK_AX[it['mark']] * s))
+            res.append((it['mark'], it['a'] * P.U - D.MARK_AX[it['mark']] * s, 0.0))
         return res
-    return [(it['glyph'], P.MARK_REF_U * P.U - it['ax'] * s)]
+    return [(it['glyph'], P.MARK_REF_U * P.U - it['ax'] * s, mark_dy(k))]
 
 
 def row_baseline(srow):
@@ -51,9 +104,9 @@ def position_outline(m):
         k = L[srow - 1][m]
         if k is None:
             continue
-        for g, x0 in item_glyphs(k):
+        for g, x0, y0 in item_glyphs(k):
             gg = affinity.scale(slug(g), s, s, origin=(0, 0))
-            geoms.append(affinity.translate(gg, x0, row_baseline(srow)))
+            geoms.append(affinity.translate(gg, x0, row_baseline(srow) + y0))
     return unary_union(geoms) if geoms else None
 
 
@@ -66,7 +119,7 @@ def extents():
             for k in pair:
                 if k is None:
                     continue
-                gs = [affinity.translate(affinity.scale(slug(g), s, s, origin=(0, 0)), x0, 0) for g, x0 in item_glyphs(k)]
+                gs = [affinity.translate(affinity.scale(slug(g), s, s, origin=(0, 0)), x0, y0) for g, x0, y0 in item_glyphs(k)]
                 if not gs:
                     continue
                 b = unary_union(gs).bounds

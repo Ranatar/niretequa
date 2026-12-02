@@ -4,6 +4,21 @@ from manifold3d import Manifold
 
 # designed contacts: (substring a, substring b)
 ALLOW = [
+    # rev. 0.15: the H block -- axle in the bracket and the sleeve, slides on their guides and the rollers, the carrier on
+    # its rod with the finger in its slot and the springs, the pawl on its axle; the bar pad on its guides; the rocker
+    # on its drum (friction) and the roller's shaft; the wires' clips and blocks on what carries them
+    ('H axle', 'H bracket'), ('H axle', 'H sleeve'), ('H slide', 'H sleeve'), ('H slide', 'guides'), ('H slide', 'H k_bar screw'),
+    ('H bracket', 'guides'), ('H bracket', 'H cable end'), ('H bracket', 'H k_bar screw'), ('H bracket', 'base plate'),
+    ('H pawl', 'H pawl axle'), ('H pawl lifter', 'H pawl axle'), ('H pawl', 'H pawl lifter'), ('H pawl axle', 'H bracket'), ('H pawl', 'H sleeve'),
+    ('H carrier', 'H carrier rod'), ('H carrier rod', 'H bracket'), ('H finger', 'H carrier'), ('H carrier spring', 'H carrier'),
+    ('H carrier spring', 'H bracket'), ('H cable end', 'H bracket'), ('H finger', 'H sleeve'), ('H finger', 'H bracket'),
+    ('bar pad', 'guides'), ('bar pad', 'bar pad cable end'), ('bar pad guides', 'base plate'), ('bar pad spring', 'bar pad'), ('bar pad post', 'base plate'), ('bar pad spring', 'bar pad post'), ('bar pad spring', 'bar pad guides'), ('bar pad cable end', 'bar pad post'), ('bar pad pulley', 'bar pad post'),
+    ('grub k310', 'bar pad'),
+    ('feed roller shaft end', 'feed roller'), ('feed roller shaft end', 'carriage end plate'), ('shift drum', 'feed roller shaft end'),
+    ('shift rocker', 'shift drum'), ('shift cable bracket', 'carriage end plate'), ('shift cable end', 'shift cable bracket'),
+    ('shift rocker spring', 'shift rocker'), ('shift rocker spring', 'shift cable end'), ('shift rocker spring', 'shift cable bracket'),
+    ('O wire clip', 'W follower axis'), ('N wire eyelet', 'stop selector lever'), ('N wire housing block', 'motor cheek'),
+    ('reset wire eyelet', 'memory pawl lifter'), ('reset wire clip', 'memory pawl shaft'),
     # rev. 0.14 stage 2b: the governor's brake -- collars on the arbor (fixed pinned, sliding), the felt on the plate,
     # the leaf springs in the collars and the weights on the springs, the arbor's end in the plate
     ('governor sliding collar', 'governor arbor'), ('governor fixed collar', 'governor arbor'), ('governor brake pad', 'governor brake plate'),

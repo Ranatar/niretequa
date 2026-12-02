@@ -55,7 +55,7 @@ for k, b in bom.items():
         continue
     extra[b['note'] or NOTE.get(k, k)] += b['qty']
 for note, q in sorted(extra.items()):
-    rows.append((note.replace('—', '--'), q, ''))
+    rows.append((note.replace('—', '--').replace('_', '\\_'), q, ''))  # rev. 0.15: notes may hold k_bar
 w('tab_model_buy.tex', ''.join(f'{a} & {b} & {c}\\\\\n' for a, b, c in rows))
 
 # printed parts by group

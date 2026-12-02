@@ -25,7 +25,7 @@ ONLY = [tuple(map(int, t.split(','))) for t in os.environ.get('STRIKE_ONLY', '')
 
 def expected(k):
     s = P.EM / 1000; base = P.ZP - 0.18 * P.EM
-    gs = [affinity.translate(affinity.scale(TB.slug(g), s, s, origin=(0, 0)), x0, base) for g, x0 in TB.item_glyphs(k)]
+    gs = [affinity.translate(affinity.scale(TB.slug(g), s, s, origin=(0, 0)), x0, base + y0) for g, x0, y0 in TB.item_glyphs(k)]
     return unary_union(gs).buffer(0)
 
 

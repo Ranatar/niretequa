@@ -1,0 +1,454 @@
+"""rev. 0.15: the height of the tehta -- the H block, the bar pad, the wires, the shift of the sheet.
+
+How it works (main.tex, sec. "Высота техты"):
+  * every advancing letter's cell on the comb has a fourth tab H (heights.py: h steps of HU = u/2); feeler H reads it
+    with W, B and C and its wire draws slide H down h mm. The follower H of sector H rides slide H, the sector turns,
+    its pawl holds it (like B and C). The R frame of the next advancing letter lifts the pawl (a wire from the pawl
+    lifter of B and C), and the sector goes back to zero.
+  * the bar key (k310, the nasal bars above) has a lug over the bar pad; the pad's wire (through a spring) draws slide
+    T down until slide T sits on its screw -- k_bar mm, set once per font set. Follower T rides slide T on the same
+    sleeve: the sector goes to the larger of h and k_bar, and the ratchet keeps it.
+  * a dead mark above: frame O turns the O follower; its second arm draws the O wire, which pulls the shift carrier
+    forward through a spring until the carrier's finger meets the step of sector H for the value it holds: s0 + k mm.
+    A mark below (N): the N lever's wire has already moved the finger 5 mm aside, to the zero stop (s0, no shift).
+  * the carrier's wire turns the shift rocker on the feed roller (left end plate of the carriage) through a friction
+    clamp; the roller lets the sheet down by k HU (after the free travel s0 in the anchor's slot). After the blow the
+    key comes back, frame O and the carrier return, the rocker's spring takes the roller (and the sheet) back.
+So the mark lands k HU higher on the sheet than over an ordinary letter; the type does not move and the hammer's window
+over the shuttle does not change.
+
+The H block stands in the left tower of the case, on the base plate, free of everything else; the wires (Bowden) run
+to it from the reading post (H), the bar pad (T), the O follower (drive), the N lever (gate) and the pawl lifter of
+B and C (reset), and from it to the carriage (shift). As for B and C the housings are not drawn, only their ends."""
+import math
+import numpy as np
+from manifold3d import CrossSection
+import params as P
+import links as LK
+import geo
+from geo import box, cyl, zcyl, rotx, roty, union
+import heights as HT
+
+# ------------------------------------------------------------------------------------------------ geometry
+XB = (-218.0, -214.0)            # bracket plate (YZ), on the base plate
+Y_H, Z_H = -318.0, 94.0          # sector H axis (along X); the tower's ledge is at 135.8
+AX_X = (-218.0, -185.0)          # axle 4 mm: through the bracket
+SLV_X = (-213.5, -188.0)         # sleeve (tube 7 mm)
+SLV_R = 3.5
+X_FH, X_FT = -211.5, -205.5      # followers H and T (arms 3 mm)
+X_SEC = -198.5                   # sector plate (3 mm)
+R_TEETH = 26.0
+FOLLOW_R, H0 = LK.FOLLOW_R, LK.H0
+THETA0 = math.degrees(math.asin(H0 / FOLLOW_R))
+F0 = 30.0                        # finger tip at rest: radius from the axis on the +Y side, at the axis height
+S0 = 0.5                         # free travel of the finger before step 0 (and the slot in the rocker's anchor)
+DS = 1.0                         # finger travel per step
+N_GATE = 5.0                     # the N wire moves the finger 5 mm toward -X onto the zero stop
+SL_W = 4.0
+SL_Y = (Y_H - FOLLOW_R * math.cos(math.radians(THETA0)) - 6.0, Y_H - FOLLOW_R * math.cos(math.radians(THETA0)) + 6.0)
+SL_TOP = Z_H - H0 - LK.ROLLER_R  # slide top at rest (95)
+SL_H = 20.0
+SL_RODS_DY = 3.8
+SHELF_Z = (52.0, 56.0)           # shelf from the bracket: guide rods, housing ends, the k_bar screw
+CAR_ROD = (-190.0, Z_H + 23.0)   # carrier rod (along Y): x, z -- out of the reach of the steps (radius > 30) and under the pawl
+CAR_Y = (Y_H + F0 + 5.0, Y_H + F0 + 19.0)   # carrier at rest (finger at its front)
+ROD_Y = (Y_H + 16.0, Y_H + F0 + 23.0)       # the rear block's face is the carrier's rest stop
+PAWL_X = X_SEC
+PZ = Z_H + R_TEETH + 3.0
+PAX = (Y_H + 9.0, PZ + 3.0)
+
+
+def follower_angle(s):
+    return math.degrees(math.asin(min(1.0, (H0 + s) / FOLLOW_R)))
+
+
+def theta(k):
+    """Sector turn (deg) for value k."""
+    return follower_angle(DS * k) - THETA0
+
+
+def step_r(k):
+    return F0 - S0 - DS * k
+
+
+def slide_t(st):
+    """Travel of slide T (mm): the bar pad's travel (frames['T'], the bar key's grub: k_bar + T_OVER at most), stopped by
+    the k_bar screw (the last T_OVER is the wire's give)."""
+    import data as D, typeblocks as TB
+    TB.heights()
+    return min(st.frames.get('T', 0.0), DS * D.K_BAR)
+
+
+T_OVER = 0.3                     # mm: the bar pad's travel past slide T's screw (the wire's give)
+
+
+def t_gap():
+    """Gap of the bar key's grub over the bar pad (mm): the pad travels k_bar + T_OVER."""
+    import data as D, typeblocks as TB
+    TB.heights()
+    return P.TP - (DS * D.K_BAR + T_OVER)
+
+
+def sector_turn(st):
+    """Turn of sector H (deg): the larger of what slides H and T ask and what the pawl holds."""
+    s = max(st.frames.get('H', 0.0), slide_t(st), st.mem.get('H', 0.0) * DS)
+    return follower_angle(min(s, DS * HT.H_MAX)) - THETA0
+
+
+def held(st):
+    """The value sector H holds (steps)."""
+    return max(st.mem.get('H', 0.0), round(max(st.frames.get('H', 0.0), slide_t(st)) / DS))
+
+
+def o_pull(s_o):
+    """Pull of the O wire (mm) when frame O is down s_o mm: the second arm of the O follower, 13 mm, up."""
+    d = LK.follower_angle(min(s_o, LK.O_CLAMP)) - LK.THETA0
+    return O_ARM2 * math.sin(math.radians(d))
+
+
+O_ARM2 = 13.0
+
+
+def n_gate(st):
+    return N_GATE * min(1.0, LK.n_shift(st.frames.get('N', 0.0)) / LK.N_SHIFT)
+
+
+def carrier_travel(st):
+    """Carrier travel (mm, -Y): the O wire pulls through its spring until the finger meets the step (or the zero stop)."""
+    pull = o_pull(st.frames.get('O', 0.0))
+    if pull <= 0:
+        return 0.0
+    gated = n_gate(st) >= N_GATE - 1e-6
+    stop = S0 if gated else S0 + DS * held(st)
+    return min(pull, stop)
+
+
+def sheet_shift(st):
+    """How far the sheet is let down (mm) in this state: (carrier travel - s0) steps of HU."""
+    return max(0.0, carrier_travel(st) - S0) / DS * HT.HU
+
+
+# rocker on the feed roller: the wire's pull p (mm, after s0) turns the roller p / L_ROCK rad, the sheet goes p * r / L
+L_ROCK = P.ROLLER[2] * DS / HT.HU       # 26.5 mm: 1 mm of wire per step of HU
+
+
+def rocker_deg(st):
+    return math.degrees(sheet_shift(st) / P.ROLLER[2])
+
+
+# ------------------------------------------------------------------------------------------------ meshes
+def sector_plate():
+    """Sector H in the YZ plane at X_SEC, at rest: saw teeth on top (the pawl straight above), steps toward +Y."""
+    ys, zs = Y_H, Z_H
+    th = [theta(k) for k in range(HT.H_MAX + 1)]
+    pol = lambda r, a: (ys + r * math.cos(math.radians(a)), zs + r * math.sin(math.radians(a)))
+    pts = []
+    a_lo, a_hi = 90.0 - th[-1] - 4.0, 90.0 + 4.0
+    pts.append(pol(6.0, a_lo))
+    for t in reversed(th):
+        a = 90.0 - t
+        for da, rr in ((-1.2, R_TEETH - 1.6), (0.0, R_TEETH)):
+            pts.append(pol(rr, a + da))
+    pts.append(pol(R_TEETH, a_hi)); pts.append(pol(6.0, a_hi))
+    mids = [2.0] + [-(th[k] + th[k + 1]) / 2 for k in range(len(th) - 1)] + [-th[-1] - 2.0]
+    st = [pol(5.5, mids[0])]
+    for k in range(len(th)):
+        for t in np.linspace(mids[k], mids[k + 1], 4):
+            st.append(pol(step_r(k), t))
+    st.append(pol(5.5, mids[-1]))
+    prof = CrossSection([geo._ccw(pts)]) + CrossSection([geo._ccw(st)])
+    m = prof.extrude(3.0).transform(np.array([[0, 0, 1, X_SEC - 1.5], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    return m
+
+
+def follower(x):
+    r = FOLLOW_R
+    arm = box(x - 1.5, x + 1.5, Y_H - r, Y_H, Z_H - 1.5, Z_H + 1.5) + cyl((x - 1.5, Y_H - r, Z_H), (x + 1.5, Y_H - r, Z_H), LK.ROLLER_R, 16)
+    return rotx(arm, THETA0, Y_H, Z_H)
+
+
+def sleeve_mesh():
+    m = cyl((SLV_X[0], Y_H, Z_H), (SLV_X[1], Y_H, Z_H), SLV_R, 24)
+    m = m + follower(X_FH) + follower(X_FT) + sector_plate()
+    m = m + cyl((X_SEC - 1.5, Y_H, Z_H), (X_SEC + 1.5, Y_H, Z_H), 6.0, 24)
+    return m - cyl((SLV_X[0] - 1, Y_H, Z_H), (SLV_X[1] + 1, Y_H, Z_H), 2.05, 16)
+
+
+def slide_mesh(x, lug=False):
+    m = box(x - SL_W / 2, x + SL_W / 2, *SL_Y, SL_TOP - SL_H, SL_TOP)
+    if lug:                                            # slide T: a lug toward +X that sits on the k_bar screw
+        yc = (SL_Y[0] + SL_Y[1]) / 2
+        m = m + box(x + SL_W / 2, x + SL_W / 2 + 3.0, yc - 2.0, yc + 2.0, SL_TOP - SL_H, SL_TOP - SL_H + 3.0)
+    yc = (SL_Y[0] + SL_Y[1]) / 2
+    for dy in (-SL_RODS_DY, SL_RODS_DY):
+        m = m - zcyl(x, yc + dy, SL_TOP - SL_H - 1, SL_TOP - 5.0, 1.05, 12)
+    return m
+
+
+def bracket_mesh():
+    yc = (SL_Y[0] + SL_Y[1]) / 2
+    y0, y1 = SL_Y[0] - 8.0, ROD_Y[1] + 4.0
+    zt = PAX[1] + 5.0
+    m = box(*XB, y0, y1, 0.0, zt)
+    m = m + box(XB[0] - 8.0, XB[1] + 8.0, y0, y1, 0.0, 4.0)                     # foot on the base plate (4 screws)
+    m = m - box(XB[0] - 9.0, XB[1] + 9.0, -330.0, -314.0, 18.0, 54.0)            # notch round the W follower's bracket
+    m = m + box(XB[1], X_FT + 4.0, SL_Y[0] - 3.0, SL_Y[1] + 3.0, *SHELF_Z)      # shelf under the slides
+    m = m + box(XB[1], XB[1] + 6.0, SL_Y[0] - 3.0, -331.0, 4.0, SHELF_Z[0])      # its web (in front of the W follower's bracket)
+    # rod blocks for the carrier, right of the sector, hung from arms at radius > 28 from the axis
+    x, z = CAR_ROD
+    for ya, yb in ((ROD_Y[0] - 1.0, ROD_Y[0] + 4.0), (ROD_Y[1] - 4.0, ROD_Y[1] + 1.0)):
+        m = m + box(x - 3.0, x + 4.0, ya, yb, z - 4.0, z + 4.0)
+        m = m + box(XB[1], x + 4.0, ya, yb, Z_H + 25.0, Z_H + 29.0) + box(x - 3.0, x + 4.0, ya, yb, z + 4.0, Z_H + 29.0)
+    m = m + box(x - 6.5, x - 2.5, ROD_Y[1] + 9.0, ROD_Y[1] + 12.0, z - 2.0, z + 2.0) + box(x - 6.5, x - 2.5, ROD_Y[1] + 1.0, ROD_Y[1] + 12.0, z + 2.0, Z_H + 29.0)
+    # zero stop: the finger, moved aside by N, stops on it at s0 (no shift)
+    xz = X_SEC - N_GATE
+    m = m + box(XB[1], xz + 1.5, Y_H + F0 - S0 - 4.0, Y_H + F0 - S0, Z_H - 3.0, Z_H + 3.0)
+    for xx in (X_FH, X_FT):
+        for dy in (-SL_RODS_DY, SL_RODS_DY):
+            m = m - zcyl(xx, yc + dy, SHELF_Z[0] - 1, SHELF_Z[1] + 1, 1.0, 12)
+    m = m - zcyl(X_FT + 3.25, yc, SHELF_Z[0] - 1, SHELF_Z[1] + 1, 1.25, 12)     # the k_bar screw (M3, tapped)
+    m = m - zcyl(X_FH, yc, SHELF_Z[0] - 6.5, SHELF_Z[0], 1.8, 16)               # pocket of the H housing end in the web,
+    m = m - box(X_FH - 1.2, X_FH + 1.2, yc, -330.0, SHELF_Z[0] - 6.5, SHELF_Z[0])   # open to the web's rear face (the housing)
+    m = m - cyl((XB[0] - 1, Y_H, Z_H), (XB[1] + 1, Y_H, Z_H), 2.05, 16)
+    m = m - cyl((XB[0] - 1, *PAX), (XB[1] + 1, *PAX), 1.55, 12)
+    m = m - cyl((x, ROD_Y[0] - 2, z), (x, ROD_Y[1] + 2, z), 1.55, 12)
+    return m
+
+
+def carrier_mesh():
+    x, z = CAR_ROD
+    m = box(x - 3.0, x + 3.0, *CAR_Y, z - 3.0, z + 3.0)
+    m = m - cyl((x, CAR_Y[0] - 1, z), (x, CAR_Y[1] + 1, z), 1.65, 12)
+    m = m + box(X_SEC - 3.0, x - 3.0, CAR_Y[0], CAR_Y[0] + 6.0, z - 1.5, z + 1.5)        # arm to the finger guide
+    m = m + box(x + 3.0, x + 6.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 3.0, z + 3.0)            # wire anchors (O in front, shift behind)
+    m = m + box(x - 6.0, x - 3.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 2.0, z + 2.0)            # the spring's hook
+    return m
+
+
+def finger_mesh():
+    """Finger: a strip down from the carrier's arm to the axis height, its tip at F0 on the +Y side."""
+    # as the stop finger of B and C: a short nose at the axis height (+-0.7 mm) and the upright 5 mm behind its face, so
+    # that the steps of smaller values, turned above the axis, pass in front of the upright
+    yt = Y_H + F0
+    m = box(X_SEC - 1.0, X_SEC + 1.0, yt, yt + 7.0, Z_H - 0.7, Z_H + 0.7)
+    m = m + box(X_SEC - 1.0, X_SEC + 1.0, yt + 5.0, yt + 7.0, Z_H - 0.7, CAR_ROD[1] - 1.5)
+    m = m + box(X_SEC - 2.5, X_SEC + 2.5, yt + 5.0, yt + 10.0, CAR_ROD[1] - 1.5, CAR_ROD[1] + 1.5)
+    return m
+
+
+def pawl_mesh():
+    x = PAWL_X; ys, zs = Y_H, Z_H
+    paw = box(x - 1.5, x + 1.5, ys - 1.0, PAX[0], PZ - 1.0, PZ + 1.0) + box(x - 1.5, x + 1.5, ys - 1.0, ys + 1.0, PZ - 3.0, PZ) + \
+        cyl((x - 1.5, *PAX), (x + 1.5, *PAX), 2.8, 16)
+    return paw - cyl((x - 2, *PAX), (x + 2, *PAX), 1.55, 12)
+
+
+def lifter_mesh():
+    x = PAWL_X
+    lif = box(x - 4.0, x + 4.0, Y_H + 2.0, Y_H + 4.0, PZ - 2.7, PZ - 1.3) + box(x + 2.0, x + 4.0, Y_H + 2.0, PAX[0], PZ - 2.7, PZ + 3.0)
+    lif = lif + cyl((x + 2.0, *PAX), (x + 4.0, *PAX), 2.8, 16) + box(x + 2.0, x + 4.0, PAX[0], PAX[0] + 10.0, PAX[1] - 1.0, PAX[1] + 1.0)
+    return lif - cyl((x + 1.5, *PAX), (x + 4.5, *PAX), 1.55, 12)
+
+
+# ------------------------------------------------------------------------------------------------ parts
+def h_block(st, Part, COL):
+    import typeblocks as TB
+    TB.heights()
+    parts = []
+    grey = (110, 112, 120)
+    parts.append(Part('H bracket', 'height', 'print', bracket_mesh(), grey, 'h_bracket', 'PETG',
+                      note='кронштейн блока высоты на основании (левая башня): ось сектора, полка ползунков, направляющая каретки сдвига, нулевой упор'))
+    parts.append(Part('H axle', 'height', 'buy', cyl((AX_X[0], Y_H, Z_H), (AX_X[1], Y_H, Z_H), 2.0, 16), COL['steel'], 'rod4x35', 'сталь',
+                      'ось сектора H, 4 мм, консоль в кронштейне'))
+    d = sector_turn(st)
+    parts.append(Part('H sleeve', 'height', 'print', rotx(sleeve_mesh(), d, Y_H, Z_H), COL['sector'], 'h_sleeve', 'PETG',
+                      note='втулка сектора H: повторители H и T, сектор с храповиком и ступенями сдвига; пружина к нулю 0,15 Н·мм', mov='followH'))
+    # slides H and T with their guides; the k_bar screw under T
+    yc = (SL_Y[0] + SL_Y[1]) / 2
+    for name, x in (('H', X_FH), ('T', X_FT)):
+        s = st.frames.get('H', 0.0) if name == 'H' else slide_t(st)
+        parts.append(Part(f'H slide {name}', 'height', 'print', slide_mesh(x, name == 'T').translate((0, 0, -s)), (120, 140, 190), f'h_slide_{name}', 'PETG',
+                          note=('ползунок H: под роликом повторителя H, тянется тросом щупа H' if name == 'H' else
+                                'ползунок T: под роликом повторителя T, тянется тросом от планки черты через пружину'), mov=f'hslide{name}'))
+        rods = union([zcyl(x, yc + dy, SHELF_Z[1], SL_TOP - 5.0 - HT.H_MAX - 1.0, 1.0, 12) for dy in (-SL_RODS_DY, SL_RODS_DY)])
+        parts.append(Part(f'H slide {name} guides', 'height', 'buy', rods, COL['steel'], 'rod2x25', 'сталь', 'направляющие ползунка 2 мм'))
+        parts.append(Part(f'H cable end {name}', 'height', 'buy', zcyl(x, yc, SHELF_Z[0] - 6.0, SHELF_Z[0], 1.8, 12), COL['buy'], 'bowden_end', 'сталь',
+                          'наконечник оболочки троса под полкой'))
+    import data as D
+    kb = getattr(D, 'K_BAR', 0)
+    zs = SL_TOP - SL_H - DS * kb                       # the T slide's bottom meets the screw head after k_bar mm
+    parts.append(Part('H k_bar screw', 'height', 'buy', zcyl(X_FT + 3.25, yc, SHELF_Z[0] - 3.0, zs - 0.0, 1.5, 12), COL['steel'], 'screwM3x20', 'сталь',
+                      f'винт M3 с контргайкой: ход ползунка T = k_bar ({kb} мм у этого набора)'))
+    # pawl, its axle, lifter (reset wire)
+    parts.append(Part('H pawl axle', 'height', 'buy', cyl((XB[0], *PAX), (PAWL_X + 5.0, *PAX), 1.5, 12), COL['steel'], 'rod3x30', 'сталь'))
+    up = 6.0 if st.mem.get('reset', 0.0) else 0.0
+    parts.append(Part('H pawl', 'height', 'print', rotx(pawl_mesh(), up, *PAX), COL['sector'], 'memory_pawl', 'PETG',
+                      note='собачка храповика сектора H, пружина 0,15 Н', mov='hpawl'))
+    parts.append(Part('H pawl lifter', 'height', 'print', rotx(lifter_mesh(), up, *PAX), COL['sector'], 'h_lifter', 'PETG',
+                      note='подъёмник собачки: трос сброса от подъёмника собачек B и C', mov='hpawl'))
+    # carrier, rod, finger (moved aside by N), springs, wire anchors
+    c = carrier_travel(st); g = n_gate(st)
+    parts.append(Part('H carrier rod', 'height', 'buy', cyl((CAR_ROD[0], ROD_Y[0] - 1.0, CAR_ROD[1]), (CAR_ROD[0], ROD_Y[1] + 1.0, CAR_ROD[1]), 1.5, 12),
+                      COL['steel'], 'rod3x50', 'сталь', 'направляющая каретки сдвига'))
+    parts.append(Part('H carrier', 'height', 'print', carrier_mesh().translate((0, -c, 0)), COL['pin'], 'h_carrier', 'PETG',
+                      note='каретка сдвига: тянется тросом O через пружину, палец останавливает её на ступени сектора H', mov='hcar'))
+    parts.append(Part('H finger', 'height', 'print', finger_mesh().translate((-g, -c, 0)), COL['pin'], 'h_finger', 'PETG',
+                      note='палец сдвига в пазу каретки: трос N отводит его на нулевой упор', mov='hfin'))
+    x, z = CAR_ROD
+    xs = x - 4.5
+    parts.append(Part('H carrier spring', 'height', 'buy', cyl((xs, CAR_Y[1] - c - 1.0, z), (xs, ROD_Y[1] + 9.0, z), 1.0, 12), COL['steel'], 'spring_hc',
+                      'сталь', 'пружина растяжения: возврат каретки на упор, около 0,5 Н', mov='hcarS'))
+    parts.append(Part('H cable end O', 'height', 'buy', cyl((x + 4.5, ROD_Y[0] - 6.0, z), (x + 4.5, ROD_Y[0] - 1.0, z), 1.8, 12), COL['buy'], 'bowden_end',
+                      'сталь', 'оболочка троса O (привод сдвига) в переднем блоке'))
+    parts.append(Part('H cable end S', 'height', 'buy', cyl((x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, ROD_Y[1] + 6.0, z), 1.8, 12), COL['buy'], 'bowden_end',
+                      'сталь', 'оболочка троса сдвига к каретке в заднем блоке'))
+    return parts
+
+
+# ------------------------------------------------------------------------------- the bar pad under k310
+def pad_geom():
+    """Pad at the free slot of the bail bars (index 2, the old frame B), under the code plate of the bar key; it takes
+    both tiers (4.5 mm apart in Y)."""
+    import parts as PT
+    i = P.BAIL_ORDER.index('B')
+    k = next(k for k in PT.key_list() if k['id'] == 'k310')
+    ya, yb = PT.bar_y(P.ZONE_B, i, 0), PT.bar_y(P.ZONE_B, i, 1)
+    return k['lx'], ya, yb
+
+
+def bar_pad(st, Part, COL):
+    """The pad under the bar key's grub: it goes down by frames['T'] (k_bar + T_OVER at most) and pulls the T wire, whose
+    housing end sits on a low post on the -X side, under the key plates (they come down to z = 24); a compression spring
+    on a guide takes it back up."""
+    parts = []
+    x, ya, yb = pad_geom()
+    dz = -st.frames.get('T', 0.0)
+    pad = box(x - 5.0, x + 3.5, ya - 1.8, yb + 2.0, P.BAIL_Z - 5.0, P.BAIL_Z) + box(x - 10.1, x - 5.0, yb - 1.0, yb + 2.0, P.BAIL_Z - 5.0, P.BAIL_Z - 2.0)
+    for yy in (ya - 1.0, yb + 1.0):
+        pad = pad - zcyl(x - 3.4, yy, P.BAIL_Z - 6.0, P.BAIL_Z + 1.0, 1.05, 12)
+    pad = pad - zcyl(x - 8.6, yb + 0.5, P.BAIL_Z - 6.0, P.BAIL_Z - 1.0, 0.5, 8)          # the wire's anchor hole
+    parts.append(Part('bar pad', 'height', 'print', pad.translate((0, 0, dz)), (120, 140, 190), 'bar_pad', 'PETG',
+                      note='планка черты под клавишей носовых черт: винт пластины давит её вниз на k_bar + 0,3 мм; трос T', mov='barpad'))
+    rods = union([zcyl(x - 3.4, yy, 0.0, P.BAIL_Z + 1.0, 1.0, 12) for yy in (ya - 1.0, yb + 1.0)])   # through the pad, 1 mm over it
+    parts.append(Part('bar pad guides', 'height', 'buy', rods, COL['steel'], 'rod2x25', 'сталь', 'направляющие планки черты, в основании'))
+    sp = zcyl(x - 7.0, yb + 0.5, 0.0, P.BAIL_Z - 5.0 + dz, 1.4, 16) - zcyl(x - 7.0, yb + 0.5, -1.0, P.BAIL_Z, 0.9, 12)   # under the ear (W bars pass at ya - 3)
+    parts.append(Part('bar pad spring', 'height', 'buy', sp, COL['steel'], 'comp_spring_4_17', 'сталь',
+                      'пружина сжатия под ушком: возврат планки черты, около 0,2 Н', mov='barpadS'))
+    zt = P.BAIL_Z - 1.5                 # the post's top bar: 20.5 .. 23.5, under the key plates
+    post = box(x - 13.1, x - 10.6, yb - 1.5, yb + 2.5, 0.0, zt + 3.0) + box(x - 13.1, x - 6.6, yb - 1.5, yb + 2.5, zt, zt + 3.0)
+    # the wire goes up from the pad's ear into the bar, over a pulley (axis along Y) and out along -X: the housing runs
+    # under the key plates in the free band of the old frame B
+    yw, zp = yb + 0.5, zt + 1.3
+    pocket = box(x - 11.0, x - 7.8, yw - 1.0, yw + 1.0, zt - 1.0, zt + 3.0) + cyl((x - 18.0, yw, zt + 2.3), (x - 9.0, yw, zt + 2.3), 0.5, 8)
+    hole = cyl((x - 13.6, yw, zt + 1.9), (x - 11.8, yw, zt + 1.9), 1.25, 12)
+    parts.append(Part('bar pad post', 'height', 'print', post - pocket - hole, (110, 112, 120),
+                      'bar_pad_post', 'PETG', note='стойка на основании: ролик троса T и упор его оболочки, под пластинами клавиш'))
+    parts.append(Part('bar pad pulley', 'height', 'buy', cyl((x - 9.6, yw - 0.9, zp), (x - 9.6, yw + 0.9, zp), 1.0, 16) +
+                      cyl((x - 9.6, yb - 1.5, zp), (x - 9.6, yb + 2.5, zp), 0.5, 8), COL['steel'], 'pulley_2', 'сталь',
+                      'ролик Ø2 на оси Ø1 в кармане стойки: трос T от ушка планки поворачивает к оболочке'))
+    parts.append(Part('bar pad cable end', 'height', 'buy', cyl((x - 18.6, yw, zt + 1.9), (x - 12.1, yw, zt + 1.9), 1.2, 12), COL['buy'], 'bowden_end', 'сталь',
+                      'наконечник оболочки троса T (оболочка — вдоль свободного места рамки B)'))
+    return parts
+
+
+# ------------------------------------------------------------------------------- the rocker on the feed roller
+ROCK_X = (-114.6, -110.4)       # drum and rocker on the roller's shaft, inside the left end plate (x - xc)
+ROLL_X0 = -110.0                 # the rubber of the feed roller starts here (the sheet is 216 mm: |x - xc| <= 108)
+
+
+def rocker_parts(st, Part, COL):
+    """At the left end of the feed roller, inside the left end plate: a drum on the roller's shaft, the rocker clamped
+    on it by a spring (friction), its arm L_ROCK down; the shift wire pulls the arm's end back (+Y), the roller turns
+    and lets the sheet down. A spring takes the rocker back to its stop."""
+    parts = []
+    xc = st.car
+    ry, rz, rr = P.ROLLER
+    x0, x1 = xc + ROCK_X[0], xc + ROCK_X[1]
+    phi = rocker_deg(st)
+    xi = xc - P.CAR_HALF + 3.0                               # inner face of the left end plate
+    shaft = cyl((xi - 0.0, ry, rz), (xc + ROLL_X0 + 2.0, ry, rz), 3.0, 20)
+    parts.append(Part('feed roller shaft end', 'carriage', 'buy', rotx(shaft, phi, ry, rz), COL['steel'], 'rod6x10', 'сталь',
+                      'вал валика между стенкой и резиной (ред. 0.15: место под барабан)', mov='roller'))
+    drum = cyl((x0, ry, rz), (x0 + 1.6, ry, rz), 7.0, 32) - cyl((x0 - 1, ry, rz), (x0 + 3, ry, rz), 3.05, 16)
+    parts.append(Part('shift drum', 'carriage', 'print', rotx(drum, phi, ry, rz), COL['carriage'], 'shift_drum', 'PETG',
+                      note='диск на валу валика (винт на лыске): по нему трётся обойма качалки', mov='roller'))
+    hub = cyl((x0 + 1.6, ry, rz), (x1, ry, rz), 6.0, 32) - cyl((x0 + 1.0, ry, rz), (x1 + 1.0, ry, rz), 3.1, 16)
+    arm = box(x0 + 1.6, x1, ry - 2.0, ry + 2.0, rz - L_ROCK - 3.0, rz - 5.0)
+    slot = cyl(((x0 + x1) / 2, ry - 2.5, rz - L_ROCK), ((x0 + x1) / 2, ry + 2.5, rz - L_ROCK), 0.6, 10)   # the wire's hole
+    rock = hub + arm - slot
+    parts.append(Part('shift rocker', 'carriage', 'print', rotx(rock, phi, ry, rz), COL['pin'], 'shift_rocker', 'PETG',
+                      note=f'качалка сдвига листа: обойма на валу, прижата к диску тарельчатой пружиной (трение), плечо {L_ROCK:.1f} мм вниз', mov='roller'))
+    za = rz - L_ROCK
+    yb0 = ry + 2.0 + L_ROCK * math.sin(math.radians(25.0)) + 1.0     # behind the arm's end at its largest turn
+    br = box(xi, x1, yb0 + 5.0, yb0 + 9.0, za - 3.0, za + 3.0) + box(xi, xi + 2.0, yb0 + 5.0, 30.0, za - 3.0, za + 3.0)
+    parts.append(Part('shift cable bracket', 'carriage', 'print', br - cyl(((x0 + x1) / 2, yb0 + 4.0, za), ((x0 + x1) / 2, yb0 + 10.0, za), 1.85, 12),
+                      COL['carriage'], 'shift_cable_br', 'PETG', note='упор оболочки троса сдвига на левой стенке, за концом плеча', mov='carriage'))
+    xm = (x0 + x1) / 2
+    parts.append(Part('shift cable end', 'carriage', 'buy', cyl((xm, yb0, za), (xm, yb0 + 5.0, za), 1.85, 16), COL['buy'], 'bowden_end', 'сталь',
+                      'наконечник оболочки троса сдвига', mov='carriage'))
+    # return spring: a compression spring on the shift wire between the arm's end and the cable end; it pushes the arm
+    # forward, and the wire holds the rocker (and the carrier on its rest stop) -- no post in front (the shuttle's room)
+    ya = ry + 2.0 * math.cos(math.radians(phi)) + L_ROCK * math.sin(math.radians(phi))
+    sp = cyl((xm, ya, za), (xm, yb0, za), 1.2, 12)
+    parts.append(Part('shift rocker spring', 'carriage', 'buy', sp, COL['steel'], 'comp_spring_2_4', 'сталь',
+                      'пружина сжатия на тросе сдвига между плечом и упором оболочки, около 0,3 Н', mov='rockS'))
+    return parts
+
+
+# ------------------------------------------------------------------------------- the wires' ends away from the block
+def wire_ends(st, Part, COL):
+    """The O wire at the O follower, the N wire at the N lever, the reset wire at the pawl lifter of B and C."""
+    import parts as PT
+    parts = []
+    ys, zs = PT.SECT_SHAFT
+    # O: a clip on the fixed W follower axis between the W and O followers; the housing end behind the second arm's pin
+    xa = -126.0
+    clip = cyl((-131.0, ys, zs), (-129.2, ys, zs), 4.0, 24) - cyl((-132.0, ys, zs), (-128.0, ys, zs), 2.05, 16)
+    clip = clip + box(-131.0, -129.2, ys + 3.0, ys + 8.0, zs, zs + O_ARM2 + 2.0) + box(-131.0, xa + 2.5, ys + 4.0, ys + 8.0, zs + O_ARM2 - 2.0, zs + O_ARM2 + 2.0)
+    clip = clip - cyl((xa, ys + 3.0, zs + O_ARM2), (xa, ys + 9.0, zs + O_ARM2), 1.85, 12)
+    parts.append(Part('O wire clip', 'height', 'print', clip, (110, 112, 120), 'o_wire_clip', 'PETG',
+                      note='хомут на оси повторителей W и O: упор оболочки троса O за пальцем второго плеча'))
+    # N: an eyelet on the N lever's top bar (it moves -X by up to 5 mm); the housing end on the motor cheek
+    nx, ny, nz = PT.NSEL
+    a = -math.degrees(math.asin(LK.n_shift(st.frames.get('N', 0.0)) / LK.N_OUT))
+    zt = nz + LK.N_OUT
+    eye = box(nx, nx + 1.5, -301.0, -297.0, zt - 1.5, zt + 1.5) - cyl((nx - 0.5, -299.0, zt), (nx + 2.0, -299.0, zt), 0.6, 8)   # on the lever's face
+    parts.append(Part('N wire eyelet', 'height', 'print', geo.roty(eye, a, nx, nz), COL['pin'], 'n_eyelet', 'PETG',
+                      note='ушко троса N на верхней планке рычага N (винт М2)', mov='nsel'))
+    hb = box(171.7, 173.0, -301.5, -296.5, zt - 1.0, zt + 3.0) - cyl((171.0, -299.0, zt), (174.0, -299.0, zt), 0.9, 12)   # over the stop carrier
+    parts.append(Part('N wire housing block', 'height', 'print', hb, (110, 112, 120), 'n_wire_block', 'PETG',
+                      note='упор оболочки троса N на щеке двигателя'))
+    # reset: an eyelet on the front bar of the pawl lifter of B and C; the housing end on a clip on the pawl shaft
+    ax_y, ax_z = ys + 9.0, zs + 42.0 + 3.0 + 3.0
+    pz = zs + 42.0 + 3.0
+    xe = 163.8
+    eye2 = box(xe - 0.8, xe + 0.8, ys + 2.0, ys + 4.0, pz - 1.3, pz - 0.3)
+    parts.append(Part('reset wire eyelet', 'height', 'print', eye2, COL['sector'], 'reset_eyelet', 'PETG',
+                      note='ушко троса сброса на передней планке подъёмника собачек B и C'))
+    rc = cyl((xe - 0.9, ax_y, ax_z), (xe + 0.9, ax_y, ax_z), 3.0, 20) - cyl((xe - 2, ax_y, ax_z), (xe + 2, ax_y, ax_z), 1.55, 12)
+    rc = rc + box(xe - 0.9, xe + 0.9, ys - 1.0, ax_y - 1.5, ax_z + 1.5, ax_z + 4.0) + box(xe - 0.9, xe + 0.9, ys - 1.0, ys + 2.5, pz + 4.5, ax_z + 4.0)
+    parts.append(Part('reset wire clip', 'height', 'print', rc, (110, 112, 120), 'reset_clip', 'PETG',
+                      note='хомут на оси собачек: упор оболочки троса сброса над ушком'))
+    return parts
+
+
+# ------------------------------------------------------------------------------------------------ audit
+def audit():
+    """For every value k of sector H: with the sector turned to k, the finger 0.15 mm short of s0 + k is free and
+    0.25 mm past it is in the step; moved aside by N, it is free of the sector at every travel and stops on the zero
+    stop at s0. -> list of dicts."""
+    res = []
+    sl = sleeve_mesh(); br = bracket_mesh(); fg = finger_mesh()
+    for k in range(HT.H_MAX + 1):
+        sec = rotx(sl, theta(k), Y_H, Z_H)
+        s = S0 + DS * k
+        free = (sec ^ fg.translate((0, -(s - 0.15), 0))).volume()
+        inn = (sec ^ fg.translate((0, -(s + 0.25), 0))).volume()
+        gfree = (sec ^ fg.translate((-N_GATE, -(S0 + 0.25), 0))).volume() + (br ^ fg.translate((-N_GATE, -(S0 - 0.15), 0))).volume()
+        gin = (br ^ fg.translate((-N_GATE, -(S0 + 0.25), 0))).volume()
+        bfree = (br ^ fg.translate((0, -(s + 0.25), 0))).volume()
+        r = dict(k=k, sheet_mm=round(k * HT.HU, 3), finger_free=round(free, 4), finger_in=round(inn, 4), n_free=round(gfree, 4),
+                 n_in=round(gin, 4), bracket_clear=round(bfree, 4))
+        r['ok'] = free < 1e-3 and inn > 1e-3 and gfree < 1e-3 and gin > 1e-3 and bfree < 1e-3
+        res.append(r)
+    return res

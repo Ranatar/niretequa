@@ -73,9 +73,9 @@ def tengwar_geom(item, em, pmin=0.8):
     import typeblocks as TB
     s = em / 1000.0
     gs = []
-    for gname, x0 in TB.item_glyphs(item):
+    for gname, x0, y0 in TB.item_glyphs(item):
         g = slug_geometry(D.GLYPHSET, gname, em, pmin)[0]
-        gs.append(affinity.translate(affinity.scale(g, s, s, origin=(0, 0)), x0 * em / P.EM, 0))
+        gs.append(affinity.translate(affinity.scale(g, s, s, origin=(0, 0)), x0 * em / P.EM, y0 * em / P.EM))
     g = unary_union(gs).buffer(0) if gs else None
     pickle.dump(g, open(fn, 'wb'))
     return g
