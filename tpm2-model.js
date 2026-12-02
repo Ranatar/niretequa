@@ -27,7 +27,7 @@ const TPM2_TR = (function () {
   }
   const bar = (name, kind) => (name === 'lambe' || name === 'alda' ? (kind === 'dbl' ? 'mark:dblL' : 'mark:nas')
     : WIDE.has(name) ? `mark:${kind}W` : `mark:${kind}`);
-  const tehta = (v) => 'mark:' + v;
+  const tehta = (v) => (v === 'y' ? 'mark:ddota' : 'mark:' + v); // rev. 0.15: y -- two dots above (Shift+«-»)
 
   // units of a word: {c: [letters], m: [marks], after: [letters after the tehta]} or {v, long} or {d: diphthong}
   function units(w, table, diphs) {
@@ -147,8 +147,7 @@ const TPM2_TR = (function () {
     let pend = null; // a short vowel waiting for the next consonant
     const flush = () => {
       if (!pend) return;
-      if (pend.v === 'y') out.push({ k: null, src: pend.src, warn: 'гласной y (две точки сверху) на челноке нет' });
-      else out.push({ k: TW.telco, src: pend.src }, { k: tehta(pend.v), src: '' });
+      out.push({ k: TW.telco, src: pend.src }, { k: tehta(pend.v), src: '' });
       pend = null;
     };
     for (let i = 0; i < U.length; i++) {
@@ -161,8 +160,7 @@ const TPM2_TR = (function () {
         letters.forEach((L, j) => out.push({ k: TW[L], src: j === letters.length - 1 ? u.src : '' }));
         for (const m of u.m) out.push({ k: m, src: '' });
         if (pend) {
-          if (pend.v === 'y') out.push({ k: null, src: pend.src, warn: 'гласной y (две точки сверху) на челноке нет' });
-          else out.push({ k: tehta(pend.v), src: pend.src });
+          out.push({ k: tehta(pend.v), src: pend.src });
           pend = null;
         }
         if (u.lab) out.push({ k: TW.vala, src: '', warn: 'завитка w на челноке нет: w записано валой' });
@@ -171,7 +169,7 @@ const TPM2_TR = (function () {
       flush();
       if (u.d) { const [L, v] = SDIPH[u.d]; out.push({ k: TW[L], src: u.d }, { k: tehta(v), src: '' }); continue; }
       if (u.long) {
-        if (u.v === 'y') out.push({ k: null, src: u.src, warn: 'долгой y на челноке нет' });
+        if (u.v === 'y') out.push({ k: 0xe02c, src: u.src }, { k: 'mark:ddota', src: '' }); // rev. 0.15: long y on the long carrier
         else out.push({ k: 'combo:ára+' + u.v, src: u.src });
         continue;
       }
@@ -623,7 +621,7 @@ async function loadModel() {
   // rev. 0.11: font sets of the shuttle (tools/model/fontset.py). Alcarin's set is in the model; another set swaps
   // the 11 type blocks and the 11 code combs and brings its own codes, cell layout and outlines. The keyboard and the
   // key caps stay Alcarin's (they are the machine's, not the font's).
-  const FONTS = { alcarin: { name: 'Alcarin Tengwar', paths: D.paths, bbox: D.bbox, layout: C.LAYOUT, keys: null, geo: {} } };
+  const FONTS = { alcarin: { name: 'Alcarin Tengwar', paths: D.paths, bbox: D.bbox, layout: C.LAYOUT, keys: null, geo: {}, kbar: C.HB.KBAR } };
   let curFont = 'alcarin';
   const fontPaths = (f) => (FONTS[f || 'alcarin'] || FONTS.alcarin).paths;
   const fontPathCache = {};
@@ -655,7 +653,7 @@ async function loadModel() {
     const buf = await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
     const F = T.meta;
     return (FONTS[id] = { name: F.name, paths: F.paths, bbox: F.bbox, layout: F.LAYOUT, keys: F.keys, parts: F.parts,
-      geoms: F.geoms, Q: F.Q, buf, geo: {} });
+      geoms: F.geoms, Q: F.Q, buf, geo: {}, kbar: F.info && F.info.k_bar !== undefined ? F.info.k_bar : C.HB.KBAR });
   }
   // ---------------------------------------------------------------- legends on the model's key caps (one atlas)
   const ATL = 2048,
@@ -731,8 +729,8 @@ async function loadModel() {
   const HOMEP = (C.NPOS - 1) / 2;
   const st = {
     f: {},
-    frames: { R: 0, W: 0, B: 0, C: 0, O: 0, N: 0, Wr: 0 },
-    feel: { W: 0, B: 0, C: 0 }, // rev. 0.10: feeler travels (mm from rest)
+    frames: { R: 0, W: 0, B: 0, C: 0, O: 0, N: 0, Wr: 0, H: 0, T: 0 },
+    feel: { W: 0, B: 0, C: 0, H: 0 }, // rev. 0.10: feeler travels (mm from rest); rev. 0.15: and H
     lockRead: 0, // rev. 0.11: read lock pin in (dead marks, spaces)
     lockHammer: 0, // rev. 0.11: hammer lock pin in (spaces: the idle cycle)
     uIn: false, // rev. 0.11: U's finger in the teeth (the release)
@@ -751,7 +749,7 @@ async function loadModel() {
     phi: 0,
     ncyc: 0,
     car: C.CAR0,
-    mem: { b: 0, c: 0, w: 0 },
+    mem: { b: 0, c: 0, w: 0, h: 0 },
     item: null,
     shift: false,
     shiftHeld: false,
@@ -900,6 +898,31 @@ async function loadModel() {
     }
     return null;
   }
+  // rev. 0.15: the height of the tehta (mirror of heightblock.py): sector H takes the larger of slide H (feeler H),
+  // slide T (the bar key, up to k_bar) and what its pawl holds; frame O pulls the carrier through a spring until the
+  // finger meets the step of the held value (or, with N, the zero stop); the rocker lets the sheet down by k HU
+  const kbarNow = () => FONTS[curFont].kbar;
+  const hSlideT = () => Math.min(st.frames.T || 0, C.HB.DS * kbarNow());
+  function hHeld() {
+    return Math.max(st.mem.h || 0, Math.round(Math.max(st.frames.H || 0, hSlideT()) / C.HB.DS));
+  }
+  function hSector() {
+    const F = C.FOLLOW,
+      s = Math.min(Math.max(st.frames.H || 0, hSlideT(), (st.mem.h || 0) * C.HB.DS), C.HB.DS * C.HB.HMAX);
+    return (Math.asin(Math.min(1, (F.H0 + s) / F.R)) * 180) / Math.PI - F.TH0;
+  }
+  function hGate() {
+    const S = C.STOPS;
+    return C.HB.NGATE * Math.min(1, Math.min(S.N_SHIFT, S.N_OUT * Math.min(1, (st.frames.N || 0) / S.N_IN)) / S.N_SHIFT);
+  }
+  function hCarrier() {
+    const S = C.STOPS, F = C.FOLLOW, sO = Math.min(st.frames.O || 0, S.O_CLAMP);
+    const pull = C.HB.OARM2 * Math.sin(Math.asin((F.H0 + sO) / F.R) - F.TH0 * deg);
+    if (pull <= 0) return 0;
+    const stop = hGate() >= C.HB.NGATE - 1e-6 ? C.HB.S0 : C.HB.S0 + C.HB.DS * hHeld();
+    return Math.min(pull, stop);
+  }
+  const sheetShift = () => (Math.max(0, hCarrier() - C.HB.S0) / C.HB.DS) * C.HB.HU;
   // rev. 0.9c: the escapement (mirror of escape.py): B and K turn CCW (machine frame) to take the wheel back, U and M
   // CW with the width, the rockers about Y; the links are stretched between their two balls
   function escB() {
@@ -1118,6 +1141,30 @@ async function loadModel() {
         return rZ(-6 * sW * deg, E.wheel[0], E.wheel[1]);
       }
       case 'stops': return stopsM(m);
+      case 'hsect': return rX(hSector() * deg, m.p[0], m.p[1]);
+      case 'hslide': return T(0, 0, -(m.s === 'H' ? st.frames.H || 0 : hSlideT()));
+      case 'hpawl': return rX((st.hReset || 0) * C.HB.PAWL_UP * deg, m.p[0], m.p[1]);
+      case 'hcar': return T(0, -hCarrier(), 0);
+      case 'hfin': return T(-hGate(), -hCarrier(), 0);
+      case 'hcarS': {        // the carrier's return spring stretches from its post to the carrier
+        const k = (m.L + hCarrier()) / m.L, y1 = m.y1;
+        return new M().set(1, 0, 0, 0, 0, k, 0, y1 - k * y1, 0, 0, 1, 0, 0, 0, 0, 1);
+      }
+      case 'roller':
+        return T(st.car - C.CAR0, 0, 0).multiply(rX(sheetShift() / C.HB.ROLL_R, m.p[0], m.p[1]));
+      case 'rockS': {        // the rocker's spring: from the arm's end (turned with the roller) to the cable end
+        const a = sheetShift() / C.HB.ROLL_R, ya = C.HB ? m.y0 - 2 + 2 * Math.cos(a) + m.L * Math.sin(a) : m.y0;
+        const k = (m.y1 - ya) / (m.y1 - m.y0);
+        return T(st.car - C.CAR0, 0, 0).multiply(new M().set(1, 0, 0, 0, 0, k, 0, m.y1 - k * m.y1, 0, 0, 1, 0, 0, 0, 0, 1));
+      }
+      case 'paper':
+        return T(st.car - C.CAR0, 0, -sheetShift());
+      case 'barpad':
+        return T(0, 0, -(st.frames.T || 0));
+      case 'barpadS': {      // the pad's return spring, compressed from the base plate up
+        const k = (m.z1 - (st.frames.T || 0)) / m.z1;
+        return new M().set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, 0, 0, 0, 1);
+      }
       case 'esc2': return esc2M(m);
       case 'kspring': {      // rev. 0.14b: a key's return spring between its bar and the lever's underside
         const a = Math.atan2(C.KEY_TRAVEL * keyF(m.n), m.L), zt = m.zc + m.dy * Math.sin(a) + m.dz * Math.cos(a);
@@ -1211,7 +1258,7 @@ async function loadModel() {
       else mesh.matrix.copy(mm);
     }
     const ec = EXPL.carriage;
-    sheetGroup.position.set(st.car - C.CAR0 + ec[0] * e, ec[1] * e, ec[2] * e);
+    sheetGroup.position.set(st.car - C.CAR0 + ec[0] * e, ec[1] * e, ec[2] * e - sheetShift()); // rev. 0.15: the sheet let down
     dirty = true;
   }
 
@@ -1231,7 +1278,7 @@ async function loadModel() {
       if (y < -40) return;
       for (const g of ln) {
         sctx.save();
-        sctx.translate(g.x * PX, y);
+        sctx.translate(g.x * PX, y - (g.y || 0) * PX); // rev. 0.15: a mark struck on the sheet let down lands higher
         sctx.scale(S_FONT * PX, -S_FONT * PX);
         sctx.fill(fontPath2d(g.f, g.g));
         sctx.restore();
@@ -1267,7 +1314,9 @@ async function loadModel() {
         typed += cpOf(it, true);
       }
     } else {
-      lines[0].push({ g: it.glyph, f, x: paperX(hx + C.MARKREF * U - it.ax * S_FONT) });
+      // rev. 0.15: on its type the mark stands dy over an ordinary letter (a bar k_bar lower); the sheet is down by
+      // sheetShift() at the blow, so the mark lands that much higher on it
+      lines[0].push({ g: it.glyph, f, x: paperX(hx + C.MARKREF * U - it.ax * S_FONT), y: (it.dy || 0) + sheetShift() });
       typed += cpOf(it, false);
     }
     drawSheet();
@@ -1294,6 +1343,7 @@ async function loadModel() {
     if (isAdv(it)) return { R: C.TP }; // rev. 0.10: W, B and C are read from the shuttle in the cycle
     const o = { O: C.TP };
     if (it.below) o.N = C.TP;
+    if (it.bar) o.T = C.HB.DS * kbarNow() + C.HB.TOVER; // rev. 0.15: the bar key's grub on the bar pad (slide T to k_bar)
     return o;
   }
   async function carriageTo(x, ms) {
@@ -1370,7 +1420,7 @@ async function loadModel() {
       st.reserve--;
       st.cock = 0;
       st.lock = 0;
-      st.mem = { b: 0, c: 0, w };
+      st.mem = { b: 0, c: 0, w, h: 0 };
       const fr0 = Object.assign({}, st.frames);
       await tween(140, (t) => {
         const f = 1 - ease(t);
@@ -1436,13 +1486,14 @@ async function loadModel() {
       if (isAdv(it)) {
         // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg
         const fr = 1 - camLift('read', st.phi),
-          v = { W: it.w - C.WOFF, B: it.b, C: it.c };
+          v = { W: it.w - C.WOFF, B: it.b, C: it.c, H: it.h || 0 };
         for (const ch of C.READ.CH) st.feel[ch] = Math.min(fr * C.READ.TRAVEL, C.READ.C0 + C.READ.K * v[ch]);
         st.frames.B = Math.max(0, st.feel.B - C.READ.C0);
         st.frames.C = Math.max(0, st.feel.C - C.READ.C0);
+        st.frames.H = Math.max(0, st.feel.H - C.READ.C0);
         st.frames.Wr =
           st.phi >= C.CYCLE.read[0] && st.phi <= C.CYCLE.wlatch ? C.READ.K * v.W : Math.max(0, st.feel.W - C.READ.C0);
-        if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w };
+        if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
       }
       if (!printed && st.phi >= C.CYCLE.strike) {
         printed = true;
@@ -1458,7 +1509,7 @@ async function loadModel() {
       }
     });
     st.phi = 0;
-    st.feel = { W: 0, B: 0, C: 0 };
+    st.feel = { W: 0, B: 0, C: 0, H: 0 };
     st.frames.Wr = 0;
     st.ncyc++;
     st.reserve--;
@@ -1478,11 +1529,11 @@ async function loadModel() {
     st.lockRead = 0;
     st.tier = 0;
     if (isAdv(it)) {
-      st.mem = { b: it.b, c: it.c, w: it.w };
+      st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
       st.uIn = true;
       await carriageTo(Math.max(st.car - it.w * U, st.margR), 110); // the right margin stop on the abutment
       st.uIn = false;
-    }
+    } else if (it.bar) st.mem.h = Math.max(st.mem.h || 0, kbarNow()); // rev. 0.15: the ratchet keeps k_bar for the tehta
     hit(n, false);
   }
   let queue = [],
@@ -1748,19 +1799,19 @@ async function loadModel() {
   // moves the carriage by its width, a mark is struck with the unit retracted by the remembered b or c
   function compose(items) {
     let car = 0,
-      mem = { b: 0, c: 0, w: 0 };
+      mem = { b: 0, c: 0, w: 0, h: 0 };
     const out = [[]];
     for (const x of items) {
       const ln = out[out.length - 1];
       if (x.k === '\n') {
         out.push([]);
         car = 0;
-        mem = { b: 0, c: 0, w: 0 };
+        mem = { b: 0, c: 0, w: 0, h: 0 };
         continue;
       }
       if (x.k === ' ') {
         car -= 6 * U;
-        mem = { b: 0, c: 0, w: 6 };
+        mem = { b: 0, c: 0, w: 6, h: 0 };
         continue;
       }
       const it = x.k === null ? null : fontItemOf(x.k);
@@ -1769,11 +1820,14 @@ async function loadModel() {
       if (isAdv(it)) {
         ln.push({ g: it.glyph, f, x: it.a * U - it.ax * S_FONT - car });
         if (it.kind === 'C' && it.mark) ln.push({ g: it.mark, f, x: it.a * U - it.max * S_FONT - car });
-        mem = { b: it.b, c: it.c, w: it.w };
+        mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
         car -= it.w * U;
       } else {
         const slide = (it.below ? mem.c : mem.b) + C.MARKREF;
-        ln.push({ g: it.glyph, f, x: -slide * U + C.MARKREF * U - it.ax * S_FONT - car });
+        // rev. 0.15: as the machine prints it: the sheet let down by the held height (0 under a mark below)
+        if (it.bar) mem.h = Math.max(mem.h, kbarNow());
+        const k = it.below ? 0 : mem.h;
+        ln.push({ g: it.glyph, f, x: -slide * U + C.MARKREF * U - it.ax * S_FONT - car, y: (it.dy || 0) + k * C.HB.HU });
       }
     }
     return out;
@@ -1793,7 +1847,7 @@ async function loadModel() {
     let body = '';
     ls.forEach((ln, j) => {
       for (const g of ln)
-        body += `<path transform="translate(${g.x.toFixed(3)} ${(j * LS).toFixed(3)}) scale(${S_FONT} ${-S_FONT})" d="${fontPaths(g.f)[g.g]}"/>`;
+        body += `<path transform="translate(${g.x.toFixed(3)} ${(j * LS - (g.y || 0)).toFixed(3)}) scale(${S_FONT} ${-S_FONT})" d="${fontPaths(g.f)[g.g]}"/>`;
     });
     const bg = opts.bg ? `<rect x="${vx}" y="${vy}" width="${vw}" height="${vh}" fill="${opts.bg}"/>` : '';
     const size = opts.px ? '' : ` width="${vw.toFixed(2)}mm" height="${vh.toFixed(2)}mm"`;
@@ -2056,7 +2110,7 @@ async function loadModel() {
               : 'знак сверху (отвод b)'
           : '—',
       ],
-      ['память', `b ${st.mem.b}  c ${st.mem.c}  w ${st.mem.w}`],
+      ['память', `b ${st.mem.b}  c ${st.mem.c}  w ${st.mem.w}  h ${hHeld()}`],
       ['регистр', st.shift || st.shiftHeld ? 'верхний' : 'нижний'],
       ['отвод узла', `${f1(st.slide)} u (${f1(st.slide * U)} мм)`],
       ['челнок', `позиция ${f1(st.pos + 1)}, ряд ${f1(st.row + 1)}`],
