@@ -1435,7 +1435,8 @@ async function loadModel() {
     const i = f.info || {};
     const parts = [f.author ? f.name + ' — ' + f.author : f.name];
     if (id !== 'alcarin') parts.push('кегль ' + (i.scale || 1).toFixed(3).replace('.', ',') + ' от Alcarin');
-    parts.push('w ' + i.ranges.w.join('–') + ', b ' + i.ranges.b.join('–') + ', c ' + i.ranges.c.join('–'));
+    parts.push('w ' + i.ranges.w.join('–') + ', b ' + i.ranges.b.join('–') + ', c ' + i.ranges.c.join('–') +
+      (i.ranges.h ? ', высота техты до ' + i.ranges.h[1] : '') + (i.k_bar !== undefined ? ', над чертой ' + i.k_bar : ''));
     parts.push('чтение ' + i.read + ', удар ' + i.strike);
     if (i.shift) parts.push('литер, сдвинутых в клетке вправо: ' + i.shift);
     if (i.pad) parts.push('носителей, дополненных до 4u: ' + i.pad);
@@ -1803,7 +1804,7 @@ async function loadModel() {
         'код',
         it
           ? isAdv(it)
-            ? `w ${it.w}  b ${it.b}  c ${it.c}`
+            ? `w ${it.w}  b ${it.b}  c ${it.c}  h ${it.h || 0}`
             : it.below
               ? 'знак снизу (отвод c)'
               : 'знак сверху (отвод b)'
@@ -1812,6 +1813,7 @@ async function loadModel() {
       ['память', `b ${st.mem.b}  c ${st.mem.c}  w ${st.mem.w}  h ${hHeld()}`],
       ['регистр', st.shift || st.shiftHeld ? 'верхний' : 'нижний'],
       ['отвод узла', `${f1(st.slide)} u (${f1(st.slide * U)} мм)`],
+      ['лист опущен', `${(sheetShift() / C.HB.HU).toFixed(1).replace('.', ',')} шага (${sheetShift().toFixed(2).replace('.', ',')} мм)`],
       ['челнок', `позиция ${f1(st.pos + 1)}, ряд ${f1(st.row + 1)}`],
       ['цикловой вал', `${Math.round(st.phi)}°${phase}`],
       ['каретка', `${f1((C.CAR0 - st.car) / U)} u от начала строки`],
