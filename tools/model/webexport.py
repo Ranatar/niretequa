@@ -409,7 +409,9 @@ for name, words in (('Elen síla lúmenn\u2019 omentielvo', G['QUENYA']), ('pedo
                 seq.append(list(where[it]))
     demo[name] = seq
 MJ = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'gen', 'motor.json')))
-C.update(MOTOR=dict(chars=round(min(MJ['chars_energy'], MJ['chars_turns'])), crank=MJ['crank_turns'], ratio=MJ['ratio'],
+# rev. 0.15: the usable reserve (motor.py: the turns until the spring's torque falls to the end-of-wind torque
+# TAU_END, since rev. 0.14), not the whole energy of the spring
+C.update(MOTOR=dict(chars=round(MJ.get('chars_usable', min(MJ['chars_energy'], MJ['chars_turns']))), crank=MJ['crank_turns'], ratio=MJ['ratio'],
                     E_char=MJ['E_char'], U_use=MJ['spring']['U_use'], turns=MJ['spring']['turns'], t_avg=MJ['pick']['avg']))
 res = dict(Q=Q, C=C, demo=demo, geoms=geoms, parts=out_parts, keys=kj, paths=paths, bbox=bbox, legends=D.LEGENDS)
 json.dump(res, open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
