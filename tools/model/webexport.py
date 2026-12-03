@@ -135,7 +135,7 @@ def motion(p):
         return dict(t=m)
     if m == 'hcarS':
         y1 = HB.ROD_Y[1] + 9.0
-        return dict(t='hcarS', y1=y1, L=y1 - (HB.CAR_Y[1] - 1.0))
+        return dict(t='hcarS', y1=y1, L=y1 - HB.CAR_Y[1])
     if m == 'roller':
         return dict(t='roller', p=[P.ROLLER[0], P.ROLLER[1]])
     if n == 'paper':                                # the sheet let down by the rocker (hidden: the printed sheet replaces it)

@@ -300,7 +300,7 @@ def h_block(st, Part, COL):
                       note='палец сдвига в пазу каретки: трос N отводит его на нулевой упор', mov='hfin'))
     x, z = CAR_ROD
     xs = x - 4.5
-    parts.append(Part('H carrier spring', 'height', 'buy', cyl((xs, CAR_Y[1] - c - 1.0, z), (xs, ROD_Y[1] + 9.0, z), 1.0, 12), COL['steel'], 'spring_hc',
+    parts.append(Part('H carrier spring', 'height', 'buy', cyl((xs, CAR_Y[1] - c, z), (xs, ROD_Y[1] + 9.0, z), 1.0, 12), COL['steel'], 'spring_hc',
                       'сталь', 'пружина растяжения: возврат каретки на упор, около 0,5 Н', mov='hcarS'))
     parts.append(Part('H cable end O', 'height', 'buy', cyl((x + 4.5, ROD_Y[0] - 6.0, z), (x + 4.5, ROD_Y[0] - 1.0, z), 1.8, 12), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса O (привод сдвига) в переднем блоке'))

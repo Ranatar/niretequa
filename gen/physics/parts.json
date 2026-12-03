@@ -197,7 +197,17 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 16
+"nv": 20
+},
+{
+"name": "ribbon spindle -1",
+"group": "frame",
+"kind": "buy",
+"bom": "pin5x21",
+"mat": "сталь",
+"note": "ось катушки ленты (ред. 0.15)",
+"mov": "fixed",
+"nv": 32
 },
 {
 "name": "ribbon post +1",
@@ -207,7 +217,17 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 16
+"nv": 20
+},
+{
+"name": "ribbon spindle +1",
+"group": "frame",
+"kind": "buy",
+"bom": "pin5x21",
+"mat": "сталь",
+"note": "ось катушки ленты (ред. 0.15)",
+"mov": "fixed",
+"nv": 32
 },
 {
 "name": "cap k00",
@@ -1737,7 +1757,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 16
+"nv": 26
 },
 {
 "name": "lock link",
@@ -4157,7 +4177,7 @@
 "mat": "PETG",
 "note": "втулка R с повторителем и пальцем сброса",
 "mov": "followR",
-"nv": 212
+"nv": 192
 },
 {
 "name": "memory sleeve B",
@@ -4167,7 +4187,7 @@
 "mat": "PETG",
 "note": "втулка-трубка с повторителем и сектором",
 "mov": "followB",
-"nv": 360
+"nv": 341
 },
 {
 "name": "memory sleeve C",
@@ -4177,7 +4197,7 @@
 "mat": "PETG",
 "note": "втулка-трубка с повторителем и сектором",
 "mov": "followC",
-"nv": 369
+"nv": 338
 },
 {
 "name": "memory pawl shaft",
@@ -4257,7 +4277,7 @@
 "mat": "PETG",
 "note": "синусный рычаг 1:1: ролик на балке W, ролик на упоре тяги",
 "mov": "followW",
-"nv": 208
+"nv": 214
 },
 {
 "name": "escapement rod Y",
@@ -4497,7 +4517,7 @@
 "mat": "PETG",
 "note": "повторитель O: ролик на балке O, плечо 12 мм вниз к тяге A",
 "mov": "followO",
-"nv": 248
+"nv": 244
 },
 {
 "name": "O rod A rear",
@@ -4505,9 +4525,9 @@
 "kind": "buy",
 "bom": "strip3x4",
 "mat": "сталь",
-"note": "тяга A, задняя часть (паз под палец повторителя)",
+"note": "тяга A, задняя часть: накладка с пазом под палец повторителя",
 "mov": "orodA",
-"nv": 8
+"nv": 46
 },
 {
 "name": "O rod A spring",
@@ -4525,9 +4545,9 @@
 "kind": "buy",
 "bom": "strip3x4",
 "mat": "сталь",
-"note": "тяга A, передняя часть",
+"note": "тяга A, передняя часть: накладка на нижний палец качалки",
 "mov": "orodAf",
-"nv": 8
+"nv": 45
 },
 {
 "name": "O rocker",
@@ -4535,9 +4555,9 @@
 "kind": "print",
 "bom": "o_rocker",
 "mat": "PETG",
-"note": "качалка за клавишами: 33/34 мм",
+"note": "качалка за клавишами: 33/34 мм; пальцы на концах плеч",
 "mov": "orock",
-"nv": 126
+"nv": 140
 },
 {
 "name": "O rocker pin",
@@ -4555,9 +4575,9 @@
 "kind": "buy",
 "bom": "strip3x4",
 "mat": "сталь",
-"note": "тяга B: работает на растяжение",
+"note": "тяга B: работает на растяжение; накладки на палец качалки и на палец углового рычага",
 "mov": "orodB",
-"nv": 8
+"nv": 90
 },
 {
 "name": "O bellcrank",
@@ -4567,7 +4587,7 @@
 "mat": "PETG",
 "note": "угловой рычаг 12/12 мм с роликом",
 "mov": "obc",
-"nv": 107
+"nv": 119
 },
 {
 "name": "O bellcrank bracket",
@@ -5607,7 +5627,7 @@
 "mat": "PETG",
 "note": "стойка с направляющей клина",
 "mov": "uframe",
-"nv": 18
+"nv": 40
 },
 {
 "name": "row detent wedge spring",
@@ -5907,7 +5927,7 @@
 "mat": "PETG",
 "note": "держатель: две лапки под воротник подъёма (ред. 0.14)",
 "mov": "shuttle",
-"nv": 728
+"nv": 663
 },
 {
 "name": "code comb 0",
@@ -7200,6 +7220,16 @@
 "nv": 216
 },
 {
+"name": "winding pinion axle",
+"group": "drive",
+"kind": "buy",
+"bom": "rod6x40",
+"mat": "сталь",
+"note": "ось шестерни завода 6 мм, запрессована в щёку двигателя (ред. 0.15)",
+"mov": "fixed",
+"nv": 48
+},
+{
 "name": "winding crank",
 "group": "drive",
 "kind": "print",
@@ -7557,7 +7587,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "cycle",
-"nv": 8
+"nv": 120
 },
 {
 "name": "cycle stop latch",

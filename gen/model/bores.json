@@ -32,15 +32,27 @@
   },
   {
    "host": "ribbon post -1",
-   "guest": "ribbon spool -1",
+   "guest": "ribbon spindle -1",
    "scope": "all",
-   "vol": 889.86
+   "vol": 110.98
+  },
+  {
+   "host": "ribbon spool -1",
+   "guest": "ribbon spindle -1",
+   "scope": "all",
+   "vol": 267.88
   },
   {
    "host": "ribbon post +1",
-   "guest": "ribbon spool +1",
+   "guest": "ribbon spindle +1",
    "scope": "all",
-   "vol": 889.86
+   "vol": 110.98
+  },
+  {
+   "host": "ribbon spool +1",
+   "guest": "ribbon spindle +1",
+   "scope": "all",
+   "vol": 267.88
   },
   {
    "host": "lever bksp",
@@ -703,40 +715,10 @@
    "vol": 8.25
   },
   {
-   "host": "memory sleeve R",
-   "guest": "sector axis",
-   "scope": "all",
-   "vol": 65.5
-  },
-  {
-   "host": "memory sleeve B",
-   "guest": "sector axis",
-   "scope": "all",
-   "vol": 15.86
-  },
-  {
-   "host": "memory sleeve C",
-   "guest": "sector axis",
-   "scope": "all",
-   "vol": 15.86
-  },
-  {
    "host": "motor cheek 175",
    "guest": "sector axis",
    "scope": "all",
    "vol": 36.74
-  },
-  {
-   "host": "W follower",
-   "guest": "W follower axis",
-   "scope": "all",
-   "vol": 31.72
-  },
-  {
-   "host": "O follower",
-   "guest": "W follower axis",
-   "scope": "all",
-   "vol": 46.69
   },
   {
    "host": "escapement bellcrank",
@@ -769,30 +751,6 @@
    "vol": 1.46
   },
   {
-   "host": "O follower",
-   "guest": "O rod A rear",
-   "scope": "all",
-   "vol": 36.0
-  },
-  {
-   "host": "O rocker",
-   "guest": "O rod A front",
-   "scope": "all",
-   "vol": 36.0
-  },
-  {
-   "host": "O rocker",
-   "guest": "O rod B",
-   "scope": "all",
-   "vol": 24.48
-  },
-  {
-   "host": "O bellcrank",
-   "guest": "O rod B",
-   "scope": "all",
-   "vol": 22.12
-  },
-  {
    "host": "O bellcrank bracket",
    "guest": "O bellcrank pin",
    "scope": "all",
@@ -809,6 +767,12 @@
    "guest": "tape rail MGN7",
    "scope": "all",
    "vol": 539.0
+  },
+  {
+   "host": "tape slider MGN7H",
+   "guest": "rotate amplifier",
+   "scope": "view",
+   "vol": 1.47
   },
   {
    "host": "rotate bit slider r1",
@@ -916,7 +880,7 @@
    "host": "hammer sear bracket",
    "guest": "hammer spring",
    "scope": "all",
-   "vol": 12.77
+   "vol": 0.39
   },
   {
    "host": "hammer sear bracket",
@@ -952,7 +916,7 @@
    "host": "shuttle",
    "guest": "lift collar keeper",
    "scope": "all",
-   "vol": 216.15
+   "vol": 42.69
   },
   {
    "host": "reading stem and arm",
@@ -997,6 +961,12 @@
    "vol": 172.8
   },
   {
+   "host": "paper",
+   "guest": "feed roller",
+   "scope": "view",
+   "vol": 10.97
+  },
+  {
    "host": "feed roller",
    "guest": "feed roller shaft end",
    "scope": "all",
@@ -1033,18 +1003,6 @@
    "vol": 0.21
   },
   {
-   "host": "ribbon guide -1",
-   "guest": "ribbon spool -1",
-   "scope": "all",
-   "vol": 72.47
-  },
-  {
-   "host": "ribbon guide +1",
-   "guest": "ribbon spool +1",
-   "scope": "all",
-   "vol": 72.47
-  },
-  {
    "host": "winding gear",
    "guest": "barrel arbor",
    "scope": "all",
@@ -1057,10 +1015,28 @@
    "vol": 760.93
   },
   {
+   "host": "winding pinion",
+   "guest": "winding pinion axle",
+   "scope": "all",
+   "vol": 167.71
+  },
+  {
    "host": "winding crank",
    "guest": "winding pinion",
    "scope": "all",
    "vol": 298.16
+  },
+  {
+   "host": "winding crank",
+   "guest": "winding pinion axle",
+   "scope": "all",
+   "vol": 614.95
+  },
+  {
+   "host": "motor cheek 228",
+   "guest": "winding pinion axle",
+   "scope": "all",
+   "vol": 97.83
   },
   {
    "host": "int1 pinion",
@@ -1219,12 +1195,6 @@
    "vol": 184.14
   },
   {
-   "host": "cycle stop arm",
-   "guest": "cycle shaft",
-   "scope": "all",
-   "vol": 85.42
-  },
-  {
    "host": "cycle stop latch",
    "guest": "cycle stop latch pin",
    "scope": "all",
@@ -1345,124 +1315,6 @@
    "vol": 24.0
   }
  ],
- "left": [
-  {
-   "a": "lock bail guide +1",
-   "b": "lock link",
-   "vol": 59.81,
-   "why": "движутся друг против друга (fixed / lock)"
-  },
-  {
-   "a": "memory sleeve R",
-   "b": "memory sleeve B",
-   "vol": 4.92,
-   "why": "движутся друг против друга (followB / followR)"
-  },
-  {
-   "a": "memory sleeve R",
-   "b": "memory sleeve C",
-   "vol": 4.92,
-   "why": "движутся друг против друга (followC / followR)"
-  },
-  {
-   "a": "memory sleeve B",
-   "b": "memory sleeve C",
-   "vol": 4.74,
-   "why": "движутся друг против друга (followC / followB)"
-  },
-  {
-   "a": "tape slider MGN7H",
-   "b": "rotate amplifier",
-   "vol": 1.47,
-   "why": "движутся друг против друга (wtree / tape)"
-  },
-  {
-   "a": "rotate tape",
-   "b": "pulley and detent wheel",
-   "vol": 0.35,
-   "why": "движутся друг против друга (drum / tape)"
-  },
-  {
-   "a": "rotate tape return",
-   "b": "pulley and detent wheel",
-   "vol": 0.35,
-   "why": "движутся друг против друга (drum / tape)"
-  },
-  {
-   "a": "hammer cocking lever",
-   "b": "hammer sear bracket",
-   "vol": 21.73,
-   "why": "движутся друг против друга (cock / uframe)"
-  },
-  {
-   "a": "row detent wedge",
-   "b": "row detent post",
-   "vol": 45.44,
-   "why": "движутся друг против друга (uframe / detent)"
-  },
-  {
-   "a": "row detent wedge spring",
-   "b": "row detent wedge lug",
-   "vol": 0.87,
-   "why": "движутся друг против друга (uframe / detent)"
-  },
-  {
-   "a": "reading head",
-   "b": "feeler W",
-   "vol": 0.52,
-   "why": "движутся друг против друга (uframe / feelW)"
-  },
-  {
-   "a": "feed roller",
-   "b": "paper",
-   "vol": 10.97,
-   "why": "лист"
-  },
-  {
-   "a": "carriage rack",
-   "b": "escapement wheel and pinion",
-   "vol": 2.7,
-   "why": "зубья в зацеплении"
-  },
-  {
-   "a": "winding gear",
-   "b": "winding pinion",
-   "vol": 0.17,
-   "why": "зубья в зацеплении"
-  },
-  {
-   "a": "barrel gear",
-   "b": "int1 pinion",
-   "vol": 46.05,
-   "why": "зубья в зацеплении"
-  },
-  {
-   "a": "int1 gear",
-   "b": "int2 pinion",
-   "vol": 30.77,
-   "why": "зубья в зацеплении"
-  },
-  {
-   "a": "governor gear",
-   "b": "governor pinion",
-   "vol": 6.71,
-   "why": "зубья в зацеплении"
-  },
-  {
-   "a": "H carrier",
-   "b": "H carrier spring",
-   "vol": 3.0,
-   "why": "движутся друг против друга (hcar / hcarS)"
-  }
- ],
- "split": [
-  [
-   "O rod A front",
-   "O rocker"
-  ],
-  [
-   "lift collar keeper",
-   "shuttle"
-  ]
- ]
+ "left": [],
+ "split": []
 }

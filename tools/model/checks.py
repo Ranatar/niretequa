@@ -4,6 +4,7 @@ from manifold3d import Manifold
 
 # designed contacts: (substring a, substring b)
 ALLOW = [
+    ('ribbon spindle', 'ribbon post'), ('ribbon spindle', 'ribbon spool'), ('winding pinion axle', 'motor cheek'), ('winding pinion axle', 'winding'),     # rev. 0.15
     # rev. 0.15: the H block -- axle in the bracket and the sleeve, slides on their guides and the rollers, the carrier on
     # its rod with the finger in its slot and the springs, the pawl on its axle; the bar pad on its guides; the rocker
     # on its drum (friction) and the roller's shaft; the wires' clips and blocks on what carries them

@@ -12,7 +12,7 @@ A cut that would split a host into more pieces is not made (it is listed)."""
 import re
 import checks
 
-AXLE = re.compile(r'(axle|shaft|\bpin\b|pin [a-z0-9]|\brod\b|rod [A-Z]|axis|arbor|screw|grub|bushing|clip)')
+AXLE = re.compile(r'(axle|shaft|\bpin\b|pin [a-z0-9]|\brod\b|rod [A-Z]|axis|arbor|screw|grub|bushing|clip|spindle)')
 GEARS = {frozenset(p) for p in (('governor gear', 'governor pinion'), ('carriage rack', 'escapement wheel and pinion'),
                                   ('barrel gear', 'int1 pinion'), ('int1 gear', 'int2 pinion'), ('winding gear', 'winding pinion'))}
 RAILS = re.compile(r'\brail\b')
@@ -20,8 +20,10 @@ RAILS = re.compile(r'\brail\b')
 
 def _decide(a, b, v):
     """-> (host, guest, scope) or (None, None, reason)."""
-    if 'ref' in (a.kind, b.kind):
-        return None, None, 'лист'
+    if 'ref' in (a.kind, b.kind):                 # the sheet on the roller: only in the pictures, the sheet gives way
+        return (a, b, 'view') if a.kind == 'ref' else (b, a, 'view')
+    if {a.name, b.name} == {'rotate amplifier', 'tape slider MGN7H'}:   # the output pin in the M2 hole of the carriage's top
+        return (b, a, 'view') if a.name == 'rotate amplifier' else (a, b, 'view')
     if frozenset((a.name, b.name)) in GEARS:
         return None, None, 'зубья в зацеплении'
     if a.kind == 'inlay' or b.kind == 'inlay':

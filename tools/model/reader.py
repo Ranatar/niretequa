@@ -121,7 +121,7 @@ def feeler_mesh(ch, t):
     w, h = FEELER
     m = box(-w / 2, w / 2, y1 - FEELER_L, y1, zc - h / 2, zc + h / 2)
     # tail lug: the retract bar hooks it, the wire of the channel is clamped in it
-    m = m + box(-2.2, w / 2, y1 - FEELER_L, y1 - FEELER_L + 2.0, zc - h / 2, zc + h / 2 + 1.0)
+    m = m + box(-2.2, w / 2, y1 - FEELER_L, y1 - FEELER_L + 2.0, zc - h / 2, zc + h / 2 + 0.7)   # rev. 0.15: +0.7 (W's lug met the roof)
     return m
 
 

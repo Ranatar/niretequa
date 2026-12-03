@@ -102,6 +102,9 @@ def extrude(g, z0, z1):
     return geo.shapely_to_cs(g).extrude(z1 - z0).translate((0, 0, z0))
 
 
+PIN_PHASE = 0.173          # rev. 0.15: the pinion's teeth set into the rack's gaps (escape.py search: pin_phase.py)
+
+
 def wheel_rot(st):
     return -math.degrees((st.car - P.CAR_X_START) / 5.053)
 
@@ -143,7 +146,7 @@ def parts(st, Part, COL, cached):
         out.append(Part(name, 'esc', kind, MIR(mesh) if design else mesh, color, bom, mat, note=note, mov=mov))
     # ---- wheel and pinion
     def wheel():
-        pin = geo.gear_profile(10, 1.0106, x, y).extrude(6).translate((0, 0, zr - 2))
+        pin = geo.gear_profile(10, 1.0106, x, y, phase=PIN_PHASE).extrude(6).translate((0, 0, zr - 2))
         w = geo.ratchet_profile(TEETH, R_ROOT, R_TIP, x, y).extrude(Z_W[1] - Z_W[0]).translate((0, 0, Z_W[0]))
         m = pin + w + zcyl(x, y, Z_W[0], zr - 2, 6, 24)
         return m - zcyl(x, y, 20, 120, 2.05, 16)

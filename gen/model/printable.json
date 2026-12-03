@@ -2259,13 +2259,13 @@
   "bom": "collar_keeper",
   "qty": 1,
   "dims": [
-   24.0,
-   24.0,
-   10.7
+   31.9,
+   31.9,
+   11.2
   ],
   "fits": true,
-  "vol": 518.0,
-  "mass": 0.7,
+  "vol": 905.0,
+  "mass": 1.1,
   "first": "lift collar keeper",
   "names": [
    "lift collar keeper"
@@ -2427,8 +2427,8 @@
    12.0
   ],
   "fits": true,
-  "vol": 7713.0,
-  "mass": 9.8,
+  "vol": 7098.0,
+  "mass": 9.0,
   "first": "winding crank",
   "names": [
    "winding crank"
@@ -2789,7 +2789,7 @@
    30.0
   ],
   "fits": true,
-  "vol": 13216.0,
+  "vol": 13204.0,
   "mass": 16.8,
   "first": "escapement wheel and pinion",
   "names": [
@@ -2829,8 +2829,8 @@
    9.8
   ],
   "fits": true,
-  "vol": 109239.0,
-  "mass": 138.7,
+  "vol": 108871.0,
+  "mass": 138.3,
   "first": "barrel gear",
   "names": [
    "barrel gear"
@@ -2849,8 +2849,8 @@
    4.0
   ],
   "fits": true,
-  "vol": 2963.0,
-  "mass": 3.8,
+  "vol": 2937.0,
+  "mass": 3.7,
   "first": "governor gear",
   "names": [
    "governor gear"
@@ -2869,8 +2869,8 @@
    8.0
   ],
   "fits": true,
-  "vol": 14082.0,
-  "mass": 17.9,
+  "vol": 14002.0,
+  "mass": 17.8,
   "first": "int1 gear",
   "names": [
    "int1 gear"
@@ -4846,9 +4846,29 @@
  },
  {
   "num": 234,
-  "file": "234_lock_guide__lock_bail_guide_-1_x2.stl",
+  "file": "234_lock_guide__lock_bail_guide_+1.stl",
   "bom": "lock_guide",
-  "qty": 2,
+  "qty": 1,
+  "dims": [
+   40.0,
+   40.0,
+   4.0
+  ],
+  "fits": true,
+  "vol": 1890.0,
+  "mass": 2.4,
+  "first": "lock bail guide +1",
+  "names": [
+   "lock bail guide +1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": 235,
+  "file": "235_lock_guide__lock_bail_guide_-1.stl",
+  "bom": "lock_guide",
+  "qty": 1,
   "dims": [
    40.0,
    40.0,
@@ -4859,15 +4879,14 @@
   "mass": 2.6,
   "first": "lock bail guide -1",
   "names": [
-   "lock bail guide -1",
-   "lock bail guide +1"
+   "lock bail guide -1"
   ],
   "number_on": "top",
   "bodies": 1
  },
  {
-  "num": 235,
-  "file": "235_lock_lever__hammer_lock_lever.stl",
+  "num": 236,
+  "file": "236_lock_lever__hammer_lock_lever.stl",
   "bom": "lock_lever",
   "qty": 1,
   "dims": [
@@ -4886,8 +4905,8 @@
   "bodies": 1
  },
  {
-  "num": 236,
-  "file": "236_lock_lever__read_lock_lever.stl",
+  "num": 237,
+  "file": "237_lock_lever__read_lock_lever.stl",
   "bom": "lock_lever",
   "qty": 1,
   "dims": [
@@ -4906,8 +4925,8 @@
   "bodies": 1
  },
  {
-  "num": 237,
-  "file": "237_margin_ab__margin_abutment.stl",
+  "num": 238,
+  "file": "238_margin_ab__margin_abutment.stl",
   "bom": "margin_ab",
   "qty": 1,
   "dims": [
@@ -4926,8 +4945,8 @@
   "bodies": 1
  },
  {
-  "num": 238,
-  "file": "238_margin_stop__margin_stop_L_x2.stl",
+  "num": 239,
+  "file": "239_margin_stop__margin_stop_L_x2.stl",
   "bom": "margin_stop",
   "qty": 2,
   "dims": [
@@ -4947,8 +4966,8 @@
   "bodies": 1
  },
  {
-  "num": 239,
-  "file": "239_margin_strip__margin_strip.stl",
+  "num": 240,
+  "file": "240_margin_strip__margin_strip.stl",
   "bom": "margin_strip",
   "qty": 1,
   "dims": [
@@ -4967,8 +4986,8 @@
   "bodies": 1
  },
  {
-  "num": 240,
-  "file": "240_memory_pawl__memory_pawl_C_x3.stl",
+  "num": 241,
+  "file": "241_memory_pawl__memory_pawl_C_x3.stl",
   "bom": "memory_pawl",
   "qty": 3,
   "dims": [
@@ -4989,8 +5008,8 @@
   "bodies": 1
  },
  {
-  "num": 241,
-  "file": "241_motor_cheek__motor_cheek_175_p1.stl",
+  "num": 242,
+  "file": "242_motor_cheek__motor_cheek_175_p1.stl",
   "bom": "motor_cheek",
   "qty": 1,
   "dims": [
@@ -5009,8 +5028,8 @@
   "bodies": 1
  },
  {
-  "num": 242,
-  "file": "242_motor_cheek__motor_cheek_175_p2_x2.stl",
+  "num": 243,
+  "file": "243_motor_cheek__motor_cheek_175_p2_x2.stl",
   "bom": "motor_cheek",
   "qty": 2,
   "dims": [
@@ -5030,8 +5049,8 @@
   "bodies": 1
  },
  {
-  "num": 243,
-  "file": "243_motor_cheek__motor_cheek_228_p1.stl",
+  "num": 244,
+  "file": "244_motor_cheek__motor_cheek_228_p1.stl",
   "bom": "motor_cheek",
   "qty": 1,
   "dims": [
@@ -5040,8 +5059,8 @@
    129.0
   ],
   "fits": true,
-  "vol": 47665.0,
-  "mass": 60.5,
+  "vol": 47567.0,
+  "mass": 60.4,
   "first": "motor cheek 228",
   "names": [
    "motor cheek 228"
@@ -5050,8 +5069,8 @@
   "bodies": 1
  },
  {
-  "num": 244,
-  "file": "244_n_eyelet__N_wire_eyelet.stl",
+  "num": 245,
+  "file": "245_n_eyelet__N_wire_eyelet.stl",
   "bom": "n_eyelet",
   "qty": 1,
   "dims": [
@@ -5070,8 +5089,8 @@
   "bodies": 1
  },
  {
-  "num": 245,
-  "file": "245_n_wire_block__N_wire_housing_block.stl",
+  "num": 246,
+  "file": "246_n_wire_block__N_wire_housing_block.stl",
   "bom": "n_wire_block",
   "qty": 1,
   "dims": [
@@ -5090,8 +5109,8 @@
   "bodies": 1
  },
  {
-  "num": 246,
-  "file": "246_nsel_br__stop_selector_bracket.stl",
+  "num": 247,
+  "file": "247_nsel_br__stop_selector_bracket.stl",
   "bom": "nsel_br",
   "qty": 1,
   "dims": [
@@ -5110,8 +5129,8 @@
   "bodies": 1
  },
  {
-  "num": 247,
-  "file": "247_nsel_lever__stop_selector_lever.stl",
+  "num": 248,
+  "file": "248_nsel_lever__stop_selector_lever.stl",
   "bom": "nsel_lever",
   "qty": 1,
   "dims": [
@@ -5130,18 +5149,18 @@
   "bodies": 1
  },
  {
-  "num": 248,
-  "file": "248_o_bc__O_bellcrank.stl",
+  "num": 249,
+  "file": "249_o_bc__O_bellcrank.stl",
   "bom": "o_bc",
   "qty": 1,
   "dims": [
-   16.8,
-   16.7,
-   4.0
+   16.4,
+   16.9,
+   6.2
   ],
   "fits": true,
-  "vol": 320.0,
-  "mass": 0.4,
+  "vol": 357.0,
+  "mass": 0.5,
   "first": "O bellcrank",
   "names": [
    "O bellcrank"
@@ -5150,8 +5169,8 @@
   "bodies": 1
  },
  {
-  "num": 249,
-  "file": "249_o_bc_br__O_bellcrank_bracket.stl",
+  "num": 250,
+  "file": "250_o_bc_br__O_bellcrank_bracket.stl",
   "bom": "o_bc_br",
   "qty": 1,
   "dims": [
@@ -5170,17 +5189,17 @@
   "bodies": 1
  },
  {
-  "num": 250,
-  "file": "250_o_follower__O_follower.stl",
+  "num": 251,
+  "file": "251_o_follower__O_follower.stl",
   "bom": "o_follower",
   "qty": 1,
   "dims": [
-   20.5,
-   23.4,
+   24.9,
+   25.1,
    15.0
   ],
   "fits": true,
-  "vol": 529.0,
+  "vol": 571.0,
   "mass": 0.7,
   "first": "O follower",
   "names": [
@@ -5190,8 +5209,8 @@
   "bodies": 1
  },
  {
-  "num": 251,
-  "file": "251_o_post__O_post.stl",
+  "num": 252,
+  "file": "252_o_post__O_post.stl",
   "bom": "o_post",
   "qty": 1,
   "dims": [
@@ -5210,17 +5229,17 @@
   "bodies": 1
  },
  {
-  "num": 252,
-  "file": "252_o_rocker__O_rocker.stl",
+  "num": 253,
+  "file": "253_o_rocker__O_rocker.stl",
   "bom": "o_rocker",
   "qty": 1,
   "dims": [
-   48.2,
-   48.2,
+   49.7,
+   49.7,
    4.8
   ],
   "fits": true,
-  "vol": 677.0,
+  "vol": 717.0,
   "mass": 0.9,
   "first": "O rocker",
   "names": [
@@ -5230,8 +5249,8 @@
   "bodies": 1
  },
  {
-  "num": 253,
-  "file": "253_o_wire_clip__O_wire_clip.stl",
+  "num": 254,
+  "file": "254_o_wire_clip__O_wire_clip.stl",
   "bom": "o_wire_clip",
   "qty": 1,
   "dims": [
@@ -5250,8 +5269,8 @@
   "bodies": 1
  },
  {
-  "num": 254,
-  "file": "254_paper_rest__paper_rest.stl",
+  "num": 255,
+  "file": "255_paper_rest__paper_rest.stl",
   "bom": "paper_rest",
   "qty": 1,
   "dims": [
@@ -5270,8 +5289,8 @@
   "bodies": 1
  },
  {
-  "num": 255,
-  "file": "255_pawl_lifter__memory_pawl_lifter.stl",
+  "num": 256,
+  "file": "256_pawl_lifter__memory_pawl_lifter.stl",
   "bom": "pawl_lifter",
   "qty": 1,
   "dims": [
@@ -5290,8 +5309,8 @@
   "bodies": 1
  },
  {
-  "num": 256,
-  "file": "256_pinion8__governor_pinion.stl",
+  "num": 257,
+  "file": "257_pinion8__governor_pinion.stl",
   "bom": "pinion8",
   "qty": 1,
   "dims": [
@@ -5300,7 +5319,7 @@
    4.0
   ],
   "fits": true,
-  "vol": 167.0,
+  "vol": 160.0,
   "mass": 0.2,
   "first": "governor pinion",
   "names": [
@@ -5310,8 +5329,8 @@
   "bodies": 1
  },
  {
-  "num": 257,
-  "file": "257_pivot_bracket__pivot_bracket_-148_x2.stl",
+  "num": 258,
+  "file": "258_pivot_bracket__pivot_bracket_-148_x2.stl",
   "bom": "pivot_bracket",
   "qty": 2,
   "dims": [
@@ -5331,8 +5350,8 @@
   "bodies": 1
  },
  {
-  "num": 258,
-  "file": "258_pmu_detent__pm-u_detent.stl",
+  "num": 259,
+  "file": "259_pmu_detent__pm-u_detent.stl",
   "bom": "pmu_detent",
   "qty": 1,
   "dims": [
@@ -5351,8 +5370,8 @@
   "bodies": 1
  },
  {
-  "num": 259,
-  "file": "259_pmu_eccentric__pm-u_eccentric.stl",
+  "num": 260,
+  "file": "260_pmu_eccentric__pm-u_eccentric.stl",
   "bom": "pmu_eccentric",
   "qty": 1,
   "dims": [
@@ -5371,8 +5390,8 @@
   "bodies": 1
  },
  {
-  "num": 260,
-  "file": "260_pusher_guide__pusher_guide.stl",
+  "num": 261,
+  "file": "261_pusher_guide__pusher_guide.stl",
   "bom": "pusher_guide",
   "qty": 1,
   "dims": [
@@ -5391,8 +5410,8 @@
   "bodies": 1
  },
  {
-  "num": 261,
-  "file": "261_pusher_hanger__pusher_guide_hanger_-1_x2.stl",
+  "num": 262,
+  "file": "262_pusher_hanger__pusher_guide_hanger_-1_x2.stl",
   "bom": "pusher_hanger",
   "qty": 2,
   "dims": [
@@ -5412,8 +5431,8 @@
   "bodies": 1
  },
  {
-  "num": 262,
-  "file": "262_rack__carriage_rack.stl",
+  "num": 263,
+  "file": "263_rack__carriage_rack.stl",
   "bom": "rack",
   "qty": 1,
   "dims": [
@@ -5432,8 +5451,8 @@
   "bodies": 1
  },
  {
-  "num": 263,
-  "file": "263_read_head__reading_head.stl",
+  "num": 264,
+  "file": "264_read_head__reading_head.stl",
   "bom": "read_head",
   "qty": 1,
   "dims": [
@@ -5452,8 +5471,8 @@
   "bodies": 1
  },
  {
-  "num": 264,
-  "file": "264_read_lock_guide__read_lock_guide.stl",
+  "num": 265,
+  "file": "265_read_lock_guide__read_lock_guide.stl",
   "bom": "read_lock_guide",
   "qty": 1,
   "dims": [
@@ -5472,8 +5491,8 @@
   "bodies": 1
  },
  {
-  "num": 265,
-  "file": "265_read_post__reading_post.stl",
+  "num": 266,
+  "file": "266_read_post__reading_post.stl",
   "bom": "read_post",
   "qty": 1,
   "dims": [
@@ -5492,8 +5511,8 @@
   "bodies": 1
  },
  {
-  "num": 266,
-  "file": "266_read_rocker__read_rocker.stl",
+  "num": 267,
+  "file": "267_read_rocker__read_rocker.stl",
   "bom": "read_rocker",
   "qty": 1,
   "dims": [
@@ -5512,8 +5531,8 @@
   "bodies": 1
  },
  {
-  "num": 267,
-  "file": "267_read_rocker_bracket__read_rocker_bracket.stl",
+  "num": 268,
+  "file": "268_read_rocker_bracket__read_rocker_bracket.stl",
   "bom": "read_rocker_bracket",
   "qty": 1,
   "dims": [
@@ -5532,8 +5551,8 @@
   "bodies": 1
  },
  {
-  "num": 268,
-  "file": "268_read_slide_B__read_slide_B.stl",
+  "num": 269,
+  "file": "269_read_slide_B__read_slide_B.stl",
   "bom": "read_slide_B",
   "qty": 1,
   "dims": [
@@ -5552,8 +5571,8 @@
   "bodies": 1
  },
  {
-  "num": 269,
-  "file": "269_read_slide_C__read_slide_C.stl",
+  "num": 270,
+  "file": "270_read_slide_C__read_slide_C.stl",
   "bom": "read_slide_C",
   "qty": 1,
   "dims": [
@@ -5572,8 +5591,8 @@
   "bodies": 1
  },
  {
-  "num": 270,
-  "file": "270_read_slide_stop__read_slide_B_stop_x2.stl",
+  "num": 271,
+  "file": "271_read_slide_stop__read_slide_B_stop_x2.stl",
   "bom": "read_slide_stop",
   "qty": 2,
   "dims": [
@@ -5593,8 +5612,8 @@
   "bodies": 1
  },
  {
-  "num": 271,
-  "file": "271_read_stem__reading_stem_and_arm.stl",
+  "num": 272,
+  "file": "272_read_stem__reading_stem_and_arm.stl",
   "bom": "read_stem",
   "qty": 1,
   "dims": [
@@ -5613,8 +5632,8 @@
   "bodies": 1
  },
  {
-  "num": 272,
-  "file": "272_release_bracket__carriage_release_bracket.stl",
+  "num": 273,
+  "file": "273_release_bracket__carriage_release_bracket.stl",
   "bom": "release_bracket",
   "qty": 1,
   "dims": [
@@ -5633,8 +5652,8 @@
   "bodies": 1
  },
  {
-  "num": 273,
-  "file": "273_release_key__carriage_release_key.stl",
+  "num": 274,
+  "file": "274_release_key__carriage_release_key.stl",
   "bom": "release_key",
   "qty": 1,
   "dims": [
@@ -5653,8 +5672,8 @@
   "bodies": 1
  },
  {
-  "num": 274,
-  "file": "274_release_stop__dog_release_sheath_stop.stl",
+  "num": 275,
+  "file": "275_release_stop__dog_release_sheath_stop.stl",
   "bom": "release_stop",
   "qty": 1,
   "dims": [
@@ -5673,8 +5692,8 @@
   "bodies": 1
  },
  {
-  "num": 275,
-  "file": "275_reset_clip__reset_wire_clip.stl",
+  "num": 276,
+  "file": "276_reset_clip__reset_wire_clip.stl",
   "bom": "reset_clip",
   "qty": 1,
   "dims": [
@@ -5693,8 +5712,8 @@
   "bodies": 1
  },
  {
-  "num": 276,
-  "file": "276_reset_eyelet__reset_wire_eyelet.stl",
+  "num": 277,
+  "file": "277_reset_eyelet__reset_wire_eyelet.stl",
   "bom": "reset_eyelet",
   "qty": 1,
   "dims": [
@@ -5713,8 +5732,8 @@
   "bodies": 1
  },
  {
-  "num": 277,
-  "file": "277_rest_arm__paper_rest_arm_-1_x2.stl",
+  "num": 278,
+  "file": "278_rest_arm__paper_rest_arm_-1_x2.stl",
   "bom": "rest_arm",
   "qty": 2,
   "dims": [
@@ -5734,8 +5753,8 @@
   "bodies": 1
  },
  {
-  "num": 278,
-  "file": "278_ret_post__return_rocker_post_lift.stl",
+  "num": 279,
+  "file": "279_ret_post__return_rocker_post_lift.stl",
   "bom": "ret_post",
   "qty": 1,
   "dims": [
@@ -5754,8 +5773,8 @@
   "bodies": 1
  },
  {
-  "num": 279,
-  "file": "279_ret_post__return_rocker_post_rotate.stl",
+  "num": 280,
+  "file": "280_ret_post__return_rocker_post_rotate.stl",
   "bom": "ret_post",
   "qty": 1,
   "dims": [
@@ -5774,8 +5793,8 @@
   "bodies": 1
  },
  {
-  "num": 280,
-  "file": "280_ret_rocker_lift__return_rocker_lift.stl",
+  "num": 281,
+  "file": "281_ret_rocker_lift__return_rocker_lift.stl",
   "bom": "ret_rocker_lift",
   "qty": 1,
   "dims": [
@@ -5794,8 +5813,8 @@
   "bodies": 1
  },
  {
-  "num": 281,
-  "file": "281_ret_rocker_rotate__return_rocker_rotate.stl",
+  "num": 282,
+  "file": "282_ret_rocker_rotate__return_rocker_rotate.stl",
   "bom": "ret_rocker_rotate",
   "qty": 1,
   "dims": [
@@ -5814,41 +5833,22 @@
   "bodies": 1
  },
  {
-  "num": 282,
-  "file": "282_ribbon_guide__ribbon_guide_+1.stl",
-  "bom": "ribbon_guide",
-  "qty": 1,
-  "dims": [
-   17.9,
-   18.0,
-   4.0
-  ],
-  "fits": true,
-  "vol": 212.0,
-  "mass": 0.3,
-  "first": "ribbon guide +1",
-  "names": [
-   "ribbon guide +1"
-  ],
-  "number_on": null,
-  "bodies": 1
- },
- {
   "num": 283,
-  "file": "283_ribbon_guide__ribbon_guide_-1.stl",
+  "file": "283_ribbon_guide__ribbon_guide_-1_x2.stl",
   "bom": "ribbon_guide",
-  "qty": 1,
+  "qty": 2,
   "dims": [
-   17.9,
-   18.0,
+   28.8,
+   28.6,
    4.0
   ],
   "fits": true,
-  "vol": 212.0,
-  "mass": 0.3,
+  "vol": 404.0,
+  "mass": 0.5,
   "first": "ribbon guide -1",
   "names": [
-   "ribbon guide -1"
+   "ribbon guide -1",
+   "ribbon guide +1"
   ],
   "number_on": null,
   "bodies": 1
@@ -5859,13 +5859,13 @@
   "bom": "ribbon_post",
   "qty": 1,
   "dims": [
-   98.2,
-   99.2,
+   92.2,
+   91.9,
    8.0
   ],
   "fits": true,
-  "vol": 8416.0,
-  "mass": 10.7,
+  "vol": 7780.0,
+  "mass": 9.9,
   "first": "ribbon post +1",
   "names": [
    "ribbon post +1"
@@ -5879,13 +5879,13 @@
   "bom": "ribbon_post",
   "qty": 1,
   "dims": [
-   99.2,
-   98.2,
+   91.9,
+   92.2,
    8.0
   ],
   "fits": true,
-  "vol": 8416.0,
-  "mass": 10.7,
+  "vol": 7780.0,
+  "mass": 9.9,
   "first": "ribbon post -1",
   "names": [
    "ribbon post -1"
@@ -6004,8 +6004,8 @@
    9.0
   ],
   "fits": true,
-  "vol": 2583.0,
-  "mass": 3.3,
+  "vol": 2519.0,
+  "mass": 3.2,
   "first": "row detent post",
   "names": [
    "row detent post"
@@ -6020,12 +6020,12 @@
   "qty": 1,
   "dims": [
    5.6,
-   8.6,
+   6.3,
    5.5
   ],
   "fits": true,
-  "vol": 203.0,
-  "mass": 0.3,
+  "vol": 144.0,
+  "mass": 0.2,
   "first": "hammer sear bracket",
   "names": [
    "hammer sear bracket"
@@ -6234,8 +6234,8 @@
    15.5
   ],
   "fits": true,
-  "vol": 36413.0,
-  "mass": 46.2,
+  "vol": 36301.0,
+  "mass": 46.1,
   "first": "pulley and detent wheel",
   "names": [
    "pulley and detent wheel"
@@ -6314,8 +6314,8 @@
    99.4
   ],
   "fits": true,
-  "vol": 42975.0,
-  "mass": 54.6,
+  "vol": 42932.0,
+  "mass": 54.5,
   "first": "shuttle",
   "names": [
    "shuttle"
@@ -6334,8 +6334,8 @@
    23.0
   ],
   "fits": true,
-  "vol": 2895.0,
-  "mass": 3.7,
+  "vol": 2872.0,
+  "mass": 3.6,
   "first": "memory sleeve B",
   "names": [
    "memory sleeve B"
@@ -6354,7 +6354,7 @@
    13.0
   ],
   "fits": true,
-  "vol": 3096.0,
+  "vol": 3074.0,
   "mass": 3.9,
   "first": "memory sleeve C",
   "names": [
@@ -6374,8 +6374,8 @@
    21.7
   ],
   "fits": true,
-  "vol": 1000.0,
-  "mass": 1.3,
+  "vol": 962.0,
+  "mass": 1.2,
   "first": "memory sleeve R",
   "names": [
    "memory sleeve R"
@@ -6429,18 +6429,18 @@
   "bom": "stop_arm",
   "qty": 1,
   "dims": [
-   11.4,
-   6.0,
+   18.5,
+   18.5,
    4.0
   ],
   "fits": true,
-  "vol": 251.0,
-  "mass": 0.3,
+  "vol": 515.0,
+  "mass": 0.7,
   "first": "cycle stop arm",
   "names": [
    "cycle stop arm"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -6954,7 +6954,7 @@
    20.7
   ],
   "fits": true,
-  "vol": 973.0,
+  "vol": 972.0,
   "mass": 1.2,
   "first": "W follower",
   "names": [

@@ -112,8 +112,10 @@ def gear_profile(z, m, cx=0, cy=0, add=1.0, ded=1.25, pts_per_tooth=10, phase=0.
     for k in range(z):
         a0 = 2 * math.pi * k / z + phase
         tw = math.pi / z
-        seq = [(rf, a0 - 0.62 * tw), (rp, a0 - 0.5 * tw), (ra, a0 - 0.28 * tw), (ra, a0 + 0.28 * tw),
-               (rp, a0 + 0.5 * tw), (rf, a0 + 0.62 * tw)]
+        # rev. 0.15: 0.45 instead of 0.5 of the half pitch at the pitch circle -- backlash 0.1 of the pitch, so two wheels
+        # set at their centre distance do not run through each other
+        seq = [(rf, a0 - 0.62 * tw), (rp, a0 - 0.45 * tw), (ra, a0 - 0.26 * tw), (ra, a0 + 0.26 * tw),
+               (rp, a0 + 0.45 * tw), (rf, a0 + 0.62 * tw)]
         for r, a in seq:
             out.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     return CrossSection([out])
