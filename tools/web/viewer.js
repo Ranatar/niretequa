@@ -2098,6 +2098,7 @@ async function loadModel() {
     keys: D.keys,
     caps,
     camera,
+    controls,
     pickAt: (x, y) => pick({ clientX: x, clientY: y }),
     compose: (items) => compose(items),
     tr: () => trRes,

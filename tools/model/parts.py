@@ -78,6 +78,13 @@ class Part:
     printable: object = None  # callable -> Manifold laid out for printing (print parts)
 
 
+def with_rebuild(fn, rebuild):
+    """rev. 0.15: a printable that can be made again from the part's mesh at rest after bores.py took the parts sitting
+    in it (pins, axles, inserts) out of it."""
+    fn.rebuild = rebuild
+    return fn
+
+
 def lever_x(n):
     return P.X0_KEYS + n * P.LEVER_PITCH
 
@@ -156,12 +163,12 @@ def keyboard(st):
     holes = [hole(k) for k in key_list() if k['kind'] != 'space']
     comb = comb - union(holes)
     parts.append(Part('key comb', 'keys', 'print', comb, (110, 112, 120), 'comb', 'PETG',
-                      note='печатается двумя частями, стыкуется на накладке', printable=lambda comb=comb: split_planes(comb, 0, [0.0])))
+                      note='печатается двумя частями, стыкуется на накладке', printable=with_rebuild(lambda comb=comb: split_planes(comb, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
     # space bar guide: a second, short comb under the space bars
     sc = box(-120, 120, P.SPACE_Y - 9, P.SPACE_Y + 9, *P.COMB_Z) - union(
         [hole(k) for k in key_list() if k['kind'] == 'space'])
     parts.append(Part('space comb', 'keys', 'print', sc, (110, 112, 120), 'comb_space', 'PETG',
-                      printable=lambda sc=sc: split_planes(sc, 0, [0.0])))
+                      printable=with_rebuild(lambda sc=sc: split_planes(sc, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
     return parts
 
 
@@ -307,7 +314,7 @@ def levers(st):
         frac = st.pressed.get(k['n'], 0.0)
         m = lever_move(lever_mesh(k), k, frac)
         parts.append(Part(f"lever {k['id']}", 'levers', 'print', m, COL['lever'], 'lever', 'PETG',
-                          mov=f"key{k['n']}", printable=lambda k=k: lever_pieces(k)))
+                          mov=f"key{k['n']}", printable=with_rebuild(lambda k=k: lever_pieces(k), lambda m, k=k: lever_pieces(k, m))))
     zc = (P.LEVER_Z0 + P.LEVER_Z1) / 2
     # rev. 0.14 (physics checks): the rod ended 2 mm short of its brackets; it passes through them, E-clips outside
     parts.append(Part('lever pivot rod', 'levers', 'buy', cyl((-157.5, P.LEVER_PIVOT_Y, zc), (157.5, P.LEVER_PIVOT_Y, zc), 2.0, 16),
@@ -375,9 +382,9 @@ def split_planes(m, axis, cuts):
     return out
 
 
-def lever_pieces(k):
+def lever_pieces(k, m=None):
     """Long levers are printed in two pieces with a lap joint 20 mm long (glued and two M2 screws)."""
-    m = lever_mesh(k); x = k['lx']
+    m = lever_mesh(k) if m is None else m; x = k['lx']
     if P.LEVER_TAIL_Y - (k['y'] - 4) <= 205:
         return [lay_flat_x(m)]
     y0, y1 = -150.0, -130.0
@@ -474,7 +481,7 @@ def plates(st):
         dz = -P.TP * st.pressed.get(k['n'], 0.0)
         zone = plate_zone(k)
         parts.append(Part(f"plate {k['id']}", 'plates', 'print', plate_mesh(k).translate((0, 0, dz)), COL['plate'],
-                          'code_plate', 'PETG', mov=f"key{k['n']}", printable=lambda k=k: lay_flat_x(plate_mesh(k))))
+                          'code_plate', 'PETG', mov=f"key{k['n']}", printable=with_rebuild(lambda k=k: lay_flat_x(plate_mesh(k)), lay_flat_x)))
         for bail, tier, gap in lugs:
             L, prot = grub_length(gap)
             yb = bar_y(zone, bail_slot(bail), tier)
@@ -945,7 +952,7 @@ def selectors(st):
         rod = rod + zcyl(rx, yb, 87.0, 88.5, 2.4, 16)          # rev. 0.9b: collar resting on the comb (the rest stop of the bar)
         parts.append(Part(f'selector bar {b}', 'select', 'print', bar.translate((0, 0, up)), COL['bail'], f'sel_bar_{b[0]}', 'PETG',
                           note='планка выбора; печатается двумя частями', mov=f'bit{b}',
-                          printable=lambda bar=bar: split_planes(bar, 0, [0.0])))
+                          printable=with_rebuild(lambda bar=bar: split_planes(bar, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
         parts.append(Part(f'selector rod {b}', 'select', 'buy', rod.translate((0, 0, up)), COL['steel'], 'rod3x40', 'сталь',
                           'пруток 3 мм', mov=f'bit{b}'))
     # comb guiding the selector rods (fixed, on the selector posts)
@@ -954,7 +961,7 @@ def selectors(st):
                          box(-24, 14, 21, 26, 83, 88)])     # cam push rods and the U-frame arm pass here
     comb = comb + box(-154, -136, 25, 29, 84, 87) + box(134.5, 162, 25, 29, 84, 87)       # rev. 0.9b: bridges
     parts.append(Part('selector comb', 'select', 'print', comb, (110, 112, 120), 'sel_comb', 'PETG',
-                      printable=lambda comb=comb: split_planes(comb, 0, [0.0])))
+                      printable=with_rebuild(lambda comb=comb: split_planes(comb, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
     return parts
 
 
@@ -1741,7 +1748,8 @@ def shuttle(st):
         return m.translate((dx, 0, lz if lift else 0))
     parts.append(Part('shuttle', 'shuttle', 'print', T(cached('ring', ring_mesh)), COL['shuttle'], 'shuttle', 'PETG',
                       note='кольцо 106°, R 60, с окнами между рядами', mov='shuttle',
-                      printable=lambda: cached('ring', ring_mesh)))
+                      printable=with_rebuild(lambda: cached('ring', ring_mesh),
+                                             lambda m: rotz(m.translate((-dx, 0, -lz)), -th, 0, P.AXIS_Y))))
     for m in range(P.NPOS):
         parts.append(Part(f'type block {m}', 'shuttle', 'print', T(cached(f'blk{m}', lambda m=m: TB.block_home(m))),
                           COL['type'], f'type_block_{m:02d}', 'PETG', note='литерный блок: 8 литер, лицом вверх, слой 0,1',
@@ -2389,7 +2397,8 @@ def drive(st):
         plate = plate - cyl((xp - 3, y2, z2), (xp + 3, y2, z2), 2.1, 16)
         parts.append(Part(f'motor cheek {xp:.0f}', 'drive', 'print', plate, (110, 112, 120), 'motor_cheek', 'PETG',
                           note='щёки двигателя; печатаются плашмя, двумя частями',
-                          printable=lambda plate=plate: split_planes(plate, 1, [yb + 30])))
+                          printable=with_rebuild(lambda plate=plate: split_planes(plate, 1, [yb + 30]),
+                                                 lambda m, yb=yb: split_planes(m, 1, [yb + 30]))))
     parts.append(Part('lay shaft bearing', 'drive', 'print', box(X_LAY - 5, X_LAY + 5, -80, -70, 0, zC + 6) -
                       cyl((X_LAY, -81, zC), (X_LAY, -69, zC), 2.1, 16), (110, 112, 120), 'lay_bearing', 'PETG'))
     return parts

@@ -219,7 +219,11 @@ def carrier_mesh():
     x, z = CAR_ROD
     m = box(x - 3.0, x + 3.0, *CAR_Y, z - 3.0, z + 3.0)
     m = m - cyl((x, CAR_Y[0] - 1, z), (x, CAR_Y[1] + 1, z), 1.65, 12)
-    m = m + box(X_SEC - 3.0, x - 3.0, CAR_Y[0], CAR_Y[0] + 6.0, z - 1.5, z + 1.5)        # arm to the finger guide
+    m = m + box(X_SEC - 3.0, x - 3.0, CAR_Y[0], CAR_Y[0] + 6.0, z - 3.0, z + 3.0)        # arm to the finger guide
+    # rev. 0.15: the finger's head slides in a channel of the arm (open toward -X: the N wire moves it N_GATE that way)
+    yt = Y_H + F0
+    m = m - box(X_SEC - 2.6 - N_GATE - 2.0, X_SEC + 2.6, yt + 4.9, yt + 10.1, z - 1.6, z + 1.6)
+    m = m - box(X_SEC - 1.1 - N_GATE - 0.2, X_SEC + 1.1, yt + 4.9, yt + 7.1, z - 3.1, z - 1.5)     # the upright's slot
     m = m + box(x + 3.0, x + 6.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 3.0, z + 3.0)            # wire anchors (O in front, shift behind)
     m = m + box(x - 6.0, x - 3.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 2.0, z + 2.0)            # the spring's hook
     return m

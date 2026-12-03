@@ -13,6 +13,13 @@ import typeblocks as TB, heightblock as HB, heights as HT
 
 st = PT.State()
 ps = PT.build(st)
+# rev. 0.15: the holes of the parts that sit in others (build.py -> gen/model/bores.json): without them the page shows
+# the two surfaces flickering through each other where they lie in one plane
+import bores as BO, dataclasses
+_bj = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'gen', 'model', 'bores.json')
+if os.path.exists(_bj):
+    _vm, _ = BO.apply(ps, json.load(open(_bj))['cuts'], 'view')
+    ps = [dataclasses.replace(p, mesh=_vm[p.name]) if p.name in _vm else p for p in ps]
 keys = {k['n']: k for k in PT.key_list()}
 Q = 0.02    # mm per int16 step
 

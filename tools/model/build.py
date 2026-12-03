@@ -51,10 +51,32 @@ print('height', HR.tex(_hrows, _hbars, _hk, _haud, _hrep, gen))
 HR.figure(os.path.join(out, 'renders', 'height_compare.png'))
 print('rest interferences', len(rest_int), {k: len(v) for k, v in scen.items()}, round(time.time() - t0))
 
+# ------------------------------------------------------------------ rev. 0.15: holes for the parts that sit in others
+import bores, dataclasses
+_cuts, _left = bores.plan(parts)
+_stl_m, _split_s = bores.apply(parts, _cuts, 'stl')
+_view_m, _split_v = bores.apply(parts, _cuts, 'view')
+json.dump(dict(cuts=_cuts, left=_left, split=sorted(set(map(tuple, _split_s + _split_v)))), open(os.path.join(out, 'bores.json'), 'w'),
+          ensure_ascii=False, indent=1)
+_no_rebuild = []
+def _rebored(p):
+    if p.name not in _stl_m:
+        return p
+    q = dataclasses.replace(p, mesh=_stl_m[p.name])
+    if p.printable is not None:
+        if hasattr(p.printable, 'rebuild'):
+            q.printable = (lambda f, m: (lambda: f(m)))(p.printable.rebuild, _stl_m[p.name])
+        else:
+            _no_rebuild.append(p.name)
+    return q
+stl_parts = [_rebored(p) for p in parts]
+view_parts = [dataclasses.replace(p, mesh=_view_m[p.name]) if p.name in _view_m else p for p in parts]
+print('bores: cut', len(_cuts), 'left', len(_left), 'split', len(_split_s) + len(_split_v), 'printables not rebuilt', _no_rebuild)
+
 # ------------------------------------------------------------------ BOM
 DENS = 1.27e-3      # g/mm3, PETG
 bom = {}
-for p in parts:
+for p in stl_parts:
     if p.bom is None:
         continue
     b = bom.setdefault(p.bom, dict(id=p.bom, kind=p.kind, group=p.group, mat=p.mat, note=p.note, qty=0, vol=0.0, names=[]))
@@ -62,7 +84,7 @@ for p in parts:
 
 # printable unique shapes (a part may be printed in several pieces)
 uniq = {}
-for p in parts:
+for p in stl_parts:
     if p.kind != 'print':
         continue
     pcs = p.printable() if p.printable else p.mesh
@@ -110,7 +132,7 @@ shutil.rmtree(os.path.join(out, 'stl', 'device'), ignore_errors=True)
 # rev. 0.9c: assembly sheets and the table of part numbers
 import assembly
 FONT_B = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'PT_Sans-Web-Bold.ttf')
-asm = assembly.sheets(parts, fit_rows, os.path.join(out, 'renders'), FONT_B)
+asm = assembly.sheets(view_parts, fit_rows, os.path.join(out, 'renders'), FONT_B)
 json.dump(asm, open(os.path.join(out, 'assembly.json'), 'w'), ensure_ascii=False, indent=1)
 grp_of = {p.name: p.group for p in parts}
 TT = lambda t: t.replace('_', '\\_').replace('&', '\\&').replace('#', '\\#')
@@ -123,6 +145,7 @@ print('assembly sheets', len(asm), round(time.time() - t0))
 print('stl written', round(time.time() - t0))
 
 # ------------------------------------------------------------------ GLB of the assembly
+parts = view_parts          # rev. 0.15: from here on (the assembly, the pictures at rest) with the holes cut
 scene = trimesh.Scene()
 for p in parts:
     V, F = geo.to_arrays(p.mesh)

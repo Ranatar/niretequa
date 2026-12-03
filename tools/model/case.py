@@ -473,6 +473,7 @@ def _face_up(face, body, inlay):
     def f():
         m = body if inlay is None else body + inlay
         return m.transform(M)
+    f.rebuild = lambda nb: (nb if inlay is None else nb + inlay).transform(M)      # rev. 0.15: after bores.py
     return f
 
 
@@ -486,6 +487,7 @@ def _lay(m, axis):
         if ax == 1:
             return m.rotate((90, 0, 0))
         return m
+    f.rebuild = lambda nm: _lay(nm, axis)()                                         # rev. 0.15: after bores.py
     return f
 
 
