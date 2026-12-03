@@ -950,9 +950,21 @@
   },
   {
    "host": "carriage end plate -1",
+   "guest": "pinch spring -1",
+   "scope": "all",
+   "vol": 0.1
+  },
+  {
+   "host": "carriage end plate -1",
    "guest": "carriage rack",
    "scope": "all",
    "vol": 172.8
+  },
+  {
+   "host": "carriage end plate +1",
+   "guest": "pinch spring +1",
+   "scope": "all",
+   "vol": 0.1
   },
   {
    "host": "carriage end plate +1",
@@ -985,10 +997,40 @@
    "vol": 3.58
   },
   {
+   "host": "pinch spring -1",
+   "guest": "pinch roller shaft",
+   "scope": "all",
+   "vol": 0.16
+  },
+  {
+   "host": "pinch spring +1",
+   "guest": "pinch roller shaft",
+   "scope": "all",
+   "vol": 0.16
+  },
+  {
    "host": "escapement bracket",
    "guest": "margin abutment",
    "scope": "all",
    "vol": 14.53
+  },
+  {
+   "host": "roller knob -1",
+   "guest": "feed roller shaft end",
+   "scope": "all",
+   "vol": 305.93
+  },
+  {
+   "host": "roller knob +1",
+   "guest": "feed roller shaft right",
+   "scope": "all",
+   "vol": 305.93
+  },
+  {
+   "host": "line space pinion",
+   "guest": "line space pawl pin",
+   "scope": "all",
+   "vol": 2.48
   },
   {
    "host": "escapement bracket",
@@ -1205,6 +1247,12 @@
    "guest": "cam rod rotate",
    "scope": "all",
    "vol": 1.38
+  },
+  {
+   "host": "return rocker rotate",
+   "guest": "return rocker pin rotate",
+   "scope": "all",
+   "vol": 0.07
   },
   {
    "host": "return rocker post rotate",

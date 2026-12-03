@@ -119,8 +119,13 @@ def run(verbose=True):
     for car in np.linspace(P.CAR_X_START, P.CAR_X_END, 9):
         for hm in (0.0, 1.0):
             st = PT.State(car=float(car), hammer=hm, slide_u=17 if hm == 0 else 0)
-            for r in check_moving(st, ['carriage', 'esc', 'hammer']):
+            for r in check_moving(st, ['carriage', 'esc', 'hammer', 'roller', 'rocker', 'ls', 'retlever']):
                 out.append((f'car {car:.0f} hammer {hm}',) + r)
+    # rev. 0.16: the return lever: the rack's stroke (the pinion, the pawl, the roller one line) at both ends of the line
+    for car in (P.CAR_X_START, P.CAR_X_END):
+        for rl in (0.02, 0.3, 0.7, 1.0):
+            for r in check_moving(PT.State(car=float(car), ret_lever=rl), ['roller', 'ls', 'retlever']):
+                out.append((f'return lever {rl} car {car:.0f}',) + r)
     report['carriage'] = out
     out = []
     for k in PT.key_list():
@@ -189,7 +194,7 @@ def run(verbose=True):
     # rocker on the roller with the sheet down along the whole line
     out = []
     import heightblock as HB
-    MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rockS', 'barpad', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
+    MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rocker', 'rockS', 'barpad', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
             'spring', 'follow']
     k310 = next(k for k in PT.key_list() if k['id'] == 'k310')
     for kh in (0, 2, 4, 6, 8, 10):

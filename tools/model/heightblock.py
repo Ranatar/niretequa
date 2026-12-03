@@ -11,8 +11,8 @@ How it works (main.tex, sec. "Высота техты"):
   * a dead mark above: frame O turns the O follower; its second arm draws the O wire, which pulls the shift carrier
     forward through a spring until the carrier's finger meets the step of sector H for the value it holds: s0 + k mm.
     A mark below (N): the N lever's wire has already moved the finger 5 mm aside, to the zero stop (s0, no shift).
-  * the carrier's wire turns the shift rocker on the feed roller (left end plate of the carriage) through a friction
-    clamp; the roller lets the sheet down by k HU (after the free travel s0 in the anchor's slot). After the blow the
+  * the carrier's wire turns the shift rocker on the feed roller (left end plate of the carriage), which holds the
+    roller by a detent (rev. 0.16; was a friction clamp); the roller lets the sheet down by k HU (after the free travel s0 in the anchor's slot). After the blow the
     key comes back, frame O and the carrier return, the rocker's spring takes the roller (and the sheet) back.
 So the mark lands k HU higher on the sheet than over an ordinary letter; the type does not move and the hammer's window
 over the shuttle does not change.
@@ -360,28 +360,77 @@ ROCK_X = (-114.6, -110.4)       # drum and rocker on the roller's shaft, inside 
 ROLL_X0 = -110.0                 # the rubber of the feed roller starts here (the sheet is 216 mm: |x - xc| <= 108)
 
 
+LF_TEETH, LF_STEP = 13, 4      # rev. 0.16: detent wheel on the roller's shaft; a line is 4 of its 13 notches
+LF_DEG = 360.0 * LF_STEP / LF_TEETH          # 110.8 deg: 7 mm x 1.933 rad = 13.53 mm (1.6 em = 13.55)
+LF_ROOT = 5.8                                  # the notches' bottom (outer radius 7)
+
+
+LS_R = 9.0                      # line space pinion: m 1, 18 teeth, free on the roller's shaft; its pawl drives a ratchet
+LS_RATCHET = 3 * LF_TEETH       # 39 teeth: at every notch of the detent wheel the ratchet stands the same to the pawl
+LS_PICK = 3.0                   # deg the pinion turns before its pawl, off the shield, catches a ratchet tooth
+LS_ENG = LS_R * math.radians(LS_PICK)
+LS_FEED = LS_R * math.radians(LF_DEG)          # 17.4 mm of rack for a line
+LS_STROKE = LS_ENG + LS_FEED
+
+
+def lf_frac(st):
+    """rev. 0.16: how far the line feed has gone (0..1) at the return lever's travel st.ret_lever (0..1 of the rack's stroke)."""
+    s = min(1.0, max(0.0, getattr(st, 'ret_lever', 0.0))) * LS_STROKE
+    return max(0.0, s - LS_ENG) / LS_FEED
+
+
+def lf_deg(st):
+    """rev. 0.16: the roller's turn by the return lever (line feed), deg (negative: the sheet goes up)."""
+    return -LF_DEG * lf_frac(st)
+
+
+def detent_wheel(x0, ry, rz):
+    pts = []
+    for k in range(LF_TEETH):
+        a0 = 2 * math.pi * k / LF_TEETH - math.pi / 2          # a notch straight down at rest (the detent's tip)
+        d = (-LF_ROOT + math.sqrt(LF_ROOT ** 2 + 2 * (49.0 - LF_ROOT ** 2))) / 2      # V notch, 90 deg: flank at 45 deg
+        h = 7.0 * math.asin(d / 7.0)
+        for da, r in ((-h / 7.0, 7.0), (0.0, LF_ROOT), (h / 7.0, 7.0)):
+            pts.append((ry + r * math.cos(a0 + da), rz + r * math.sin(a0 + da)))
+        for j in range(1, 4):
+            a = a0 + h / 7.0 + j * (2 * math.pi / LF_TEETH - 2 * h / 7.0) / 4
+            pts.append((ry + 7.0 * math.cos(a), rz + 7.0 * math.sin(a)))
+    cs = geo.CrossSection([geo._ccw(pts)])
+    m = cs.extrude(1.6).transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    return m - cyl((x0 - 1, ry, rz), (x0 + 3, ry, rz), 3.05, 16)
+
+
 def rocker_parts(st, Part, COL):
-    """At the left end of the feed roller, inside the left end plate: a drum on the roller's shaft, the rocker clamped
-    on it by a spring (friction), its arm L_ROCK down; the shift wire pulls the arm's end back (+Y), the roller turns
-    and lets the sheet down. A spring takes the rocker back to its stop."""
+    """At the left end of the feed roller, inside the left end plate: a detent wheel on the roller's shaft and the rocker
+    free on the shaft beside it; a leaf spring on the rocker's arm puts its tip into a notch of the wheel, so the roller
+    turns with the rocker (rev. 0.16: was a friction clamp on a drum). The shift wire pulls the arm's end back (+Y), the
+    roller turns and lets the sheet down; a spring takes the rocker back to its stop. The return lever turns the roller
+    by four notches against the leaf (a line), the rocker stays."""
     parts = []
     xc = st.car
     ry, rz, rr = P.ROLLER
     x0, x1 = xc + ROCK_X[0], xc + ROCK_X[1]
     phi = rocker_deg(st)
+    psi = phi + lf_deg(st)                                   # the roller: the rocker's turn and the line feed
     xi = xc - P.CAR_HALF + 3.0                               # inner face of the left end plate
-    shaft = cyl((xi - 0.0, ry, rz), (xc + ROLL_X0 + 2.0, ry, rz), 3.0, 20)
-    parts.append(Part('feed roller shaft end', 'carriage', 'buy', rotx(shaft, phi, ry, rz), COL['steel'], 'rod6x10', 'сталь',
-                      'вал валика между стенкой и резиной (ред. 0.15: место под барабан)', mov='roller'))
-    drum = cyl((x0, ry, rz), (x0 + 1.6, ry, rz), 7.0, 32) - cyl((x0 - 1, ry, rz), (x0 + 3, ry, rz), 3.05, 16)
-    parts.append(Part('shift drum', 'carriage', 'print', rotx(drum, phi, ry, rz), COL['carriage'], 'shift_drum', 'PETG',
-                      note='диск на валу валика (винт на лыске): по нему трётся обойма качалки', mov='roller'))
+    import parts as PT
+    shaft = cyl((xc + PT.KNOB_X[0] + 1.0, ry, rz), (xc + ROLL_X0 + 2.0, ry, rz), 3.0, 20)
+    parts.append(Part('feed roller shaft end', 'carriage', 'buy', rotx(shaft, psi, ry, rz), COL['steel'], 'rod6x41', 'сталь',
+                      'вал валика от ручки до резины: через стенку, муфту шестерни перевода строки (ред. 0.16)', mov='roller'))
+    parts.append(Part('shift detent wheel', 'carriage', 'print', rotx(detent_wheel(x0, ry, rz), psi, ry, rz), COL['carriage'], 'shift_detent', 'PETG',
+                      note=f'фиксаторное колесо на валу валика (винт на лыске): {LF_TEETH} вырезов, строка — {LF_STEP} выреза (ред. 0.16)', mov='roller'))
     hub = cyl((x0 + 1.6, ry, rz), (x1, ry, rz), 6.0, 32) - cyl((x0 + 1.0, ry, rz), (x1 + 1.0, ry, rz), 3.1, 16)
     arm = box(x0 + 1.6, x1, ry - 2.0, ry + 2.0, rz - L_ROCK - 3.0, rz - 5.0)
     slot = cyl(((x0 + x1) / 2, ry - 2.5, rz - L_ROCK), ((x0 + x1) / 2, ry + 2.5, rz - L_ROCK), 0.6, 10)   # the wire's hole
     rock = hub + arm - slot
     parts.append(Part('shift rocker', 'carriage', 'print', rotx(rock, phi, ry, rz), COL['pin'], 'shift_rocker', 'PETG',
-                      note=f'качалка сдвига листа: обойма на валу, прижата к диску тарельчатой пружиной (трение), плечо {L_ROCK:.1f} мм вниз', mov='roller'))
+                      note=f'качалка сдвига листа: свободно на валу, держит валик фиксатором, плечо {L_ROCK:.1f} мм вниз (ред. 0.16)', mov='rocker'))
+    # the leaf: a blade along the arm's face from a foot under the wheel up to a round tip in the bottom notch
+    zt = rz - (LF_ROOT + 0.8 / math.sin(math.radians(45.0)))     # the tip (r 0.8) on both flanks of the notch
+    leaf = box(x0 + 0.2, x0 + 1.4, ry - 1.0, ry + 1.0, rz - 17.0, zt) + cyl((x0 + 0.2, ry, zt), (x0 + 1.4, ry, zt), 0.8, 12) + \
+        box(x0 + 0.2, x0 + 1.6, ry - 2.0, ry + 2.0, rz - 17.0, rz - 13.0)
+    parts.append(Part('shift detent spring', 'carriage', 'buy', rotx(leaf, phi, ry, rz), COL['steel'], 'leaf_detent', 'сталь',
+                      'фиксатор: лента 65Г 0,3 мм с наконечником, на винте М2 к плечу качалки (ред. 0.16)', mov='rocker'))
     za = rz - L_ROCK
     yb0 = ry + 2.0 + L_ROCK * math.sin(math.radians(25.0)) + 1.0     # behind the arm's end at its largest turn
     br = box(xi, x1, yb0 + 5.0, yb0 + 9.0, za - 3.0, za + 3.0) + box(xi, xi + 2.0, yb0 + 5.0, 30.0, za - 3.0, za + 3.0)

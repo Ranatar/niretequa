@@ -107,12 +107,14 @@ def groups():
                 [('grub k310 T0', 'bar pad', 'винт пластины на планке черты'), ('H slide T', 'H k_bar screw', 'ползунок T на винте k_bar'),
                  ('H slide T', 'H sleeve', 'ползунок T → ролик повторителя T')]))
     ab = [(f'H = {k}', PT.State(frames={'O': 16.0}, mem={'H': float(k), 'B': 4.0}, slide_u=P.MARK_REF_U + 4)) for k in (0, 4, 10)]
-    out.append(('height', 'надстрочный знак', ab, [('H finger', 'H sleeve', 'палец сдвига на ступени k'), ('shift rocker', 'shift drum', 'обойма качалки на диске')]))
+    out.append(('height', 'надстрочный знак', ab, [('H finger', 'H sleeve', 'палец сдвига на ступени k'), ('shift detent spring', 'shift detent wheel', 'фиксатор качалки в вырезе колеса')]))
     out.append(('height', 'подстрочный знак', [('H = 10, N', PT.State(frames={'O': 16.0, 'N': 16.0}, mem={'H': 10.0, 'C': 4.0}, slide_u=P.MARK_REF_U + 4))],
                 [('H finger', 'H bracket', 'палец на нулевом упоре')]))
     out.append(('height', 'покой', [('покой', PT.State())],
                 [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'), ('H slide T', 'H sleeve', 'ползунок под роликом T'),
-                 ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса')]))
+                 ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса'),
+                 ('line space rack', 'line space guide', 'рейка перевода строки на верхних концах пазов'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'line space shield', 'хвост собачки под щитком'),
+                 ('return lever', 'line space rack', 'паз рычага на штифте рейки'), ('line space rack', 'line space pinion', 'рейка в зацеплении с шестерней')]))
     T = 5.053 * math.radians(6.0); car0 = P.CAR_X_START - 60 * T
     back = lambda d: car0 + 5.053 * math.radians(d)
     es = [('покой', PT.State(car=car0)), ('W = 6, U введён', PT.State(car=car0, frames={'W': 6.0}, u_in=True)),

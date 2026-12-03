@@ -90,9 +90,15 @@ def build():
     out.append(sp('bar pad spring', 'bar pad', 'base plate', 'compression', preload=0.2,
                   source='heightblock.py: возврат планки черты на направляющей', status='described'))
     out.append(sp('shift rocker spring', 'shift rocker', 'shift cable end', 'compression', preload=0.3, source='heightblock.py: возврат качалки', status='described'))
-    out.append(sp('shift rocker clamp', 'shift rocker', 'shift drum', 'disc (трение)', preload=3.0,
-                  source='heightblock.py: обойма прижата к диску; момент проскальзывания больше сопротивления валика и меньше руки на ручке',
-                  status='described', note='подбор по стенду: валик поворачивается рукой с усилием около 2 Н на ручке'))
+    # rev. 0.16: the friction clamp is gone: a leaf on the rocker holds the detent wheel on the roller's shaft
+    out.append(sp('shift detent spring', 'shift detent spring', 'shift detent wheel', 'leaf', preload=1.5,
+                  source='heightblock.py: фиксатор качалки в вырезе колеса (ред. 0.16)', status='described',
+                  note='держит валик против сопротивления листа при сдвиге; рычаг возврата перещёлкивает его на 4 выреза'))
+    out.append(sp('return lever spring', 'line space rack', 'line space guide', 'compression', preload=1.5, travel=17.9,
+                  source='parts.py return_lever: LS_SPRING_N (ред. 0.16)', status='modeled', part='return lever spring',
+                  note='под рейкой перевода строки: держит рейку на верхних концах пазов и рычаг через штифт'))
+    out.append(sp('line space pawl spring', 'line space pawl', 'line space pinion', 'flat/torsion', preload=0.2,
+                  source='parts.py return_lever: собачка храповика перевода строки (ред. 0.16)', status='described'))
     out.append(sp('escapement dog spring', 'escapement dog', 'escapement bracket', 'compression', preload=0.3,
                   source='note детали escapement dog (0,3 Н)', status='described'))
     out.append(sp('back pawl spring', 'back pawl', 'back lever B', 'torsion/flat', preload=0.2, source='note детали back pawl (0,2 Н)', status='described'))

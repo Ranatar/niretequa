@@ -137,7 +137,13 @@ def motion(p):
         y1 = HB.ROD_Y[1] + 9.0
         return dict(t='hcarS', y1=y1, L=y1 - HB.CAR_Y[1])
     if m == 'roller':
-        return dict(t='roller', p=[P.ROLLER[0], P.ROLLER[1]])
+        return dict(t='roller', p=[P.ROLLER[0], P.ROLLER[1]], lf=1)
+    if m == 'rocker':                               # rev. 0.16: the rocker and its detent leaf: the shift only, not the line feed
+        return dict(t='roller', p=[P.ROLLER[0], P.ROLLER[1]], lf=0)
+    if m == 'lsS':                                  # rev. 0.16: the return spring under the rack
+        return dict(t='lsS', z0=PT.LS_FLOOR, L=PT.LS_RACK_Z[0] - PT.LS_FLOOR)
+    if m in ('lspin', 'lsrack', 'retlever'):        # rev. 0.16: the return lever, its rack, the pinion with the pawl
+        return dict(t=m, p=[P.ROLLER[0], P.ROLLER[1]], a=[PT.RL_A[0], PT.RL_A[2]], d0=(PT.LS_X[0] + PT.LS_X[1]) / 2 - PT.RL_A[0])
     if n == 'paper':                                # the sheet let down by the rocker (hidden: the printed sheet replaces it)
         return dict(t='paper')
     if m == 'rockS':                                # the rocker's spring on the shift wire, between the arm and the cable end
@@ -353,7 +359,8 @@ C = dict(U=P.U, EM=P.EM, AXIS_Y=P.AXIS_Y, STEP_DEG=P.STEP_DEG, NPOS=P.NPOS, NROW
 TB.heights()
 # rev. 0.15: the height of the tehta -- sector H, the carrier, the finger, the rocker, the sheet (mirror of heightblock.py)
 C.update(HB=dict(KBAR=D.K_BAR, S0=HB.S0, DS=HB.DS, NGATE=HB.N_GATE, OARM2=HB.O_ARM2, HU=HT.HU, HMAX=HT.H_MAX, ROLL_R=P.ROLLER[2],
-                 PAWL_UP=6.0, TOVER=HB.T_OVER))
+                 PAWL_UP=6.0, TOVER=HB.T_OVER),
+         LS=dict(R=HB.LS_R, ENG=HB.LS_ENG, FEED=HB.LS_FEED, STROKE=HB.LS_STROKE, LF_DEG=HB.LF_DEG))
 def _esc2():
     """rev. 0.9c: numbers the page needs to move the escapement (machine frame; the design frame is mirrored)."""
     import escape as E, numpy as np

@@ -119,6 +119,9 @@ def state_list(quick=False):
     out.append(('cock 1', 'cycle', S(cock=1.0)))
     out.append(('ribbon up', 'cycle', S(ribbon=1.0)))
     out.append(('detent in', 'cycle', S(detent=1.0)))
+    # rev. 0.16: the return lever: the rack and the pawl's pick-up, a line fed (the roller four notches round)
+    for f in (0.1, 0.5, 1.0):
+        out.append((f'return lever {f}', 'carriage', S(ret_lever=f)))
     return out
 
 

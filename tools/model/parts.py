@@ -11,7 +11,7 @@ import geo
 import typeblocks as TB
 import relief as RL
 import reader as RD
-from geo import box, cbox, cyl, zcyl, union, rotz, rotx
+from geo import box, cbox, cyl, zcyl, union, rotz, rotx, roty
 
 COL = {
     'frame': (175, 180, 188), 'buy': (120, 126, 136), 'steel': (150, 155, 165), 'key': (60, 62, 70),
@@ -51,6 +51,7 @@ class State:
     margin_l: float = P.CAR_X_START   # rev. 0.11: carriage x where the line starts (left margin stop on the abutment)
     margin_r: float = P.CAR_X_END     # rev. 0.11: carriage x where the line ends (right margin stop on the abutment)
     case: bool = True            # rev. 0.12: the Noldorin case (tools/model/case.py), fixed, built once
+    ret_lever: float = 0.0       # rev. 0.16: return lever, 0..1 of its rack's stroke (then it pushes the carriage)
 
     def th(self):
         if self.theta is not None:
@@ -331,7 +332,7 @@ def levers(st):
     for sx in (-1, 1):
         g0, g1 = sorted((sx * (xl1 + 5), sx * (xl1 + 9)))
         g = box(g0, g1, LOCK_Y - 6, LOCK_Y + 6, 0, LOCK_Z[1] + 2)
-        g = g - box(-200, 200, LOCK_Y - 3.3, LOCK_Y + 3.3, LOCK_Z[0] - 0.3, LOCK_Z[1] + 0.3)
+        g = g - box(-200, 200, LOCK_Y - 3.3, LOCK_Y + 3.3, LOCK_Z[0], LOCK_Z[1] + 0.3)   # rev. 0.16: the comb lies on the slot floor
         if sx > 0:          # rev. 0.15: a notch for the lock link's drop (it ran 0.9 mm through the guide)
             g = g - box(117.8, 123.0, LOCK_Y - 2.7, LOCK_Y + 7.0, 22.0, LOCK_Z[1] + 0.3)   # the link lies on its floor
         parts.append(Part(f'lock bail guide {sx:+d}', 'levers', 'print', g, (110, 112, 120), 'lock_guide', 'PETG'))
@@ -751,7 +752,7 @@ def escape_link(st):
     # rev. 0.14: a wall beside the flat's lower half, 0.2 mm off its left face, along the whole travel: the flat, the clamp
     # and the strip hang 0.4 mm to the right of the round rod, and without it the rod rolls in its eye until the flat
     # leans on this bracket 13 deg over (stage 1); under the flat there is no room -- the follower's roller goes to z 47
-    brk = brk + box(-178.0, ESC_ROD_X - 1.2, yh, ys - 5.4, zs + 2.5, zs + 8.2)
+    brk = brk + box(-178.0, ESC_ROD_X - 1.0, yh, ys - 5.4, zs + 2.5, zs + 8.2)    # rev. 0.16: touching the flat
     brk = brk - cyl((ESC_ROD_X + 1.0, yh - 7.0, zw), (ESC_ROD_X + 1.0, yh + 1.0, zw), 1.8, 12)
     parts.append(Part('W wire bracket', 'sectors', 'print', brk, (110, 112, 120), 'w_wire_bracket', 'PETG',
                       note='кронштейн оболочки троса W и собачки тяги Y на стойке повторителя W; стенка вдоль площадки тяги — от проворота (ред. 0.14)'))
@@ -915,7 +916,7 @@ def selectors(st):
         for b in column_bits(c):
             m = m + box(x0 + 2, x1 - 2, BIT_Y[b] - 1.2, BIT_Y[b] + 1.2, z0 + 2.0, z0 + 4.0)
         # guide tongue (rev. 0.9b: joined to the body; at rest it sits on the floor of its slot in the guide)
-        m = m + box(xc - 1.5, xc + 1.5, tail + 0.5, tail + 2.5, z0 - 3, z0 + 2.0) + box(xc - 1.5, xc + 1.5, tail - 0.5, tail + 0.5, z0, z0 + 2.0)
+        m = m + box(xc - 1.5, xc + 1.5, tail + 0.5, tail + 2.98, z0 - 3, z0 + 2.0) + box(xc - 1.5, xc + 1.5, tail - 0.5, tail + 0.5, z0, z0 + 2.0)
         parts.append(Part(f'column pusher {c}', 'select', 'print', m, COL['pin'], 'col_pusher', 'PETG', mov=f'sel{c}'))
     # rev. 0.11: a pusher over each space lever's tail with the lugs of r1 and r4 (beside the pushers of columns 0, 10)
     for k in key_list():
@@ -931,14 +932,28 @@ def selectors(st):
         m = box(x0, x1, 6.5, tail - 0.5, z0, z0 + 2.0)
         for b in SPACE_BITS:
             m = m + box(x0 + 0.5, x1 - 0.5, BIT_Y[b] - 1.2, BIT_Y[b] + 1.2, z0 + 2.0, z0 + 4.0)
-        m = m + box(xc - 1.5, xc + 1.5, tail + 0.5, tail + 2.5, z0 - 3, z0 + 2.0) + box(xc - 1.5, xc + 1.5, tail - 0.5, tail + 0.5, z0, z0 + 2.0)
+        m = m + box(xc - 1.5, xc + 1.5, tail + 0.5, tail + 2.98, z0 - 3, z0 + 2.0) + box(xc - 1.5, xc + 1.5, tail - 0.5, tail + 0.5, z0, z0 + 2.0)
         parts.append(Part(f"column pusher {k['id']}", 'select', 'print', m, COL['pin'], 'col_pusher_sp', 'PETG', mov=f"selS{k['n']}"))
     # rev. 0.9b: one piece: slots open to the front only, a back strip joins the blocks; slot floor = rest of the tongues
     guide = box(lever_x(-1) - 4, lever_x(44) + 4, tail + 0.3, tail + 5.0, P.LEVER_Z1 - 6, P.LEVER_Z1 + 9)
     guide = guide - union([box((lever_x(4 * c) + lever_x(4 * c + 3)) / 2 - 1.8, (lever_x(4 * c) + lever_x(4 * c + 3)) / 2 + 1.8,
                                tail, tail + 3.0, PUSH_Z0 - 3.0, P.LEVER_Z1 + 10) for c in range(P.NPOS)] +
                           [box(lever_x(n) - 1.8, lever_x(n) + 1.8, tail, tail + 3.0, PUSH_Z0 - 3.0, P.LEVER_Z1 + 10) for n in (-1, 44)])
-    parts.append(Part('pusher guide', 'select', 'print', guide, (110, 112, 120), 'pusher_guide', 'PETG'))
+    # rev. 0.16 (stage 1): the pushers lay on the slot floors by their tongues alone and tipped forward onto the lugs;
+    # now their front ends rest on a comb in front: teeth between the lever tails (which pass between them as they
+    # rise), a spine under the tails, side arms back to the guide
+    ts = [lever_x(n) for n in range(-1, 45)]
+    xt = [ts[0] - 2.4] + [(a_ + b_) / 2 for a_, b_ in zip(ts[:-1], ts[1:])] + [ts[-1] + 2.4]
+    zs0 = P.LEVER_Z0 - 3.0
+    comb = box(xt[0] - 1.5, xt[-1] + 1.5, 7.0, 9.5, zs0, zs0 + 2.0)
+    comb = comb + union([box(x - 0.575, x + 0.575, 7.0, 9.5, zs0, PUSH_Z0) for x in xt])
+    for sx in (-1, 1):
+        xa = sx * (abs(xt[0]) + 1.4)
+        comb = comb + box(min(xa, xa + 1.6 * sx), max(xa, xa + 1.6 * sx), 7.0, tail + 0.6, zs0, zs0 + 2.0) + \
+            box(min(xa, xa + 1.6 * sx), max(xa, xa + 1.6 * sx), tail - 1.0, tail + 0.6, zs0, P.LEVER_Z1 - 5.0)
+    guide = guide + comb
+    parts.append(Part('pusher guide', 'select', 'print', guide, (110, 112, 120), 'pusher_guide', 'PETG',
+                      note='направляющая толкателей; спереди — гребёнка, на зубьях лежат передние концы толкателей (ред. 0.16)'))
     for sx in (-1, 1):
         parts.append(Part(f'selector post {sx:+d}', 'select', 'print',
                           box(sx * 164 - 3, sx * 164 + 3, 8, 25, 0, 84) if sx < 0 else box(163.0, 167.5, 8, 25, 0, 84),
@@ -968,7 +983,7 @@ def selectors(st):
         parts.append(Part(f'selector rod {b}', 'select', 'buy', rod.translate((0, 0, up)), COL['steel'], 'rod3x40', 'сталь',
                           'пруток 3 мм', mov=f'bit{b}'))
     # comb guiding the selector rods (fixed, on the selector posts)
-    comb = box(-164, 167, -9, 25, 84, 87) - union([zcyl(ROD_X[b], yb, 83, 88, 1.8, 12) for b, yb in BIT_Y.items()])
+    comb = box(-164, 167, -9, 25, 84, 87) - union([zcyl(ROD_X[b], yb, 83, 88, 1.5 if b in ('l1', 'l2') else 1.8, 12) for b, yb in BIT_Y.items()])   # rev. 0.16: l1, l2 in a sliding fit (they wandered in X)
     comb = comb - union([box(-150, -140, -10, 26, 83, 88), box(138.5, 162.2, -10, 23, 83, 88),
                          box(-24, 14, 21, 26, 83, 88)])     # cam push rods and the U-frame arm pass here
     comb = comb + box(-154, -136, 25, 29, 84, 87) + box(134.5, 162, 25, 29, 84, 87)       # rev. 0.9b: bridges
@@ -1002,7 +1017,7 @@ LEV_Z = [(SL_Z[1] + 1.0 + 2.0 * k, SL_Z[1] + 2.5 + 2.0 * k) for k in range(3)]  
 DB_Z = (Z_B0 + 9.6, Z_B0 + 13.0)                # drive bail (catches raised latch pins only)
 AMP_Z = (Z_B0 + 13.5, Z_B0 + 15.0)              # amplifier lever, above the bail
 FS_Z = (AMP_Z[1] + 0.5, AMP_Z[1] + 3.5)         # fulcrum slide, above the amplifier
-PIN_LOW = (P.UF_Z - 1.5, Z_B0 + 9.0)            # latch pin at rest: bottom just over the rod finger, top under the bail
+PIN_LOW = (P.UF_Z - 2.0, Z_B0 + 8.5)            # latch pin at rest: on the rod finger (its spring presses it down), top under the bail
 LIFT_BC_Z = SL_Z[1] - 25.5                      # pivot of the lift output bellcrank (under the base)
 # each tree: the direction its sliders move (+1: +Y, -1: -Y), the latch lane (pin y at rest), the band of the levers.
 # Everything stays in front of y = 28: behind that the carriage end plates sweep down to z = 84.
@@ -1138,7 +1153,7 @@ def selection_unit(st, T):
             sl = box(x - 2, x + 2, ya0 - 3, ya1 + 3, *SL_Z).translate((0, dy, 0))
             parts.append(Part(f'{name} bit slider {b}', 'uframe', 'buy', T(sl), COL['steel'], 'strip4x3x40', 'сталь',
                               'ползун разряда: полоса 4×3 мм', mov='wtree'))
-            up = 3.5 if b in st.bits else max(0.0, RISES.get(b, 0.0) - 0.5)   # rev. 0.9b: the rod lifts the pin
+            up = SEL_RISE if b in st.bits else RISES.get(b, 0.0)   # rev. 0.9b: the rod lifts the pin; rev. 0.16: the pin rides on the finger
             pin = zcyl(x, yP + dy, PIN_LOW[0] + up, PIN_LOW[1] + up, 1.5, 12)
             parts.append(Part(f'{name} latch pin {b}', 'uframe', 'buy', T(pin), COL['steel'], 'pin3x17', 'сталь',
                               'палец защёлки 3 мм с пружиной вниз', mov='wtree'))
@@ -1817,7 +1832,9 @@ def end_plate_profile():
 
 
 PINCH_Y, PINCH_R = -3.6, 1.0           # rev. 0.14: pinch rollers' shaft (y of its axis, radius)
+KNOB_X = (-152.0, -140.0)             # rev. 0.16: the left roller knob (x - xc); the right one mirrored at +128 .. +140
 PINCH_POST_Y = 12.0                   # the spring's boss on the end plate's outer face
+PINCH_POST_DZ = 8.0                   # rev. 0.16: the boss 8 mm under the roller's axis: the spring passes under its shaft
 
 
 def carriage(st):
@@ -1831,9 +1848,10 @@ def carriage(st):
         # rev. 0.14: the pinch rollers' shaft runs in a slot along Y (0.2 mm in front, 1 mm behind for the rubber's wear);
         # a boss on the outer face takes the far hook of its spring
         ry_, rz_ = P.ROLLER[0], P.ROLLER[1]
-        m = m - box(x - 4, x + 4, PINCH_Y - PINCH_R - 0.2, PINCH_Y + PINCH_R + 1.0, rz_ - PINCH_R - 0.1, rz_ + PINCH_R + 0.1)
+        m = m - box(x - 4, x + 4, PINCH_Y - PINCH_R - 0.2, PINCH_Y + PINCH_R + 1.0, rz_ - PINCH_R, rz_ + PINCH_R + 0.1)   # rev. 0.16: the shaft lies on the slot's floor (its springs pull it down too)
         xo = x + 3 * sx                                            # outer face
-        m = m + cyl((xo - 0.01 * sx, PINCH_POST_Y, rz_), (xo + 3.5 * sx, PINCH_POST_Y, rz_), 1.5, 16)
+        m = m + cyl((xo - 0.01 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), (xo + 3.5 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), 1.5, 16)
+        m = m - cyl((x - 4, ry_, rz_), (x + 4, ry_, rz_), 3.05, 20)     # rev. 0.16: the roller's shaft runs through (knobs outside)
         parts.append(Part(f'carriage end plate {sx:+d}', 'carriage', 'print', m, COL['carriage'], 'car_end', 'PETG',
                           mov='carriage', note='торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14)'))
         for (yy, zz) in ((yl, zl), (yh, zh)):
@@ -1858,7 +1876,8 @@ def carriage(st):
         parts.append(Part(f'paper guide cheek {sx:+d}', 'carriage', 'print', ch, COL['carriage'], 'guide_cheek', 'PETG',
                           note='щёчка направляющей бумаги на торцевой стенке, винт М3 (ред. 0.14)', mov='carriage'))
     ry, rz, rr = P.ROLLER
-    parts.append(Part('feed roller', 'carriage', 'buy', cyl((xc - 110.0, ry, rz), (xc + P.CAR_HALF - 3, ry, rz), rr, 32),   # rev. 0.15: rubber from -110 (the shift drum and rocker left of it)
+    import heightblock as HB_
+    parts.append(Part('feed roller', 'carriage', 'buy', rotx(cyl((xc - 110.0, ry, rz), (xc + P.CAR_HALF - 3, ry, rz), rr, 32), HB_.rocker_deg(st) + HB_.lf_deg(st), ry, rz),   # rev. 0.15: rubber from -110 (the detent wheel and rocker left of it); rev. 0.16: turned with the roller
                       (60, 60, 60), 'roller14', 'сталь+резина', 'вал 6 мм с резиновой трубкой 14 мм', mov='carriage'))
     # rev. 0.14 (edge audit): the pinch rollers had no axle -- the registry screwed them to the feed roller, which they
     # touch by a line. Now: a bail as on office typewriters -- a 2 mm steel shaft across the carriage through both
@@ -1877,7 +1896,7 @@ def carriage(st):
     for sx in (-1, 1):
         xsp = xc + sx * (P.CAR_HALF + 3.0 + 1.6)
         parts.append(Part(f'pinch spring {sx:+d}', 'carriage', 'buy',
-                          cyl((xsp, PINCH_Y + PINCH_R + 0.05, rz), (xsp, PINCH_POST_Y - 1.55, rz), 1.2, 12), COL['steel'], 'ext_spring_2_4',
+                          cyl((xsp, PINCH_Y + PINCH_R * 0.6, rz - PINCH_R * 0.8), (xsp, PINCH_POST_Y - 1.0, rz - PINCH_POST_DZ + 1.2), 1.2, 12), COL['steel'], 'ext_spring_2_4',
                           'сталь', f'пружина растяжения 2,4 мм: ось роликов к бобышке стенки, натяг {P.PINCH_N:.1f} Н (ред. 0.14)', mov='carriage'))
     # rack along the back, teeth toward +Y
     rack_y = 110.0
@@ -1894,6 +1913,7 @@ def carriage(st):
     parts.append(Part('carriage rack', 'carriage', 'print', rack, COL['carriage'], 'rack', 'PETG',
                       note='модуль 1,0106 мм; печатается двумя частями', mov='carriage'))
     parts += margins(st, rack_y)
+    parts += roller_knobs(st) + return_lever(st)
     # paper: from the guide up past the print line, over the roller onto the rest
     pap = box(xc - 108, xc + 108, 0.0, 0.1, 150, rz)
     pap = pap + box(xc - 108, xc + 108, ry - 0.05, ry + 0.05, rz + rr, rz + rr + 0.1)
@@ -1907,6 +1927,168 @@ def carriage(st):
         arm = rotx(box(u0, u1, ry + 6, ry + 40, rz + rr - 6.0, rz + rr - 0.5), 25, ry, rz + rr)
         parts.append(Part(f'paper rest arm {sx:+d}', 'carriage', 'print', arm, COL['carriage'], 'rest_arm', 'PETG',
                           note='кронштейн подставки бумаги на торцевой стенке (ред. 0.14)', mov='carriage'))
+    return parts
+
+
+# ------------------------------------------------------------------ rev. 0.16: roller knobs, the return lever with line feed
+# A lever on the left end plate, as on office typewriters: pushed to the right it first turns the roller one line, then
+# meets its stop and takes the carriage back to the left margin. Its short arm lifts a rack on the plate's outer face
+# that turns a pinion free on the roller's shaft; a pawl on the pinion drives a ratchet fixed on the shaft. At rest the
+# pawl's tail lies under a shield on the plate and its nose stands clear of the ratchet, so the roller turns freely either
+# way by the shift rocker or by the knobs; after 3 deg the tail leaves the shield, the nose drops into a tooth and the
+# pinion takes the roller four notches of the detent wheel (heightblock.py) round, a line; then the rack meets its stop
+# and the lever pushes the carriage. Let go, the torsion spring takes the lever back, the pawl clicks back over the
+# ratchet onto the shield, the roller stays in its notch.
+RL_A = (-163.0, 14.5, 366.0)          # the lever's pivot (x - xc, y, z), axis along Y, on a bracket over the left end plate
+RL_HANDLE = 60.0
+LS_X = (-137.0, -127.0)                # pinion and rack along X (x - xc)
+LS_RAT_X = (-126.5, -124.5)            # the ratchet and the pawl's plane
+LS_RACK_Z = (284.0, 372.0)             # the rack at rest (behind the pinion, it goes down for a line)
+LS_PINS_Z = (292.0, 306.0)             # its two guide pins in straight slots (the slots' ends: rest and full stroke)
+LS_PAWL_A = 70.0                       # the pawl's pin on the pinion at rest: radius 8.5, 70 deg from +Y toward +Z
+LS_FLOOR = 253.0                       # the guide's floor (the return spring stands on it)
+LS_SPRING_N = 1.5                      # its preload: the rack and the lever's weight, the pawl's spring
+
+
+def _at_car(fn):
+    """rev. 0.16: build at the carriage's start and move the finished meshes along X: the same vertices in every state
+    (the physics snapshot fits each part's pose by its vertices)."""
+    import dataclasses
+    def wrap(st):
+        dx = st.car - P.CAR_X_START
+        out = fn(dataclasses.replace(st, car=P.CAR_X_START))
+        for q in out:
+            q.mesh = q.mesh.translate((dx, 0, 0))
+        return out
+    return wrap
+
+
+@_at_car
+def roller_knobs(st):
+    import heightblock as HB
+    xc = st.car; ry, rz, rr = P.ROLLER
+    psi = HB.rocker_deg(st) + HB.lf_deg(st)
+    out = []
+    for sx, (k0, k1) in ((-1, KNOB_X), (1, (128.0, 140.0))):
+        kn = cyl((xc + k0, ry, rz), (xc + k1, ry, rz), 11.0, 48)
+        ki0, ki1 = (k0 + 2.0, k1 + 0.01) if sx < 0 else (k0 - 0.01, k1 - 2.0)          # rev. 0.16: a cup, open toward the plate
+        kn = kn - (cyl((xc + ki0, ry, rz), (xc + ki1, ry, rz), 9.0, 48) - cyl((xc + ki0 - 1, ry, rz), (xc + ki1 + 1, ry, rz), 4.5, 24))
+        for j in range(12):                                  # knurl: twelve flutes
+            a = 2 * math.pi * j / 12
+            kn = kn - cyl((xc + k0 - 1, ry + 11.6 * math.cos(a), rz + 11.6 * math.sin(a)), (xc + k1 + 1, ry + 11.6 * math.cos(a), rz + 11.6 * math.sin(a)), 1.4, 10)
+        if sx > 0:
+            out.append(Part('feed roller shaft right', 'carriage', 'buy', rotx(cyl((xc + P.CAR_HALF - 3.0, ry, rz), (xc + k1 - 1.0, ry, rz), 3.0, 20), psi, ry, rz),
+                            COL['steel'], 'rod6x24', 'сталь', 'правый конец вала валика: через стенку в ручку (ред. 0.16)', mov='roller'))
+        out.append(Part(f'roller knob {sx:+d}', 'carriage', 'print', rotx(kn, psi, ry, rz), (60, 62, 70), 'roller_knob', 'PETG',
+                        note='ручка валика Ø22 с рифлением, чашкой, на валу с винтом на лыске (ред. 0.16)', mov='roller'))
+    return out
+
+
+def ls_stroke(st):
+    import heightblock as HB
+    return min(1.0, max(0.0, st.ret_lever)) * HB.LS_STROKE
+
+
+@_at_car
+def return_lever(st):
+    import heightblock as HB
+    parts = []
+    xc = st.car; ry, rz, rr = P.ROLLER
+    xA, yA, zA = xc + RL_A[0], RL_A[1], RL_A[2]
+    x0, x1 = xc + LS_X[0], xc + LS_X[1]
+    xs = (x0 + x1) / 2                                       # the rack's centre line (its top pin)
+    s = ls_stroke(st)
+    a_pin = -math.degrees(s / HB.LS_R)                       # the pinion turns with the rack all the way
+    yp = ry + HB.LS_R                                        # pitch line of the rack (behind the pinion: the shuttle passes in front)
+    m_ = 1.0
+    phase0 = math.pi / 18                                    # a gap of the pinion faces a rack tooth on the line of centres
+    pin = gear_x(18, m_, ry, rz, x0, x1 - x0, phase0)
+    pin = pin + cyl((x1 - 0.01, ry, rz), (x1 + 0.5, ry, rz), 5.0, 24)          # a boss: the pawl's plane clears the face
+    pin = pin - cyl((x0 - 1, ry, rz), (x1 + 1, ry, rz), 3.1, 20)
+    parts.append(Part('line space pinion', 'carriage', 'print', rotx(pin, a_pin, ry, rz), COL['carriage'], 'ls_pinion', 'PETG',
+                      note='шестерня перевода строки m1 z18, свободно на валу валика; на ней собачка храповика (ред. 0.16)', mov='lspin'))
+    # ratchet on the shaft (39 saw teeth, the steep face toward the feed), turned with the roller
+    rat_pts = []
+    for k in range(HB.LS_RATCHET):
+        a0 = 2 * math.pi * k / HB.LS_RATCHET
+        da = 2 * math.pi / HB.LS_RATCHET
+        rat_pts += [(ry + 5.4 * math.cos(a0), rz + 5.4 * math.sin(a0)), (ry + 6.5 * math.cos(a0 + 0.02), rz + 6.5 * math.sin(a0 + 0.02)),
+                    (ry + 6.5 * math.cos(a0 + 0.35 * da), rz + 6.5 * math.sin(a0 + 0.35 * da))]
+    rat = CrossSection([geo._ccw(rat_pts)]).extrude(LS_RAT_X[1] - LS_RAT_X[0]).transform(
+        np.array([[0, 0, 1, xc + LS_RAT_X[0]], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    rat = rat - cyl((xc + LS_RAT_X[0] - 1, ry, rz), (xc + LS_RAT_X[1] + 1, ry, rz), 3.05, 20)
+    import heightblock as HB_
+    psi = HB_.rocker_deg(st) + HB_.lf_deg(st)
+    parts.append(Part('line space ratchet', 'carriage', 'print', rotx(rat, psi, ry, rz), COL['carriage'], 'ls_ratchet', 'PETG',
+                      note=f'храповик перевода строки на валу валика, {HB.LS_RATCHET} зуба (втрое против фиксатора), винт на лыске (ред. 0.16)', mov='roller'))
+    # the pawl on its pin (drawn lifted: nose 0.3 mm over the teeth, tail under the shield)
+    pa = math.radians(LS_PAWL_A)
+    P_ = (ry + 8.5 * math.cos(pa), rz + 8.5 * math.sin(pa))
+    na = math.radians(LS_PAWL_A + 30.0)
+    N_ = (ry + 7.3 * math.cos(na), rz + 7.3 * math.sin(na))
+    T_ = (P_[0] + 0.8 * (P_[0] - N_[0]), P_[1] + 0.8 * (P_[1] - N_[1]))
+    xr0, xr1 = xc + LS_RAT_X[0], xc + LS_RAT_X[1]
+    pw = geo.Manifold.batch_hull([cyl((xr0, *N_), (xr1, *N_), 0.6, 10), cyl((xr0, *P_), (xr1, *P_), 1.6, 16)]) + \
+        geo.Manifold.batch_hull([cyl((xr0, *P_), (xr1, *P_), 1.6, 16), cyl((xr0, *T_), (xr1, *T_), 0.9, 10)])
+    pw = pw - cyl((xr0 - 1, *P_), (xr1 + 1, *P_), 0.8, 10)
+    pp = cyl((x1 - 1.5, *P_), (xr1 + 0.3, *P_), 0.75, 10)
+    parts.append(Part('line space pawl', 'carriage', 'print', rotx(pw, a_pin, ry, rz), COL['pin'], 'ls_pawl', 'PETG',
+                      note='собачка на шестерне; пружинка прижимает её к храповику, хвост лежит под щитком (ред. 0.16)', mov='lspin'))
+    parts.append(Part('line space pawl pin', 'carriage', 'buy', rotx(pp, a_pin, ry, rz), COL['steel'], 'pin1_5x5', 'сталь',
+                      'ось собачки 1,5 мм, запрессована в шестерню', mov='lspin'))
+    tr = 0.98
+    sh = box(xc - 126.7, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, T_[1] + tr, P.ROLLER[1] + 12.0) + \
+        box(xc - 123.0, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, P.ROLLER[1] + 6.0, P.ROLLER[1] + 12.0)
+    parts.append(Part('line space shield', 'carriage', 'print', sh, COL['carriage'], 'ls_shield', 'PETG',
+                      note='щиток собачки на левой стенке: в покое держит её над храповиком (ред. 0.16)', mov='carriage'))
+    # the rack: teeth toward +Y, a pin on top into the lever's slot, two guide pins on its right face
+    z0, z1 = LS_RACK_Z
+    rk = box(x0, x1, yp + 1.25, yp + 4.0, z0, z1)
+    pitch = math.pi * m_
+    tw = 0.40 * pitch; t20 = math.tan(math.radians(20.0))
+    teeth = []
+    k0, k1 = int(math.floor((325.0 - rz) / pitch)), int(math.ceil((351.0 - rz) / pitch))
+    for k in range(k0, k1 + 1):
+        zc = rz + k * pitch
+        teeth.append([(yp + 1.25, zc - tw / 2 - 1.25 * t20), (yp - m_, zc - tw / 2 + m_ * t20), (yp - m_, zc + tw / 2 - m_ * t20), (yp + 1.25, zc + tw / 2 + 1.25 * t20)])
+    tcs = CrossSection([geo._ccw(t) for t in teeth])
+    rk = rk + tcs.extrude(x1 - x0).transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    rk = rk + cyl((xs, yA - 2.0, z1 - 6.0), (xs, yp + 4.0, z1 - 6.0), 1.5, 12)       # into the lever's slot
+    for zq in LS_PINS_Z:
+        rk = rk + cyl((x1 - 0.01, yp + 2.6, zq), (xc - 121.8, yp + 2.6, zq), 1.2, 12)
+    parts.append(Part('line space rack', 'carriage', 'print', rk.translate((0, 0, -s)), COL['carriage'], 'ls_rack', 'PETG',
+                      note='рейка перевода строки m1; два штифта Ø3 в пазах направляющей (концы пазов — упоры хода), штифт сверху — в паз рычага (ред. 0.16)', mov='lsrack'))
+    g = box(x0 - 2.2, xc - 121.0, yp - m_ - 2.2, yp + 6.2, LS_FLOOR - 2.0, 312.0) - box(x0 - 0.2, x1 + 0.2, yp - m_ - 0.2, yp + 4.2, LS_FLOOR, 320.0)
+    for zq in LS_PINS_Z:
+        g = g - box(x1, xc - 120.0, yp + 1.35, yp + 3.85, zq - HB.LS_STROKE, zq)
+        g = g - cyl((x1, yp + 2.6, zq), (xc - 120.0, yp + 2.6, zq), 1.25, 16) - cyl((x1, yp + 2.6, zq - HB.LS_STROKE), (xc - 120.0, yp + 2.6, zq - HB.LS_STROKE), 1.25, 16)
+    parts.append(Part('line space guide', 'carriage', 'print', g, COL['carriage'], 'ls_guide', 'PETG',
+                      note='направляющая рейки на наружной стороне левой стенки, два винта М3 (ред. 0.16)', mov='carriage'))
+    # the lever: a steel plate in the XZ plane, pivot at A outside the plate; the short arm to +X with a slot for the
+    # rack's pin, the handle up; pushed to the right it turns +theta about Y and the arm takes the rack down
+    d0 = xs - xA
+    th = math.degrees(math.atan2(s, d0))
+    yl0, yl1 = yA - 1.0, yA + 1.0
+    lv = box(xA - 3.0, xA + d0 + 10.0, yl0, yl1, zA - 3.0, zA + 3.0) + cyl((xA, yl0, zA), (xA, yl1, zA), 4.5, 24)
+    lv = lv + box(xA - 2.5, xA + 2.5, yl0, yl1, zA, zA + RL_HANDLE + 2.0)
+    lv = lv - box(xA + d0 - 1.6, xA + d0 + 8.0, yl0 - 1, yl1 + 1, zA - 1.55, zA + 1.55) - cyl((xA, yl0 - 1, zA), (xA, yl1 + 1, zA), 1.55, 16)
+    parts.append(Part('return lever', 'carriage', 'cut', roty(lv, th, xA, zA), (200, 60, 60), 'return_lever', 'Д16Т',
+                      note='рычаг возврата каретки и перевода строки: лист Д16Т 2 мм; ход около 30° до упора рейки, дальше ведёт каретку (ред. 0.16)', mov='retlever'))
+    grip = cyl((xA, yl0 - 4.0, zA + RL_HANDLE), (xA, yl1 + 4.0, zA + RL_HANDLE), 5.0, 24) - box(xA - 2.6, xA + 2.6, yl0 - 0.05, yl1 + 0.05, zA + RL_HANDLE - 6, zA + RL_HANDLE + 2.05)
+    parts.append(Part('return lever grip', 'carriage', 'print', roty(grip, th, xA, zA), (60, 62, 70), 'ret_grip', 'PETG',
+                      note='грибок рычага возврата, надет на конец пластины на клею (ред. 0.16)', mov='retlever'))
+    yb0, yb1 = yp + 6.0, yp + 10.0                           # the bracket behind the rack
+    br = box(xc - 121.0, xc - 115.0, yb0, yb1, P.ROLLER[1] + 12.0, zA + 3.0) + box(xA - 4.0, xc - 115.0, yb0, yb1, zA - 3.0, zA + 3.0)
+    br = br - cyl((xA, yb0 - 1, zA), (xA, yb1 + 1, zA), 1.55, 16)
+    parts.append(Part('return lever bracket', 'carriage', 'print', br, COL['carriage'], 'ret_lever_br', 'PETG',
+                      note='кронштейн оси рычага на верхней кромке левой стенки, за рейкой, два винта М3 (ред. 0.16)', mov='carriage'))
+    parts.append(Part('return lever pivot', 'carriage', 'buy', cyl((xA, yl0 - 1.6, zA), (xA, yb1 + 0.6, zA), 1.5, 16), COL['steel'], 'pin3x15', 'сталь',
+                      'ось рычага 3 мм с канавками под стопорные кольца', mov='carriage'))
+    # the return spring: a compression spring on the guide's floor under the rack; it holds the rack on the slots'
+    # upper ends and the lever through its pin, and takes both back
+    yc_ = yp + 2.6
+    parts.append(Part('return lever spring', 'carriage', 'buy', zcyl(xs, yc_, LS_FLOOR, LS_RACK_Z[0] - s, 1.6, 16) - zcyl(xs, yc_, LS_FLOOR - 1, LS_RACK_Z[0] + 1, 1.2, 12), COL['steel'], 'comp_spring_3x31', 'сталь',
+                      f'пружина сжатия 3,2 мм под рейкой, на дне направляющей: возврат рейки и рычага, поджатие {LS_SPRING_N:.1f} Н (ред. 0.16)', mov='lsS'))
     return parts
 
 
@@ -2277,6 +2459,8 @@ def ret_rocker_parts(kind, st):
         bar = bar - box(s0, s1, y0 - 1, y1 + 1, zp - 1.25, zp + 1.25)
     bar = bar + cyl((xp, y0, zp), (xp, y1, zp), 3.5, 20) - cyl((xp, y0 - 1, zp), (xp, y1 + 1, zp), 1.55, 12)
     m = geo.roty(bar, -sgn * math.degrees(psi), xp, zp)
+    if kind == 'rotate':
+        m = m.translate((0, 0, -0.05))      # rev. 0.16: the beam rests on the main rod's pin (it hung 0.05 mm over it)
     out = [Part(f'return rocker {kind}', 'drive', 'print', m, (200, 120, 60), f'ret_rocker_{kind}', 'PETG',
                 note='коромысло-коромысло: пальцы основного и обратного толкателей в пазах (ред. 0.14)', mov='cycle')]
     # the return push rod: roller on the return cam, pin into the beam, guided above the beam
@@ -2620,7 +2804,7 @@ def height(st):
     """rev. 0.15: the height of the tehta -- the H block, the bar pad, the rocker on the feed roller, the wires' ends
     (heightblock.py)."""
     import heightblock as HB
-    return HB.h_block(st, Part, COL) + HB.bar_pad(st, Part, COL) + HB.rocker_parts(st, Part, COL) + HB.wire_ends(st, Part, COL)
+    return HB.h_block(st, Part, COL) + HB.bar_pad(st, Part, COL) + _at_car(lambda s_: HB.rocker_parts(s_, Part, COL))(st) + HB.wire_ends(st, Part, COL)
 
 
 # rev. 0.14: the drive turns in the model as on the page (webexport.TRAIN): the cycle shaft with its gears, the governor

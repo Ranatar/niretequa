@@ -88,7 +88,7 @@ def parts(st, Part, COL):
     return out
 
 
-Y_EYE = dict(y=(-302.0, -298.0), slot_x=(-176.4, -173.6), slot_z=(56.8, 59.2))
+Y_EYE = dict(y=(-302.0, -298.0), slot_x=(-176.4, -173.6), slot_z=(57.0, 59.2))
 
 
 def y_rod_eye(Part, COL):

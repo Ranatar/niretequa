@@ -255,17 +255,28 @@ async function loadModel() {
   const sheet = $('sheet'),
     sctx = sheet.getContext('2d');
   const PX = sheet.width / 216; // px per mm
-  const SHEET_TOP = C.ROLLER[1] - 4,
-    SHEET_H = sheet.height / PX;
+  // rev. 0.15: the sheet is a letter-size page put in with its top edge 25 mm over the first line; with each new line
+  // the roller takes it up one line, and what has gone above the roller's nip is hidden (clipped)
+  const SHEET_H = sheet.height / PX,
+    TOP_MARGIN = 25,
+    NIP_Z = C.ROLLER[1];
   const tex = new THREE.CanvasTexture(sheet);
   tex.encoding = THREE.sRGBEncoding;
   tex.anisotropy = 4;
   const sheetMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(216, SHEET_H),
-    new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false }),
+    new THREE.MeshBasicMaterial({
+      map: tex,
+      side: THREE.DoubleSide,
+      toneMapped: false,
+      clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, 0, -1), NIP_Z)],
+    }),
   );
+  renderer.localClippingEnabled = true;
   sheetMesh.rotation.x = Math.PI / 2; // plane faces -Y, text upright
-  sheetMesh.position.set(C.CAR0, -0.12, SHEET_TOP - SHEET_H / 2);
+  let sheetUp = 0; // mm the sheet has been taken up (lines fed), animated by newLine()
+  const sheetTopZ = () => C.ZP - 0.18 * C.EM + TOP_MARGIN + sheetUp;
+  sheetMesh.position.set(C.CAR0, -0.12, sheetTopZ() - SHEET_H / 2);
   sheetMesh.receiveShadow = true;
   const sheetGroup = new THREE.Group();
   sheetGroup.add(sheetMesh);
@@ -774,7 +785,7 @@ async function loadModel() {
           case 'bit':
             return base.multiply(T(0, sd * q.y[m.i], 0));
           case 'pin':
-            return base.multiply(T(0, sd * q.y[m.i], 3.5 * (st.bits[m.b] || 0)));
+            return base.multiply(T(0, sd * q.y[m.i], C.SEL_RISE * (st.bits[m.b] || 0))); // rev. 0.16: the pin rides on the rod's finger
           case 'node':
             return base.multiply(T(0, sd * q.n[m.i], 0));
           case 'lev':
@@ -850,7 +861,19 @@ async function loadModel() {
         return new M().set(1, 0, 0, 0, 0, k, 0, y1 - k * y1, 0, 0, 1, 0, 0, 0, 0, 1);
       }
       case 'roller':
-        return T(st.car - C.CAR0, 0, 0).multiply(rX(sheetShift() / C.HB.ROLL_R, m.p[0], m.p[1]));
+        return T(st.car - C.CAR0, 0, 0).multiply(rX(sheetShift() / C.HB.ROLL_R - (m.lf ? lfTurn() * deg : 0), m.p[0], m.p[1]));
+      case 'lsS': {          // the return spring under the rack, squeezed as it goes down
+        const k = (m.L - lsStroke()) / m.L;
+        return T(st.car - C.CAR0, 0, 0).multiply(new M().set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, m.z0 - k * m.z0, 0, 0, 0, 1));
+      }
+      case 'lsrack':
+        return T(st.car - C.CAR0, 0, -lsStroke());
+      case 'lspin':
+        return T(st.car - C.CAR0, 0, 0).multiply(rX(-lsStroke() / C.LS.R, m.p[0], m.p[1]));
+      case 'retlever': {
+        const th = Math.atan2(lsStroke(), m.d0), ax = C.CAR0 + m.a[0], az = m.a[1];
+        return T(st.car - C.CAR0, 0, 0).multiply(T(ax, 0, az)).multiply(new M().makeRotationY(th)).multiply(T(-ax, 0, -az));
+      }
       case 'rockS': {        // the rocker's spring: from the arm's end (turned with the roller) to the cable end
         const a = sheetShift() / C.HB.ROLL_R, ya = C.HB ? m.y0 - 2 + 2 * Math.cos(a) + m.L * Math.sin(a) : m.y0;
         const k = (m.y1 - ya) / (m.y1 - m.y0);
@@ -958,6 +981,8 @@ async function loadModel() {
     }
     const ec = EXPL.carriage;
     sheetGroup.position.set(st.car - C.CAR0 + ec[0] * e, ec[1] * e, ec[2] * e - sheetShift()); // rev. 0.15: the sheet let down
+    sheetMesh.position.z = sheetTopZ() - SHEET_H / 2;
+    sheetMesh.material.clippingPlanes[0].constant = NIP_Z + ec[2] * e - sheetShift();
     dirty = true;
   }
 
@@ -968,13 +993,10 @@ async function loadModel() {
   function drawSheet() {
     sctx.fillStyle = '#fbfaf6';
     sctx.fillRect(0, 0, sheet.width, sheet.height);
-    sctx.fillStyle = '#e6e2d8';
-    sctx.fillRect(0, (SHEET_TOP - C.ZP) * PX - 0.5, sheet.width, 1);
     sctx.fillStyle = '#20232a';
+    const n = lines.length - 1;
     lines.forEach((ln, k) => {
-      const zb = C.ZP - 0.18 * C.EM + k * LS;
-      const y = (SHEET_TOP - zb) * PX;
-      if (y < -40) return;
+      const y = (TOP_MARGIN + (n - k) * LS) * PX; // the first line 25 mm under the top edge, the next ones under it
       for (const g of ln) {
         sctx.save();
         sctx.translate(g.x * PX, y - (g.y || 0) * PX); // rev. 0.15: a mark struck on the sheet let down lands higher
@@ -1022,7 +1044,10 @@ async function loadModel() {
   }
 
   // ---------------------------------------------------------------- animation
-  let slow = 4;
+  let slow = 1; // rev. 0.15: by default as fast as the machine
+  // rev. 0.15: the finger's stroke and release, as on the machine (the key trips the cycle after ~35 ms, stage 2b)
+  const T_PRESS = 40,
+    T_REL = 80;
   function tween(ms, fn, scale) {
     return new Promise((res) => {
       const t0 = performance.now(),
@@ -1051,12 +1076,47 @@ async function loadModel() {
       st.car = x0 + (x - x0) * ease(t);
     });
   }
+  const LINES_MAX = Math.floor((SHEET_H - TOP_MARGIN - 20) / LS) + 1;
+  // rev. 0.16: the return lever on the left end plate: first its rack turns the roller one line, then it takes the carriage
+  function lsStroke() {
+    return (st.lever || 0) * C.LS.STROKE;
+  }
+  function lfFrac() {
+    return st.leverBack ? 0 : Math.max(0, Math.min(1, (lsStroke() - C.LS.ENG) / C.LS.FEED));
+  }
+  function lfTurn() {
+    return C.LS.LF_DEG * ((st.lfLines || 0) + lfFrac());
+  }
   async function newLine() {
-    await carriageTo(st.margL, 380); // rev. 0.11: back to the left margin stop
-    lines.unshift([]);
-    if (lines.length > 14) lines.pop();
-    typed += '\n';
+    const up0 = sheetUp,
+      car0 = st.car,
+      full = lines.length >= LINES_MAX;
+    st.leverBack = false;
+    if (full) {
+      // the page is full: a fresh sheet
+      lines = [[]];
+      sheetUp = 0;
+      st.msg = 'лист кончился — вставлен новый';
+    } else lines.unshift([]);
     drawSheet();
+    await tween(220, (t) => {
+      st.lever = ease(t);
+      if (!full) sheetUp = up0 + LS * lfFrac();
+    });
+    st.lever = 1;
+    st.lfLines = (st.lfLines || 0) + 1;
+    st.leverBack = true;
+    if (!full) sheetUp = up0 + LS;
+    await tween(300, (t) => {
+      st.car = car0 + (st.margL - car0) * ease(t);
+    });
+    st.car = st.margL;
+    await tween(150, (t) => {
+      st.lever = 1 - ease(t);
+    });
+    st.lever = 0;
+    st.leverBack = false;
+    if (!full) typed += '\n';
   }
   async function tapKey(n) {
     // a service key: down and up, nothing else
@@ -1094,7 +1154,7 @@ async function loadModel() {
       // the page returns the carriage when the feed would pass the right margin (on the machine: the typist, at the bell)
       if (st.car - w * U < st.margR - 1e-3) await newLine();
       hit(n, true);
-      await tween(150, (t) => {
+      await tween(T_PRESS, (t) => {
         const f = ease(t);
         st.f[n] = f;
         st.frames.R = C.TP * f;
@@ -1121,7 +1181,7 @@ async function loadModel() {
       st.lock = 0;
       st.mem = { b: 0, c: 0, w, h: 0 };
       const fr0 = Object.assign({}, st.frames);
-      await tween(140, (t) => {
+      await tween(T_REL, (t) => {
         const f = 1 - ease(t);
         st.f[n] = f;
         for (const b of Object.keys(st.frames)) st.frames[b] = fr0[b] * f;
@@ -1159,7 +1219,7 @@ async function loadModel() {
     bits.l2 = (code >> 1) & 1;
     bits.l4 = tier;
     // 1. key down: codes, selector bits, the print unit retracts for a mark
-    await tween(150, (t) => {
+    await tween(T_PRESS, (t) => {
       const f = ease(t);
       st.f[n] = f;
       for (const b of Object.keys(st.frames))
@@ -1216,7 +1276,7 @@ async function loadModel() {
     st.lock = 0;
     // 3. key up, memory, feed
     const fr0 = Object.assign({}, st.frames);
-    await tween(140, (t) => {
+    await tween(T_REL, (t) => {
       const f = 1 - ease(t);
       st.f[n] = f;
       for (const b of Object.keys(st.frames)) st.frames[b] = fr0[b] * f;
@@ -1365,12 +1425,15 @@ async function loadModel() {
   $('k-back').addEventListener('click', () => act(47));
   $('k-nl').addEventListener('click', () => enqueue(newLine));
   $('wind').addEventListener('click', () => enqueue(wind));
+  // rev. 0.15: what one sign takes at 1x: the finger's stroke, the cycle (motor.py, average spring), the release, the feed
+  $('speed').options[0].text = `как в машинке (≈ ${((T_PRESS + 1000 * MOTOR.t_avg + T_REL + 100) / 1000).toFixed(1).replace('.', ',')} с на знак, из них цикл ${MOTOR.t_avg.toFixed(2).replace('.', ',')} с)`;
   $('speed').addEventListener('change', (e) => {
     slow = +e.target.value;
   });
   $('clear').addEventListener('click', () =>
     enqueue(async () => {
       lines = [[]];
+      sheetUp = 0;
       typed = '';
       drawSheet();
       await carriageTo(st.margL, 300);

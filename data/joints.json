@@ -77,6 +77,7 @@
   "pinch spring +1",
   "pinch spring -1",
   "pm-u eccentric",
+  "return lever spring",
   "ribbon",
   "rotate amplifier",
   "rotate summing lever 1",
@@ -85,6 +86,7 @@
   "rotate tape",
   "rotate tape return",
   "row detent wedge spring",
+  "shift detent spring",
   "shift rocker spring",
   "slide return spring",
   "spring barrel",
@@ -912,15 +914,15 @@
    "range": {
     "travel": [
      0.0,
-     170.0
+     170.00000000000003
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     1.9813742113707756e-10,
-     -6.801144039791107e-11
+     1.0669804081741232e-10,
+     -3.661508729598697e-11
     ]
    },
    "fastener": null,
@@ -964,15 +966,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000000000006
+     170.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -4.383831659560181e-10,
-     1.4839752473370855e-10
+     -2.332215300035644e-10,
+     7.885842388067895e-11
     ]
    },
    "fastener": null,
@@ -1076,15 +1078,15 @@
    "range": {
     "travel": [
      0.0,
-     170.0
+     170.00000000000003
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     1.9813742113707756e-10,
-     -6.801144039791107e-11
+     1.0669804081741232e-10,
+     -3.661508729598697e-11
     ]
    },
    "fastener": null,
@@ -1128,15 +1130,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000000000006
+     170.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -4.383831659560181e-10,
-     1.4839752473370855e-10
+     -2.332215300035644e-10,
+     7.885842388067895e-11
     ]
    },
    "fastener": null,
@@ -15888,7 +15890,7 @@
   {
    "a": "escapement rod Y",
    "b": "W wire bracket",
-   "gap": 0.2,
+   "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
    "doc": "",
@@ -15947,7 +15949,7 @@
   {
    "a": "escapement rod Y",
    "b": "Y rod eye",
-   "gap": 0.2,
+   "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
@@ -16694,15 +16696,15 @@
    "range": {
     "travel": [
      0.0,
-     4.000004316798917
+     4.00000434246911
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -3.8193716676132184e-18,
-     9.105859808400396e-07,
-     -0.9999999999995853
+     -3.819332786124508e-18,
+     9.263269264980778e-07,
+     -0.999999999999571
     ]
    },
    "fastener": null,
@@ -16720,15 +16722,15 @@
    "range": {
     "travel": [
      0.0,
-     4.0000027638801425
+     4.000002776460318
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -0.0,
-     -9.477828428734971e-08,
-     -0.9999999999999957
+     -8.220984169120678e-08,
+     -0.9999999999999964
     ]
    },
    "fastener": null,
@@ -16746,14 +16748,14 @@
    "range": {
     "travel": [
      -4.0,
-     2.763880123879405e-06
+     2.7764603043323194e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -0.0,
-     -5.767975376542923e-15,
+     -5.02586286743575e-15,
      -1.0
     ]
    },
@@ -16771,16 +16773,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000002720375294,
-     0.0
+     0.0,
+     4.00000273844727
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     8.046916599774572e-19,
-     1.243698140029892e-07,
-     0.9999999999999923
+     -8.047036757333694e-19,
+     -1.0781317215685202e-07,
+     -0.9999999999999944
     ]
    },
    "fastener": null,
@@ -16797,16 +16799,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.0,
-     4.300060639006692e-06
+     -4.31185272298263e-06,
+     4.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -3.8160684153700433e-32,
-     -3.1094122396286313e-14,
-     -1.0
+     3.415649155290784e-30,
+     3.0095846503210953e-14,
+     1.0
     ]
    },
    "fastener": null,
@@ -16824,15 +16826,15 @@
    "range": {
     "travel": [
      0.0,
-     4.000002397976127
+     4.000002408951512
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.2047977858866422e-18,
-     -3.2387886683146133e-07,
-     -0.9999999999999476
+     -2.2047379234277216e-18,
+     -3.112665644115513e-07,
+     -0.9999999999999516
     ]
    },
    "fastener": null,
@@ -16849,15 +16851,15 @@
    "note": "",
    "range": {
     "travel": [
-     -2.397975964463259e-06,
+     -2.408951364607532e-06,
      4.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     6.212022814517996e-30,
-     2.851757522652308e-14,
+     9.245191055478917e-31,
+     2.805097519777772e-14,
      1.0
     ]
    },
@@ -16875,15 +16877,15 @@
    "note": "",
    "range": {
     "travel": [
-     -2.39797596446325e-06,
+     -2.4089513646075245e-06,
      4.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     4.505584983926701e-30,
-     2.0482503830843766e-14,
+     6.705544270659826e-31,
+     2.056236726411251e-14,
      1.0
     ]
    },
@@ -16901,16 +16903,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000003079773829,
-     0.0
+     0.0,
+     4.000003098203497
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -9.058461725826407e-16,
-     -1.985432733521495e-07,
-     0.9999999999999801
+     -8.046916599774449e-19,
+     2.1324144583445564e-07,
+     -0.9999999999999777
     ]
    },
    "fastener": null,
@@ -16927,16 +16929,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.0,
-     4.725357489743277e-06
+     -4.000000000000001,
+     4.7283998048098135e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     5.581233197260069e-23,
-     -7.761625895514654e-15,
-     -1.0
+     -4.355722723940046e-32,
+     -7.375905892864825e-15,
+     -1.0000000000000002
     ]
    },
    "fastener": null,
@@ -16954,172 +16956,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000002512296373,
-     0.0
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -1.1005014978110805e-16,
-     1.5833822059380229e-07,
-     0.9999999999999875
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 5",
-   "b": "selector bar r1",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -4.000000000000001,
-     2.5122963211998754e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     6.015876081073704e-24,
-     -8.84926117365034e-15,
-     -1.0000000000000002
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 5",
-   "b": "selector bar r4",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -4.0,
-     2.5122963211998724e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     3.438375379623084e-24,
-     -5.203275654941959e-15,
-     -1.0
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 6",
-   "b": "pusher guide",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -4.000002361564414,
-     0.0
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -2.4706317229206952e-17,
-     2.858117225122942e-07,
-     0.999999999999959
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 6",
-   "b": "selector bar r2",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -4.0,
-     3.377499269708106e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -2.7708788430944625e-30,
-     -3.739788899031328e-14,
-     -1.0
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 6",
-   "b": "selector bar r4",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -4.0,
-     3.3774992697080307e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -2.165184475042504e-30,
-     -2.9187013234931507e-14,
-     -1.0
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 7",
-   "b": "pusher guide",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
      0.0,
-     4.000002259793605
+     4.000002522949518
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.9937242539560315e-24,
-     -3.463644468272209e-07,
-     -0.9999999999999398
+     -5.620354418449688e-16,
+     -1.4723075295777234e-07,
+     -0.9999999999999893
     ]
    },
    "fastener": null,
@@ -17127,60 +16973,8 @@
    "source": "auto:pose"
   },
   {
-   "a": "column pusher 7",
+   "a": "column pusher 5",
    "b": "selector bar r1",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -4.0,
-     2.2597934270507656e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -3.4743628048148666e-31,
-     -2.4202174773406543e-14,
-     -1.0
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 7",
-   "b": "selector bar r2",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -2.2597934270507575e-06,
-     3.9999999999999996
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     2.5330122452732546e-31,
-     1.7294594919855623e-14,
-     0.9999999999999999
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "column pusher 7",
-   "b": "selector bar r4",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
@@ -17189,15 +16983,223 @@
    "range": {
     "travel": [
      -3.9999999999999996,
-     2.2597934270507533e-06
+     2.52294947422627e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.985102081044877e-31,
-     -1.383468453254576e-14,
+     -3.2698039405635095e-23,
+     -8.105021448565571e-15,
      -0.9999999999999999
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 5",
+   "b": "selector bar r4",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.0,
+     2.5229494742262685e-06
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -1.868857206151347e-23,
+     -4.726641406222511e-15,
+     -1.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 6",
+   "b": "pusher guide",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.000002377270417,
+     0.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -2.470636790535089e-17,
+     2.703260565387668e-07,
+     0.9999999999999636
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 6",
+   "b": "selector bar r2",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -3.388232697299268e-06,
+     4.000000000000001
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -4.0022841891727185e-30,
+     3.6715710283177907e-14,
+     1.0000000000000002
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 6",
+   "b": "selector bar r4",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -3.388232697299193e-06,
+     4.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -3.127413388247328e-30,
+     2.860409861169035e-14,
+     1.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 7",
+   "b": "pusher guide",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.000002269589363,
+     0.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     4.829996944839867e-24,
+     3.3500832962636467e-07,
+     0.999999999999944
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 7",
+   "b": "selector bar r1",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -2.269589197467806e-06,
+     4.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     3.398144573064601e-31,
+     2.3398700825248737e-14,
+     1.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 7",
+   "b": "selector bar r2",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -3.9999999999999996,
+     2.269589197467799e-06
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -2.477444728239935e-31,
+     -1.7044828514409457e-14,
+     -0.9999999999999999
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "column pusher 7",
+   "b": "selector bar r4",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.000000000000001,
+     2.2695891974677955e-06
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -1.941554248259157e-31,
+     -1.3294216513445387e-14,
+     -1.0000000000000002
     ]
    },
    "fastener": null,
@@ -17215,15 +17217,15 @@
    "range": {
     "travel": [
      0.0,
-     4.000003613885945
+     4.000003629225559
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.3336007667128754e-17,
-     6.466229447443794e-07,
-     -0.9999999999997912
+     -2.3336107022733805e-17,
+     6.567349126740396e-07,
+     -0.9999999999997843
     ]
    },
    "fastener": null,
@@ -17240,16 +17242,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.613885109388204e-06,
-     3.9999999999999996
+     -4.0,
+     3.629224700319016e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.987348054438368e-30,
-     -4.5827637422381815e-14,
-     0.9999999999999999
+     -5.0773562964008585e-30,
+     4.6851860844277447e-14,
+     -1.0
     ]
    },
    "fastener": null,
@@ -17266,16 +17268,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000002660587214,
-     0.0
+     0.0,
+     4.000002669904141
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     6.6141854446483605e-18,
-     9.271265533072892e-09,
-     1.0
+     -6.614186265327872e-18,
+     -3.659137437495019e-10,
+     -1.0
     ]
    },
    "fastener": null,
@@ -17292,16 +17294,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000000000000001,
-     2.6605872136542534e-06
+     -2.6699041413280607e-06,
+     3.9999999999999996
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.7884788216115737e-31,
-     -1.1410451023293246e-15,
-     -1.0000000000000002
+     3.4001827561204045e-31,
+     -1.843179007152437e-16,
+     0.9999999999999999
     ]
    },
    "fastener": null,
@@ -17318,16 +17320,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000000000000002,
-     2.6605872136542543e-06
+     -2.6699041413280607e-06,
+     3.999999999999999
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.4730052225639197e-31,
-     -1.0314771404878115e-15,
-     -1.0000000000000004
+     3.015504241376246e-31,
+     -1.843179007152437e-16,
+     0.9999999999999998
     ]
    },
    "fastener": null,
@@ -17344,16 +17346,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000002562270182,
-     0.0
+     0.0,
+     4.0000025761200355
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -8.235438989557025e-18,
-     8.665792949955003e-08,
-     0.9999999999999961
+     8.235449814526129e-18,
+     -7.426691717152165e-08,
+     -0.9999999999999971
     ]
    },
    "fastener": null,
@@ -17370,16 +17372,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.0,
-     3.840985601688742e-06
+     -3.840621047857168e-06,
+     4.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.5062485082837115e-30,
-     -2.6265223017604797e-14,
-     -1.0
+     -8.252910517372475e-31,
+     2.5354100202507162e-14,
+     1.0
     ]
    },
    "fastener": null,
@@ -17396,16 +17398,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.0,
-     3.8409856016887825e-06
+     -3.840621047857209e-06,
+     4.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -3.0640157488274795e-30,
-     -3.195390061651616e-14,
-     -1.0
+     -1.0089601137043579e-30,
+     3.110887738022294e-14,
+     1.0
     ]
    },
    "fastener": null,
@@ -17422,16 +17424,16 @@
    "note": "",
    "range": {
     "travel": [
-     0.0,
-     4.00000251229624
+     -4.0000025229494,
+     0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.0,
-     -4.0014074192023223e-07,
-     -0.9999999999999198
+     -2.6536168870342436e-23,
+     3.884019107974174e-07,
+     0.9999999999999244
     ]
    },
    "fastener": null,
@@ -17448,16 +17450,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.999999999999999,
-     2.5122963069890266e-06
+     -3.9999999999999996,
+     2.522949474226277e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.0,
-     -2.0561028632479572e-14,
-     -0.9999999999999998
+     1.3845729044754043e-30,
+     -2.0143190454241754e-14,
+     -0.9999999999999999
     ]
    },
    "fastener": null,
@@ -17475,14 +17477,14 @@
    "range": {
     "travel": [
      -4.0,
-     2.512296306989022e-06
+     2.5229494742262723e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.0,
-     -1.2012004571206387e-14,
+     8.088844364262423e-31,
+     -1.1673353493637238e-14,
      -1.0
     ]
    },
@@ -17501,16 +17503,16 @@
    "note": "",
    "range": {
     "travel": [
-     0.0,
-     4.000002512296343
+     -4.000002522949503,
+     0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.0,
-     -2.432650920636489e-07,
-     -0.9999999999999705
+     -1.584578308747438e-23,
+     2.319299545042112e-07,
+     0.9999999999999732
     ]
    },
    "fastener": null,
@@ -17528,14 +17530,14 @@
    "range": {
     "travel": [
      -4.0,
-     2.5122963069890228e-06
+     2.522949474226273e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.0,
-     -1.3834372527437428e-14,
+     9.196210777081058e-31,
+     -1.3367358033371315e-14,
      -1.0
     ]
    },
@@ -17554,16 +17556,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000000000000001,
-     2.5122963069890202e-06
+     -3.9999999999999996,
+     2.52294947422627e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.0,
-     -8.026714827663604e-15,
-     -1.0000000000000002
+     5.335649394746298e-31,
+     -7.901854740930867e-15,
+     -0.9999999999999999
     ]
    },
    "fastener": null,
@@ -17729,7 +17731,7 @@
    "a": "selector rod l1",
    "b": "selector comb",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -17752,6 +17754,23 @@
    "source": "auto:pose"
   },
   {
+   "a": "selector rod l1",
+   "b": "lift latch pin l1",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 14.997500948808357
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "стержень → палец защёлки"
+  },
+  {
    "a": "selector bar l2",
    "b": "selector rod l2",
    "gap": 0.0,
@@ -17771,7 +17790,7 @@
    "a": "selector rod l2",
    "b": "selector comb",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -17789,6 +17808,22 @@
      1.0000000000000002
     ]
    },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "selector rod l2",
+   "b": "lift latch pin l2",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 14.997500186096637
+   },
+   "type": "contact_only",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
@@ -17850,6 +17885,22 @@
    "source": "auto:pose"
   },
   {
+   "a": "selector rod l4",
+   "b": "lift latch pin l4",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 14.997499804733621
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
    "a": "selector bar r1",
    "b": "selector rod r1",
    "gap": 0.0,
@@ -17906,6 +17957,22 @@
    "source": "auto:pose"
   },
   {
+   "a": "selector rod r1",
+   "b": "rotate latch pin r1",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 11.999999999999932
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
    "a": "selector bar r2",
    "b": "selector rod r2",
    "gap": 0.0,
@@ -17943,6 +18010,22 @@
      1.0
     ]
    },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "selector rod r2",
+   "b": "rotate latch pin r2",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 13.576542150717998
+   },
+   "type": "contact_only",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
@@ -17991,6 +18074,23 @@
    "source": "auto:pose"
   },
   {
+   "a": "selector rod r4",
+   "b": "rotate latch pin r4",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 13.576541555983294
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "стержень → палец защёлки"
+  },
+  {
    "a": "selector bar r8",
    "b": "selector rod r8",
    "gap": 0.0,
@@ -18028,6 +18128,22 @@
      -1.0
     ]
    },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "selector rod r8",
+   "b": "rotate latch pin r8",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "trans": 12.0
+   },
+   "type": "contact_only",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
@@ -18882,16 +18998,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.768998725672445e-14,
-     3.500000000000045
+     -4.156614183402883e-14,
+     4.000000000000039
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -3.7504932197997084e-08,
-     -1.3087658845556405e-08,
-     0.9999999999999992
+     -3.268894417659477e-08,
+     -1.1407079503200634e-08,
+     0.9999999999999993
     ]
    },
    "fastener": null,
@@ -18921,16 +19037,16 @@
    "note": "",
    "range": {
     "travel": [
-     -1.0036009341038472e-13,
-     3.5000000000000946
+     -8.640358809578275e-14,
+     4.000000000000083
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -7.892638927493939e-08,
-     -1.0840612258535758e-08,
-     0.9999999999999967
+     -6.795054684647813e-08,
+     -9.469255282654744e-09,
+     0.9999999999999977
     ]
    },
    "fastener": null,
@@ -18960,16 +19076,16 @@
    "note": "",
    "range": {
     "travel": [
-     -2.839239537655465e-14,
-     3.5000000000000067
+     -2.8270861838982062e-14,
+     4.000000000000005
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.610629568457831e-11,
-     -1.1803211963378783e-08,
-     1.0
+     -2.3726211885130395e-10,
+     -1.0304180841914908e-08,
+     0.9999999999999999
     ]
    },
    "fastener": null,
@@ -18999,16 +19115,16 @@
    "note": "",
    "range": {
     "travel": [
-     -5.6679773863564904e-14,
-     3.5000000000000524
+     -4.8817899099149214e-14,
+     4.000000000000045
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.45747880851251e-08,
-     -1.3012465216455382e-08,
-     0.9999999999999988
+     -3.8391958167363305e-08,
+     -1.1381495301776567e-08,
+     0.9999999999999992
     ]
    },
    "fastener": null,
@@ -19349,16 +19465,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.5000000000000018,
-     2.897033850275321e-14
+     -4.000000000000001,
+     2.8900513673099516e-14
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     2.5822756282365212e-23,
-     4.2482161982681754e-09,
-     -1.0
+     1.9719224016898346e-23,
+     3.707539469078514e-09,
+     -0.9999999999999999
     ]
    },
    "fastener": null,
@@ -19388,16 +19504,16 @@
    "note": "",
    "range": {
     "travel": [
-     -2.808507830453531e-14,
-     3.500000000000027
+     -2.450487438494561e-14,
+     4.000000000000024
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.2086995630687722e-08,
-     -6.721038613877156e-09,
-     0.9999999999999997
+     -1.927140980708763e-08,
+     -5.864260187950094e-09,
+     0.9999999999999998
     ]
    },
    "fastener": null,
@@ -19427,16 +19543,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.50000000000003,
-     2.8672126507425445e-14
+     -4.00000000000003,
+     2.8640824404366984e-14
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -8.325910666062518e-15,
-     8.404311600558064e-09,
-     -0.9999999999999999
+     -7.301379818997603e-15,
+     7.353772942776605e-09,
+     -1.0
     ]
    },
    "fastener": null,
@@ -23032,7 +23148,7 @@
   {
    "a": "carriage end plate -1",
    "b": "pinch roller shaft",
-   "gap": 0.1,
+   "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
@@ -23048,8 +23164,8 @@
   {
    "a": "carriage end plate -1",
    "b": "pinch spring -1",
-   "gap": 0.05,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.104,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -23072,6 +23188,51 @@
    "status": "modeled",
    "source": "auto:geom",
    "basis": "пересечение 172.8 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "carriage end plate -1",
+   "b": "line space shield",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "carriage end plate -1",
+   "b": "line space guide",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "carriage end plate -1",
+   "b": "return lever bracket",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "carriage end plate -1",
@@ -23098,7 +23259,7 @@
    "note": "",
    "range": {
     "travel": [
-     -170.00000000000003,
+     -170.0,
      0.0
     ]
    },
@@ -23106,8 +23267,8 @@
    "axis": {
     "d": [
      -1.0,
-     4.1574384572095627e-10,
-     -1.4150251176307157e-10
+     2.2223031187060172e-10,
+     -7.558185624360597e-11
     ]
    },
    "fastener": null,
@@ -23136,7 +23297,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 170.00000000000003
+    "trans": 170.0
    },
    "type": "contact_only",
    "fastener": null,
@@ -23146,27 +23307,27 @@
   {
    "a": "carriage end plate -1",
    "b": "feed roller shaft end",
-   "gap": 0.0,
+   "gap": 0.0494,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
     "ang": [
-     -21.656462318349202,
-     21.656462318349202
+     -110.76921599380893,
+     110.76921599380893
     ],
-    "axis_spread": 3.1569150958067593e-07
+    "axis_spread": 3.1569145289959565e-07
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
      7.000000000000059,
-     329.00000000000006
+     329.0
     ],
     "d": [
-     1.0,
+     -1.0,
      0.0,
      0.0
     ]
@@ -23257,19 +23418,37 @@
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.7692329159083,
+     110.7692329159083
+    ],
+    "axis_spread": 2.1113828466769724e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     6.999999982588627,
+     328.9999999568674
+    ],
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "carriage end plate +1",
    "b": "pinch roller shaft",
-   "gap": 0.1,
+   "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
@@ -23285,8 +23464,8 @@
   {
    "a": "carriage end plate +1",
    "b": "pinch spring +1",
-   "gap": 0.05,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.104,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -23309,6 +23488,39 @@
    "status": "modeled",
    "source": "auto:geom",
    "basis": "пересечение 172.8 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "carriage end plate +1",
+   "b": "feed roller shaft right",
+   "gap": 0.0494,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.76921599380893,
+     110.76921599380893
+    ],
+    "axis_spread": 3.1569145289959565e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     7.000000000000059,
+     329.0
+    ],
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "carriage end plate +1",
@@ -23374,15 +23586,32 @@
    "gap": 0.1,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "прижимной ролик катится по валику через лист; прижим — пружины оси (ред. 0.14)",
-   "range": {},
-   "type": "contact_only",
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.7692329159083,
+     110.7692329159083
+    ],
+    "axis_spread": 2.1113795456560867e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     6.9999999825885135,
+     328.99999995686744
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
    "fastener": null,
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "free: pinch roller -1"
   },
   {
    "a": "feed roller",
@@ -23390,15 +23619,62 @@
    "gap": 0.1,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "прижимной ролик катится по валику через лист; прижим — пружины оси (ред. 0.14)",
-   "range": {},
-   "type": "contact_only",
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.7692329159083,
+     110.7692329159083
+    ],
+    "axis_spread": 2.1113795456560867e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     6.9999999825885135,
+     328.99999995686744
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
    "fastener": null,
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "free: pinch roller +1"
+  },
+  {
+   "a": "feed roller",
+   "b": "feed roller shaft right",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feed roller shaft right в отверстии feed roller с зазором 0.0 мм (охват 342°); вращение модель не показывает",
+   "cover_deg": 342.0,
+   "axis": {
+    "p": [
+     215.0,
+     7.0,
+     329.0
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rod": "feed roller shaft right",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "feed roller",
@@ -23420,31 +23696,13 @@
    "overlap": 55.623,
    "allow": true,
    "doc": "",
-   "note": "ось с пересечением 55.623 мм³ — посадка с натягом при подвижном соединении?",
-   "range": {
-    "ang": [
-     -21.656462318349202,
-     21.656462318349202
-    ],
-    "axis_spread": 3.1569150958067593e-07
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     0.0,
-     7.000000000000059,
-     329.00000000000006
-    ],
-    "d": [
-     1.0,
-     0.0,
-     0.0
-    ]
-   },
-   "fastener": null,
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
    "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "source": "auto:geom",
+   "basis": "feed roller shaft end в отверстии с натягом (пересечение 55.623 мм³)"
   },
   {
    "a": "pinch roller -1",
@@ -23505,8 +23763,8 @@
   {
    "a": "pinch roller shaft",
    "b": "pinch spring -1",
-   "gap": 0.05,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.16,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -23518,8 +23776,8 @@
   {
    "a": "pinch roller shaft",
    "b": "pinch spring +1",
-   "gap": 0.05,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.16,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -23661,6 +23919,336 @@
    "status": "modeled",
    "source": "auto:geom",
    "basis": "пересечение 14.534 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "roller knob -1",
+   "b": "feed roller shaft end",
+   "gap": 0.0,
+   "overlap": 305.928,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feed roller shaft end в отверстии с натягом (пересечение 305.928 мм³)"
+  },
+  {
+   "a": "feed roller shaft right",
+   "b": "roller knob +1",
+   "gap": 0.0,
+   "overlap": 305.928,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feed roller shaft right в отверстии с натягом (пересечение 305.928 мм³)"
+  },
+  {
+   "a": "line space pinion",
+   "b": "line space ratchet",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -21.656445569215062,
+     21.656445569215062
+    ],
+    "axis_spread": 1.202159499807139e-05
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -1.3251685525606927e-08,
+     7.000012902033242,
+     328.9999992824424
+    ],
+    "d": [
+     1.0,
+     -9.246180057631644e-10,
+     5.995143932650436e-11
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "line space pinion",
+   "b": "line space pawl pin",
+   "gap": 0.0,
+   "overlap": 2.48,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "line space pawl pin в отверстии с натягом (пересечение 2.48 мм³)"
+  },
+  {
+   "a": "line space pinion",
+   "b": "line space rack",
+   "gap": 0.0522,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 113.76922297806722,
+    "spread": 297.74006812348506
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "рейка в зацеплении с шестерней"
+  },
+  {
+   "a": "line space pinion",
+   "b": "feed roller shaft end",
+   "gap": 0.0988,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -21.656462318349202,
+     21.656462318349202
+    ],
+    "axis_spread": 2.2816520505649862e-06
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -1.3251441217760288e-08,
+     7.000000000000059,
+     329.0000000000001
+    ],
+    "d": [
+     1.0,
+     -9.245828304650492e-10,
+     5.994991194837593e-11
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "line space ratchet",
+   "b": "line space pawl",
+   "gap": 0.0211,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 21.656445569215133,
+    "spread": 4345257.897134563
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "line space ratchet",
+   "b": "feed roller shaft end",
+   "gap": 0.0494,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "line space pawl",
+   "b": "line space pawl pin",
+   "gap": 0.0475,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «запрессов»",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "line space pawl",
+   "b": "line space shield",
+   "gap": 0.0432,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 113.76925655262225,
+    "spread": 33976.10680417888
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "хвост собачки под щитком"
+  },
+  {
+   "a": "line space rack",
+   "b": "line space guide",
+   "gap": 0.0285,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -17.87082852919873,
+     2.4354675119468624e-06
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -7.240846825346545e-08,
+     -6.841212257696615e-08,
+     -0.999999999999995
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "рейка перевода строки на верхних концах пазов"
+  },
+  {
+   "a": "line space rack",
+   "b": "return lever",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 29.96251293300831,
+    "spread": 649.2395884585794
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "паз рычага на штифте рейки"
+  },
+  {
+   "a": "line space rack",
+   "b": "return lever spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "line space guide",
+   "b": "return lever spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "return lever",
+   "b": "return lever grip",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "return lever",
+   "b": "return lever pivot",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 29.962513580220207,
+    "spread": 7.085862522122887
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "return lever bracket",
+   "b": "return lever pivot",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "return lever bracket",
+   "b": "paper rest arm -1",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "paper",
@@ -25930,14 +26518,14 @@
   {
    "a": "cam rod rotate",
    "b": "return rocker rotate",
-   "gap": 0.0287,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.014,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.75851120683071,
-    "spread": 5304.507836180165
+    "ang": 32.75851333051389,
+    "spread": 88252.78211350633
    },
    "type": "cam",
    "fastener": null,
@@ -25974,14 +26562,14 @@
   {
    "a": "return rocker rotate",
    "b": "return rod rotate",
-   "gap": 0.0287,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.014,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.758511206830654,
-    "spread": 3546.136117170679
+    "ang": 32.75851333051389,
+    "spread": 3541.89360854822
    },
    "type": "cam",
    "fastener": null,
@@ -25992,35 +26580,35 @@
   {
    "a": "return rocker rotate",
    "b": "return rocker pin rotate",
-   "gap": 0.0067,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.067,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
     "ang": [
-     -32.75851120683057,
-     32.75851120683057
+     -32.7585133305138,
+     32.7585133305138
     ],
-    "axis_spread": 4.556308972472856e-05
+    "axis_spread": 0.00015767047212614067
    },
    "type": "revolute",
    "axis": {
     "p": [
-     119.99999977119083,
-     -1.0461292644539581e-13,
-     40.00000038687687
+     120.00000083241893,
+     1.9151162173956552e-13,
+     39.95000047622579
     ],
     "d": [
-     1.2002078971842218e-15,
+     -1.3616622201715517e-15,
      1.0,
-     -9.85300519309867e-16
+     -7.036834488166257e-16
     ]
    },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "axial": "free: return rocker rotate"
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "return rod rotate",
@@ -26941,7 +27529,7 @@
   },
   {
    "a": "feed roller shaft end",
-   "b": "shift drum",
+   "b": "shift detent wheel",
    "gap": 0.0,
    "overlap": 0.003,
    "allow": true,
@@ -26960,31 +27548,91 @@
    "gap": 0.0427,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.76921599380893,
+     110.76921599380893
+    ],
+    "axis_spread": 9.24180199035618e-08
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     7.000000011921074,
+     328.9999999296365
+    ],
+    "d": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
-   "a": "shift drum",
+   "a": "shift detent wheel",
    "b": "shift rocker",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»",
-   "audit": "обойма качалки на диске"
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.76922740214017,
+     110.76922740214017
+    ],
+    "axis_spread": 1.6490141609670875e-05
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -2.105293466220219e-14,
+     7.000001277115912,
+     328.9999987712617
+    ],
+    "d": [
+     1.0,
+     7.341715498888635e-17,
+     6.242861568457813e-17
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "shift detent wheel",
+   "b": "shift detent spring",
+   "gap": 0.0273,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "shift rocker",
+   "b": "shift detent spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "shift rocker",
@@ -30907,31 +31555,14 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 4.197669249332712,
-    "spread": 41.450807618217695
+    "ang": 4.197669300427981,
+    "spread": 41.45080721624498
    },
    "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
    "audit": "рычаг → толкатель столбца"
-  },
-  {
-   "a": "selector rod r4",
-   "b": "rotate latch pin r4",
-   "gap": 0.5,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "trans": 13.585745493764458
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "audit": "стержень → палец защёлки"
   },
   {
    "a": "lever space4",
@@ -30942,8 +31573,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 3.521453034026894,
-    "spread": 14.298944894029608
+    "ang": 3.5214530727472444,
+    "spread": 14.298944778431233
    },
    "type": "cam",
    "fastener": null,
@@ -30960,8 +31591,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 3.521453034026894,
-    "spread": 29.233796231169148
+    "ang": 3.5214530727472444,
+    "spread": 29.233796024543555
    },
    "type": "cam",
    "fastener": null,
@@ -30988,26 +31619,9 @@
    "audit": "рычаг → планка l1"
   },
   {
-   "a": "selector rod l1",
-   "b": "lift latch pin l1",
-   "gap": 0.5,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "trans": 14.997500948808357
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "audit": "стержень → палец защёлки"
-  },
-  {
    "a": "rotate drive bail",
    "b": "rotate latch pin r8",
-   "gap": 0.6,
+   "gap": 1.1,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
@@ -31024,7 +31638,7 @@
   {
    "a": "rotate drive bail",
    "b": "rotate latch pin r1",
-   "gap": 0.6,
+   "gap": 1.1,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
@@ -31041,7 +31655,7 @@
   {
    "a": "lift drive bail",
    "b": "lift latch pin l2",
-   "gap": 0.6,
+   "gap": 1.1,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
