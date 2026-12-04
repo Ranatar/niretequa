@@ -748,7 +748,7 @@ async function loadModel() {
     f: {},
     frames: { R: 0, W: 0, B: 0, C: 0, O: 0, N: 0, Wr: 0, H: 0, T: 0 },
     feel: { W: 0, B: 0, C: 0, H: 0 }, // rev. 0.10: feeler travels (mm from rest); rev. 0.15: and H
-    lockRead: 0, // rev. 0.11: read lock pin in (dead marks, spaces)
+    lockRead: 0, // rev. 0.11: read lock pin in (spaces; since 0.16 dead marks read their zero tabs)
     lockHammer: 0, // rev. 0.11: hammer lock pin in (spaces: the idle cycle)
     uIn: false, // rev. 0.11: U's finger in the teeth (the release)
     carRelease: 0, // rev. 0.11: carriage release key pressed (0..1)
@@ -915,17 +915,17 @@ async function loadModel() {
     }
     return null;
   }
-  // rev. 0.15: the height of the tehta (mirror of heightblock.py): sector H takes the larger of slide H (feeler H),
-  // slide T (the bar key, up to k_bar) and what its pawl holds; frame O pulls the carrier through a spring until the
-  // finger meets the step of the held value (or, with N, the zero stop); the rocker lets the sheet down by k HU
+  // rev. 0.15: the height of the tehta (mirror of heightblock.py): sector H takes the larger of slide H (feeler H: h
+  // of a letter, k_bar of a nasal bar -- rev. 0.16, read from the bar's cell) and what its pawl holds; frame O pulls the
+  // carrier through a spring until the finger meets the step of the held value (or, with N, the zero stop); the rocker
+  // lets the sheet down by k HU
   const kbarNow = () => FONTS[curFont].kbar;
-  const hSlideT = () => Math.min(st.frames.T || 0, C.HB.DS * kbarNow());
   function hHeld() {
-    return Math.max(st.mem.h || 0, Math.round(Math.max(st.frames.H || 0, hSlideT()) / C.HB.DS));
+    return Math.max(st.mem.h || 0, Math.floor((st.frames.H || 0) / C.HB.DS + 1e-6));
   }
   function hSector() {
     const F = C.FOLLOW,
-      s = Math.min(Math.max(st.frames.H || 0, hSlideT(), (st.mem.h || 0) * C.HB.DS), C.HB.DS * C.HB.HMAX);
+      s = Math.min(Math.max(st.frames.H || 0, (st.mem.h || 0) * C.HB.DS), C.HB.DS * C.HB.HMAX);
     return (Math.asin(Math.min(1, (F.H0 + s) / F.R)) * 180) / Math.PI - F.TH0;
   }
   function hGate() {
@@ -1159,7 +1159,7 @@ async function loadModel() {
       }
       case 'stops': return stopsM(m);
       case 'hsect': return rX(hSector() * deg, m.p[0], m.p[1]);
-      case 'hslide': return T(0, 0, -(m.s === 'H' ? st.frames.H || 0 : hSlideT()));
+      case 'hslide': return T(0, 0, -(st.frames.H || 0));
       case 'hpawl': return rX((st.hReset || 0) * C.HB.PAWL_UP * deg, m.p[0], m.p[1]);
       case 'hcar': return T(0, -hCarrier(), 0);
       case 'hfin': return T(-hGate(), -hCarrier(), 0);
@@ -1188,12 +1188,6 @@ async function loadModel() {
       }
       case 'paper':
         return T(st.car - C.CAR0, 0, -sheetShift());
-      case 'barpad':
-        return T(0, 0, -(st.frames.T || 0));
-      case 'barpadS': {      // the pad's return spring, compressed from the base plate up
-        const k = (m.z1 - (st.frames.T || 0)) / m.z1;
-        return new M().set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, 0, 0, 0, 1);
-      }
       case 'esc2': return esc2M(m);
       case 'kspring': {      // rev. 0.14b: a key's return spring between its bar and the lever's underside
         const a = Math.atan2(C.KEY_TRAVEL * keyF(m.n), m.L), zt = m.zc + m.dy * Math.sin(a) + m.dz * Math.cos(a);
@@ -1374,7 +1368,6 @@ async function loadModel() {
     if (isAdv(it)) return { R: C.TP }; // rev. 0.10: W, B and C are read from the shuttle in the cycle
     const o = { O: C.TP };
     if (it.below) o.N = C.TP;
-    if (it.bar) o.T = C.HB.DS * kbarNow() + C.HB.TOVER; // rev. 0.15: the bar key's grub on the bar pad (slide T to k_bar)
     return o;
   }
   async function carriageTo(x, ms) {
@@ -1533,7 +1526,6 @@ async function loadModel() {
         st.frames[b] = target[b] !== undefined ? Math.max(0, C.TP * f - (C.TP - target[b])) : 0;
       for (const b in bits) st.bits[b] = bits[b] * f;
       st.slide = ret * f;
-      if (!isAdv(it)) st.lockRead = f; // rev. 0.11: a dead mark does not read
     });
     // 2. one revolution of the cycle shaft, paid for by the spring
     const rowT = code + 4 * tier;
@@ -1549,17 +1541,22 @@ async function loadModel() {
       st.cock = camLift('cock', st.phi);
       st.lock = lockAt(st.phi);
       st.uIn = isAdv(it) && st.phi >= 300 && st.phi <= 350;
-      if (isAdv(it)) {
-        // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg
-        const fr = 1 - camLift('read', st.phi),
-          v = { W: it.w - C.WOFF, B: it.b, C: it.c, H: it.h || 0 };
+      {
+        // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg. rev. 0.16: a
+        // dead mark reads too -- its W, B and C tabs are at zero (the memory keeps what it holds), its H tab at k_bar
+        // for a nasal bar, else at zero
+        const adv = isAdv(it),
+          fr = 1 - camLift('read', st.phi),
+          v = adv ? { W: it.w - C.WOFF, B: it.b, C: it.c, H: it.h || 0 } : { W: 0, B: 0, C: 0, H: it.bar ? kbarNow() : 0 };
         for (const ch of C.READ.CH) st.feel[ch] = Math.min(fr * C.READ.TRAVEL, C.READ.C0 + C.READ.K * v[ch]);
         st.frames.B = Math.max(0, st.feel.B - C.READ.C0);
         st.frames.C = Math.max(0, st.feel.C - C.READ.C0);
         st.frames.H = Math.max(0, st.feel.H - C.READ.C0);
-        st.frames.Wr =
-          st.phi >= C.CYCLE.read[0] && st.phi <= C.CYCLE.wlatch ? C.READ.K * v.W : Math.max(0, st.feel.W - C.READ.C0);
-        if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
+        if (adv) {
+          st.frames.Wr =
+            st.phi >= C.CYCLE.read[0] && st.phi <= C.CYCLE.wlatch ? C.READ.K * v.W : Math.max(0, st.feel.W - C.READ.C0);
+          if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
+        } else if (st.frames.H >= C.HB.DS * v.H - 1e-6 && v.H > 0) st.mem.h = Math.max(st.mem.h || 0, v.H); // the ratchet keeps k_bar
       }
       if (!printed && st.phi >= C.CYCLE.strike) {
         printed = true;
@@ -1589,7 +1586,6 @@ async function loadModel() {
       for (const b of Object.keys(st.frames)) st.frames[b] = fr0[b] * f;
       for (const b in bits) st.bits[b] = bits[b] * f;
       st.slide = ret * f;
-      if (!isAdv(it)) st.lockRead = f;
     });
     for (const b of Object.keys(st.frames)) st.frames[b] = 0;
     st.lockRead = 0;
