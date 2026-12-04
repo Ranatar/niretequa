@@ -650,21 +650,9 @@
   },
   {
    "host": "plate k310",
-   "guest": "grub k310 T0",
-   "scope": "all",
-   "vol": 9.69
-  },
-  {
-   "host": "plate k310",
    "guest": "grub k310 O1",
    "scope": "all",
    "vol": 14.44
-  },
-  {
-   "host": "plate k310",
-   "guest": "grub k310 T1",
-   "scope": "all",
-   "vol": 9.69
   },
   {
    "host": "plate space4",
@@ -908,6 +896,18 @@
   },
   {
    "host": "shuttle",
+   "guest": "font ring dowels",
+   "scope": "all",
+   "vol": 1.64
+  },
+  {
+   "host": "shuttle",
+   "guest": "font ring inserts",
+   "scope": "all",
+   "vol": 3.26
+  },
+  {
+   "host": "shuttle",
    "guest": "shuttle bushing",
    "scope": "all",
    "vol": 468.61
@@ -932,9 +932,15 @@
   },
   {
    "host": "reading post",
-   "guest": "reading stem and arm",
+   "guest": "reading arm pin",
    "scope": "all",
-   "vol": 144.0
+   "vol": 0.97
+  },
+  {
+   "host": "reading post",
+   "guest": "reading arm dowel",
+   "scope": "all",
+   "vol": 0.72
   },
   {
    "host": "cam read",
@@ -1271,18 +1277,6 @@
    "guest": "H cable end H",
    "scope": "all",
    "vol": 0.14
-  },
-  {
-   "host": "H bracket",
-   "guest": "H k_bar screw",
-   "scope": "all",
-   "vol": 5.67
-  },
-  {
-   "host": "bar pad post",
-   "guest": "bar pad pulley",
-   "scope": "all",
-   "vol": 1.41
   },
   {
    "host": "cycle trip post",

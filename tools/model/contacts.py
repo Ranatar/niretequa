@@ -93,7 +93,7 @@ def groups():
     out.append(('read', 'щупы втянуты', [('покой', PT.State())],
                 [('reading retract bar', 'feeler W', 'тяга отвода на лапке W'), ('reading retract bar', 'feeler B', '—'),
                  ('reading retract bar', 'feeler C', '—'), ('read slide B', 'memory sleeve B', 'ползунок в покое под роликом')]))
-    # rev. 0.15: the height of the tehta (heightblock.py): reading H over silme, the bar key, an above mark at H = 4 and 10,
+    # rev. 0.15: the height of the tehta (heightblock.py): reading H over silme, reading k_bar (rev. 0.16), an above mark at H = 4 and 10,
     # a mark below (the zero stop), the rest
     import data as D, reader as RD, typeblocks as TB, heightblock as HB
     TB.heights()
@@ -101,17 +101,25 @@ def groups():
     sm, sr = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] == 0xE024)      # silme
     out.append(('height', 'чтение H (silme)', [(f'{a}°', SC.cycle_state(float(a), sm, sr)) for a in (142, 148)],
                 [(f'feeler H', f'code comb {sm}', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
-    k310 = K['k310']
-    bar = PT.State(pressed={k310['n']: 1.0}, frames={b: v for b, v in SC.key_frames(k310, 0).items()}, slide_u=P.MARK_REF_U)
-    out.append(('height', 'клавиша черты', [('нажата', bar)],
-                [('grub k310 T0', 'bar pad', 'винт пластины на планке черты'), ('H slide T', 'H k_bar screw', 'ползунок T на винте k_bar'),
-                 ('H slide T', 'H sleeve', 'ползунок T → ролик повторителя T')]))
+    # rev. 0.16: the font ring on the spokes (dowels, screw heads on the tabs), the reading arm on the post's cap; a tehta reads its zero tabs
+    out.append(('read', 'кольцо шрифта и кронштейн головки', [('покой кольца', PT.State())],
+                [('font ring', 'shuttle', 'кольцо шрифта на спицах'), ('font ring screws', 'font ring', 'головки винтов на ушках кольца'),
+                 ('reading stem and arm', 'reading post', 'кронштейн головки на крышке стойки'), ('reading arm nut', 'reading stem and arm', 'гайка на кронштейне')]))
+    am, ar = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] == 'mark:a')
+    out.append(('read', 'чтение техты (нулевые зубцы)', [('техта 148°', SC.cycle_state(148.0, am, ar, slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0}))],
+                [('feeler W', f'code comb {am}', 'щуп W на нулевом зубце'), ('feeler B', f'code comb {am}', '—'), ('feeler C', f'code comb {am}', '—'),
+                 ('feeler H', f'code comb {am}', '—')]))
+    # rev. 0.16: a nasal bar's cycle reads k_bar from its cell (H tab at k_bar, W, B, C at zero); a tehta's cell reads zeros
+    bm, br = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] in ('mark:nas', 'mark:nasW'))
+    out.append(('height', 'чтение черты (зубец H на k_bar)', [(f'черта {a}°', SC.cycle_state(float(a), bm, br)) for a in (142, 148)],
+                [('feeler H', f'code comb {bm}', 'щуп H на зубце k_bar'), ('feeler W', f'code comb {bm}', 'щуп W на нулевом зубце'),
+                 ('feeler B', f'code comb {bm}', 'щуп B на нулевом зубце'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
     ab = [(f'H = {k}', PT.State(frames={'O': 16.0}, mem={'H': float(k), 'B': 4.0}, slide_u=P.MARK_REF_U + 4)) for k in (0, 4, 10)]
     out.append(('height', 'надстрочный знак', ab, [('H finger', 'H sleeve', 'палец сдвига на ступени k'), ('shift detent spring', 'shift detent wheel', 'фиксатор качалки в вырезе колеса')]))
     out.append(('height', 'подстрочный знак', [('H = 10, N', PT.State(frames={'O': 16.0, 'N': 16.0}, mem={'H': 10.0, 'C': 4.0}, slide_u=P.MARK_REF_U + 4))],
                 [('H finger', 'H bracket', 'палец на нулевом упоре')]))
     out.append(('height', 'покой', [('покой', PT.State())],
-                [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'), ('H slide T', 'H sleeve', 'ползунок под роликом T'),
+                [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'),
                  ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса'),
                  ('line space rack', 'line space guide', 'рейка перевода строки на верхних концах пазов'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'line space shield', 'хвост собачки под щитком'),
                  ('return lever', 'line space rack', 'паз рычага на штифте рейки'), ('line space rack', 'line space pinion', 'рейка в зацеплении с шестерней')]))
@@ -176,7 +184,7 @@ def tex(rows):
     last = None
     for r in rows:
         if r['title'] != last:
-            out.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{r['title'].replace('→', '—')}}}}} \\\\")
+            out.append(f"\\multicolumn{{5}}{{@{{}}l}}{{\\emph{{{r['title'].replace('→', '—').replace('_', '\\_')}}}}} \\\\")
             last = r['title']
         nm = (r['a'] + ' — ' + r['b']).replace('_', '\\_')
         out.append(f"\\texttt{{\\footnotesize {nm}}} & {r['n']} & {r['gap_max']:.3f}".replace('.', '{,}') +

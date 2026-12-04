@@ -618,19 +618,19 @@
    "note": ""
   },
   {
-   "name": "bar pad spring",
-   "a": "bar pad",
-   "b": "base plate",
-   "kind": "compression",
+   "name": "shift drive spring",
+   "a": "H carrier",
+   "b": "H cable end O",
+   "kind": "extension",
    "k": null,
    "k_unit": "N/mm",
-   "preload": 0.2,
-   "travel": null,
+   "preload": 2.5,
+   "travel": 11.0,
    "points": null,
    "part": null,
-   "source": "heightblock.py: возврат планки черты на направляющей",
-   "status": "described",
-   "note": ""
+   "source": "bar_timing.py: трос O тянет каретку сдвига через неё; 2,5 Н + 0,05 Н/мм (ред. 0.16)",
+   "status": "calculated",
+   "note": "с 0.16 черта читает k_bar в своём цикле: лист должен опуститься между 118° и 158°"
   },
   {
    "name": "shift rocker spring",

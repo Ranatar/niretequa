@@ -32,14 +32,17 @@ POST_Y = (STEM_XY[1] - 3.5, STEM_XY[1] + 3.5)
 
 
 def code_v(item):
-    """(vW, vB, vC, vH) of an advancing item, or None for dead marks and empty cells. rev. 0.15: vH -- the steps by which
-    the sheet goes down for a tehta over this letter (heights.py)."""
+    """(vW, vB, vC, vH) of the item in a cell, or None for an empty cell. rev. 0.15: vH -- the steps by which the sheet
+    goes down for a tehta over this letter (heights.py). rev. 0.16: a dead mark's cell has its four tabs too, W, B and C
+    at zero (the memory only takes the larger, so a dead mark's cycle reads and changes nothing there) and H at zero --
+    or, for a nasal bar, at k_bar: the bar's own cycle puts k_bar into sector H for the tehta that follows. So k_bar
+    is on the shuttle, not on a screw, and the font set carries all its numbers."""
     if item is None:
         return None
     it = D.ITEMS[item]
-    if it['kind'] not in D.ADV:
-        return None
     TB.heights()
+    if it['kind'] not in D.ADV:
+        return (0, 0, 0, D.K_BAR if TB.is_bar(item) else 0)
     return (it['w'] - P.W_OFFSET, it['b'], it['c'], it.get('h', 0))
 
 
@@ -48,7 +51,7 @@ def face_r(v):
 
 
 def cells(m):
-    """[(row index 0..7, (vW, vB, vC))] for position m (only advancing items carry tabs)."""
+    """[(row index 0..7, (vW, vB, vC, vH))] for position m (rev. 0.16: every filled cell, dead marks too, carries tabs)."""
     rows = D.shuttle_layout()
     out = []
     for r in range(P.NROWS):
@@ -147,20 +150,43 @@ def retract_bar_mesh(t):
     return box(-HEAD_X + 1.2, -1.2, yl, yl + 1.5, HEAD_Z[0] + 1.3, HEAD_Z[1] - 1.3).translate((0, t, 0))
 
 
+# rev. 0.16: the arm sits on the post's cap on a pin (along Z, at the post's axis) and a dowel, and a knurled nut holds
+# it down. For a change of the font ring the nut comes off, the arm goes up 15 mm (off the dowel; the head's lowest
+# feeler clears the ring's top and the shaft's) and turns 90 deg about the pin toward the typist; the head leaves the
+# ring. Back: turn, down onto the dowel, the nut. The wires take the turn in a loop of slack inside the post.
+PIVOT = ((POST_X[0] + POST_X[1]) / 2, STEM_XY[1])       # the arm's pin
+ARM_DOWEL = (POST_X[0] - 4.5, STEM_XY[1])
+SWING_UP, SWING_DEG = 15.0, 90.0
+CAP_Z = (ARM_Z[0] - 4.0, ARM_Z[0])
+
+
+def swing_tf(m, f):
+    """The arm, stem and head at f of the change pose (0 at work; up first, then the turn)."""
+    up = SWING_UP * min(1.0, 4.0 * f)
+    a = SWING_DEG * max(0.0, (f - 0.25) / 0.75)
+    m = m.translate((0, 0, up))
+    return rotz(m, a, *PIVOT) if a else m
+
+
 def stem_mesh():
     x, y = STEM_XY
     s = geo.tube(x, y, HEAD_Z[1] - 3.0, ARM_Z[1], STEM_R, STEM_R - 1.0)
-    arm = box(x - 3.0, POST_X[1], y - 3.0, y + 3.0, *ARM_Z)
+    arm = box(x - 3.0, PIVOT[0], y - 3.0, y + 3.0, *ARM_Z) + zcyl(*PIVOT, *ARM_Z, 5.0, 24)
+    arm = arm - zcyl(*PIVOT, ARM_Z[0] - 1, ARM_Z[1] + 1, 2.05, 16) - zcyl(*ARM_DOWEL, ARM_Z[0] - 1, ARM_Z[0] + 4.0, 1.55, 12)
     return s + arm
 
 
 def post_mesh():
     z0 = P.UF_Z + P.UF_T
-    p = box(*POST_X, *POST_Y, z0, ARM_Z[1])
-    p = p - box(POST_X[0] + 1.5, POST_X[1] - 1.5, POST_Y[0] + 1.5, POST_Y[1] - 1.5, z0 + 8.0, ARM_Z[1] + 1.0)   # hollow: the cables
+    p = box(*POST_X, *POST_Y, z0, CAP_Z[0])
+    p = p - box(POST_X[0] + 1.5, POST_X[1] - 1.5, POST_Y[0] + 1.5, POST_Y[1] - 1.5, z0 + 8.0, CAP_Z[0] + 1.0)   # hollow: the cables
     p = p - box(POST_X[0] - 1.0, POST_X[0] + 2.0, POST_Y[0] + 1.5, POST_Y[1] - 1.5, z0 + 8.0, z0 + 20.0)       # their window at the foot
+    # rev. 0.16: the cap: the arm's pin and dowel; the wires leave the post through a window under it, with slack
+    cap = box(ARM_DOWEL[0] - 3.0, POST_X[1], POST_Y[0], POST_Y[1], *CAP_Z)
+    cap = cap - zcyl(*PIVOT, CAP_Z[0] - 1, CAP_Z[1] + 1, 1.98, 16) - zcyl(*ARM_DOWEL, CAP_Z[0] - 1, CAP_Z[1] + 1, 1.48, 12)
+    p = p - box(POST_X[0] - 1.0, POST_X[0] + 2.0, POST_Y[0] + 1.5, POST_Y[1] - 1.5, CAP_Z[0] - 12.0, CAP_Z[0] - 2.0)
     foot = box(POST_X[0] - 8.0, POST_X[1] + 8.0, POST_Y[0] - 6.0, POST_Y[1] + 6.0, z0, z0 + 4.0)
-    return p + foot
+    return p + cap + foot
 
 
 def travels(st):
@@ -174,6 +200,8 @@ def reader_parts(st, Part, COL):
     th = st.th(); dx = -st.slide(); lz = st.lift()
     TS = lambda m: rotz(m, th, 0, P.AXIS_Y).translate((dx, 0, lz))
     TU = lambda m: m.translate((dx, 0, 0))
+    sw = getattr(st, 'head_swing', 0.0)
+    TH = (lambda m: TU(swing_tf(m, sw))) if sw else TU          # rev. 0.16: the head swung out for a change of the ring
     for m in range(P.NPOS):
         parts.append(Part(f'code comb {m}', 'shuttle', 'print', TS(_cached(f'comb{m}', lambda m=m: comb_home(m))), (200, 120, 160),
                           f'code_comb_{m:02d}', 'PETG', note='кодовая гребёнка позиции: 8 клеток по четыре зубца W, B, C, H; печатается на ребре',
@@ -181,16 +209,23 @@ def reader_parts(st, Part, COL):
         for k in PIN_ROWS:
             parts.append(Part(f'comb pin {m} {k}', 'shuttle', 'buy', TS(_cached(f'cpin{m}{k}', lambda m=m, k=k: pin_home(m, k))), COL['steel'],
                               'pin2x5', 'сталь', 'штифт 2×5 мм (гребёнка на кольце)', mov='shuttle'))
-    parts.append(Part('reading head', 'reader', 'print', TU(_cached('head', head_mesh)), (120, 140, 190), 'read_head', 'PETG',
+    parts.append(Part('reading head', 'reader', 'print', TH(_cached('head', head_mesh)), (120, 140, 190), 'read_head', 'PETG',
                       note='головка чтения: четыре паза щупов, пружины, тяга отвода', mov='uframe'))
     t = travels(st)
     for ch in CH:
-        parts.append(Part(f'feeler {ch}', 'reader', 'buy', TU(feeler_mesh(ch, t[ch])), COL['steel'], 'feeler_strip', 'сталь',
+        parts.append(Part(f'feeler {ch}', 'reader', 'buy', TH(feeler_mesh(ch, t[ch])), COL['steel'], 'feeler_strip', 'сталь',
                           'щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)', mov=f'feel{ch}'))
-    parts.append(Part('reading retract bar', 'reader', 'buy', TU(retract_bar_mesh(P.READ_TRAVEL if max(t.values()) > 0 else 0.0)), COL['steel'], 'strip_retract', 'сталь',
+    parts.append(Part('reading retract bar', 'reader', 'buy', TH(retract_bar_mesh(P.READ_TRAVEL if max(t.values()) > 0 else 0.0)), COL['steel'], 'strip_retract', 'сталь',
                       'тяга отвода щупов (полоса 1,5 мм)', mov='feelbar'))
-    parts.append(Part('reading stem and arm', 'reader', 'print', TU(_cached('stem', stem_mesh)), (120, 140, 190), 'read_stem', 'PETG',
-                      note='стойка головки внутри кольца и кронштейн над челноком; внутри — четыре троса', mov='uframe'))
+    parts.append(Part('reading stem and arm', 'reader', 'print', TH(_cached('stem', stem_mesh)), (120, 140, 190), 'read_stem', 'PETG',
+                      note='стойка головки внутри кольца и кронштейн над челноком на оси стойки: поднять на 15 мм и повернуть — головка выходит из кольца (ред. 0.16); внутри — четыре троса', mov='uframe'))
+    parts.append(Part('reading arm pin', 'reader', 'buy', TU(zcyl(*PIVOT, CAP_Z[0], ARM_Z[1] + 5.0 + 15.0 * 0, 2.0, 16)), COL['steel'], 'pin4x30_M4', 'сталь',
+                      'ось кронштейна головки Ø4, запрессована в крышку стойки; сверху резьба М4 (ред. 0.16)', mov='uframe'))
+    parts.append(Part('reading arm dowel', 'reader', 'buy', TU(zcyl(*ARM_DOWEL, CAP_Z[0], ARM_Z[0] + 3.5, 1.5, 12)), COL['steel'], 'pin3x8', 'сталь',
+                      'фиксирующий штифт кронштейна: рабочее положение головки (ред. 0.16)', mov='uframe'))
+    nut = zcyl(*PIVOT, ARM_Z[1], ARM_Z[1] + 4.0, 4.5, 24) - zcyl(*PIVOT, ARM_Z[1] - 1, ARM_Z[1] + 5, 2.0, 16)
+    parts.append(Part('reading arm nut', 'reader', 'buy', TH(nut), COL['steel'], 'nutM4_knurl', 'сталь',
+                      'гайка М4 с накаткой: держит кронштейн на штифте (ред. 0.16)', mov='uframe'))
     parts.append(Part('reading post', 'reader', 'print', TU(_cached('post', post_mesh)), (120, 140, 190), 'read_post', 'PETG',
                       note='стойка на плите узла, справа от точки печати; внутри — оболочки тросов', mov='uframe'))
     return parts

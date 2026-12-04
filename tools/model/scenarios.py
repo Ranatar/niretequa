@@ -134,7 +134,7 @@ def run(verbose=True):
             for lk in (0.0, 1.0):
                 su = P.MARK_REF_U if 'O' in fr else 0.0          # a dead mark retracts the unit to the step of memory 0
                 st = PT.State(pressed={k['n']: 1.0}, frames=fr, tier=tier, lock=lk, slide_u=su)
-                for r in check_moving(st, [f"key{k['n']}", f"kspring{k['n']}", 'bail', 'sel', 'bit', 'tier', 'follow', 'lock', 'spring', 'nsel', 'orod', 'orock', 'barpad',
+                for r in check_moving(st, [f"key{k['n']}", f"kspring{k['n']}", 'bail', 'sel', 'bit', 'tier', 'follow', 'lock', 'spring', 'nsel', 'orod', 'orock',
                                            'obc', 'stop', 'uframe']):
                     out.append((f"key {k['id']} tier {tier} lock {lk}",) + r)
     report['keys'] = out
@@ -161,14 +161,14 @@ def run(verbose=True):
                                        'feel', 'slide', 'readrocker', 'followB', 'followC', 'followW']):
                 out.append((f'cycle {a} target {pos_t}/{row_t}',) + r)
     report['cycle'] = out
-    # rev. 0.11: idle cycles: a dead mark (the unit retracted, the read lock in) and a space (since 0.11 its own pushers: the
+    # rev. 0.11: idle cycles: a dead mark (the unit retracted; rev. 0.16: it reads its zero tabs) and a space (since 0.11 its own pushers: the
     # shuttle stays at position 5 and drops to row 1 (bits r1 + r4, rev. 0.11); both locks in, the hammer held, the lip on its tail)
     out = []
     MOVI = ['cycle', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'detent', 'hammer', 'ribbon', 'wtree', 'bit', 'cock', 'lock',
             'feel', 'slide', 'readrocker', 'readlock', 'hammerlock', 'uframe', 'followB', 'followC', 'followW']
     for a in range(0, 360, 10):
-        for lab, pos_t, row_t, kw in (('mark a', 6, 0, dict(lock_read=1.0, slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0})),
-                                      ('mark y', 10, 0, dict(lock_read=1.0, slide_u=float(P.MARK_REF_U + 9), frames={'O': 16.0, 'N': 16.0})),
+        for lab, pos_t, row_t, kw in (('mark a', 6, 0, dict(slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0})),
+                                      ('mark y', 10, 0, dict(slide_u=float(P.MARK_REF_U + 9), frames={'O': 16.0, 'N': 16.0})),
                                       ('space', 5, 0, dict(lock_read=1.0, lock_hammer=1.0, frames={'W': 2.0, 'R': 16.0}))):
             st = cycle_state(float(a), pos_t, row_t, **kw)
             for r in check_moving(st, MOVI):
@@ -190,11 +190,11 @@ def run(verbose=True):
                     out.append((f'read {m}/{r_ + 1} at {f}',) + r)
     report['read'] = out
     # rev. 0.15: the height of the tehta -- sector H at every value with an above mark struck (the sheet let down), a mark
-    # below (the finger on the zero stop), the bar key (slide T to its screw), the reading of H, the reset, and the
+    # below (the finger on the zero stop), the bar's cycle reading k_bar (rev. 0.16), the reading of H, the reset, and the
     # rocker on the roller with the sheet down along the whole line
     out = []
     import heightblock as HB
-    MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rocker', 'rockS', 'barpad', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
+    MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rocker', 'rockS', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
             'spring', 'follow']
     k310 = next(k for k in PT.key_list() if k['id'] == 'k310')
     for kh in (0, 2, 4, 6, 8, 10):
@@ -209,12 +209,15 @@ def run(verbose=True):
         st = PT.State(slide_u=(P.MARK_REF_U + 9) * f, frames={'O': 16.0 * f, 'N': 16.0 * f}, mem={'H': 10.0, 'C': 9.0})
         for r in check_moving(st, MOVH):
             out.append((f'below with H=10 at {f}',) + r)
+        # rev. 0.16: the bar's own cycle: the key down (frame O, the carrier pulled), feeler H reads k_bar from the bar's
+        # cell and the sector turns under the finger, which follows it step by step
+        import data as D_, typeblocks as TB_
+        TB_.heights()
         for tier in (0, 1):
-            fr = key_frames(k310, tier)
-            fr = {kk: v * f for kk, v in fr.items()}
-            st = PT.State(pressed={k310['n']: f}, frames=fr, tier=tier, slide_u=P.MARK_REF_U * f, mem={'H': 0.0})
+            fr = dict(key_frames(k310, tier), H=float(D_.K_BAR) * f)
+            st = PT.State(pressed={k310['n']: 1.0}, frames=fr, tier=tier, slide_u=P.MARK_REF_U, mem={'H': 0.0})
             for r in check_moving(st, MOVH + [f"key{k310['n']}"]):
-                out.append((f'bar key tier {tier} at {f}',) + r)
+                out.append((f'bar read tier {tier} at {f}',) + r)
     st = PT.State(mem={'H': 10.0, 'reset': 1.0})
     for r in check_moving(st, MOVH):
         out.append(('reset',) + r)

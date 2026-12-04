@@ -61,6 +61,9 @@ gen/read_num.tex: gen/model/model.json gen/motor.json tools/model/readtab.py too
 	$(PY) tools/model/readtab.py gen
 gen/model/renders/read_head.png: gen/model/model.json tools/model/readrender.py
 	$(PY) tools/model/readrender.py gen/model
+# rev. 0.16: the change of the font ring, swept against the model
+gen/ringswap_num.tex: gen/model/model.json tools/model/ringswap.py
+	$(PY) tools/model/ringswap.py gen/model
 
 # rev. 0.13: physics checks (docs/physics_checks_spec.md): stage 1 -- joints, bodies, statics; stage 2 -- dynamics by node
 PHYS=tools/physics
@@ -103,9 +106,12 @@ gen/physics/stage2b_variants.json: gen/physics/stage2b.json $(PHYS)/stage2b_vari
 gen/physics/stage2b_package.json: gen/physics/stage2b.json $(PHYS)/stage2b_package.py
 	$(PY) $(PHYS)/stage2b_package.py
 # the variants and the proposed set were the record of the decision (taken in rev. 0.14, stage 2b): built on demand only
-physics: gen/tab_stage1.tex gen/tab_stage2.tex gen/tab_stage2b.tex
+# rev. 0.16: the nasal bar reads k_bar in its own cycle -- does the sheet go down by the blow?
+gen/bar_timing.tex: gen/physics/mass.json data/springs.json $(PHYS)/bar_timing.py tools/model/heightblock.py
+	$(PY) $(PHYS)/bar_timing.py
+physics: gen/tab_stage1.tex gen/tab_stage2.tex gen/tab_stage2b.tex gen/bar_timing.tex
 
-TEX_IN=gen/tab_stage1.tex gen/tab_stage2.tex gen/tab_stage2b.tex gen/tab_fonts.tex gen/freq_num.tex gen/stats.json gen/fdmsim_thick.json gen/fdm_panel.png gen/fdm_panel2.png gen/tab_stamps.tex gen/tab_model_buy.tex gen/read_num.tex gen/model/renders/read_head.png
+TEX_IN=gen/tab_stage1.tex gen/tab_stage2.tex gen/tab_stage2b.tex gen/bar_timing.tex gen/ringswap_num.tex gen/tab_fonts.tex gen/freq_num.tex gen/stats.json gen/fdmsim_thick.json gen/fdm_panel.png gen/fdm_panel2.png gen/tab_stamps.tex gen/tab_model_buy.tex gen/read_num.tex gen/model/renders/read_head.png
 main.pdf: main.tex preamble.tex $(TEX_IN)
 	xelatex -interaction=nonstopmode main.tex >/dev/null; xelatex -interaction=nonstopmode main.tex | grep -E "^!|Output written" || true
 

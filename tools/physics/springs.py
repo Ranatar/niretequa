@@ -87,8 +87,9 @@ def build():
     out.append(sp('sector return spring H', 'H sleeve', 'H axle', 'torsion', preload=0.15, source='heightblock.py: «пружина к нулю 0,15 Н·мм»',
                   status='described', note='меньше нагрузки щупа H (0,3 Н) на ролике 16 мм'))
     out.append(sp('H carrier spring', 'H carrier', 'H bracket', 'extension', preload=0.5, source='heightblock.py: возврат каретки сдвига', status='described'))
-    out.append(sp('bar pad spring', 'bar pad', 'base plate', 'compression', preload=0.2,
-                  source='heightblock.py: возврат планки черты на направляющей', status='described'))
+    out.append(sp('shift drive spring', 'H carrier', 'H cable end O', 'extension', preload=2.5, travel=11.0,
+                  source='bar_timing.py: трос O тянет каретку сдвига через неё; 2,5 Н + 0,05 Н/мм (ред. 0.16)', status='calculated',
+                  note='с 0.16 черта читает k_bar в своём цикле: лист должен опуститься между 118° и 158°'))
     out.append(sp('shift rocker spring', 'shift rocker', 'shift cable end', 'compression', preload=0.3, source='heightblock.py: возврат качалки', status='described'))
     # rev. 0.16: the friction clamp is gone: a leaf on the rocker holds the detent wheel on the roller's shaft
     out.append(sp('shift detent spring', 'shift detent spring', 'shift detent wheel', 'leaf', preload=1.5,

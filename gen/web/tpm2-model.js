@@ -600,11 +600,13 @@ async function loadModel() {
     if (isAdv(it)) return { parts: [[it.glyph, 0]] };
     return { parts: [[it.glyph, -it.ax]], carrier: true };
   }
-  function legendBox(L) {
+  function legendBox(L, f) {
+    const BB = f ? FONTS[f].bbox : D.bbox;
     let x0 = 1e9,
       x1 = -1e9;
     for (const [g, dx] of L.parts) {
-      const b = D.bbox[g];
+      const b = BB[g];
+      if (!b) continue;
       x0 = Math.min(x0, b[0] + dx);
       x1 = Math.max(x1, b[2] + dx);
     }
@@ -616,22 +618,26 @@ async function loadModel() {
   }
   const Y0 = -340,
     Y1 = 760; // fixed vertical frame: every legend at the same scale
-  function legendSvg(it, cls) {
+  // rev. 0.16: f — the font set to draw the legend in (the on-screen keyboard follows the shuttle's set)
+  function legendSvg(it, cls, f) {
+    if (it && (it.missing || !it.glyph)) return `<svg class="${cls || ''} absent" viewBox="-250 ${-Y1} 500 ${Y1 - Y0}" aria-hidden="true"></svg>`;
     const L = legend(it);
     if (!L) return '';
-    const [x0, x1] = legendBox(L),
-      w = Math.max(x1 - x0, 500),
+    const PP = f ? FONTS[f].paths : D.paths;
+    let [x0, x1] = legendBox(L, f);
+    if (x0 > x1) [x0, x1] = [-250, 250];
+    const w = Math.max(x1 - x0, 500),
       cx = (x0 + x1) / 2;
     let body = L.carrier ? `<circle class="carrier" cx="0" cy="${-200}" r="165"/>` : '';
     for (const [g, dx] of L.parts)
-      body += `<path fill="currentColor" transform="translate(${dx},0) scale(1,-1)" d="${D.paths[g]}"/>`;
+      if (PP[g]) body += `<path fill="currentColor" transform="translate(${dx},0) scale(1,-1)" d="${PP[g]}"/>`;
     return `<svg class="${cls || ''}" viewBox="${cx - w / 2} ${-Y1} ${w} ${Y1 - Y0}" aria-hidden="true">${body}</svg>`;
   }
   const pathCache = {};
   const path2d = (g) => pathCache[g] || (pathCache[g] = new Path2D(D.paths[g]));
   // rev. 0.11: font sets of the shuttle (tools/model/fontset.py). Alcarin's set is in the model; another set swaps
-  // the 11 type blocks and the 11 code combs and brings its own codes, cell layout and outlines. The keyboard and the
-  // key caps stay Alcarin's (they are the machine's, not the font's).
+  // the 11 type blocks and the 11 code combs and brings its own codes, cell layout and outlines. The model's key caps
+  // stay Alcarin's (they are the machine's, not the font's); the on-screen keyboard follows the set (rev. 0.16).
   const FONTS = { alcarin: { name: 'Alcarin Tengwar', paths: D.paths, bbox: D.bbox, layout: C.LAYOUT, keys: null, geo: {}, kbar: C.HB.KBAR } };
   let curFont = 'alcarin';
   const fontPaths = (f) => (FONTS[f || 'alcarin'] || FONTS.alcarin).paths;
@@ -742,7 +748,7 @@ async function loadModel() {
     f: {},
     frames: { R: 0, W: 0, B: 0, C: 0, O: 0, N: 0, Wr: 0, H: 0, T: 0 },
     feel: { W: 0, B: 0, C: 0, H: 0 }, // rev. 0.10: feeler travels (mm from rest); rev. 0.15: and H
-    lockRead: 0, // rev. 0.11: read lock pin in (dead marks, spaces)
+    lockRead: 0, // rev. 0.11: read lock pin in (spaces; since 0.16 dead marks read their zero tabs)
     lockHammer: 0, // rev. 0.11: hammer lock pin in (spaces: the idle cycle)
     uIn: false, // rev. 0.11: U's finger in the teeth (the release)
     carRelease: 0, // rev. 0.11: carriage release key pressed (0..1)
@@ -909,17 +915,17 @@ async function loadModel() {
     }
     return null;
   }
-  // rev. 0.15: the height of the tehta (mirror of heightblock.py): sector H takes the larger of slide H (feeler H),
-  // slide T (the bar key, up to k_bar) and what its pawl holds; frame O pulls the carrier through a spring until the
-  // finger meets the step of the held value (or, with N, the zero stop); the rocker lets the sheet down by k HU
+  // rev. 0.15: the height of the tehta (mirror of heightblock.py): sector H takes the larger of slide H (feeler H: h
+  // of a letter, k_bar of a nasal bar -- rev. 0.16, read from the bar's cell) and what its pawl holds; frame O pulls the
+  // carrier through a spring until the finger meets the step of the held value (or, with N, the zero stop); the rocker
+  // lets the sheet down by k HU
   const kbarNow = () => FONTS[curFont].kbar;
-  const hSlideT = () => Math.min(st.frames.T || 0, C.HB.DS * kbarNow());
   function hHeld() {
-    return Math.max(st.mem.h || 0, Math.round(Math.max(st.frames.H || 0, hSlideT()) / C.HB.DS));
+    return Math.max(st.mem.h || 0, Math.floor((st.frames.H || 0) / C.HB.DS + 1e-6));
   }
   function hSector() {
     const F = C.FOLLOW,
-      s = Math.min(Math.max(st.frames.H || 0, hSlideT(), (st.mem.h || 0) * C.HB.DS), C.HB.DS * C.HB.HMAX);
+      s = Math.min(Math.max(st.frames.H || 0, (st.mem.h || 0) * C.HB.DS), C.HB.DS * C.HB.HMAX);
     return (Math.asin(Math.min(1, (F.H0 + s) / F.R)) * 180) / Math.PI - F.TH0;
   }
   function hGate() {
@@ -1153,7 +1159,7 @@ async function loadModel() {
       }
       case 'stops': return stopsM(m);
       case 'hsect': return rX(hSector() * deg, m.p[0], m.p[1]);
-      case 'hslide': return T(0, 0, -(m.s === 'H' ? st.frames.H || 0 : hSlideT()));
+      case 'hslide': return T(0, 0, -(st.frames.H || 0));
       case 'hpawl': return rX((st.hReset || 0) * C.HB.PAWL_UP * deg, m.p[0], m.p[1]);
       case 'hcar': return T(0, -hCarrier(), 0);
       case 'hfin': return T(-hGate(), -hCarrier(), 0);
@@ -1182,12 +1188,6 @@ async function loadModel() {
       }
       case 'paper':
         return T(st.car - C.CAR0, 0, -sheetShift());
-      case 'barpad':
-        return T(0, 0, -(st.frames.T || 0));
-      case 'barpadS': {      // the pad's return spring, compressed from the base plate up
-        const k = (m.z1 - (st.frames.T || 0)) / m.z1;
-        return new M().set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, 0, 0, 0, 0, 1);
-      }
       case 'esc2': return esc2M(m);
       case 'kspring': {      // rev. 0.14b: a key's return spring between its bar and the lever's underside
         const a = Math.atan2(C.KEY_TRAVEL * keyF(m.n), m.L), zt = m.zc + m.dy * Math.sin(a) + m.dz * Math.cos(a);
@@ -1368,7 +1368,6 @@ async function loadModel() {
     if (isAdv(it)) return { R: C.TP }; // rev. 0.10: W, B and C are read from the shuttle in the cycle
     const o = { O: C.TP };
     if (it.below) o.N = C.TP;
-    if (it.bar) o.T = C.HB.DS * kbarNow() + C.HB.TOVER; // rev. 0.15: the bar key's grub on the bar pad (slide T to k_bar)
     return o;
   }
   async function carriageTo(x, ms) {
@@ -1527,7 +1526,6 @@ async function loadModel() {
         st.frames[b] = target[b] !== undefined ? Math.max(0, C.TP * f - (C.TP - target[b])) : 0;
       for (const b in bits) st.bits[b] = bits[b] * f;
       st.slide = ret * f;
-      if (!isAdv(it)) st.lockRead = f; // rev. 0.11: a dead mark does not read
     });
     // 2. one revolution of the cycle shaft, paid for by the spring
     const rowT = code + 4 * tier;
@@ -1543,17 +1541,22 @@ async function loadModel() {
       st.cock = camLift('cock', st.phi);
       st.lock = lockAt(st.phi);
       st.uIn = isAdv(it) && st.phi >= 300 && st.phi <= 350;
-      if (isAdv(it)) {
-        // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg
-        const fr = 1 - camLift('read', st.phi),
-          v = { W: it.w - C.WOFF, B: it.b, C: it.c, H: it.h || 0 };
+      {
+        // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg. rev. 0.16: a
+        // dead mark reads too -- its W, B and C tabs are at zero (the memory keeps what it holds), its H tab at k_bar
+        // for a nasal bar, else at zero
+        const adv = isAdv(it),
+          fr = 1 - camLift('read', st.phi),
+          v = adv ? { W: it.w - C.WOFF, B: it.b, C: it.c, H: it.h || 0 } : { W: 0, B: 0, C: 0, H: it.bar ? kbarNow() : 0 };
         for (const ch of C.READ.CH) st.feel[ch] = Math.min(fr * C.READ.TRAVEL, C.READ.C0 + C.READ.K * v[ch]);
         st.frames.B = Math.max(0, st.feel.B - C.READ.C0);
         st.frames.C = Math.max(0, st.feel.C - C.READ.C0);
         st.frames.H = Math.max(0, st.feel.H - C.READ.C0);
-        st.frames.Wr =
-          st.phi >= C.CYCLE.read[0] && st.phi <= C.CYCLE.wlatch ? C.READ.K * v.W : Math.max(0, st.feel.W - C.READ.C0);
-        if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
+        if (adv) {
+          st.frames.Wr =
+            st.phi >= C.CYCLE.read[0] && st.phi <= C.CYCLE.wlatch ? C.READ.K * v.W : Math.max(0, st.feel.W - C.READ.C0);
+          if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
+        } else if (st.frames.H >= C.HB.DS * v.H - 1e-6 && v.H > 0) st.mem.h = Math.max(st.mem.h || 0, v.H); // the ratchet keeps k_bar
       }
       if (!printed && st.phi >= C.CYCLE.strike) {
         printed = true;
@@ -1583,7 +1586,6 @@ async function loadModel() {
       for (const b of Object.keys(st.frames)) st.frames[b] = fr0[b] * f;
       for (const b in bits) st.bits[b] = bits[b] * f;
       st.slide = ret * f;
-      if (!isAdv(it)) st.lockRead = f;
     });
     for (const b of Object.keys(st.frames)) st.frames[b] = 0;
     st.lockRead = 0;
@@ -1674,11 +1676,6 @@ async function loadModel() {
     for (let c = 0; c < 11; c++) {
       const k = D.keys.find((x) => x.kind === 'char' && x.r === r && x.c === c);
       const b = document.createElement('button');
-      b.className = 'key' + (k.lo && !isAdv(k.lo) ? ' dead' : '');
-      const lat = D.legends[r][c];
-      b.innerHTML = legendSvg(k.lo) + (k.up ? legendSvg(k.up, 'up') : '') + `<span class="lat">${lat}</span>`;
-      b.setAttribute('aria-label', keyLabel(k));
-      b.title = keyLabel(k);
       b.addEventListener('click', () => act(k.n));
       keyEls[k.n] = b;
       row.appendChild(b);
@@ -1688,8 +1685,25 @@ async function loadModel() {
   function keyLabel(k) {
     if (k.kind !== 'char') return k.label;
     const lat = D.legends[k.r][k.c].toUpperCase();
-    return `${lat}: ${k.lo ? k.lo.label : 'резерв'}${k.up ? '; с регистром — ' + k.up.label : ''}`;
+    const lo = keyItem(k, 0),
+      up = keyItem(k, 1); // the sign's name from Alcarin's layout, its presence from the current set
+    const nm = (it, f) => it.label + (f && (f.missing || !f.glyph) ? ' (в этом шрифте нет)' : '');
+    return `${lat}: ${k.lo ? nm(k.lo, lo) : 'резерв'}${k.up ? '; с регистром — ' + nm(k.up, up) : ''}`;
   }
+  // rev. 0.16: the on-screen keyboard is drawn in the shuttle's current font set (the model's caps stay as engraved)
+  function drawKbd() {
+    for (const k of D.keys) {
+      const b = keyEls[k.n];
+      if (!b || k.kind !== 'char') continue;
+      const lo = keyItem(k, 0),
+        up = keyItem(k, 1);
+      b.className = 'key' + (lo && !isAdv(lo) ? ' dead' : '') + (b.classList.contains('hit') ? ' hit' : '');
+      b.innerHTML = legendSvg(lo, '', curFont) + (up ? legendSvg(up, 'up', curFont) : '') + `<span class="lat">${D.legends[k.r][k.c]}</span>`;
+      b.setAttribute('aria-label', keyLabel(k));
+      b.title = keyLabel(k);
+    }
+  }
+  drawKbd();
   const svcEl = { '-5': 'k-shift', '-1': 'k-sp4', 44: 'k-sp6', 46: 'k-bk', 47: 'k-back' };
   const hits = new Set();
   function capLook(n) {
@@ -1829,6 +1843,7 @@ async function loadModel() {
       m.geometry = F.geo[n];
     }
     curFont = id;
+    drawKbd();
     fontNote.textContent = fontInfo(id);
     trUpdate(); // the transcription preview and its export follow the set
     dirty = true;
@@ -1979,7 +1994,7 @@ async function loadModel() {
       const fi = fontItemOf(x.k),
         absent = !fi || fi.missing || !fi.glyph;
       d.className = 'tk' + (isAdv(it) ? '' : ' dead') + (absent ? ' bad' : '');
-      d.innerHTML = legendSvg(it, '') + `<span>${(w[1] ? '⇧' : '') + D.legends[k.r][k.c].toUpperCase()}</span>`;
+      d.innerHTML = legendSvg(fi || it, '', curFont) + `<span>${(w[1] ? '⇧' : '') + D.legends[k.r][k.c].toUpperCase()}</span>`;
       d.title =
         (x.src ? x.src + ': ' : '') + (it.label || '') + (x.warn ? ' — ' + x.warn : '') + (absent ? ' — в этом шрифте знака нет' : '');
       if (absent) trRes.warnings.push('в шрифте ' + FONTS[curFont].name + ' нет знака «' + (it.label || x.src || '?') + '»');
@@ -2101,25 +2116,128 @@ async function loadModel() {
   const capList = Object.values(caps);
   let hover = null,
     down = null;
+  // rev. 0.16: besides the keys, the machine's own controls: the return lever, the winding crank, the release key
+  const CTL = {
+    'return lever': 'lever',
+    'return lever grip': 'lever',
+    'winding crank': 'crank',
+    'carriage release key': 'release',
+  };
+  const CTL_TIP = {
+    lever: 'Рычаг возврата: нажмите — валик на строку, каретка к левому полю',
+    crank: 'Ручка завода: тяните по кругу, чтобы завести; щелчок — завести до конца',
+    release: 'Клавиша освобождения каретки: нажмите и тяните в сторону — каретка пойдёт рукой',
+  };
+  const ctlList = meshes.filter((m) => CTL[m.userData.n]);
   function pick(ev) {
     const r = canvas.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const vis = capList.filter((m) => m.visible);
+    const vis = capList.concat(ctlList).filter((m) => m.visible);
     const hitp = ray.intersectObjects(vis, false)[0];
-    return hitp ? hitp.object.userData.m.n : null;
+    if (!hitp) return null;
+    const c = CTL[hitp.object.userData.n];
+    return c ? 'ctl:' + c : hitp.object.userData.m.n;
+  }
+  const ctlMeshes = (c) => ctlList.filter((m) => CTL[m.userData.n] === c);
+  function ctlLook(c, on) {
+    for (const m of ctlMeshes(c)) {
+      if (!m.userData.matOwn) {
+        m.material = m.material.clone();
+        m.userData.matOwn = true;
+      }
+      m.material.emissive.set(on ? 0x3c6a96 : 0x000000);
+      m.material.emissiveIntensity = on ? 0.55 : 0;
+    }
+    dirty = true;
+  }
+  // a point of the model on the screen, px
+  function toScreen(p) {
+    const r = canvas.getBoundingClientRect(),
+      q = p.clone().project(camera);
+    return { x: r.left + ((q.x + 1) / 2) * r.width, y: r.top + ((1 - q.y) / 2) * r.height };
+  }
+  const isIdle = () => !busy && !queue.length;
+  let drag = null; // the crank or the released carriage, dragged by the pointer
+  function dragStart(c, ev) {
+    if (!isIdle()) return null;
+    if (c === 'crank') {
+      const m = ctlMeshes('crank')[0],
+        mm = m.userData.m;
+      m.geometry.computeBoundingBox();
+      const ax = new THREE.Vector3(m.geometry.boundingBox.min.x + 10, mm.p[0], mm.p[1]);
+      const ctr = toScreen(ax),
+        from = camera.position.x > ax.x ? 1 : -1; // looking at the crank from +X: on the screen CCW = +X
+      return { c, ctr, from, a: Math.atan2(-(ev.clientY - ctr.y), ev.clientX - ctr.x), turned: 0 };
+    }
+    if (c === 'release') {
+      st.carRelease = 1; // the key down: the dog leaves the wheel
+      applyState();
+      const p0 = new THREE.Vector3(st.car, 0, C.ZP),
+        s0 = toScreen(p0),
+        s1 = toScreen(p0.clone().add(new THREE.Vector3(10, 0, 0)));
+      const dx = (s1.x - s0.x) / 10,
+        dy = (s1.y - s0.y) / 10; // px per mm of the carriage along X
+      return { c, x: ev.clientX, y: ev.clientY, car0: st.car, dx, dy, n2: dx * dx + dy * dy || 1 };
+    }
+    return null;
+  }
+  function dragMove(ev) {
+    if (drag.c === 'crank') {
+      const a = Math.atan2(-(ev.clientY - drag.ctr.y), ev.clientX - drag.ctr.x);
+      let da = a - drag.a;
+      if (da > Math.PI) da -= 2 * Math.PI;
+      if (da < -Math.PI) da += 2 * Math.PI;
+      drag.a = a;
+      const rot = drag.from * da; // the crank's turn about +X, rad
+      // the crank winds turning -X (its pinion drives the arbor's gear 1:3); the other way its ratchet slips
+      if (rot < 0 && st.reserve < MOTOR.chars) {
+        const arbor = -rot / (2 * Math.PI) / 3;
+        const add = (arbor / MOTOR.turns) * MOTOR.chars;
+        st.wind += arbor;
+        drag.res = Math.min(MOTOR.chars, (drag.res === undefined ? st.reserve : drag.res) + add);
+        st.reserve = Math.floor(drag.res);
+        drag.turned += -rot;
+        st.msg = '';
+        applyState();
+      }
+      return;
+    }
+    if (drag.c === 'release') {
+      const ux = ev.clientX - drag.x,
+        uy = ev.clientY - drag.y;
+      const mm = (ux * drag.dx + uy * drag.dy) / drag.n2;
+      st.car = Math.min(st.margL, Math.max(st.margR, drag.car0 + mm));
+      applyState();
+    }
+  }
+  function dragEnd() {
+    const d = drag;
+    drag = null;
+    controls.enabled = true;
+    if (d.c === 'release')
+      enqueue(async () => {
+        // the dog drops between two teeth: the carriage stands on a whole unit
+        const k = Math.round((C.CAR0 - st.car) / U);
+        await carriageTo(Math.min(st.margL, Math.max(st.margR, C.CAR0 - k * U)), 80);
+        await tween(160, (t) => {
+          st.carRelease = 1 - ease(t);
+        });
+        st.carRelease = 0;
+      });
+    return d;
   }
   function setHover(n, ev) {
     if (n !== hover) {
       const old = hover;
       hover = n;
-      if (old !== null) capLook(old);
-      if (n !== null) capLook(n);
-      canvas.style.cursor = n !== null ? 'pointer' : '';
+      if (old !== null) typeof old === 'string' ? ctlLook(old.slice(4), false) : capLook(old);
+      if (n !== null) typeof n === 'string' ? ctlLook(n.slice(4), true) : capLook(n);
+      canvas.style.cursor = n !== null ? (n === 'ctl:crank' ? 'grab' : n === 'ctl:release' ? 'ew-resize' : 'pointer') : '';
     }
     if (n !== null && ev) {
       const r = canvas.parentElement.getBoundingClientRect();
-      tip.textContent = keyLabel(keyByN[n]);
+      tip.textContent = typeof n === 'string' ? CTL_TIP[n.slice(4)] : keyLabel(keyByN[n]);
       tip.style.display = 'block';
       tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - tip.offsetWidth - 8) + 'px';
       tip.style.top = ev.clientY - r.top + 16 + 'px';
@@ -2127,22 +2245,42 @@ async function loadModel() {
   }
   canvas.addEventListener('pointerdown', (ev) => {
     down = { x: ev.clientX, y: ev.clientY, n: ev.button === 0 ? pick(ev) : null };
+    if (down.n === 'ctl:crank' || down.n === 'ctl:release') {
+      drag = dragStart(down.n.slice(4), ev);
+      if (drag) {
+        controls.enabled = false; // the view stays put while the crank or the carriage is dragged
+        setHover(null);
+      }
+    }
     try {
       canvas.setPointerCapture(ev.pointerId);
     } catch (e) {} // the release is seen even off the canvas
   });
   canvas.addEventListener('pointercancel', () => {
     down = null;
+    if (drag) dragEnd();
   });
   canvas.addEventListener('pointermove', (ev) => {
+    if (drag) return dragMove(ev);
     if (ev.pointerType === 'mouse' && !ev.buttons) setHover(pick(ev), ev);
     else if (ev.buttons) setHover(null);
   });
   canvas.addEventListener('pointerleave', () => setHover(null));
   canvas.addEventListener('pointerup', (ev) => {
-    if (down && down.n !== null && Math.hypot(ev.clientX - down.x, ev.clientY - down.y) < 6) {
+    const moved = down ? Math.hypot(ev.clientX - down.x, ev.clientY - down.y) : 99;
+    if (drag) {
+      const d = dragEnd();
+      if (d.c === 'crank' && moved < 6 && d.turned < 0.2) enqueue(wind); // a click on the crank: wind it up
+      down = null;
+      return;
+    }
+    if (down && down.n !== null && moved < 6) {
       const n = pick(ev);
-      if (n === down.n) act(n);
+      if (n === down.n) {
+        if (n === 'ctl:lever') enqueue(newLine);
+        else if (n === 'ctl:crank') enqueue(wind);
+        else if (typeof n === 'number') act(n);
+      }
     }
     down = null;
   });

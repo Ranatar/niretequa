@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.10)  4 DEC 2026 00:24
+This is XeTeX, Version 3.141592653-2.6-0.999995 (TeX Live 2023/Debian) (preloaded format=xelatex 2026.11.10)  4 DEC 2026 15:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -994,7 +994,8 @@ Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
 \tgem=\skip72
 
 (./gen/model_num.tex) (./gen/read_num.tex) (./gen/height_num.tex)
-(./gen/freq_num.tex) (./gen/fonts_num.tex)) (./main.aux)
+(./gen/bar_timing.tex) (./gen/ringswap_num.tex) (./gen/freq_num.tex)
+(./gen/fonts_num.tex)) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 2.
@@ -1162,7 +1163,7 @@ anguage=dflt;mapping=tex-text;"
  (./gen/fig_trace_q.tex) [1
 
 ]
-Overfull \vbox (285.3369pt too high) has occurred while \output is active []
+Overfull \vbox (369.3369pt too high) has occurred while \output is active []
 
 
 [2] [3]
@@ -1277,7 +1278,7 @@ File: gen/fonts/annatar/axes.png Graphic file (type bmp)
  [24]
 File: gen/fonts/telcontar/axes.png Graphic file (type bmp)
 <gen/fonts/telcontar/axes.png>
- [25] [26] [27] (./gen/tab_height.tex) [28]
+ [25] [26] [27] [28] (./gen/tab_height.tex)
 File: gen/model/renders/height_compare.png Graphic file (type bmp)
 <gen/model/renders/height_compare.png>
 File: gen/model/renders/hblock.png Graphic file (type bmp)
@@ -1328,22 +1329,25 @@ LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/m/n' will be
 ) [47
 
 ] (./gen/tab_mc_fdm_var.tex)
-Underfull \hbox (badness 1062) in paragraph at lines 1128--1129
+Underfull \hbox (badness 1062) in paragraph at lines 1130--1131
  []\TU/PT_Serif-Web-Regular.ttf(1)/b/n/10.95 Вывод.[] \TU/PT_Serif-Web-Regular.
 ttf(1)/m/n/10.95 Как напечатано, машинка держится на грани ориентира: 95-й проц
 ентиль —
  []
 
 [48] (./gen/fig_test.tex) (./gen/tab_test.tex) [49] [50]
+File: gen/model/renders/ring_change.png Graphic file (type bmp)
+<gen/model/renders/ring_change.png>
+ [51]
 File: gen/model/renders/iso_front.png Graphic file (type bmp)
 <gen/model/renders/iso_front.png>
- [51]
+ [52]
 File: gen/model/renders/section_x0.png Graphic file (type bmp)
 <gen/model/renders/section_x0.png>
- [52] [53]
-(./gen/tab_model_checks.tex) (./gen/tab_model_checks.tex)
-(./gen/tab_model_checks.tex) [54]
-Overfull \hbox (0.54727pt too wide) in alignment at lines 1309--1313
+ [53]
+[54] (./gen/tab_model_checks.tex) (./gen/tab_model_checks.tex)
+(./gen/tab_model_checks.tex) [55]
+Overfull \hbox (0.54727pt too wide) in alignment at lines 1326--1330
  [] [] [] [] [] 
  []
 
@@ -1353,38 +1357,38 @@ LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/m/n' will be
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/m/n' will be
 (Font)              scaled to size 8.27998pt on input line 2.
 )
-Overfull \hbox (0.54727pt too wide) in alignment at lines 1313--1316
+Overfull \hbox (0.54727pt too wide) in alignment at lines 1330--1333
  [] [] [] [] [] 
  []
 
-[55] [56] [57]
+[56] [57] [58]
 File: gen/model/renders/strike.png Graphic file (type bmp)
 <gen/model/renders/strike.png>
- [58]
-Overfull \hbox (89.34283pt too wide) in alignment at lines 1347--1351
+ [59]
+Overfull \hbox (89.34283pt too wide) in alignment at lines 1364--1368
  [] [] [] [] [] [] [] [] [] 
  []
 
 (./gen/tab_strike.tex)
-Overfull \hbox (89.34283pt too wide) in alignment at lines 1351--1354
+Overfull \hbox (89.34283pt too wide) in alignment at lines 1368--1371
  [] [] [] [] [] [] [] [] [] 
  []
 
-[59]
-Underfull \hbox (badness 1796) in paragraph at lines 1359--1360
+[60]
+Underfull \hbox (badness 1796) in paragraph at lines 1376--1377
 \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 дая деталь, куда она уйдёт под собств
 енным весом, успевают ли узлы за цикл и не
  []
 
 
-Underfull \hbox (badness 1478) in paragraph at lines 1359--1360
+Underfull \hbox (badness 1478) in paragraph at lines 1376--1377
 \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 отскакивают ли. Порядок, допущения и 
 критерии — в \TU/PTMono.ttf(1)/m/n/10.95 docs/physics_checks_spec.md\TU/PT_Seri
 f-Web-Regular.ttf(1)/m/n/10.95 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1359--1360
+Underfull \hbox (badness 10000) in paragraph at lines 1376--1377
 \TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 скрипты — в \TU/PTMono.ttf(1)/m/n/10.
 95 tools/physics/\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 , результаты — в \TU
 /PTMono.ttf(1)/m/n/10.95 gen/physics/\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10.95 
@@ -1392,39 +1396,39 @@ Underfull \hbox (badness 10000) in paragraph at lines 1359--1360
  []
 
 
-Underfull \hbox (badness 2460) in paragraph at lines 1359--1360
+Underfull \hbox (badness 2460) in paragraph at lines 1376--1377
 \TU/PTMono.ttf(1)/m/n/10.95 docs/physics_checks_log.md\TU/PT_Serif-Web-Regular.
 ttf(1)/m/n/10.95 . В 0.13 проверки только искали; найденное исправлено
  []
 
-[60] (./gen/tab_stage1.tex) (./gen/tab_stage1.tex) (./gen/tab_stage1.tex)
-[61] [62] (./gen/tab_stage2.tex) (./gen/tab_stage2.tex) (./gen/tab_stage2.tex)
-[63] [64]
+[61] (./gen/tab_stage1.tex) (./gen/tab_stage1.tex) (./gen/tab_stage1.tex)
+[62] [63] (./gen/tab_stage2.tex) (./gen/tab_stage2.tex) (./gen/tab_stage2.tex)
+[64] [65] [66]
 File: gen/physics/stage2b_omega.png Graphic file (type bmp)
 <gen/physics/stage2b_omega.png>
-
+ (./gen/tab_stage2b.tex
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-(./gen/tab_stage2b.tex) [65] [66]
+) [67]
 
 LaTeX Font Warning: Font shape `TU/PTMono.ttf(0)/b/n' undefined
-(Font)              using `TU/PTMono.ttf(0)/m/n' instead on input line 1432.
+(Font)              using `TU/PTMono.ttf(0)/m/n' instead on input line 1449.
 
 
 LaTeX Font Warning: Font shape `TU/PTMono.ttf(1)/b/n' undefined
-(Font)              using `TU/PTMono.ttf(1)/m/n' instead on input line 1432.
+(Font)              using `TU/PTMono.ttf(1)/m/n' instead on input line 1449.
 
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(0)/b/n' will be
-(Font)              scaled to size 10.07397pt on input line 1432.
+(Font)              scaled to size 10.07397pt on input line 1449.
 LaTeX Font Info:    Font shape `TU/PTMono.ttf(1)/b/n' will be
-(Font)              scaled to size 10.07397pt on input line 1432.
-(./gen/tab_stage2b_var.tex)
-Overfull \hbox (34.55214pt too wide) in paragraph at lines 1435--1442
+(Font)              scaled to size 10.07397pt on input line 1449.
+[68] (./gen/tab_stage2b_var.tex)
+Overfull \hbox (34.55214pt too wide) in paragraph at lines 1452--1459
  [] 
  []
 
-[67] [68] [69]
+[69] [70] [71]
 File: gen/model/renders/code_under.png Graphic file (type bmp)
 <gen/model/renders/code_under.png>
  (./gen/tab_model_print.tex) (./gen/tab_model_print.tex)
@@ -1434,96 +1438,96 @@ Underfull \hbox (badness 1762) in paragraph at lines 8--8
 ксатор,
  []
 
-) [70]
-Overfull \hbox (6.43857pt too wide) in alignment at lines 1499--1503
+) [72]
+Overfull \hbox (6.43857pt too wide) in alignment at lines 1518--1522
  [] [] [] 
  []
 
 (./gen/tab_model_buy.tex)
-Overfull \hbox (6.43857pt too wide) in alignment at lines 1503--1506
+Overfull \hbox (6.43857pt too wide) in alignment at lines 1522--1525
  [] [] [] 
  []
 
-[71] [72] [73] (./gen/tab_motor_I.tex) [74] (./gen/fig_cycle.tex) [75]
+[73] [74] [75] (./gen/tab_motor_I.tex) [76] (./gen/fig_cycle.tex) [77]
 (./gen/tab_motor_sim.tex) (./gen/tab_motor_spring.tex)
 (./gen/tab_motor_spring.tex) (./gen/tab_motor_spring.tex
 Underfull \hbox (badness 10000) in paragraph at lines 2--3
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/10 внутренний радиус
  []
 
-) [76]
+) [78]
 File: gen/model/renders/drive.png Graphic file (type bmp)
 <gen/model/renders/drive.png>
- [77]
+ [79] [80]
 File: gen/model/renders/case_iso_front.png Graphic file (type bmp)
 <gen/model/renders/case_iso_front.png>
- [78] [79]
+ [81]
 File: gen/model/renders/case_fascia.png Graphic file (type bmp)
 <gen/model/renders/case_fascia.png>
+ [82]
 File: gen/model/renders/case_device.png Graphic file (type bmp)
 <gen/model/renders/case_device.png>
- [80]
 File: gen/model/renders/case_device_slant.png Graphic file (type bmp)
 <gen/model/renders/case_device_slant.png>
- [81]
+ [83]
 File: gen/model/renders/case_typist.png Graphic file (type bmp)
 <gen/model/renders/case_typist.png>
 File: gen/model/renders/case_iso_back.png Graphic file (type bmp)
 <gen/model/renders/case_iso_back.png>
- [82] [83] [84]
+ [84] [85] [86]
 Overfull \vbox (173.20232pt too high) has occurred while \output is active []
 
 
-[85] (./gen/tab_stamps.tex) (./gen/tab_stamps.tex) (./gen/tab_stamps.tex)
+[87] (./gen/tab_stamps.tex) (./gen/tab_stamps.tex) (./gen/tab_stamps.tex)
 File: stl/tpm2_em13_nozzle04_sample.png Graphic file (type bmp)
 <stl/tpm2_em13_nozzle04_sample.png>
 
-[86] [87]
+[88] [89]
 File: gen/model/renders/asm_frame.png Graphic file (type bmp)
 <gen/model/renders/asm_frame.png>
 File: gen/model/renders/asm_keys.png Graphic file (type bmp)
 <gen/model/renders/asm_keys.png>
- [88]
+ [90]
 File: gen/model/renders/asm_levers.png Graphic file (type bmp)
 <gen/model/renders/asm_levers.png>
- [89]
+ [91]
 File: gen/model/renders/asm_plates.png Graphic file (type bmp)
 <gen/model/renders/asm_plates.png>
- [90]
+ [92]
 File: gen/model/renders/asm_bails.png Graphic file (type bmp)
 <gen/model/renders/asm_bails.png>
- [91]
+ [93]
 File: gen/model/renders/asm_sectors.png Graphic file (type bmp)
 <gen/model/renders/asm_sectors.png>
- [92]
+ [94]
 File: gen/model/renders/asm_select.png Graphic file (type bmp)
 <gen/model/renders/asm_select.png>
- [93]
+ [95]
 File: gen/model/renders/asm_uframe.png Graphic file (type bmp)
 <gen/model/renders/asm_uframe.png>
- [94]
+ [96]
 File: gen/model/renders/asm_shuttle.png Graphic file (type bmp)
 <gen/model/renders/asm_shuttle.png>
- [95]
+ [97]
 File: gen/model/renders/asm_carriage.png Graphic file (type bmp)
 <gen/model/renders/asm_carriage.png>
- [96]
+ [98]
 File: gen/model/renders/asm_esc.png Graphic file (type bmp)
 <gen/model/renders/asm_esc.png>
- [97]
+ [99]
 File: gen/model/renders/asm_ribbon.png Graphic file (type bmp)
 <gen/model/renders/asm_ribbon.png>
- [98]
+ [100]
 File: gen/model/renders/asm_drive.png Graphic file (type bmp)
 <gen/model/renders/asm_drive.png>
- [99]
+ [101]
 File: gen/model/renders/asm_hammer.png Graphic file (type bmp)
 <gen/model/renders/asm_hammer.png>
- [100]
+
+[102]
 File: gen/model/renders/asm_case.png Graphic file (type bmp)
 <gen/model/renders/asm_case.png>
-
-[101] [102] (./gen/tab_part_numbers.tex
+ [103] [104] (./gen/tab_part_numbers.tex
 Underfull \hbox (badness 3364) in paragraph at lines 1--1
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
@@ -1534,13 +1538,13 @@ Underfull \hbox (badness 3364) in paragraph at lines 2--2
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 8--8
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+Underfull \hbox (badness 3364) in paragraph at lines 10--10
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 9--9
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+Underfull \hbox (badness 3364) in paragraph at lines 11--11
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
@@ -1554,32 +1558,27 @@ Underfull \hbox (badness 3364) in paragraph at lines 13--13
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 14--14
+Underfull \hbox (badness 3364) in paragraph at lines 71--71
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 15--15
+Underfull \hbox (badness 3364) in paragraph at lines 119--119
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 73--73
+Underfull \hbox (badness 3364) in paragraph at lines 120--120
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 121--121
+Underfull \hbox (badness 3364) in paragraph at lines 137--137
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 122--122
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
- []
-
-
-Underfull \hbox (badness 3364) in paragraph at lines 138--138
+Underfull \hbox (badness 3364) in paragraph at lines 144--144
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
@@ -1589,8 +1588,8 @@ Underfull \hbox (badness 3364) in paragraph at lines 145--145
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 146--146
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+Underfull \hbox (badness 10000) in paragraph at lines 146--146
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
@@ -1619,13 +1618,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 151--151
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 152--152
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+Underfull \hbox (badness 3364) in paragraph at lines 154--154
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 153--153
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+Underfull \hbox (badness 3364) in paragraph at lines 155--155
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
@@ -1634,58 +1633,58 @@ Underfull \hbox (badness 3364) in paragraph at lines 156--156
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 157--157
+Underfull \hbox (badness 3364) in paragraph at lines 230--230
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 158--158
+Underfull \hbox (badness 3364) in paragraph at lines 231--231
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 232--232
+Underfull \hbox (badness 3364) in paragraph at lines 234--234
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 233--233
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
- []
-
-
-Underfull \hbox (badness 3364) in paragraph at lines 236--236
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 251--251
+Underfull \hbox (badness 10000) in paragraph at lines 249--249
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 252--252
+Underfull \hbox (badness 10000) in paragraph at lines 250--250
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 258--258
+Underfull \hbox (badness 3364) in paragraph at lines 256--256
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 260--260
+Underfull \hbox (badness 10000) in paragraph at lines 258--258
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 282--282
+Underfull \hbox (badness 10000) in paragraph at lines 280--280
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 283--283
+Underfull \hbox (badness 10000) in paragraph at lines 281--281
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Высота техты: сектор H, каретка
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 297--297
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+ []
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 298--298
+[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
@@ -1699,32 +1698,32 @@ Underfull \hbox (badness 3364) in paragraph at lines 300--300
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 301--301
+Underfull \hbox (badness 3364) in paragraph at lines 327--327
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 302--302
+Underfull \hbox (badness 3364) in paragraph at lines 328--328
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 329--329
+Underfull \hbox (badness 3364) in paragraph at lines 331--331
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 330--330
+Underfull \hbox (badness 3364) in paragraph at lines 345--345
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 333--333
+Underfull \hbox (badness 3364) in paragraph at lines 351--351
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
 
-Underfull \hbox (badness 3364) in paragraph at lines 347--347
+Underfull \hbox (badness 3364) in paragraph at lines 352--352
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
@@ -1743,23 +1742,22 @@ Underfull \hbox (badness 3364) in paragraph at lines 355--355
 []|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
  []
 
-
-Underfull \hbox (badness 3364) in paragraph at lines 356--356
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+) [105] [106] [107] [108] [109] [110] (./gen/tab_codes.tex) [111] [112]
+Overfull \hbox (5.88661pt too wide) in alignment at lines 1844--1847
+ [] [] [] [] [] [] [] [] [] [] [] [] [] 
  []
 
-
-Underfull \hbox (badness 3364) in paragraph at lines 357--357
-[]|\TU/PT_Serif-Web-Regular.ttf(1)/m/n/9 Печатающий узел: плита, деревья,
+(./gen/tab_combs.tex)
+Overfull \hbox (5.88661pt too wide) in alignment at lines 1847--1850
+ [] [] [] [] [] [] [] [] [] [] [] [] [] 
  []
 
-) [103] [104] [105] [106] [107] [108] (./gen/tab_codes.tex) [109] [110]
-(./gen/tab_combs.tex) [111]
+[113]
 
 Package enumitem Warning: Negative labelwidth. This does not make much
-(enumitem)                sense, on input line 1835.
+(enumitem)                sense, on input line 1854.
 
-[112] [113] [114] (./main.aux)
+[114] [115] [116] (./main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -1772,12 +1770,12 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 7D063903709535687D8CDAEC9F4E5014;16215.
  ) 
 Here is how much of TeX's memory you used:
- 30484 strings out of 476104
- 660956 string characters out of 5795239
- 2062627 words of memory out of 5000000
- 51596 multiletter control sequences out of 15000+600000
- 564209 words of font info for 152 fonts, out of 8000000 for 9000
+ 30526 strings out of 476104
+ 661898 string characters out of 5795239
+ 2060627 words of memory out of 5000000
+ 51629 multiletter control sequences out of 15000+600000
+ 564225 words of font info for 154 fonts, out of 8000000 for 9000
  682 hyphenation exceptions out of 8191
  89i,13n,120p,3322b,1192s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (117 pages).
+Output written on main.pdf (119 pages).

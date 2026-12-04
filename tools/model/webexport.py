@@ -124,11 +124,11 @@ def motion(p):
         if s_ == 'read':
             return dict(t='locklever', s=s_, a='z', p=[L, g['y'] + 1.0 - PT.LOCK_LEVER_R], ang=PT.lock_phi(g['travel']))
         return dict(t='locklever', s=s_, a='y', p=[L, g['z'] - 1.0 - PT.LOCK_LEVER_R], ang=-PT.lock_phi(g['travel']))
-    # rev. 0.15: the H block (heightblock.py), the bar pad, the rocker on the feed roller
+    # rev. 0.15: the H block (heightblock.py), the rocker on the feed roller (rev. 0.16: the bar pad is gone)
     if m == 'followH':
         return dict(t='hsect', p=[HB.Y_H, HB.Z_H])
-    if m in ('hslideH', 'hslideT'):
-        return dict(t='hslide', s=m[-1])
+    if m == 'hslideH':
+        return dict(t='hslide', s='H')
     if m == 'hpawl':
         return dict(t='hpawl', p=list(HB.PAX))
     if m in ('hcar', 'hfin'):
@@ -149,10 +149,6 @@ def motion(p):
     if m == 'rockS':                                # the rocker's spring on the shift wire, between the arm and the cable end
         ry, rz = P.ROLLER[0], P.ROLLER[1]
         return dict(t='rockS', y0=ry + 2.0, y1=ry + 2.0 + HB.L_ROCK * math.sin(math.radians(25.0)) + 1.0, L=HB.L_ROCK)
-    if m == 'barpad':
-        return dict(t='barpad')
-    if m == 'barpadS':
-        return dict(t='barpadS', z1=P.BAIL_Z - 5.0)
     if m.startswith('kspring'):                     # rev. 0.14b: a key's return spring, compressed by its lever
         kn = int(m[7:]); k = keys[kn]
         z0 = PT.KRS_BAR_Z[1]
@@ -359,7 +355,7 @@ C = dict(U=P.U, EM=P.EM, AXIS_Y=P.AXIS_Y, STEP_DEG=P.STEP_DEG, NPOS=P.NPOS, NROW
 TB.heights()
 # rev. 0.15: the height of the tehta -- sector H, the carrier, the finger, the rocker, the sheet (mirror of heightblock.py)
 C.update(HB=dict(KBAR=D.K_BAR, S0=HB.S0, DS=HB.DS, NGATE=HB.N_GATE, OARM2=HB.O_ARM2, HU=HT.HU, HMAX=HT.H_MAX, ROLL_R=P.ROLLER[2],
-                 PAWL_UP=6.0, TOVER=HB.T_OVER),
+                 PAWL_UP=6.0),
          LS=dict(R=HB.LS_R, ENG=HB.LS_ENG, FEED=HB.LS_FEED, STROKE=HB.LS_STROKE, LF_DEG=HB.LF_DEG))
 def _esc2():
     """rev. 0.9c: numbers the page needs to move the escapement (machine frame; the design frame is mirrored)."""

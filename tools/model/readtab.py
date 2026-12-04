@@ -29,7 +29,7 @@ for m in range(P.NPOS):
         glyph = ''.join(f'\\symbol{{"{c:X}}}' for c in cps) if cps else ''
         rf = [RD.face_r(x) for x in v]
         a = next(x for x in audit if x['pos'] == m and x['row'] == r + 1)
-        rows.append(f"{m} & {r + 1} & {{\\tgsmall {glyph}}} & {it['label']} & {it['w']} & {v[1]} & {v[2]} & {v[3]} & "
+        rows.append(f"{m} & {r + 1} & {{\\tgsmall {glyph}}} & {it['label']} & {it['w'] if it['kind'] in D.ADV else '—'} & {v[1]} & {v[2]} & {v[3]} & "
                     f"{f(rf[0], 1)} & {f(rf[1], 1)} & {f(rf[2], 1)} & {f(rf[3], 1)} & {'да' if a['ok'] else '\\textbf{нет}'}\\\\\n")
 open(os.path.join(gen, 'tab_combs.tex'), 'w').write(''.join(rows))
 

@@ -4,17 +4,21 @@ from manifold3d import Manifold
 
 # designed contacts: (substring a, substring b)
 ALLOW = [
+    # rev. 0.16: the font ring on the shuttle's spokes (dowels pressed in the spokes, knurled screws into inserts), the
+    # blocks, combs and pins in the ring; the reading arm on the post's pin and dowel, its nut on the pin
+    ('font ring dowels', 'shuttle'), ('font ring dowels', 'font ring'), ('font ring screws', 'font ring inserts'), ('font ring screws', 'font ring'),
+    ('font ring inserts', 'shuttle'), ('font ring screws', 'shuttle'), ('type block', 'font ring'), ('code comb', 'font ring'), ('comb pin', 'font ring'),
+    ('reading arm pin', 'reading post'), ('reading arm dowel', 'reading post'), ('reading arm pin', 'reading stem and arm'),
+    ('reading arm dowel', 'reading stem and arm'), ('reading arm nut', 'reading arm pin'), ('reading arm nut', 'reading stem and arm'),
     ('ribbon spindle', 'ribbon post'), ('ribbon spindle', 'ribbon spool'), ('winding pinion axle', 'motor cheek'), ('winding pinion axle', 'winding'),     # rev. 0.15
     # rev. 0.15: the H block -- axle in the bracket and the sleeve, slides on their guides and the rollers, the carrier on
-    # its rod with the finger in its slot and the springs, the pawl on its axle; the bar pad on its guides; the rocker
+    # its rod with the finger in its slot and the springs, the pawl on its axle; the rocker
     # on its drum (friction) and the roller's shaft; the wires' clips and blocks on what carries them
-    ('H axle', 'H bracket'), ('H axle', 'H sleeve'), ('H slide', 'H sleeve'), ('H slide', 'guides'), ('H slide', 'H k_bar screw'),
-    ('H bracket', 'guides'), ('H bracket', 'H cable end'), ('H bracket', 'H k_bar screw'), ('H bracket', 'base plate'),
+    ('H axle', 'H bracket'), ('H axle', 'H sleeve'), ('H slide', 'H sleeve'), ('H slide', 'guides'),
+    ('H bracket', 'guides'), ('H bracket', 'H cable end'), ('H bracket', 'base plate'),
     ('H pawl', 'H pawl axle'), ('H pawl lifter', 'H pawl axle'), ('H pawl', 'H pawl lifter'), ('H pawl axle', 'H bracket'), ('H pawl', 'H sleeve'),
     ('H carrier', 'H carrier rod'), ('H carrier rod', 'H bracket'), ('H finger', 'H carrier'), ('H carrier spring', 'H carrier'),
     ('H carrier spring', 'H bracket'), ('H cable end', 'H bracket'), ('H finger', 'H sleeve'), ('H finger', 'H bracket'),
-    ('bar pad', 'guides'), ('bar pad', 'bar pad cable end'), ('bar pad guides', 'base plate'), ('bar pad spring', 'bar pad'), ('bar pad post', 'base plate'), ('bar pad spring', 'bar pad post'), ('bar pad spring', 'bar pad guides'), ('bar pad cable end', 'bar pad post'), ('bar pad pulley', 'bar pad post'),
-    ('grub k310', 'bar pad'),
     ('feed roller shaft end', 'feed roller'), ('feed roller shaft end', 'carriage end plate'), ('shift detent wheel', 'feed roller shaft end'),
     ('shift rocker', 'shift detent wheel'), ('shift detent spring', 'shift rocker'), ('shift detent spring', 'shift detent wheel'),
     ('feed roller shaft end', 'roller knob'), ('feed roller shaft right', 'roller knob'), ('feed roller shaft right', 'carriage end plate'),

@@ -82,7 +82,7 @@ def state_list(quick=False):
         for pos_t, row_t in ((0, 0), (10, 7), (4, 5)):
             out.append((f'cycle {a} target {pos_t}/{row_t}', 'cycle', SC.cycle_state(float(a), pos_t, row_t)))
     for a in range(0, 360, 30):
-        for lab, pos_t, row_t, kw in (('mark a', 6, 0, dict(lock_read=1.0, slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0})),
+        for lab, pos_t, row_t, kw in (('mark a', 6, 0, dict(slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0})),      # rev. 0.16: it reads its zero tabs
                                       ('space', 5, 0, dict(lock_read=1.0, lock_hammer=1.0, frames={'W': 2.0, 'R': 16.0}))):
             out.append((f'idle {lab} cycle {a}', 'idle', SC.cycle_state(float(a), pos_t, row_t, **kw)))
     import reader as RD

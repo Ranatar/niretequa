@@ -45,13 +45,14 @@ class State:
     u_in: bool = False           # rev. 0.9c: U's finger in the teeth (for the release)
     m_couple: bool = False       # rev. 0.9c: M coupled to the wheel (during a release)
     feel: dict = field(default_factory=dict)      # rev. 0.10: feeler travels W, B, C (mm from rest)
-    lock_read: float = 0.0       # rev. 0.11: read lock pin in (dead marks, spaces): the read rocker stays up, no reading
+    lock_read: float = 0.0       # rev. 0.11: read lock pin in (spaces; dead marks until 0.16): the read rocker stays up, no reading
     lock_hammer: float = 0.0     # rev. 0.11: hammer lock pin in (spaces): the idle cycle does not strike
     car_release: float = 0.0     # rev. 0.11: carriage release key pressed (0..1): the holding dog drawn out of the wheel
     margin_l: float = P.CAR_X_START   # rev. 0.11: carriage x where the line starts (left margin stop on the abutment)
     margin_r: float = P.CAR_X_END     # rev. 0.11: carriage x where the line ends (right margin stop on the abutment)
     case: bool = True            # rev. 0.12: the Noldorin case (tools/model/case.py), fixed, built once
     ret_lever: float = 0.0       # rev. 0.16: return lever, 0..1 of its rack's stroke (then it pushes the carriage)
+    head_swing: float = 0.0      # rev. 0.16: the reading head lifted and swung out (0..1) for a change of the font ring
 
     def th(self):
         if self.theta is not None:
@@ -435,11 +436,6 @@ def plate_lugs(k):
             out.append(('O', tier, 0.0))
             if it.get('below'):
                 out.append(('N', tier, 0.0))
-            if item in ('mark:nas', 'mark:nasW'):
-                # rev. 0.15: the bar pad at the free slot of the old frame B (heightblock.py); the grub reaches the pad for
-                # the last k_bar mm of the key's travel (+ T_OVER, taken by the wire), so slide T just meets its screw
-                import heightblock as HB_
-                out.append(('T', tier, HB_.t_gap()))
     return out
 
 
@@ -1750,25 +1746,88 @@ def shaft_hub_mesh():
     return m
 
 
-def ring_mesh():
+# rev. 0.16: the font ring. The band with the type blocks and the code combs is one unit, the font set; it sits on the
+# shuttle's spokes on three dowels and is held by two knurled screws at its ends (tabs that reach past the arc). To
+# change the font: the reading head lifted and swung out (reader.py), the two screws out, the ring up 90 mm, 8 mm
+# toward the typist and up out of the machine (checked against the model, tools/model/ringswap.py). Nothing is set
+# again: the blocks were set in their sockets once, on their own ring; the dowels put the ring back where it was.
+RING_DOWEL_R = 1.5
+RING_SCREW_R = 1.7               # M3 clearance in the tab; a brass insert M3 in the spoke under it
+RING_TAB = 9.0                   # deg the tabs reach past the arc
+RING_TAB_H = 8.0
+RING_SPOKE_R = 54.0              # the spokes' ends: inside the ribbon vibrator's reach at the extreme positions
+
+
+def ring_arc():
     lo = min(-TB.home_angle(m) + math.degrees(math.atan2(P.BLOCK_U0 * P.U, P.R_FACE)) for m in range(P.NPOS))
     hi = max(-TB.home_angle(m) + math.degrees(math.atan2(P.BLOCK_U1 * P.U, P.R_FACE)) for m in range(P.NPOS))
+    return lo - 1.5, hi + 1.5
+
+
+def ring_fix_points():
+    """(dowels, screws): [(angle deg, radius)] of the ring's dowels (two in the tabs, one at the middle) and screws."""
+    a0, a1 = ring_arc()
+    rm = P.RING_R0 + 1.2                                 # inside the band, and the spokes stay within r 54 (the ribbon vibrator)
+    dow = [(a0 - 2.0, rm), ((a0 + a1) / 2, rm), (a1 + 2.0, rm)]
+    scr = [(a0 - RING_TAB + 2.5, rm), (a1 + RING_TAB - 2.5, rm)]
+    return dow, scr
+
+
+def _pt(a, r, z0, z1, rad):
+    x, y = r * math.sin(math.radians(a)), P.AXIS_Y + r * math.cos(math.radians(a))      # as geo.sector_xy: from +Y toward +X
+    return zcyl(x, y, z0, z1, rad, 16)
+
+
+def font_ring_mesh():
+    """The band (rev. 0.16: alone; until 0.16 one piece with the web, the spokes and the hub)."""
+    a0, a1 = ring_arc()
     z0, z1 = P.BLOCK_BOT - 3, P.BLOCK_TOP + 2
-    ring = geo.sector_xy(0, P.AXIS_Y, P.RING_R0, P.RING_R1, lo - 1.5, hi + 1.5, z0, z1)
+    ring = geo.sector_xy(0, P.AXIS_Y, P.RING_R0, P.RING_R1, a0, a1, z0, z1)
+    ring = ring + geo.sector_xy(0, P.AXIS_Y, P.RING_R0, P.RING_R1, a0 - RING_TAB, a0 + 0.5, z0, z0 + RING_TAB_H) + \
+        geo.sector_xy(0, P.AXIS_Y, P.RING_R0, P.RING_R1, a1 - 0.5, a1 + RING_TAB, z0, z0 + RING_TAB_H)
+    lo, hi = a0 + 1.5, a1 - 1.5
     # lattice windows between the block rows keep the ring light
     for r in range(P.NROWS):
         zc = P.BLOCK_TOP - (r + 0.5) * P.RH
         ring = ring - geo.sector_xy(0, P.AXIS_Y, P.RING_R0 - 1, P.RING_R1 - 2.5, lo + 2, hi - 2, zc - 3.5, zc + 3.5)
     pockets = union([TB.block_home(m, with_relief=False) for m in range(P.NPOS)])
     ring = ring - pockets - RD.ring_pin_holes()          # rev. 0.10: holes for the code combs' pins
+    dow, scr = ring_fix_points()
+    for a, r in dow:                                     # rev. 0.16: the dowels' holes (2.5 mm up into the band)
+        ring = ring - _pt(a, r, z0 - 1.0, z0 + 2.5, RING_DOWEL_R + 0.02)
+    for a, r in scr:
+        ring = ring - _pt(a, r, z0 - 1.0, z0 + RING_TAB_H + 1.0, RING_SCREW_R)
+    return ring
+
+
+def ring_mesh():
+    """rev. 0.16: the shuttle without its band: web, spokes, hub and the guide rod's boss (the name 'shuttle' stays)."""
+    a0, a1 = ring_arc()
+    z0 = P.BLOCK_BOT - 3
     # rev. 0.10: web and spokes hang under the band, so the reading head clears them at the highest lift
     web = zcyl(0, P.AXIS_Y, z0 - 3, z0, P.GUIDE_R + 8, 64)
-    spokes = union([geo.sector_xy(0, P.AXIS_Y, P.GUIDE_R + 6, P.RING_R0 + 1, a - 5, a + 5, z0 - 3, z0 + 0.5) for a in (lo + 6, (lo + hi) / 2, hi - 6)])
+    dow, scr = ring_fix_points()
+    sp_a = [dow[0][0] - 2.5, dow[1][0], dow[2][0] + 2.5]          # under the tabs and the middle
+    spokes = union([geo.sector_xy(0, P.AXIS_Y, P.GUIDE_R + 6, RING_SPOKE_R, a - 5, a + 5, z0 - 3, z0) for a in sp_a])
     hub = zcyl(0, P.AXIS_Y, HUB_Z0, HUB_Z0 + 14, 11, 48)
     boss = zcyl(*GUIDE_XY, HUB_Z0, HUB_Z0 + 14, 6, 24)
-    m = ring + web + spokes + hub + boss
+    m = web + spokes + hub + boss
     m = m - zcyl(0, P.AXIS_Y, HUB_Z0 - 1, HUB_Z0 + 15, 4.1, 24) - zcyl(*GUIDE_XY, HUB_Z0 - 1, HUB_Z0 + 15, 3.1, 16)
+    for a, r in dow:
+        m = m - _pt(a, r, z0 - 3.5, z0 + 0.5, RING_DOWEL_R - 0.02)          # pressed in
+    for a, r in scr:
+        m = m - _pt(a, r, z0 - 3.5, z0 + 0.5, 1.75)                          # the insert's hole (M3 x 3, OD 3.6)
     return m
+
+
+def ring_fixings():
+    """Dowels, screws (knurled heads on the tabs) and inserts, in the home frame."""
+    z0 = P.BLOCK_BOT - 3
+    dow, scr = ring_fix_points()
+    d = union([_pt(a, r, z0 - 3.0, z0 + 2.4, RING_DOWEL_R) for a, r in dow])
+    s = union([_pt(a, r, z0 - 3.0, z0 + RING_TAB_H, 1.4) + _pt(a, r, z0 + RING_TAB_H, z0 + RING_TAB_H + 3.0, 3.5) for a, r in scr])
+    ins = union([_pt(a, r, z0 - 3.0, z0, 1.8) - _pt(a, r, z0 - 4.0, z0 + 1.0, 1.4) for a, r in scr])
+    return d, s, ins
 
 
 _cache = {}
@@ -1786,9 +1845,18 @@ def shuttle(st):
         m = rotz(m, th, 0, P.AXIS_Y)
         return m.translate((dx, 0, lz if lift else 0))
     parts.append(Part('shuttle', 'shuttle', 'print', T(cached('ring', ring_mesh)), COL['shuttle'], 'shuttle', 'PETG',
-                      note='кольцо 106°, R 60, с окнами между рядами', mov='shuttle',
+                      note='челнок: ступица, диск и три спицы; на спицах — сменное кольцо шрифта (ред. 0.16)', mov='shuttle',
                       printable=with_rebuild(lambda: cached('ring', ring_mesh),
                                              lambda m: rotz(m.translate((-dx, 0, -lz)), -th, 0, P.AXIS_Y))))
+    parts.append(Part('font ring', 'shuttle', 'print', T(cached('fring', font_ring_mesh)), COL['shuttle'], 'font_ring', 'PETG',
+                      note='кольцо шрифта 106°, R 60, с окнами между рядами: несёт литерные блоки и кодовые гребёнки; на трёх штифтах, два винта с накаткой (ред. 0.16)',
+                      mov='shuttle', printable=with_rebuild(lambda: cached('fring', font_ring_mesh),
+                                                            lambda m: rotz(m.translate((-dx, 0, -lz)), -th, 0, P.AXIS_Y))))
+    fd, fs, fi = cached('rfix', ring_fixings)
+    parts.append(Part('font ring dowels', 'shuttle', 'buy', T(fd), COL['steel'], 'pin3x8', 'сталь', 'штифты 3×8 мм в спицах: место кольца шрифта (ред. 0.16)', mov='shuttle'))
+    parts.append(Part('font ring screws', 'shuttle', 'buy', T(fs), COL['steel'], 'screwM3x11_knurl', 'сталь',
+                      'винты М3×11 с накатанной головкой Ø7: кольцо шрифта к спицам, без инструмента (ред. 0.16)', mov='shuttle'))
+    parts.append(Part('font ring inserts', 'shuttle', 'buy', T(fi), COL['buy'], 'insertM3x3', 'латунь', 'резьбовые втулки М3×3 (Ø3,6) в спицах (ред. 0.16)', mov='shuttle'))
     for m in range(P.NPOS):
         parts.append(Part(f'type block {m}', 'shuttle', 'print', T(cached(f'blk{m}', lambda m=m: TB.block_home(m))),
                           COL['type'], f'type_block_{m:02d}', 'PETG', note='литерный блок: 8 литер, лицом вверх, слой 0,1',
@@ -2145,7 +2213,11 @@ def pointer(st):
     dx = -st.slide()
     w = zcyl(0.0, POINTER_Y, 240.0, POINTER_Z - 0.6, 0.4, 12)
     b = geo.Manifold.sphere(0.8, 16).translate((0.0, POINTER_Y, POINTER_Z))
-    return [Part('print point indicator', 'reader', 'buy', (w + b).translate((dx, 0, 0)), (220, 30, 30), 'pointer', 'сталь',
+    m = w + b
+    if getattr(st, 'head_swing', 0.0):               # rev. 0.16: it rides the head when the head is swung out
+        import reader as RD_
+        m = RD_.swing_tf(m, st.head_swing)
+    return [Part('print point indicator', 'reader', 'buy', m.translate((dx, 0, 0)), (220, 30, 30), 'pointer', 'сталь',
                  'указатель точки печати: проволока 0,8 мм с красной бусиной 1,6 мм на головке чтения', mov='uframe')]
 
 
@@ -2692,12 +2764,13 @@ def reading(st):
 
 
 # ------------------------------------------------------------------ rev. 0.11: the idle cycle (read lock, hammer lock)
-# A dead mark and a space must not read (a dead mark has no code; a space would read the cell its cycle sends the
-# shuttle to), and a space must not strike. Two lock pins do it, each pushed in by a small lever that a Bowden wire
-# pulls; the wires come from the followers of frames O (dead marks) and W (spaces), as the reading's wires do.
+# A space must not read (it would read the cell its cycle sends the shuttle to) and must not strike. Two lock pins do
+# it, each pushed in by a small lever that a Bowden wire from the follower of frame W pulls. Until 0.16 a dead mark
+# was locked out of the reading too (its cell had no tabs); since 0.16 its cell has zero tabs (H at k_bar for a nasal
+# bar), it reads, and the O wire to the read lock is gone.
 #  * read lock: a steel pin 3 mm along X in a guide on the read rocker's bracket; in, it stands 0.2 mm in front of
 #    the rocker's lower arm while the cam keeps the rocker up (at rest), so when the cam drops at 118 deg the rocker
-#    stays and the feelers stay in. Wires from O and W (a slot in the lever takes either pull).
+#    stays and the feelers stay in. Wire from W (rev. 0.16; until then O too).
 #  * hammer lock: a pin 3 mm along X in a guide on the U-frame post, 0.3 mm in front of the hammer's arm at rest;
 #    at the release (160 deg) the cocking lever's lip strikes the hammer's tail, the hammer cannot go, and the spring's
 #    energy goes into the pin's rubber sleeve. The ribbon still lifts (no blow, no ink). Wire from W only.
@@ -2736,7 +2809,7 @@ def read_lock(st):
     lev = lev + box(ax - 1.2, ax + 1.2, ay - 1.5, ay + 1.5, 6.2, zl[0])
     lev = lev - zcyl(ax, ay, 6.0, zl[1] + 0.5, 1.05, 12)
     parts.append(Part('read lock lever', 'drive', 'print', rotz(lev, phi, ax, ay), (200, 120, 60), 'lock_lever', 'PETG',
-                      note='рычажок запора 9/9 мм на вертикальной оси: плечо на головке штыря, плечо под тросы О и W', mov='readlock'))
+                      note='рычажок запора 9/9 мм на вертикальной оси: плечо на головке штыря, плечо под трос W (пробелы)', mov='readlock'))
     parts.append(Part('read lock axle', 'drive', 'buy', zcyl(ax, ay, 4.0, zl[1] + 1.1, 1.0, 12), COL['steel'], 'rod2x10', 'сталь', 'ось с канавкой под кольцо (ред. 0.14)'))
     return parts
 
@@ -2804,7 +2877,7 @@ def height(st):
     """rev. 0.15: the height of the tehta -- the H block, the bar pad, the rocker on the feed roller, the wires' ends
     (heightblock.py)."""
     import heightblock as HB
-    return HB.h_block(st, Part, COL) + HB.bar_pad(st, Part, COL) + _at_car(lambda s_: HB.rocker_parts(s_, Part, COL))(st) + HB.wire_ends(st, Part, COL)
+    return HB.h_block(st, Part, COL) + _at_car(lambda s_: HB.rocker_parts(s_, Part, COL))(st) + HB.wire_ends(st, Part, COL)
 
 
 # rev. 0.14: the drive turns in the model as on the page (webexport.TRAIN): the cycle shaft with its gears, the governor

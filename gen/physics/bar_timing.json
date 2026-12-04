@@ -1,0 +1,68 @@
+{
+ "model": {
+  "F0": 2.5,
+  "k": 0.05,
+  "eta": 0.8,
+  "F_ret": 0.8,
+  "e": 0.3,
+  "m_eff_g": 6.11,
+  "strike_deg": 158,
+  "read_deg": [
+   118.0,
+   140
+  ],
+  "I_roller_group": 2.857518235858048e-06
+ },
+ "runs": [
+  {
+   "kbar": 5,
+   "T": 0.18,
+   "settled_deg": 144.0,
+   "margin_deg": 14.0,
+   "margin_ms": 7.0,
+   "F_drive_end": 1.425
+  },
+  {
+   "kbar": 5,
+   "T": 0.25,
+   "settled_deg": 138.6,
+   "margin_deg": 19.4,
+   "margin_ms": 13.5,
+   "F_drive_end": 1.425
+  },
+  {
+   "kbar": 5,
+   "T": 0.3,
+   "settled_deg": 136.3,
+   "margin_deg": 21.7,
+   "margin_ms": 18.1,
+   "F_drive_end": 1.425
+  },
+  {
+   "kbar": 7,
+   "T": 0.18,
+   "settled_deg": 148.4,
+   "margin_deg": 9.6,
+   "margin_ms": 4.8,
+   "F_drive_end": 1.345
+  },
+  {
+   "kbar": 7,
+   "T": 0.25,
+   "settled_deg": 141.8,
+   "margin_deg": 16.2,
+   "margin_ms": 11.3,
+   "F_drive_end": 1.345
+  },
+  {
+   "kbar": 7,
+   "T": 0.3,
+   "settled_deg": 138.9,
+   "margin_deg": 19.1,
+   "margin_ms": 15.9,
+   "F_drive_end": 1.345
+  }
+ ],
+ "ok": true,
+ "worst_margin_deg": 9.6
+}
