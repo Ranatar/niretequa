@@ -8,6 +8,7 @@ Usage: python3 -I freq.py OUT_JSON
 import sys, os, json, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import layout as lay
 
 ITEM = {}            # item key -> (keyboard row r, column c, tier)

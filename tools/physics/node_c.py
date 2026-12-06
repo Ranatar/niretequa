@@ -16,13 +16,14 @@ the impact speed and flight time must agree within 3 %. MuJoCo cross-checks the 
 Usage: python3 -I tools/physics/node_c.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
 import params as P
 
-LJ = json.load(open(os.path.join(U.ROOT, 'gen', 'links.json')))['hammer']
-MJ = json.load(open(os.path.join(U.ROOT, 'gen', 'motor.json')))
+LJ = json.load(open(os.path.join(paths.MODEL, 'links.json')))['hammer']
+MJ = json.load(open(os.path.join(paths.MODEL, 'motor.json')))
 MASS = {x['name']: x for x in json.load(open(os.path.join(U.GEN, 'mass.json')))['parts']}
 YP, ZP_ = P.HAMMER_PIVOT
 SWING = math.radians(LJ['swing_deg'])
@@ -337,7 +338,7 @@ def plot(res, nom):
     ax[0].set_ylabel('ход бойка от дома, мм'); ax[0].set_xlabel('угол циклового вала, °'); ax[0].legend(fontsize=7)
     ax[1].set_ylabel('сила касания, Н'); ax[1].set_xlabel('угол циклового вала, °'); ax[1].set_xlim(159, 202)
     ax[0].set_title('Узел C (ред. 0.14): молоток между листом и губой рычага, средний цикл')
-    fig.tight_layout(); fig.savefig(os.path.join(U.GEN, 'node_c_contacts.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'node_c_contacts.png'), dpi=130); plt.close(fig)
 
 
 if __name__ == '__main__':

@@ -6,6 +6,7 @@ exactly linear in the input, y = (b/a) x, whatever the angle; no small-angle err
 Usage: python3 -I links.py OUT_JSON"""
 import sys, os, json, math, itertools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import params as P
 

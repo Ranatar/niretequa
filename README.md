@@ -1,55 +1,72 @@
-# ТПМ-2 — тенгварская пишущая машинка на челноке Хаммонда, редакция 0.16
+# ТПМ-2 — тенгварская пишущая машинка на челноке Хаммонда, редакция 0.16a
 
 Полный комплект проекта: исходники документа и модели, собранная модель (STL, рендеры, сборочные листы), интерактивная страница и проектный документ.
 
 ## Что где
 
+Где что лежит, записано и в `tools/paths.py`: скрипты берут пути оттуда.
+
 | Путь | Что это |
 |---|---|
-| `tpm2-design-0.16a.pdf` | проектный документ (собранный `main.pdf`) |
-| `main.tex`, `preamble.tex` | исходник документа (XeLaTeX) |
-| `Makefile` | сборка всего: модель → таблицы → страница → PDF |
-| `data/` | раскладка, клавиатура, исходные таблицы |
-| `fonts/` | Alcarin Tengwar (знаки литер), DejaVu Sans Bold (номера и служебные знаки на клавишах) с лицензиями; `fonts/sets/` — шрифты сменных наборов (Shankar Sivarajan) |
-| `tools/fontprof.py`, `tools/fontsets.py`, `tools/items.py` | с 0.11: замер любого шрифта CSUR под механизм, перечень наборов, литеры из кодов |
-| `tools/` | скрипты литер и FDM-проб (`stamps.py`, `fdmsim.py`, …) |
-| `docs/physics_checks_spec.md` | с 0.12: спецификация физических проверок — соединения и статика под тяжестью (ступень 1), динамика узлов (ступень 2) |
-| `tools/physics/` | с 0.13: физические проверки — снимок положений (`snapshot.py`), пары и классификация соединений (`candidates.py`, `classify.py`, `rules.py`), массы и пружины (`mass.py`, `springs.py`), тела, опоры, подвижность и статика (`stage1.py`, `stage1_run.py`, `contactgeo.py`), узлы ступени 2 (`node_c.py` молоток, `node_d.py` спуск и каретка, `node_b.py` цикл, `node_a.py` клавиша, `node_f.py` щупы, `node_e.py` двигатель, `node_g.py` возвраты весом), сводка (`stage2_tab.py`) |
-| `data/joints.json`, `data/springs.json` | с 0.13: реестр соединений (ручные записи с `source: manual` скрипт не затирает) и перечень пружин |
-| `gen/physics/` | с 0.13: результаты физических проверок (`stage1.json`, `stage1_missing.csv`, `node_*.json`, рисунки); журнал — `docs/physics_checks_log.md` |
-| `tools/model/` | компоновочная модель на python/manifold3d: детали (`parts.py`), спуск (`escape.py`), литерные блоки (`typeblocks.py`), проверки (`checks.py`, `scenarios.py`, `contacts.py`, `strike.py`), сборка (`build.py`), выгрузка для страницы (`webexport.py`); с 0.10 — чтение кода с челнока (`reader.py`: гребёнки, головка, приёмники, проверка чтения; `readtab.py` — таблицы, `readrender.py` — рисунки); с 0.11 — наборы шрифтов (`fontset.py`, `fonttab.py`), частоты по книгам (`freq.py`, `freqtab.py`); с 0.12 — корпус (`case.py`) |
+| `docs/tpm2-design-0.16a.pdf` | проектный документ |
+| `docs/tpm2-design-0.16a.html` | он же веб-страницей; рисунки — рядом: чертежи LaTeX в `docs/html/fig/` (SVG), шрифты и стиль в `docs/html/`, рендеры — из `gen/model/renders/` |
+| `docs/src/` | исходник документа: `main.tex`, `preamble.tex`; `docs/src/gen/` — LaTeX, который делают скрипты (таблицы, числа, рисунки: `tab_*`, `*_num`, `fig_*`, `keyboard.tex`, `bar_timing.tex`); `docs/src/build/` — служебные файлы LaTeX (не хранятся) |
+| `docs/physics/` | спецификация физических проверок (`physics_checks_spec.md`) и журнал (`physics_checks_log.md`) |
+| `Makefile` | сборка всего: литеры → модель → таблицы → страница → документ |
+| `data/` | раскладка, коды и штрихи шрифта, соединения и пружины физики, частоты, герб и надпись корпуса |
+| `fonts/` | Alcarin Tengwar (знаки литер), PT Serif/Sans/Mono (документ), DejaVu Sans Bold (номера и знаки на клавишах) с лицензиями; `fonts/sets/` — шрифты сменных наборов |
+| `tools/paths.py` | пути репозитория; при импорте добавляет папки `tools/` в путь поиска модулей |
+| `tools/font/` | замер шрифта (`measure.py`, `measure_helpers.py`, `inventory.py`, `strokes.py`), геометрия и утолщение глифов (`glyphgeom.py`, `glyphvar.py`, `thicken.py`), профиль шрифта и наборы (`fontprof.py`, `fontaxes.py`, `fontsets.py`) |
+| `tools/shuttle/` | челнок: раскладка и литеры (`layout.py`, `items.py`), коды, рисунки и таблицы челнока (`gen_shuttle.py`), оценки (`analysis.py`) |
+| `tools/fdm/` | печать литер: профиль FDM (`analysis_fdm.py`), моделирование (`fdmsim.py`, `fdmsim_thick.py`), панели (`fdmpanel.py`, `fdmpanel2.py`), пробные штампы (`stamps.py`), таблицы (`tables_fdm.py`) |
+| `tools/case/` | надпись (`inscription.py`) и герб (`device.py`) корпуса |
+| `tools/model/` | компоновочная модель на python/manifold3d: детали (`parts.py`), спуск (`escape.py`), литерные блоки (`typeblocks.py`), чтение кода (`reader.py`), высота техты (`heights.py`, `heightblock.py`), корпус (`case.py`), проверки (`checks.py`, `scenarios.py`, `contacts.py`, `strike.py`), сборка (`build.py`), наборы шрифтов (`fontset.py`), таблицы документа (`tables.py`, `readtab.py`, `fonttab.py`, `freqtab.py`), выгрузка для страницы (`webexport.py`) |
+| `tools/physics/` | физические проверки: снимок положений (`snapshot.py`), соединения (`candidates.py`, `classify.py`, `rules.py`), массы и пружины (`mass.py`, `springs.py`), ступень 1 (`stage1.py`, `stage1_run.py`, `contactgeo.py`), узлы ступени 2 (`node_*.py`), сводка (`stage2_tab.py`), ступень 2б (`shaft.py`, `stage2b*.py`), черта (`bar_timing.py`) |
 | `tools/web/` | исходники страницы (`page.html`, `viewer.js`, `transcribe.js`, `viewer.css`, `build_page.py`) и сверка страницы с моделью (`compare_model.py`) |
+| `tools/docs/` | `tex2html.py` — веб-версия документа |
+| `gen/shuttle/` | оценки и сводка челнока (`analysis.json`, `analysis_fdm.json`, `stats.json`) |
+| `gen/fdm/` | моделирование печати литер (`fdmsim*.json`, `fdm_panel*.png`); `gen/fdm/stamps/` — пробные штампы (STL, PNG, `stamps.json`) |
+| `gen/model/` | модель: `model.json`, отчёты проверок и расчётов (`contacts`, `strike`, `height`, `read`, `links`, `whiffle`, `motor`, `freq`, `visibility`, `ringswap`, `bores`, `printable`, `assembly`, `stock_parts` — `.json`), `tpm2_assembly.glb` (вся машинка glTF) |
 | `gen/model/stl/` | детали для печати: `NNN_bom__name.stl`, номер выдавлен на детали |
-| `gen/model/stl_cut/`, `gen/model/stl_buy/` | с 0.16a: детали из заготовки и покупные: `bom__name.stl` (`_xN` — столько же деталей той же формы), в ориентации сборки, без номеров; покупные — как их рисует модель (пружины — оболочкой, винты без резьбы), для размера и места; перечень — `gen/model/stock_parts.json` |
+| `gen/model/stl_cut/`, `gen/model/stl_buy/` | детали из заготовки и покупные: `bom__name.stl` (`_xN` — столько же деталей той же формы), в ориентации сборки, без номеров |
 | `gen/model/renders/` | рендеры, сечения удара, сборочные листы `asm_*.png` |
-| `gen/model/tpm2_assembly.glb` | вся машинка одним файлом glTF |
-| `gen/model/printable.json`, `assembly.json` | перечень печатных деталей и состав сборочных листов |
-| `gen/*.tex`, `gen/*.json` | таблицы и замеры, которые генерирует модель для документа |
-| `gen/fonts/<набор>/` | с 0.11: отчёт проверок (`report.json`), STL блоков и гребёнок, данные для страницы |
-| `gen/web/` | страница: `tpm2-model.html` с `tpm2-model.js`, `tpm2-model.css`, `tpm2-model-data.js`; наборы шрифтов — в `gen/web/fonts/` (`tpm2-font-<набор>.js`, грузятся при выборе). С 0.14 в архиве только она: страница одним файлом (`make web-single`, около 18 МБ) и с неупакованной геометрией (`make web-plain`, `gen/web-plain/`, для сверки) собираются по требованию |
-| `stl/` | пробные отпечатки литер для FDM |
+| `gen/model_cache/` | кэши сборки (`tools/model/fcache.py`) |
+| `gen/fonts/<набор>/` | наборы шрифтов: отчёт проверок (`report.json`), STL блоков и гребёнок, данные для страницы |
+| `gen/physics/` | результаты физических проверок (`*.json`, `*.npz`, `stage1_missing.csv`); `img/` — рисунки, `log/` — логи прогонов |
+| `gen/web/` | страница: `tpm2-model.html` с `tpm2-model.js`, `tpm2-model.css`, `tpm2-model-data.js`; наборы шрифтов — в `gen/web/fonts/` (`tpm2-font-<набор>.js`, грузятся при выборе). Страница одним файлом (`make web-single`, около 18 МБ) и с неупакованной геометрией (`make web-plain`, `gen/web-plain/`, только для `compare_model.py`) собираются по требованию и не хранятся |
 
 ## Сборка
 
-Нужны python 3 с `manifold3d`, `shapely`, `numpy`, `scipy`, `trimesh`, `python-fcl`, `fonttools`, `matplotlib`, `pillow`, `scikit-image`, `numba`, `rtree` (лучи проверки чтения, с 0.10), `uharfbuzz` (оси шрифтов без якорей, с 0.11) и XeLaTeX. Только чтобы заново снять надпись и герб корпуса (с 0.12; готовые `data/inscription.json` и `data/device/device_regions.json` лежат в архиве): node, `rsvg-convert`, `opencv-python`.
+Нужны python 3 с `manifold3d`, `shapely`, `numpy`, `scipy`, `trimesh`, `python-fcl`, `fonttools`, `matplotlib`, `pillow`, `scikit-image`, `numba`, `rtree` (лучи проверки чтения, с 0.10), `uharfbuzz` (оси шрифтов без якорей, с 0.11), XeLaTeX; для веб-версии документа — `pandoc` и `pdftocairo` (poppler). Только чтобы заново снять надпись и герб корпуса (готовые `data/inscription.json` и `data/device/device_regions.json` лежат в репозитории): node, `rsvg-convert`, `opencv-python`.
 
 ```
 python3 -I tools/model/build.py gen/model gen   # модель, STL, проверки (около 5 минут на 2 ядрах; с 0.16a)
 make fonts                                       # наборы шрифтов: блоки, гребёнки, проверки (22 набора, около 50 минут)
-make                                             # таблицы, страница, PDF
+make                                             # таблицы, страница, документ (PDF и HTML)
+make doc                                         # только документ
 make web-plain                                   # по требованию: страница с неупакованной геометрией (для сверки)
 make web-single                                  # по требованию: страница одним файлом
 make pack                                        # архив ../niretequa-full.zip с проверкой имён файлов
 ```
 
-`make` пересобирает модель, если какой-нибудь файл в `tools/model/` новее `gen/model/model.json` (с 0.11 `data.py` больше ничего не пишет, и лишних пересборок нет). Набор другого шрифта: `TPM_FONT=<id> python3 -I tools/model/fontset.py gen/fonts`.
-Физические проверки (с 0.13; нужны ещё `mujoco`, `rtree`): `make physics` — снимок положений около 6 мин, ступень 1 около 8 мин, узлы ступени 2 около 10 мин. Детали модели они не меняют; быстрая проверка пересечений выбранных деталей — `python3 -I tools/physics/quickcheck.py ИМЯ...`.
+`make` пересобирает модель, если какой-нибудь файл в `tools/model/` новее `gen/model/model.json`. Набор другого шрифта: `TPM_FONT=<id> python3 -I tools/model/fontset.py gen/fonts`. LaTeX работает в `docs/src` (`xelatex -output-directory=build main.tex`), готовый PDF копируется в `docs/`; веб-версию делает `tools/docs/tex2html.py` после PDF (номера разделов и рисунков — из `docs/src/build/main.aux`).
+Физические проверки (с 0.13; нужны ещё `mujoco`, `rtree`): `make physics` — снимок положений около 6 мин, ступень 1 около 8 мин, узлы ступени 2 около 10 мин, ступень 2б около 14 мин. Детали модели они не меняют; быстрая проверка пересечений выбранных деталей — `python3 -I tools/physics/quickcheck.py ИМЯ...`.
 
 Сверка страницы с моделью (нужны playwright с chromium и three.js r128 локально):
 
 ```
+make web-plain
 python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS ORBIT_CONTROLS_JS
 ```
+
+## Состояние на 0.16b
+
+Раскладка репозитория (содержание документа, модели и страницы не изменилось):
+- документ — в `docs/`: PDF и его веб-версия (`tools/docs/tex2html.py`: тот же текст, чертежи LaTeX — SVG рядом, тенгвар — текстом в шрифте машинки), исходник — `docs/src/`, LaTeX от скриптов — `docs/src/gen/`, физика — `docs/physics/`; служебные файлы LaTeX (`main.aux`, `.log`, `.toc`) больше не хранятся;
+- `gen/` по темам: `shuttle/`, `fdm/` (с пробными штампами, бывший `stl/`), отчёты модели — в `gen/model/`, рисунки и логи физики — в `gen/physics/img/`, `gen/physics/log/`;
+- `tools/` по темам: `font/`, `shuttle/`, `fdm/`, `case/`, `docs/`; пути — в `tools/paths.py`;
+- `gen/web-plain/` больше не хранится: это та же страница с геометрией без упаковки, её читает только `compare_model.py`, собирается по требованию (`make web-plain`);
+- отпечаток кэшей сборки берёт имя файла кода, а не путь: перенос скриптов кэш не сбрасывает.
 
 ## Состояние на 0.16a
 
@@ -85,7 +102,7 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 - `tools/model/heights.py`: высота техты $h$ каждой продвигающей литеры (0–10 шагов по u/2 = 0,265 мм) — по якорям шрифта, у шрифтов без якорей — по утолщённым контурам; $k_{bar}$ — подъём техты над носовой чертой (у Alcarin 5); кеш `heights_v3.json` в кеше шрифта;
 - четвёртый зубец H на кодовых гребёнках и четвёртый щуп (`params.READ_CH`, зубцы 2,2 мм, щупы 1,6×1,6 мм);
 - `tools/model/heightblock.py`: блок высоты в левой башне (сектор H с повторителями H и T, храповик, ступени, каретка сдвига с пальцем, тросы O, N, сброса), планка черты под клавишей носовых черт, второе плечо повторителя О, качалка сдвига на валу валика; лист опускается на $k$ шагов перед ударом знака сверху; черты отлиты на $k_{bar}$ ниже;
-- проверки: сценарий `height`, группа касаний `height`, `heightblock.audit()`; отчёт `gen/height.json`, таблица `gen/tab_height.tex`, рисунки `height_compare.png`, `hblock.png`, `hrocker.png` (`tools/model/heightreport.py`);
+- проверки: сценарий `height`, группа касаний `height`, `heightblock.audit()`; отчёт `gen/model/height.json`, таблица `docs/src/gen/tab_height.tex`, рисунки `height_compare.png`, `hblock.png`, `hrocker.png` (`tools/model/heightreport.py`);
 - две точки сверху (`mark:ddota`, гласная y синдарина) на Shift + «-»; транскриптор ставит их сам;
 - страница: сектор H, ползунки, каретка сдвига, палец, качалка и лист движутся по тем же законам; техты печатаются на своей высоте (и в наборе, и в предпросмотре транскриптора);
 - отверстия под посадки: `tools/model/bores.py` вырезает оси, штифты, винты и вставки из несущих деталей в STL, сборке, картинках и на странице (раньше там было пересечение: без отверстий в печати, мерцание граней на странице); перечень — `gen/model/bores.json`; разбор пересечений исправил и сами детали (тяги O с накладками на пальцы, расточки втулок и повторителей, ступица упора цикла, держатель муфты подъёма, стойка катушки ленты, канал клина фиксатора, фазы и зазор шестерён и др. — документ, «Проверка на пересечения»);
@@ -94,7 +111,7 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 ## Состояние на 0.14
 
 Дополнение к 0.14:
-- две точки у lambe и alda — свой знак в чаше lambe (`mark:ddotbL`, Shift + «0»), как черта удвоения; у шрифтов без своей черты для lambe в чашу переносится и она (`tools/glyphvar.py`: синтетические глифы `<знак>.inlambe`);
+- две точки у lambe и alda — свой знак в чаше lambe (`mark:ddotbL`, Shift + «0»), как черта удвоения; у шрифтов без своей черты для lambe в чашу переносится и она (`tools/font/glyphvar.py`: синтетические глифы `<знак>.inlambe`);
 - набор Tengwar Elfica (Enrique Mombello, раскладка Дэна Смита); у Tengwar Telcontar с техт убран пунктирный кружок;
 - узел H: пружины без чисел посчитаны по ходу, массе и отпущенному времени; пружина клина фиксатора ряда, щёчки направляющей бумаги до обода торцевых стенок;
 - страница: наборы шрифтов в `gen/web/fonts/`, в архиве только упакованная страница;
@@ -114,7 +131,7 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 
 ## Состояние на 0.13
 
-- физические проверки по `docs/physics_checks_spec.md` (раздел «Физические проверки» документа): ступень 1 — реестр 1311 соединений, тела, опоры по пятнам контакта, статика в 19 положениях, подвижность, крепёж; ступень 2 — узлы C, D, B, A, F, E, G, каждый сверен с расчётом проекта;
+- физические проверки по `docs/physics/physics_checks_spec.md` (раздел «Физические проверки» документа): ступень 1 — реестр 1311 соединений, тела, опоры по пятнам контакта, статика в 19 положениях, подвижность, крепёж; ступень 2 — узлы C, D, B, A, F, E, G, каждый сверен с расчётом проекта;
 - найдено (решения — за автором): детали без опор и крепежа, оси без стопорных колец, 395 стыков без крепежа; повторный удар молотка, удар каретки о палец U и отскок через зуб, отрыв роликов поворота и подъёма и отход челнока от кольца, медленный возврат и дребезг клавиш, недоход щупа W, инерция вала в `motor.py` в 8 раз больше, чем по сеткам;
 - детали модели, STL и страница не менялись.
 
@@ -123,8 +140,8 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 - русский режим транскрипции на странице (система hex.pp.ua с поправками: мягкость — две точки снизу, щ — harma с чертой, удвоение — черта снизу);
 - наборы шрифтов: добавлены Tengwar Sindarin (Дэн Смит), Tengwar Telcontar и Telcontar Bold; убран старый Tengwar Eldamar;
 - нолдорский корпус (`tools/model/case.py`): стенки с аркадой ниш, колодец клавиш между башнями, верхняя дека вокруг открытого двора над челноком и проёма каретки, эркер над спуском, пилястры над стойками каретки; корпус входит в модель (группа `case`) и проходит все её проверки;
-- надпись на лице за клавишами (`data/inscription.json`, `tools/inscription.py` — транскрипция страницей, положения — машинкой);
-- щит с гербом автора — часть деки левой башни; рисунок (`data/device/*.svg`) наносится наклейкой, на странице — текстура; `tools/device.py` переводит SVG в цветные области для рисунков и текстуры (нужны `rsvg-convert` и OpenCV);
+- надпись на лице за клавишами (`data/inscription.json`, `tools/case/inscription.py` — транскрипция страницей, положения — машинкой);
+- щит с гербом автора — часть деки левой башни; рисунок (`data/device/*.svg`) наносится наклейкой, на странице — текстура; `tools/case/device.py` переводит SVG в цветные области для рисунков и текстуры (нужны `rsvg-convert` и OpenCV);
 - на странице модели корпус показан, стеклянный или скрыт; в разнесённом виде он поднимается над машинкой.
 
 ## Состояние на 0.11
@@ -138,7 +155,7 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 - упоры полей на рейке каретки и упор полей на кронштейне спуска; указатель точки печати на головке чтения;
 - клавиша освобождения каретки (передняя рама слева, трос к собачке спуска);
 - шрифты CSUR без якорей (Eldamar, Tengwar Telcontar и Telcontar Bold — с 0.12, Formal CSUR, FreeMono Tengwar, miue): оси по тому, как техту ставит сам шрифт (HarfBuzz, `fontprof.raw_shaped`);
-- шрифты в раскладке Дэна Смита (Annatar, Annatar Bold, Parmaitë, Reformalized): оси по ширинам их техт (`fontprof.raw_ds`), лист осей — `tools/fontaxes.py FONT OUT.png`; окно молотка по высоте −4,2…+6,6 мм.
+- шрифты в раскладке Дэна Смита (Annatar, Annatar Bold, Parmaitë, Reformalized): оси по ширинам их техт (`fontprof.raw_ds`), лист осей — `tools/font/fontaxes.py FONT OUT.png`; окно молотка по высоте −4,2…+6,6 мм.
 
 ## Состояние на 0.10
 

@@ -18,6 +18,7 @@ Writes gen/physics/node_h.json and updates the springs in data/springs.json (sta
 Usage: python3 -I tools/physics/node_h.py"""
 import os, sys, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import units as U
 

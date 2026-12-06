@@ -2,6 +2,7 @@
 Usage: python3 -I build.py OUT_DIR GEN_DIR"""
 import sys, os, json, math, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import trimesh
 from manifold3d import Manifold
@@ -31,13 +32,13 @@ nstates = {'shuttle': 11 * 21, 'slide': 3 * 3 * 5, 'carriage': 18, 'keys': 2 * 2
            'idle': 36 * 3, 'height': 3 * 3 + 2 * 3 + 1 + 5}
 # rev. 0.9c: contact audit of the driving pairs
 cont = contacts.run()
-json.dump(cont, open(os.path.join(gen, 'contacts.json'), 'w'), ensure_ascii=False, indent=1)
-open(os.path.join(gen, 'tab_contacts.tex'), 'w').write(contacts.tex(cont))
+json.dump(cont, open(os.path.join(out, 'contacts.json'), 'w'), ensure_ascii=False, indent=1)
+open(paths.tex('tab_contacts.tex'), 'w').write(contacts.tex(cont))
 print('contacts', len(cont), 'failed', sum(1 for r in cont if not r['ok']))
 # rev. 0.9.2: the blow for every item: chain closed, the ink is the item's own glyph, nothing foreign near the face
 strk = strike.run()
-json.dump(strk, open(os.path.join(gen, 'strike.json'), 'w'), ensure_ascii=False, indent=1)
-strike.tex(strk, os.path.join(gen, 'tab_strike.tex'))
+json.dump(strk, open(os.path.join(out, 'strike.json'), 'w'), ensure_ascii=False, indent=1)
+strike.tex(strk, paths.tex('tab_strike.tex'))
 print('strike', len(strk), 'failed', sum(1 for r in strk if not r['ok']))
 os.makedirs(os.path.join(out, 'renders'), exist_ok=True)
 strike.figure(os.path.join(out, 'renders', 'strike.png'))
@@ -45,9 +46,9 @@ strike.figure(os.path.join(out, 'renders', 'strike.png'))
 import heightreport as HR
 _hrows, _hbars, _hk, _hrep = HR.table()
 _haud = __import__('heightblock').audit()
-json.dump(dict(letters=_hrows, bars=_hbars, k_bar=_hk, report=_hrep, audit=_haud), open(os.path.join(gen, 'height.json'), 'w'),
+json.dump(dict(letters=_hrows, bars=_hbars, k_bar=_hk, report=_hrep, audit=_haud), open(os.path.join(out, 'height.json'), 'w'),
           ensure_ascii=False, indent=1)
-print('height', HR.tex(_hrows, _hbars, _hk, _haud, _hrep, gen))
+print('height', HR.tex(_hrows, _hbars, _hk, _haud, _hrep))
 HR.figure(os.path.join(out, 'renders', 'height_compare.png'))
 print('rest interferences', len(rest_int), {k: len(v) for k, v in scen.items()}, round(time.time() - t0))
 
@@ -186,7 +187,7 @@ asm = assembly.sheets(view_parts, fit_rows, os.path.join(out, 'renders'), FONT_B
 json.dump(asm, open(os.path.join(out, 'assembly.json'), 'w'), ensure_ascii=False, indent=1)
 grp_of = {p.name: p.group for p in parts}
 TT = lambda t: t.replace('_', '\\_').replace('&', '\\&').replace('#', '\\#')
-with open(os.path.join(gen, 'tab_part_numbers.tex'), 'w') as f_:
+with open(paths.tex('tab_part_numbers.tex'), 'w') as f_:
     for r in fit_rows:
         where = {'top': 'сверху', 'bottom': 'снизу', 'rear': 'сзади', None: '—'}[r['number_on']]
         g_ = assembly.TITLES.get(grp_of.get(r['first'], ''), '')

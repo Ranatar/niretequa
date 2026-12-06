@@ -2,6 +2,7 @@
 Usage: python3 -I motor.py OUT_JSON"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import trimesh
 import params as P
@@ -169,7 +170,7 @@ def simulate(tau, c_gov, th, dz, dphi=0.25, er=(0.0, 0.0), cap=True):
 
 L = D.shuttle_layout()
 # rev. 0.8: keystroke frequencies (tools/model/freq.py) weight the mean cycle; the shuttle starts from its rest row
-_FJ = json.load(open(os.path.join(D.ROOT, 'gen', 'freq.json')))
+_FJ = json.load(open(os.path.join(paths.MODEL, 'freq.json')))
 FQ = _FJ['items']
 # rev. 0.11: frequencies from running text (two books), and the spaces with them: a space runs an idle cycle (no
 # selection bits r1 + r4 since 0.11: the shuttle only drops to row 1 of the middle position; no reading, no blow), 30 % of all cycles

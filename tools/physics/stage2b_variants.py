@@ -13,6 +13,7 @@ Writes gen/physics/stage2b_variants.json.
 Usage: python3 -I tools/physics/stage2b_variants.py"""
 import sys, os, json, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import params as P

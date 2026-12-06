@@ -18,13 +18,14 @@ shuttle is held down on its collar by a keeper and the rotate tape is a closed l
 Usage: python3 -I tools/physics/node_b.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
 import params as P
 
-MJ = json.load(open(os.path.join(U.ROOT, 'gen', 'motor.json')))
-LJ = json.load(open(os.path.join(U.ROOT, 'gen', 'links.json')))
+MJ = json.load(open(os.path.join(paths.MODEL, 'motor.json')))
+LJ = json.load(open(os.path.join(paths.MODEL, 'links.json')))
 MASS = {x['name']: x for x in json.load(open(os.path.join(U.GEN, 'mass.json')))['parts']}
 S_STROKE = 12e-3                     # follower stroke of the rotate and lift cams (parts.CAM_LIFT)
 C = P.CYCLE
@@ -335,7 +336,7 @@ def plot(curves):
     ax[0].set_ylabel('ролик поворота, Н'); ax[1].set_ylabel('ролик подъёма, Н'); ax[2].set_ylabel('ускорение кольца, м/с²')
     ax[2].set_xlabel('угол циклового вала, °'); ax[0].legend(fontsize=7, ncol=2)
     ax[0].set_title('Узел B: сила ролика на кулачке (< 0 — отрыв) и ускорение кольца подъёма (< −g — челнок отрывается)')
-    fig.tight_layout(); fig.savefig(os.path.join(U.GEN, 'node_b_contacts.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'node_b_contacts.png'), dpi=130); plt.close(fig)
 
 
 if __name__ == '__main__':

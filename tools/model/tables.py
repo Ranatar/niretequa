@@ -2,18 +2,19 @@
 import sys, os, json, re
 from collections import defaultdict
 gen = sys.argv[1]
-M = json.load(open(os.path.join(gen, 'model', 'model.json')))
-PR = json.load(open(os.path.join(gen, 'model', 'printable.json')))
-MO = json.load(open(os.path.join(gen, 'motor.json')))
-DY = json.load(open(os.path.join(gen, 'links.json')))['strength']
+M = json.load(open(os.path.join(paths.MODEL, 'model.json')))
+PR = json.load(open(os.path.join(paths.MODEL, 'printable.json')))
+MO = json.load(open(os.path.join(paths.MODEL, 'motor.json')))
+DY = json.load(open(os.path.join(paths.MODEL, 'links.json')))['strength']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import params as P
 N = M['numbers']
 f = lambda x, d=1: f'{x:.{d}f}'.replace('.', '{,}')
 
 
 def w(name, s):
-    open(os.path.join(gen, name), 'w').write(s)
+    open(paths.tex(name), 'w').write(s)
 
 
 # purchased and cut stock, grouped
@@ -143,14 +144,14 @@ tz.append(bar(54, C['read'][0], C['read'][1], 'sledA!60', ''))
 tz.append(bar(47, C['read'][0], C['wlatch'], 'sledA!15', 'задвижка держит ширину'))
 w('fig_cycle.tex', ''.join(tz))
 
-WH = json.load(open(os.path.join(gen, 'whiffle.json')))
+WH = json.load(open(os.path.join(paths.MODEL, 'whiffle.json')))
 rows = []
 for v in WH['variants']:
     rows.append(f"{f(v['S'], 0)} & {v['name']} & {f(v['G_rot'], 1)} & {f(v['rot']['p95'], 2)} & {f(v['rot']['p997'], 2)} & "
                 f"{f(v['lift']['p95'], 2)} & {f(v['lift']['p997'], 2)}\\\\\n")
 w('tab_whiffle.tex', ''.join(rows))
-LK = json.load(open(os.path.join(gen, 'links.json')))
-VI = json.load(open(os.path.join(gen, 'visibility.json')))
+LK = json.load(open(os.path.join(paths.MODEL, 'links.json')))
+VI = json.load(open(os.path.join(paths.MODEL, 'visibility.json')))
 # selection ladders
 rows = []
 for nm, ru in (('rotate', 'поворот'), ('lift', 'подъём')):

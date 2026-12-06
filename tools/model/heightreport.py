@@ -4,6 +4,7 @@ bar under it, on the machine of 0.14 (one height) and of 0.15, and a figure.
 Usage: python3 -I heightreport.py GEN_DIR RENDER_DIR"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 from shapely import affinity
 import params as P
 import data as D
@@ -99,14 +100,14 @@ def figure(fn):
     fig.tight_layout(); fig.savefig(fn, dpi=200); plt.close(fig)
 
 
-def tex(rows, bars, k_bar, aud, rep, gen):
+def tex(rows, bars, k_bar, aud, rep):
     f = lambda v, n=2: ('—' if v is None else (f'{v:.{n}f}'.replace('-', '−').replace('.', '{,}')))
     lines = []
     for r in rows:
         if r['h'] == 0 and (r['gap14'] is None or r['gap14'] >= 0.1):
             continue
         lines.append(f"{r['label']} & {r['h']} & {f(r['h'] * HT.HU)} & {f(r['off_mm'])} & {f(r['gap14'])} & {f(r['gap15'])} \\\\")
-    open(os.path.join(gen, 'tab_height.tex'), 'w').write('\n'.join(lines) + '\n')
+    open(paths.tex('tab_height.tex'), 'w').write('\n'.join(lines) + '\n')
     bw14 = min(b['gap14'] for b in bars); bw15 = min(b['gap15'] for b in bars)
     n_bad14 = sum(1 for b in bars if b['gap14'] < 0)
     n_bad15 = sum(1 for b in bars if b['gap15'] < 0)
@@ -115,7 +116,7 @@ def tex(rows, bars, k_bar, aud, rep, gen):
                haudit=str(sum(1 for a in aud if a['ok'])), hauditn=str(len(aud)), hlraised=str(sum(1 for r in rows if r['h'] > 0)),
                hlmax=str(max(r['h'] for r in rows)), hu=f(HT.HU, 3), hmax=str(HT.H_MAX), hmaxmm=f(HT.H_MAX * HT.HU),
                hrock=f(HB.L_ROCK, 1), hgclear=f(HT.G_CLEAR))
-    open(os.path.join(gen, 'height_num.tex'), 'w').write(''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in mac.items()))
+    open(paths.tex('height_num.tex'), 'w').write(''.join(f'\\newcommand{{\\{k}}}{{{v}}}\n' for k, v in mac.items()))
     return mac
 
 
@@ -123,9 +124,9 @@ if __name__ == '__main__':
     gen, rdir = sys.argv[1], sys.argv[2]
     rows, bars, k_bar, rep = table()
     aud = HB.audit()
-    json.dump(dict(letters=rows, bars=bars, k_bar=k_bar, report=rep, audit=aud), open(os.path.join(gen, 'height.json'), 'w'),
+    json.dump(dict(letters=rows, bars=bars, k_bar=k_bar, report=rep, audit=aud), open(os.path.join(paths.MODEL, 'height.json'), 'w'),
               ensure_ascii=False, indent=1)
-    mac = tex(rows, bars, k_bar, aud, rep, gen)
+    mac = tex(rows, bars, k_bar, aud, rep)
     os.makedirs(rdir, exist_ok=True)
     figure(os.path.join(rdir, 'height_compare.png'))
     print('height', mac)

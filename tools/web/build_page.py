@@ -18,6 +18,7 @@ blob = open(os.path.splitext(src)[0] + '.bin', 'rb').read()
 # rev. 0.11: font sets (tools/model/fontset.py -> gen/fonts/<id>/web.json): listed in C.FONTS; each set other than
 # Alcarin goes into its own tpm2-font-<id>.js, loaded by the page when chosen (inlined with --single)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 from fontsets import FONTSETS
 fdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(src))), 'fonts')
 fonts_meta, font_files = [], {}

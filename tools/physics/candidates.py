@@ -3,6 +3,7 @@ BVHs) or overlapping, plus the driving pairs of the contact audit. Writes gen/ph
 Usage: python3 -I tools/physics/candidates.py"""
 import sys, os, json, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import meshes as MS

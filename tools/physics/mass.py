@@ -3,6 +3,7 @@ thin-walled parts, FILL_BIG for large ones (as motor.py); the 2020 profiles by t
 Writes gen/physics/mass.json. Usage: python3 -I tools/physics/mass.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import trimesh
@@ -46,7 +47,7 @@ def props(S, f_big=FILL_BIG, f_small=1.0):
             out.append(dict(m=float(tm.mass), c=np.asarray(c).tolist(), I=np.asarray(I).tolist(), vol_cm3=vol * 1e6, rho=rho, f=1.0, how=how))
             continue
         if p['name'] == 'mainspring':          # the mesh is a solid annulus; the strip is 32 x 0.8 mm, L from motor.json
-            mj = json.load(open(os.path.join(U.ROOT, 'gen', 'motor.json')))['spring']
+            mj = json.load(open(os.path.join(paths.MODEL, 'motor.json')))['spring']
             m = 7850.0 * mj['b'] * mj['t'] * mj['L'] * 1e-9
             tm.density = m / max(vol, 1e-12)
             how = 'strip 32x0.8, L motor.json'
@@ -72,7 +73,7 @@ def main():
     nom = props(S)
     pm = sum(full[i]['m'] for i, p in enumerate(S.parts) if p['kind'] in ('print', 'inlay') and (p['mat'] or 'PETG').startswith('PETG'))
     cm = sum(full[i]['m'] for i, p in enumerate(S.parts) if p['group'] == 'case')
-    mj = json.load(open(os.path.join(U.ROOT, 'gen', 'model', 'model.json')))['numbers']
+    mj = json.load(open(os.path.join(paths.MODEL, 'model.json')))['numbers']
     tot = sum(x['m'] for x in nom)
     res = dict(print_mass_solid_g=pm * 1e3, model_print_mass_g=mj['print_mass_g'], case_mass_solid_g=cm * 1e3, model_case_mass_g=mj['case_mass_g'],
                total_nominal_kg=tot, parts=[dict(name=p['name'], **nom[i]) for i, p in enumerate(S.parts)],

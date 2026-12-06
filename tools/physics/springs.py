@@ -4,11 +4,12 @@ Writes data/springs.json (manual edits of 'points' and 'note' survive: the key i
 Usage: python3 -I tools/physics/springs.py"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import params as P
 
-LJ = json.load(open(os.path.join(U.ROOT, 'gen', 'links.json')))
-MJ = json.load(open(os.path.join(U.ROOT, 'gen', 'motor.json')))
+LJ = json.load(open(os.path.join(paths.MODEL, 'links.json')))
+MJ = json.load(open(os.path.join(paths.MODEL, 'motor.json')))
 
 
 def sp(name, a, b, kind, k=None, preload=None, travel=None, unit='N/mm', source='', status='described', part=None, note=''):

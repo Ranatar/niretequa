@@ -13,6 +13,7 @@ Writes gen/physics/stage2b_package.json.
 Usage: python3 -I tools/physics/stage2b_package.py"""
 import sys, os, json, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import params as P
@@ -107,7 +108,7 @@ CRIT_NAMES = (('1_blow_in_windows', 'У'), ('3_carriage_settled', 'К'), ('4_fee
 
 
 def table_variants():
-    """gen/tab_stage2b_var.tex: the governors at three winds (variants) and the proposed set (this script)."""
+    """docs/src/gen/tab_stage2b_var.tex: the governors at three winds (variants) and the proposed set (this script)."""
     V = json.load(open(os.path.join(U.GEN, 'stage2b_variants.json')))
     K = json.load(open(os.path.join(U.GEN, 'stage2b_package.json')))
     f = lambda x, n=0: '---' if x is None else f'{x:.{n}f}'.replace('.', '{,}')
@@ -125,7 +126,7 @@ def table_variants():
         nf = ' '.join(nm for k, nm in CRIT_NAMES if s.get('fail_' + k)) or 'нет'
         L.append(f"набор, 88 знаков & {wl[w]} & {f(s['w_max'])} & {f(s['blow_deg'][0])}--{f(s['blow_deg'][1])} & {f(s['D_margin_ms'][0])} & "
                  f"{f(s['tape_branch_N'][0], 1)} & {f(s['follow_min_N'], 1)} & {f(s['E_stop_mJ'])} & {nf} \\\\")
-    open(os.path.join(U.ROOT, 'gen', 'tab_stage2b_var.tex'), 'w').write('\n'.join(L) + '\n')
+    open(paths.tex('tab_stage2b_var.tex'), 'w').write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':

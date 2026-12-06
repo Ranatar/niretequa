@@ -15,6 +15,7 @@ HOME_ROW = 3.5                   # geometric reference: the shuttle drawing has 
 REST_ROW = -1.0
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 from layout import ROW_CODE      # keyboard row -> shuttle row code (rev. 0.8, by frequency)
 RIBBON_DROP = 10.0               # rev. 0.8: the ribbon rests 10 mm under the print line and is raised for the blow
 MARK_REF_U = 8                   # dead marks: anchor sits 8u right of the hammer axis on the type block
@@ -156,7 +157,7 @@ KRS_Y = -222.0
 KRS_K = 0.01                  # N/mm
 KRS_PRE = round(KEY_RETURN_N * (LEVER_PIVOT_Y - SPACE_Y) / (LEVER_PIVOT_Y - KRS_Y), 2)    # 0.34 N
 
-# rev. 0.14, stage 2b of the physics checks (docs/physics_checks_log.md, run 6): the drive as the author accepted it
+# rev. 0.14, stage 2b of the physics checks (docs/physics/physics_checks_log.md, run 6): the drive as the author accepted it
 TAPE_PRELOAD_N = 16.0         # closed rotate tape's tensioner (was 10)
 COCK_ROD_N = 3.0              # cocking rod's return spring (was 2.5)
 GOV_T_FREE = 0.25             # s per free turn where the governor's centrifugal brake grips (speed cap)

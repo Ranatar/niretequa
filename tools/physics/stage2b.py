@@ -12,10 +12,11 @@ run on it through shaft.Clock:
   E  -- the shaft never stops (w > 0) and the blow on the cycle latch at 360 deg.
 Then the phase bands in ms (§5б.7), the Latin hypercube over the shaft's parameters (500), the margin stop, the paper
 estimate of the frame and the variants for what fails (§5б.10).
-Writes gen/physics/shaft_traces.npz, gen/physics/stage2b.json, gen/physics/stage2b_*.png, gen/tab_stage2b.tex.
+Writes gen/physics/shaft_traces.npz, gen/physics/stage2b.json, gen/physics/img/stage2b_*.png, docs/src/gen/tab_stage2b.tex.
 Usage: python3 -I tools/physics/stage2b.py [--quick]"""
 import sys, os, json, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import params as P
@@ -571,7 +572,7 @@ def plots(rows, order, chs, TR, out):
     ax[1, 0].set_xlabel('угол вала, °'); ax[1, 1].set_xlabel('угол вала, °'); ax[0, 0].set_ylabel('ω, рад/с'); ax[1, 0].set_ylabel('ω, рад/с')
     ax[0, 0].legend(fontsize=7)
     fig.suptitle('Ступень 2б: скорость циклового вала по углу при разных заводах (пунктир — вал встал)', fontsize=10)
-    fig.tight_layout(); fig.savefig(os.path.join(GEN, 'stage2b_omega.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'stage2b_omega.png'), dpi=130); plt.close(fig)
     # phase bands of the worst characters at M_min and M_max
     fig, ax = plt.subplots(figsize=(10, 4.2))
     ok = [r for r in rows if 'stall_deg' not in r and r['wind'] in ('M_min', 'M_max') and r['D'].get('settled')]
@@ -592,7 +593,7 @@ def plots(rows, order, chs, TR, out):
     ax.set_yticks(range(len(sel))); ax.set_yticklabels([f"{r['label']} ({r['pos']}, {r['row']}) {r['wind']}" for r in sel], fontsize=7)
     ax.set_xlabel('время от старта оборота, мс')
     ax.set_title('Полосы событий, худшие по запасу каретки: ● удар, ■ щупы, ▼ каретка успокоилась, | собачка Д (325°); голубое — подача 200–325°', fontsize=8)
-    fig.tight_layout(); fig.savefig(os.path.join(GEN, 'stage2b_bands.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'stage2b_bands.png'), dpi=130); plt.close(fig)
     # margins distributions
     fig, ax = plt.subplots(1, 3, figsize=(11, 3.4))
     for wd in ('M_min', 'mid', 'M_max'):
@@ -605,7 +606,7 @@ def plots(rows, order, chs, TR, out):
     ax[0].axvline(MARGIN, color='k', lw=0.8); ax[1].axvline(3.0, color='k', lw=0.8); ax[2].axvline(0.0, color='k', lw=0.8)
     ax[0].set_xlabel('удар: запас до края окна ленты, °'); ax[1].set_xlabel('каретка: запас до собачки Д, мс'); ax[2].set_xlabel('щупы: запас до 145°, °')
     ax[0].legend(fontsize=7)
-    fig.tight_layout(); fig.savefig(os.path.join(GEN, 'stage2b_margins.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'stage2b_margins.png'), dpi=130); plt.close(fig)
 
 
 def fmt(x, n=1):
@@ -637,7 +638,7 @@ def table(out):
     rowv('ветви ленты, Н', lambda d: (fmt(d['tape_branch_N'][0]) + '--' + fmt(d['tape_branch_N'][1])) if d.get('tape_branch_N') else '---')
     rowv('удар о защёлку, мДж', lambda d: fmt(d.get('E_stop_mJ')))
     L += ['\\bottomrule', '\\end{tabular}', '\\end{table}']
-    open(os.path.join(U.ROOT, 'gen', 'tab_stage2b.tex'), 'w').write('\n'.join(L) + '\n')
+    open(paths.tex('tab_stage2b.tex'), 'w').write('\n'.join(L) + '\n')
 
 
 def print_summary(out):

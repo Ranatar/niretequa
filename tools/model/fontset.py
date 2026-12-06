@@ -1,5 +1,5 @@
 """rev. 0.11: build and check one font set of the shuttle: 11 type blocks and 11 code combs.
-Usage: TPM_FONT=<id> python3 -I fontset.py OUT_DIR            (id from tools/fontsets.py)
+Usage: TPM_FONT=<id> python3 -I fontset.py OUT_DIR            (id from tools/font/fontsets.py)
 
 Writes OUT_DIR/<id>/:
   report.json   the fit (scale, padded and shifted cells, shrunk signs, missing signs), the codes of every cell, the
@@ -11,6 +11,7 @@ Writes OUT_DIR/<id>/:
 Everything else of the machine is the same for all sets; Alcarin's set is the one in the model."""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
@@ -92,7 +93,7 @@ json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, 
 
 # the sheet of the axes (every tengwa with its tehta and dot below where the machine puts them)
 import subprocess
-subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fontaxes.py'),
+subprocess.run([sys.executable, '-I', os.path.join(paths.TOOLS, 'font', 'fontaxes.py'),
                 os.path.join(D.ROOT, D.FONTSET['file']), os.path.join(out, 'axes.png')], check=True, capture_output=True)
 
 # ---------------------------------------------------------------- STL on the bed

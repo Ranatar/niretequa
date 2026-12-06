@@ -8,13 +8,14 @@ Outputs: time to the full stroke, force on the finger along the stroke, the retu
 Usage: python3 -I tools/physics/node_a.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
 import params as P
 
 MASS = {x['name']: x for x in json.load(open(os.path.join(U.GEN, 'mass.json')))['parts']}
-LJ = json.load(open(os.path.join(U.ROOT, 'gen', 'links.json')))
+LJ = json.load(open(os.path.join(paths.MODEL, 'links.json')))
 TRAVEL = P.KEY_TRAVEL * U.MM
 PIV = np.array([P.LEVER_PIVOT_Y, (P.LEVER_Z0 + P.LEVER_Z1) / 2]) * U.MM
 
@@ -190,7 +191,7 @@ def main():
     ax.axhline(16, color='k', lw=0.5, ls=':'); ax.axvline(90, color='k', lw=0.5, ls=':'); ax.axvline(190, color='k', lw=0.5, ls='--')
     ax.set_xlabel('время, мс'); ax.set_ylabel('ход клавиши, мм'); ax.invert_yaxis(); ax.legend(fontsize=8)
     ax.set_title('Узел A: нажатие 2 Н (20/60/10 мс) и возврат; штрих — 0,1 с после отпускания')
-    fig.tight_layout(); fig.savefig(os.path.join(U.GEN, 'node_a_key.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'node_a_key.png'), dpi=130); plt.close(fig)
 
 
 if __name__ == '__main__':

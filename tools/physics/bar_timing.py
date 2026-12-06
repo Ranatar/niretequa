@@ -12,11 +12,12 @@ carrier's travel) times the wire's efficiency, against the carrier's return spri
 sector's step is a stop that moves with slide H (whole steps); on it the carrier rebounds with e = 0.3. The cycle
 turns at a constant speed: the governor's free speed (0.25 s a turn), the fastest node H allows (0.18 s) and an
 average (0.30 s). Settled: within 0.2 mm of wire (0.05 mm of sheet) from then on.
-Writes gen/physics/bar_timing.json and gen/bar_timing.tex.
+Writes gen/physics/bar_timing.json and docs/src/gen/bar_timing.tex.
 Usage: python3 -I tools/physics/bar_timing.py"""
 import os, sys, json, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 sys.path.insert(0, os.path.join(HERE, '..', 'model'))
 import units as U
 import params as P
@@ -109,7 +110,7 @@ def main():
     for r in out['runs']:
         if r['kbar'] == D.K_BAR and r['T'] == 0.25:
             tex.append(f"\\newcommand\\btalcset{{{f(r['settled_deg'], 0)}}}")
-    open(os.path.join(U.GEN, '..', 'bar_timing.tex'), 'w').write('\n'.join(tex) + '\n')
+    open(paths.tex('bar_timing.tex'), 'w').write('\n'.join(tex) + '\n')
     print(json.dumps(out, ensure_ascii=False)[:1500])
 
 

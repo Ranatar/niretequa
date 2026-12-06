@@ -1,6 +1,7 @@
 """Whiffletree kinematics and tolerance check against the detent capture. Usage: python3 -I whiffle.py OUT_JSON"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import params as P
 

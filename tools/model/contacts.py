@@ -6,6 +6,7 @@ overlap at most OVL in every listed state. Pins pressed into a part and parts sc
 are joints, not contacts. Usage: python3 -I contacts.py OUT_JSON OUT_TEX"""
 import sys, os, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import fcl
 import parts as PT, params as P, scenarios as SC, geo, escape as E

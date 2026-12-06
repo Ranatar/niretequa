@@ -3,6 +3,7 @@ Usage: python3 -I fonttab.py GEN_DIR"""
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 from fontsets import FONTSETS
 
 gen = sys.argv[1]
@@ -11,7 +12,7 @@ f1 = lambda x: f'{x:.1f}'.replace('.', '{,}')
 rows, n_ok, worst_I = [], 0, 0.0
 base = None
 for fs in FONTSETS:
-    fn = os.path.join(gen, 'fonts', fs['id'], 'report.json')
+    fn = os.path.join(paths.FONTSETS, fs['id'], 'report.json')
     if not os.path.exists(fn):
         continue
     R = json.load(open(fn))
@@ -26,8 +27,8 @@ for fs in FONTSETS:
                 f"{R['strike']['n'] - R['strike']['bad']}/{R['strike']['n']}\\\\\n")
     n_ok += bool(R['ok'])
     worst_I = max(worst_I, R['combs']['I_kgmm2'])
-open(os.path.join(gen, 'tab_fonts.tex'), 'w').write(''.join(rows))
+open(paths.tex('tab_fonts.tex'), 'w').write(''.join(rows))
 mac = dict(fsN=str(len(rows)), fsOk=str(n_ok), fsIworst=f1(worst_I), fsIbase=f1(base['combs']['I_kgmm2']) if base else '?',
            fsIdelta=f1(worst_I - base['combs']['I_kgmm2']) if base else '?')
-open(os.path.join(gen, 'fonts_num.tex'), 'w').write(''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in mac.items()))
+open(paths.tex('fonts_num.tex'), 'w').write(''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in mac.items()))
 print(len(rows), 'sets,', n_ok, 'ok', mac)

@@ -10,6 +10,7 @@ exactly as the selector sets it. Then:
 Usage: python3 -I strike.py OUT_JSON OUT_TEX"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 from shapely import affinity
 from shapely.ops import unary_union
 from shapely.geometry import Polygon, box as sbox

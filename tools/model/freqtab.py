@@ -1,13 +1,14 @@
-"""rev. 0.11: keystroke frequencies from the books (gen/freq.json) for the document: macros and two tables.
+"""rev. 0.11: keystroke frequencies from the books (gen/model/freq.json) for the document: macros and two tables.
 Usage: python3 -I freqtab.py GEN_DIR"""
 import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import layout as lay
 import inventory as inv
 
 gen = sys.argv[1]
-F = json.load(open(os.path.join(gen, 'freq.json')))
+F = json.load(open(os.path.join(paths.MODEL, 'freq.json')))
 N = F['n']; SP = F['spaces']
 cnt = {eval(k): v for k, v in F['items'].items()}
 names = {cp: nm for cp, nm in inv.TENGWAR + inv.NUMERALS + inv.PUNCT}
@@ -47,13 +48,13 @@ mac = dict(fqN=f'{N:,}'.replace(',', '\\,'), fqSP=f1(100.0 * SP / (N + SP)), fqU
            fqRowC=f1(pct(row[(1, 0)] + row[(1, 1)])), fqRowD=f1(pct(row[(0, 0)] + row[(0, 1)])),
            fqUpTop=', '.join(f'{names[k]} {f2(pct(cnt.get(k, 0)))}' for k in rank_upT[:6]),
            fqLoBot=', '.join(f'{names[k]} {f2(pct(cnt.get(k, 0)))}' for k in rank_loT[:6]))
-open(os.path.join(gen, 'freq_num.tex'), 'w').write(''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in mac.items()))
+open(paths.tex('freq_num.tex'), 'w').write(''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in mac.items()))
 # table: the rows and registers
 rn = ['цифры и знаки', 'верхний буквенный', 'основной (с техтами)', 'нижний']
 rows = []
 for r in (2, 3, 1, 0):
     rows.append(f"{rn[r]} & {lay.ROW_CODE[r] + 1} / {lay.ROW_CODE[r] + 5} & {f1(pct(row[(r, 0)]))} & {f1(pct(row[(r, 1)]))} & {f1(pct(row[(r, 0)] + row[(r, 1)]))}\\\\\n")
-open(os.path.join(gen, 'tab_freq_rows.tex'), 'w').write(''.join(rows))
+open(paths.tex('tab_freq_rows.tex'), 'w').write(''.join(rows))
 # table: the 24 most frequent signs
 top = sorted(cnt.items(), key=lambda a: -a[1])[:24]
 cells = [f"{names.get(k, str(k))} & {f2(pct(v))}" for k, v in top]
@@ -62,5 +63,5 @@ tr = []
 for i in range(half):
     a = cells[i]; b = cells[i + half] if i + half < len(cells) else ' & '
     tr.append(f"{i + 1} & {a} & {i + half + 1} & {b}\\\\\n")
-open(os.path.join(gen, 'tab_freq_top.tex'), 'w').write(''.join(tr))
+open(paths.tex('tab_freq_top.tex'), 'w').write(''.join(tr))
 print(mac)

@@ -2,6 +2,7 @@
 Usage: python3 -I webexport.py OUT_JSON"""
 import sys, os, json, math, base64
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 from fontTools.pens.svgPathPen import SVGPathPen
 import params as P
@@ -16,7 +17,8 @@ ps = PT.build(st)
 # rev. 0.15: the holes of the parts that sit in others (build.py -> gen/model/bores.json): without them the page shows
 # the two surfaces flickering through each other where they lie in one plane
 import bores as BO, dataclasses
-_bj = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'gen', 'model', 'bores.json')
+_bj = os.path.join(paths.MODEL, 'bores.json')
+_MOTOR_JSON = os.path.join(paths.MODEL, 'motor.json')   # (`paths` below is the glyphs' outlines)
 if os.path.exists(_bj):
     _vm, _ = BO.apply(ps, json.load(open(_bj))['cuts'], 'view')
     ps = [dataclasses.replace(p, mesh=_vm[p.name]) if p.name in _vm else p for p in ps]
@@ -473,7 +475,7 @@ for name, words in (('Elen síla lúmenn\u2019 omentielvo', G['QUENYA']), ('pedo
             if it in where:
                 seq.append(list(where[it]))
     demo[name] = seq
-MJ = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'gen', 'motor.json')))
+MJ = json.load(open(_MOTOR_JSON))
 # rev. 0.15: the usable reserve (motor.py: the turns until the spring's torque falls to the end-of-wind torque
 # TAU_END, since rev. 0.14), not the whole energy of the spring
 C.update(MOTOR=dict(chars=round(MJ.get('chars_usable', min(MJ['chars_energy'], MJ['chars_turns']))), crank=MJ['crank_turns'], ratio=MJ['ratio'],

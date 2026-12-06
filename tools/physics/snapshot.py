@@ -6,6 +6,7 @@ gen/physics/poses.npz (4x4 pose, residual and method of every part in every stat
 Usage: python3 -I tools/physics/snapshot.py [--quick]"""
 import sys, os, json, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 from scipy.spatial import cKDTree

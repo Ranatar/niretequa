@@ -7,6 +7,7 @@ Usage: python3 tools/web/compare_model.py PAGE_HTML [THREE_MIN_JS ORBIT_CONTROLS
 Needs playwright with chromium; three.js r128 is taken from the given files (the CDN is not reachable offline)."""
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'model'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import parts as PT, scenarios as SC, params as P
 
 LIMIT = 0.1
@@ -17,7 +18,7 @@ def reference():
     # rev. 0.16a: the model's parts with the holes for the parts that sit in them (build.py -> gen/model/bores.json), as
     # the page and the STL have them; before, the reference kept the overlaps and 8 parts differed by their holes
     import bores as BO
-    _bj = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'gen', 'model', 'bores.json')
+    _bj = os.path.join(paths.MODEL, 'bores.json')
     cuts = json.load(open(_bj))['cuts'] if os.path.exists(_bj) else []
     def add(tag, st, vs):
         bb = {}

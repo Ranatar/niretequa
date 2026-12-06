@@ -4,3 +4,7 @@ gen/model_cache/**/slug_*.pkl
 gen/model_cache/**/kcap_*.pkl
 gen/model_cache/**/heights_v*.json
 __pycache__/
+# rev. 0.16b: LaTeX's own files; the page with plain geometry (for tools/web/compare_model.py, built on demand)
+docs/src/build/
+gen/web-plain/
+gen/web/tpm2-model-single.html

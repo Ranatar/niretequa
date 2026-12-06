@@ -1,7 +1,8 @@
-"""Stage 2 summary (spec §5.7): gen/tab_stage2.tex and gen/physics/stage2.json from the nodes' results.
+"""Stage 2 summary (spec §5.7): docs/src/gen/tab_stage2.tex and gen/physics/stage2.json from the nodes' results.
 Usage: python3 -I tools/physics/stage2_tab.py"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 
 
@@ -62,7 +63,7 @@ def main():
     tex = []
     for r in rows:
         tex.append(' & '.join(r) + ' \\\\')
-    open(os.path.join(U.ROOT, 'gen', 'tab_stage2.tex'), 'w').write('\n'.join(tex) + '\n')
+    open(paths.tex('tab_stage2.tex'), 'w').write('\n'.join(tex) + '\n')
     json.dump(dict(rows=rows), open(os.path.join(U.GEN, 'stage2.json'), 'w'), ensure_ascii=False, indent=1)
     for r in rows:
         print(r)

@@ -23,13 +23,14 @@ turning at a constant speed (stage 2's assumption), for the regression of the no
 Usage: python3 -I tools/physics/shaft.py   (prints the validation against motor.simulate)"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import params as P
 import node_b as NB
 
 MJ = NB.MJ
-LJ = json.load(open(os.path.join(U.ROOT, 'gen', 'links.json')))
+LJ = json.load(open(os.path.join(paths.MODEL, 'links.json')))
 MASS = NB.MASS
 MO = NB.motor_module()
 C = P.CYCLE

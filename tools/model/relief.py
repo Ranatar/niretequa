@@ -69,7 +69,7 @@ def tengwar_geom(item, em, pmin=0.8):
     import fcache                          # rev. 0.16a: cached in the font's CACHE/kcaps.pkl (before: a file per item)
     here = os.path.dirname(os.path.abspath(__file__))
     st = fcache.store(os.path.join(D.CACHE, 'kcaps.pkl'),
-                      D.glyph_fp(__file__, os.path.join(here, 'typeblocks.py'), os.path.join(here, '..', 'layout.py')))
+                      D.glyph_fp(__file__, os.path.join(here, 'typeblocks.py'), os.path.join(here, '..', 'shuttle', 'layout.py')))
     key = f'{item}|{em:.2f}|{pmin}'
     if key in st:
         return st.get(key)
@@ -160,7 +160,7 @@ def _num_store():
     import fcache
     here = os.path.dirname(os.path.abspath(__file__))
     return fcache.store(os.path.join(CACHE, 'numbers.pkl'),
-                        fcache.fingerprint([__file__, os.path.join(here, '..', 'glyphgeom.py'), SANS], extra=f'{DEPTH} {FLOOR} {MARGIN} {HEIGHTS}'))
+                        fcache.fingerprint([__file__, os.path.join(here, '..', 'font', 'glyphgeom.py'), SANS], extra=f'{DEPTH} {FLOOR} {MARGIN} {HEIGHTS}'))
 
 
 def numbers_prune():

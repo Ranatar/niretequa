@@ -3,6 +3,7 @@ checks.py: overlap > 0.05 mm3 and the pair not in ALLOW). For iterating on model
 Usage: python3 -I tools/physics/quickcheck.py NAME_PREFIX [NAME_PREFIX ...] [--fast]"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 import parts as PT, params as P, scenarios as SC, checks

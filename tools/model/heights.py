@@ -24,6 +24,7 @@ Every value is rounded to whole steps (the anchors: to the nearest; the outlines
 import os, sys, json, math, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import params as P
 
 HU = P.U / 2                    # mm of sheet per step

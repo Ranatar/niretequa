@@ -1,8 +1,9 @@
 """Stage 1: the full run and its outputs (spec §4.9): gen/physics/stage1.json, stage1_missing.csv, stage1_*.png,
-gen/tab_stage1.tex; fills 'axial' of revolute joints in data/joints.json from the mobility.
+docs/src/gen/tab_stage1.tex; fills 'axial' of revolute joints in data/joints.json from the mobility.
 Usage: python3 -I tools/physics/stage1_run.py"""
 import sys, os, json, math, time, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 from scipy.optimize import linprog
@@ -334,7 +335,7 @@ def tex_table(st):
 def main():
     t0 = time.time()
     springs = json.load(open(os.path.join(U.DATA, 'springs.json')))['springs']
-    base = json.load(open(os.path.join(U.ROOT, 'gen', 'model', 'model.json')))['numbers']
+    base = json.load(open(os.path.join(paths.MODEL, 'model.json')))['numbers']
     st = dict(baseline=dict(rest_interferences=base['rest_interferences'], scen=base['scen'], contacts_failed=base['contacts_failed'],
                             strike_failed=base['strike_failed'], parts=base['parts']), readings={})
     shared = {}
@@ -381,22 +382,22 @@ def main():
     for u in st['readings']['design']['attitudes']['рабочее']['unheld']:
         if u.get('verdict') in ('падает', 'опрокидывается') and k < 12:
             dvec = u['path'][-1][1] if u['path'] and u['path'][-1][0] == 'сдвиг' else (0, 0, -1)
-            fn = os.path.join(U.GEN, f"stage1_fall_{k:02d}.png")
+            fn = paths.out(paths.PHYS_IMG, f"stage1_fall_{k:02d}.png")
             render_body(Dd, u['body'], None, arrow=dvec, out=fn); u['png'] = os.path.basename(fn); k += 1
     k = 0
     for m in st['mobility']:
         if m['fixed'] and m['extra'] and k < 8:
             tw = [t for t in m['twists'] if not t['harmless']][0]
-            fn = os.path.join(U.GEN, f"stage1_dof_{k:02d}.png")
+            fn = paths.out(paths.PHYS_IMG, f"stage1_dof_{k:02d}.png")
             render_body(Dd, m['body'], None, arrow=tw['d'], out=fn); m['png'] = os.path.basename(fn); k += 1
     st['time_s'] = round(time.time() - t0, 1)
     json.dump(st, open(os.path.join(U.GEN, 'stage1.json'), 'w'), ensure_ascii=False, indent=1, default=float)
-    open(os.path.join(U.ROOT, 'gen', 'tab_stage1.tex'), 'w').write(tex_table(st))
+    open(paths.tex('tab_stage1.tex'), 'w').write(tex_table(st))
     print('stage 1 done', st['time_s'], 's; missing rows', len(miss))
 
 
 if __name__ == '__main__':
     if '--table' in sys.argv:          # only the table, from gen/physics/stage1.json
-        open(os.path.join(U.ROOT, 'gen', 'tab_stage1.tex'), 'w').write(tex_table(json.load(open(os.path.join(U.GEN, 'stage1.json')))))
+        open(paths.tex('tab_stage1.tex'), 'w').write(tex_table(json.load(open(os.path.join(U.GEN, 'stage1.json')))))
     else:
         main()

@@ -1,12 +1,13 @@
 """Machine data: characters, keyboard and the shuttle arrangement used by the 3D model (rev. 0.5).
-rev. 0.11: the font of the shuttle is chosen by the environment variable TPM_FONT (an id of tools/fontsets.py,
-default alcarin). Alcarin's codes come from data/codes.json (tools/measure.py), another font is measured by
-tools/fontprof.py on import. Nothing is written here (before 0.11 this module ran gen_shuttle.py, which rewrote
+rev. 0.11: the font of the shuttle is chosen by the environment variable TPM_FONT (an id of tools/font/fontsets.py,
+default alcarin). Alcarin's codes come from data/codes.json (tools/font/measure.py), another font is measured by
+tools/font/fontprof.py on import. Nothing is written here (before 0.11 this module ran gen_shuttle.py, which rewrote
 gen/stats.json and made `make` rebuild the model every time)."""
 import os, sys, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE); ROOT = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import layout as lay
 import fontsets
 from items import build_items, ADV, QUENYA, SINDARIN
@@ -42,7 +43,7 @@ def glyph_fp(*more):
     the codes; `more` -- the files of the cache's own code."""
     import fcache
     t = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-    files = [os.path.join(t, f) for f in ('thicken.py', 'glyphgeom.py', 'glyphvar.py', 'fontprof.py')] + \
+    files = [os.path.join(t, 'font', f) for f in ('thicken.py', 'glyphgeom.py', 'glyphvar.py', 'fontprof.py')] + \
         [os.path.abspath(__file__), FONT, os.path.join(ROOT, 'data', 'codes.json')] + list(more)
     return fcache.fingerprint(files, extra=FONT_ID)
 

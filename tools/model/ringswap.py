@@ -12,6 +12,7 @@ and end, and writes gen/model/ringswap.json; it also renders the change (gen/mod
 Usage: python3 -I ringswap.py OUT_DIR"""
 import os, sys, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import params as P
 import parts as PT
@@ -94,11 +95,11 @@ def render_change(out_dir):
 
 
 if __name__ == '__main__':
-    out = sys.argv[1] if len(sys.argv) > 1 else 'gen/model'
+    out = sys.argv[1] if len(sys.argv) > 1 else paths.MODEL
     r = run()
     json.dump(r, open(os.path.join(out, 'ringswap.json'), 'w'), ensure_ascii=False, indent=1)
     f = lambda x: f"{x:.0f}"
-    open(os.path.join(out, '..', 'ringswap_num.tex'), 'w').write(
+    open(paths.tex('ringswap_num.tex'), 'w').write(
         f"\\newcommand\\rsup{{{f(UP1)}}}\n\\newcommand\\rstoward{{{f(TOWARD)}}}\n\\newcommand\\rsuptwo{{{f(UP2)}}}\n"
         f"\\newcommand\\rsswup{{{f(RD.SWING_UP)}}}\n\\newcommand\\rsswdeg{{{f(RD.SWING_DEG)}}}\n"
         f"\\newcommand\\rsok{{{'свободен' if r['ok'] else 'НЕ свободен'}}}\n")

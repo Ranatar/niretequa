@@ -18,7 +18,7 @@ _MISS = object()
 def fingerprint(paths, extra=''):
     h = hashlib.md5()
     for p in paths:
-        h.update(os.path.relpath(p, ROOT).encode())
+        h.update(os.path.basename(p).encode())        # rev. 0.16b: the name, not the place (moving a file keeps the cache)
         with open(p, 'rb') as f:
             h.update(f.read())
     h.update(extra.encode())

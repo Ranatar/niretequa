@@ -3,6 +3,7 @@ A point is hidden if any part of the machine (at the rest pose between strokes) 
 Usage: python3 -I visibility.py OUT_JSON GEN_DIR"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import params as P
 import parts as PT

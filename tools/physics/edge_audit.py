@@ -3,6 +3,7 @@ edge of a part (edge on face, edge on edge, corner on face) and would fall witho
 Usage: python3 -I tools/physics/edge_audit.py [attitude...]  -> gen/physics/edge_audit.json"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 from scipy.optimize import linprog
 import units as U

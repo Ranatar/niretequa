@@ -14,6 +14,7 @@ Usage: python3 -I tools/physics/node_d.py"""
 FEED0 = None
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -22,7 +23,7 @@ import escape as E
 
 MASS = {x['name']: x for x in json.load(open(os.path.join(U.GEN, 'mass.json')))['parts']}
 PARTS = {p['name']: p for p in json.load(open(os.path.join(U.GEN, 'parts.json')))}
-MJ = json.load(open(os.path.join(U.ROOT, 'gen', 'motor.json')))
+MJ = json.load(open(os.path.join(paths.MODEL, 'motor.json')))
 R_P = 5.053e-3                        # pinion pitch radius (z = 10, m = 1.0106)
 R_T = (E.R_ROOT + E.R_TIP) / 2 * U.MM   # where U's finger meets the face
 UNIT = P.U * U.MM
@@ -256,7 +257,7 @@ def plot(res, m, mw):
     ax2 = ax[1].twinx(); ax2.plot([r['w'] for r in rows], [r['E_hit_mJ'] for r in rows], 'o--', color='#2a6f97', label='энергия, мДж')
     ax[1].set_xlabel('w, u'); ax[1].set_ylabel('сила на палец U, Н'); ax2.set_ylabel('энергия удара, мДж')
     ax[1].set_title(f"Удар о палец U при F = {res['F_required_light']:.1f} Н")
-    fig.tight_layout(); fig.savefig(os.path.join(U.GEN, 'node_d_feed.png'), dpi=130); plt.close(fig)
+    fig.tight_layout(); fig.savefig(paths.out(paths.PHYS_IMG, 'node_d_feed.png'), dpi=130); plt.close(fig)
 
 
 if __name__ == '__main__':
