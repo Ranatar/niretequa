@@ -44,9 +44,10 @@ def wtree_motion(n):
             return dict(t='wt', tr=name, w='node', i=int(rest.split()[-1]))
         if rest.startswith('summing lever'):
             k = int(rest.split()[-1])
-            return dict(t='wt', tr=name, w='lev', i=k, xa=tr['n'][k - 1], xb=tr['b'][k], y=yT)
+            return dict(t='wt', tr=name, w='lev', i=k, xa=tr['n'][k - 1], xb=tr['b'][k], y=yT, xn=tr['n'][k])   # rev. 0.16a: xn -- the node's pin
         if rest == 'amplifier':
-            return dict(t='wt', tr=name, w='amp', xa=amp['x_out'], xb=amp['x_F'], y=y_amp)
+            return dict(t='wt', tr=name, w='amp', xa=amp['x_out'], xb=amp['x_F'], y=y_amp, xi=amp['x_in'],
+                        xo=amp['x_out'] - (0.0 if name == 'lift' else 0.5))      # rev. 0.16a: the pins (input, output)
         if rest == 'fulcrum slide':
             return dict(t='wt', tr=name, w='fs')
         if rest == 'drive bail':
@@ -73,8 +74,57 @@ ESC_PARTS = {'escapement rod Y': 'rodY', 'escapement bellcrank': 'bc', 'escapeme
 ESC2 = {'escdog': 'dog', 'backB': 'B', 'backK': 'K', 'escM': 'M', 'rockbksp': 'rock', 'rockback': 'rock', 'pmu': 'fixed'}
 
 
+# rev. 0.16a: parts the model rebuilds in every state (their shape changes, not only their place); the page deforms
+# their vertices by the same rule. The numbers come from the model itself: its meshes in two states.
+def _axis_ends(m):
+    """Ends of a straight cylinder (a spring drawn as one): mean of the vertices at the extremes of its main axis."""
+    V, _ = geo.to_arrays(m)
+    c = V.mean(0); u = np.linalg.svd(V - c)[2][0]
+    t = (V - c) @ u
+    return V[t < t.min() + 0.05].mean(0), V[t > t.max() - 0.05].mean(0)
+
+
+def _deform_data():
+    out = {}
+    # the return run of the rotate tape: its last straight from the idler to the slider follows the slider
+    out['rotate tape return'] = dict(t='yband', x=PT.SLIDER_X + 2 * PT.RET_IDLER_R - 0.01, y0=PT.RET_IDLER_Y,
+                                     y1=PT.tape_y(st) - 14.0)
+    # the escapement tape: wound round the U drum to its anchor on the drum; the anchor turns with the drum
+    import escape as E_
+    cx, cy = E_.ESC
+    def arc_ends(stt):
+        m = [q for q in PT.build(stt) if q.name == 'escapement tape'][0].mesh
+        V, _ = geo.to_arrays(m)
+        r = np.hypot(V[:, 0] - cx, V[:, 1] - cy)
+        A = np.degrees(np.arctan2(V[:, 1] - cy, V[:, 0] - cx))[np.abs(r - E_.R_DRUM - 0.05) < 0.08]
+        return A
+    a0, a4 = arc_ends(st), arc_ends(PT.State(frames={'W': 4.0}))
+    # the end that moves is the anchor; unwrap round the fixed end
+    lo0, hi0, lo4, hi4 = a0.min(), a0.max(), a4.min(), a4.max()
+    if abs(lo4 - lo0) < abs(hi4 - hi0):
+        fixed, anc0, anc4 = lo0, hi0, hi4
+    else:
+        fixed, anc0, anc4 = hi0, lo0, lo4
+    out['escapement tape'] = dict(t='arc', c=[cx, cy], r=[E_.R_DRUM - 0.03, E_.R_DRUM + 0.13], f=float(fixed), a0=float(anc0),
+                                  k=float((anc4 - anc0) / 4.0))
+    # the row wedge's spring: from the wedge's tail (moves with the wedge) to the lug (fixed)
+    w0 = [q for q in ps if q.name == 'row detent wedge spring'][0].mesh
+    w1 = [q for q in PT.build(PT.State(detent=1.0)) if q.name == 'row detent wedge spring'][0].mesh
+    e0, e1 = _axis_ends(w0), _axis_ends(w1)
+    if np.linalg.norm(e0[0] - e1[0]) + np.linalg.norm(e0[1] - e1[1]) > np.linalg.norm(e0[0] - e1[1]) + np.linalg.norm(e0[1] - e1[0]):
+        e1 = (e1[1], e1[0])
+    out['row detent wedge spring'] = dict(t='unit', s='wspring', a0=[float(v) for v in e0[0]], b0=[float(v) for v in e0[1]],
+                                          a1=[float(v) for v in e1[0]], b1=[float(v) for v in e1[1]])
+    return out
+
+
+_DEFORM = _deform_data()
+
+
 def motion(p):
     n, m = p.name, p.mov
+    if n == 'row detent wedge spring':               # rev. 0.16a: stretched between the wedge's tail and the lug
+        return _DEFORM[n]
     # rev. 0.9c: the rebuilt escapement and the service keys' rockers
     if m in ESC2:
         s_ = ESC2[m]
@@ -283,8 +333,11 @@ for p in ps:
         while len(blob) % 4:
             blob.append(0)
         blob += idx.tobytes()
-    out_parts.append(dict(n=p.name, g=p.group, c=[int(v) for v in p.color], k=p.kind, mt=p.mat, m=motion(p),
-                          o=[round(float(v), 3) for v in o], geo=seen[key]))
+    rec = dict(n=p.name, g=p.group, c=[int(v) for v in p.color], k=p.kind, mt=p.mat, m=motion(p),
+               o=[round(float(v), 3) for v in o], geo=seen[key])
+    if p.name in _DEFORM and _DEFORM[p.name]['t'] != 'unit':
+        rec['d'] = _DEFORM[p.name]
+    out_parts.append(rec)
 open(os.path.splitext(sys.argv[1])[0] + '.bin', 'wb').write(bytes(blob))
 
 # glyph outlines (font units, y up)
@@ -373,6 +426,8 @@ def _esc2():
                 wedge=4.6)
 
 
+# rev. 0.16a: the blow -- the hammer carries the sheet, the sheet the ribbon onto the type (parts.pressed)
+C.update(PRESS=dict(pb=PT.PAPER_BACK, pt=PT.PAPER_T, rb=P.RIBBON_Y + PT.RIBBON_T / 2, rt=PT.RIBBON_T))
 # rev. 0.8 links: whiffletrees, followers, escapement link, hammer cocking, row wedge, lock comb
 _E = LK.escape_link()
 _ys, _zs = PT.SECT_SHAFT

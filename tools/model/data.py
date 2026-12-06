@@ -37,6 +37,16 @@ else:
 os.makedirs(CACHE, exist_ok=True)
 
 
+def glyph_fp(*more):
+    """rev. 0.16a: fingerprint of what the glyph caches are made from (fcache.py): the glyph code, this loader, the font,
+    the codes; `more` -- the files of the cache's own code."""
+    import fcache
+    t = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+    files = [os.path.join(t, f) for f in ('thicken.py', 'glyphgeom.py', 'glyphvar.py', 'fontprof.py')] + \
+        [os.path.abspath(__file__), FONT, os.path.join(ROOT, 'data', 'codes.json')] + list(more)
+    return fcache.fingerprint(files, extra=FONT_ID)
+
+
 def fsname(s):
     """rev. 0.14: cache file names safe for case-insensitive file systems (Android storage, Windows, macOS):
     capital A -> ^a, non-ASCII -> ~hhhh, so slug_n and slug_N no longer collide."""

@@ -14,10 +14,17 @@ LIMIT = 0.1
 
 def reference():
     out = []
+    # rev. 0.16a: the model's parts with the holes for the parts that sit in them (build.py -> gen/model/bores.json), as
+    # the page and the STL have them; before, the reference kept the overlaps and 8 parts differed by their holes
+    import bores as BO
+    _bj = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'gen', 'model', 'bores.json')
+    cuts = json.load(open(_bj))['cuts'] if os.path.exists(_bj) else []
     def add(tag, st, vs):
         bb = {}
-        for p in PT.build(st):
-            bb.setdefault(p.name, []).append(list(p.mesh.bounding_box()))
+        ps = PT.build(st)
+        vm, _ = BO.apply(ps, cuts, 'view')
+        for p in ps:
+            bb.setdefault(p.name, []).append(list((vm.get(p.name) or p.mesh).bounding_box()))
         out.append(dict(tag=tag, st=vs, bb=bb))
     for a in (0, 60, 120, 168, 200, 300):
         for pt, rt in ((10, 7), (0, 0)):
@@ -70,7 +77,8 @@ JS = '''(s) => {
   }
   T.apply(); T.scene.updateMatrixWorld(true);
   const out = {};
-  T.scene.traverse(o => { if (o.isMesh && o.userData && o.userData.n && o.geometry && o.geometry.attributes.position) {
+  T.scene.traverse(o => { if (o.isMesh && o.userData && o.userData.n && o.geometry && o.geometry.attributes.position &&
+                               !(o.userData.press && !o.visible)) {
     const bb = new THREE.Box3(), v = new THREE.Vector3(), pa = o.geometry.attributes.position;
     for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld); bb.expandByPoint(v); }
     (out[o.userData.n] = out[o.userData.n] || []).push([bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]); } });
@@ -97,6 +105,8 @@ async def compare(url, ref, three, orbit):
             res = await pg.evaluate(JS, c['st'])
             for n, lst in c['bb'].items():
                 w = res.get(n)
+                if w and len(lst) == 1 and len(w) > 1:     # rev. 0.16a: the sheet and the ribbon with their pressed layer
+                    w = [[min(v[i] for v in w) for i in range(3)] + [max(v[i] for v in w) for i in range(3, 6)]]
                 if not w or len(w) != len(lst):
                     continue
                 for a in lst:

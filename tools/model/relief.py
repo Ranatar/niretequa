@@ -66,10 +66,13 @@ def text_geom(text, path=SANS, height=5.0, cap=True):
 
 def tengwar_geom(item, em, pmin=0.8):
     """Glyphs of a keyboard item (as on the shuttle, not mirrored), y up, in mm at em size `em`, strokes >= pmin."""
-    key = f'kcap_{item}_{em:.2f}_{pmin}'.replace(':', '-').replace('+', 'p').replace('/', '_')
-    fn = os.path.join(CACHE, D.fsname(key) + '.pkl')
-    if os.path.exists(fn):
-        return pickle.load(open(fn, 'rb'))
+    import fcache                          # rev. 0.16a: cached in the font's CACHE/kcaps.pkl (before: a file per item)
+    here = os.path.dirname(os.path.abspath(__file__))
+    st = fcache.store(os.path.join(D.CACHE, 'kcaps.pkl'),
+                      D.glyph_fp(__file__, os.path.join(here, 'typeblocks.py'), os.path.join(here, '..', 'layout.py')))
+    key = f'{item}|{em:.2f}|{pmin}'
+    if key in st:
+        return st.get(key)
     import typeblocks as TB
     s = em / 1000.0
     gs = []
@@ -77,7 +80,7 @@ def tengwar_geom(item, em, pmin=0.8):
         g = slug_geometry(D.GLYPHSET, gname, em, pmin)[0]
         gs.append(affinity.translate(affinity.scale(g, s, s, origin=(0, 0)), x0 * em / P.EM, y0 * em / P.EM))
     g = unary_union(gs).buffer(0) if gs else None
-    pickle.dump(g, open(fn, 'wb'))
+    st.put(key, g)
     return g
 
 
@@ -148,40 +151,24 @@ def _place(region, text_by_h):
     return None
 
 
-# rev. 0.16a: where a number goes is remembered between builds in one file (gen/model_cache/numbers.pkl): the key is
-# the part's exact mesh in print orientation, the number and the fingerprint of this code, the glyph code, the font and
-# the geometry libraries; the value is the decision of number_part (the face and the placed outline, or none). A part
-# that has not changed gets its number cut where it went before without the search (the search was 40 % of a build);
-# a changed part, a new number or changed code is searched anew. Entries not asked in a build are dropped at its end.
-_NUM_FILE = os.path.join(CACHE, 'numbers.pkl')
-_num_cache = None
-_num_used = {}
-
-
-def _num_fingerprint():
-    import hashlib, shapely, manifold3d
-    h = hashlib.md5()
+# rev. 0.16a: where a number goes is remembered between builds (fcache, gen/model_cache/numbers.pkl): the key is the
+# part's exact mesh in print orientation and the number; the fingerprint -- this code, the glyph code and the font; the
+# value is the decision of number_part (the face and the placed outline, or none). A part that has not changed gets its
+# number cut where it went before without the search (the search was 40 % of a build); a changed part, a new number or
+# changed code is searched anew. build.py drops the values it did not ask for (numbers_prune).
+def _num_store():
+    import fcache
     here = os.path.dirname(os.path.abspath(__file__))
-    for f in (__file__, os.path.join(here, '..', 'glyphgeom.py'), SANS):
-        h.update(open(f, 'rb').read())
-    h.update(f'{shapely.__version__} {getattr(manifold3d, "__version__", "")} {DEPTH} {FLOOR} {MARGIN} {HEIGHTS}'.encode())
-    return h.hexdigest()
+    return fcache.store(os.path.join(CACHE, 'numbers.pkl'),
+                        fcache.fingerprint([__file__, os.path.join(here, '..', 'glyphgeom.py'), SANS], extra=f'{DEPTH} {FLOOR} {MARGIN} {HEIGHTS}'))
+
+
+def numbers_prune():
+    _num_store().prune()
 
 
 def _num_key(mesh, n, bottom_only):
     import hashlib
-    global _num_cache
-    if _num_cache is None:
-        _num_cache = {'fp': _num_fingerprint(), 'map': {}}
-        try:
-            with open(_NUM_FILE, 'rb') as f:
-                old = pickle.load(f)
-            if old.get('fp') == _num_cache['fp']:
-                _num_cache['map'] = old['map']
-        except (OSError, EOFError, pickle.UnpicklingError, KeyError, AttributeError):
-            pass
-        import atexit
-        atexit.register(_num_save)
     V, F = geo.to_arrays(mesh)
     h = hashlib.md5(np.ascontiguousarray(V, np.float64).tobytes())
     h.update(np.ascontiguousarray(F, np.int64).tobytes())
@@ -189,22 +176,11 @@ def _num_key(mesh, n, bottom_only):
     return h.hexdigest()
 
 
-def _num_save():
-    if _num_cache is None or not _num_used:
-        return
-    os.makedirs(CACHE, exist_ok=True)
-    tmp = _NUM_FILE + '.tmp'
-    with open(tmp, 'wb') as f:
-        pickle.dump({'fp': _num_cache['fp'], 'map': dict(_num_used)}, f)
-    os.replace(tmp, _NUM_FILE)
-
-
 def number_part(mesh, n, bottom_only=False):
     """As _number_part, but a number that would split the part (a thin bridge cut through) is dropped."""
-    key = _num_key(mesh, n, bottom_only)
-    hit = _num_cache['map'].get(key)
+    key, st = _num_key(mesh, n, bottom_only), _num_store()
+    hit = st.get(key)
     if hit is not None:
-        _num_used[key] = hit
         where, wkb = hit
         if where is None:
             return mesh, None
@@ -213,7 +189,7 @@ def number_part(mesh, n, bottom_only=False):
     m2, where, pl = _number_part(mesh, n, bottom_only)
     if where is not None and len(m2.decompose()) != len(mesh.decompose()):
         m2, where, pl = mesh, None, None
-    _num_used[key] = (where, None if pl is None else pl.wkb)
+    st.put(key, (where, None if pl is None else pl.wkb))
     return m2, where
 
 

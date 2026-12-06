@@ -1939,8 +1939,9 @@ def carriage(st):
                       'труба 30 мм (ПВХ или печать), 230 мм, с прорезью', mov='carriage'))
     guide = geo.Manifold.batch_hull([cyl((xc - 110, 24, 135), (xc + 110, 24, 135), 0.8, 8),
                                      cyl((xc - 110, 1.0, 150), (xc + 110, 1.0, 150), 0.8, 8)])
-    parts.append(Part('paper guide', 'carriage', 'cut', guide, COL['carriage'], 'guide_sheet', 'жесть',
-                      'направляющая бумаги — полоса 0,5 мм', mov='carriage'))
+    # rev. 0.16a: printed (the drawn strip is 1.6 mm thick; as tin 0.5 mm it was counted at 77 g of steel in the masses)
+    parts.append(Part('paper guide', 'carriage', 'print', guide, COL['carriage'], 'paper_guide', 'PETG',
+                      'направляющая бумаги — печатная пластина 1,6 мм (ред. 0.16a)', mov='carriage'))
     # rev. 0.14 (physics checks, stage 1): the guide and the rest hung in the air; cheeks on the end plates carry them
     xe0, xe1 = xc - P.CAR_HALF + 3, xc + P.CAR_HALF - 3          # inner faces of the end plates
     for sx, (u0, u1) in ((-1, (xe0, xc - 110)), (1, (xc + 110, xe1))):

@@ -153,11 +153,11 @@ def _mkmk_raise(D, top_ref):
 
 def load(D, slug):
     """Cached compute(): (H, k_bar, dy, report)."""
-    fn = os.path.join(D.CACHE, f'heights_v{VERSION}.json')
-    if os.path.exists(fn):
-        j = json.load(open(fn))
-        H = {(int(k) if k.isdigit() else k): v for k, v in j['H'].items()}
-        return H, j['k_bar'], j['dy'], j['rep']
-    H, k_bar, dy, rep = compute(D, slug)
-    json.dump(dict(H={str(k): v for k, v in H.items()}, k_bar=k_bar, dy=dy, rep=rep), open(fn, 'w'), ensure_ascii=False, indent=1)
-    return H, k_bar, dy, rep
+    import fcache                          # rev. 0.16a: in the font's CACHE/heights.pkl, under the code's fingerprint
+    st = fcache.store(os.path.join(D.CACHE, 'heights.pkl'), D.glyph_fp(os.path.abspath(__file__)))
+    key = f'v{VERSION}'
+    if key in st:
+        return st.get(key)
+    out = compute(D, slug)
+    st.put(key, out)
+    return out

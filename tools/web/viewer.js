@@ -223,7 +223,8 @@ async function loadModel() {
     return creased(pos, idx, 32);
   }
   const meshes = [],
-    caps = {};
+    caps = {},
+    deformed = [];
   let ribbonMesh = null,
     ribbonRest = null,
     ribbonLast = -1;
@@ -240,6 +241,9 @@ async function loadModel() {
     if (p.n === 'paper') m.visible = false; // the printed sheet below replaces it
     scene.add(m);
     meshes.push(m);
+    // rev. 0.16a: parts whose shape the model rebuilds in each state (tapes, slotted levers): their vertices follow
+    if (p.d || (p.m && p.m.t === 'wt' && (p.m.w === 'lev' || p.m.w === 'amp')))
+      deformed.push({ mesh: m, rest: g.attributes.position.array.slice(), key: null });
     if (p.n.startsWith('cap ')) {
       g.computeBoundingBox();
       caps[p.m.n] = m;
@@ -850,6 +854,13 @@ async function loadModel() {
         if (m.s === 'cock') return base.multiply(T(0, 0, C.COCK.lift * st.cock));
         if (m.s === 'cock_lever')
           return base.multiply(rX(Math.atan2(C.COCK.lift * st.cock, C.COCK.rc), C.HAMMER[0], C.HAMMER[1]));
+        if (m.s === 'wspring') {
+          // rev. 0.16a: the row wedge's spring: from the wedge's tail (moves with the wedge) to the fixed lug
+          const d = st.detent,
+            A = m.a0.map((v, i) => v + d * (m.a1[i] - v)),
+            B = m.b0.map((v, i) => v + d * (m.b1[i] - v));
+          return base.multiply(stretch(m.a0, m.b0, A, B));
+        }
         if (m.s === 'rowwedge') {
           const a = C.ROWDET.dir * deg,
             d = C.ROWDET.stroke * st.detent;
@@ -869,10 +880,12 @@ async function loadModel() {
             return base.multiply(T(0, sd * q.y[m.i], C.SEL_RISE * (st.bits[m.b] || 0))); // rev. 0.16: the pin rides on the rod's finger
           case 'node':
             return base.multiply(T(0, sd * q.n[m.i], 0));
-          case 'lev':
-            return base.multiply(leverM(m.xa, m.xb, m.y, m.y + sd * q.n[m.i - 1], m.y + sd * q.y[m.i]));
+          case 'lev': // rev. 0.16a: the lever is laid between its pins by deformLever (as the model builds it)
+            m._d = [sd * q.n[m.i - 1], sd * q.y[m.i], sd * q.n[m.i]];
+            return base;
           case 'amp':
-            return base.multiply(leverM(m.xa, m.xb, m.y, m.y + sd * q.yo, m.y + sd * q.yF));
+            m._d = [sd * q.yo, sd * q.yF, sd * q.n[q.n.length - 1]];
+            return base;
           case 'fs':
             return base.multiply(T(0, sd * q.yF, 0));
           case 'bail':
@@ -1044,6 +1057,139 @@ async function loadModel() {
     }
     p.needsUpdate = true;
   }
+  // rev. 0.16a: the vertices of the parts the model rebuilds in every state, by the model's own rules (webexport
+  // takes the numbers from the model's meshes): the return run of the rotate tape follows the slider; the escapement
+  // tape is wound round the U drum to its anchor, which turns with the drum; a slotted lever lies between its pins
+  // (its pads keep their length, the pins keep their shape)
+  function deformKey(u) {
+    if (u.d && u.d.t === 'yband') return st.pos;
+    if (u.d && u.d.t === 'arc') return Math.max(st.frames.W || 0, st.frames.Wr || 0);
+    return u.m._d ? u.m._d.join(',') : '';
+  }
+  function deformParts() {
+    for (const df of deformed) {
+      const u = df.mesh.userData,
+        key = deformKey(u);
+      if (key === df.key) continue;
+      df.key = key;
+      const pa = df.mesh.geometry.attributes.position,
+        a = pa.array,
+        r = df.rest;
+      if (u.d && u.d.t === 'yband') {
+        const d = u.d,
+          k = (d.y1 - (st.pos - HOMEP) * C.TAPE - d.y0) / (d.y1 - d.y0);
+        for (let i = 0; i < r.length; i += 3) {
+          a[i] = r[i];
+          a[i + 2] = r[i + 2];
+          a[i + 1] = r[i] >= d.x && r[i + 1] >= d.y0 ? d.y0 + (r[i + 1] - d.y0) * k : r[i + 1];
+        }
+      } else if (u.d && u.d.t === 'arc') {
+        const d = u.d,
+          [cx, cy] = d.c,
+          norm = (x) => ((((x + 180) % 360) + 360) % 360) - 180,
+          S0 = norm(d.a0 - d.f),
+          S = S0 + d.k * key;
+        for (let i = 0; i < r.length; i += 3) {
+          const x = r[i] - cx,
+            y = r[i + 1] - cy,
+            rho = Math.hypot(x, y);
+          a[i] = r[i];
+          a[i + 1] = r[i + 1];
+          a[i + 2] = r[i + 2];
+          if (rho < d.r[0] || rho > d.r[1]) continue;
+          const dl = norm(Math.atan2(y, x) / deg - d.f);
+          if (dl * S0 < 0 || Math.abs(dl) > Math.abs(S0) + 0.5) continue;
+          const ps = (d.f + (dl * S) / S0) * deg;
+          a[i] = cx + rho * Math.cos(ps);
+          a[i + 1] = cy + rho * Math.sin(ps);
+        }
+      } else {
+        const m = u.m,
+          [dA, dB, dN] = m._d || [0, 0, 0],
+          L0 = Math.abs(m.xb - m.xa),
+          ex0 = Math.sign(m.xb - m.xa) || 1,
+          A1 = [m.xa, m.y + dA],
+          ux = m.xb - m.xa,
+          uy = dB - dA,
+          L1 = Math.hypot(ux, uy),
+          e1 = [ux / L1, uy / L1],
+          n1 = [-e1[1], e1[0]];
+        // pins: lever -- at its two ends and at the node it carries; amplifier -- output and input
+        const pins = m.w === 'lev' ? [[m.xa, dA], [m.xb, dB], [m.xn, dN]] : [[m.xo, dA], [m.xi, dN]];
+        for (let i = 0; i < r.length; i += 3) {
+          const x = r[i],
+            y = r[i + 1];
+          a[i + 2] = r[i + 2];
+          let pin = null;
+          for (const pp of pins) if ((x - pp[0]) ** 2 + (y - m.y) ** 2 <= 1.12 * 1.12) pin = pp;
+          if (pin) {
+            a[i] = x;
+            a[i + 1] = y + pin[1];
+            continue;
+          }
+          const uu = (x - m.xa) * ex0,
+            v = (y - m.y) * ex0,
+            u2 = uu <= 0 ? uu : uu >= L0 ? uu + (L1 - L0) : (uu * L1) / L0;
+          a[i] = A1[0] + u2 * e1[0] + v * n1[0];
+          a[i + 1] = A1[1] + u2 * e1[1] + v * n1[1];
+        }
+      }
+      pa.needsUpdate = true;
+      df.mesh.geometry.computeVertexNormals();
+      df.mesh.geometry.computeBoundingSphere();
+    }
+  }
+  // rev. 0.16a: the blow (parts.pressed): where the hammer has gone past the sheet's back, the sheet under it is carried
+  // in front of it as a layer of its own thickness, and where that layer goes past the ribbon's back, the ribbon too
+  const PR = C.PRESS,
+    pressGeo = (y0, y1, x0, x1, z0, z1) => {
+      const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
+      g.translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+      return g;
+    };
+  const pressMesh = {};
+  for (const [n, col] of [['paper', 0xfbfaf6], ['ribbon', 0x2b2b33]]) {
+    const pm = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: col, roughness: 0.9 }));
+    pm.userData = { n, g: n === 'paper' ? 'paper' : 'ribbon', press: true };
+    pm.visible = false;
+    scene.add(pm);
+    pressMesh[n] = pm;
+  }
+  const hammerMesh = meshes.find((o) => o.userData.n === 'hammer');
+  function pressParts() {
+    pressMesh.paper.visible = pressMesh.ribbon.visible = false;
+    if (!hammerMesh || !(st.hammer > 0.8)) return;
+    hammerMesh.updateMatrixWorld(true);
+    const pa = hammerMesh.geometry.attributes.position,
+      v = new THREE.Vector3(),
+      W = [];
+    let ymin = Infinity;
+    for (let i = 0; i < pa.count; i++) {
+      v.fromBufferAttribute(pa, i).applyMatrix4(hammerMesh.matrixWorld);
+      W.push(v.x, v.y, v.z);
+      if (v.y < ymin) ymin = v.y;
+    }
+    const lay = (yb, t, n) => {
+      // the part of the pusher (the hammer, shifted by t * n for the second layer) in front of yb, and the layer
+      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (let i = 0; i < W.length; i += 3)
+        if (W[i + 1] <= yb + t * n) {
+          x0 = Math.min(x0, W[i]); x1 = Math.max(x1, W[i]);
+          z0 = Math.min(z0, W[i + 2]); z1 = Math.max(z1, W[i + 2]);
+        }
+      return [x0, x1, z0, z1];
+    };
+    if (ymin > PR.pb + 1e-6) return;
+    const [x0, x1, z0, z1] = lay(PR.pb, PR.pt, 1);
+    pressMesh.paper.geometry.dispose();
+    pressMesh.paper.geometry = pressGeo(ymin - PR.pt, PR.pb, x0, x1, z0, z1);
+    pressMesh.paper.visible = true;
+    if (ymin - PR.pt > PR.rb + 1e-6) return;
+    const [u0, u1, w0, w1] = lay(PR.rb, PR.pt + PR.rt, 1);
+    pressMesh.ribbon.geometry.dispose();
+    pressMesh.ribbon.geometry = pressGeo(ymin - PR.pt - PR.rt, PR.rb, u0, u1, w0, w1);
+    pressMesh.ribbon.visible = true;
+  }
   function applyState() {
     treeCache = null;
     bendRibbon();
@@ -1054,6 +1200,8 @@ async function loadModel() {
       if (ex && e > 0) mesh.matrix.copy(TMP.makeTranslation(ex[0] * e, ex[1] * e, ex[2] * e)).multiply(mm);
       else mesh.matrix.copy(mm);
     }
+    deformParts();
+    pressParts();
     const ec = EXPL.carriage;
     sheetGroup.position.set(st.car - C.CAR0 + ec[0] * e, ec[1] * e, ec[2] * e);
     laySheet(sheetTopZ() - sheetShift() - NIP_Z); // rev. 0.15: the sheet let down; rev. 0.16a: drawn back over the roller

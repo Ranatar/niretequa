@@ -1,2 +1,6 @@
-gen/model_cache/
+# rev. 0.16a: the build's caches are kept (gen/model_cache/*.pkl, one file per kind, fcache.py); the old per-glyph files are not
+gen/model_cache/**/*.tmp
+gen/model_cache/**/slug_*.pkl
+gen/model_cache/**/kcap_*.pkl
+gen/model_cache/**/heights_v*.json
 __pycache__/

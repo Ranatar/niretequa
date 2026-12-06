@@ -126,6 +126,7 @@ for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: (kv[0][0], kv[1
                          vol=round(float(u['vol']), 0), mass=round(float(u['vol']) * DENS, 1), first=u['names'][0], names=u['names'],
                          number_on=where, bodies=bodies))
 json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii=False, indent=1)
+relief.numbers_prune()           # rev. 0.16a: the numbers' cache keeps only this build's parts
 # rev. 0.12a: the device is a decal (data/device/*.svg), not parts: no colour files
 import shutil
 shutil.rmtree(os.path.join(out, 'stl', 'device'), ignore_errors=True)

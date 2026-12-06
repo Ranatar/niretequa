@@ -17,13 +17,16 @@ _slugs = {}
 
 
 def slug(name):
+    """A glyph thickened for printing; rev. 0.16a: cached in CACHE/slugs.pkl (fcache; CACHE is per font)."""
     if name not in _slugs:
-        fn = os.path.join(CACHE, D.fsname(f'slug_{name}_{P.EM:.3f}_{PMIN}.pkl'))        # rev. 0.11: CACHE is per font
-        if os.path.exists(fn):
-            _slugs[name] = pickle.load(open(fn, 'rb'))
+        import fcache
+        st = fcache.store(os.path.join(CACHE, 'slugs.pkl'), D.glyph_fp())
+        key = f'{name}|{P.EM:.3f}|{PMIN}'
+        if key in st:
+            _slugs[name] = st.get(key)
         else:
             g = slug_geometry(D.GLYPHSET, name, P.EM, PMIN)[0]
-            pickle.dump(g, open(fn, 'wb')); _slugs[name] = g
+            st.put(key, g); _slugs[name] = g
     return _slugs[name]
 
 
