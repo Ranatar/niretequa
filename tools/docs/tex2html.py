@@ -9,7 +9,10 @@ Needs the PDF built first (docs/src/build/main.aux gives the numbers of the sect
     outlines, so the drawing is the PDF's;
   - the tengwar of the text and the tables ({\\tgsmall\\symbol{"E071}}) stay text, in the font of the machine
     (@font-face from fonts/ of the repository, like the document's PT fonts);
-  - the rest is pandoc's (LaTeX -> HTML5, formulas as MathML); \\ref and the figures' numbers are put in from the .aux;
+  - the rest is pandoc's (LaTeX -> HTML5); \\ref and the figures' numbers are put in from the .aux;
+  - formulas stay TeX and are set in the browser by KaTeX (docs/html/katex/: katex.min.js, .css and the woff2 fonts of
+    KaTeX 0.16.47, MIT, kept in the repository so that the page needs no network);
+  - on top: links to the PDF beside it and to the model's page (tools/docs/pages.py rewrites them for GitHub Pages);
   - photographs and renders are not copied either: the page refers to them where they lie (gen/...).
 """
 import os
@@ -225,7 +228,13 @@ def main():
     flat = os.path.join(BUILD, 'flat.tex')
     open(flat, 'w', encoding='utf-8').write(src)
     css = os.path.join(ASSETS, 'style.css')
-    r = subprocess.run(['pandoc', flat, '-f', 'latex', '-t', 'html5', '-s', '--mathml', '--number-sections', '--toc',
+    nav = os.path.join(BUILD, 'nav.html')
+    pdf = os.path.splitext(os.path.basename(OUT))[0] + '.pdf'
+    model = os.path.relpath(os.path.join(paths.WEB, 'tpm2-model.html'), OUT_DIR).replace(os.sep, '/')
+    open(nav, 'w', encoding='utf-8').write(
+        f'<nav class="doclinks"><a href="{pdf}">PDF</a> · <a href="{model}">модель машинки (3D)</a> · '
+        '<a href="https://github.com/Ranatar/niretequa">исходники</a></nav>\n')
+    r = subprocess.run(['pandoc', flat, '-f', 'latex', '-t', 'html5', '-s', '--katex=html/katex/', '--include-before-body', nav, '--number-sections', '--toc',
                         '--toc-depth=2', '-M', 'pagetitle=' + TITLE, '-M', 'lang=ru', '-c', 'html/style.css', '-o', OUT],
                        capture_output=True, text=True, cwd=OUT_DIR)
     if r.returncode:
@@ -275,6 +284,8 @@ code,tt{font-family:'PT Mono',monospace;font-size:.9em}
 .tg{font-family:'Alcarin Tengwar';font-size:1.45em;line-height:1}
 figure{margin:1.6em 0;text-align:center}
 figure img{max-width:100%;height:auto}
+.katex{font-size:1.05em}
+.math.display{display:block;overflow-x:auto}
 img.tikz{max-width:100%;height:auto}
 img.tikz-inline{max-width:none}
 figcaption{font-size:.88em;text-align:left;margin-top:.4em}
@@ -282,6 +293,7 @@ table{border-collapse:collapse;margin:1em auto;font-size:.86em}
 th,td{padding:.15em .55em;vertical-align:baseline}
 thead th{border-bottom:1px solid #888}
 table{border-top:1.5px solid #333;border-bottom:1.5px solid #333}
+nav.doclinks{font-family:'PT Sans',sans-serif;font-size:.92em;margin-bottom:1.5em}
 nav#TOC{font-family:'PT Sans',sans-serif;font-size:.92em}
 nav#TOC ul{list-style:none;padding-left:1.2em}
 a{color:#1F5FAD}

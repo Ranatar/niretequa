@@ -2,6 +2,8 @@
 
 Полный комплект проекта: исходники документа и модели, собранная модель (STL, рендеры, сборочные листы), интерактивная страница и проектный документ.
 
+На GitHub Pages (ветка `gh-pages`): модель — https://ranatar.github.io/niretequa/, документ — https://ranatar.github.io/niretequa/doc/ (PDF — `doc/tpm2-design.pdf`).
+
 ## Что где
 
 Где что лежит, записано и в `tools/paths.py`: скрипты берут пути оттуда.
@@ -9,7 +11,7 @@
 | Путь | Что это |
 |---|---|
 | `docs/tpm2-design-0.16a.pdf` | проектный документ |
-| `docs/tpm2-design-0.16a.html` | он же веб-страницей; рисунки — рядом: чертежи LaTeX в `docs/html/fig/` (SVG), шрифты и стиль в `docs/html/`, рендеры — из `gen/model/renders/` |
+| `docs/tpm2-design-0.16a.html` | он же веб-страницей: чертежи LaTeX — `docs/html/fig/` (SVG), формулы набирает KaTeX (`docs/html/katex/`, 0.16.47, лежит в репозитории), стиль — `docs/html/style.css`; рендеры и шрифты берутся из `gen/` и `fonts/` на месте, поэтому открывать его нужно в репозитории |
 | `docs/src/` | исходник документа: `main.tex`, `preamble.tex`; `docs/src/gen/` — LaTeX, который делают скрипты (таблицы, числа, рисунки: `tab_*`, `*_num`, `fig_*`, `keyboard.tex`, `bar_timing.tex`); `docs/src/build/` — служебные файлы LaTeX (не хранятся) |
 | `docs/physics/` | спецификация физических проверок (`physics_checks_spec.md`) и журнал (`physics_checks_log.md`) |
 | `Makefile` | сборка всего: литеры → модель → таблицы → страница → документ |
@@ -23,7 +25,7 @@
 | `tools/model/` | компоновочная модель на python/manifold3d: детали (`parts.py`), спуск (`escape.py`), литерные блоки (`typeblocks.py`), чтение кода (`reader.py`), высота техты (`heights.py`, `heightblock.py`), корпус (`case.py`), проверки (`checks.py`, `scenarios.py`, `contacts.py`, `strike.py`), сборка (`build.py`), наборы шрифтов (`fontset.py`), таблицы документа (`tables.py`, `readtab.py`, `fonttab.py`, `freqtab.py`), выгрузка для страницы (`webexport.py`) |
 | `tools/physics/` | физические проверки: снимок положений (`snapshot.py`), соединения (`candidates.py`, `classify.py`, `rules.py`), массы и пружины (`mass.py`, `springs.py`), ступень 1 (`stage1.py`, `stage1_run.py`, `contactgeo.py`), узлы ступени 2 (`node_*.py`), сводка (`stage2_tab.py`), ступень 2б (`shaft.py`, `stage2b*.py`), черта (`bar_timing.py`) |
 | `tools/web/` | исходники страницы (`page.html`, `viewer.js`, `transcribe.js`, `viewer.css`, `build_page.py`) и сверка страницы с моделью (`compare_model.py`) |
-| `tools/docs/` | `tex2html.py` — веб-версия документа |
+| `tools/docs/` | `tex2html.py` — веб-версия документа; `pages.py` — сайт на GitHub Pages |
 | `gen/shuttle/` | оценки и сводка челнока (`analysis.json`, `analysis_fdm.json`, `stats.json`) |
 | `gen/fdm/` | моделирование печати литер (`fdmsim*.json`, `fdm_panel*.png`); `gen/fdm/stamps/` — пробные штампы (STL, PNG, `stamps.json`) |
 | `gen/model/` | модель: `model.json`, отчёты проверок и расчётов (`contacts`, `strike`, `height`, `read`, `links`, `whiffle`, `motor`, `freq`, `visibility`, `ringswap`, `bores`, `printable`, `assembly`, `stock_parts` — `.json`), `tpm2_assembly.glb` (вся машинка glTF) |
@@ -44,6 +46,7 @@ python3 -I tools/model/build.py gen/model gen   # модель, STL, прове�
 make fonts                                       # наборы шрифтов: блоки, гребёнки, проверки (22 набора, около 50 минут)
 make                                             # таблицы, страница, документ (PDF и HTML)
 make doc                                         # только документ
+make pages                                       # сайт: ветка gh-pages рядом с репозиторием (../niretequa-pages), модель и doc/
 make web-plain                                   # по требованию: страница с неупакованной геометрией (для сверки)
 make web-single                                  # по требованию: страница одним файлом
 make pack                                        # архив ../niretequa-full.zip с проверкой имён файлов
@@ -65,6 +68,7 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 - документ — в `docs/`: PDF и его веб-версия (`tools/docs/tex2html.py`: тот же текст, чертежи LaTeX — SVG рядом, тенгвар — текстом в шрифте машинки), исходник — `docs/src/`, LaTeX от скриптов — `docs/src/gen/`, физика — `docs/physics/`; служебные файлы LaTeX (`main.aux`, `.log`, `.toc`) больше не хранятся;
 - `gen/` по темам: `shuttle/`, `fdm/` (с пробными штампами, бывший `stl/`), отчёты модели — в `gen/model/`, рисунки и логи физики — в `gen/physics/img/`, `gen/physics/log/`;
 - `tools/` по темам: `font/`, `shuttle/`, `fdm/`, `case/`, `docs/`; пути — в `tools/paths.py`;
+- сайт на GitHub Pages: модель в корне, документ в `doc/` со всеми рисунками, шрифтами, KaTeX и PDF рядом (`make pages`, `tools/docs/pages.py`); на странице модели — ссылки на документ, PDF и исходники, в документе — на PDF, модель и исходники;
 - `gen/web-plain/` больше не хранится: это та же страница с геометрией без упаковки, её читает только `compare_model.py`, собирается по требованию (`make web-plain`);
 - отпечаток кэшей сборки берёт имя файла кода, а не путь: перенос скриптов кэш не сбрасывает.
 

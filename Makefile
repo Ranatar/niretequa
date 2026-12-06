@@ -128,6 +128,12 @@ $(DOC).pdf: docs/src/main.tex docs/src/preamble.tex $(TEX_IN)
 $(DOC).html: $(DOC).pdf tools/docs/tex2html.py
 	$(PY) tools/docs/tex2html.py docs/src $@
 doc: $(DOC).pdf $(DOC).html
+# rev. 0.16b: GitHub Pages (the branch gh-pages): the model's page at the top, the document in doc/ (tools/docs/pages.py);
+# the branch is checked out beside the repository, committing and pushing it is left to the author
+PAGES?=../$(notdir $(CURDIR))-pages
+pages: $(DOC).html gen/web/tpm2-model.html
+	test -d $(PAGES) || git worktree add $(PAGES) gh-pages
+	$(PY) tools/docs/pages.py $(PAGES)
 
 gen/web/model.json: gen/model/model.json gen/model/motor.json tools/model/webexport.py
 	mkdir -p gen/web && $(PY) tools/model/webexport.py gen/web/model.json
@@ -152,4 +158,4 @@ pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
 	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
-.PHONY: all doc web web-single web-plain stl model physics pack clean
+.PHONY: all doc pages web web-single web-plain stl model physics pack clean

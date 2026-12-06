@@ -158,6 +158,12 @@ h1 {
   margin: 4px 0 0;
   max-width: 60ch;
 }
+.doclinks {
+  margin: 8px 0 0;
+}
+.doclinks a {
+  color: var(--ink);
+}
 h2 {
   font: 600 13px var(--font-display);
   text-transform: uppercase;
