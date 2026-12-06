@@ -40,8 +40,8 @@
   <link rel="stylesheet" href="html/katex/katex.min.css" />
 </head>
 <body>
-<nav class="doclinks"><a href="tpm2-design-0.16a.pdf">PDF</a> · <a href="../gen/web/tpm2-model.html">модель машинки (3D)</a> · <a href="https://github.com/Ranatar/niretequa">исходники</a></nav>
-<p><span>ПРОЕКТНЫЙ ДОКУМЕНТ · ЧЕРНОВИК 0.16a · 6 ДЕКАБРЯ 2026</span></p>
+<nav class="doclinks"><a href="tpm2-design-0.16b.pdf">PDF</a> · <a href="../gen/web/tpm2-model.html">модель машинки (3D)</a> · <a href="https://github.com/Ranatar/niretequa">исходники</a></nav>
+<p><span>ПРОЕКТНЫЙ ДОКУМЕНТ · ЧЕРНОВИК 0.16b · 6 ДЕКАБРЯ 2026</span></p>
 <p><span><strong>Тенгварская пишущая<br />
 машинка ТПМ-2</strong></span></p>
 <p><span>Механическое исполнение на челноке Хаммонда:<br />
@@ -64,6 +64,14 @@
 <p><span>Nyankonyan · продолжение проектов ТПМ-1 и ТПМ-2 (ред.
 0.1–0.3).</span></p>
 <p><strong>Что нового.</strong></p>
+<p><strong>Что нового в редакции 0.16b.</strong> Вилка вибратора ленты —
+печатная (PETG) вместо жести: стойки и спинки пальцев толще, губы на
+прежнем месте; на 10 г легче, расчёты цикла при рабочих заводах не
+изменились (§9.7, §19.2). Пробные штампы пересобраны: формы и объёмы те
+же, сетки чище. Документ лежит в <code>docs/</code>: PDF и та же
+веб-страница с рисунками рядом (<code>tools/docs/tex2html.py</code>),
+опубликованная вместе со страницей модели; файлы репозитория разложены
+по темам (<code>tools/paths.py</code>).</p>
 <p><strong>Что нового в редакции 0.16a.</strong> Над подающим валиком
 стоит отклонитель бумаги: из-под прижимных роликов лист выходил
 вертикально вверх, и ничто не уводило его на подставку; теперь печатная
@@ -346,7 +354,7 @@ class="toc-section-number">9.4</span> Связь с упором спуска</a
 class="toc-section-number">9.5</span> Молоток и взвод</a></li>
 <li><a href="#фиксатор-ряда" id="toc-фиксатор-ряда"><span
 class="toc-section-number">9.6</span> Фиксатор ряда</a></li>
-<li><a href="#вибратор-ленты" id="toc-вибратор-ленты"><span
+<li><a href="#sec:ribbon" id="toc-sec:ribbon"><span
 class="toc-section-number">9.7</span> Вибратор ленты</a></li>
 <li><a href="#блокировка-клавиатуры"
 id="toc-блокировка-клавиатуры"><span
@@ -1217,10 +1225,10 @@ class="math inline">-1</span>): верхняя кромка челнока ни�
 Чтобы при этом челнок не задел колесо фиксатора, линия печати поднята на
 9 мм (до 234 мм над столом), а бобышка направляющего прутка
 опущена.</p></li>
-<li><p><strong>Лента отходит вниз.</strong> Вибратор ленты — вилка из
-жести на ползуне под челноком — держит ленту на 10 мм ниже строки и
-поднимает её только на время удара своим кулачком. Так устроено
-большинство пишущих машинок с видимым письмом.</p></li>
+<li><p><strong>Лента отходит вниз.</strong> Вибратор ленты — вилка на
+ползуне под челноком — держит ленту на 10 мм ниже строки и поднимает её
+только на время удара своим кулачком. Так устроено большинство пишущих
+машинок с видимым письмом.</p></li>
 <li><p><strong>Ряды переставлены по частоте.</strong> Теперь каждый знак
 сначала поднимает челнок из-под строки, и дальний ряд стал дальше. Чтобы
 средний путь не вырос, ближе к строке стоят частые ряды. Частоты оценены
@@ -2859,16 +2867,21 @@ class="header-section-number">9.6</span> Фиксатор ряда</h2>
 5<span>,</span>5 мм хода ступицы, то есть почти полряда. Модель
 проверяет, что клин входит в вырез без натяга во всех восьми рядах и
 упирается в гребёнку между ними.</p>
-<h2 data-number="9.7" id="вибратор-ленты"><span
+<h2 data-number="9.7" id="sec:ribbon"><span
 class="header-section-number">9.7</span> Вибратор ленты</h2>
-<p>Лента в покое опущена на 10 мм под строку (§7). Вилка из жести на
-ползуне под челноком поднимает её на время удара. С редакции 0.9.1 у
-ленты свой, пятый кулачок: толкатель с роликом поднимает тягу вибратора
-на 10 мм с 75° по 155°, держит до 175° и опускает к 255°; длинные склоны
-держат угол давления кулачка ниже 45°. Тяга проходит рядом с размахом
-приводной качалки дерева поворота, а тяга фиксаторов перешагивает её
-мостиком на высоте 138 мм. Масса подвижной части около 6 г, сила 0,6 Н,
-на знак это 6 мкДж — на энергию цикла не влияет.</p>
+<p>Лента в покое опущена на 10 мм под строку (§7). Вилка на ползуне под
+челноком поднимает её на время удара. С редакции 0.16b вилка печатная
+(PETG): стойки 5×3 мм, пальцы 4 мм с губами 2 и 1,2 мм; до неё была
+жесть 0,5 мм. Губы стоят там же, где стояли (между лентой и листом
+0,15 мм), стойки и спинки пальцев утолщены назад, от листа: там, где
+была жесть, во всех положениях оставалось не меньше 2 мм свободного
+места. С редакции 0.9.1 у ленты свой, пятый кулачок: толкатель с роликом
+поднимает тягу вибратора на 10 мм с 75° по 155°, держит до 175° и
+опускает к 255°; длинные склоны держат угол давления кулачка ниже 45°.
+Тяга проходит рядом с размахом приводной качалки дерева поворота, а тяга
+фиксаторов перешагивает её мостиком на высоте 138 мм. Масса подвижной
+части около 6 г, сила 0,6 Н, на знак это 6 мкДж — на энергию цикла не
+влияет.</p>
 <h2 data-number="9.8" id="блокировка-клавиатуры"><span
 class="header-section-number">9.8</span> Блокировка клавиатуры</h2>
 <p>Под рычагами лежит запорная гребёнка — стальная полоса 2 мм с
@@ -7606,38 +7619,38 @@ D, B, F и E. Вал — одна координата, как в <code>motor.py
 <tr class="odd">
 <td style="text-align: left;">вал встаёт, знаков</td>
 <td style="text-align: right;">0</td>
-<td style="text-align: right;">87 (101–114°)</td>
+<td style="text-align: right;">84 (102–176°)</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">цикл, с: среднее</td>
-<td style="text-align: right;">0<span>,</span>310</td>
-<td style="text-align: right;">0<span>,</span>415</td>
-<td style="text-align: right;">0<span>,</span>315</td>
+<td style="text-align: right;">0<span>,</span>309</td>
+<td style="text-align: right;">0<span>,</span>393</td>
+<td style="text-align: right;">0<span>,</span>314</td>
 <td style="text-align: right;">0<span>,</span>273</td>
 <td style="text-align: right;">0<span>,</span>258</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">быстрее / дольше всех</td>
-<td style="text-align: right;">0<span>,</span>277 /
-0<span>,</span>511</td>
-<td style="text-align: right;">0<span>,</span>407 /
-0<span>,</span>416</td>
-<td style="text-align: right;">0<span>,</span>280 /
-0<span>,</span>520</td>
+<td style="text-align: right;">0<span>,</span>276 /
+0<span>,</span>509</td>
+<td style="text-align: right;">0<span>,</span>376 /
+0<span>,</span>458</td>
+<td style="text-align: right;">0<span>,</span>279 /
+0<span>,</span>519</td>
 <td style="text-align: right;">0<span>,</span>257 /
 0<span>,</span>406</td>
 <td style="text-align: right;">0<span>,</span>249 /
-0<span>,</span>355</td>
+0<span>,</span>356</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">удар, °</td>
 <td
 style="text-align: right;">168<span>,</span>5–170<span>,</span>1</td>
 <td
-style="text-align: right;">163<span>,</span>7–163<span>,</span>7</td>
+style="text-align: right;">164<span>,</span>0–165<span>,</span>7</td>
 <td
 style="text-align: right;">168<span>,</span>4–170<span>,</span>0</td>
 <td
@@ -7648,18 +7661,18 @@ style="text-align: right;">170<span>,</span>3–170<span>,</span>6</td>
 <tr class="odd">
 <td style="text-align: left;">боёк от листа в 200°, мм</td>
 <td style="text-align: right;">11<span>,</span>2</td>
-<td style="text-align: right;">13<span>,</span>0</td>
+<td style="text-align: right;">12<span>,</span>0</td>
 <td style="text-align: right;">11<span>,</span>0</td>
 <td style="text-align: right;">17<span>,</span>8</td>
 <td style="text-align: right;">21<span>,</span>7</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">каретка: запас до Д, мс</td>
-<td style="text-align: right;">14<span>,</span>3–125<span>,</span>3</td>
-<td style="text-align: right;">41<span>,</span>7–41<span>,</span>7</td>
-<td style="text-align: right;">14<span>,</span>5–126<span>,</span>3</td>
-<td style="text-align: right;">13<span>,</span>2–107<span>,</span>8</td>
-<td style="text-align: right;">11<span>,</span>9–92<span>,</span>5</td>
+<td style="text-align: right;">14<span>,</span>3–126<span>,</span>5</td>
+<td style="text-align: right;">41<span>,</span>7–43<span>,</span>6</td>
+<td style="text-align: right;">14<span>,</span>5–127<span>,</span>5</td>
+<td style="text-align: right;">13<span>,</span>2–108<span>,</span>5</td>
+<td style="text-align: right;">11<span>,</span>9–93<span>,</span>0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">не успевает (запас &lt; 3 мс)</td>
@@ -7672,11 +7685,11 @@ style="text-align: right;">170<span>,</span>3–170<span>,</span>6</td>
 <tr class="even">
 <td style="text-align: left;">щупы на зубцах, °</td>
 <td
-style="text-align: right;">123<span>,</span>8–141<span>,</span>6</td>
+style="text-align: right;">123<span>,</span>9–141<span>,</span>9</td>
 <td
-style="text-align: right;">123<span>,</span>2–123<span>,</span>2</td>
+style="text-align: right;">123<span>,</span>2–128<span>,</span>7</td>
 <td
-style="text-align: right;">123<span>,</span>6–141<span>,</span>2</td>
+style="text-align: right;">123<span>,</span>7–141<span>,</span>5</td>
 <td
 style="text-align: right;">126<span>,</span>1–143<span>,</span>0</td>
 <td
@@ -7685,23 +7698,23 @@ style="text-align: right;">126<span>,</span>2–143<span>,</span>4</td>
 <tr class="odd">
 <td style="text-align: left;">толкатель взвода: запас, Н</td>
 <td style="text-align: right;">0<span>,</span>69</td>
-<td style="text-align: right;">-0<span>,</span>10</td>
+<td style="text-align: right;">0<span>,</span>20</td>
 <td style="text-align: right;">0<span>,</span>69</td>
 <td style="text-align: right;">0<span>,</span>64</td>
 <td style="text-align: right;">0<span>,</span>56</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">обратные ролики, Н</td>
-<td style="text-align: right;">31 / 88</td>
-<td style="text-align: right;">0 / 0</td>
 <td style="text-align: right;">30 / 88</td>
-<td style="text-align: right;">43 / 124</td>
-<td style="text-align: right;">51 / 197</td>
+<td style="text-align: right;">4 / 15</td>
+<td style="text-align: right;">30 / 88</td>
+<td style="text-align: right;">43 / 127</td>
+<td style="text-align: right;">51 / 198</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ветви ленты, Н</td>
-<td style="text-align: right;">5<span>,</span>7–26<span>,</span>3</td>
-<td style="text-align: right;">16<span>,</span>0–16<span>,</span>0</td>
+<td style="text-align: right;">5<span>,</span>8–26<span>,</span>2</td>
+<td style="text-align: right;">12<span>,</span>1–19<span>,</span>9</td>
 <td style="text-align: right;">5<span>,</span>8–26<span>,</span>2</td>
 <td style="text-align: right;">4<span>,</span>9–27<span>,</span>1</td>
 <td style="text-align: right;">3<span>,</span>8–28<span>,</span>2</td>
@@ -8126,6 +8139,21 @@ class="math inline">k_{\text{bar}}</span> на гребёнку и выделе�
 сочетаний каретка не успевает в 20 крайних (было 24), наихудшее
 опоздание — 8,5 мс (было 13,0). Успевание листа у черты не
 изменилось.</p>
+<p><strong>Ред. 0.16b: печатный вибратор ленты.</strong> Вилка вибратора
+теперь печатная (§9.7): 5,2 г PETG вместо 15,0 г жести, подвижное тело
+ленты (вилка, тяга, лента) легче на 10 г — 13,5 г вместо 23,3. Новых
+соединений и тел без пути к раме нет, ступень 1 и узлы ступени 2 не
+изменились. В ступени 2б при рабочих заводах (конец, наименьший рабочий,
+половина и полный) время цикла, угол удара и запасы те же с точностью до
+1 мс и 0,1°; запас до собачки Д — по-прежнему не меньше 11,9 мс. Лучше
+стало при моменте ниже рабочего (средний завод, 29,6 мН<span
+class="math inline">\cdot</span>м): вал встаёт на 84 знаках из 88 вместо
+87, запас прижима толкателя взвода на холостом цикле <span
+class="math inline">+0{,}20</span> Н вместо <span
+class="math inline">-0{,}10</span>. В разбросе из 500 сочетаний каретка
+по-прежнему не успевает в 20 крайних, худший запас <span
+class="math inline">-8{,}5</span> мс; запас завода — те же 620
+знаков.</p>
 <p><strong>Что не проверено.</strong> Без стенда остаются характеристика
 тормоза регулятора (уставка и крутизна: в расчёте 0,08 Н<span
 class="math inline">\cdot</span>м на рад/с; с пружиной из стали 2000 МПа
@@ -9695,8 +9723,8 @@ class="math inline">\times</span>0,8 мм (сталь 2000 МПа), перед
 <tr class="odd">
 <td style="text-align: left;">вибратор ленты</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">вилка из жести на ползуне, опускает ленту
-на 10 мм под строку</td>
+<td style="text-align: left;">печатная вилка (PETG) на ползуне, опускает
+ленту на 10 мм под строку</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">U-образная рама и ползун</td>
@@ -12565,50 +12593,49 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">350</td>
-<td style="text-align: left;"><code>W follower</code></td>
+<td style="text-align: left;"><code>ribbon vibrator</code></td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">Лента</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">351</td>
-<td style="text-align: left;"><code>W latch pawl</code></td>
+<td style="text-align: left;"><code>W follower</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">352</td>
-<td style="text-align: left;"><code>W latch rack</code></td>
+<td style="text-align: left;"><code>W latch pawl</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">353</td>
-<td style="text-align: left;"><code>W wire bracket</code></td>
+<td style="text-align: left;"><code>W latch rack</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">354</td>
-<td style="text-align: left;"><code>W follower bracket</code></td>
+<td style="text-align: left;"><code>W wire bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">355</td>
-<td style="text-align: left;"><code>lift summing lever 1</code></td>
+<td style="text-align: left;"><code>W follower bracket</code></td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">Печатающий узел: плита, деревья,
-фиксаторы</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">356</td>
-<td style="text-align: left;"><code>lift summing lever 2</code></td>
+<td style="text-align: left;"><code>lift summing lever 1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
@@ -12616,7 +12643,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">357</td>
-<td style="text-align: left;"><code>rotate summing lever 1</code></td>
+<td style="text-align: left;"><code>lift summing lever 2</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
@@ -12624,7 +12651,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">358</td>
-<td style="text-align: left;"><code>rotate summing lever 2</code></td>
+<td style="text-align: left;"><code>rotate summing lever 1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
@@ -12632,7 +12659,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">359</td>
-<td style="text-align: left;"><code>rotate summing lever 3</code></td>
+<td style="text-align: left;"><code>rotate summing lever 2</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
@@ -12640,20 +12667,28 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">360</td>
+<td style="text-align: left;"><code>rotate summing lever 3</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Печатающий узел: плита, деревья,
+фиксаторы</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">361</td>
 <td style="text-align: left;"><code>Y rod eye</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">361</td>
+<tr class="even">
+<td style="text-align: right;">362</td>
 <td style="text-align: left;"><code>zero stop M bridge</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">362</td>
+<tr class="odd">
+<td style="text-align: right;">363</td>
 <td style="text-align: left;"><code>zero stop</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Остов</td>

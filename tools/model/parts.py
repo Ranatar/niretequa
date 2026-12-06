@@ -404,6 +404,13 @@ def lever_pieces(k, m=None):
     return [lay_flat_x(front), lay_flat_x(rear)]
 
 
+def _lay_back_y(m):
+    """rev. 0.16b: a part flat in Y laid with its back (-Y) on the bed (Y -> Z)."""
+    m = m.rotate((90, 0, 0))
+    b = m.bounding_box()
+    return m.translate((-b[0], -b[1], -b[2]))
+
+
 def lay_flat_x(m):
     """Lay a part whose thin direction is X onto the bed (X -> Z)."""
     m = m.rotate((0, 90, 0))
@@ -2371,23 +2378,27 @@ def ribbon(st):
         zf = zs - 7.0 - 3.0                       # on the post's arm, under the spool
         g = box(sx * 152 - 2, sx * 152 + 2, -24.0, -0.5, zf, zf + 2.0) + box(sx * 152 - 2, sx * 152 + 2, -2.5, -0.5, zf, Z_RIB + 9)
         parts.append(Part(f'ribbon guide {sx:+d}', 'ribbon', 'print', g, (110, 112, 120), 'ribbon_guide', 'PETG'))
-    # vibrator: a steel fork on a vertical slide fixed to the U-frame arm; two fingers carry the ribbon
+    # vibrator: a fork on a vertical slide fixed to the U-frame arm; two fingers carry the ribbon.
+    # rev. 0.16b: printed PETG instead of tin 0.5 mm: the backs and the stems are thicker (to y -6, where the tin's
+    # outline left 2 mm free all round in every state), the fingers keep their 4 mm (wider, they would catch the ribbon
+    # where it runs down to the spools) and the lips stay where they were (the ribbon's gap to the sheet)
     fing = []
     for x in (xl, xr):
-        fing.append(box(x - 2.0, x + 2.0, -4.0, P.RIBBON_Y + 0.15, Z_RIB - 8.5, Z_RIB - 6.5))      # lower lip under the ribbon
-        fing.append(box(x - 2.0, x + 2.0, -4.0, -3.3, Z_RIB - 8.5, Z_RIB + 7.5))      # back of the finger
-        fing.append(box(x - 2.0, x + 2.0, -4.0, P.RIBBON_Y + 0.15, Z_RIB + 6.5, Z_RIB + 7.5))      # upper lip
+        fing.append(box(x - 2.0, x + 2.0, -6.0, P.RIBBON_Y + 0.15, Z_RIB - 8.5, Z_RIB - 6.5))      # lower lip under the ribbon
+        fing.append(box(x - 2.0, x + 2.0, -6.0, -3.3, Z_RIB - 8.5, Z_RIB + 7.5))      # back of the finger (2.7 mm)
+        fing.append(box(x - 2.0, x + 2.0, -6.0, P.RIBBON_Y + 0.15, Z_RIB + 6.5, Z_RIB + 7.7))      # upper lip (1.2 mm)
     # stems outside the shuttle (radius > 60 from its axis) down to a cross bar under the shuttle; rev. 0.9b: the bar
     # sits on the ribbon link, which its own cam (same profile as the detents, 10 mm) lifts
     zc0 = RIB_LINK_Z[1]
-    stem = union([box(x - 2.0, x + 2.0, -4.0, -3.0, zc0, Z_RIB - 8.5) for x in (xl, xr)])
-    stem = stem + box(xl - 2.0, xr + 2.0, -6.0, RIB_LINK_Y[1], zc0, zc0 + 2.5)
+    stem = union([box(x - 2.5, x + 2.5, -6.0, -3.0, zc0, Z_RIB - 8.5) for x in (xl, xr)])          # 5 x 3 mm
+    stem = stem + box(xl - 2.5, xr + 2.5, -6.0, RIB_LINK_Y[1], zc0, zc0 + 2.5)
     lk = box(xr - 2.0, CAM_X['ribbon'] + 4 + P.SLIDE_MAX + dx, *RIB_LINK_Y, *RIB_LINK_Z)
     parts.append(Part('ribbon link', 'ribbon', 'cut', lk.translate((0, 0, lz)), COL['steel'], 'strip3x3', 'сталь',
                       'тяга вибратора: кулачок ленты поднимает её на 10 мм', mov='ribbon'))
     vib = (union(fing) + stem).translate((0, 0, lz))
-    parts.append(Part('ribbon vibrator', 'ribbon', 'cut', vib, (90, 92, 100), 'vibrator', 'жесть',
-                      'вибратор ленты: вилка из жести 0,5 мм на ползуне; ход 10 мм', mov='ribbon'))
+    parts.append(Part('ribbon vibrator', 'ribbon', 'print', vib, (90, 92, 100), 'vibrator', 'PETG',
+                      'вибратор ленты: печатная вилка, стойки 5×3 мм, пальцы 4 мм, губы 2 и 1,2 мм; ход 10 мм (ред. 0.16b, была жесть)', mov='ribbon',
+                      printable=lambda: _lay_back_y(union(fing) + stem)))
     return parts
 
 
