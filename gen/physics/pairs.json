@@ -19313,6 +19313,23 @@
 },
 {
 "a": "carriage end plate -1",
+"b": "paper deflector cheek -1",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-30.444,
+9.339,
+341.0
+],
+"pb": [
+-27.0,
+8.765,
+342.231
+]
+},
+{
+"a": "carriage end plate -1",
 "b": "paper rest arm -1",
 "gap": 0.0,
 "overlap": 0.0,
@@ -19568,6 +19585,23 @@
 },
 {
 "a": "carriage end plate +1",
+"b": "paper deflector cheek +1",
+"gap": 0.0,
+"overlap": -0.0,
+"allow": false,
+"pa": [
+203.0,
+-2.768,
+332.994
+],
+"pb": [
+202.599,
+-0.147,
+334.052
+]
+},
+{
+"a": "carriage end plate +1",
 "b": "paper rest arm +1",
 "gap": 0.0,
 "overlap": 0.0,
@@ -19689,7 +19723,7 @@
 "a": "feed roller",
 "b": "paper",
 "gap": 0.0,
-"overlap": 10.965,
+"overlap": 97.245,
 "allow": true,
 "pa": [
 -21.078,
@@ -19739,17 +19773,17 @@
 {
 "a": "pinch roller -1",
 "b": "paper",
-"gap": 0.1,
+"gap": 0.05,
 "overlap": 0.0,
 "allow": true,
 "pa": [
-14.0,
+2.0,
 -0.1,
 329.0
 ],
 "pb": [
-14.0,
-0.0,
+2.0,
+-0.05,
 329.0
 ]
 },
@@ -19773,17 +19807,17 @@
 {
 "a": "pinch roller +1",
 "b": "paper",
-"gap": 0.1,
+"gap": 0.05,
 "overlap": 0.0,
 "allow": true,
 "pa": [
-174.0,
+162.0,
 -0.1,
 329.0
 ],
 "pb": [
-174.0,
-0.0,
+162.0,
+-0.05,
 329.0
 ]
 },
@@ -20295,6 +20329,40 @@
 32.0,
 -0.15,
 217.5
+]
+},
+{
+"a": "paper deflector",
+"b": "paper deflector cheek -1",
+"gap": 0.0,
+"overlap": -0.0,
+"allow": false,
+"pa": [
+-22.0,
+-0.902,
+333.413
+],
+"pb": [
+-22.0,
+-0.902,
+333.413
+]
+},
+{
+"a": "paper deflector",
+"b": "paper deflector cheek +1",
+"gap": 0.0,
+"overlap": -0.0,
+"allow": false,
+"pa": [
+198.0,
+3.216,
+337.167
+],
+"pb": [
+198.0,
+3.418,
+337.144
 ]
 },
 {

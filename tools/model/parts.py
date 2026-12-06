@@ -1,6 +1,7 @@
 """Parts of the TPM-2 layout model. Every builder returns Part objects in world coordinates for a State.
 kind: 'print' (FDM), 'buy' (purchased), 'cut' (cut from stock), 'ref' (paper, ribbon: not made)."""
 import math
+import os
 from dataclasses import dataclass, field
 import numpy as np
 from manifold3d import OpType, CrossSection, Manifold, JoinType
@@ -64,6 +65,10 @@ class State:
 
     def lift(self):
         return (self.row - P.HOME_ROW) * P.RH
+
+
+_STATE_FIELDS = frozenset(State.__dataclass_fields__)
+State.__getattribute__ = lambda self, name: _state_get(self, name)
 
 
 @dataclass
@@ -1982,13 +1987,19 @@ def carriage(st):
                       note='модуль 1,0106 мм; печатается двумя частями', mov='carriage'))
     parts += margins(st, rack_y)
     parts += roller_knobs(st) + return_lever(st)
-    # paper: from the guide up past the print line, over the roller onto the rest
+    # paper: from the guide up past the print line, round the roller onto the rest. rev. 0.16a: out of the nip (the pinch
+    # rollers in front, at the roller's axis) the sheet would stand straight up in front of the rest; the deflector turns
+    # it round the roller to SHEET_WRAP, where it leaves the roller along the rest's slope. The path is fixed: the rocker
+    # and the line feed turn the roller and the sheet runs along it (before 0.16a the whole strip was let down).
+    pts = paper_path(xc)
     pap = box(xc - 108, xc + 108, 0.0, 0.1, 150, rz)
-    pap = pap + box(xc - 108, xc + 108, ry - 0.05, ry + 0.05, rz + rr, rz + rr + 0.1)
-    rest = rotx(box(xc - 108, xc + 108, ry, ry + 90, rz + rr, rz + rr + 0.1), 25, ry, rz + rr)
-    import heightblock as HB
-    sh = HB.sheet_shift(st)                      # rev. 0.15: let down by the rocker for a tehta over a tall letter or a bar
-    parts.append(Part('paper', 'paper', 'ref', (pap + rest).translate((0, 0, -sh)), COL['paper'], None, mov='carriage'))
+    for a, b in zip(pts[:-1], pts[1:]):
+        pap = pap + geo.Manifold.batch_hull([box(xc - 108, xc + 108, a[0] - 0.05, a[0] + 0.05, a[1] - 0.05, a[1] + 0.05),
+                                             box(xc - 108, xc + 108, b[0] - 0.05, b[0] + 0.05, b[1] - 0.05, b[1] + 0.05)])
+    parts.append(Part('paper', 'paper', 'ref', pap, COL['paper'], None, mov='carriage'))
+    for q in deflector(P.CAR_X_START):          # built at the carriage's start and moved: the same vertices in every state
+        q.mesh = q.mesh.translate((xc - P.CAR_X_START, 0, 0))
+        parts.append(q)
     parts.append(Part('paper rest', 'carriage', 'print', rotx(box(xc - 100, xc + 100, ry + 6, ry + 80, rz + rr - 2.5, rz + rr - 0.5), 25, ry, rz + rr),
                       COL['carriage'], 'paper_rest', 'PETG', mov='carriage', printable=lambda: box(0, 200, 0, 74, 0, 2)))
     for sx, (u0, u1) in ((-1, (xc - P.CAR_HALF + 3, xc - 100)), (1, (xc + 100, xc + P.CAR_HALF - 3))):   # rev. 0.14
@@ -1996,6 +2007,62 @@ def carriage(st):
         parts.append(Part(f'paper rest arm {sx:+d}', 'carriage', 'print', arm, COL['carriage'], 'rest_arm', 'PETG',
                           note='кронштейн подставки бумаги на торцевой стенке (ред. 0.14)', mov='carriage'))
     return parts
+
+
+# ------------------------------------------------------------------ rev. 0.16a: the paper deflector
+SHEET_WRAP = 90.0 - 25.0       # deg from the nip round the roller: there the roller's tangent has the rest's slope
+DEFL_GAP = 2.0                 # the deflector's inner face over the roller's surface
+DEFL_A0 = 30.0                 # its front end, deg from the nip (over the pinch rollers, 1.8 mm clear of them)
+DEFL_RUN = 10.0                # its straight end along the rest's slope, from the end of the arc
+DEFL_T = 0.5                   # tin, as the paper guide
+
+
+def paper_path(xc, step=5.0, rest_len=86.0):
+    """rev. 0.16a: the sheet's path past the nip as [(y, z)]: round the roller to SHEET_WRAP, then along the rest's
+    slope, tangent to the roller (about 1 mm over the rest's face, to its end)."""
+    ry, rz, rr = P.ROLLER
+    pts = [(ry - rr * math.cos(math.radians(a)), rz + rr * math.sin(math.radians(a)))
+           for a in np.arange(0.0, SHEET_WRAP + 1e-9, step)]
+    if pts[-1] != (ry - rr * math.cos(math.radians(SHEET_WRAP)), rz + rr * math.sin(math.radians(SHEET_WRAP))):
+        a = math.radians(SHEET_WRAP); pts.append((ry - rr * math.cos(a), rz + rr * math.sin(a)))
+    k = math.radians(25.0)
+    y, z = pts[-1]
+    pts.append((y + rest_len * math.cos(k), z + rest_len * math.sin(k)))
+    return pts
+
+
+def deflector_profile(r, a0=DEFL_A0, run=DEFL_RUN, step=5.0):
+    """Centre line of the deflector at radius r about the roller's axis: arc from a0 to SHEET_WRAP, then straight."""
+    ry, rz, rr = P.ROLLER
+    pts = [(ry - r * math.cos(math.radians(a)), rz + r * math.sin(math.radians(a)))
+           for a in list(np.arange(a0, SHEET_WRAP, step)) + [SHEET_WRAP]]
+    k = math.radians(25.0)
+    y, z = pts[-1]
+    return pts + [(y + run * math.cos(k), z + run * math.sin(k))]
+
+
+def _swept(x0, x1, pts, rad):
+    m = None
+    for a, b in zip(pts[:-1], pts[1:]):
+        h = geo.Manifold.batch_hull([cyl((x0, a[0], a[1]), (x1, a[0], a[1]), rad, 12), cyl((x0, b[0], b[1]), (x1, b[0], b[1]), rad, 12)])
+        m = h if m is None else m + h
+    return m
+
+
+def deflector(xc):
+    """rev. 0.16a: the paper deflector -- a tin strip over the feed roller, DEFL_GAP off its surface, from just over the
+    pinch rollers round to SHEET_WRAP and on along the rest's slope over the rest's front edge; it turns the sheet out of
+    the nip back over the roller onto the rest. Its ends lie in cheeks on the end plates (as the paper guide's)."""
+    rr = P.ROLLER[2]
+    rc = rr + DEFL_GAP + DEFL_T / 2
+    out = [Part('paper deflector', 'carriage', 'cut', _swept(xc - 110, xc + 110, deflector_profile(rc), DEFL_T / 2), COL['carriage'],
+                'deflector_sheet', 'жесть', 'отклонитель бумаги — полоса 0,5 мм, согнута по валику (ред. 0.16a)', mov='carriage')]
+    xe0, xe1 = xc - P.CAR_HALF + 3, xc + P.CAR_HALF - 3          # inner faces of the end plates
+    for sx, (u0, u1) in ((-1, (xe0, xc - 110)), (1, (xc + 110, xe1))):
+        ch = _swept(u0, u1, deflector_profile(rc + 0.75), 1.25)
+        out.append(Part(f'paper deflector cheek {sx:+d}', 'carriage', 'print', ch, COL['carriage'], 'deflector_cheek', 'PETG',
+                        note='щёчка отклонителя бумаги на торцевой стенке, винт М3 (ред. 0.16a)', mov='carriage'))
+    return out
 
 
 # ------------------------------------------------------------------ rev. 0.16: roller knobs, the return lever with line feed
@@ -2860,11 +2927,69 @@ def lock_phi(push):
     return lo
 
 
+# rev. 0.16a: the builders' parts are remembered within a run. Each builder reads a few fields of the State; the first
+# call records which (State.__getattribute__ below), and a later state with the same values of those fields gets the
+# same parts back (copies of the Part records over the same, already evaluated, meshes) instead of building them anew.
+# A builder is a function of the State and of constants only (no builder writes the State or module globals), so a
+# state that agrees on the fields a run has read takes the same path through the builder and gets the same parts.
+# TPM_NO_MEMO=1 turns it off (the check: the same reports with and without). Only the latest _MEMO_CAP values
+# per builder are kept: the scenarios' loops ask the same values in a row.
+_MEMO_ON = os.environ.get('TPM_NO_MEMO') != '1'
+_MEMO = {}
+_READS = []
+
+
+def _freeze(v):
+    if isinstance(v, dict):
+        return tuple(sorted((k, _freeze(x)) for k, x in v.items()))
+    if isinstance(v, (list, tuple)):
+        return tuple(_freeze(x) for x in v)
+    return v
+
+
+def _state_get(self, name):
+    if _READS and name in _STATE_FIELDS:
+        _READS[-1].add(name)
+    return object.__getattribute__(self, name)
+
+
+_MEMO_CAP = 8                      # remembered field values per builder (the latest; a run of 8 GB holds no more)
+
+
+def _memo_call(fn, st):
+    if not _MEMO_ON:
+        return fn(st)
+    import copy
+    from collections import OrderedDict
+    fsets, table = _MEMO.setdefault(fn, ([], OrderedDict()))
+    for fields in fsets:
+        k = (fields, tuple(_freeze(object.__getattribute__(st, f)) for f in fields))
+        hit = table.get(k)
+        if hit is not None:
+            table.move_to_end(k)
+            return [copy.copy(p) for p in hit]
+    rec = set()
+    _READS.append(rec)
+    try:
+        out = fn(st)
+    finally:
+        _READS.pop()
+    if _READS:                         # a builder inside a builder: the outer one has read what the inner one read
+        _READS[-1].update(rec)
+    fields = tuple(sorted(rec))
+    if fields not in fsets:
+        fsets.append(fields)
+    table[(fields, tuple(_freeze(object.__getattribute__(st, f)) for f in fields))] = out
+    while len(table) > _MEMO_CAP:
+        table.popitem(last=False)
+    return [copy.copy(p) for p in out]
+
+
 def build(st):
     out = []
     for fn in (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle, reading, carriage,
                escapement, carriage_release, ribbon, drive, height):
-        out += fn(st)
+        out += _memo_call(fn, st)
     import supports as SUP
     out += SUP.parts(st, Part, COL)                 # rev. 0.14: base plate, comb bridge, E-clips (physics checks)
     if st.case:

@@ -1,4 +1,5 @@
 """Interference checks between parts of the layout model."""
+import functools
 import numpy as np
 from manifold3d import Manifold
 
@@ -170,6 +171,7 @@ ALLOW = [
 ]
 
 
+@functools.lru_cache(maxsize=None)          # rev. 0.16a: a pure function of the two names, asked again in every state
 def allowed(a, b):
     if a.startswith('bail ') and b.startswith('bail ') and a.split()[1] == b.split()[1]:
         return True          # bar and side of the same frame

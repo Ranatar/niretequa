@@ -144,7 +144,7 @@ def motion(p):
         return dict(t='lsS', z0=PT.LS_FLOOR, L=PT.LS_RACK_Z[0] - PT.LS_FLOOR)
     if m in ('lspin', 'lsrack', 'retlever'):        # rev. 0.16: the return lever, its rack, the pinion with the pawl
         return dict(t=m, p=[P.ROLLER[0], P.ROLLER[1]], a=[PT.RL_A[0], PT.RL_A[2]], d0=(PT.LS_X[0] + PT.LS_X[1]) / 2 - PT.RL_A[0])
-    if n == 'paper':                                # the sheet let down by the rocker (hidden: the printed sheet replaces it)
+    if n == 'paper':                                # the sheet's path (rev. 0.16a: fixed; hidden: the printed sheet replaces it)
         return dict(t='paper')
     if m == 'rockS':                                # the rocker's spring on the shift wire, between the arm and the cable end
         ry, rz = P.ROLLER[0], P.ROLLER[1]

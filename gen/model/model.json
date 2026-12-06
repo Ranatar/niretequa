@@ -1,13 +1,13 @@
 {
  "numbers": {
-  "parts": 945,
-  "unique_print": 358,
+  "parts": 948,
+  "unique_print": 360,
   "rest_interferences": 0,
   "contacts": 113,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
-  "numbered": 187,
+  "numbered": 186,
   "numbered_top": 86,
   "numbered_rear": 48,
   "scen": {
@@ -74,7 +74,7 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 5084.0,
+  "print_mass_g": 5085.0,
   "not_fit": []
  },
  "bom": [
@@ -3259,6 +3259,31 @@
    ]
   },
   {
+   "id": "deflector_sheet",
+   "kind": "cut",
+   "group": "carriage",
+   "mat": "жесть",
+   "note": "отклонитель бумаги — полоса 0,5 мм, согнута по валику (ред. 0.16a)",
+   "qty": 1,
+   "vol": 1752.4016779121478,
+   "names": [
+    "paper deflector"
+   ]
+  },
+  {
+   "id": "deflector_cheek",
+   "kind": "print",
+   "group": "carriage",
+   "mat": "PETG",
+   "note": "щёчка отклонителя бумаги на торцевой стенке, винт М3 (ред. 0.16a)",
+   "qty": 2,
+   "vol": 447.0764338767647,
+   "names": [
+    "paper deflector cheek -1",
+    "paper deflector cheek +1"
+   ]
+  },
+  {
    "id": "paper_rest",
    "kind": "print",
    "group": "carriage",
@@ -3506,7 +3531,7 @@
    "mat": "сталь",
    "note": "тяга 1,5 мм с шаровыми наконечниками и пружиной, упорная втулка",
    "qty": 2,
-   "vol": 562.3549143719071,
+   "vol": 562.3549143719067,
    "names": [
     "bksp link",
     "back link"
@@ -3943,7 +3968,7 @@
    "mat": "сталь",
    "note": "плоская пружина 0,1×2 мм между муфтами",
    "qty": 3,
-   "vol": 7.8710485326569355,
+   "vol": 7.8710485326569195,
    "names": [
     "governor leaf spring 1",
     "governor leaf spring 2",

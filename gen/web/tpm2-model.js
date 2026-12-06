@@ -557,27 +557,102 @@ async function loadModel() {
     sctx = sheet.getContext('2d');
   const PX = sheet.width / 216; // px per mm
   // rev. 0.15: the sheet is a letter-size page put in with its top edge 25 mm over the first line; with each new line
-  // the roller takes it up one line, and what has gone above the roller's nip is hidden (clipped)
+  // the roller takes it up one line. rev. 0.16a: the sheet is laid along its path by its length from the top edge (the
+  // path stays, the roller runs the sheet along it): above the nip the paper deflector (parts.deflector) turns it round
+  // the feed roller to SHEET_WRAP, where it leaves the roller along the rest's slope, as parts.paper_path; past the
+  // rest's end it bends down behind the machine (no part there: the sheet's own weight). Under the print line it goes
+  // down to the paper guide and along it; past the guide's end (into the cassette) it is not drawn.
   const SHEET_H = sheet.height / PX,
     TOP_MARGIN = 25,
     NIP_Z = C.ROLLER[1];
   const tex = new THREE.CanvasTexture(sheet);
   tex.encoding = THREE.sRGBEncoding;
   tex.anisotropy = 4;
+  const SHEET_Y = -0.12, // the sheet's face before the roller (the roller's front at y = ry - r)
+    WRAP_R = C.ROLLER[0] - SHEET_Y, // radius of the sheet round the roller (tangent to the print plane at the nip)
+    REST_A = 25 * deg, // the paper rest's slope
+    WRAP_A = Math.PI / 2 - REST_A, // the sheet leaves the roller where its tangent has the rest's slope
+    WRAP_L = WRAP_A * WRAP_R,
+    WRAP_END = [C.ROLLER[0] - WRAP_R * Math.cos(WRAP_A), C.ROLLER[1] + WRAP_R * Math.sin(WRAP_A)],
+    // to the rest's end (80 mm along the slope from the roller's top, as parts.py)
+    REST_L = (C.ROLLER[0] - WRAP_END[0]) * Math.cos(REST_A) + (C.ROLLER[1] + C.ROLLER[2] - WRAP_END[1]) * Math.sin(REST_A) + 80,
+    DROP_R = 25, // bend past the rest's end
+    DROP_A = REST_A + Math.PI / 2, // the bend turns the sheet from the rest's slope to straight down
+    // the paper guide (parts.py: a strip from y 1, z 150 down to y 24, z 135, r 0.8): the sheet on its upper face
+    GUIDE_TOP = [SHEET_Y, 151.2],
+    GUIDE_END = [24.45, 135.7],
+    GUIDE_L = Math.hypot(GUIDE_END[0] - GUIDE_TOP[0], GUIDE_END[1] - GUIDE_TOP[1]),
+    SHEET_ROWS = Math.ceil(SHEET_H) + 1;
+  // point of the sheet's path at p mm past the nip (p < 0: below it) -> [y, z]
+  function sheetPath(p) {
+    const ry = C.ROLLER[0],
+      rz = C.ROLLER[1];
+    if (p <= 0) {
+      const d = NIP_Z + p - GUIDE_TOP[1]; // over the guide's top: on the plane of the print line
+      if (d >= 0) return [SHEET_Y, NIP_Z + p];
+      const t = Math.min(-d / GUIDE_L, 1);
+      return [GUIDE_TOP[0] + t * (GUIDE_END[0] - GUIDE_TOP[0]), GUIDE_TOP[1] + t * (GUIDE_END[1] - GUIDE_TOP[1])];
+    }
+    if (p <= WRAP_L) {
+      const f = p / WRAP_R;
+      return [ry - WRAP_R * Math.cos(f), rz + WRAP_R * Math.sin(f)];
+    }
+    let [y, z] = WRAP_END;
+    p -= WRAP_L;
+    const q = Math.min(p, REST_L);
+    y += q * Math.cos(REST_A);
+    z += q * Math.sin(REST_A);
+    p -= q;
+    if (p <= 0) return [y, z];
+    const cy = y + DROP_R * Math.sin(REST_A),
+      cz = z - DROP_R * Math.cos(REST_A); // centre of the bend (below the sheet)
+    const b = Math.min(p / DROP_R, DROP_A);
+    // the point at angle 90 deg + slope - b on the bend's circle, measured from +Y toward +Z
+    y = cy + DROP_R * Math.cos(Math.PI / 2 + REST_A - b);
+    z = cz + DROP_R * Math.sin(Math.PI / 2 + REST_A - b);
+    p -= b * DROP_R;
+    if (p <= 0) return [y, z];
+    return [y, z - p];
+  }
+  const sheetGeo = new THREE.BufferGeometry();
+  {
+    const pos = new Float32Array(SHEET_ROWS * 2 * 3),
+      uv = new Float32Array(SHEET_ROWS * 2 * 2),
+      idx = [];
+    for (let r = 0; r < SHEET_ROWS; r++) {
+      const v = 1 - Math.min(r, SHEET_H) / SHEET_H;
+      pos[r * 6] = -108;
+      pos[r * 6 + 3] = 108;
+      uv.set([0, v, 1, v], r * 4);
+      if (r) idx.push(2 * r - 2, 2 * r - 1, 2 * r, 2 * r - 1, 2 * r + 1, 2 * r);
+    }
+    sheetGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    sheetGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    sheetGeo.setIndex(idx);
+  }
   const sheetMesh = new THREE.Mesh(
-    new THREE.PlaneGeometry(216, SHEET_H),
-    new THREE.MeshBasicMaterial({
-      map: tex,
-      side: THREE.DoubleSide,
-      toneMapped: false,
-      clippingPlanes: [new THREE.Plane(new THREE.Vector3(0, 0, -1), NIP_Z)],
-    }),
+    sheetGeo,
+    new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, toneMapped: false }),
   );
-  renderer.localClippingEnabled = true;
-  sheetMesh.rotation.x = Math.PI / 2; // plane faces -Y, text upright
+  sheetMesh.frustumCulled = false;
   let sheetUp = 0; // mm the sheet has been taken up (lines fed), animated by newLine()
   const sheetTopZ = () => C.ZP - 0.18 * C.EM + TOP_MARGIN + sheetUp;
-  sheetMesh.position.set(C.CAR0, -0.12, sheetTopZ() - SHEET_H / 2);
+  let sheetLaid = NaN;
+  // lays the strip along the path; top = length of the sheet past the nip at its top edge
+  function laySheet(top) {
+    if (top === sheetLaid) return;
+    sheetLaid = top;
+    const a = sheetGeo.attributes.position.array;
+    for (let r = 0; r < SHEET_ROWS; r++) {
+      const [y, z] = sheetPath(top - Math.min(r, SHEET_H));
+      a[r * 6 + 1] = a[r * 6 + 4] = y;
+      a[r * 6 + 2] = a[r * 6 + 5] = z;
+    }
+    sheetGeo.attributes.position.needsUpdate = true;
+    sheetGeo.computeBoundingSphere();
+  }
+  sheetMesh.position.set(C.CAR0, 0, 0);
+  laySheet(sheetTopZ() - NIP_Z);
   sheetMesh.receiveShadow = true;
   const sheetGroup = new THREE.Group();
   sheetGroup.add(sheetMesh);
@@ -1186,8 +1261,8 @@ async function loadModel() {
         const k = (m.y1 - ya) / (m.y1 - m.y0);
         return T(st.car - C.CAR0, 0, 0).multiply(new M().set(1, 0, 0, 0, 0, k, 0, m.y1 - k * m.y1, 0, 0, 1, 0, 0, 0, 0, 1));
       }
-      case 'paper':
-        return T(st.car - C.CAR0, 0, -sheetShift());
+      case 'paper': // rev. 0.16a: the path stays, the roller runs the sheet along it (as the model)
+        return T(st.car - C.CAR0, 0, 0);
       case 'esc2': return esc2M(m);
       case 'kspring': {      // rev. 0.14b: a key's return spring between its bar and the lever's underside
         const a = Math.atan2(C.KEY_TRAVEL * keyF(m.n), m.L), zt = m.zc + m.dy * Math.sin(a) + m.dz * Math.cos(a);
@@ -1281,9 +1356,8 @@ async function loadModel() {
       else mesh.matrix.copy(mm);
     }
     const ec = EXPL.carriage;
-    sheetGroup.position.set(st.car - C.CAR0 + ec[0] * e, ec[1] * e, ec[2] * e - sheetShift()); // rev. 0.15: the sheet let down
-    sheetMesh.position.z = sheetTopZ() - SHEET_H / 2;
-    sheetMesh.material.clippingPlanes[0].constant = NIP_Z + ec[2] * e - sheetShift();
+    sheetGroup.position.set(st.car - C.CAR0 + ec[0] * e, ec[1] * e, ec[2] * e);
+    laySheet(sheetTopZ() - sheetShift() - NIP_Z); // rev. 0.15: the sheet let down; rev. 0.16a: drawn back over the roller
     dirty = true;
   }
 
