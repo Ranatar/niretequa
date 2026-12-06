@@ -557,9 +557,11 @@ async function loadModel() {
     sctx = sheet.getContext('2d');
   const PX = sheet.width / 216; // px per mm
   // rev. 0.15: the sheet is a letter-size page put in with its top edge 25 mm over the first line; with each new line
-  // the roller takes it up one line. rev. 0.16a: what has gone past the roller's nip is no longer clipped -- the sheet
-  // wraps over the feed roller and lies on the paper rest (25 deg, as the model's 'paper' part), its end past the rest
-  // bends down behind the machine. The strip is laid along that path by its length from the top edge.
+  // the roller takes it up one line. rev. 0.16a: the sheet is laid along its path by its length from the top edge (the
+  // path stays, the roller runs the sheet along it): above the nip the paper deflector (parts.deflector) turns it round
+  // the feed roller to SHEET_WRAP, where it leaves the roller along the rest's slope, as parts.paper_path; past the
+  // rest's end it bends down behind the machine (no part there: the sheet's own weight). Under the print line it goes
+  // down to the paper guide and along it; past the guide's end (into the cassette) it is not drawn.
   const SHEET_H = sheet.height / PX,
     TOP_MARGIN = 25,
     NIP_Z = C.ROLLER[1];
@@ -567,24 +569,35 @@ async function loadModel() {
   tex.encoding = THREE.sRGBEncoding;
   tex.anisotropy = 4;
   const SHEET_Y = -0.12, // the sheet's face before the roller (the roller's front at y = ry - r)
-    WRAP_R = C.ROLLER[0] - SHEET_Y, // radius of the sheet over the roller (tangent to the print plane at the nip)
-    WRAP_L = (Math.PI / 2) * WRAP_R, // nip to the roller's top
+    WRAP_R = C.ROLLER[0] - SHEET_Y, // radius of the sheet round the roller (tangent to the print plane at the nip)
     REST_A = 25 * deg, // the paper rest's slope
-    REST_L = 80, // length along the rest
+    WRAP_A = Math.PI / 2 - REST_A, // the sheet leaves the roller where its tangent has the rest's slope
+    WRAP_L = WRAP_A * WRAP_R,
+    WRAP_END = [C.ROLLER[0] - WRAP_R * Math.cos(WRAP_A), C.ROLLER[1] + WRAP_R * Math.sin(WRAP_A)],
+    // to the rest's end (80 mm along the slope from the roller's top, as parts.py)
+    REST_L = (C.ROLLER[0] - WRAP_END[0]) * Math.cos(REST_A) + (C.ROLLER[1] + C.ROLLER[2] - WRAP_END[1]) * Math.sin(REST_A) + 80,
     DROP_R = 25, // bend past the rest's end
     DROP_A = REST_A + Math.PI / 2, // the bend turns the sheet from the rest's slope to straight down
+    // the paper guide (parts.py: a strip from y 1, z 150 down to y 24, z 135, r 0.8): the sheet on its upper face
+    GUIDE_TOP = [SHEET_Y, 151.2],
+    GUIDE_END = [24.45, 135.7],
+    GUIDE_L = Math.hypot(GUIDE_END[0] - GUIDE_TOP[0], GUIDE_END[1] - GUIDE_TOP[1]),
     SHEET_ROWS = Math.ceil(SHEET_H) + 1;
-  // point of the sheet's path at p mm past the nip (p < 0: below it, on the plane of the print line) -> [y, z]
+  // point of the sheet's path at p mm past the nip (p < 0: below it) -> [y, z]
   function sheetPath(p) {
     const ry = C.ROLLER[0],
       rz = C.ROLLER[1];
-    if (p <= 0) return [SHEET_Y, NIP_Z + p];
+    if (p <= 0) {
+      const d = NIP_Z + p - GUIDE_TOP[1]; // over the guide's top: on the plane of the print line
+      if (d >= 0) return [SHEET_Y, NIP_Z + p];
+      const t = Math.min(-d / GUIDE_L, 1);
+      return [GUIDE_TOP[0] + t * (GUIDE_END[0] - GUIDE_TOP[0]), GUIDE_TOP[1] + t * (GUIDE_END[1] - GUIDE_TOP[1])];
+    }
     if (p <= WRAP_L) {
       const f = p / WRAP_R;
       return [ry - WRAP_R * Math.cos(f), rz + WRAP_R * Math.sin(f)];
     }
-    let y = ry,
-      z = rz + WRAP_R;
+    let [y, z] = WRAP_END;
     p -= WRAP_L;
     const q = Math.min(p, REST_L);
     y += q * Math.cos(REST_A);
@@ -1248,8 +1261,8 @@ async function loadModel() {
         const k = (m.y1 - ya) / (m.y1 - m.y0);
         return T(st.car - C.CAR0, 0, 0).multiply(new M().set(1, 0, 0, 0, 0, k, 0, m.y1 - k * m.y1, 0, 0, 1, 0, 0, 0, 0, 1));
       }
-      case 'paper':
-        return T(st.car - C.CAR0, 0, -sheetShift());
+      case 'paper': // rev. 0.16a: the path stays, the roller runs the sheet along it (as the model)
+        return T(st.car - C.CAR0, 0, 0);
       case 'esc2': return esc2M(m);
       case 'kspring': {      // rev. 0.14b: a key's return spring between its bar and the lever's underside
         const a = Math.atan2(C.KEY_TRAVEL * keyF(m.n), m.L), zt = m.zc + m.dy * Math.sin(a) + m.dz * Math.cos(a);
