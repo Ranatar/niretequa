@@ -27,6 +27,45 @@ import node_f as NF
 
 C = P.CYCLE
 QUICK = '--quick' in sys.argv
+# rev. 0.16a: the independent runs (the least torque per character, the nominal grid, the Latin hypercube) go over all
+# the cores (TPM_JOBS sets the count, 1: one process). Each run is the same computation as before; the results are put
+# back in the order of the plain loop, and the hypercube's random numbers are drawn in the same order beforehand.
+JOBS = max(1, int(os.environ.get('TPM_JOBS') or os.cpu_count() or 1))
+_G = {}
+
+
+def _pmap(fn, items):
+    items = list(items)
+    if JOBS <= 1 or len(items) < 2:
+        return [fn(x) for x in items]
+    import multiprocessing as mp
+    try:
+        ctx = mp.get_context('fork')
+    except ValueError:                      # no fork (Windows): one process
+        return [fn(x) for x in items]
+    with ctx.Pool(min(JOBS, len(items))) as pool:
+        return pool.map(fn, items, chunksize=1)
+
+
+def _tau_job(ch):
+    return tau_min(ch)
+
+
+def _grid_job(i):
+    chs, winds, order = _G['chs'], _G['winds'], _G['order']
+    ch = chs[i]
+    rows, tr_i = [], np.full((len(order), 3, len(PHI)), np.nan)
+    for j, wd in enumerate(order):
+        tr = S.trace(ch, winds[wd])
+        row = dict(key=ch['key'], label=ch['label'], pos=ch['pos'], row=ch['row'], w=ch['w'], weight=ch['weight'], idle=ch['idle'], wind=wd)
+        if tr.stall is not None:
+            row.update(stall_deg=tr.stall)
+            rows.append(row); continue
+        tr_i[j, 0] = np.interp(PHI, tr.phi, tr.t); tr_i[j, 1] = np.interp(PHI, tr.phi, tr.w); tr_i[j, 2] = np.interp(PHI, tr.phi, tr.wd)
+        res = run_law(ch, tr)
+        row.update(law=law_row(ch, tr), book={k: float(v) * 1e3 for k, v in tr.book.items()}, **res, bands=bands(ch, tr, res))
+        rows.append(row)
+    return rows, tr_i
 GEN = U.GEN
 CAR_F = P.CAR_SPRING_N
 PHI = np.round(np.arange(0.0, 360.0 + 1e-9, 0.1), 3)
@@ -237,9 +276,7 @@ def main():
     out['convergence'] = conv
     print('validation done', round(time.time() - t_start))
     # --- the least torque per character (stall threshold)
-    tm = {}
-    for ch in chs:
-        tm[ch['key']] = tau_min(ch)
+    tm = dict(zip([ch['key'] for ch in chs], _pmap(_tau_job, chs)))
     worst_tau = max(x for x in tm.values() if x is not None)
     out['tau_min'] = dict(by_char=tm, worst=worst_tau, worst_char=max(tm, key=lambda k: tm[k] or 0), M_worst=M_of(worst_tau),
                           M_need=S.MJ['M_need'], ratio_to_tauC=worst_tau / S.MJ['tau_C'])
@@ -251,19 +288,11 @@ def main():
     # --- the nominal grid
     rows = []
     TR = np.full((len(chs), len(order), 3, len(PHI)), np.nan)
-    for i, ch in enumerate(chs):
-        for j, wd in enumerate(order):
-            tr = S.trace(ch, winds[wd])
-            row = dict(key=ch['key'], label=ch['label'], pos=ch['pos'], row=ch['row'], w=ch['w'], weight=ch['weight'], idle=ch['idle'], wind=wd)
-            if tr.stall is not None:
-                row.update(stall_deg=tr.stall)
-                rows.append(row); continue
-            TR[i, j, 0] = np.interp(PHI, tr.phi, tr.t); TR[i, j, 1] = np.interp(PHI, tr.phi, tr.w); TR[i, j, 2] = np.interp(PHI, tr.phi, tr.wd)
-            res = run_law(ch, tr)
-            row.update(law=law_row(ch, tr), book={k: float(v) * 1e3 for k, v in tr.book.items()}, **res, bands=bands(ch, tr, res))
-            rows.append(row)
-        if i % 10 == 0:
-            print('grid', i, len(chs), round(time.time() - t_start))
+    _G.update(chs=chs, winds=winds, order=order)
+    for i, (rs, tr_i) in enumerate(_pmap(_grid_job, range(len(chs)))):
+        rows += rs
+        TR[i] = tr_i
+    print('grid', len(chs), round(time.time() - t_start))
     np.savez_compressed(os.path.join(GEN, 'shaft_traces.npz'), phi=PHI, traces=TR.astype(np.float32), keys=np.array([c['key'] for c in chs]), winds=np.array(order),
                         note='traces[char, wind, (t s, w rad/s, wdot rad/s2), phi 0..360 step 0.1 deg]; NaN where the shaft stops')
     out['grid'] = rows
@@ -472,25 +501,9 @@ def lhs(chs, winds, n=500):
     rng = np.random.default_rng(25)
     W = np.array([c['weight'] for c in chs]); W = W / W.sum()
     u = (rng.permuted(np.tile(np.arange(n), (10, 1)), axis=1).T + rng.random((n, 10))) / n
-    rows = []
-    Mlo, Mhi = S.WINDS['M_need'], S.WINDS['M_max']
-    for x in u:
-        ch = chs[int(np.searchsorted(np.cumsum(W), rng.random()))]
-        M = Mlo + (Mhi - Mlo) * x[0]
-        kw = dict(cg=S.CG_NOM * (0.8 + 0.4 * x[1]), J0=S.MO.J0 * (0.9 + 0.2 * x[2]), eta=0.7 + 0.2 * x[3], fric=0.5 * 4 ** x[4])
-        run = x[5] > 0.5
-        tr = S.trace(ch, M, **kw)
-        if tr.stall is None and run:
-            tr = S.trace(ch, M, w0=float(tr.w[-1]), **kw)
-        row = dict(key=ch['key'], M=M, **{k: float(v) for k, v in kw.items()}, run=bool(run))
-        if tr.stall is not None:
-            row['stall_deg'] = tr.stall; rows.append(row); continue
-        nk = dict(C=dict(e=0.1 + 0.6 * x[6], t_c=(0.1 + 0.4 * x[7]) * 1e-3), D=dict(k=10 ** (math.log10(0.15e6) + x[8] * math.log10(4)), e=0.1 + 0.25 * x[9]))
-        res = run_law(ch, tr, nk)
-        row.update(T=tr.T, crit=res['crit'], blow=res['C'].get('impact_deg'), D_margin_ms=res['D'].get('margin_ms'),
-                   feel=res['F'].get('arrive_max_deg'), follow=res['follow']['min_margin_N'], E_stop_mJ=res['E']['E_stop_mJ'],
-                   gap_200=res['C'].get('gap_200_mm'))
-        rows.append(row)
+    picks = [int(np.searchsorted(np.cumsum(W), rng.random())) for _ in u]     # the same draws, in the same order
+    _G.update(chs=chs)
+    rows = _pmap(_lhs_job, list(zip(picks, u)))
     ok = [r for r in rows if 'stall_deg' not in r]
     agg = dict(n=n, stalled=len(rows) - len(ok), stall_M_max=max((r['M'] for r in rows if 'stall_deg' in r), default=None),
                M_all_turn=min((r['M'] for r in ok), default=None))
@@ -504,6 +517,28 @@ def lhs(chs, winds, n=500):
     agg['D_margin_min_ms'] = min((r['D_margin_ms'] for r in ok if r['D_margin_ms'] is not None), default=None)
     agg['rows'] = rows
     return agg
+
+
+def _lhs_job(arg):
+    k, x = arg
+    ch = _G['chs'][k]
+    Mlo, Mhi = S.WINDS['M_need'], S.WINDS['M_max']
+    M = Mlo + (Mhi - Mlo) * x[0]
+    kw = dict(cg=S.CG_NOM * (0.8 + 0.4 * x[1]), J0=S.MO.J0 * (0.9 + 0.2 * x[2]), eta=0.7 + 0.2 * x[3], fric=0.5 * 4 ** x[4])
+    run = x[5] > 0.5
+    tr = S.trace(ch, M, **kw)
+    if tr.stall is None and run:
+        tr = S.trace(ch, M, w0=float(tr.w[-1]), **kw)
+    row = dict(key=ch['key'], M=M, **{k_: float(v) for k_, v in kw.items()}, run=bool(run))
+    if tr.stall is not None:
+        row['stall_deg'] = tr.stall
+        return row
+    nk = dict(C=dict(e=0.1 + 0.6 * x[6], t_c=(0.1 + 0.4 * x[7]) * 1e-3), D=dict(k=10 ** (math.log10(0.15e6) + x[8] * math.log10(4)), e=0.1 + 0.25 * x[9]))
+    res = run_law(ch, tr, nk)
+    row.update(T=tr.T, crit=res['crit'], blow=res['C'].get('impact_deg'), D_margin_ms=res['D'].get('margin_ms'),
+               feel=res['F'].get('arrive_max_deg'), follow=res['follow']['min_margin_N'], E_stop_mJ=res['E']['E_stop_mJ'],
+               gap_200=res['C'].get('gap_200_mm'))
+    return row
 
 
 def plots(rows, order, chs, TR, out):

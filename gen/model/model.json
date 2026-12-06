@@ -1,14 +1,14 @@
 {
  "numbers": {
   "parts": 948,
-  "unique_print": 360,
+  "unique_print": 361,
   "rest_interferences": 0,
   "contacts": 113,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
-  "numbered": 186,
-  "numbered_top": 86,
+  "numbered": 188,
+  "numbered_top": 87,
   "numbered_rear": 48,
   "scen": {
    "shuttle": 0,
@@ -74,7 +74,7 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 5085.0,
+  "print_mass_g": 5091.0,
   "not_fit": []
  },
  "bom": [
@@ -3259,13 +3259,13 @@
    ]
   },
   {
-   "id": "deflector_sheet",
-   "kind": "cut",
+   "id": "deflector",
+   "kind": "print",
    "group": "carriage",
-   "mat": "жесть",
-   "note": "отклонитель бумаги — полоса 0,5 мм, согнута по валику (ред. 0.16a)",
+   "mat": "PETG",
+   "note": "отклонитель бумаги — изогнутая по валику пластина 1,2 мм (ред. 0.16a)",
    "qty": 1,
-   "vol": 1752.4016779121478,
+   "vol": 4400.111854692664,
    "names": [
     "paper deflector"
    ]
@@ -3277,7 +3277,7 @@
    "mat": "PETG",
    "note": "щёчка отклонителя бумаги на торцевой стенке, винт М3 (ред. 0.16a)",
    "qty": 2,
-   "vol": 447.0764338767647,
+   "vol": 452.36837991510123,
    "names": [
     "paper deflector cheek -1",
     "paper deflector cheek +1"

@@ -148,22 +148,91 @@ def _place(region, text_by_h):
     return None
 
 
+# rev. 0.16a: where a number goes is remembered between builds in one file (gen/model_cache/numbers.pkl): the key is
+# the part's exact mesh in print orientation, the number and the fingerprint of this code, the glyph code, the font and
+# the geometry libraries; the value is the decision of number_part (the face and the placed outline, or none). A part
+# that has not changed gets its number cut where it went before without the search (the search was 40 % of a build);
+# a changed part, a new number or changed code is searched anew. Entries not asked in a build are dropped at its end.
+_NUM_FILE = os.path.join(CACHE, 'numbers.pkl')
+_num_cache = None
+_num_used = {}
+
+
+def _num_fingerprint():
+    import hashlib, shapely, manifold3d
+    h = hashlib.md5()
+    here = os.path.dirname(os.path.abspath(__file__))
+    for f in (__file__, os.path.join(here, '..', 'glyphgeom.py'), SANS):
+        h.update(open(f, 'rb').read())
+    h.update(f'{shapely.__version__} {getattr(manifold3d, "__version__", "")} {DEPTH} {FLOOR} {MARGIN} {HEIGHTS}'.encode())
+    return h.hexdigest()
+
+
+def _num_key(mesh, n, bottom_only):
+    import hashlib
+    global _num_cache
+    if _num_cache is None:
+        _num_cache = {'fp': _num_fingerprint(), 'map': {}}
+        try:
+            with open(_NUM_FILE, 'rb') as f:
+                old = pickle.load(f)
+            if old.get('fp') == _num_cache['fp']:
+                _num_cache['map'] = old['map']
+        except (OSError, EOFError, pickle.UnpicklingError, KeyError, AttributeError):
+            pass
+        import atexit
+        atexit.register(_num_save)
+    V, F = geo.to_arrays(mesh)
+    h = hashlib.md5(np.ascontiguousarray(V, np.float64).tobytes())
+    h.update(np.ascontiguousarray(F, np.int64).tobytes())
+    h.update(f'{n}|{bool(bottom_only)}'.encode())
+    return h.hexdigest()
+
+
+def _num_save():
+    if _num_cache is None or not _num_used:
+        return
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = _NUM_FILE + '.tmp'
+    with open(tmp, 'wb') as f:
+        pickle.dump({'fp': _num_cache['fp'], 'map': dict(_num_used)}, f)
+    os.replace(tmp, _NUM_FILE)
+
+
 def number_part(mesh, n, bottom_only=False):
     """As _number_part, but a number that would split the part (a thin bridge cut through) is dropped."""
-    m2, where = _number_part(mesh, n, bottom_only)
+    key = _num_key(mesh, n, bottom_only)
+    hit = _num_cache['map'].get(key)
+    if hit is not None:
+        _num_used[key] = hit
+        where, wkb = hit
+        if where is None:
+            return mesh, None
+        from shapely import wkb as WKB
+        return _num_apply(mesh, where, WKB.loads(wkb)), where
+    m2, where, pl = _number_part(mesh, n, bottom_only)
     if where is not None and len(m2.decompose()) != len(mesh.decompose()):
-        return mesh, None
+        m2, where, pl = mesh, None, None
+    _num_used[key] = (where, None if pl is None else pl.wkb)
     return m2, where
+
+
+def _num_apply(mesh, where, pl):
+    lo, hi = np.array(mesh.bounding_box()).reshape(2, 3)
+    if where == 'top':
+        return cut_top(mesh, pl, hi[2])
+    cs = geo.shapely_to_cs(pl)
+    return mesh - cs.extrude(DEPTH + 1.0).translate((0, 0, lo[2] - 1.0))
 
 
 def _number_part(mesh, n, bottom_only=False):
     """Deboss the number n into a part already in print orientation (on the bed, z >= 0).
-    Returns (mesh, where) with where in ('top', 'bottom', None)."""
+    Returns (mesh, where, outline) with where in ('top', 'bottom', None)."""
     label = str(n)
     lo, hi = np.array(mesh.bounding_box()).reshape(2, 3)
     ztop, zbot = hi[2], lo[2]
     if ztop - zbot < DEPTH + FLOOR + 0.2:
-        return mesh, None
+        return mesh, None, None
     def region(z_face, z_floor):
         a = _slice(mesh, z_face); b = _slice(mesh, z_floor)
         if a is None or b is None:
@@ -174,14 +243,13 @@ def _number_part(mesh, n, bottom_only=False):
     r = None if bottom_only else region(ztop - 0.05, ztop - DEPTH - FLOOR)
     pl = _place(r, lambda h: text_geom(label, SANS, h)) if r is not None else None
     if pl is not None:
-        return cut_top(mesh, pl, ztop), 'top'
+        return _num_apply(mesh, 'top', pl), 'top', pl
     # the face on the bed: the text is mirrored so it reads from below
     r = region(zbot + 0.05, zbot + DEPTH + FLOOR)
     pl = _place(r, lambda h: affinity.scale(text_geom(label, SANS, h), -1, 1, origin=(0, 0)))
     if pl is not None:
-        cs = geo.shapely_to_cs(pl)
-        return mesh - cs.extrude(DEPTH + 1.0).translate((0, 0, zbot - 1.0)), 'bottom'
-    return mesh, None
+        return _num_apply(mesh, 'bottom', pl), 'bottom', pl
+    return mesh, None, None
 
 
 def number_rear(mesh, n, height=3.0):

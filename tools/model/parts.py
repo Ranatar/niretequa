@@ -2014,7 +2014,7 @@ SHEET_WRAP = 90.0 - 25.0       # deg from the nip round the roller: there the ro
 DEFL_GAP = 2.0                 # the deflector's inner face over the roller's surface
 DEFL_A0 = 30.0                 # its front end, deg from the nip (over the pinch rollers, 1.8 mm clear of them)
 DEFL_RUN = 10.0                # its straight end along the rest's slope, from the end of the arc
-DEFL_T = 0.5                   # tin, as the paper guide
+DEFL_T = 1.2                   # rev. 0.16a: printed PETG, three perimeters of a 0.4 mm nozzle (paper presses it with grams)
 
 
 def paper_path(xc, step=5.0, rest_len=86.0):
@@ -2050,13 +2050,13 @@ def _swept(x0, x1, pts, rad):
 
 
 def deflector(xc):
-    """rev. 0.16a: the paper deflector -- a tin strip over the feed roller, DEFL_GAP off its surface, from just over the
+    """rev. 0.16a: the paper deflector -- a printed strip over the feed roller, DEFL_GAP off its surface, from just over the
     pinch rollers round to SHEET_WRAP and on along the rest's slope over the rest's front edge; it turns the sheet out of
     the nip back over the roller onto the rest. Its ends lie in cheeks on the end plates (as the paper guide's)."""
     rr = P.ROLLER[2]
     rc = rr + DEFL_GAP + DEFL_T / 2
-    out = [Part('paper deflector', 'carriage', 'cut', _swept(xc - 110, xc + 110, deflector_profile(rc), DEFL_T / 2), COL['carriage'],
-                'deflector_sheet', 'жесть', 'отклонитель бумаги — полоса 0,5 мм, согнута по валику (ред. 0.16a)', mov='carriage')]
+    out = [Part('paper deflector', 'carriage', 'print', _swept(xc - 110, xc + 110, deflector_profile(rc), DEFL_T / 2), COL['carriage'],
+                'deflector', 'PETG', 'отклонитель бумаги — изогнутая по валику пластина 1,2 мм (ред. 0.16a)', mov='carriage')]
     xe0, xe1 = xc - P.CAR_HALF + 3, xc + P.CAR_HALF - 3          # inner faces of the end plates
     for sx, (u0, u1) in ((-1, (xe0, xc - 110)), (1, (xc + 110, xe1))):
         ch = _swept(u0, u1, deflector_profile(rc + 0.75), 1.25)
@@ -2091,7 +2091,15 @@ def _at_car(fn):
     import dataclasses
     def wrap(st):
         dx = st.car - P.CAR_X_START
-        out = fn(dataclasses.replace(st, car=P.CAR_X_START))
+        # rev. 0.16a: the copy reads every field of the state; not a dependency of the builder (its own reads of the
+        # copy are recorded as usual)
+        rec = _READS.pop() if _READS else None
+        try:
+            s2 = dataclasses.replace(st, car=P.CAR_X_START)
+        finally:
+            if rec is not None:
+                _READS.append(rec)
+        out = fn(s2)
         for q in out:
             q.mesh = q.mesh.translate((dx, 0, 0))
         return out
