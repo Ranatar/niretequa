@@ -85,6 +85,74 @@ def unroll(s):
     return re.sub(r'\\foreach\s*\\(\w+)\s+in\s*\{([^}]*)\}\{\s*(\\IfFileExists.*?\})\}\n', rep, s)
 
 
+def column_spec(spec):
+    """A column spec pandoc reads: without >{..}, <{..}, @{..}, !{..} (pandoc loses the table on some of them); p{..},
+    m{..}, b{..}, X and l/c/r stay."""
+    out, i = [], 0
+    while i < len(spec):
+        c = spec[i]
+        if c in '><@!':
+            i = braced(spec, i + 1)
+            continue
+        if c in 'pmb' and i + 1 < len(spec) and spec[i + 1] == '{':
+            k = braced(spec, i + 1)
+            out.append(spec[i:k]); i = k
+            continue
+        if c in 'lcrX':
+            out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def simple_tables(s):
+    """\\begin{tabular|longtable}{spec} and \\begin{tabularx}{width}{spec} with the spec made simple."""
+    out, i = [], 0
+    pat = re.compile(r'\\begin\{(tabularx|tabular|longtable)\}')
+    while True:
+        m = pat.search(s, i)
+        if not m:
+            out.append(s[i:])
+            return ''.join(out)
+        j = m.end()
+        if m.group(1) == 'tabularx':
+            j = braced(s, j)
+        k = braced(s, j)
+        out.append(s[i:j] + '{' + column_spec(s[j + 1:k - 1]) + '}')
+        i = k
+
+
+def simple_multicolumns(s):
+    """\\multicolumn{n}{spec}{..} with the spec made simple (pandoc drops the whole table on @{} in it)."""
+    out, i = [], 0
+    while True:
+        m = re.search(r'\\multicolumn\{\d+\}', s[i:])
+        if not m:
+            out.append(s[i:])
+            return ''.join(out)
+        j = i + m.end()
+        k = braced(s, j)
+        out.append(s[i:j] + '{' + (column_spec(s[j + 1:k - 1]) or 'l') + '}')
+        i = k
+
+
+def simple_lists(s):
+    """Lists with enumitem's options: the options go; an enumerate with label=X\\arabic*. becomes a description with
+    the labels written out (Э1., Э2., ...), as in the PDF."""
+    def enum(m):
+        opts, body = m.group(1), m.group(2)
+        lab = re.search(r'label=([^,\]]*?)\\arabic\*([^,\]]*)', opts or '')
+        if not lab:
+            return '\\begin{enumerate}' + body + '\\end{enumerate}'
+        n = [0]
+
+        def item(mi):
+            n[0] += 1
+            return '\\item[%s%d%s] ' % (lab.group(1), n[0], lab.group(2))
+        return '\\begin{description}' + re.sub(r'\\item\b(?!\[)\s*', item, body) + '\\end{description}'
+    s = re.sub(r'\\begin\{enumerate\}(\[[^\]]*\])?(.*?)\\end\{enumerate\}', enum, s, flags=re.S)
+    return re.sub(r'\\begin\{(itemize|description)\}\[[^\]]*\]', r'\\begin{\1}', s)
+
+
 def labels():
     """\\newlabel{key}{{number}{page}...} of the .aux."""
     aux = open(os.path.join(BUILD, 'main.aux'), encoding='utf-8').read()
@@ -197,7 +265,7 @@ def main():
     pre = strip_comments(open(os.path.join(SRC, 'preamble.tex'), encoding='utf-8').read())
     tex = strip_comments(open(os.path.join(SRC, 'main.tex'), encoding='utf-8').read())
     body = tex[tex.index('\\begin{document}') + len('\\begin{document}'):tex.index('\\end{document}')]
-    body = unroll(expand(body))
+    body = simple_lists(simple_multicolumns(simple_tables(unroll(expand(body)))))
     body, figs = take_drawings(body)
     render(figs)
     body = take_glyphs(body)
@@ -222,7 +290,20 @@ def main():
     # what pandoc should know of the preamble: the simple macros (numbers of the generated files, \code, \un)
     macros = [ln for ln in expand(pre).split('\n') if re.match(r'\s*\\(?:re)?newcommand\s*\{?\\[a-zA-Z]', ln)
               and not re.search(r'\\(tengw|selectfont|XeTeXglyph|@@input|fontsize)', ln)]
-    src = '\n'.join(macros) + '\n\\begin{document}\n' + body + '\n\\end{document}\n'
+    prelude = '\n'.join(macros) + '\n'
+    # every table on its own through pandoc: a table pandoc cannot read then stays one table's trouble, not the text's
+    tables = []
+
+    def table(m):
+        r = subprocess.run(['pandoc', '-f', 'latex', '-t', 'html5', '--katex'],
+                           input=prelude + '\\begin{document}\n' + m.group(0) + '\n\\end{document}\n',
+                           capture_output=True, text=True)
+        if '<table' not in r.stdout:
+            print('table not read:', m.group(0)[:120].replace('\n', ' '))
+        tables.append(r.stdout)
+        return '\n\nRAWTABLE%03dX\n\n' % (len(tables) - 1)
+    body = re.sub(r'\\begin\{(longtable|tabularx|tabular)\}.*?\\end\{\1\}', table, body, flags=re.S)
+    src = prelude + '\\begin{document}\n' + body + '\n\\end{document}\n'
     src = re.sub(r'\\begin\{titlepage\}|\\end\{titlepage\}', '', src)
     os.makedirs(BUILD, exist_ok=True)
     flat = os.path.join(BUILD, 'flat.tex')
@@ -241,6 +322,7 @@ def main():
         sys.exit(r.stderr)
     warn = [ln for ln in r.stderr.split('\n') if ln.strip()]
     h = open(OUT, encoding='utf-8').read()
+    h = re.sub(r'(?:<p>)?RAWTABLE(\d{3})X(?:</p>)?', lambda m: tables[int(m.group(1))], h)
     h = re.sub(r'TGLYPH([0-9A-Fx]+)XEND',
                lambda m: '<span class="tg">' + ''.join('&#x%s;' % c for c in m.group(1).split('x')) + '</span>', h)
     # the drawings from the tables keep the baseline and the size of the PDF
@@ -251,6 +333,15 @@ def main():
             st += f';vertical-align:{-(f["d"] + 0.5):.2f}pt'
         return f'<img src="{m.group(1)}" class="{"tikz-inline" if f["inline"] else "tikz"}" style="{st}" alt=""'
     h = re.sub(r'<img src="(html/fig/fig-(\d{3})\.svg)"(?: style="[^"]*")?(?: alt="[^"]*")?', img, h)
+    # the appendices are lettered (A, B, ...) as in the PDF, pandoc goes on counting
+    if '\\appendix' in body:
+        n_main = len(re.findall(r'\\section\{', body[:body.index('\\appendix')]))
+
+        def letter(m):
+            n = int(m.group(2))
+            return m.group(1) + (chr(ord('A') + n - n_main - 1) if n > n_main else str(n))
+        h = re.sub(r'(data-number=")(\d+)(?=[."])', letter, h)
+        h = re.sub(r'(class="(?:header|toc)-section-number">)(\d+)(?=[.<])', letter, h)
     # the contents after the title block (in the PDF it follows the title page), not before it
     m = re.search(r'<nav id="TOC".*?</nav>\n?', h, re.S)
     if m:
@@ -291,6 +382,10 @@ img.tikz-inline{max-width:none}
 figcaption{font-size:.88em;text-align:left;margin-top:.4em}
 table{border-collapse:collapse;margin:1em auto;font-size:.86em}
 th,td{padding:.15em .55em;vertical-align:baseline}
+th{white-space:nowrap}
+dt{font-weight:bold;margin-top:.6em}
+dd{margin-left:1.6em}
+dd > p{margin:.2em 0}
 thead th{border-bottom:1px solid #888}
 table{border-top:1.5px solid #333;border-bottom:1.5px solid #333}
 nav.doclinks{font-family:'PT Sans',sans-serif;font-size:.92em;margin-bottom:1.5em}
