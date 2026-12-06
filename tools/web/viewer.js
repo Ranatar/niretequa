@@ -956,17 +956,18 @@ async function loadModel() {
       }
       case 'roller':
         return T(st.car - C.CAR0, 0, 0).multiply(rX(sheetShift() / C.HB.ROLL_R - (m.lf ? lfTurn() * deg : 0), m.p[0], m.p[1]));
-      case 'lsS': {          // the return spring under the rack, squeezed as it goes down
+      case 'lsS': {          // rev. 0.16b: the return spring behind the rack, squeezed as the rack goes back
         const k = (m.L - lsStroke()) / m.L;
-        return T(st.car - C.CAR0, 0, 0).multiply(new M().set(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, k, m.z0 - k * m.z0, 0, 0, 0, 1));
+        return T(st.car - C.CAR0, 0, 0).multiply(new M().set(1, 0, 0, 0, 0, k, 0, m.y1 - k * m.y1, 0, 0, 1, 0, 0, 0, 0, 1));
       }
       case 'lsrack':
-        return T(st.car - C.CAR0, 0, -lsStroke());
+        return T(st.car - C.CAR0, lsStroke(), 0);
       case 'lspin':
         return T(st.car - C.CAR0, 0, 0).multiply(rX(-lsStroke() / C.LS.R, m.p[0], m.p[1]));
       case 'retlever': {
-        const th = Math.atan2(lsStroke(), m.d0), ax = C.CAR0 + m.a[0], az = m.a[1];
-        return T(st.car - C.CAR0, 0, 0).multiply(T(ax, 0, az)).multiply(new M().makeRotationY(th)).multiply(T(-ax, 0, -az));
+        // rev. 0.16b: about the vertical pin
+        const th = Math.atan2(lsStroke(), m.d0), ax = C.CAR0 + m.a[0], ay = m.a[1];
+        return T(st.car - C.CAR0, 0, 0).multiply(T(ax, ay, 0)).multiply(new M().makeRotationZ(th)).multiply(T(-ax, -ay, 0));
       }
       case 'rockS': {        // the rocker's spring: from the arm's end (turned with the roller) to the cable end
         const a = sheetShift() / C.HB.ROLL_R, ya = C.HB ? m.y0 - 2 + 2 * Math.cos(a) + m.L * Math.sin(a) : m.y0;

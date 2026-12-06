@@ -23422,36 +23422,6 @@
   },
   {
    "a": "carriage end plate -1",
-   "b": "line space guide",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»"
-  },
-  {
-   "a": "carriage end plate -1",
-   "b": "return lever bracket",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»"
-  },
-  {
-   "a": "carriage end plate -1",
    "b": "paper rest arm -1",
    "gap": 0.0,
    "overlap": 0.0,
@@ -24216,24 +24186,6 @@
   },
   {
    "a": "line space pinion",
-   "b": "line space rack",
-   "gap": 0.0522,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 113.76922297806722,
-    "spread": 297.74006812348506
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "audit": "рейка в зацеплении с шестерней"
-  },
-  {
-   "a": "line space pinion",
    "b": "feed roller shaft end",
    "gap": 0.0988,
    "overlap": 0.0,
@@ -24331,140 +24283,6 @@
    "status": "modeled",
    "source": "auto:pose",
    "audit": "хвост собачки под щитком"
-  },
-  {
-   "a": "line space rack",
-   "b": "line space guide",
-   "gap": 0.0285,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -17.87082852919872,
-     2.435467511946862e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -7.240846825351966e-08,
-     -6.841212246594157e-08,
-     -0.9999999999999948
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "audit": "рейка перевода строки на верхних концах пазов"
-  },
-  {
-   "a": "line space rack",
-   "b": "return lever",
-   "gap": 0.05,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 29.96251293300831,
-    "spread": 649.2395884585794
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "audit": "паз рычага на штифте рейки"
-  },
-  {
-   "a": "line space rack",
-   "b": "return lever spring",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
-   "type": "flex",
-   "source": "auto:pose",
-   "status": "modeled",
-   "fastener": null
-  },
-  {
-   "a": "line space guide",
-   "b": "return lever spring",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "",
-   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
-   "type": "flex",
-   "source": "auto:pose",
-   "status": "modeled",
-   "fastener": null
-  },
-  {
-   "a": "return lever",
-   "b": "return lever grip",
-   "gap": 0.05,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
-  },
-  {
-   "a": "return lever",
-   "b": "return lever pivot",
-   "gap": 0.049,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 29.962513580220207,
-    "spread": 7.085862522122887
-   },
-   "type": "contact_only",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "return lever bracket",
-   "b": "return lever pivot",
-   "gap": 0.049,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»",
-   "cover_deg": 0.0
-  },
-  {
-   "a": "return lever bracket",
-   "b": "paper rest arm -1",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»"
   },
   {
    "a": "paper",
@@ -32119,6 +31937,173 @@
    "status": "described",
    "source": "doc",
    "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "carriage end plate -1",
+   "b": "line space guide",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "line space pinion",
+   "b": "line space rack",
+   "gap": 0.0522,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 113.76923675681421,
+    "spread": 5.080998912066619
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "рейка в зацеплении с шестерней"
+  },
+  {
+   "a": "line space rack",
+   "b": "line space guide",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -1.0411111713618707e-06,
+     17.87082574622356
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -1.2024419123281814e-10,
+     -0.9999999999999999,
+     -1.3937636489380623e-08
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "штифт рейки перевода строки на переднем конце паза направляющей"
+  },
+  {
+   "a": "line space rack",
+   "b": "return lever",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 29.962518152682325,
+    "spread": 195.6539593067095
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "паз рычага на штифте рейки"
+  },
+  {
+   "a": "line space rack",
+   "b": "return lever spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "line space guide",
+   "b": "return lever bracket",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "line space guide",
+   "b": "return lever spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "return lever",
+   "b": "return lever grip",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "return lever",
+   "b": "return lever pivot",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 29.96251819392407,
+    "spread": 61.449787322096654
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "return lever bracket",
+   "b": "return lever pivot",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
+   "cover_deg": 0.0
   }
  ]
 }

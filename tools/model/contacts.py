@@ -122,7 +122,7 @@ def groups():
     out.append(('height', 'покой', [('покой', PT.State())],
                 [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'),
                  ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса'),
-                 ('line space rack', 'line space guide', 'рейка перевода строки на верхних концах пазов'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'line space shield', 'хвост собачки под щитком'),
+                 ('line space rack', 'line space guide', 'штифт рейки перевода строки на переднем конце паза направляющей'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'line space shield', 'хвост собачки под щитком'),
                  ('return lever', 'line space rack', 'паз рычага на штифте рейки'), ('line space rack', 'line space pinion', 'рейка в зацеплении с шестерней')]))
     T = 5.053 * math.radians(6.0); car0 = P.CAR_X_START - 60 * T
     back = lambda d: car0 + 5.053 * math.radians(d)

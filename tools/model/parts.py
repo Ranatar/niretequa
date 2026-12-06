@@ -2075,21 +2075,23 @@ def deflector(xc):
 
 # ------------------------------------------------------------------ rev. 0.16: roller knobs, the return lever with line feed
 # A lever on the left end plate, as on office typewriters: pushed to the right it first turns the roller one line, then
-# meets its stop and takes the carriage back to the left margin. Its short arm lifts a rack on the plate's outer face
-# that turns a pinion free on the roller's shaft; a pawl on the pinion drives a ratchet fixed on the shaft. At rest the
+# meets its stop and takes the carriage back to the left margin. Its short arm moves a rack on the plate's outer face
+# that turns a pinion free on the roller's shaft (rev. 0.16b: the lever reaches toward the typist and turns about a
+# vertical pin; the rack lies over the pinion and goes back); a pawl on the pinion drives a ratchet fixed on the shaft. At rest the
 # pawl's tail lies under a shield on the plate and its nose stands clear of the ratchet, so the roller turns freely either
 # way by the shift rocker or by the knobs; after 3 deg the tail leaves the shield, the nose drops into a tooth and the
 # pinion takes the roller four notches of the detent wheel (heightblock.py) round, a line; then the rack meets its stop
-# and the lever pushes the carriage. Let go, the torsion spring takes the lever back, the pawl clicks back over the
+# and the lever pushes the carriage. Let go, the rack's spring takes the lever back, the pawl clicks back over the
 # ratchet onto the shield, the roller stays in its notch.
-RL_A = (-163.0, 14.5, 366.0)          # the lever's pivot (x - xc, y, z), axis along Y, on a bracket over the left end plate
-RL_HANDLE = 60.0
+RL_A = (-163.0, 17.0, 348.0)          # the lever's pivot (x - xc, y, z of the plate), rev. 0.16b: a vertical pin
+RL_BEND_Y = -30.0                      # rev. 0.16b: the arm bends down in front of the carriage (clear of the guide turned 30 deg)
+RL_GRIP = (-105.0, 300.0)              # rev. 0.16b: the arm's end (y, z): the grip toward the typist
 LS_X = (-137.0, -127.0)                # pinion and rack along X (x - xc)
 LS_RAT_X = (-126.5, -124.5)            # the ratchet and the pawl's plane
-LS_RACK_Z = (284.0, 372.0)             # the rack at rest (behind the pinion, it goes down for a line)
-LS_PINS_Z = (292.0, 306.0)             # its two guide pins in straight slots (the slots' ends: rest and full stroke)
+LS_PIN_Y = RL_A[1]                     # rev. 0.16b: the rack's pin at rest, on the lever's line
+LS_RACK_Y = (-19.0, 20.0)              # rev. 0.16b: the rack at rest (over the pinion, it goes back for a line)
+LS_SPRING_SOLID = 6.0                  # rev. 0.16b: room for the return spring squeezed at full stroke
 LS_PAWL_A = 70.0                       # the pawl's pin on the pinion at rest: radius 8.5, 70 deg from +Y toward +Z
-LS_FLOOR = 253.0                       # the guide's floor (the return spring stands on it)
 LS_SPRING_N = 1.5                      # its preload: the rack and the lever's weight, the pawl's spring
 
 
@@ -2152,7 +2154,7 @@ def return_lever(st):
     a_pin = -math.degrees(s / HB.LS_R)                       # the pinion turns with the rack all the way
     yp = ry + HB.LS_R                                        # pitch line of the rack (behind the pinion: the shuttle passes in front)
     m_ = 1.0
-    phase0 = math.pi / 18                                    # a gap of the pinion faces a rack tooth on the line of centres
+    phase0 = math.pi / 9                                     # a gap of the pinion faces a rack tooth on the line of centres (rev. 0.16b: over it)
     pin = gear_x(18, m_, ry, rz, x0, x1 - x0, phase0)
     pin = pin + cyl((x1 - 0.01, ry, rz), (x1 + 0.5, ry, rz), 5.0, 24)          # a boss: the pawl's plane clears the face
     pin = pin - cyl((x0 - 1, ry, rz), (x1 + 1, ry, rz), 3.1, 20)
@@ -2192,54 +2194,69 @@ def return_lever(st):
         box(xc - 123.0, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, P.ROLLER[1] + 6.0, P.ROLLER[1] + 12.0)
     parts.append(Part('line space shield', 'carriage', 'print', sh, COL['carriage'], 'ls_shield', 'PETG',
                       note='щиток собачки на левой стенке: в покое держит её над храповиком (ред. 0.16)', mov='carriage'))
-    # the rack: teeth toward +Y, a pin on top into the lever's slot, two guide pins on its right face
-    z0, z1 = LS_RACK_Z
-    rk = box(x0, x1, yp + 1.25, yp + 4.0, z0, z1)
+    # rev. 0.16b: the lever is an arm reaching toward the typist, turning about a vertical pin, as on office typewriters
+    # (pushed to the right, as before: the same push then takes the carriage back). The rack lies on top of the pinion
+    # and goes back (+Y) for a line -- the same turn of the pinion as the old rack behind it going down.
+    pz = rz + HB.LS_R                                        # pitch line of the rack (over the pinion)
+    yP = LS_PIN_Y                                            # the rack's pin at rest (into the lever's slot)
+    yr0, yr1 = LS_RACK_Y                                     # the rack at rest
+    zb = pz + 1.25                                           # the rack's underside (its teeth below)
+    rk = box(x0, x1, yr0, yr1, zb, zb + 2.75)
     pitch = math.pi * m_
     tw = 0.40 * pitch; t20 = math.tan(math.radians(20.0))
     teeth = []
-    k0, k1 = int(math.floor((325.0 - rz) / pitch)), int(math.ceil((351.0 - rz) / pitch))
+    k0, k1 = int(math.floor((ry - HB.LS_STROKE - 4.0 - ry) / pitch)), int(math.ceil(4.0 / pitch))
     for k in range(k0, k1 + 1):
-        zc = rz + k * pitch
-        teeth.append([(yp + 1.25, zc - tw / 2 - 1.25 * t20), (yp - m_, zc - tw / 2 + m_ * t20), (yp - m_, zc + tw / 2 - m_ * t20), (yp + 1.25, zc + tw / 2 + 1.25 * t20)])
+        yc = ry + k * pitch
+        teeth.append([(yc - tw / 2 - 1.25 * t20, zb), (yc + tw / 2 + 1.25 * t20, zb), (yc + tw / 2 - m_ * t20, pz - m_), (yc - tw / 2 + m_ * t20, pz - m_)])
     tcs = CrossSection([geo._ccw(t) for t in teeth])
-    rk = rk + tcs.extrude(x1 - x0).transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]], float))
-    rk = rk + cyl((xs, yA - 2.0, z1 - 6.0), (xs, yp + 4.0, z1 - 6.0), 1.5, 12)       # into the lever's slot
-    for zq in LS_PINS_Z:
-        rk = rk + cyl((x1 - 0.01, yp + 2.6, zq), (xc - 121.8, yp + 2.6, zq), 1.2, 12)
-    parts.append(Part('line space rack', 'carriage', 'print', rk.translate((0, 0, -s)), COL['carriage'], 'ls_rack', 'PETG',
-                      note='рейка перевода строки m1; два штифта Ø3 в пазах направляющей (концы пазов — упоры хода), штифт сверху — в паз рычага (ред. 0.16)', mov='lsrack'))
-    g = box(x0 - 2.2, xc - 121.0, yp - m_ - 2.2, yp + 6.2, LS_FLOOR - 2.0, 312.0) - box(x0 - 0.2, x1 + 0.2, yp - m_ - 0.2, yp + 4.2, LS_FLOOR, 320.0)
-    for zq in LS_PINS_Z:
-        g = g - box(x1, xc - 120.0, yp + 1.35, yp + 3.85, zq - HB.LS_STROKE, zq)
-        g = g - cyl((x1, yp + 2.6, zq), (xc - 120.0, yp + 2.6, zq), 1.25, 16) - cyl((x1, yp + 2.6, zq - HB.LS_STROKE), (xc - 120.0, yp + 2.6, zq - HB.LS_STROKE), 1.25, 16)
+    rk = rk + tcs.extrude(x1 - x0 - 3.0).transform(np.array([[0, 0, 1, x0 + 1.0], [1, 0, 0, 0], [0, 1, 0, 0]], float))     # 7 mm: clear of the pawl's pin
+    zg0, zg1 = zb + 2.75 + 0.3, zb + 2.75 + 3.3               # the guide's top plate over the rack
+    rk = rk + cyl((xs, yP, zb + 1.0), (xs, yP, zg1 + 4.0), 1.5, 12)               # the pin: through the slot and the lever's slot
+    rk = rk + cyl((xs, yP, zg1 + 0.05), (xs, yP, zg1 + 1.0), 2.6, 16)           # its collar on the guide: the rack hangs on it
+    parts.append(Part('line space rack', 'carriage', 'print', rk.translate((0, s, 0)), COL['carriage'], 'ls_rack', 'PETG',
+                      note='рейка перевода строки m1 поверх шестерни; штифт с буртиком висит на направляющей и идёт в паз рычага; концы паза — упоры хода (ред. 0.16b)', mov='lsrack'))
+    # the guide: a top plate with the pin's slot, two lips at the sides, a back wall for the spring, a foot on the plate's
+    # top edge (two M3 screws); the inner lip stops short of the pawl's shield
+    yw = yr1 + HB.LS_STROKE + LS_SPRING_SOLID                # the spring's back wall
+    g = box(x0 - 2.5, x1 + 2.5, yr0 - 2.0, yw + 2.0, zg0, zg1)
+    g = g + box(x0 - 2.5, x0 - 0.3, yr0 - 2.0, yw + 2.0, zb - 0.25, zg0)
+    for ya, yb in ((yr0 - 2.0, 9.5), (17.5, yw + 2.0)):
+        g = g + box(x1 + 0.3, x1 + 2.5, ya, yb, zb - 0.25, zg0)
+    g = g + box(x0 - 0.3, x1 + 0.3, yw, yw + 2.0, zb - 0.25, zg0)
+    g = g + box(x1 + 2.5, xc - 115.3, 22.0, yw + 2.0, P.ROLLER[1] + 12.0, zg1)
+    g = g - box(xs - 1.6, xs + 1.6, yP - 1.5, yP + HB.LS_STROKE + 1.5, zg0 - 1, zg1 + 1)
     parts.append(Part('line space guide', 'carriage', 'print', g, COL['carriage'], 'ls_guide', 'PETG',
-                      note='направляющая рейки на наружной стороне левой стенки, два винта М3 (ред. 0.16)', mov='carriage'))
-    # the lever: a steel plate in the XZ plane, pivot at A outside the plate; the short arm to +X with a slot for the
-    # rack's pin, the handle up; pushed to the right it turns +theta about Y and the arm takes the rack down
+                      note='направляющая рейки над шестерней, на верхней кромке левой стенки, два винта М3; паз штифта рейки — упоры хода (ред. 0.16b)', mov='carriage'))
+    # the lever: a plate of Д16Т 2 mm in the XY plane on a vertical pin at A; the short arm to +X with a slot for the
+    # rack's pin; the long arm toward the typist, bent down in front of the carriage, the grip at its end
     d0 = xs - xA
     th = math.degrees(math.atan2(s, d0))
-    yl0, yl1 = yA - 1.0, yA + 1.0
-    lv = box(xA - 3.0, xA + d0 + 10.0, yl0, yl1, zA - 3.0, zA + 3.0) + cyl((xA, yl0, zA), (xA, yl1, zA), 4.5, 24)
-    lv = lv + box(xA - 2.5, xA + 2.5, yl0, yl1, zA, zA + RL_HANDLE + 2.0)
-    lv = lv - box(xA + d0 - 1.6, xA + d0 + 8.0, yl0 - 1, yl1 + 1, zA - 1.55, zA + 1.55) - cyl((xA, yl0 - 1, zA), (xA, yl1 + 1, zA), 1.55, 16)
-    parts.append(Part('return lever', 'carriage', 'cut', roty(lv, th, xA, zA), (200, 60, 60), 'return_lever', 'Д16Т',
-                      note='рычаг возврата каретки и перевода строки: лист Д16Т 2 мм; ход около 30° до упора рейки, дальше ведёт каретку (ред. 0.16)', mov='retlever'))
-    grip = cyl((xA, yl0 - 4.0, zA + RL_HANDLE), (xA, yl1 + 4.0, zA + RL_HANDLE), 5.0, 24) - box(xA - 2.6, xA + 2.6, yl0 - 0.05, yl1 + 0.05, zA + RL_HANDLE - 6, zA + RL_HANDLE + 2.05)
-    parts.append(Part('return lever grip', 'carriage', 'print', roty(grip, th, xA, zA), (60, 62, 70), 'ret_grip', 'PETG',
-                      note='грибок рычага возврата, надет на конец пластины на клею (ред. 0.16)', mov='retlever'))
-    yb0, yb1 = yp + 6.0, yp + 10.0                           # the bracket behind the rack
-    br = box(xc - 121.0, xc - 115.0, yb0, yb1, P.ROLLER[1] + 12.0, zA + 3.0) + box(xA - 4.0, xc - 115.0, yb0, yb1, zA - 3.0, zA + 3.0)
-    br = br - cyl((xA, yb0 - 1, zA), (xA, yb1 + 1, zA), 1.55, 16)
+    zl0, zl1 = zg1 + 1.5, zg1 + 3.5
+    lv = box(xA - 3.0, xA + d0 + 11.0, yA - 3.0, yA + 3.0, zl0, zl1) + zcyl(xA, yA, zl0, zl1, 4.5, 24)
+    yb_, zt = RL_BEND_Y, RL_GRIP[1]
+    yt = RL_GRIP[0]
+    lv = lv + box(xA - 3.0, xA + 3.0, yb_, yA, zl0, zl1)
+    lv = lv + geo.Manifold.batch_hull([box(xA - 3.0, xA + 3.0, yb_, yb_ + 0.01, zl0, zl1), box(xA - 3.0, xA + 3.0, yt + 12.0, yt + 12.01, zt - 1.0, zt + 1.0)])
+    lv = lv + box(xA - 3.0, xA + 3.0, yt - 8.0, yt + 12.01, zt - 1.0, zt + 1.0)                     # the end, straight, into the grip
+    lv = lv - box(xA + d0 - 1.6, xA + d0 + 8.5, yA - 1.55, yA + 1.55, zl0 - 1, zl1 + 1) - zcyl(xA, yA, zl0 - 1, zl1 + 1, 1.55, 16)
+    parts.append(Part('return lever', 'carriage', 'cut', rotz(lv, th, xA, yA), (200, 60, 60), 'return_lever', 'Д16Т',
+                      note='рычаг возврата каретки и перевода строки: лист Д16Т 2 мм, рука к пишущему с отгибом вниз; ход около 30° до упора рейки, дальше ведёт каретку (ред. 0.16b)', mov='retlever'))
+    grip = cyl((xA, yt + 4.0, zt), (xA, yt - 14.0, zt), 6.0, 24) - box(xA - 3.05, xA + 3.05, yt - 8.05, yt + 4.05, zt - 1.05, zt + 1.05)
+    parts.append(Part('return lever grip', 'carriage', 'print', rotz(grip, th, xA, yA), (60, 62, 70), 'ret_grip', 'PETG',
+                      note='грибок рычага возврата, надет на конец руки на клею (ред. 0.16b)', mov='retlever'))
+    br = box(xA - 4.0, x0 - 2.5, yA - 4.0, yA + 4.0, zg0, zg1) + zcyl(xA, yA, zg0, zg1, 4.5, 24)
+    br = br - zcyl(xA, yA, zg0 - 1, zg1 + 1, 1.55, 16)
     parts.append(Part('return lever bracket', 'carriage', 'print', br, COL['carriage'], 'ret_lever_br', 'PETG',
-                      note='кронштейн оси рычага на верхней кромке левой стенки, за рейкой, два винта М3 (ред. 0.16)', mov='carriage'))
-    parts.append(Part('return lever pivot', 'carriage', 'buy', cyl((xA, yl0 - 1.6, zA), (xA, yb1 + 0.6, zA), 1.5, 16), COL['steel'], 'pin3x15', 'сталь',
-                      'ось рычага 3 мм с канавками под стопорные кольца', mov='carriage'))
-    # the return spring: a compression spring on the guide's floor under the rack; it holds the rack on the slots'
-    # upper ends and the lever through its pin, and takes both back
-    yc_ = yp + 2.6
-    parts.append(Part('return lever spring', 'carriage', 'buy', zcyl(xs, yc_, LS_FLOOR, LS_RACK_Z[0] - s, 1.6, 16) - zcyl(xs, yc_, LS_FLOOR - 1, LS_RACK_Z[0] + 1, 1.2, 12), COL['steel'], 'comp_spring_3x31', 'сталь',
-                      f'пружина сжатия 3,2 мм под рейкой, на дне направляющей: возврат рейки и рычага, поджатие {LS_SPRING_N:.1f} Н (ред. 0.16)', mov='lsS'))
+                      note='кронштейн оси рычага: выносит ось на 31 мм влево от рейки, к направляющей двумя винтами М3 (ред. 0.16b)', mov='carriage'))
+    parts.append(Part('return lever pivot', 'carriage', 'buy', zcyl(xA, yA, zg0 - 1.6, zl1 + 0.6, 1.5, 16), COL['steel'], 'pin3x15', 'сталь',
+                      'ось рычага 3 мм, вертикальная, с канавками под стопорные кольца', mov='carriage'))
+    # the return spring: a compression spring behind the rack, against the guide's back wall; it holds the rack's pin on
+    # the slot's front end and takes the rack and the lever back
+    zcs = zb + 1.375
+    parts.append(Part('return lever spring', 'carriage', 'buy', cyl((xs, yr1 + s, zcs), (xs, yw, zcs), 1.3, 16) - cyl((xs, yr1 + s - 1, zcs), (xs, yw + 1, zcs), 0.9, 12),
+                      COL['steel'], 'comp_spring_2_6x24', 'сталь',
+                      f'пружина сжатия 2,6 мм за рейкой, в направляющей: возврат рейки и рычага, поджатие {LS_SPRING_N:.1f} Н (ред. 0.16b)', mov='lsS'))
     return parts
 
 
