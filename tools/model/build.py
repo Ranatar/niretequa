@@ -127,6 +127,55 @@ for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: (kv[0][0], kv[1
                          number_on=where, bodies=bodies))
 json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii=False, indent=1)
 relief.numbers_prune()           # rev. 0.16a: the numbers' cache keeps only this build's parts
+
+
+# rev. 0.16a: the parts cut from stock and the bought ones get STL files too, in their own folders (gen/model/stl_cut,
+# gen/model/stl_buy): one file per shape (parts of one shape share it, _xN in the name), in the assembly's orientation
+# with the corner at the origin (a shape turned by right angles in another place is the same file), without numbers (they are not printed); the holes of the parts sitting in them are cut
+# as in the printed ones. Bought parts are drawn as the model has them (springs as their envelope, screws without
+# threads): a reference for the size and the place, not a drawing of the part. The list: stock_parts.json.
+import itertools
+_ROT24 = [np.array(Pm, float) * np.array(sg, float)[:, None] for Pm in (np.eye(3)[list(q)] for q in itertools.permutations(range(3)))
+          for sg in itertools.product((1, -1), repeat=3) if round(np.linalg.det(np.array(Pm) * np.array(sg)[:, None])) == 1]
+assert len(_ROT24) == 24
+
+
+def _sig(V):
+    Vn = np.round(V - V.min(0), 2) + 0.0
+    return hashlib.md5(Vn[np.lexsort(Vn.T[::-1])].tobytes()).hexdigest()
+
+
+def _export_kind(kind, sub):
+    d = os.path.join(out, sub)
+    os.makedirs(d, exist_ok=True)
+    for _f in os.listdir(d):
+        os.remove(os.path.join(d, _f))
+    uq = {}
+    for p in stl_parts:
+        if p.kind != kind or p.bom is None or p.mesh.is_empty():
+            continue
+        V = np.asarray(p.mesh.to_mesh().vert_properties)[:, :3]
+        sig = min(_sig(V @ R.T) for R in _ROT24)     # the same shape turned by right angles is one shape (exact)
+        u = uq.setdefault((p.bom, sig),
+                          dict(bom=p.bom, mesh=p.mesh, names=[], mat=p.mat, note=p.note, vol=p.mesh.volume()))
+        u['names'].append(p.name)
+    rows, used = [], set()
+    for u in sorted(uq.values(), key=lambda u: (u['bom'], u['names'][0])):
+        b = u['mesh'].bounding_box()
+        mm = u['mesh'].translate((-b[0], -b[1], -b[2]))
+        fn = f"{SAFE(u['bom'])}__{SAFE(u['names'][0].replace(' ', '_'))}" + (f"_x{len(u['names'])}" if len(u['names']) > 1 else '')
+        k = 2
+        while fn in used:
+            fn = f"{fn}_{k}"; k += 1
+        used.add(fn)
+        V, F = geo.to_arrays(mm)
+        trimesh.Trimesh(V, F, process=False).export(os.path.join(d, fn + '.stl'))
+        rows.append(dict(file=fn + '.stl', bom=u['bom'], qty=len(u['names']), names=u['names'], mat=u['mat'], note=u['note'],
+                         dims=[round(float(b[3] - b[0]), 1), round(float(b[4] - b[1]), 1), round(float(b[5] - b[2]), 1)]))
+    return rows
+stock = dict(cut=_export_kind('cut', 'stl_cut'), buy=_export_kind('buy', 'stl_buy'))
+json.dump(stock, open(os.path.join(out, 'stock_parts.json'), 'w'), ensure_ascii=False, indent=1)
+print('stl of stock parts: cut', len(stock['cut']), 'buy', len(stock['buy']))
 # rev. 0.12a: the device is a decal (data/device/*.svg), not parts: no colour files
 import shutil
 shutil.rmtree(os.path.join(out, 'stl', 'device'), ignore_errors=True)
