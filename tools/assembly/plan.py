@@ -418,6 +418,322 @@ def phase2(units, log):
     return seq
 
 
+# ------------------------------------------------------------------ phase 3: nothing hangs in the air
+def members(st):
+    return [st['i']] if st['t'] == 'part' else list(st['parts'])
+
+
+def mask(S):
+    m = np.zeros(N, bool)
+    m[list(S)] = True
+    return m
+
+
+def clear(M, d, present):
+    """every part of M moves together along d without going into a part of present (swept, not from the lists)"""
+    pr = mask(set(present) - set(M))
+    return all(not SW.sweep(j, d, pr) for j in M)
+
+
+def free_way(st, present):
+    """a straight way for the step's part(s) clear of present: (penalty, d) or None"""
+    M = members(st)
+    if st.get('turn') or st.get('how') in ('captive', 'base'):
+        return None
+    if st.get('how') == 'bend':
+        return (0.0, st.get('d') or [0, 0, 1])
+    dirs = [paths[M[0]][k][0] for k in range(len(paths[M[0]]))] if len(M) == 1 else [paths[M[0]][k][0] for k in range(6)]
+    for d in sorted(dirs, key=penalty):
+        if clear(M, d, present):
+            return (penalty(d), d.round(6).tolist())
+    return None
+
+
+def grounding(steps):
+    """for each step: the index of the step from which its parts stand on the base through placed parts (itself if
+    they stand at once)"""
+    grounded, placed, when = set(), set(), [None] * len(steps)
+    owner_step = {}
+    for k, st in enumerate(steps):
+        M = set(members(st))
+        for j in M:
+            owner_step[j] = k
+        placed |= M
+        if BASE in M or any(grounded & support[j] for j in M):
+            stack = list(M); grounded |= M
+            while stack:
+                a = stack.pop()
+                for b in support[a]:
+                    if b in placed and b not in grounded:
+                        grounded.add(b); stack.append(b)
+                        if when[owner_step[b]] is None:
+                            when[owner_step[b]] = k
+            when[k] = k
+    return when
+
+
+def n_loose(when):
+    return sum(1 for k, g in enumerate(when) if g is not None and g > k)
+
+
+def score(when):
+    """parts held in the air, then how long they are held, in steps"""
+    gaps = [g - k for k, g in enumerate(when) if g is not None and g > k]
+    return (len(gaps), sum(gaps))
+
+
+def way_of(st, present):
+    """the step goes in along its own way past the parts of present"""
+    if st.get('how') == 'bend':
+        return True
+    if st.get('turn') or st.get('how') == 'captive':
+        return not (set(present) & set().union(*[touch[j] for j in members(st)]))
+    if st['t'] == 'sub':
+        return all(way_of(x, present) for x in st['steps']) and clear(members(st), np.array(st['d']), present)
+    return clear([st['i']], np.array(st['d']), present)
+
+
+def merge_into(st, gs, on, before_g):
+    """st put on gs off the machine, then the two go in together along gs's way; None if it does not go"""
+    M = set(members(st))
+    dg = gs.get('d')
+    if dg is None or gs.get('turn') or gs.get('how') in ('captive', 'bend', 'base') or \
+            st.get('how') in ('bend', 'captive') or st.get('turn') or not clear(M, np.array(dg), before_g):
+        return None
+    win = free_way(st, on)
+    if win is None:
+        return None
+    inner_steps = [dict(x) for x in gs['steps']] if gs['t'] == 'sub' else \
+        [dict(t='part', i=gs['i'], how=gs.get('how', 'path'), d=gs['d'])]
+    mine = [dict(x) for x in st['steps']] if st['t'] == 'sub' else [dict(st, d=win[1])]
+    have = set(on)
+    for x in mine:                                # each one in turn, onto what is already there
+        x.pop('loose', None); x.pop('node', None); x.pop('held_by', None)
+        if x.get('turn') or x.get('how') in ('bend', 'captive') or x.get('t') != 'part' or \
+                not clear([x['i']], np.array(x['d']), have):
+            return None
+        have.add(x['i'])
+    return dict(t='sub', parts=sorted(on | M), d=dg, steps=inner_steps + mine, node=gs['node'])
+
+
+def step_ok(x, have):
+    """part step x goes in past the parts of have the way it is written (a turn as well)"""
+    if x.get('how') in ('bend',):
+        return True
+    if x.get('how') == 'captive' or x.get('t') != 'part':
+        return False
+    pr = mask(have)
+    if x.get('turn'):
+        t = x['turn']
+        hit, pose = geom.turn(SW, x['i'], t['c'], t['a'], math.radians(t['deg']), pr)
+        return hit is None and not SW.sweep(x['i'], np.array(x['d']), pr, pose=pose)
+    return not SW.sweep(x['i'], np.array(x['d']), pr)
+
+
+def group_bench(steps, H, g):
+    """all the steps of H put on step g off the machine in their order, then in together along one way"""
+    gs = steps[g]
+    if gs.get('turn') or gs.get('how') in ('captive', 'bend', 'base'):
+        return None
+    on = set(members(gs))
+    HM = set()
+    for k in H:
+        HM |= set(members(steps[k]))
+    before_g = set()
+    for b in steps[:g]:
+        before_g |= set(members(b))
+    before_g -= HM
+    dirs = ([np.array(gs['d'])] if gs.get('d') is not None else []) + sorted([paths[0][k][0] for k in range(6)], key=penalty)
+    dg = next((d for d in dirs if clear(HM | on, d, before_g)), None)
+    if dg is None:
+        return None
+    carrier = [dict(x) for x in gs['steps']] if gs['t'] == 'sub' else \
+        [dict(t='part', i=gs['i'], how=gs.get('how', 'path'), d=gs['d'])]
+    held = []
+    for k in H:
+        st = steps[k]
+        for x in ([dict(x) for x in st['steps']] if st['t'] == 'sub' else [dict(st)]):
+            x.pop('loose', None); x.pop('node', None); x.pop('held_by', None)
+            held.append(x)
+
+    def chain(xs, have):
+        out = []
+        for x in xs:
+            x = dict(x)
+            if not step_ok(x, have):
+                if x.get('turn') or x.get('how') in ('bend', 'captive') or x.get('t') != 'part':
+                    return None
+                w = free_way(x, have)
+                if w is None:
+                    return None
+                x['d'] = w[1]
+            have = have | {x['i']}
+            out.append(x)
+        return out
+    a1 = chain(held, set(on))                     # onto what carries them
+    inner = carrier + a1 if a1 is not None else None
+    if inner is None:                             # or put together first, then what carries them goes in
+        c1 = chain(carrier, set(HM))
+        inner = held + c1 if c1 is not None else None
+    if inner is None:
+        return None
+    sub = dict(t='sub', parts=sorted(on | HM), d=np.round(dg, 6).tolist(), steps=inner, node=gs['node'])
+    keep = [b for k, b in enumerate(steps) if k not in H and k != g]
+    pos = g - len(H)
+    return keep[:pos] + [sub] + keep[pos:]
+
+
+def forward(steps, Q, k, when):
+    """the steps Q (in their order) moved to the earliest place after step k where they go in and the steps after them
+    still do; the steps that hang on them and would come after are put just before them"""
+    Q = sorted(Q)
+    if any(steps[q].get('turn') or steps[q].get('how') in ('captive', 'base') for q in Q):
+        return None
+    last = Q[-1]
+    on = set()
+    for q in Q:
+        on |= set(members(steps[q]))
+    hang = {j for j in range(k + 1, last) if j not in Q and when[j] in Q}
+    okb, newd = {}, {}                             # each step left between goes in past Q and what hangs on Q after it
+    before = set()
+    for b in steps[:k + 1]:
+        before |= set(members(b))
+    for b in range(k + 1, last):
+        if b in hang or b in Q:
+            before |= set(members(steps[b]))
+            continue
+        after = set(on)
+        for j in hang:
+            if j > b:
+                after |= set(members(steps[j]))
+        ok = way_of(steps[b], after)
+        if not ok and steps[b]['t'] == 'part' and not steps[b].get('turn') and steps[b].get('how') not in ('bend', 'captive'):
+            w = free_way(steps[b], (before | after) - set(members(steps[b])))      # another way in
+            if w is not None:
+                newd[b] = w[1]
+                ok = True
+        okb[b] = ok
+        before |= set(members(steps[b]))
+    present = set()
+    for b in steps[:k + 1]:
+        present |= set(members(b))
+    for p in range(k + 1, Q[0] + 1):
+        if p > k + 1:
+            present |= set(members(steps[p - 1]))
+        if not all(okb[b] for b in range(p, last) if b in okb):
+            continue
+        late = [j for j in sorted(hang) if j >= p]
+        pres = set(present)
+        for j in late:
+            pres |= set(members(steps[j]))
+        moved = []
+        for q in Q:
+            w = free_way(steps[q], pres)
+            if w is None:
+                break
+            moved.append(dict(steps[q], d=w[1]))
+            pres |= set(members(steps[q]))
+        if len(moved) < len(Q):
+            continue
+        mid = [dict(steps[j], d=newd[j]) if j in newd else steps[j] for j in range(p, last) if j not in hang and j not in Q]
+        return steps[:p] + [steps[j] for j in late] + moved + mid + steps[last + 1:]
+    return None
+
+
+def settle(steps, log):
+    """a part put in before anything it stands on: moved to just after what carries it; else put on that part off
+    the machine (a subassembly); else what carries it is brought forward to just after it; else it is moved to just
+    before that part and marked: it is held until that part goes in (a shaft pushed through the cams)"""
+    tried = set()
+    for it in range(3000):
+        when = grounding(steps)
+        now = score(when)
+        done = False
+        for k in range(len(steps) - 1, -1, -1):
+            g = when[k]
+            if g is None or g <= k:
+                continue
+            st, gs = steps[k], steps[g]
+            M = set(members(st))
+            key = (tuple(sorted(M)), tuple(members(gs)), g - k)
+            if key in tried:
+                continue
+            tried.add(key)
+            between = steps[k + 1:g + 1]
+            if any(b.get('how') == 'bend' and any(touch[j] & M for j in members(b)) for b in between):
+                continue
+            upto_g = set()
+            for b in steps[:g + 1]:
+                if b is not st:
+                    upto_g |= set(members(b))
+            on = set(members(gs))
+            cands = []
+            w = free_way(st, upto_g)
+            if w is not None:                                     # (1) after what carries it
+                st2 = dict(st); st2['d'] = w[1]; st2.pop('loose', None)
+                cands.append(('after', steps[:k] + steps[k + 1:g + 1] + [st2] + steps[g + 1:]))
+            sub = merge_into(st, gs, on, upto_g - on)
+            if sub is not None:                                   # (2) on what carries it, off the machine
+                cands.append(('bench', steps[:k] + steps[k + 1:g] + [sub] + steps[g + 1:]))
+            sup = set()
+            for j in M:
+                sup |= support[j]
+            carriers = [g] + sorted({q for q in range(k + 1, len(steps)) if q != g and set(members(steps[q])) & sup})[:3]
+            for q in carriers:                                    # (3) what carries it brought forward, as early as
+                f = forward(steps, [q], k, when)                  #     it goes in (with what hangs on it), or
+                if f is None:                                     #     together with what it stands on in turn
+                    qs = set()
+                    for j in members(steps[q]):
+                        qs |= support[j]
+                    Q = sorted({b for b in range(k + 1, q) if set(members(steps[b])) & qs} | {q})
+                    if 1 < len(Q) <= 4:
+                        f = forward(steps, Q, k, when)
+                if f is not None:
+                    cands.append(('forward', f))
+            if g > k + 1:                                         # (4) held as short a time as it can be:
+                before = set()                                    #     moved as late as it still goes in
+                for b in steps[:g]:
+                    if b is not st:
+                        before |= set(members(b))
+                for p in range(g, k + 1, -1):
+                    if p < g:
+                        before -= set(members(steps[p]))
+                    if any(b.get('how') == 'bend' and any(touch[j] & M for j in members(b)) for b in steps[k + 1:p]):
+                        continue
+                    w = free_way(st, before)
+                    if w is not None:
+                        st2 = dict(st); st2['d'] = w[1]
+                        cands.append(('next to', steps[:k] + steps[k + 1:p] + [st2] + steps[p:]))
+                        break
+            H = [j for j in range(g) if when[j] == g]
+            if len(H) > 1 and ('grp', g, tuple(H)) not in tried:
+                tried.add(('grp', g, tuple(H)))
+                new = group_bench(steps, H, g)
+                if new is not None:
+                    cands.insert(0, ('group', new))
+            for how, new in cands:
+                wn = grounding(new)
+                if score(wn) < now:
+                    if how == 'group':
+                        log.append(f"на верстаке: {len(H)} шагов — на {names[members(gs)[0]]}")
+                    if how == 'bench':
+                        log.append(f"на верстаке: {', '.join(names[j] for j in sorted(M))} — на {names[members(gs)[0]]}")
+                    steps = new
+                    done = True
+                    break
+            if done:
+                break
+        if not done:
+            break
+    when = grounding(steps)
+    for k, st in enumerate(steps):
+        st.pop('loose', None); st.pop('held_by', None)
+        if when[k] is not None and when[k] > k:
+            st['loose'] = True
+            st['held_by'] = names[members(steps[when[k]])[0]]
+    return steps
+
+
 def main():
     t0 = time.time()
     S = [i for i in range(N) if i not in skip and i not in ribbon]
@@ -425,7 +741,16 @@ def main():
     ops = phase1(S, 0, log)
     units = make_units(list(reversed(ops)))
     print(f'plan: phase 1 {time.time() - t0:.0f} s, {len(units)} units')
-    steps = phase2(units, log)
+    cache = os.environ.get('PLAN_CACHE')                  # the order before settling, kept for trying settle alone
+    if cache and os.path.exists(cache):
+        steps, log = json.load(open(cache, encoding='utf-8'))
+    else:
+        steps = phase2(units, log)
+        if cache:
+            json.dump([steps, log], open(cache, 'w', encoding='utf-8'))
+    n0 = sum(1 for st in steps if st.get('loose'))
+    steps = settle(steps, log)
+    print(f"plan: held in the air {n0} -> {sum(1 for st in steps if st.get('loose'))}")
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
     json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),

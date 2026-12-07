@@ -69,133 +69,6 @@
 },
 {
 "t": "part",
-"i": 460,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame",
-"loose": true
-},
-{
-"t": "part",
-"i": 459,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 438,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame",
-"loose": true
-},
-{
-"t": "part",
-"i": 437,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 439,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "frame"
-},
-{
-"t": "part",
-"i": 742,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame",
-"loose": true
-},
-{
-"t": "part",
-"i": 743,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 744,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 7,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "frame",
-"loose": true
-},
-{
-"t": "part",
-"i": 21,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame",
-"loose": true
-},
-{
-"t": "part",
-"i": 22,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame"
-},
-{
-"t": "part",
 "i": 814,
 "how": "path",
 "d": [
@@ -261,17 +134,17 @@
 "node": "drive"
 },
 {
-"t": "part",
-"i": 666,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
+"t": "sub",
+"parts": [
+666,
+667
 ],
-"node": "drive",
-"loose": true
-},
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
 {
 "t": "part",
 "i": 667,
@@ -280,6 +153,18 @@
 -1.0,
 -0.0,
 -0.0
+]
+},
+{
+"t": "part",
+"i": 666,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
 ],
 "node": "drive"
 },
@@ -374,6 +259,43 @@
 },
 {
 "t": "part",
+"i": 771,
+"how": "path",
+"d": [
+0.0,
+0.707107,
+0.707107
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 772,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 477,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "select"
+},
+{
+"t": "part",
 "i": 791,
 "how": "path",
 "d": [
@@ -381,12 +303,11 @@
 0.0,
 1.0
 ],
-"node": "drive",
-"loose": true
+"node": "drive"
 },
 {
 "t": "part",
-"i": 782,
+"i": 788,
 "how": "path",
 "d": [
 0.0,
@@ -394,7 +315,71 @@
 1.0
 ],
 "node": "drive",
-"loose": true
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 787,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 770,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 793,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 794,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 786,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "drive"
 },
 {
 "t": "part",
@@ -406,7 +391,8 @@
 1.0
 ],
 "node": "drive",
-"loose": true
+"loose": true,
+"held_by": "governor leaf spring 3"
 },
 {
 "t": "part",
@@ -417,8 +403,7 @@
 0.0,
 1.0
 ],
-"node": "drive",
-"loose": true
+"node": "drive"
 },
 {
 "t": "part",
@@ -444,103 +429,12 @@
 },
 {
 "t": "part",
-"i": 771,
-"how": "path",
-"d": [
-0.0,
-0.707107,
-0.707107
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 772,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
 "i": 775,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 788,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive"
-},
-{
-"t": "sub",
-"parts": [
-535,
-797
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 535,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 797,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-]
-}
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 798,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 801,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
 ],
 "node": "drive"
 },
@@ -568,30 +462,6 @@
 },
 {
 "t": "part",
-"i": 787,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 770,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
 "i": 769,
 "how": "path",
 "d": [
@@ -600,7 +470,8 @@
 1.0
 ],
 "node": "drive",
-"loose": true
+"loose": true,
+"held_by": "lay shaft"
 },
 {
 "t": "part",
@@ -633,8 +504,7 @@
 0.0,
 1.0
 ],
-"node": "drive",
-"loose": true
+"node": "drive"
 },
 {
 "t": "part",
@@ -657,7 +527,19 @@
 1.0
 ],
 "node": "drive",
-"loose": true
+"loose": true,
+"held_by": "governor arbor"
+},
+{
+"t": "part",
+"i": 774,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
 },
 {
 "t": "part",
@@ -685,61 +567,37 @@
 },
 {
 "t": "part",
-"i": 774,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 766,
+"i": 782,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "drive",
-"loose": true
+"node": "drive"
 },
 {
-"t": "part",
-"i": 765,
-"how": "path",
+"t": "sub",
+"parts": [
+792,
+802,
+803
+],
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 763,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "drive"
-},
+"steps": [
 {
 "t": "part",
 "i": 792,
 "how": "path",
 "d": [
--0.0,
-0.911516,
-0.411264
-],
-"node": "drive",
-"loose": true
+0.0,
+0.0,
+1.0
+]
 },
 {
 "t": "part",
@@ -749,8 +607,7 @@
 0.0,
 0.0,
 1.0
-],
-"node": "drive"
+]
 },
 {
 "t": "part",
@@ -760,6 +617,8 @@
 0.0,
 0.0,
 1.0
+]
+}
 ],
 "node": "drive"
 },
@@ -776,36 +635,12 @@
 },
 {
 "t": "part",
-"i": 793,
+"i": 801,
 "how": "path",
 "d": [
 0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 794,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 786,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
+1.0,
+0.0
 ],
 "node": "drive"
 },
@@ -819,7 +654,8 @@
 1.0
 ],
 "node": "drive",
-"loose": true
+"loose": true,
+"held_by": "governor leaf spring 1"
 },
 {
 "t": "part",
@@ -832,42 +668,6 @@
 ],
 "flex": "пружина",
 "node": "drive"
-},
-{
-"t": "part",
-"i": 762,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 757,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true
-},
-{
-"t": "part",
-"i": 11,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "frame",
-"loose": true
 },
 {
 "t": "part",
@@ -904,24 +704,49 @@
 },
 {
 "t": "part",
-"i": 733,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "levers",
-"loose": true
-},
-{
-"t": "part",
 "i": 170,
 "how": "path",
 "d": [
 -0.0,
 -1.0,
 -0.0
+],
+"node": "levers",
+"loose": true,
+"held_by": "lever pivot rod"
+},
+{
+"t": "part",
+"i": 171,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "levers",
+"loose": true,
+"held_by": "lever pivot rod"
+},
+{
+"t": "part",
+"i": 172,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "levers"
+},
+{
+"t": "part",
+"i": 733,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
 ],
 "node": "levers"
 },
@@ -933,29 +758,6 @@
 0.0,
 0.0,
 1.0
-],
-"node": "levers",
-"loose": true
-},
-{
-"t": "part",
-"i": 171,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
-"i": 172,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
 ],
 "node": "levers"
 },
@@ -973,29 +775,6 @@
 },
 {
 "t": "part",
-"i": 177,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "levers",
-"loose": true
-},
-{
-"t": "part",
-"i": 853,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
 "i": 178,
 "how": "path",
 "d": [
@@ -1003,7 +782,9 @@
 -0.0,
 -0.0
 ],
-"node": "levers"
+"node": "levers",
+"loose": true,
+"held_by": "cycle trip lever"
 },
 {
 "t": "part",
@@ -1017,17 +798,17 @@
 "node": "levers"
 },
 {
-"t": "part",
-"i": 176,
-"how": "path",
+"t": "sub",
+"parts": [
+175,
+176
+],
 "d": [
 -1.0,
 -0.0,
 -0.0
 ],
-"node": "levers",
-"loose": true
-},
+"steps": [
 {
 "t": "part",
 "i": 175,
@@ -1036,6 +817,18 @@
 -1.0,
 -0.0,
 -0.0
+]
+},
+{
+"t": "part",
+"i": 176,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
 ],
 "node": "levers"
 },
@@ -1063,1446 +856,52 @@
 },
 {
 "t": "part",
-"i": 377,
+"i": 765,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "plates",
-"loose": true
+"node": "drive",
+"loose": true,
+"held_by": "int2 shaft"
 },
 {
 "t": "part",
-"i": 376,
+"i": 763,
 "how": "path",
 "d": [
 0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 372,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 371,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 369,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 368,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 365,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 363,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 360,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 359,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 357,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 356,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 354,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 353,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 351,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 350,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 348,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 347,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 345,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 344,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 342,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 341,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 339,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 338,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 336,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 335,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 333,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 332,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 331,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 330,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 329,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 328,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 327,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 326,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 325,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 324,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 323,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 322,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 321,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 320,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 319,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 318,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 317,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 316,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 315,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 314,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 313,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 312,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 311,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 310,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 309,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 308,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 307,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 306,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 305,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 304,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 303,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 302,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 301,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 300,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 299,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 298,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 297,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 295,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 294,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 292,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 291,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 289,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 288,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 286,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 285,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 283,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 282,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 280,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 279,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 277,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 276,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 274,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 273,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 271,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 270,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 268,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 267,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 265,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 264,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 263,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 262,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 261,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 260,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 259,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 258,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 257,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 256,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
+-0.707107,
+0.707107
 ],
-"node": "plates",
-"loose": true
+"node": "drive",
+"loose": true,
+"held_by": "int2 shaft"
 },
 {
-"t": "part",
-"i": 255,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 254,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 253,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 252,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 251,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 250,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 249,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 248,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 247,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 246,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 245,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 244,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 243,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 242,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 241,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 240,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 239,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 238,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 237,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 236,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 235,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 234,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 233,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 232,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 231,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 379,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 378,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
+"t": "sub",
+"parts": [
+383,
+385,
+389,
+391,
+395,
+397,
+401,
+403,
+405,
+444,
+447,
+448
 ],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 374,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 373,
-"how": "path",
 "d": [
-0.0,
-0.0,
-1.0
+-0.0,
+-1.0,
+-0.0
 ],
-"node": "plates",
-"loose": true
-},
+"steps": [
 {
 "t": "part",
 "i": 397,
@@ -2511,9 +910,7 @@
 0.0,
 0.0,
 1.0
-],
-"node": "bails",
-"loose": true
+]
 },
 {
 "t": "part",
@@ -2523,8 +920,7 @@
 0.0,
 0.0,
 1.0
-],
-"node": "bails"
+]
 },
 {
 "t": "part",
@@ -2534,8 +930,7 @@
 0.0,
 0.0,
 1.0
-],
-"node": "bails"
+]
 },
 {
 "t": "part",
@@ -2545,8 +940,7 @@
 0.0,
 0.0,
 1.0
-],
-"node": "bails"
+]
 },
 {
 "t": "part",
@@ -2556,9 +950,7 @@
 0.0,
 0.0,
 1.0
-],
-"node": "bails",
-"loose": true
+]
 },
 {
 "t": "part",
@@ -2568,8 +960,116 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 444,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 447,
+"how": "turn",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"turn": {
+"c": [
+160.5,
+-286.0,
+77.4
+],
+"a": [
+0.0,
+0.0,
+1.0
+],
+"deg": -90
+}
+},
+{
+"t": "part",
+"i": 448,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 401,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 403,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 405,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+}
 ],
 "node": "bails"
+},
+{
+"t": "part",
+"i": 852,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "levers"
+},
+{
+"t": "part",
+"i": 177,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "levers"
+},
+{
+"t": "part",
+"i": 853,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "levers"
 },
 {
 "t": "part",
@@ -2581,7 +1081,8 @@
 1.0
 ],
 "node": "bails",
-"loose": true
+"loose": true,
+"held_by": "bail O bar A"
 },
 {
 "t": "part",
@@ -2596,6 +1097,304 @@
 },
 {
 "t": "part",
+"i": 330,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+329,
+331,
+332,
+333
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 329,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 333,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 332,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 331,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 327,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+326,
+328
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 326,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 328,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 324,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+323,
+325
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 323,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 325,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 321,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+320,
+322
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 320,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 322,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 318,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+317,
+319
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 317,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 319,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 315,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+314,
+316
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 314,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 316,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
 "i": 393,
 "how": "path",
 "d": [
@@ -2604,6 +1403,28 @@
 -0.0
 ],
 "node": "bails"
+},
+{
+"t": "part",
+"i": 368,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 363,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
 },
 {
 "t": "part",
@@ -2629,6 +1450,775 @@
 },
 {
 "t": "part",
+"i": 376,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 312,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+311,
+313
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 311,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 313,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 309,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+308,
+310
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 308,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 310,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 306,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+305,
+307
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 305,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 307,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 303,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+302,
+304
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 302,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 304,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 300,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+299,
+301
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 299,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 301,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 264,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+263,
+265
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 263,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 265,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 260,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+259,
+261,
+262
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 259,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 262,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 261,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 256,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+255,
+257,
+258
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 255,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 258,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 257,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 253,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+252,
+254
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 252,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 254,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 250,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+249,
+251
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 249,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 251,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 247,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+246,
+248
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 246,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 248,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 244,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+243,
+245
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 243,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 245,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 241,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+240,
+242
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 240,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 242,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 238,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+237,
+239
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 237,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 239,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 235,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+234,
+236
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 234,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 236,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 232,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+231,
+233
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 231,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 233,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "part",
 "i": 381,
 "how": "path",
 "d": [
@@ -2637,6 +2227,237 @@
 -0.0
 ],
 "node": "bails"
+},
+{
+"t": "part",
+"i": 371,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 359,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 356,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 353,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 350,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 347,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 344,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 341,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 338,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 335,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 297,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 294,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 291,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 288,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 285,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 282,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 279,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 276,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 273,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 270,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 267,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
 },
 {
 "t": "part",
@@ -2684,18 +2505,6 @@
 },
 {
 "t": "part",
-"i": 847,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "keys",
-"loose": true
-},
-{
-"t": "part",
 "i": 452,
 "how": "path",
 "d": [
@@ -2704,53 +2513,6 @@
 1.0
 ],
 "node": "sectors"
-},
-{
-"t": "sub",
-"parts": [
-457,
-458
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 458,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 457,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 454,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors",
-"loose": true
 },
 {
 "t": "part",
@@ -2766,54 +2528,18 @@
 },
 {
 "t": "part",
-"i": 445,
+"i": 454,
 "how": "path",
 "d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors",
-"loose": true
-},
-{
-"t": "part",
-"i": 444,
-"how": "path",
-"d": [
--0.0,
 -1.0,
+-0.0,
 -0.0
 ],
 "node": "sectors"
 },
 {
 "t": "part",
-"i": 447,
-"how": "turn",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"turn": {
-"c": [
-160.5,
--286.0,
-77.4
-],
-"a": [
-0.0,
-0.0,
-1.0
-],
-"deg": -90
-},
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 448,
+"i": 445,
 "how": "path",
 "d": [
 -0.0,
@@ -2858,40 +2584,6 @@
 },
 {
 "t": "part",
-"i": 420,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors",
-"loose": true
-},
-{
-"t": "part",
-"i": 422,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 421,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
 "i": 449,
 "how": "path",
 "d": [
@@ -2900,7 +2592,8 @@
 0.0
 ],
 "node": "sectors",
-"loose": true
+"loose": true,
+"held_by": "stop selector pin"
 },
 {
 "t": "part",
@@ -2918,68 +2611,11 @@
 "i": 415,
 "how": "path",
 "d": [
-1.0,
 0.0,
-0.0
+0.0,
+1.0
 ],
 "node": "sectors"
-},
-{
-"t": "part",
-"i": 435,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors",
-"loose": true
-},
-{
-"t": "part",
-"i": 432,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors",
-"loose": true
-},
-{
-"t": "part",
-"i": 401,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "bails"
-},
-{
-"t": "part",
-"i": 403,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "bails"
-},
-{
-"t": "part",
-"i": 405,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "bails"
 },
 {
 "t": "part",
@@ -3031,86 +2667,6 @@
 },
 {
 "t": "part",
-"i": 852,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
-"i": 477,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "select"
-},
-{
-"t": "part",
-"i": 474,
-"how": "path",
-"d": [
-0.0,
-0.1294,
-0.991592
-],
-"node": "select",
-"loose": true
-},
-{
-"t": "part",
-"i": 473,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "select",
-"loose": true
-},
-{
-"t": "part",
-"i": 498,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "select",
-"loose": true
-},
-{
-"t": "part",
-"i": 491,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "select"
-},
-{
-"t": "part",
-"i": 841,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "height"
-},
-{
-"t": "part",
 "i": 838,
 "how": "path",
 "d": [
@@ -3119,98 +2675,6 @@
 1.0
 ],
 "node": "height"
-},
-{
-"t": "part",
-"i": 821,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "height",
-"loose": true
-},
-{
-"t": "part",
-"i": 822,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "height"
-},
-{
-"t": "part",
-"i": 823,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "height"
-},
-{
-"t": "part",
-"i": 840,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "height",
-"loose": true
-},
-{
-"t": "part",
-"i": 826,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "height",
-"loose": true
-},
-{
-"t": "part",
-"i": 825,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "height"
-},
-{
-"t": "part",
-"i": 839,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "height",
-"loose": true
-},
-{
-"t": "part",
-"i": 423,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "sectors"
 },
 {
 "t": "part",
@@ -3280,100 +2744,6 @@
 },
 {
 "t": "part",
-"i": 650,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "reader",
-"loose": true
-},
-{
-"t": "part",
-"i": 661,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "reader"
-},
-{
-"t": "part",
-"i": 660,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "reader"
-},
-{
-"t": "part",
-"i": 659,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "reader"
-},
-{
-"t": "part",
-"i": 658,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "reader"
-},
-{
-"t": "part",
-"i": 657,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "reader"
-},
-{
-"t": "part",
-"i": 648,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "reader"
-},
-{
-"t": "part",
-"i": 647,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "reader"
-},
-{
-"t": "part",
 "i": 417,
 "how": "path",
 "d": [
@@ -3384,6 +2754,23 @@
 "node": "sectors"
 },
 {
+"t": "sub",
+"parts": [
+419,
+420,
+421,
+422,
+423,
+840,
+841
+],
+"d": [
+1.0,
+0.0,
+0.0
+],
+"steps": [
+{
 "t": "part",
 "i": 419,
 "how": "path",
@@ -3391,6 +2778,68 @@
 1.0,
 0.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 420,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 422,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 421,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 841,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 840,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 423,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
 ],
 "node": "sectors"
 },
@@ -3440,6 +2889,19 @@
 },
 {
 "t": "part",
+"i": 766,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "int2 shaft"
+},
+{
+"t": "part",
 "i": 764,
 "how": "path",
 "d": [
@@ -3451,6 +2913,17 @@
 },
 {
 "t": "part",
+"i": 839,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "height"
+},
+{
+"t": "part",
 "i": 813,
 "how": "path",
 "d": [
@@ -3459,6 +2932,19 @@
 1.0
 ],
 "node": "drive"
+},
+{
+"t": "part",
+"i": 762,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "int1 shaft"
 },
 {
 "t": "part",
@@ -3551,6 +3037,17 @@
 },
 {
 "t": "part",
+"i": 757,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
 "i": 414,
 "how": "path",
 "d": [
@@ -3561,6 +3058,20 @@
 "node": "sectors"
 },
 {
+"t": "sub",
+"parts": [
+375,
+377,
+378,
+379
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
 "t": "part",
 "i": 375,
 "how": "path",
@@ -3568,9 +3079,55 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 377,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 379,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 378,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+370,
+372,
+373,
+374
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 370,
@@ -3579,9 +3136,53 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 372,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 374,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 373,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+367,
+369
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 367,
@@ -3590,9 +3191,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 369,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+355,
+357
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 355,
@@ -3601,9 +3226,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 357,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+352,
+354
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 352,
@@ -3612,9 +3261,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 354,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+349,
+351
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 349,
@@ -3623,9 +3296,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 351,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+346,
+348
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 346,
@@ -3634,9 +3331,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 348,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+343,
+345
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 343,
@@ -3645,9 +3366,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 345,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+340,
+342
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 340,
@@ -3656,9 +3401,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 342,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+337,
+339
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 337,
@@ -3667,9 +3436,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 339,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+334,
+336
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 334,
@@ -3678,9 +3471,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 336,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+296,
+298
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 296,
@@ -3689,9 +3506,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 298,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+293,
+295
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 293,
@@ -3700,9 +3541,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 295,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+290,
+292
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 290,
@@ -3711,9 +3576,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 292,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+287,
+289
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 287,
@@ -3722,9 +3611,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 289,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+284,
+286
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 284,
@@ -3733,9 +3646,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 286,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+281,
+283
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 281,
@@ -3744,9 +3681,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 283,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+278,
+280
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 278,
@@ -3755,9 +3716,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 280,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+275,
+277
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 275,
@@ -3766,9 +3751,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 277,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+272,
+274
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 272,
@@ -3777,9 +3786,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 274,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+269,
+271
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 269,
@@ -3788,9 +3821,33 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 271,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
+{
+"t": "sub",
+"parts": [
+266,
+268
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
 {
 "t": "part",
 "i": 266,
@@ -3799,33 +3856,35 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 268,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
 {
-"t": "part",
-"i": 366,
-"how": "path",
+"t": "sub",
+"parts": [
+362,
+364,
+365,
+366
+],
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "plates",
-"loose": true
-},
-{
-"t": "part",
-"i": 364,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "plates",
-"loose": true
-},
+"steps": [
 {
 "t": "part",
 "i": 362,
@@ -3834,21 +3893,54 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 365,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 366,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 364,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
 {
-"t": "part",
-"i": 361,
-"how": "path",
+"t": "sub",
+"parts": [
+358,
+360,
+361
+],
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "plates",
-"loose": true
-},
+"steps": [
 {
 "t": "part",
 "i": 358,
@@ -3857,6 +3949,28 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 360,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 361,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "plates"
 },
@@ -5403,28 +5517,59 @@
 "node": "keys"
 },
 {
+"t": "sub",
+"parts": [
+455,
+457,
+458,
+459,
+460
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
 "t": "part",
-"i": 849,
+"i": 460,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
-],
-"node": "keys",
-"loose": true
+]
 },
 {
 "t": "part",
-"i": 848,
+"i": 459,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
-],
-"node": "keys",
-"loose": true
+]
+},
+{
+"t": "part",
+"i": 458,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 457,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
 },
 {
 "t": "part",
@@ -5434,6 +5579,8 @@
 -1.0,
 -0.0,
 -0.0
+]
+}
 ],
 "node": "sectors"
 },
@@ -5495,18 +5642,6 @@
 },
 {
 "t": "part",
-"i": 390,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "bails",
-"loose": true
-},
-{
-"t": "part",
 "i": 388,
 "how": "path",
 "d": [
@@ -5514,7 +5649,9 @@
 0.0,
 1.0
 ],
-"node": "bails"
+"node": "bails",
+"loose": true,
+"held_by": "bail W bar A"
 },
 {
 "t": "part",
@@ -5524,6 +5661,17 @@
 -1.0,
 -0.0,
 -0.0
+],
+"node": "bails"
+},
+{
+"t": "part",
+"i": 390,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ],
 "node": "bails"
 },
@@ -5540,18 +5688,6 @@
 },
 {
 "t": "part",
-"i": 402,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "bails",
-"loose": true
-},
-{
-"t": "part",
 "i": 400,
 "how": "path",
 "d": [
@@ -5559,7 +5695,9 @@
 0.0,
 1.0
 ],
-"node": "bails"
+"node": "bails",
+"loose": true,
+"held_by": "bail N bar B"
 },
 {
 "t": "part",
@@ -5569,6 +5707,17 @@
 -1.0,
 -0.0,
 -0.0
+],
+"node": "bails"
+},
+{
+"t": "part",
+"i": 402,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ],
 "node": "bails"
 },
@@ -5643,6 +5792,20 @@
 "node": "bails"
 },
 {
+"t": "sub",
+"parts": [
+0,
+742,
+743,
+744
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
 "t": "part",
 "i": 0,
 "how": "path",
@@ -5650,6 +5813,38 @@
 1.0,
 0.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 742,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 743,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 744,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
 ],
 "node": "frame"
 },
@@ -5663,18 +5858,6 @@
 1.0
 ],
 "node": "keys"
-},
-{
-"t": "part",
-"i": 846,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "keys",
-"loose": true
 },
 {
 "t": "part",
@@ -5711,42 +5894,6 @@
 },
 {
 "t": "part",
-"i": 482,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "select",
-"loose": true
-},
-{
-"t": "part",
-"i": 480,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "select",
-"loose": true
-},
-{
-"t": "part",
-"i": 478,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "select",
-"loose": true
-},
-{
-"t": "part",
 "i": 494,
 "how": "path",
 "d": [
@@ -5755,7 +5902,8 @@
 1.0
 ],
 "node": "select",
-"loose": true
+"loose": true,
+"held_by": "lift latch pin l4"
 },
 {
 "t": "part",
@@ -5766,8 +5914,23 @@
 1.0,
 0.0
 ],
-"node": "select"
+"node": "select",
+"loose": true,
+"held_by": "lift latch pin l4"
 },
+{
+"t": "sub",
+"parts": [
+473,
+474,
+475
+],
+"d": [
+0.0,
+1.0,
+0.0
+],
+"steps": [
 {
 "t": "part",
 "i": 475,
@@ -5776,6 +5939,28 @@
 0.0,
 1.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 474,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 473,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "select"
 },
@@ -5891,34 +6076,58 @@
 },
 {
 "t": "part",
-"i": 479,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "select"
-},
-{
-"t": "part",
-"i": 481,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "select"
-},
-{
-"t": "part",
 "i": 463,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
+],
+"node": "select"
+},
+{
+"t": "sub",
+"parts": [
+490,
+491,
+498
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 490,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 498,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 491,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
+}
 ],
 "node": "select"
 },
@@ -5990,17 +6199,6 @@
 },
 {
 "t": "part",
-"i": 490,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "select"
-},
-{
-"t": "part",
 "i": 476,
 "how": "path",
 "d": [
@@ -6045,6 +6243,32 @@
 },
 {
 "t": "part",
+"i": 479,
+"how": "path",
+"d": [
+0.978307,
+0.006087,
+0.207071
+],
+"node": "select",
+"loose": true,
+"held_by": "MGN12H block -20 -60"
+},
+{
+"t": "part",
+"i": 481,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "select",
+"loose": true,
+"held_by": "lift latch pin l2"
+},
+{
+"t": "part",
 "i": 493,
 "how": "path",
 "d": [
@@ -6052,7 +6276,9 @@
 -1.0,
 -0.0
 ],
-"node": "select"
+"node": "select",
+"loose": true,
+"held_by": "lift latch pin l2"
 },
 {
 "t": "part",
@@ -6063,8 +6289,24 @@
 -1.0,
 -0.0
 ],
-"node": "select"
+"node": "select",
+"loose": true,
+"held_by": "MGN12H block -20 -60"
 },
+{
+"t": "sub",
+"parts": [
+10,
+11,
+21,
+22
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
 {
 "t": "part",
 "i": 10,
@@ -6073,9 +6315,56 @@
 -1.0,
 -0.0,
 -0.0
+]
+},
+{
+"t": "part",
+"i": 21,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 22,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 11,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
 ],
 "node": "frame"
 },
+{
+"t": "sub",
+"parts": [
+6,
+7,
+437,
+438,
+439
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
 {
 "t": "part",
 "i": 6,
@@ -6084,6 +6373,49 @@
 -1.0,
 -0.0,
 -0.0
+]
+},
+{
+"t": "part",
+"i": 438,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 437,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 439,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина"
+},
+{
+"t": "part",
+"i": 7,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
 ],
 "node": "frame"
 },
@@ -6154,6 +6486,19 @@
 "node": "keys"
 },
 {
+"t": "sub",
+"parts": [
+122,
+848,
+849
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
 "t": "part",
 "i": 122,
 "how": "path",
@@ -6161,6 +6506,28 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 849,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 848,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
 ],
 "node": "keys"
 },
@@ -6242,40 +6609,19 @@
 "node": "keys"
 },
 {
-"t": "part",
-"i": 837,
-"how": "path",
+"t": "sub",
+"parts": [
+121,
+837,
+846,
+847
+],
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "height",
-"loose": true
-},
-{
-"t": "part",
-"i": 819,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "height",
-"loose": true
-},
-{
-"t": "part",
-"i": 818,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "height"
-},
+"steps": [
 {
 "t": "part",
 "i": 121,
@@ -6284,6 +6630,38 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 847,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 846,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 837,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
+}
 ],
 "node": "keys"
 },
@@ -6707,39 +7085,6 @@
 },
 {
 "t": "part",
-"i": 741,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 740,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 739,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
 "i": 725,
 "how": "path",
 "d": [
@@ -6748,100 +7093,43 @@
 1.0
 ],
 "node": "esc",
-"loose": true
+"loose": true,
+"held_by": "bksp link"
 },
 {
-"t": "part",
-"i": 735,
-"how": "bend",
-"d": [
--0.864753,
-0.491302,
-0.104046
+"t": "sub",
+"parts": [
+535,
+797
 ],
-"flex": "шаровой наконечник: защёлкивается на шар",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 724,
-"how": "path",
-"d": [
--0.032597,
--0.573457,
-0.818587
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 726,
-"how": "path",
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "esc"
-},
+"steps": [
 {
 "t": "part",
-"i": 727,
+"i": 535,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
-],
-"node": "esc"
+]
 },
 {
 "t": "part",
-"i": 718,
+"i": 797,
 "how": "path",
 "d": [
+1.0,
 0.0,
-0.0,
-1.0
+0.0
+]
+}
 ],
-"node": "esc",
-"loose": true
-},
-{
-"t": "part",
-"i": 719,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 722,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc",
-"loose": true
-},
-{
-"t": "part",
-"i": 730,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc",
-"loose": true
+"node": "uframe"
 },
 {
 "t": "part",
@@ -6878,6 +7166,17 @@
 },
 {
 "t": "part",
+"i": 478,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "select"
+},
+{
+"t": "part",
 "i": 503,
 "how": "path",
 "d": [
@@ -6900,15 +7199,240 @@
 },
 {
 "t": "part",
-"i": 506,
+"i": 440,
+"how": "path",
+"d": [
+-0.97304,
+-0.103342,
+0.206187
+],
+"node": "uframe",
+"loose": true,
+"held_by": "stop bellcrank"
+},
+{
+"t": "part",
+"i": 441,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 482,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "select",
+"loose": true,
+"held_by": "lift latch pin l4"
+},
+{
+"t": "part",
+"i": 796,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 435,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "uframe",
-"loose": true
+"node": "sectors",
+"loose": true,
+"held_by": "escapement rod Y"
+},
+{
+"t": "part",
+"i": 434,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "sectors",
+"loose": true,
+"held_by": "escapement rod Y"
+},
+{
+"t": "part",
+"i": 433,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "sectors",
+"loose": true,
+"held_by": "escapement rod Y"
+},
+{
+"t": "part",
+"i": 428,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 798,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "sub",
+"parts": [
+500,
+647,
+648,
+650,
+657,
+658,
+659,
+660,
+661
+],
+"d": [
+0.0,
+1.0,
+0.0
+],
+"steps": [
+{
+"t": "part",
+"i": 500,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 650,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 661,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 660,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 659,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 658,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 657,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 648,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 647,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 506,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "uframe"
 },
 {
 "t": "part",
@@ -6926,384 +7450,11 @@
 "i": 557,
 "how": "path",
 "d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 440,
-"how": "path",
-"d": [
--0.97304,
--0.103342,
-0.206187
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 517,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 524,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 522,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 520,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 518,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 529,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 526,
-"how": "path",
-"d": [
-0.0,
 1.0,
+0.0,
 0.0
 ],
 "node": "uframe"
-},
-{
-"t": "part",
-"i": 530,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 531,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 528,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 527,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 537,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 538,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 545,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 544,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 546,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 540,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 547,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 542,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 515,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 514,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 509,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 510,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 516,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 511,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 577,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 576,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 575,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 574,
-"how": "path",
-"d": [
--0.122684,
--0.010539,
-0.99239
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 564,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true
-},
-{
-"t": "part",
-"i": 796,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 441,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors"
 },
 {
 "t": "part",
@@ -7318,40 +7469,18 @@
 },
 {
 "t": "part",
-"i": 434,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 433,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 428,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
 "i": 430,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 432,
 "how": "path",
 "d": [
 0.0,
@@ -7526,6 +7655,24 @@
 "node": "keys"
 },
 {
+"t": "sub",
+"parts": [
+815,
+818,
+819,
+821,
+822,
+823,
+825,
+826
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
 "t": "part",
 "i": 815,
 "how": "path",
@@ -7533,6 +7680,78 @@
 -1.0,
 -0.0,
 -0.0
+]
+},
+{
+"t": "part",
+"i": 821,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 822,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 823,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 826,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 825,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 819,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 818,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "height"
 },
@@ -7619,6 +7838,84 @@
 },
 {
 "t": "part",
+"i": 741,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 735,
+"how": "bend",
+"d": [
+-0.864753,
+0.491302,
+0.104046
+],
+"flex": "шаровой наконечник: защёлкивается на шар",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 724,
+"how": "path",
+"d": [
+-0.032597,
+-0.573457,
+0.818587
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 726,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 727,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 740,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 739,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
 "i": 2,
 "how": "path",
 "d": [
@@ -7630,12 +7927,309 @@
 },
 {
 "t": "part",
-"i": 500,
+"i": 517,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 524,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 522,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 520,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 518,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 529,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 526,
 "how": "path",
 "d": [
 0.0,
 1.0,
 0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 530,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 531,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 528,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 527,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 537,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 538,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 545,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 544,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 546,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 540,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 541,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 480,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "select"
+},
+{
+"t": "part",
+"i": 547,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 542,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 543,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 515,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 514,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 509,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 510,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 516,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 511,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ],
 "node": "uframe"
 },
@@ -7686,28 +8280,6 @@
 {
 "t": "part",
 "i": 539,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 543,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 541,
 "how": "path",
 "d": [
 0.0,
@@ -7851,17 +8423,17 @@
 "node": "uframe"
 },
 {
-"t": "part",
-"i": 550,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
+"t": "sub",
+"parts": [
+550,
+551
 ],
-"node": "uframe",
-"loose": true
-},
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
 {
 "t": "part",
 "i": 551,
@@ -7870,6 +8442,18 @@
 -1.0,
 -0.0,
 -0.0
+]
+},
+{
+"t": "part",
+"i": 550,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
 ],
 "node": "uframe"
 },
@@ -7940,6 +8524,19 @@
 "node": "select"
 },
 {
+"t": "sub",
+"parts": [
+715,
+718,
+719
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
 "t": "part",
 "i": 715,
 "how": "path",
@@ -7947,6 +8544,29 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 718,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 719,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+}
 ],
 "node": "esc"
 },
@@ -7963,12 +8583,47 @@
 },
 {
 "t": "part",
+"i": 722,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "sub",
+"parts": [
+728,
+730
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
 "i": 728,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 730,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
 ],
 "node": "esc"
 },
@@ -8040,6 +8695,19 @@
 "node": "uframe"
 },
 {
+"t": "sub",
+"parts": [
+558,
+575,
+576
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
 "t": "part",
 "i": 558,
 "how": "path",
@@ -8047,6 +8715,28 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 576,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 575,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "uframe"
 },
@@ -8060,503 +8750,8 @@
 1.0
 ],
 "node": "shuttle",
-"loose": true
-},
-{
-"t": "part",
-"i": 587,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "shuttle",
-"loose": true
-},
-{
-"t": "part",
-"i": 639,
-"how": "path",
-"d": [
--0.743696,
--0.668518,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 636,
-"how": "path",
-"d": [
--0.621515,
--0.783403,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 633,
-"how": "path",
-"d": [
--0.481467,
--0.876464,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 630,
-"how": "path",
-"d": [
--0.328529,
--0.944494,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 624,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 621,
-"how": "path",
-"d": [
-0.166093,
--0.98611,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 618,
-"how": "path",
-"d": [
-0.32853,
--0.944494,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 615,
-"how": "path",
-"d": [
-0.481467,
--0.876464,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 612,
-"how": "path",
-"d": [
-0.621514,
--0.783403,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 609,
-"how": "path",
-"d": [
-0.743696,
--0.668518,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 627,
-"how": "path",
-"d": [
--0.166093,
--0.98611,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 626,
-"how": "path",
-"d": [
--0.166093,
--0.98611,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 623,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 620,
-"how": "path",
-"d": [
-0.166093,
--0.98611,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 638,
-"how": "path",
-"d": [
--0.743696,
--0.668518,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 635,
-"how": "path",
-"d": [
--0.621515,
--0.783403,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 632,
-"how": "path",
-"d": [
--0.481467,
--0.876464,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 629,
-"how": "path",
-"d": [
--0.328529,
--0.944494,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 617,
-"how": "path",
-"d": [
-0.32853,
--0.944494,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 614,
-"how": "path",
-"d": [
-0.481467,
--0.876464,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 611,
-"how": "path",
-"d": [
-0.621514,
--0.783403,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 608,
-"how": "path",
-"d": [
-0.743696,
--0.668518,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 637,
-"how": "path",
-"d": [
--0.74323,
--0.669021,
-0.004435
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 634,
-"how": "path",
-"d": [
--0.621082,
--0.783739,
-0.003231
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 631,
-"how": "path",
-"d": [
--0.481752,
--0.876256,
-0.009507
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 628,
-"how": "path",
-"d": [
--0.328628,
--0.944442,
-0.005702
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 622,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 619,
-"how": "path",
-"d": [
-0.166578,
--0.985899,
-0.015973
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 616,
-"how": "path",
-"d": [
-0.329095,
--0.944153,
-0.016464
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 613,
-"how": "path",
-"d": [
-0.481834,
--0.87614,
-0.014664
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 610,
-"how": "path",
-"d": [
-0.621164,
--0.783609,
-0.010573
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 607,
-"how": "path",
-"d": [
-0.74318,
--0.669089,
--0.001665
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 625,
-"how": "path",
-"d": [
--0.166704,
--0.985997,
--0.004396
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 599,
-"how": "path",
-"d": [
-0.481801,
-0.876281,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 600,
-"how": "path",
-"d": [
-0.621204,
-0.783649,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 601,
-"how": "path",
-"d": [
-0.743204,
-0.669064,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 598,
-"how": "path",
-"d": [
-0.3289,
-0.944365,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 597,
-"how": "path",
-"d": [
-0.166786,
-0.985993,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 596,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 595,
-"how": "path",
-"d": [
--0.166786,
-0.985993,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 594,
-"how": "path",
-"d": [
--0.3289,
-0.944365,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 593,
-"how": "path",
-"d": [
--0.481801,
-0.876281,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 592,
-"how": "path",
-"d": [
--0.621204,
-0.783649,
-0.0
-],
-"node": "shuttle"
-},
-{
-"t": "part",
-"i": 591,
-"how": "path",
-"d": [
--0.743204,
-0.669064,
-0.0
-],
-"node": "shuttle"
+"loose": true,
+"held_by": "rotate tape"
 },
 {
 "t": "part",
@@ -8595,6 +8790,17 @@
 },
 {
 "t": "part",
+"i": 577,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
 "i": 578,
 "how": "path",
 "d": [
@@ -8623,6 +8829,17 @@
 -1.0,
 -0.0,
 -0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 574,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ],
 "node": "uframe"
 },
@@ -8707,98 +8924,65 @@
 "node": "uframe"
 },
 {
-"t": "part",
-"i": 640,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "reader",
-"loose": true
-},
-{
-"t": "part",
-"i": 645,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "reader"
-},
-{
-"t": "part",
-"i": 644,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "reader"
-},
-{
-"t": "part",
-"i": 643,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "reader"
-},
-{
-"t": "part",
-"i": 642,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "reader"
-},
-{
-"t": "part",
-"i": 641,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "reader"
-},
-{
-"t": "part",
-"i": 670,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "reader"
-},
-{
 "t": "sub",
 "parts": [
 586,
-590
+587,
+590,
+591,
+592,
+593,
+594,
+595,
+596,
+597,
+598,
+599,
+600,
+601,
+607,
+608,
+609,
+610,
+611,
+612,
+613,
+614,
+615,
+616,
+617,
+618,
+619,
+620,
+621,
+622,
+623,
+624,
+625,
+626,
+627,
+628,
+629,
+630,
+631,
+632,
+633,
+634,
+635,
+636,
+637,
+638,
+639
 ],
 "d": [
--0.0,
--1.0,
--0.0
+0.0,
+0.0,
+1.0
 ],
 "steps": [
 {
 "t": "part",
-"i": 586,
+"i": 587,
 "how": "path",
 "d": [
 0.0,
@@ -8808,12 +8992,462 @@
 },
 {
 "t": "part",
-"i": 590,
+"i": 639,
+"how": "path",
+"d": [
+-0.743696,
+-0.668518,
+0.0
+]
+},
+{
+"t": "part",
+"i": 636,
+"how": "path",
+"d": [
+-0.621515,
+-0.783403,
+0.0
+]
+},
+{
+"t": "part",
+"i": 633,
+"how": "path",
+"d": [
+-0.481467,
+-0.876464,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 630,
+"how": "path",
+"d": [
+-0.328529,
+-0.944494,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 624,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 621,
+"how": "path",
+"d": [
+0.166093,
+-0.98611,
+0.0
+]
+},
+{
+"t": "part",
+"i": 618,
+"how": "path",
+"d": [
+0.32853,
+-0.944494,
+0.0
+]
+},
+{
+"t": "part",
+"i": 615,
+"how": "path",
+"d": [
+0.481467,
+-0.876464,
+0.0
+]
+},
+{
+"t": "part",
+"i": 612,
+"how": "path",
+"d": [
+0.621514,
+-0.783403,
+0.0
+]
+},
+{
+"t": "part",
+"i": 609,
+"how": "path",
+"d": [
+0.743696,
+-0.668518,
+0.0
+]
+},
+{
+"t": "part",
+"i": 627,
+"how": "path",
+"d": [
+-0.166093,
+-0.98611,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 626,
+"how": "path",
+"d": [
+-0.166093,
+-0.98611,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 623,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 620,
+"how": "path",
+"d": [
+0.166093,
+-0.98611,
+0.0
+]
+},
+{
+"t": "part",
+"i": 638,
+"how": "path",
+"d": [
+-0.743696,
+-0.668518,
+0.0
+]
+},
+{
+"t": "part",
+"i": 635,
+"how": "path",
+"d": [
+-0.621515,
+-0.783403,
+0.0
+]
+},
+{
+"t": "part",
+"i": 632,
+"how": "path",
+"d": [
+-0.481467,
+-0.876464,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 629,
+"how": "path",
+"d": [
+-0.328529,
+-0.944494,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 617,
+"how": "path",
+"d": [
+0.32853,
+-0.944494,
+0.0
+]
+},
+{
+"t": "part",
+"i": 614,
+"how": "path",
+"d": [
+0.481467,
+-0.876464,
+0.0
+]
+},
+{
+"t": "part",
+"i": 611,
+"how": "path",
+"d": [
+0.621514,
+-0.783403,
+0.0
+]
+},
+{
+"t": "part",
+"i": 608,
+"how": "path",
+"d": [
+0.743696,
+-0.668518,
+0.0
+]
+},
+{
+"t": "part",
+"i": 637,
+"how": "path",
+"d": [
+-0.74323,
+-0.669021,
+0.004435
+]
+},
+{
+"t": "part",
+"i": 634,
+"how": "path",
+"d": [
+-0.621082,
+-0.783739,
+0.003231
+]
+},
+{
+"t": "part",
+"i": 631,
+"how": "path",
+"d": [
+-0.481752,
+-0.876256,
+0.009507
+]
+},
+{
+"t": "part",
+"i": 628,
+"how": "path",
+"d": [
+-0.328628,
+-0.944442,
+0.005702
+]
+},
+{
+"t": "part",
+"i": 622,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 619,
+"how": "path",
+"d": [
+0.166578,
+-0.985899,
+0.015973
+]
+},
+{
+"t": "part",
+"i": 616,
+"how": "path",
+"d": [
+0.329095,
+-0.944153,
+0.016464
+]
+},
+{
+"t": "part",
+"i": 613,
+"how": "path",
+"d": [
+0.481834,
+-0.87614,
+0.014664
+]
+},
+{
+"t": "part",
+"i": 610,
+"how": "path",
+"d": [
+0.621164,
+-0.783609,
+0.010573
+]
+},
+{
+"t": "part",
+"i": 607,
+"how": "path",
+"d": [
+0.74318,
+-0.669089,
+-0.001665
+]
+},
+{
+"t": "part",
+"i": 625,
+"how": "path",
+"d": [
+-0.166704,
+-0.985997,
+-0.004396
+]
+},
+{
+"t": "part",
+"i": 599,
+"how": "path",
+"d": [
+0.481801,
+0.876281,
+0.0
+]
+},
+{
+"t": "part",
+"i": 600,
+"how": "path",
+"d": [
+0.621204,
+0.783649,
+0.0
+]
+},
+{
+"t": "part",
+"i": 601,
+"how": "path",
+"d": [
+0.743204,
+0.669064,
+0.0
+]
+},
+{
+"t": "part",
+"i": 598,
+"how": "path",
+"d": [
+0.3289,
+0.944365,
+0.0
+]
+},
+{
+"t": "part",
+"i": 597,
+"how": "path",
+"d": [
+0.166786,
+0.985993,
+0.0
+]
+},
+{
+"t": "part",
+"i": 596,
 "how": "path",
 "d": [
 0.0,
+1.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 595,
+"how": "path",
+"d": [
+-0.166786,
+0.985993,
+0.0
+]
+},
+{
+"t": "part",
+"i": 594,
+"how": "path",
+"d": [
+-0.3289,
+0.944365,
+0.0
+]
+},
+{
+"t": "part",
+"i": 593,
+"how": "path",
+"d": [
+-0.481801,
+0.876281,
+0.0
+]
+},
+{
+"t": "part",
+"i": 592,
+"how": "path",
+"d": [
+-0.621204,
+0.783649,
+0.0
+]
+},
+{
+"t": "part",
+"i": 591,
+"how": "path",
+"d": [
+-0.743204,
+0.669064,
+0.0
+]
+},
+{
+"t": "part",
+"i": 586,
+"how": "path",
+"d": [
+1.0,
 0.0,
-1.0
+0.0
+]
+},
+{
+"t": "part",
+"i": 590,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
 ]
 }
 ],
@@ -8875,6 +9509,24 @@
 "node": "shuttle"
 },
 {
+"t": "sub",
+"parts": [
+640,
+641,
+642,
+643,
+644,
+645,
+646,
+670
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
 "t": "part",
 "i": 646,
 "how": "path",
@@ -8882,6 +9534,78 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 640,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 645,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 644,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 643,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 642,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 641,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 670,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "reader"
 },
@@ -8895,17 +9619,6 @@
 1.0
 ],
 "node": "reader"
-},
-{
-"t": "part",
-"i": 581,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "hammer"
 },
 {
 "t": "part",
@@ -8950,263 +9663,6 @@
 1.0
 ],
 "node": "carriage"
-},
-{
-"t": "part",
-"i": 830,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 832,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 836,
-"how": "flex",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 681,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 693,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 831,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 833,
-"how": "flex",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"flex": "пружина",
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 682,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 672,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 675,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 679,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 680,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 673,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 676,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 834,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 835,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 709,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 711,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 710,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 714,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 713,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "carriage",
-"loose": true
-},
-{
-"t": "part",
-"i": 705,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage",
-"loose": true
 },
 {
 "t": "part",
@@ -9342,15 +9798,205 @@
 "node": "ribbon"
 },
 {
+"t": "sub",
+"parts": [
+671,
+672,
+673,
+679,
+681,
+682,
+693,
+709,
+710,
+711,
+713,
+830,
+831,
+832,
+833,
+834,
+835,
+836
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
 "t": "part",
-"i": 684,
+"i": 830,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 832,
 "how": "path",
 "d": [
 1.0,
 0.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 836,
+"how": "flex",
+"d": [
+1.0,
+0.0,
+0.0
 ],
-"node": "carriage"
+"flex": "пружина"
+},
+{
+"t": "part",
+"i": 681,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 693,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 831,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 833,
+"how": "flex",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"flex": "пружина"
+},
+{
+"t": "part",
+"i": 682,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 672,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 679,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 673,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 834,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 835,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 709,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 711,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 710,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 713,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
 },
 {
 "t": "part",
@@ -9360,6 +10006,19 @@
 -1.0,
 -0.0,
 -0.0
+]
+}
+],
+"node": "carriage"
+},
+{
+"t": "part",
+"i": 684,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
 ],
 "node": "carriage"
 },
@@ -9388,11 +10047,33 @@
 },
 {
 "t": "part",
+"i": 705,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
 "i": 678,
 "how": "path",
 "d": [
 0.0,
 1.0,
+0.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
+"i": 680,
+"how": "path",
+"d": [
+1.0,
+0.0,
 0.0
 ],
 "node": "carriage"
@@ -9575,6 +10256,19 @@
 "node": "uframe"
 },
 {
+"t": "sub",
+"parts": [
+562,
+564,
+581
+],
+"d": [
+0.0,
+1.0,
+0.0
+],
+"steps": [
+{
 "t": "part",
 "i": 562,
 "how": "path",
@@ -9582,6 +10276,28 @@
 0.0,
 1.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 564,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 581,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
 ],
 "node": "uframe"
 },
@@ -9698,6 +10414,17 @@
 },
 {
 "t": "part",
+"i": 675,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
 "i": 579,
 "how": "path",
 "d": [
@@ -9731,6 +10458,17 @@
 },
 {
 "t": "part",
+"i": 714,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
 "i": 677,
 "how": "path",
 "d": [
@@ -9748,6 +10486,17 @@
 1.0,
 0.0,
 0.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
+"i": 676,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ],
 "node": "carriage"
 },
@@ -10710,17 +11459,17 @@
 "node": "case"
 },
 {
-"t": "part",
-"i": 946,
-"how": "path",
+"t": "sub",
+"parts": [
+933,
+946
+],
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "case",
-"loose": true
-},
+"steps": [
 {
 "t": "part",
 "i": 933,
@@ -10729,6 +11478,18 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 946,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
 ],
 "node": "case"
 },
@@ -10928,7 +11689,77 @@
 "подузел (2): cam rod rotate, rotate drive bellcrank",
 "подузел (2): lift collar, lift collar keeper",
 "подузел (2): font ring inserts, shuttle",
-"подузел (2): lift bellcrank, lift push rod"
+"подузел (2): lift bellcrank, lift push rod",
+"на верстаке: case lip 2 — на case top band +1",
+"на верстаке: 17 шагов — на carriage end plate -1",
+"на верстаке: 2 шагов — на hammer cocking lever",
+"на верстаке: 7 шагов — на reading stem and arm",
+"на верстаке: 45 шагов — на shuttle",
+"на верстаке: lift drive bail — на lift drive bellcrank",
+"на верстаке: 2 шагов — на detent pawl",
+"на верстаке: memory holding pawl — на memory lever M",
+"на верстаке: 2 шагов — на escapement wheel and pinion",
+"на верстаке: 7 шагов — на H bracket",
+"на верстаке: 3 шагов — на key comb",
+"на верстаке: 2 шагов — на space comb",
+"на верстаке: 2 шагов — на plate k38",
+"на верстаке: 3 шагов — на plate k39",
+"на верстаке: 8 шагов — на U-frame base",
+"на верстаке: 6 шагов — на memory sleeve C",
+"на верстаке: 2 шагов — на selector bar r8",
+"на верстаке: 2 шагов — на pusher guide",
+"на верстаке: 3 шагов — на O rocker",
+"на верстаке: 3 шагов — на plate space4",
+"на верстаке: 3 шагов — на plate space6",
+"на верстаке: grub k00 R1 — на plate k00",
+"на верстаке: grub k01 R1 — на plate k01",
+"на верстаке: grub k02 R1 — на plate k02",
+"на верстаке: grub k03 R1 — на plate k03",
+"на верстаке: grub k04 R1 — на plate k04",
+"на верстаке: grub k05 R1 — на plate k05",
+"на верстаке: grub k06 R1 — на plate k06",
+"на верстаке: grub k07 R1 — на plate k07",
+"на верстаке: 2 шагов — на plate k08",
+"на верстаке: 2 шагов — на plate k09",
+"на верстаке: grub k010 O1 — на plate k010",
+"на верстаке: grub k10 R1 — на plate k10",
+"на верстаке: grub k11 R1 — на plate k11",
+"на верстаке: grub k12 R1 — на plate k12",
+"на верстаке: grub k13 R1 — на plate k13",
+"на верстаке: grub k14 R1 — на plate k14",
+"на верстаке: grub k15 R1 — на plate k15",
+"на верстаке: grub k16 R1 — на plate k16",
+"на верстаке: grub k17 R1 — на plate k17",
+"на верстаке: grub k18 R1 — на plate k18",
+"на верстаке: grub k19 R1 — на plate k19",
+"на верстаке: grub k110 R1 — на plate k110",
+"на верстаке: grub k20 R1 — на plate k20",
+"на верстаке: grub k21 R1 — на plate k21",
+"на верстаке: grub k22 R1 — на plate k22",
+"на верстаке: grub k23 R1 — на plate k23",
+"на верстаке: grub k24 R1 — на plate k24",
+"на верстаке: grub k25 R1 — на plate k25",
+"на верстаке: grub k26 R1 — на plate k26",
+"на верстаке: grub k27 R1 — на plate k27",
+"на верстаке: grub k28 R1 — на plate k28",
+"на верстаке: grub k29 R1 — на plate k29",
+"на верстаке: 3 шагов — на plate k210",
+"на верстаке: grub k30 R1 — на plate k30",
+"на верстаке: grub k31 R1 — на plate k31",
+"на верстаке: grub k32 R1 — на plate k32",
+"на верстаке: grub k33 R1 — на plate k33",
+"на верстаке: grub k34 R1 — на plate k34",
+"на верстаке: grub k35 R1 — на plate k35",
+"на верстаке: grub k36 R1 — на plate k36",
+"на верстаке: grub k37 O1 — на plate k37",
+"на верстаке: grub k310 O1 — на plate k310",
+"на верстаке: lock link — на lock bail guide +1",
+"на верстаке: 3 шагов — на beam -20",
+"на верстаке: 2 шагов — на return rocker post rotate",
+"на верстаке: 11 шагов — на tier carriage +1",
+"на верстаке: read lock pin — на read lock guide",
+"на верстаке: 4 шагов — на beam -150",
+"на верстаке: 3 шагов — на frame front"
 ],
-"time": 452
+"time": 927
 }

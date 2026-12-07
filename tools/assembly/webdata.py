@@ -79,7 +79,7 @@ def lay(steps, sub):
             d = st.get('d') or [0, 0, 1]
             op = dict(k='p', p=[i], d=[round(x, 5) for x in d], how=st.get('how') or 'path', node=st.get('node', parts[i]['g']),
                       sub=sub, L=round(approach([i], d), 1))
-            for key in ('turn', 'loose', 'flex', 'base'):
+            for key in ('turn', 'loose', 'held_by', 'flex', 'base'):
                 if key in st:
                     op[key] = st[key]
             if 'flex' in op:
@@ -100,6 +100,7 @@ def lay(steps, sub):
                             how='sub'))
             if st.get('loose'):
                 ops[-1]['loose'] = True
+                ops[-1]['held_by'] = st.get('held_by')
 
 
 lay(plan['steps'], -1)
@@ -196,8 +197,21 @@ for a, b in (('assembly.html', 'tpm2-assembly.html'), ('assembly.js', 'tpm2-asse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import paths  # noqa: E402
 c = data['counts']
+
+
+def held_gap(o):
+    """steps until the part a held one stands on goes in"""
+    k = ops.index(o)
+    for j in range(k + 1, len(ops)):
+        if any(parts[x]['n'] == o.get('held_by') for x in ops[j]['p']):
+            return j - k
+    return len(ops)
+
+
+
 nums = dict(asmparts=c['parts'], asmprint=c['print'], asmint=c['inlay'], asmbuy=c['buy'], asmcut=c['cut'], asmsubs=c['subs'],
-            asmops=len(ops), asmclear=ver['ok'], asmbend=ver['bend'], asmcaptive=ver['captive'])
+            asmops=len(ops), asmclear=ver['ok'], asmbend=ver['bend'], asmcaptive=ver['captive'],
+            asmheld=sum(1 for o in ops if o.get('loose')), asmheldnext=sum(1 for o in ops if o.get('loose') and held_gap(o) <= 3))
 open(paths.tex('asm_num.tex'), 'w', encoding='utf-8').write(
     '% the order of assembly (tools/assembly/webdata.py); do not edit\n' + ''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in nums.items()))
 print(f"webdata: {len(ops)} operations, {len(subs)} subassemblies, {len(problems)} problems")
