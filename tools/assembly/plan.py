@@ -44,6 +44,7 @@ FLEX_BOM = {'ball_link': 'шаровой наконечник: защёлкив�
 
 
 def flex_kind(i):
+    """flexible parts by their kind in the bill of materials (not by name: 'tape rail', 'tape idler' are rigid)"""
     p = parts[i]
     if p['k'] == 'ref':
         return 'лента пишущая: расходный материал, заправляется последней'
@@ -52,15 +53,14 @@ def flex_kind(i):
     b = bom.get(p['n'], '')
     if b in FLEX_BOM:
         return FLEX_BOM[b]
-    n = p['n']
-    if re.search(r'clip', n):
-        return 'стопорная шайба: надевается с разжимом'
-    if re.search(r'tape', n):
+    if b.startswith('eclip'):
+        return 'стопорное кольцо: надевается с разжимом'
+    if b == 'tape':
         return 'стальная лента: заводится изгибом'
-    if re.search(r'mainspring', n):
+    if b == 'mainspring':
         return 'заводная пружина: навивается в барабан'
-    if re.search(r'spring', n):
-        return 'пружина: заводится с растяжением'
+    if 'spring' in b or b.startswith(('gov_leaf', 'leaf_')):
+        return 'пружина'
     return None
 
 

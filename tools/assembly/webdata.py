@@ -46,6 +46,29 @@ def approach(members, d):
     return float(np.clip(45.0 + 0.6 * (pr.max() - pr.min()), 60.0, 240.0))
 
 
+# how a flexible part goes in, by its kind in the bill of materials (plan.py only marks it flexible)
+FLEX_WORDS = [('mainspring', 'заводная пружина: навивается в барабан'),
+              ('eclip', 'стопорное кольцо: разжимается и защёлкивается в канавку'),
+              ('ball_link', 'шаровой наконечник: защёлкивается на шар'),
+              ('bowden_end', 'наконечник троса: заводится вместе с гибким тросом'), ('cable_end', 'наконечник троса: заводится вместе с гибким тросом'),
+              ('tape', 'стальная лента: изгибается по шкивам'), ('gov_leaf', 'плоская пружина: изгибается между муфтами'),
+              ('torsion', 'пружина кручения: ставится с закруткой'), ('comp_spring', 'пружина сжатия: ставится сжатой'),
+              ('spring_frame', 'пружина сжатия: ставится сжатой'), ('ext_spring', 'пружина растяжения: зацепляется растянутой'),
+              ('spring_hc', 'пружина растяжения: зацепляется растянутой'), ('spring_ext', 'пружина растяжения: зацепляется растянутой'),
+              ('spring_ret', 'пружина растяжения: зацепляется растянутой'), ('spring_key', 'пружина сжатия: ставится сжатой'),
+              ('spring_oA', 'пружина сжатия: ставится сжатой'), ('leaf_', 'плоская пружина: изгибается при установке')]
+
+
+def flex_words(i):
+    if parts[i]['k'] == 'ref':
+        return 'пишущая лента: расходный материал, заправляется последней'
+    b = bom[i] or ''
+    for key, w in FLEX_WORDS:
+        if b.startswith(key):
+            return w
+    return 'гибкая деталь: ставится с изгибом'
+
+
 ops, subs = [], []
 
 
@@ -59,6 +82,8 @@ def lay(steps, sub):
             for key in ('turn', 'loose', 'flex', 'base'):
                 if key in st:
                     op[key] = st[key]
+            if 'flex' in op:
+                op['flex'] = flex_words(i)
             if 'stop' in st:
                 op['stop'] = st['stop']
             if op['how'] == 'bend' or (op['how'] == 'flex' and 'd' not in st):
