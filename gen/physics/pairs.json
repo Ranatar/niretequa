@@ -7163,14 +7163,14 @@
 "overlap": 6.0,
 "allow": true,
 "pa": [
-113.033,
--202.047,
-40.5
+112.196,
+-198.9,
+42.5
 ],
 "pb": [
 112.875,
--202.186,
-40.709
+-199.5,
+42.5
 ]
 },
 {
@@ -15442,13 +15442,13 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--79.528,
--7.122,
+-73.5,
+-6.5,
 103.0
 ],
 "pb": [
 -73.5,
--33.5,
+-6.5,
 103.0
 ]
 },
@@ -15556,7 +15556,7 @@
 },
 {
 "a": "U-frame base",
-"b": "rotate drive bellcrank post -",
+"b": "rotate drive bellcrank post",
 "gap": 0.0,
 "overlap": 0.0,
 "allow": false,
@@ -15578,19 +15578,19 @@
 "overlap": -0.0,
 "allow": true,
 "pa": [
--99.756,
--9.0,
+-130.0,
+-8.211,
 109.0
 ],
 "pb": [
--99.756,
--9.0,
+-130.0,
+-8.211,
 109.0
 ]
 },
 {
 "a": "U-frame base",
-"b": "lift drive bellcrank post -",
+"b": "lift drive bellcrank post",
 "gap": 0.0,
 "overlap": 0.0,
 "allow": false,
@@ -16490,37 +16490,20 @@
 ]
 },
 {
-"a": "rotate drive bellcrank post -",
+"a": "rotate drive bellcrank post",
 "b": "rotate drive bellcrank axle",
 "gap": 0.0483,
 "overlap": 0.0,
 "allow": false,
 "pa": [
-127.0,
+127.095,
 -15.788,
 111.087
 ],
 "pb": [
-127.0,
+127.095,
 -15.8,
 111.134
-]
-},
-{
-"a": "rotate drive bellcrank post +",
-"b": "rotate drive bellcrank axle",
-"gap": 0.0483,
-"overlap": 0.0,
-"allow": false,
-"pa": [
-143.0,
--15.788,
-112.913
-],
-"pb": [
-143.0,
--15.8,
-112.866
 ]
 },
 {
@@ -16881,7 +16864,7 @@
 ]
 },
 {
-"a": "lift drive bellcrank post -",
+"a": "lift drive bellcrank post",
 "b": "lift drive bellcrank axle",
 "gap": 0.0483,
 "overlap": 0.0,
@@ -16893,23 +16876,6 @@
 ],
 "pb": [
 -158.0,
--8.0,
-111.134
-]
-},
-{
-"a": "lift drive bellcrank post +",
-"b": "lift drive bellcrank axle",
-"gap": 0.0483,
-"overlap": 0.0,
-"allow": false,
-"pa": [
--142.0,
--8.012,
-111.087
-],
-"pb": [
--142.0,
 -8.0,
 111.134
 ]

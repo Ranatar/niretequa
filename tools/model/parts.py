@@ -345,8 +345,17 @@ def levers(st):
     lb = box(xl0 - 4, xl1 + 4, LOCK_Y - 3.0, LOCK_Y + 3.0, *LOCK_Z)
     lb = lb - union([box(lever_x(n) - 1.7, lever_x(n) + 1.7, LOCK_Y - 4, LOCK_Y + 4, LOCK_Z[0] - 1, LOCK_Z[1] + 1)
                      for n in range(-1, 45)])
+    # rev. 0.16b: those slots go across the comb's whole width (a pressed lever goes 12 mm down here, its neck through
+    # the comb's plane, and its full body past the comb in front and behind), so the teeth were 47 loose pieces -- a
+    # steel part, the build's one-body check did not look at it. The teeth now stand on a spine under the comb, in
+    # front of the levers' tabs and under the lowest pressed lever (z 33..35.6, 0.5 mm under it): a leg between each
+    # two levers; the comb is milled from one bar
+    legs = [box(lever_x(n) + 1.7, lever_x(n + 1) - 1.7, LOCK_Y - 3.0, LOCK_Y - 2.0, 35.5, LOCK_Z[0] + 0.1) for n in range(-1, 44)]
+    legs += [box(xl0 - 1, lever_x(-1) - 1.7, LOCK_Y - 3.0, LOCK_Y - 2.0, 35.5, LOCK_Z[0] + 0.1),
+             box(lever_x(44) + 1.7, xl1 + 1, LOCK_Y - 3.0, LOCK_Y - 2.0, 35.5, LOCK_Z[0] + 0.1)]
+    lb = lb + union(legs) + box(xl0 - 1, xl1 + 1, LOCK_Y - 4.0, LOCK_Y - 2.0, 33.0, 35.6)
     parts.append(Part('lock bail', 'levers', 'cut', lb.translate((dl, 0, 0)), COL['steel'], 'comb_plate', 'сталь',
-                      'запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла', mov='lock'))
+                      'запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла; зубья на ножках к хребту под ней, фрезерована из одного бруска (ред. 0.16b)', mov='lock'))
     for sx in (-1, 1):
         g0, g1 = sorted((sx * (xl1 + 5), sx * (xl1 + 9)))
         g = box(g0, g1, LOCK_Y - 6, LOCK_Y + 6, 0, LOCK_Z[1] + 2)
@@ -1299,14 +1308,14 @@ def selection_unit(st, T):
         parts.append(Part(f'{name} drive bellcrank', 'uframe', 'print', T(rotx(bc, ang, yp, zp)), COL['pin'], f'bellcrank_{name}', 'PETG',
                           note='качалка с двумя радиальными пазами от толкателя кулачка к ведущей планке', mov='wtree'))
         # rev. 0.16b (check of what holds each part): the bellcrank had its bore but no axle, and lay 0.5 mm over the
-        # base: two posts on the base, one each side of it, and a 2 mm pin through them and the bellcrank
+        # base: a post on the base on its -X side (on the +X side the cam rod's slot leaves no plate under it) and a
+        # 2 mm pin pressed into the post, the bellcrank on its free end held by an E-clip
         xl, xr = min(xc, xa) - 2.5, max(xc, xa) + 2.5
-        for sg, (p0, p1) in (('-', (xl - 4.5, xl - 0.5)), ('+', (xr + 0.5, xr + 4.5))):
-            post_ = box(p0, p1, yp - 3.0, yp + 3.0, Z_B0, zp + 3.0) - cyl((p0 - 1, yp, zp), (p1 + 1, yp, zp), 1.05, 12)
-            parts.append(Part(f'{name} drive bellcrank post {sg}', 'uframe', 'print', T(post_), (110, 112, 120), 'bellcrank_post', 'PETG',
-                              note='стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)', mov='uframe'))
-        parts.append(Part(f'{name} drive bellcrank axle', 'uframe', 'buy', T(cyl((xl - 4.5, yp, zp), (xr + 4.5, yp, zp), 1.0, 12)),
-                          COL['steel'], 'pin2x20', 'сталь', 'ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)', mov='uframe'))
+        post_ = box(xl - 4.5, xl - 0.5, yp - 3.0, yp + 3.0, Z_B0, zp + 3.0) - cyl((xl - 5.5, yp, zp), (xl + 0.5, yp, zp), 1.05, 12)
+        parts.append(Part(f'{name} drive bellcrank post', 'uframe', 'print', T(post_), (110, 112, 120), 'bellcrank_post', 'PETG',
+                          note='стойка оси качалки на плите рамы U, два винта М2 снизу (ред. 0.16b)', mov='uframe'))
+        parts.append(Part(f'{name} drive bellcrank axle', 'uframe', 'buy', T(cyl((xl - 4.5, yp, zp), (xr + 1.0, yp, zp), 1.0, 12)),
+                          COL['steel'], 'pin2x16', 'сталь', 'ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)', mov='uframe'))
         if s < 0:
             # rev. 0.9c: the link runs at x < xa - 6, outside the lane of the cam rod's long pin (x 128..144)
             link = box(xa - 8.0, xa - 6.2, yp - 3.0, yb0 + s * 2.0, zp + L - 0.3, zp + L + 2.7) + \
@@ -1408,6 +1417,9 @@ def uframe(st):
         x_hi = x + 4.2 + P.SLIDE_MAX if kind in ('rotate', 'lift') else x + P.SLIDE_MAX + 2.2   # rev. 0.9c: the riser lane
         slots.append(box(x + CAM_FINGER_X[kind][0] - 0.2, x_hi, min(CAM_Y, yf) - 2.2, max(CAM_Y, yf) + 2.2, P.UF_Z - 1, Z_B0 + 1))
     base = base - union(slots)
+    # rev. 0.16b: the cam rods' slots cut two corners off the +X pad: islands in a plate cut out of sheet fall out --
+    # only the plate itself is kept
+    base = max(base.decompose(), key=lambda m: m.volume())
     arm = box(-12, 12, 23, 29, P.ARM_Z0, Z_B0) + box(-12, 12, 23, P.POST_Y[1], P.ARM_Z0, P.ARM_Z1)
     post = box(-8, 8, *P.POST_Y, P.ARM_Z1, P.HAMMER_PIVOT[1] + 7)
     post = post - cyl((-9, P.HAMMER_PIVOT[0], P.HAMMER_PIVOT[1]), (9, P.HAMMER_PIVOT[0], P.HAMMER_PIVOT[1]), 2.05, 16)

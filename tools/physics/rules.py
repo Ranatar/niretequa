@@ -34,10 +34,10 @@ def rule(pa, pb):
     if {a, b} in ({'lever keeper', 'pivot bracket -148'}, {'lever keeper', 'pivot bracket +148'}):
         return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
                     note='прижимная планка рычагов на кронштейне оси, винт М3 (ред. 0.16b)')
-    if any(' drive bellcrank post ' in n for n in both) and 'U-frame base' in both:
+    if any(n.endswith(' drive bellcrank post') for n in both) and 'U-frame base' in both:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
                     note='стойки оси качалки на плите рамы U (ред. 0.16b)')
-    if any(' drive bellcrank post ' in n for n in both) and any(n.endswith(' drive bellcrank axle') for n in both):
+    if any(n.endswith(' drive bellcrank post') for n in both) and any(n.endswith(' drive bellcrank axle') for n in both):
         return dict(type='rigid', fastener='press', status='described', doc=R16B,
                     note='ось качалки в стойках с натягом (ред. 0.16b)')
     if both == {'cam rod guide', 'cycle bearing block 171'}:

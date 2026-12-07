@@ -169,6 +169,11 @@ def _export_kind(kind, sub):
         while fn in used:
             fn = f"{fn}_{k}"; k += 1
         used.add(fn)
+        # rev. 0.16b: a part cut from stock is one piece too (the lock comb's slots had cut it into 47 teeth); a bought
+        # one may be a set (two guide rods, the ring's dowels)
+        if kind == 'cut':
+            _nb = len(mm.decompose())
+            assert _nb == 1, f"{u['names'][0]}: {_nb} bodies"
         V, F = geo.to_arrays(mm)
         trimesh.Trimesh(V, F, process=False).export(os.path.join(d, fn + '.stl'))
         rows.append(dict(file=fn + '.stl', bom=u['bom'], qty=len(u['names']), names=u['names'], mat=u['mat'], note=u['note'],

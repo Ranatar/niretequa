@@ -16261,14 +16261,14 @@
    "range": {
     "travel": [
      0.0,
-     8.995833897104998
+     8.9958338447126
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     3.296777645273191e-10,
+     -1.6063194159043482e-10,
      -0.0
     ]
    },
@@ -18828,7 +18828,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "rotate drive bellcrank post -",
+   "b": "rotate drive bellcrank post",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -18858,7 +18858,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "lift drive bellcrank post -",
+   "b": "lift drive bellcrank post",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -18927,7 +18927,7 @@
    "note": "",
    "range": {
     "travel": [
-     -4.488334444065544e-06,
+     -4.116285832664529e-06,
      3.0000000000000324
     ]
    },
@@ -18935,8 +18935,8 @@
    "axis": {
     "d": [
      -0.999999999999999,
-     -3.717869258145516e-08,
-     -2.4456143397844976e-08
+     -3.679863303731582e-08,
+     -2.4456147896243584e-08
     ]
    },
    "fastener": null,
@@ -19802,7 +19802,7 @@
    "note": "",
    "range": {
     "ang": 55.32968021517607,
-    "spread": 509092.740286838
+    "spread": 509092.6873380551
    },
    "type": "contact_only",
    "fastener": null,
@@ -19846,7 +19846,7 @@
    "audit": "палец толкателя в пазу качалки"
   },
   {
-   "a": "rotate drive bellcrank post -",
+   "a": "rotate drive bellcrank post",
    "b": "rotate drive bellcrank axle",
    "gap": 0.0483,
    "overlap": 0.0,
@@ -19858,11 +19858,11 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "rotate drive bellcrank axle в отверстии rotate drive bellcrank post - с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
+   "basis": "rotate drive bellcrank axle в отверстии rotate drive bellcrank post с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
    "cover_deg": 330.0,
    "axis": {
     "p": [
-     137.0,
+     135.25,
      -16.299999634424847,
      112.0
     ],
@@ -19874,36 +19874,6 @@
    },
    "rod": "rotate drive bellcrank axle",
    "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "rotate drive bellcrank post +",
-   "b": "rotate drive bellcrank axle",
-   "gap": 0.0483,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "revolute",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "rotate drive bellcrank axle в отверстии rotate drive bellcrank post + с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": {
-    "p": [
-     137.0,
-     -16.299999634424847,
-     112.0
-    ],
-    "d": [
-     1.0,
-     0.0,
-     0.0
-    ]
-   },
-   "rod": "rotate drive bellcrank axle",
-   "axial": "free: rotate drive bellcrank post +"
   },
   {
    "a": "lift guide plate",
@@ -20271,7 +20241,7 @@
    "note": "",
    "range": {
     "ang": 55.3296804424602,
-    "spread": 752115.0442495472
+    "spread": 752115.0442495927
    },
    "type": "contact_only",
    "fastener": null,
@@ -20297,7 +20267,7 @@
    "audit": "—"
   },
   {
-   "a": "lift drive bellcrank post -",
+   "a": "lift drive bellcrank post",
    "b": "lift drive bellcrank axle",
    "gap": 0.0483,
    "overlap": 0.0,
@@ -20309,11 +20279,11 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "lift drive bellcrank axle в отверстии lift drive bellcrank post - с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
+   "basis": "lift drive bellcrank axle в отверстии lift drive bellcrank post с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
    "cover_deg": 330.0,
    "axis": {
     "p": [
-     -148.0,
+     -149.75,
      -7.499999920527141,
      112.0
     ],
@@ -20325,36 +20295,6 @@
    },
    "rod": "lift drive bellcrank axle",
    "axial": "retained (геометрия: упоры у торцов)"
-  },
-  {
-   "a": "lift drive bellcrank post +",
-   "b": "lift drive bellcrank axle",
-   "gap": 0.0483,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {},
-   "type": "revolute",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "lift drive bellcrank axle в отверстии lift drive bellcrank post + с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": {
-    "p": [
-     -148.0,
-     -7.499999920527141,
-     112.0
-    ],
-    "d": [
-     1.0,
-     0.0,
-     0.0
-    ]
-   },
-   "rod": "lift drive bellcrank axle",
-   "axial": "free: lift drive bellcrank post +"
   },
   {
    "a": "lift output slider",

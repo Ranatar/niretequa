@@ -1,6 +1,6 @@
 {
  "numbers": {
-  "parts": 974,
+  "parts": 972,
   "unique_print": 376,
   "rest_interferences": 0,
   "contacts": 113,
@@ -443,9 +443,9 @@
    "kind": "cut",
    "group": "levers",
    "mat": "сталь",
-   "note": "запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла",
+   "note": "запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла; зубья на ножках к хребту под ней, фрезерована из одного бруска (ред. 0.16b)",
    "qty": 1,
-   "vol": 856.1999999999964,
+   "vol": 2323.5149999999917,
    "names": [
     "lock bail"
    ]
@@ -470,7 +470,7 @@
    "mat": "сталь",
    "note": "",
    "qty": 1,
-   "vol": 1806.6250000000014,
+   "vol": 1812.6250000000014,
    "names": [
     "lock link"
    ]
@@ -1604,7 +1604,7 @@
    "mat": "Д16Т",
    "note": "плита 326×188×6 мм из алюминиевого сплава, сверловка по шаблону",
    "qty": 1,
-   "vol": 288353.87032384105,
+   "vol": 287311.570323841,
    "names": [
     "U-frame base"
    ]
@@ -1905,24 +1905,22 @@
    "kind": "print",
    "group": "uframe",
    "mat": "PETG",
-   "note": "стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)",
-   "qty": 4,
-   "vol": 523.0799999999996,
+   "note": "стойка оси качалки на плите рамы U, два винта М2 снизу (ред. 0.16b)",
+   "qty": 2,
+   "vol": 261.53999999999974,
    "names": [
-    "rotate drive bellcrank post -",
-    "rotate drive bellcrank post +",
-    "lift drive bellcrank post -",
-    "lift drive bellcrank post +"
+    "rotate drive bellcrank post",
+    "lift drive bellcrank post"
    ]
   },
   {
-   "id": "pin2x20",
+   "id": "pin2x16",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)",
+   "note": "ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
    "qty": 2,
-   "vol": 119.99999999999977,
+   "vol": 98.9999999999998,
    "names": [
     "rotate drive bellcrank axle",
     "lift drive bellcrank axle"

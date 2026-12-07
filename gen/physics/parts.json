@@ -1735,9 +1735,9 @@
 "kind": "cut",
 "bom": "comb_plate",
 "mat": "сталь",
-"note": "запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла",
+"note": "запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла; зубья на ножках к хребту под ней, фрезерована из одного бруска (ред. 0.16b)",
 "mov": "lock",
-"nv": 376
+"nv": 763
 },
 {
 "name": "lock bail guide -1",
@@ -5027,7 +5027,7 @@
 "mat": "Д16Т",
 "note": "плита 326×188×6 мм из алюминиевого сплава, сверловка по шаблону",
 "mov": "uframe",
-"nv": 190
+"nv": 170
 },
 {
 "name": "U-frame arm and hammer post",
@@ -5380,22 +5380,12 @@
 "nv": 116
 },
 {
-"name": "rotate drive bellcrank post -",
+"name": "rotate drive bellcrank post",
 "group": "uframe",
 "kind": "print",
 "bom": "bellcrank_post",
 "mat": "PETG",
-"note": "стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)",
-"mov": "uframe",
-"nv": 32
-},
-{
-"name": "rotate drive bellcrank post +",
-"group": "uframe",
-"kind": "print",
-"bom": "bellcrank_post",
-"mat": "PETG",
-"note": "стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)",
+"note": "стойка оси качалки на плите рамы U, два винта М2 снизу (ред. 0.16b)",
 "mov": "uframe",
 "nv": 32
 },
@@ -5403,9 +5393,9 @@
 "name": "rotate drive bellcrank axle",
 "group": "uframe",
 "kind": "buy",
-"bom": "pin2x20",
+"bom": "pin2x16",
 "mat": "сталь",
-"note": "ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)",
+"note": "ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
 "mov": "uframe",
 "nv": 24
 },
@@ -5570,22 +5560,12 @@
 "nv": 116
 },
 {
-"name": "lift drive bellcrank post -",
+"name": "lift drive bellcrank post",
 "group": "uframe",
 "kind": "print",
 "bom": "bellcrank_post",
 "mat": "PETG",
-"note": "стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)",
-"mov": "uframe",
-"nv": 32
-},
-{
-"name": "lift drive bellcrank post +",
-"group": "uframe",
-"kind": "print",
-"bom": "bellcrank_post",
-"mat": "PETG",
-"note": "стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)",
+"note": "стойка оси качалки на плите рамы U, два винта М2 снизу (ред. 0.16b)",
 "mov": "uframe",
 "nv": 32
 },
@@ -5593,9 +5573,9 @@
 "name": "lift drive bellcrank axle",
 "group": "uframe",
 "kind": "buy",
-"bom": "pin2x20",
+"bom": "pin2x16",
 "mat": "сталь",
-"note": "ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)",
+"note": "ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
 "mov": "uframe",
 "nv": 24
 },
