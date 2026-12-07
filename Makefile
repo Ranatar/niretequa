@@ -155,7 +155,7 @@ gen/assembly/plan.json: gen/assembly/facts.json $(ASM_SRC) tools/assembly/plan.p
 	$(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
 gen/assembly/verify.json: gen/assembly/plan.json tools/assembly/verify.py
 	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json
-gen/web/tpm2-assembly-data.js: gen/assembly/verify.json tools/assembly/webdata.py tools/web/assembly.html tools/web/assembly.js gen/model/printable.json gen/model/assembly.json
+gen/web/tpm2-assembly-data.js: gen/assembly/verify.json gen/assembly/facts.json tools/assembly/webdata.py tools/web/assembly.html tools/web/assembly.js gen/model/printable.json gen/model/assembly.json
 	$(PY) tools/assembly/webdata.py gen/web gen/assembly/plan.json gen/assembly/verify.json tools/web
 assembly: gen/web/tpm2-assembly-data.js
 $(T)/asm_num.tex: gen/web/tpm2-assembly-data.js

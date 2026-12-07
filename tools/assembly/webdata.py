@@ -166,7 +166,19 @@ for k in captive:
         problems.append(dict(title=names[i], why='Деталь нельзя поставить ни прямым ходом, ни поворотом: мешают '
                              + ', '.join(names[j] for j in ops[k].get('stop', [])) + '.', fix='', ops=[k]))
 
+# what each part meets (facts.json, beside the plan): in contact (touching or fitted in, under 0.15 mm), and near
+# (a gap under 0.6 mm) -- for the page's hint on the part under the pointer
+facts = json.load(open(os.path.join(os.path.dirname(os.path.abspath(plan_path)), 'facts.json'), encoding='utf-8'))
+fi = [idx.get(n, -1) for n in facts['names']]
+con, gap = [set() for i in range(N)], [set() for i in range(N)]
+for a, b in facts['touch'] + facts['overlap']:
+    if fi[a] >= 0 and fi[b] >= 0:
+        con[fi[a]].add(fi[b]); con[fi[b]].add(fi[a])
+for a, b in facts['near']:
+    if fi[a] >= 0 and fi[b] >= 0 and fi[b] not in con[fi[a]]:
+        gap[fi[a]].add(fi[b]); gap[fi[b]].add(fi[a])
 data = dict(nodes=nodes, ops=ops, subs=subs, num=num, bom=bom, note=note, problems=problems,
+            con=[sorted(x) for x in con], gap=[sorted(x) for x in gap],
             verify=dict(ok=ver['ok'], bend=ver['bend'], captive=ver['captive'], bad=ver['bad']),
             counts=dict(parts=sum(len(op['p']) for op in ops if op['k'] == 'p'),
                         print=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'print'),

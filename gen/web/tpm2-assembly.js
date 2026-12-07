@@ -202,6 +202,20 @@
     return hlMats[key];
   }
 
+  // the part under the pointer (bright) and what it meets (faint); a ghost made a little more solid
+  const tintMats = {};
+  function tintMat(base, kind) {
+    const key = base.uuid + kind;
+    if (!tintMats[key]) {
+      const m = base.clone();
+      m.emissive = new THREE.Color(kind === 'hov' ? 0x2f7fd0 : 0x6aa8e0).convertSRGBToLinear();
+      m.emissiveIntensity = kind === 'hov' ? 0.6 : 0.35;
+      if (base === ghostMat) m.opacity = kind === 'hov' ? 0.6 : 0.4;
+      tintMats[key] = m;
+    }
+    return tintMats[key];
+  }
+
   // ---------------------------------------------------------------- meshes, one per part (the sheet is not built)
   const meshes = new Array(NP).fill(null),
     centers = new Array(NP);
@@ -233,6 +247,9 @@
     SUBS = A.subs,
     NOPS = OPS.length;
   const placeOp = new Array(NP).fill(-1); // the operation that brings part i in
+  const hidden = new Set(); // parts hidden by Ctrl+click
+  let hov = -1, // the part under the pointer, and the parts it meets
+    hovSet = new Set();
   const chain = new Array(NP); // the subassemblies a part is built into, innermost first
   OPS.forEach((op, k) => {
     if (op.k === 'p') for (const i of op.p) placeOp[i] = k;
@@ -370,6 +387,7 @@
       let vis = pl >= 0 && pl <= k;
       // a part of a subassembly being built is shown even when its own placing op is later: no
       if (vis && !inNode(i) && ctx === 'hide') vis = false;
+      if (vis && hidden.has(i)) vis = false;
       me.visible = vis;
       if (!vis) continue;
       let mat = me.userData.base;
@@ -378,6 +396,8 @@
         mat.opacity = kind === 'flex' ? 0.25 + 0.75 * f : 1;
       }
       else if (!inNode(i) && ctx === 'ghost') mat = ghostMat;
+      if (i === hov) mat = tintMat(mat, 'hov');
+      else if (hovSet.has(i)) mat = tintMat(mat, 'nb');
       me.material = mat;
       me.castShadow = mat !== ghostMat;
       partMatrix(i, k, moving.has(i) ? f : 0, me.matrix);
@@ -625,6 +645,95 @@
   setTheme();
   setMode('all');
 
+  // ---------------------------------------------------------------- the part under the pointer; Ctrl+click hides it
+  const ray = new THREE.Raycaster(),
+    ndc = new THREE.Vector2(),
+    tip = $('tip');
+  const escH = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  function pick(ev) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hits = ray.intersectObjects(meshes.filter((me) => me && me.visible), false);
+    if (!hits.length) return -1;
+    // a part of the node being built before a ghost of another node in front of it
+    const solid = hits.find((h) => h.object.userData.base === h.object.material || !h.object.material.transparent || h.object.material.opacity > 0.5);
+    return meshes.indexOf((solid || hits[0]).object);
+  }
+  function names(list, max) {
+    const out = list.slice(0, max).map((j) => escH(partName(j)));
+    if (list.length > max) out.push(`и ещё ${list.length - max}`);
+    return out.join(', ');
+  }
+  function tipHtml(i) {
+    const me = placeOp[i],
+      byOrder = (a, b) => placeOp[a] - placeOp[b];
+    const con = A.con[i].filter((j) => meshes[j]).sort(byOrder),
+      gap = A.gap[i].filter((j) => meshes[j]).sort(byOrder);
+    const before = con.filter((j) => placeOp[j] < me),
+      same = con.filter((j) => placeOp[j] === me),
+      after = con.filter((j) => placeOp[j] > me);
+    let h = `<b>${escH(partName(i))}</b><span class="tn">${escH(KIND[P[i].k] || P[i].k)} · ${escH(nodeTitle[P[i].g] || P[i].g)}</span>`;
+    if (before.length) h += `<div><i>стоит на, сопрягается с поставленными раньше:</i> ${names(before, 8)}</div>`;
+    if (same.length) h += `<div><i>ставится вместе с:</i> ${names(same, 8)}</div>`;
+    if (after.length) h += `<div><i>к ней ставят потом:</i> ${names(after, 8)}</div>`;
+    if (gap.length) h += `<div class="tg"><i>рядом, зазор до 0,6 мм:</i> ${names(gap, 6)}</div>`;
+    if (!con.length && !gap.length) h += `<div class="tg">ни с чем не соприкасается</div>`;
+    h += `<div class="tg">Ctrl+щелчок — скрыть деталь</div>`;
+    return h;
+  }
+  function setHover(i, ev) {
+    if (i !== hov) {
+      hov = i;
+      hovSet = new Set(i >= 0 ? A.con[i] : []);
+      canvas.style.cursor = i >= 0 ? 'pointer' : '';
+      if (i >= 0) tip.innerHTML = tipHtml(i);
+      refresh();
+    }
+    if (i >= 0 && ev) {
+      const r = canvas.parentElement.getBoundingClientRect();
+      tip.style.display = 'block';
+      const x = ev.clientX - r.left + 16,
+        y = ev.clientY - r.top + 18;
+      tip.style.left = Math.max(8, Math.min(x, r.width - tip.offsetWidth - 8)) + 'px';
+      tip.style.top = (y + tip.offsetHeight > r.height - 8 ? Math.max(8, y - tip.offsetHeight - 30) : y) + 'px';
+    } else tip.style.display = 'none';
+  }
+  function showHidden() {
+    $('t-hidden').hidden = !hidden.size;
+    $('n-hidden').textContent = hidden.size;
+  }
+  let down = null;
+  canvas.addEventListener('pointerdown', (ev) => {
+    down = { x: ev.clientX, y: ev.clientY };
+  });
+  canvas.addEventListener('pointermove', (ev) => {
+    if (ev.pointerType === 'mouse' && !ev.buttons) setHover(pick(ev), ev);
+    else if (ev.buttons) setHover(-1);
+  });
+  canvas.addEventListener('pointerleave', () => setHover(-1));
+  canvas.addEventListener('pointerup', (ev) => {
+    const moved = down ? Math.hypot(ev.clientX - down.x, ev.clientY - down.y) : 99;
+    down = null;
+    if (moved > 5) return;
+    const i = pick(ev);
+    if ((ev.ctrlKey || ev.metaKey) && i >= 0) {
+      hidden.add(i);
+      setHover(-1);
+      showHidden();
+      refresh();
+      setHover(pick(ev), ev); // what was behind it
+    } else if (ev.pointerType !== 'mouse') setHover(i, ev); // a tap shows the hint
+  });
+  $('b-unhide').addEventListener('click', () => {
+    hidden.clear();
+    showHidden();
+    refresh();
+  });
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') setHover(-1);
+  });
+
   // ---------------------------------------------------------------- the loop
   let t0 = performance.now();
   (function loop(now) {
@@ -664,6 +773,6 @@
     }
     requestAnimationFrame(loop);
   })(t0);
-  window.__asm = { go, setMode, seq: () => seq, m: () => m, OPS, meshes, camera, controls };
+  window.__asm = { go, setMode, seq: () => seq, m: () => m, OPS, meshes, camera, controls, hidden, setHover, refresh, showHidden };
   window.__READY = true;
 })();
