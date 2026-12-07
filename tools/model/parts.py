@@ -298,6 +298,11 @@ def lever_mesh(k):
     if has_return_spring(k):         # boss for the return spring
         body = body + zcyl(x, KRS_Y, P.LEVER_Z0 - 3.0, P.LEVER_Z0 + 0.5, 1.2, 16)
     body = body - cyl((x - 3, P.LEVER_PIVOT_Y, zc), (x + 3, P.LEVER_PIVOT_Y, zc), 2.15, 16)
+    # rev. 0.16b (order of assembly): the pivot hole is open downwards. The lever, with its code plate screwed on at the
+    # bench, is laid onto the rod from above; the closed hole had it threaded along the rod, where the plate cannot
+    # pass the bails' side plates, and the plate stood before its lever on its grubs' ends on the round bail bars.
+    # The lever keeper over the rod (levers()) keeps it down; the key and the tail push it onto the rod anyway
+    body = body - box(x - 3, x + 3, P.LEVER_PIVOT_Y - 2.15, P.LEVER_PIVOT_Y + 2.15, P.LEVER_Z0 - 1, zc)
     if k['kind'] == 'char' or k['id'] == 'shift':
         # notch under the row-bit bails; lugs only where the key's row (or shift) sets the bit
         body = body - box(x - 3, x + 3, -10, P.LEVER_TAIL_Y + 1, P.LEVER_Z1 - 7, P.LEVER_Z1 + 1)
@@ -378,9 +383,14 @@ def levers(st):
         race = race + box(sx * (xl1 + 2) - 2, sx * (xl1 + 2) + 2, RACE_Y - 4, RACE_Y + 4, 0, P.LEVER_Z0 - FIN_H - 0.5)
     parts.append(Part('ball race', 'levers', 'print', race, (110, 112, 120), 'ball_race', 'PETG',
                       note='шариковый замок: шарики 4,75 мм, свободный ход на одно перо 2 мм'))
+    # rev. 0.16b: the lever keeper -- a steel strip over the levers at the pivot, 0.4 mm over their tops, screwed down on
+    # the pivot brackets (two M3); the levers' pivot holes are open downwards (lever_mesh)
+    KEEP_Z = P.LEVER_Z1 + 0.4
+    parts.append(Part('lever keeper', 'levers', 'cut', box(-154, 154, P.LEVER_PIVOT_Y - 1.5, P.LEVER_PIVOT_Y + 1.5, KEEP_Z, KEEP_Z + 2),
+                      COL['steel'], 'strip3x2x308', 'сталь', 'прижимная планка рычагов: полоса 3×2 мм, 308 мм, два винта М3 в кронштейны оси'))
     for sx in (-148, 148):
         parts.append(Part(f'pivot bracket {sx:+.0f}', 'levers', 'print',
-                          box(sx - 6, sx + 6, P.LEVER_PIVOT_Y - 8, P.LEVER_PIVOT_Y + 8, 20, zc + 6) -
+                          box(sx - 6, sx + 6, P.LEVER_PIVOT_Y - 8, P.LEVER_PIVOT_Y + 8, 20, KEEP_Z) -
                           cyl((sx - 7, P.LEVER_PIVOT_Y, zc), (sx + 7, P.LEVER_PIVOT_Y, zc), 2.05, 16),
                           (110, 112, 120), 'pivot_bracket', 'PETG'))
     return parts
@@ -821,6 +831,11 @@ def escape_link(st):
     lev = box(px + pm * 1.0, px + pm * 1.0 + 16.0, py - 1.5, py + 1.5, z_r - 6.5, z_r - 4.5) + zcyl(px + pm * 1.0, py, z_r - 6.5, z_r - 4.5, 3.6, 24)
     lev = lev + geo.Manifold.sphere(1.3, 16).translate((px + pm * 1.0 + 16.0, py, z_r - 6.6))
     lev = rotz(lev, 30.0 * pm, px + pm * 1.0, py)
+    # rev. 0.16b (check of what holds each part): the eccentric had no journal and nothing to turn in, the detent comb
+    # stood on nothing: a journal under the lever's disc on the fixed axis (the disc's centre), turning in the bore of
+    # a bracket on the frame's back member, and the detent comb lies on that bracket (an M2)
+    cj = ESC_ROD_X + ra
+    ex = ex + zcyl(cj, py, z_r - 16.0, z_r - 6.5, 2.0, 16)
     parts.append(Part('pm-u eccentric', 'sectors', 'print', ex + lev, (200, 160, 60), 'pmu_eccentric', 'PETG',
                       note='рычажок ±u: эксцентрик 1 мм под осью углового рычага, три положения (−u, 0, +u)', mov='pmu'))
     cx0 = ESC_ROD_X + ra
@@ -830,6 +845,14 @@ def escape_link(st):
         ntch = ntch - zcyl(c[0], c[1], z_r - 10, z_r - 6, 1.3, 16)
     parts.append(Part('pm-u detent', 'sectors', 'print', ntch, (110, 112, 120), 'pmu_detent', 'PETG',
                       note='гребёнка рычажка ±u: три гнезда под шарик рычажка'))
+    yfb = P.FRAME_Y1 - P.EXT                  # the frame's back member: y 110..130, z 0..20
+    # (the leg stands on the base plate against the back member's front face: on top of the member it kept the member
+    # from going in from above before it)
+    brp = box(cj - 4.5, cj + 21.5, py - 10.5, yfb, z_r - 13.5, z_r - 9.5) + \
+        box(cj - 4.5, cj + 21.5, yfb - 6.0, yfb, 0.0, z_r - 9.5)
+    brp = brp - zcyl(cj, py, z_r - 17.0, z_r - 9.0, 2.1, 16)
+    parts.append(Part('pm-u bracket', 'sectors', 'print', brp, (110, 112, 120), 'pmu_bracket', 'PETG',
+                      note='кронштейн рычажка ±u: стойка на основании у заднего профиля рамы (винт М5 с Т-гайкой в профиль), гнездо оси эксцентрика, площадка гребёнки (ред. 0.16b)'))
     rod2 = cyl((px - 1.5, yx, z_x), (-6.0, yx, z_x), 1.0, 12)
     parts.append(Part('escapement rod X', 'sectors', 'buy', rod2.translate((-s, 0, 0)), (40, 40, 44), 'cfrod2x160', 'углепластик',
                       'тяга 2 мм к упору спуска, углепластиковый пруток (ред. 0.14)', mov='followW'))
@@ -1275,6 +1298,15 @@ def selection_unit(st, T):
         bc = bc + cyl((min(xc, xa) - 2.5, yp, zp), (max(xc, xa) + 2.5, yp, zp), 2.5, 16) - cyl((min(xc, xa) - 3, yp, zp), (max(xc, xa) + 3, yp, zp), 1.05, 12)
         parts.append(Part(f'{name} drive bellcrank', 'uframe', 'print', T(rotx(bc, ang, yp, zp)), COL['pin'], f'bellcrank_{name}', 'PETG',
                           note='качалка с двумя радиальными пазами от толкателя кулачка к ведущей планке', mov='wtree'))
+        # rev. 0.16b (check of what holds each part): the bellcrank had its bore but no axle, and lay 0.5 mm over the
+        # base: two posts on the base, one each side of it, and a 2 mm pin through them and the bellcrank
+        xl, xr = min(xc, xa) - 2.5, max(xc, xa) + 2.5
+        for sg, (p0, p1) in (('-', (xl - 4.5, xl - 0.5)), ('+', (xr + 0.5, xr + 4.5))):
+            post_ = box(p0, p1, yp - 3.0, yp + 3.0, Z_B0, zp + 3.0) - cyl((p0 - 1, yp, zp), (p1 + 1, yp, zp), 1.05, 12)
+            parts.append(Part(f'{name} drive bellcrank post {sg}', 'uframe', 'print', T(post_), (110, 112, 120), 'bellcrank_post', 'PETG',
+                              note='стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)', mov='uframe'))
+        parts.append(Part(f'{name} drive bellcrank axle', 'uframe', 'buy', T(cyl((xl - 4.5, yp, zp), (xr + 4.5, yp, zp), 1.0, 12)),
+                          COL['steel'], 'pin2x20', 'сталь', 'ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)', mov='uframe'))
         if s < 0:
             # rev. 0.9c: the link runs at x < xa - 6, outside the lane of the cam rod's long pin (x 128..144)
             link = box(xa - 8.0, xa - 6.2, yp - 3.0, yb0 + s * 2.0, zp + L - 0.3, zp + L + 2.7) + \
@@ -1317,6 +1349,27 @@ def selection_unit(st, T):
                               'палец серьги толкателя 2,4×10, вставляется через отверстие в плече вилки, с натягом в щёчках серьги (ред. 0.16b)', mov='wtree'))
             hang = box(xo - 7, xo - 3, yb_p - 4, yb_p + 4, zb_p - 4, P.UF_Z) - cyl((xo - 8, yb_p, zb_p), (xo - 2, yb_p, zb_p), 1.05, 12)
             parts.append(Part('lift bellcrank bracket', 'uframe', 'print', T(hang), (110, 112, 120), 'bellcrank_bracket', 'PETG', mov='uframe'))
+            # rev. 0.16b (check of what holds each part): the bellcrank's axle was not built (both bores were there): a
+            # 2 mm pin through the bracket and the bellcrank
+            parts.append(Part('lift bellcrank axle', 'uframe', 'buy', T(cyl((xo - 7.5, yb_p, zb_p), (xb1 + 0.5, yb_p, zb_p), 1.0, 12)),
+                              COL['steel'], 'pin2x13', 'сталь', 'ось угловой качалки подъёма, штифт 2×13 (ред. 0.16b)', mov='uframe'))
+            # rev. 0.16b: the output slider ran over the base's open slot with nothing under or beside it, and the push
+            # rod stood free in that slot: a guide on the base -- a channel for the slider (floor and the wall away
+            # from the bellcrank; the pin's side stays open) and a bush for the push rod; two M3 into the base
+            ax_y = P.AXIS_Y
+            gd = box(xo - 6, xo - 2.1, -42.0, -9.6, Z_B0, SL_Z[1] - 0.5) + \
+                box(xo - 2.8, xo + 2.0, -42.0, -15.2, SL_Z[0] - 2.1, SL_Z[0] - 0.1) + \
+                box(xo - 6, xo + 2.0, -15.0, -9.6, Z_B0, SL_Z[0] - 0.1)
+            # (the push rod has its pin below and its clevis above: the bush is a slot open to the front and a cap with a
+            # tongue closes it, one M2)
+            gd = gd + (box(xo - 7, xo + 4, ax_y - 4, ax_y + 4, Z_B0, Z_B0 + 6) - zcyl(xo, ax_y, Z_B0 - 1, Z_B0 + 7, 2.15, 16) -
+                       box(xo - 2.15, xo + 2.15, ax_y - 5, ax_y, Z_B0 - 1, Z_B0 + 7)) + \
+                box(xo - 7, xo - 4, ax_y - 4, -40.0, Z_B0, Z_B0 + 3)
+            bcap = box(xo - 7, xo + 4, ax_y - 6, ax_y - 4, Z_B0, Z_B0 + 6) + box(xo - 2.1, xo + 2.1, ax_y - 4, ax_y - 2.15, Z_B0, Z_B0 + 6)
+            parts.append(Part('lift push rod bush cap', 'uframe', 'print', T(bcap), (110, 112, 120), 'push_bush_cap', 'PETG',
+                              note='крышка паза втулки толкателя вилки, винт М2 (ред. 0.16b)', mov='uframe'))
+            parts.append(Part('lift output guide', 'uframe', 'print', T(gd), (110, 112, 120), 'lift_out_guide', 'PETG',
+                              note='направляющая выходного ползуна и втулка толкателя вилки на плите рамы U, два винта М3 (ред. 0.16b)', mov='uframe'))
     return parts
 
 
@@ -2868,6 +2921,19 @@ def drive(st):
                           'толкатель с роликом', mov='cycle'))
     for kind in RET:
         parts += ret_rocker_parts(kind, st)
+    # rev. 0.16b (check of what holds each part): the detent, hammer and ribbon cam rods stood on their cams' rollers
+    # with nothing round them (rotate and lift run in their return rockers and bellcranks): a guide bar with three bores
+    # over the rotate return rocker, on a leg on the right cycle bearing block (one M3)
+    # (the rods have their rollers below and their fingers above: the bores are slots open to the front, slid onto the
+    # rods, and a cap with a tongue into each slot closes them; two M2)
+    gk = ('detent', 'hammer', 'ribbon')
+    grd = box(143.5, 174.0, yC - 3.0, yC + 3.0, 44.0, 48.0) + box(168.0, 174.0, yC - 3.0, yC + 3.0, zC + 8.0, 44.0)
+    grd = grd - union([zcyl(CAM_X[k], yC, 43.0, 49.0, 1.65, 12) + box(CAM_X[k] - 1.65, CAM_X[k] + 1.65, yC - 4.0, yC, 43.0, 49.0) for k in gk])
+    parts.append(Part('cam rod guide', 'drive', 'print', grd, (110, 112, 120), 'camrod_guide', 'PETG',
+                      note='направляющая толкателей кулачков фиксатора, молотка и ленты на правом подшипнике цикла; пазы открыты вперёд (ред. 0.16b)'))
+    cap = box(143.5, 167.5, yC - 5.0, yC - 3.0, 44.0, 48.0) + union([box(CAM_X[k] - 1.6, CAM_X[k] + 1.6, yC - 3.0, yC - 1.65, 44.0, 48.0) for k in gk])
+    parts.append(Part('cam rod guide cap', 'drive', 'print', cap, (110, 112, 120), 'camrod_guide_cap', 'PETG',
+                      note='крышка пазов направляющей толкателей, два винта М2 (ред. 0.16b)'))
     # bearing blocks and motor cheeks
     for x in (-153.0, 120.0, 171.0):
         parts.append(Part(f'cycle bearing block {x:.0f}', 'drive', 'print',

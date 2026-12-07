@@ -354,6 +354,21 @@
    ]
   },
   {
+   "file": "strip3x2x308__lever_keeper.stl",
+   "bom": "strip3x2x308",
+   "qty": 1,
+   "names": [
+    "lever keeper"
+   ],
+   "mat": "сталь",
+   "note": "прижимная планка рычагов: полоса 3×2 мм, 308 мм, два винта М3 в кронштейны оси",
+   "dims": [
+    308.0,
+    3.0,
+    2.0
+   ]
+  },
+  {
    "file": "strip3x3__ribbon_link.stl",
    "bom": "strip3x3",
    "qty": 1,
@@ -1204,6 +1219,37 @@
    "note": "ось защёлки цикла (ред. 0.14)",
    "dims": [
     11.5,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "pin2x13__lift_bellcrank_axle.stl",
+   "bom": "pin2x13",
+   "qty": 1,
+   "names": [
+    "lift bellcrank axle"
+   ],
+   "mat": "сталь",
+   "note": "ось угловой качалки подъёма, штифт 2×13 (ред. 0.16b)",
+   "dims": [
+    13.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "pin2x20__rotate_drive_bellcrank_axle_x2.stl",
+   "bom": "pin2x20",
+   "qty": 2,
+   "names": [
+    "rotate drive bellcrank axle",
+    "lift drive bellcrank axle"
+   ],
+   "mat": "сталь",
+   "note": "ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)",
+   "dims": [
+    20.0,
     2.0,
     2.0
    ]

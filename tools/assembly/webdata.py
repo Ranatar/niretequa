@@ -170,15 +170,20 @@ for k in captive:
 # (a gap under 0.6 mm) -- for the page's hint on the part under the pointer
 facts = json.load(open(os.path.join(os.path.dirname(os.path.abspath(plan_path)), 'facts.json'), encoding='utf-8'))
 fi = [idx.get(n, -1) for n in facts['names']]
-con, gap = [set() for i in range(N)], [set() for i in range(N)]
-for a, b in facts['touch'] + facts['overlap']:
-    if fi[a] >= 0 and fi[b] >= 0:
-        con[fi[a]].add(fi[b]); con[fi[b]].add(fi[a])
-for a, b in facts['near']:
-    if fi[a] >= 0 and fi[b] >= 0 and fi[b] not in con[fi[a]]:
-        gap[fi[a]].add(fi[b]); gap[fi[b]].add(fi[a])
+# rev. 0.16b: and how (seats.py): bearing (a fit or a patch: con), with a gap (gap), or over a line, a point or an
+# edge -- a working contact (a cam, gear teeth, a grub's end on a bar) that carries motion, not the part (wrk)
+seats = json.load(open(os.path.join(os.path.dirname(os.path.abspath(plan_path)), 'seats.json'), encoding='utf-8'))
+kd = {frozenset((a, b)): k for a, b, k, *_ in seats['pairs']}
+touching = {frozenset(p) for p in facts['touch'] + facts['overlap']}
+con, gap, wrk = [set() for i in range(N)], [set() for i in range(N)], [set() for i in range(N)]
+for a, b in facts['near'] + facts['overlap']:
+    if fi[a] < 0 or fi[b] < 0:
+        continue
+    k = kd.get(frozenset((a, b)), 'seat')
+    to = wrk if k in ('line', 'point', 'edge') else con if frozenset((a, b)) in touching else gap
+    to[fi[a]].add(fi[b]); to[fi[b]].add(fi[a])
 data = dict(nodes=nodes, ops=ops, subs=subs, num=num, bom=bom, note=note, problems=problems,
-            con=[sorted(x) for x in con], gap=[sorted(x) for x in gap],
+            con=[sorted(x) for x in con], gap=[sorted(x) for x in gap], wrk=[sorted(x) for x in wrk],
             verify=dict(ok=ver['ok'], bend=ver['bend'], captive=ver['captive'], bad=ver['bad']),
             counts=dict(parts=sum(len(op['p']) for op in ops if op['k'] == 'p'),
                         print=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'print'),

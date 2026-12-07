@@ -151,7 +151,9 @@ web: gen/web/tpm2-model.html gen/web/tpm2-assembly-data.js
 ASM_SRC=tools/assembly/meshes.py tools/assembly/geom.py
 gen/assembly/facts.json: gen/web/model.json $(ASM_SRC) tools/assembly/facts.py
 	mkdir -p gen/assembly && $(PY) tools/assembly/facts.py gen/web gen/assembly/facts.json
-gen/assembly/plan.json: gen/assembly/facts.json $(ASM_SRC) tools/assembly/plan.py gen/model/bores.json
+gen/assembly/seats.json: gen/assembly/facts.json tools/assembly/seats.py
+	$(PY) tools/assembly/seats.py gen/web gen/assembly/facts.json gen/assembly/seats.json
+gen/assembly/plan.json: gen/assembly/facts.json gen/assembly/seats.json data/joints.json $(ASM_SRC) tools/assembly/plan.py gen/model/bores.json
 	$(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
 gen/assembly/verify.json: gen/assembly/plan.json tools/assembly/verify.py
 	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json

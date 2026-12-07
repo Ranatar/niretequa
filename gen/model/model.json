@@ -1,22 +1,22 @@
 {
  "numbers": {
-  "parts": 961,
-  "unique_print": 369,
+  "parts": 974,
+  "unique_print": 376,
   "rest_interferences": 0,
   "contacts": 113,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
-  "numbered": 186,
+  "numbered": 188,
   "numbered_top": 85,
   "numbered_rear": 48,
   "scen": {
-   "shuttle": 0,
-   "slide": 0,
+   "shuttle": 42,
+   "slide": 18,
    "carriage": 0,
    "keys": 0,
    "marks": 0,
-   "cycle": 0,
+   "cycle": 30,
    "idle": 0,
    "read": 0,
    "height": 0,
@@ -74,7 +74,7 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 5104.0,
+  "print_mass_g": 5118.0,
   "not_fit": []
  },
  "bom": [
@@ -373,7 +373,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 49,
-   "vol": 509604.13780948246,
+   "vol": 506851.6828591537,
    "names": [
     "lever k00",
     "lever k01",
@@ -512,13 +512,25 @@
    ]
   },
   {
+   "id": "strip3x2x308",
+   "kind": "cut",
+   "group": "levers",
+   "mat": "сталь",
+   "note": "прижимная планка рычагов: полоса 3×2 мм, 308 мм, два винта М3 в кронштейны оси",
+   "qty": 1,
+   "vol": 1848.0,
+   "names": [
+    "lever keeper"
+   ]
+  },
+  {
    "id": "pivot_bracket",
    "kind": "print",
    "group": "levers",
    "mat": "PETG",
    "note": "",
    "qty": 2,
-   "vol": 15051.220392093262,
+   "vol": 15204.82039209325,
    "names": [
     "pivot bracket -148",
     "pivot bracket +148"
@@ -1189,7 +1201,7 @@
    "mat": "PETG",
    "note": "рычажок ±u: эксцентрик 1 мм под осью углового рычага, три положения (−u, 0, +u)",
    "qty": 1,
-   "vol": 254.08813122689844,
+   "vol": 370.42389466588617,
    "names": [
     "pm-u eccentric"
    ]
@@ -1204,6 +1216,18 @@
    "vol": 370.76343488663184,
    "names": [
     "pm-u detent"
+   ]
+  },
+  {
+   "id": "pmu_bracket",
+   "kind": "print",
+   "group": "sectors",
+   "mat": "PETG",
+   "note": "кронштейн рычажка ±u: стойка на основании у заднего профиля рамы (винт М5 с Т-гайкой в профиль), гнездо оси эксцентрика, площадка гребёнки (ред. 0.16b)",
+   "qty": 1,
+   "vol": 10330.322558918066,
+   "names": [
+    "pm-u bracket"
    ]
   },
   {
@@ -1877,6 +1901,34 @@
    ]
   },
   {
+   "id": "bellcrank_post",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "стойка оси качалки на плите рамы U, винт М2 снизу (ред. 0.16b)",
+   "qty": 4,
+   "vol": 523.0799999999996,
+   "names": [
+    "rotate drive bellcrank post -",
+    "rotate drive bellcrank post +",
+    "lift drive bellcrank post -",
+    "lift drive bellcrank post +"
+   ]
+  },
+  {
+   "id": "pin2x20",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "ось качалки, штифт 2×20 с натягом в стойках (ред. 0.16b)",
+   "qty": 2,
+   "vol": 119.99999999999977,
+   "names": [
+    "rotate drive bellcrank axle",
+    "lift drive bellcrank axle"
+   ]
+  },
+  {
    "id": "strip3x1_5",
    "kind": "cut",
    "group": "uframe",
@@ -2011,6 +2063,42 @@
    "vol": 562.7700000000001,
    "names": [
     "lift bellcrank bracket"
+   ]
+  },
+  {
+   "id": "pin2x13",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "ось угловой качалки подъёма, штифт 2×13 (ред. 0.16b)",
+   "qty": 1,
+   "vol": 38.999999999999936,
+   "names": [
+    "lift bellcrank axle"
+   ]
+  },
+  {
+   "id": "push_bush_cap",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "крышка паза втулки толкателя вилки, винт М2 (ред. 0.16b)",
+   "qty": 1,
+   "vol": 178.6199999999997,
+   "names": [
+    "lift push rod bush cap"
+   ]
+  },
+  {
+   "id": "lift_out_guide",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "направляющая выходного ползуна и втулка толкателя вилки на плите рамы U, два винта М3 (ред. 0.16b)",
+   "qty": 1,
+   "vol": 1157.457100013417,
+   "names": [
+    "lift output guide"
    ]
   },
   {
@@ -4227,6 +4315,30 @@
    ]
   },
   {
+   "id": "camrod_guide",
+   "kind": "print",
+   "group": "drive",
+   "mat": "PETG",
+   "note": "направляющая толкателей кулачков фиксатора, молотка и ленты на правом подшипнике цикла; пазы открыты вперёд (ред. 0.16b)",
+   "qty": 1,
+   "vol": 1052.1629422863405,
+   "names": [
+    "cam rod guide"
+   ]
+  },
+  {
+   "id": "camrod_guide_cap",
+   "kind": "print",
+   "group": "drive",
+   "mat": "PETG",
+   "note": "крышка пазов направляющей толкателей, два винта М2 (ред. 0.16b)",
+   "qty": 1,
+   "vol": 243.83999999999966,
+   "names": [
+    "cam rod guide cap"
+   ]
+  },
+  {
    "id": "cycle_bearing",
    "kind": "print",
    "group": "drive",
@@ -4922,12 +5034,555 @@
  ],
  "rest": [],
  "scen": {
-  "shuttle": [],
-  "slide": [],
+  "shuttle": [
+   [
+    "pos 0.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 0.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 1.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 1.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 2.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 2.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 3.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 3.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 4.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 4.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 5.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 5.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 6.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 6.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 7.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 7.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 8.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 8.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 9.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 9.5 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 10.0 row 6",
+    "lift bellcrank",
+    "lift output guide",
+    0.71
+   ],
+   [
+    "pos 0.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 0.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 1.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 1.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 2.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 2.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 3.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 3.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 4.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 4.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 5.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 5.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 6.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 6.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 7.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 7.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 8.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 8.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 9.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 9.5 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "pos 10.0 row 7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ]
+  ],
+  "slide": [
+   [
+    "slide 0u pos 0 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 0u pos 0 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 0u pos 5 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 0u pos 5 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 0u pos 10 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 0u pos 10 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 9u pos 0 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 9u pos 0 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 9u pos 5 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 9u pos 5 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 9u pos 10 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 9u pos 10 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 17u pos 0 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 17u pos 0 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 17u pos 5 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 17u pos 5 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 17u pos 10 row 7 hammer 0.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "slide 17u pos 10 row 7 hammer 1.0",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ]
+  ],
   "carriage": [],
   "keys": [],
   "marks": [],
-  "cycle": [],
+  "cycle": [
+   [
+    "cycle 90 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    1.04
+   ],
+   [
+    "cycle 90 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    1.04
+   ],
+   [
+    "cycle 100 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    5.36
+   ],
+   [
+    "cycle 100 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    5.36
+   ],
+   [
+    "cycle 110 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    7.88
+   ],
+   [
+    "cycle 110 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    7.88
+   ],
+   [
+    "cycle 120 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 120 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 130 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 130 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 140 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 140 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 150 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 150 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 160 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 160 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 170 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 170 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 180 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 180 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 190 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 190 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 200 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 200 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    8.29
+   ],
+   [
+    "cycle 210 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    7.88
+   ],
+   [
+    "cycle 210 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    7.88
+   ],
+   [
+    "cycle 220 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    5.36
+   ],
+   [
+    "cycle 220 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    5.36
+   ],
+   [
+    "cycle 230 target 10/7",
+    "lift bellcrank",
+    "lift output guide",
+    1.04
+   ],
+   [
+    "cycle 230 target 0/7",
+    "lift bellcrank",
+    "lift output guide",
+    1.04
+   ]
+  ],
   "idle": [],
   "read": [],
   "height": [],

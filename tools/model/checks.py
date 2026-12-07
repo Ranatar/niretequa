@@ -130,6 +130,7 @@ ALLOW = [
     ('frame ', 'frame '), ('beam', 'beam post'), ('beam', 'rail MGN12'), ('frame', 'beam post'), ('frame', 'carriage post'),
     ('carriage post', 'carriage rod'), ('rail MGN12', 'MGN12H block'), ('MGN12H block', 'U-frame base'),
     ('lever pivot rod', 'lever '), ('lever pivot rod', 'pivot bracket'), ('pivot bracket', 'frame cross'),
+    ('lever keeper', 'pivot bracket'),      # rev. 0.16b: screwed down on the brackets
     ('stem ', 'cap '), ('lever ', 'key comb'), ('lever ', 'space comb'), ('stem ', 'lever '), ('plate ', 'lever '), ('grub ', 'plate '), ('grub ', 'bail '),
     ('shaft', 'bearing'), ('shaft', 'drum'), ('shaft', 'shuttle'), ('guide rod', 'drum'), ('guide rod', 'shuttle bushing'),
     ('shuttle bushing', 'shuttle'), ('type block', 'shuttle'), ('bearing', 'shaft tower'), ('bearing', 'U-frame base'),

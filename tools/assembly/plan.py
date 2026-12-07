@@ -71,9 +71,66 @@ fasten = {i for i in range(N) if parts[i]['k'] == 'buy' and FASTEN.search(names[
 touch = {i: set() for i in range(N)}
 for a, b in F['touch'] + F['overlap']:
     touch[a].add(b); touch[b].add(a)
-support = {i: set() for i in range(N)}
-for a, b in F['near'] + F['overlap']:
-    support[a].add(b); support[b].add(a)
+# rev. 0.16b: a part stands only on what bears it (seats.py). A fit or a shaft in its bore hold both ways; a seat holds
+# up the part above it, and the part below it only where the two are fastened; two parts side by side hold each other
+# (a bracket on a wall: the screws the document names are mostly not built) unless they move on each other there
+# (the registry's cam and contact joints; a prismatic one -- a slide in its guide -- only where one of the two stands
+# still: the code plates side by side, both moving, do not);
+# a contact over a line, a point or an edge (a grub's end on a round bar, a cam and its follower, gear teeth) holds
+# nothing. Fastened: a rigid joint of the registry (data/joints.json), and the code plates on their levers (an M2
+# screw at the key, parts.py: plate_mesh; the registry sees the two move a little apart in the model)
+SEATS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(facts_path)), 'seats.json'), encoding='utf-8'))
+_reg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(web)), '..', 'data', 'joints.json'), encoding='utf-8'))
+_ix = {n: i for i, n in enumerate(names)}
+JOINT = {frozenset((_ix[r['a']], _ix[r['b']])): r['type'] for r in _reg['joints'] if r['a'] in _ix and r['b'] in _ix}
+FASTENED = {p for p, t in JOINT.items() if t == 'rigid'}
+FASTENED |= {frozenset((i, _ix['lever ' + names[i][6:]])) for i in range(N) if names[i].startswith('plate ') and 'lever ' + names[i][6:] in _ix}
+SLIDE = ('prismatic', 'cam', 'contact_only')
+FIXED = {i for i in range(N) if parts[i].get('m', {}).get('t') == 'fixed'}
+FASTENED |= {frozenset((i, _ix['selector bar ' + names[i][13:]])) for i in range(N)
+             if names[i].startswith('selector rod ') and 'selector bar ' + names[i][13:] in _ix}   # the rod pressed into its bar
+support = {i: set() for i in range(N)}     # the parts that hold i up
+carries = {i: set() for i in range(N)}     # the parts i holds up
+
+
+def _holds(x, y):
+    support[y].add(x); carries[x].add(y)
+
+
+for a, b, kd, hold in SEATS['pairs']:
+    if kd not in ('fit', 'seat'):
+        continue
+    p = frozenset((a, b))
+    both = hold == 'both' or p in FASTENED or (hold == '' and (JOINT.get(p) not in SLIDE or
+                                                          (JOINT.get(p) == 'prismatic' and (a in FIXED or b in FIXED))))
+    if both or hold == 'a':
+        _holds(a, b)
+    if both or hold == 'b':
+        _holds(b, a)
+_near = {frozenset(q) for q in F['near']}
+for p in FASTENED & _near:                  # fastened where the parts only come near each other
+    a, b = tuple(p)
+    _holds(a, b); _holds(b, a)
+
+
+def _reach():
+    g, st = {BASE0}, [BASE0]
+    while st:
+        a = st.pop()
+        for b in carries[a] - g:
+            g.add(b); st.append(b)
+    return g
+
+
+# a part held in the finished machine by nothing the above counts (its axle not built: the escapement bellcrank, the
+# lift bellcrank; a slide held only by its spring: the escapement dog; a pawl on its wheel) stands, for the order,
+# on whatever it touches, as before
+BASE0 = names.index('base plate')
+UNHELD = sorted(set(range(N)) - _reach() - skip)
+for i in UNHELD:
+    for a, b, kd, hold in SEATS['pairs']:
+        if i in (a, b):
+            _holds(a, b); _holds(b, a)
 zc = np.array([(v[:, 2].min() + v[:, 2].max()) / 2 for v, f in PM])
 
 # node order wished for (first put in first); geometry decides where it must differ
@@ -184,13 +241,39 @@ def static_turn(i, t):
     return hits | {j for _, j in rest}
 
 
+# rev. 0.16b: parts put together at the bench and handled as one in the machine: a key lever with its code plate (an
+# M2 at the key) and the plate's grubs -- the lever with the plate is laid on its rod from above (the rod's hole is open
+# downwards), it is not threaded along the rod with the plate hanging under it
+BENCH = []
+for i in range(N):
+    if names[i].startswith('plate ') and 'lever ' + names[i][6:] in _ix:
+        BENCH.append(frozenset([i, _ix['lever ' + names[i][6:]]] + [j for j in range(N) if names[j].startswith('grub ' + names[i][6:] + ' ')]))
+BENCH_OF = {j: g for g in BENCH for j in g}
+
+
 def phase1(S, depth, log):
     """take S apart greedily (any part that can leave; else a turn; else the smallest set along one axis; else captive);
     returns ops in the order of taking apart"""
     pres = set(S); ops = []
     base = BASE if BASE in pres else None          # the base plate stays to the end: the machine is built on it
+    benches = [g for g in BENCH if g <= pres and g != pres] if depth == 0 else []
     while pres:
-        cand = [i for i in pres if i != base and can_leave(i, pres)]
+        done_b = False
+        for g in benches:                          # a bench unit leaves whole, along one axis
+            if not g <= pres:
+                continue
+            for k in sorted(range(6), key=lambda k: penalty(paths[min(g)][k][0])):
+                bl = set()
+                for j in g:
+                    bl |= paths[j][k][1]
+                if not (bl - g) & pres:
+                    ops.append(('sub', sorted(g), k, phase1(set(g), depth + 1, log))); pres -= g
+                    done_b = True
+                    break
+        if done_b:
+            continue
+        inb = {j for g in benches if g <= pres for j in g}
+        cand = [i for i in pres if i != base and i not in inb and can_leave(i, pres)]
         if cand:
             for i in sorted(cand, key=lambda i: removal_score(i, pres)):
                 if i in pres and can_leave(i, pres):
@@ -463,7 +546,7 @@ def grounding(steps):
             stack = list(M); grounded |= M
             while stack:
                 a = stack.pop()
-                for b in support[a]:
+                for b in carries[a]:
                     if b in placed and b not in grounded:
                         grounded.add(b); stack.append(b)
                         if when[owner_step[b]] is None:
@@ -645,7 +728,7 @@ def settle(steps, log):
     the machine (a subassembly); else what carries it is brought forward to just after it; else it is moved to just
     before that part and marked: it is held until that part goes in (a shaft pushed through the cams)"""
     tried = set()
-    for it in range(3000):
+    for it in range(8000):
         when = grounding(steps)
         now = score(when)
         done = False
@@ -741,6 +824,7 @@ def main():
     ops = phase1(S, 0, log)
     units = make_units(list(reversed(ops)))
     print(f'plan: phase 1 {time.time() - t0:.0f} s, {len(units)} units')
+    print(f'plan: held by nothing but touch ({len(UNHELD)}):', ', '.join(names[i] for i in UNHELD))
     cache = os.environ.get('PLAN_CACHE')                  # the order before settling, kept for trying settle alone
     if cache and os.path.exists(cache):
         steps, log = json.load(open(cache, encoding='utf-8'))

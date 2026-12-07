@@ -30,6 +30,34 @@ def rule(pa, pb):
         return dict(type='rigid', fastener='E-clip', status='described', doc=R14, note='стопорное кольцо DIN 6799 в канавке')
     # --- rev. 0.16b: parts made separate so that the machine can be put together (main.tex, «Порядок сборки»)
     R16B = 'main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)'
+    # --- rev. 0.16b: the lever keeper on the pivot brackets; the code plate on its lever (M2 at the key, parts.py)
+    if {a, b} in ({'lever keeper', 'pivot bracket -148'}, {'lever keeper', 'pivot bracket +148'}):
+        return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
+                    note='прижимная планка рычагов на кронштейне оси, винт М3 (ред. 0.16b)')
+    if any(' drive bellcrank post ' in n for n in both) and 'U-frame base' in both:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
+                    note='стойки оси качалки на плите рамы U (ред. 0.16b)')
+    if any(' drive bellcrank post ' in n for n in both) and any(n.endswith(' drive bellcrank axle') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R16B,
+                    note='ось качалки в стойках с натягом (ред. 0.16b)')
+    if both == {'cam rod guide', 'cycle bearing block 171'}:
+        return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
+                    note='направляющая толкателей кулачков на подшипнике цикла (ред. 0.16b)')
+    if both in ({'cam rod guide cap', 'cam rod guide'}, {'lift push rod bush cap', 'lift output guide'}):
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
+                    note='крышка паза направляющей на винтах М2 (ред. 0.16b)')
+    if both == {'pm-u bracket', 'frame back'}:
+        return dict(type='rigid', fastener='screw M5 + T-nut', status='described', doc=R16B,
+                    note='кронштейн рычажка ±u на заднем профиле рамы (ред. 0.16b)')
+    if both == {'pm-u detent', 'pm-u bracket'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
+                    note='гребёнка рычажка ±u на кронштейне (ред. 0.16b)')
+    if both == {'lift output guide', 'U-frame base'}:
+        return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
+                    note='направляющая выходного ползуна на плите рамы U (ред. 0.16b)')
+    if both == {'lift bellcrank axle', 'lift bellcrank bracket'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R16B,
+                    note='ось угловой качалки подъёма в кронштейне с натягом (ред. 0.16b)')
     if any(n.startswith('selector comb keeper') for n in both) and 'selector comb' in both:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
                     note='замок отверстия гребёнки тяг выбора: лапка под гребёнкой, винт М2 снизу (ред. 0.16b)')

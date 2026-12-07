@@ -119,7 +119,8 @@ def table_variants():
     for g, d in V['governors'].items():
         for w, s in d.items():
             nf = ' '.join(nm for k, nm in CRIT_NAMES if s.get(k)) or '---'
-            L.append(f"{names[g]} & {wl[w]} & {f(s['w_max'])} & {f(s['blow'][0])}--{f(s['blow'][1])} & {f(s['D_margin_ms'][0])} & "
+            bl = s['blow'] or (None, None)          # rev. 0.16b: no blow in the run (the wheel too fast for the window)
+            L.append(f"{names[g]} & {wl[w]} & {f(s['w_max'])} & {f(bl[0])}--{f(bl[1])} & {f(s['D_margin_ms'][0])} & "
                      f"{f(s['tape_min_N'], 1)} & {f(s['follow_min_N'], 1)} & {f(s['E_stop_mJ'])} & {nf} \\\\")
         L.append('\\midrule')
     for w, s in K['summary'].items():

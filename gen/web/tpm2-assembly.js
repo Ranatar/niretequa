@@ -674,18 +674,20 @@
       same = con.filter((j) => placeOp[j] === me),
       after = con.filter((j) => placeOp[j] > me);
     let h = `<b>${escH(partName(i))}</b><span class="tn">${escH(KIND[P[i].k] || P[i].k)} · ${escH(nodeTitle[P[i].g] || P[i].g)}</span>`;
-    if (before.length) h += `<div><i>стоит на, сопрягается с поставленными раньше:</i> ${names(before, 8)}</div>`;
+    if (before.length) h += `<div><i>опирается на, сопрягается с поставленными раньше:</i> ${names(before, 8)}</div>`;
     if (same.length) h += `<div><i>ставится вместе с:</i> ${names(same, 8)}</div>`;
     if (after.length) h += `<div><i>к ней ставят потом:</i> ${names(after, 8)}</div>`;
-    if (gap.length) h += `<div class="tg"><i>рядом, зазор до 0,6 мм:</i> ${names(gap, 6)}</div>`;
-    if (!con.length && !gap.length) h += `<div class="tg">ни с чем не соприкасается</div>`;
+    const wrk = (A.wrk ? A.wrk[i] : []).filter((j) => meshes[j]).sort(byOrder);
+    if (gap.length) h += `<div><i>в зазоре до 0,6 мм (вал в отверстии, направляющая):</i> ${names(gap, 6)}</div>`;
+    if (wrk.length) h += `<div class="tg"><i>рабочее касание по точке или линии (кулачок, зубья, упор) — не опора:</i> ${names(wrk, 6)}</div>`;
+    if (!con.length && !gap.length && !wrk.length) h += `<div class="tg">ни с чем не соприкасается</div>`;
     h += `<div class="tg">Ctrl+щелчок — скрыть деталь</div>`;
     return h;
   }
   function setHover(i, ev) {
     if (i !== hov) {
       hov = i;
-      hovSet = new Set(i >= 0 ? A.con[i] : []);
+      hovSet = new Set(i >= 0 ? A.con[i].concat(A.gap[i]) : []);
       canvas.style.cursor = i >= 0 ? 'pointer' : '';
       if (i >= 0) tip.innerHTML = tipHtml(i);
       refresh();
