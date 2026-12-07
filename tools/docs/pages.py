@@ -2,7 +2,8 @@
 
 Usage: python3 -I tools/docs/pages.py SITE_DIR        (SITE_DIR -- a worktree of gh-pages; `make pages` makes one)
 
-  /                 the model's page (gen/web: index.html is tpm2-model.html, its script, style, data and font sets)
+  /                 the model's page (gen/web: index.html is tpm2-model.html, its script, style, data and font sets) and
+                    the page of the order of assembly (tpm2-assembly.html, its script and data; it uses the model's data)
   /doc/             the document (docs/tpm2-design-<ver>.html as index.html) with everything it uses copied beside it:
                     fig/ (the drawings, SVG), katex/, style.css, fonts/ (the ones style.css names), img/ (the renders and
                     pictures it shows from gen/, same subfolders), tpm2-design.pdf (the PDF under a name that does not
@@ -20,7 +21,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 
 SITE = os.path.abspath(sys.argv[1])
 DOC = os.path.join(SITE, 'doc')
-MODEL_FILES = ('tpm2-model.html', 'tpm2-model.js', 'tpm2-model.css', 'tpm2-model-data.js', 'model.json', 'model.bin')
+MODEL_FILES = ('tpm2-model.html', 'tpm2-model.js', 'tpm2-model.css', 'tpm2-model-data.js', 'model.json', 'model.bin',
+               'tpm2-assembly.html', 'tpm2-assembly.js', 'tpm2-assembly-data.js')     # rev. 0.16b: the order of assembly
 
 
 def copy(src, dst):

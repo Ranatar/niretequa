@@ -71,8 +71,8 @@ def groups():
                  ('rotate drive bail', 'rotate latch pin r8', 'планка → поднятый палец'), ('rotate drive bail', 'rotate latch pin r1', '—'),
                  ('lift drive bail', 'lift latch pin l2', '—'), ('rotate bit slider r8', 'rotate summing lever 3', 'ползун → рычаг суммы'),
                  ('rotate node slider 3', 'rotate amplifier', 'узел → усилитель'), ('lift output pin', 'lift bellcrank', 'выход → угловой рычаг'),
-                 ('lift bellcrank', 'lift push rod', 'угловой рычаг → толкатель вилки'), ('lift push rod', 'lift fork', 'толкатель → вилка'),
-                 ('lift fork', 'lift collar', 'вилка → кольцо'), ('lift collar', 'shuttle', 'кольцо → челнок')]))
+                 ('lift bellcrank', 'lift push rod', 'угловой рычаг → толкатель вилки'), ('lift push rod pin', 'lift fork', 'палец серьги толкателя → вилка'),
+                 ('lift fork', 'lift collar pin +1', 'вилка → палец кольца'), ('lift collar', 'shuttle', 'кольцо → челнок')]))
     out.append(('cycle', 'фиксаторы и лента', cyc(all_a),
                 [('cam rod detent', 'detent link', 'толкатель → тяга фиксаторов'), ('detent link', 'detent pawl', 'язык тяги → клин собачки'),
                  ('row detent link', 'row detent roller', 'тяга → ролик ряда'), ('row detent roller', 'row detent wedge', 'ролик → клин ряда'),
@@ -122,8 +122,8 @@ def groups():
     out.append(('height', 'покой', [('покой', PT.State())],
                 [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'),
                  ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса'),
-                 ('line space rack', 'line space guide', 'штифт рейки перевода строки на переднем конце паза направляющей'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'line space shield', 'хвост собачки под щитком'),
-                 ('return lever', 'line space rack', 'паз рычага на штифте рейки'), ('line space rack', 'line space pinion', 'рейка в зацеплении с шестерней')]))
+                 ('line space rack pin', 'line space guide', 'штифт рейки перевода строки на переднем конце паза направляющей'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'line space shield', 'хвост собачки под щитком'),
+                 ('return lever', 'line space rack pin', 'паз рычага на штифте рейки'), ('line space rack', 'line space pinion', 'рейка в зацеплении с шестерней')]))
     T = 5.053 * math.radians(6.0); car0 = P.CAR_X_START - 60 * T
     back = lambda d: car0 + 5.053 * math.radians(d)
     es = [('покой', PT.State(car=car0)), ('W = 6, U введён', PT.State(car=car0, frames={'W': 6.0}, u_in=True)),

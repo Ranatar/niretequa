@@ -1,0 +1,178 @@
+"""ТПМ-2, rev. 0.16b: the data of the assembly page (gen/web/tpm2-assembly-data.js) and the page itself.
+Usage: python3 -I webdata.py WEB_DIR PLAN_JSON VERIFY_JSON WEB_SRC_DIR
+
+The plan's steps are laid out flat as operations (one part moving in, or a whole subassembly moving in; the steps of a
+subassembly come before it, at its place of building, which is where it starts its way in). The page takes the
+parts' shapes from tpm2-model-data.js, the same file the model's page uses: every part as the model has it."""
+import sys, os, json, re
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import meshes  # noqa: E402
+
+web, plan_path, verify_path, src = sys.argv[1:5]
+gen = os.path.dirname(os.path.abspath(web))
+meta, PM = meshes.load(web)
+parts = meta['parts']
+names = [p['n'] for p in parts]
+N = len(parts)
+plan = json.load(open(plan_path, encoding='utf-8'))
+ver = json.load(open(verify_path, encoding='utf-8'))
+model = json.load(open(os.path.join(gen, 'model', 'model.json'), encoding='utf-8'))
+printable = json.load(open(os.path.join(gen, 'model', 'printable.json'), encoding='utf-8'))
+asm = json.load(open(os.path.join(gen, 'model', 'assembly.json'), encoding='utf-8'))
+
+num, bom, note = [None] * N, [None] * N, [''] * N
+idx = {n: i for i, n in enumerate(names)}
+for p in printable:
+    for n in p['names']:
+        if n in idx:
+            num[idx[n]] = p['num']
+for b in model['bom']:
+    for n in b['names']:
+        if n in idx:
+            bom[idx[n]] = b['id']; note[idx[n]] = b['note']
+
+TITLES = {a['group']: a['title'] for a in asm}
+TITLES.update({'reader': 'Чтение кода: головка, щупы, ползунки', 'ribbon': 'Лента', 'paper': 'Лист'})
+
+V = [v for v, f in PM]
+
+
+def approach(members, d):
+    """how far off the part starts (mm): its own size along the path and a margin"""
+    d = np.asarray(d, float)
+    pr = np.concatenate([V[j] @ d for j in members])
+    return float(np.clip(45.0 + 0.6 * (pr.max() - pr.min()), 60.0, 240.0))
+
+
+ops, subs = [], []
+
+
+def lay(steps, sub):
+    for st in steps:
+        if st['t'] == 'part':
+            i = st['i']
+            d = st.get('d') or [0, 0, 1]
+            op = dict(k='p', p=[i], d=[round(x, 5) for x in d], how=st.get('how') or 'path', node=st.get('node', parts[i]['g']),
+                      sub=sub, L=round(approach([i], d), 1))
+            for key in ('turn', 'loose', 'flex', 'base'):
+                if key in st:
+                    op[key] = st[key]
+            if 'stop' in st:
+                op['stop'] = st['stop']
+            if op['how'] == 'bend' or (op['how'] == 'flex' and 'd' not in st):
+                op['L'] = 35.0
+            ops.append(op)
+        else:
+            sid = len(subs)
+            d = st['d']
+            subs.append(dict(parent=sub, d=[round(x, 5) for x in d], L=round(approach(st['parts'], d) + 40, 1),
+                             parts=st['parts'], node=st.get('node', parts[st['parts'][0]]['g']), begin=len(ops)))
+            lay(st['steps'], sid)
+            subs[sid]['end'] = len(ops)
+            ops.append(dict(k='s', p=st['parts'], d=subs[sid]['d'], node=subs[sid]['node'], sub=sub, s=sid, L=subs[sid]['L'],
+                            how='sub'))
+            if st.get('loose'):
+                ops[-1]['loose'] = True
+
+
+lay(plan['steps'], -1)
+
+# the nodes in the order their first part goes in
+order = []
+for op in ops:
+    for j in op['p']:
+        g = parts[j]['g']
+        if g not in order and g != 'paper':
+            order.append(g)
+nodes = [dict(id=g, title=TITLES.get(g, g), n=sum(1 for j in range(N) if parts[j]['g'] == g)) for g in order]
+
+# where the model cannot be put together as it stands: groups of captive steps with what was found
+PROBLEMS = [
+    (('carriage release key', 'carriage release bracket'), 'Клавиша освобождения каретки',
+     'Плечо клавиши лежит под упором оболочки троса — планкой, отлитой заодно с кронштейном; ступица стоит между '
+     'щёчками на оси. Сверху клавишу не пускает эта планка, снизу — основание кронштейна, с боков — щёчки; повернуть '
+     'клавишу на оси в рабочее положение не даёт та же планка.',
+     'упор оболочки сделать отдельной деталью на винтах (ставится после клавиши) или прорезать в планке ход для плеча.'),
+    (('selector rod', 'selector comb'), 'Тяги выбора и их гребёнка',
+     'Тяга — гнутый пруток: внизу колено к своей планке, вверху палец под защёлкой, а над гребёнкой — буртик Ø4,8 '
+     '(упор покоя), в модели заодно с прутком. Колено и палец не дают продеть пруток в отверстие гребёнки снизу, '
+     'буртик — сверху.',
+     'буртик сделать отдельной втулкой на прутке (стопорный винт или пайка после установки) либо дать гребёнке открытые '
+     'прорези с накладкой.'),
+    (('memory sleeve',), 'Втулки повторителей R, B, C',
+     'Три трубки вложены одна в другую на оси секторов: R (Ø5, x 110…170) в B (Ø6, x 139…162), B в C (Ø7, x 144…157). '
+     'У R повторитель на x 112 и палец сброса на x 168,5 — по обе стороны B; у B повторитель на x 141 и сектор на '
+     'x 160,5 — по обе стороны C. Напечатанные целиком, трубки друг в друга не вдеваются.',
+     'сектор B и палец сброса R делать отдельными деталями, надеваемыми на трубку после сборки (штифт или клей), либо '
+     'делить трубки.'),
+    (('stem', 'comb'), 'Штоки клавиш со смещённым колпачком',
+     'Шток проходит сквозь отверстие гребёнки: под гребёнкой у него буртик (упор покоя), над ней — перемычка к '
+     'колпачку, стоящему в стороне от штока. И буртик, и перемычка шире отверстия, так что шток в гребёнку не '
+     'вставить ни сверху, ни снизу.',
+     'перемычку отнести к колпачку (колпачок со смещённым гнездом надевается на прямой шток) или сделать буртик '
+     'отдельной насадкой.'),
+    (('lift fork', 'lift collar', 'lift push rod', 'lift collar keeper'), 'Подъём челнока: вилка, муфта, толкатель, держатель',
+     'Пальцы муфты подъёма отлиты заодно с ней и сидят в закрытых пазах плеч вилки; серьга толкателя с пальцем — одна '
+     'деталь с толкателем и охватывает вилку; крючки держателя проходят в дуговые пазы диска челнока и заходят под '
+     'муфту. Каждая пара сцеплена так, что ни одну из деталей не вынуть прямым ходом.',
+     'пальцы муфты и палец серьги — отдельными штифтами, вставляемыми после установки; пазы вилки — открытыми с одного '
+     'конца (с упором) или держатель — разъёмным.'),
+    (('line space rack', 'line space guide'), 'Рейка перевода строки и её направляющая',
+     'Штифт рейки с буртиком отлит заодно с рейкой: тело рейки — под верхней пластиной направляющей, буртик — над ней, '
+     'а паз под штифт закрыт с обоих концов.',
+     'штифт с буртиком сделать отдельным (запрессовывается в рейку после установки направляющей) или открыть паз к '
+     'переднему краю.'),
+]
+problems = []
+captive = [k for k, op in enumerate(ops) if op['how'] == 'captive']
+used = set()
+for keys, title, why, fix in PROBLEMS:
+    ks = [k for k in captive if k not in used and any(x in names[ops[k]['p'][0]] for x in keys)
+          and all(any(x in names[j] for x in keys) for j in ops[k].get('stop', []))]
+    if ks:
+        used |= set(ks)
+        problems.append(dict(title=title, why=why, fix=fix, ops=ks))
+for k in captive:
+    if k not in used:
+        i = ops[k]['p'][0]
+        problems.append(dict(title=names[i], why='Деталь нельзя поставить ни прямым ходом, ни поворотом: мешают '
+                             + ', '.join(names[j] for j in ops[k].get('stop', [])) + '.', fix='', ops=[k]))
+
+data = dict(nodes=nodes, ops=ops, subs=subs, num=num, bom=bom, note=note, problems=problems,
+            verify=dict(ok=ver['ok'], bend=ver['bend'], captive=ver['captive'], bad=ver['bad']),
+            counts=dict(parts=sum(len(op['p']) for op in ops if op['k'] == 'p'),
+                        print=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'print'),
+                        buy=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'buy'),
+                        cut=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'cut'),
+                        inlay=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'inlay'),
+                        ref=sum(1 for op in ops if op['k'] == 'p' and parts[op['p'][0]]['k'] == 'ref'),
+                        subs=len(subs)))
+dump = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
+lines = ['// ТПМ-2: the order of assembly for tpm2-assembly.html. Made by tools/assembly (facts.py, plan.py, verify.py,',
+         '// webdata.py) from the model as the page shows it; do not edit. ops: one per line (k: p -- parts moving in,',
+         '// s -- a subassembly moving in; d -- the way it comes from, L -- from how far, mm).',
+         'window.TPM2_ASM = {']
+keys = list(data)
+for n, k in enumerate(keys):
+    sep = ',' if n < len(keys) - 1 else ''
+    if k == 'ops':
+        lines.append('"ops": [')
+        lines += [dump(o) + (',' if i < len(ops) - 1 else '') for i, o in enumerate(ops)]
+        lines.append(']' + sep)
+    else:
+        lines.append(f'{dump(k)}: {dump(data[k])}{sep}')
+lines += ['};', '']
+open(os.path.join(web, 'tpm2-assembly-data.js'), 'w', encoding='utf-8').write('\n'.join(lines).replace('</', '<\\/'))
+for a, b in (('assembly.html', 'tpm2-assembly.html'), ('assembly.js', 'tpm2-assembly.js')):
+    open(os.path.join(web, b), 'w', encoding='utf-8').write(open(os.path.join(src, a), encoding='utf-8').read())
+# numbers for the document (docs/src/gen/asm_num.tex)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import paths  # noqa: E402
+c = data['counts']
+nums = dict(asmparts=c['parts'], asmprint=c['print'], asmint=c['inlay'], asmbuy=c['buy'], asmcut=c['cut'], asmsubs=c['subs'],
+            asmops=len(ops), asmclear=ver['ok'], asmbend=ver['bend'], asmcaptive=ver['captive'])
+open(paths.tex('asm_num.tex'), 'w', encoding='utf-8').write(
+    '% the order of assembly (tools/assembly/webdata.py); do not edit\n' + ''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in nums.items()))
+print(f"webdata: {len(ops)} operations, {len(subs)} subassemblies, {len(problems)} problems")

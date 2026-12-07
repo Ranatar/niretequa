@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ТПМ-2: порядок сборки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tpm2-model.css" />
+    <style>
+      /* the assembly page: the model page's look (tpm2-model.css) and a few things of its own */
+      :root {
+        --move: #c77a12;
+        --flex: #2f8f6b;
+        --sub: #3c6a96;
+        --bad: #b8321f;
+      }
+      .caption {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        right: 16px;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .caption .nr {
+        font: 500 12px var(--font-mono);
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .caption .what {
+        font: 600 18px/1.2 var(--font-display);
+        text-wrap: balance;
+        max-width: 70ch;
+      }
+      .caption .how {
+        font-size: 13px;
+        color: var(--muted);
+        max-width: 80ch;
+      }
+      .caption .how.bad {
+        color: var(--bad);
+      }
+      .legend {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font: 11px var(--font-body);
+        color: var(--muted);
+        background: color-mix(in srgb, var(--panel) 85%, transparent);
+        padding: 6px 9px;
+        border-radius: 6px;
+        pointer-events: none;
+      }
+      .legend i {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 6px;
+        vertical-align: -1px;
+      }
+      .transport {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .transport button {
+        min-width: 38px;
+        font: 500 14px var(--font-mono);
+      }
+      #play {
+        min-width: 92px;
+        font-family: var(--font-body);
+      }
+      #seek {
+        width: 100%;
+        margin: 10px 0 2px;
+        accent-color: var(--accent);
+      }
+      .count {
+        font: 12.5px var(--font-mono);
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 9px 11px;
+        background: var(--bg);
+      }
+      .card .nm {
+        font: 600 15px/1.25 var(--font-display);
+      }
+      .card dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 10px;
+        margin: 6px 0 0;
+        font-size: 12.5px;
+      }
+      .card dt {
+        color: var(--muted);
+      }
+      .card dd {
+        margin: 0;
+      }
+      .card .flag {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+      }
+      .card .flag.bad {
+        color: var(--bad);
+      }
+      .steps {
+        max-height: 340px;
+        overflow-y: auto;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 12.5px;
+        background: var(--bg);
+      }
+      .steps ol {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 3.6em 1fr;
+        gap: 6px;
+        padding: 3px 8px;
+        cursor: pointer;
+        border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent);
+      }
+      .steps li:hover {
+        background: var(--accent-soft);
+      }
+      .steps li.cur {
+        background: var(--accent-soft);
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
+      .steps li.done {
+        color: var(--muted);
+      }
+      .steps li .n {
+        font: 11.5px var(--font-mono);
+        color: var(--muted);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .steps li.bad .t {
+        color: var(--bad);
+      }
+      .steps li.sub .t {
+        font-weight: 600;
+      }
+      .steps li.insub .t {
+        padding-left: 1.1em;
+      }
+      .steps li.stage {
+        cursor: default;
+        background: var(--panel);
+        font: 600 11.5px var(--font-display);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        grid-template-columns: 1fr;
+      }
+      .nodes {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 8px;
+        font-size: 12.5px;
+      }
+      .nodes button {
+        text-align: left;
+        padding: 4px 8px;
+      }
+      .nodes .c {
+        font: 11.5px var(--font-mono);
+        color: var(--muted);
+        align-self: center;
+        font-variant-numeric: tabular-nums;
+      }
+      .problem {
+        border-left: 3px solid var(--bad);
+        padding: 4px 0 4px 10px;
+        margin: 0 0 10px;
+        font-size: 12.5px;
+      }
+      .problem b {
+        font: 600 13.5px var(--font-display);
+      }
+      .problem p {
+        margin: 4px 0;
+      }
+      .problem .fix {
+        color: var(--muted);
+      }
+      .problem button {
+        font-size: 12px;
+        padding: 2px 7px;
+      }
+      .method p {
+        font-size: 12.5px;
+        margin: 0 0 6px;
+        max-width: 60ch;
+      }
+      .method .ver {
+        font: 12px var(--font-mono);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="view">
+        <canvas id="gl" aria-label="Трёхмерная анимация сборки машинки ТПМ-2 по деталям"></canvas>
+        <div class="loading" id="loading">Собираю модель…</div>
+        <div class="caption" aria-live="polite">
+          <div class="nr" id="c-nr"></div>
+          <div class="what" id="c-what"></div>
+          <div class="how" id="c-how"></div>
+        </div>
+        <div class="toggles">
+          <label title="Камера плавно наводится на ставящуюся деталь"><input type="checkbox" id="t-follow" checked /> следить за деталью</label>
+          <label title="Уже поставленные детали других узлов"
+            >прочие узлы
+            <select id="t-ctx" aria-label="Как показывать уже поставленные детали других узлов">
+              <option value="ghost">прозрачными</option>
+              <option value="show">как есть</option>
+              <option value="hide">скрыть</option>
+            </select></label
+          >
+          <label title="Камера медленно облетает машинку"><input type="checkbox" id="t-spin" /> облёт</label>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background: var(--move)"></i>ставится прямым ходом</span>
+          <span><i style="background: var(--sub)"></i>подузел целиком</span>
+          <span><i style="background: var(--flex)"></i>гибкая деталь, ставится с изгибом</span>
+          <span><i style="background: var(--bad)"></i>в модели так не поставить</span>
+        </div>
+      </div>
+      <aside>
+        <header>
+          <h1>ТПМ-2 — порядок сборки</h1>
+          <p class="lede" id="lede">
+            Сборка машинки деталь за деталью — печатные, покупные, из заготовок и вставки корпуса, — из той же
+            геометрии, что на странице модели. Порядок найден разборкой готовой машинки и проверен заново: каждая
+            деталь приходит в своё место по прямой (иногда после поворота на своей оси), не задевая уже поставленного.
+          </p>
+          <p class="doclinks">
+            <a href="tpm2-model.html" id="l-model">Модель машинки</a> ·
+            <a href="https://ranatar.github.io/niretequa/doc/">Проектный документ</a> ·
+            <a href="https://github.com/Ranatar/niretequa">исходники</a>
+          </p>
+        </header>
+        <section>
+          <h2>Что собирать</h2>
+          <div class="nodes" id="nodes"></div>
+          <p class="note" id="node-note"></p>
+        </section>
+        <section>
+          <h2>Проигрывание</h2>
+          <div class="transport">
+            <button id="b-first" title="В начало (Home)" aria-label="В начало">⏮</button>
+            <button id="b-prev" title="Шаг назад (←)" aria-label="Шаг назад">◀</button>
+            <button id="play" title="Пуск и пауза (пробел)">▶ Пуск</button>
+            <button id="b-next" title="Шаг вперёд (→)" aria-label="Шаг вперёд">▶|</button>
+            <button id="b-last" title="Собрать всё (End)" aria-label="В конец">⏭</button>
+            <label class="count">скорость
+              <select id="speed" aria-label="Скорость">
+                <option value="0.5">×0,5</option>
+                <option value="1" selected>×1</option>
+                <option value="2">×2</option>
+                <option value="4">×4</option>
+                <option value="10">×10</option>
+                <option value="30">×30</option>
+              </select></label
+            >
+          </div>
+          <input type="range" id="seek" min="0" max="1" value="0" step="1" aria-label="Шаг сборки" />
+          <div class="count" id="count"></div>
+        </section>
+        <section>
+          <h2>Сейчас</h2>
+          <div class="card" id="card"></div>
+        </section>
+        <section>
+          <h2>Шаги</h2>
+          <div class="steps" id="steps"><ol id="steplist"></ol></div>
+        </section>
+        <section>
+          <h2>Где модель не собирается</h2>
+          <div id="problems"></div>
+        </section>
+        <section class="method">
+          <h2>Как найден порядок</h2>
+          <p>
+            Детали вынимались из готовой машинки по одной: деталь выходит, когда её путь — по осям машинки, по своим
+            главным осям (штифт — вдоль себя, пластина — поперёк), литерный блок — по радиусу кольца — свободен от
+            оставшихся. Вынимание детали никогда не мешает вынуть другую, поэтому такой разбор всегда доходит до
+            конца, если конец есть. Касание не считается помехой: деталь может скользить по соседке (штифт в
+            отверстии), её останавливает только заход внутрь соседки на 0,05 мм и больше.
+          </p>
+          <p>
+            Где ни одна деталь не выходит сама, целиком выходит наименьший набор, свободный вдоль одной оси, —
+            подузел: его собирают отдельно и ставят в машинку сразу (так челнок ставят вместе со вставками
+            кольца шрифта, а муфту подъёма — с её держателем). Пружины, стопорные шайбы, стальные ленты, шаровые наконечники и наконечники тросов ставятся с
+            изгибом или вместе с тросом — после всех деталей, которых касаются. Пишущая лента — расходный материал,
+            её заправляют последней; лист бумаги в сборку не входит.
+          </p>
+          <p>
+            Порядок сборки выбирался вперёд по узлам (как на сборочных листах): сначала основание, затем узел за
+            узлом, внутри узла — сначала то, что опирается на уже собранное, крепёж и пружины — как только их можно
+            поставить. Каждый шаг проверялся тем, что оставшееся ещё можно поставить. Деталь, которая на шаге не
+            опирается на собранное (её опора ставится следом — например, вал сквозь кулачки), помечена:
+            её придерживают.
+          </p>
+          <p class="ver" id="ver"></p>
+        </section>
+      </aside>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="tpm2-model-data.js"></script>
+    <script src="tpm2-assembly-data.js"></script>
+    <script src="tpm2-assembly.js"></script>
+  </body>
+</html>

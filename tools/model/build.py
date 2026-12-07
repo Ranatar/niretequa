@@ -286,7 +286,7 @@ save(img, 'lock')
 # rev. 0.8b: stops of the print unit (a mark below the line, memory c = 4) and the O link
 st_m = PT.State(slide_u=12.0, frames={'O': 16.0, 'N': 16.0}, mem={'C': 4.0, 'B': 6.0})
 pm = PT.build(st_m)
-keep = ('stop', 'memory sleeve', 'memory pawls', 'sector axis', 'sector bracket', 'bail N', 'bail C', 'bail B', 'zero stop', 'slide return', 'U-frame base')
+keep = ('stop', 'memory sleeve', 'memory sector', 'memory trip hub', 'memory pawls', 'sector axis', 'sector bracket', 'bail N', 'bail C', 'bail B', 'zero stop', 'slide return', 'U-frame base')
 img, _ = render.render(objs([p for p in pm if p.name.startswith(keep)], clip=geo.box(125, 180, -345, -130, 30, 115)),
                        ((420, -560, 330), (150, -250, 75)), W=2000, H=1500)
 save(img, 'stops', crop=True)

@@ -49,7 +49,7 @@ save(img, 'read_cut')
 # slides under the followers (sectors hold 7 and 7) and the read cam with its rocker
 st2 = PT.State(frames={'B': 7.0, 'C': 7.0}, mem={'B': 7.0, 'C': 7.0}, cycle=145.0)
 ps2 = PT.build(st2)
-s1 = [p for p in ps2 if p.name.startswith(('read slide', 'memory sleeve', 'memory pawl', 'sector axis'))]
+s1 = [p for p in ps2 if p.name.startswith(('read slide', 'memory sleeve', 'memory sector', 'memory trip hub', 'memory pawl', 'sector axis'))]
 im1, _ = render.render(objs(s1, clip=geo.box(125, 175, -360, -280, -5, 100)), ((420, -560, 200), (150, -330, 40)), W=1400, H=1200)
 s2 = [p for p in ps2 if p.name.startswith(('cam read', 'read rocker', 'cycle shaft'))]
 im2, _ = render.render(objs(s2, clip=geo.box(40, 80, -60, 30, -5, 50)), ((300, -260, 160), (62, -12, 20)), W=1100, H=1200)

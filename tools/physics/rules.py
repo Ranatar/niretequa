@@ -28,6 +28,18 @@ def rule(pa, pb):
                     note='деталь на основании: винт М3 снизу во вставку (основание к профилю — М5 с Т-гайками)')
     if any('clip' in n and _bom(pp).startswith('eclip') for n, pp in ((a, pa), (b, pb))):
         return dict(type='rigid', fastener='E-clip', status='described', doc=R14, note='стопорное кольцо DIN 6799 в канавке')
+    # --- rev. 0.16b: parts made separate so that the machine can be put together (main.tex, «Порядок сборки»)
+    R16B = 'main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)'
+    if any(n.startswith('selector comb keeper') for n in both) and 'selector comb' in both:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
+                    note='замок отверстия гребёнки тяг выбора: лапка под гребёнкой, винт М2 снизу (ред. 0.16b)')
+    if both in ({'memory sleeve B', 'memory sector B'}, {'memory sleeve R', 'memory trip hub R'}):
+        return dict(type='rigid', fastener='key', status='described', doc=R16B,
+                    note='ступица на торце трубки: шпонка в пазу торца, вдоль оси держат соседняя ступица и накладка на щёке (ред. 0.16b)')
+    if both in ({'lift push rod', 'lift push rod pin'}, {'lift collar', 'lift collar pin -1'}, {'lift collar', 'lift collar pin +1'},
+                {'line space rack', 'line space rack pin'}):
+        return dict(type='rigid', fastener='press', status='described', doc=R16B,
+                    note='штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)')
     # --- the case (rev. 0.12)
     if ga == 'case' and gb == 'case':
         if any(n.startswith('case standoff') for n in both):

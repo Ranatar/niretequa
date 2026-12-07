@@ -1,0 +1,82 @@
+"""ТПМ-2, rev. 0.16b: an independent check of the assembly order (plan.json): every step is swept again, along the
+path the plan gives, through exactly the parts that are in place at that moment (not through the stored lists of
+facts.py). Usage: python3 -I verify.py WEB_DIR FACTS_JSON PLAN_JSON [OUT_JSON]
+
+A part (or a subassembly, all its parts together) must come in from far along its path without going EPS into any
+part already there; a turned part must also turn into place without that. A flexible part bent into place is not
+swept (it is not rigid), nor is a step the plan itself marks as not possible (captive); those are counted apart.
+Inside a subassembly the same is checked with only its own parts. Also: every part of the machine but the sheet
+comes in exactly once."""
+import sys, os, json, math
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import meshes, geom  # noqa: E402
+
+web, facts_path, plan_path = sys.argv[1:4]
+out = sys.argv[4] if len(sys.argv) > 4 else None
+F = json.load(open(facts_path, encoding='utf-8'))
+plan = json.load(open(plan_path, encoding='utf-8'))
+meta, PM = meshes.load(web)
+names = [p['n'] for p in meta['parts']]
+N = len(names)
+G = geom.Parts(PM)
+SW = geom.Sweeper(G, [v for v, f in PM], F['overlap'])
+res = dict(ok=0, bend=0, captive=0, base=0, bad=[])
+
+
+def check_part(st, present):
+    i = st['i']
+    how = st.get('how')
+    if how == 'base':
+        res['base'] += 1; return
+    if how == 'bend' or (how == 'flex' and 'd' not in st):
+        res['bend'] += 1; return
+    if how == 'captive':
+        res['captive'] += 1; return
+    pr = np.zeros(N, bool); pr[list(present)] = True
+    if 'turn' in st:
+        t = st['turn']
+        hit, pose = geom.turn(SW, i, t['c'], t['a'], math.radians(t['deg']), pr)
+        if hit is not None:
+            res['bad'].append(f"{names[i]}: поворот упирается в {names[hit]}"); return
+        h = SW.sweep(i, st['d'], pr, pose=pose)
+    else:
+        h = SW.sweep(i, st['d'], pr)
+    if h:
+        res['bad'].append(f"{names[i]}: путь {np.round(st['d'], 3).tolist()} упирается в {names[h[0][1]]} через {h[0][0]:.1f} мм")
+    else:
+        res['ok'] += 1
+
+
+def run(steps, present, seen):
+    for st in steps:
+        if st['t'] == 'part':
+            if st['i'] in seen:
+                res['bad'].append(f"{names[st['i']]}: дважды")
+            seen.add(st['i'])
+            check_part(st, present)
+            present.add(st['i'])
+        else:
+            C = set(st['parts'])
+            pr = np.zeros(N, bool); pr[list(present)] = True
+            for j in C:
+                h = SW.sweep(j, st['d'], pr)
+                if h:
+                    res['bad'].append(f"подузел с {names[j]}: путь упирается в {names[h[0][1]]}")
+            run(st['steps'], set(), seen)
+            present |= C
+
+
+seen = set()
+run(plan['steps'], set(), seen)
+missing = [names[i] for i in range(N) if i not in seen and i not in F['skip']]
+if missing:
+    res['bad'].append('не вошли: ' + ', '.join(missing))
+print(f"verify: {len(seen)} parts; swept clear {res['ok']}, bent in {res['bend']}, base {res['base']}, "
+      f"not possible as modelled {res['captive']}; failures {len(res['bad'])}")
+for b in res['bad']:
+    print('  ', b)
+if out:
+    json.dump(res, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+sys.exit(1 if res['bad'] else 0)

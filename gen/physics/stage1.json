@@ -15,11 +15,11 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 948
+  "parts": 961
  },
  "readings": {
   "design": {
-   "nbodies": 352,
+   "nbodies": 355,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -98,40 +98,7 @@
       0,
       -1
      ],
-     "unheld": [
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.035,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 101,
@@ -530,7 +497,7 @@
        "mass_g": 3.12
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -538,35 +505,35 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -574,14 +541,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -589,35 +556,35 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -631,25 +598,7 @@
       -0.08715574274765817,
       -0.9961946980917455
      ],
-     "unheld": [
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.032,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 101,
@@ -1300,13 +1249,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 250,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 251,
        "parts": [
         "detent pawl",
@@ -1330,7 +1272,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -1338,63 +1280,63 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 290,
+       "body": 292,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 292,
+       "body": 294,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 293,
+       "body": 295,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -1402,14 +1344,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -1417,42 +1359,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 321,
+       "body": 324,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -1461,7 +1403,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -1477,7 +1419,7 @@
      ],
      "unheld": [
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -1486,23 +1428,6 @@
         0.0,
         0.0,
         -0.022
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.038,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -2014,7 +1939,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -2022,35 +1947,35 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 294,
+       "body": 296,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -2058,14 +1983,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -2073,42 +1998,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 324,
+       "body": 327,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -2117,7 +2042,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -2133,7 +2058,7 @@
      ],
      "unheld": [
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -2142,23 +2067,6 @@
         0.0,
         0.0,
         -0.035
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.042,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -2549,49 +2457,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 211,
@@ -2689,7 +2559,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -2724,7 +2595,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -2732,42 +2603,42 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 264,
+       "body": 266,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 299,
+       "body": 301,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -2776,7 +2647,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 306,
+       "body": 308,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -2785,7 +2656,7 @@
        "mass_g": 2.85
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -2793,14 +2664,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -2808,42 +2679,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -2851,7 +2722,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -2860,7 +2731,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -2869,21 +2740,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 350,
+       "body": 353,
        "parts": [
         "H finger"
        ],
@@ -2897,25 +2768,7 @@
       0,
       -0.9961946980917455
      ],
-     "unheld": [
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.032,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 101,
@@ -3265,9 +3118,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 174,
@@ -3298,49 +3152,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 211,
@@ -3452,7 +3268,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -3487,7 +3304,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -3495,35 +3312,35 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -3532,7 +3349,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -3540,14 +3357,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -3555,42 +3372,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -3598,7 +3415,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -3607,7 +3424,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -3616,21 +3433,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "shift rocker"
        ],
@@ -3644,40 +3461,7 @@
       -0.25881904510252074,
       -0.9659258262890683
      ],
-     "unheld": [
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.026,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 101,
@@ -4328,13 +4112,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 250,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 251,
        "parts": [
         "detent pawl",
@@ -4358,7 +4135,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -4366,63 +4143,63 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 290,
+       "body": 292,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 292,
+       "body": 294,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 293,
+       "body": 295,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -4430,14 +4207,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -4445,42 +4222,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 321,
+       "body": 324,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -4489,7 +4266,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -4505,7 +4282,7 @@
      ],
      "unheld": [
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -4535,38 +4312,6 @@
          "read rocker axle"
         ]
        ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.042,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
       }
      ],
      "friction_only": [
@@ -5072,7 +4817,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -5080,35 +4825,35 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 294,
+       "body": 296,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -5116,14 +4861,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -5131,42 +4876,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 324,
+       "body": 327,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -5175,7 +4920,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -5191,7 +4936,7 @@
      ],
      "unheld": [
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -5219,38 +4964,6 @@
          ],
          0.05,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.054,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -5637,49 +5350,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 211,
@@ -5777,7 +5452,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -5812,7 +5488,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -5820,42 +5496,42 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 264,
+       "body": 266,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 299,
+       "body": 301,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -5864,7 +5540,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 306,
+       "body": 308,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -5873,7 +5549,7 @@
        "mass_g": 2.85
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -5881,14 +5557,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -5896,42 +5572,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -5939,7 +5615,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -5948,7 +5624,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -5957,21 +5633,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 350,
+       "body": 353,
        "parts": [
         "H finger"
        ],
@@ -5985,40 +5661,7 @@
       0,
       -0.9659258262890683
      ],
-     "unheld": [
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.036,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 101,
@@ -6368,9 +6011,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 174,
@@ -6401,49 +6045,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 211,
@@ -6555,7 +6161,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -6590,7 +6197,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -6598,42 +6205,42 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -6642,7 +6249,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -6650,14 +6257,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -6665,42 +6272,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -6708,7 +6315,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -6717,7 +6324,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -6726,21 +6333,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "shift rocker"
        ],
@@ -7405,13 +7012,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 250,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 251,
        "parts": [
         "detent pawl",
@@ -7435,7 +7035,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -7443,63 +7043,56 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 290,
+       "body": 292,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 292,
+       "body": 294,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 293,
+       "body": 295,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71
-      },
-      {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -7507,14 +7100,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -7522,42 +7115,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 321,
+       "body": 324,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -7566,7 +7159,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -7582,40 +7175,7 @@
      ],
      "unheld": [
       {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.035,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.35,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -1.0,
-          -0.0
-         ],
-         0.35,
-         "selector comb"
-        ]
-       ]
-      },
-      {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -7643,38 +7203,6 @@
          ],
          0.05,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.046,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -8062,6 +7590,14 @@
        "mass_g": 2.83
       },
       {
+       "body": 208,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 209,
        "parts": [
         "selector bar r4",
@@ -8174,7 +7710,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -8182,35 +7718,35 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 294,
+       "body": 296,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -8218,14 +7754,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -8233,42 +7769,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 324,
+       "body": 327,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -8277,7 +7813,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
@@ -8293,40 +7829,7 @@
      ],
      "unheld": [
       {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.047,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.35,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -1.0,
-          -0.0
-         ],
-         0.35,
-         "selector comb"
-        ]
-       ]
-      },
-      {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -8354,38 +7857,6 @@
          ],
          0.65,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.07,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -8772,41 +8243,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 211,
@@ -8911,7 +8352,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -8946,7 +8388,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -8954,42 +8396,42 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 264,
+       "body": 266,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 299,
+       "body": 301,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -8998,7 +8440,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 306,
+       "body": 308,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -9007,7 +8449,7 @@
        "mass_g": 2.85
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -9015,14 +8457,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -9030,42 +8472,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -9073,7 +8515,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -9082,7 +8524,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -9091,21 +8533,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 350,
+       "body": 353,
        "parts": [
         "H finger"
        ],
@@ -9121,40 +8563,7 @@
      ],
      "unheld": [
       {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.046,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.35,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -1.0,
-          -0.0
-         ],
-         0.35,
-         "selector comb"
-        ]
-       ]
-      },
-      {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -9224,38 +8633,6 @@
          "read rocker axle"
         ]
        ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.044,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
       }
      ],
      "friction_only": [
@@ -9607,9 +8984,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 171,
@@ -9649,41 +9027,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 211,
@@ -9802,7 +9150,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -9837,7 +9186,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -9845,35 +9194,35 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 295,
+       "body": 297,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 296,
+       "body": 298,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -9882,7 +9231,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -9890,14 +9239,14 @@
        "mass_g": 7.97
       },
       {
-       "body": 309,
+       "body": 312,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -9905,42 +9254,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 314,
+       "body": 317,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -9948,7 +9297,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -9957,7 +9306,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -9966,21 +9315,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 344,
+       "body": 347,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "shift rocker"
        ],
@@ -9996,25 +9345,7 @@
      ],
      "unheld": [
       {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.189,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -10026,23 +9357,6 @@
        ],
        "slack_M": [
         -0.389,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.005,
-        -0.074,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
         0.0,
         0.0
        ]
@@ -10088,41 +9402,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 215,
@@ -10219,7 +9503,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -10254,7 +9539,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -10262,28 +9547,28 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 264,
+       "body": 266,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 299,
+       "body": 301,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -10292,7 +9577,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 306,
+       "body": 308,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -10301,21 +9586,21 @@
        "mass_g": 2.85
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -10323,7 +9608,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -10332,7 +9617,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -10341,14 +9626,14 @@
        "mass_g": 13.72
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 350,
+       "body": 353,
        "parts": [
         "H finger"
        ],
@@ -10364,25 +9649,7 @@
      ],
      "unheld": [
       {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.187,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -10396,23 +9663,6 @@
         -0.604,
         0.0,
         -0.121
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        -0.004,
-        -0.042,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -10438,9 +9688,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 171,
@@ -10480,41 +9731,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 205,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 206,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 207,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 215,
@@ -10625,7 +9846,8 @@
       {
        "body": 250,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -10660,7 +9882,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -10668,21 +9890,21 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 304,
+       "body": 306,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -10691,21 +9913,21 @@
        "mass_g": 6.98
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 326,
+       "body": 329,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 327,
+       "body": 330,
        "parts": [
         "ribbon link",
         "ribbon vibrator"
@@ -10713,7 +9935,7 @@
        "mass_g": 13.46
       },
       {
-       "body": 329,
+       "body": 332,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -10722,7 +9944,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 330,
+       "body": 333,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -10731,14 +9953,14 @@
        "mass_g": 13.72
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "shift rocker"
        ],
@@ -10752,26 +9974,7 @@
       -1,
       0
      ],
-     "unheld": [
-      {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.033,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 101,
@@ -11306,6 +10509,14 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 209,
        "parts": [
         "selector bar r4",
@@ -11392,13 +10603,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 250,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 253,
        "parts": [
         "hammer trip link",
@@ -11407,7 +10611,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -11415,42 +10619,42 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 290,
+       "body": 292,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 291,
+       "body": 293,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 292,
+       "body": 294,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 293,
+       "body": 295,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -11458,21 +10662,21 @@
        "mass_g": 0.31
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 321,
+       "body": 324,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -11490,25 +10694,7 @@
      ],
      "unheld": [
       {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.166,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -11522,23 +10708,6 @@
         -0.712,
         0.0,
         -0.045
-       ]
-      },
-      {
-       "body": 307,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.031,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -11816,6 +10985,14 @@
        "mass_g": 6.14
       },
       {
+       "body": 208,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 209,
        "parts": [
         "selector bar r4",
@@ -11920,7 +11097,7 @@
        "mass_g": 9.49
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -11928,21 +11105,21 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 294,
+       "body": 296,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -11950,21 +11127,21 @@
        "mass_g": 0.31
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 324,
+       "body": 327,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 331,
+       "body": 334,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -11981,39 +11158,6 @@
       1
      ],
      "unheld": [
-      {
-       "body": 208,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.055,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.35,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -1.0,
-          -0.0
-         ],
-         0.35,
-         "selector comb"
-        ]
-       ]
-      },
       {
        "body": 217,
        "parts": [
@@ -12239,7 +11383,7 @@
        ]
       },
       {
-       "body": 298,
+       "body": 300,
        "parts": [
         "read rocker"
        ],
@@ -12676,6 +11820,14 @@
        "mass_g": 2.83
       },
       {
+       "body": 208,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 209,
        "parts": [
         "selector bar r4",
@@ -12699,7 +11851,7 @@
        "mass_g": 3.12
       },
       {
-       "body": 258,
+       "body": 260,
        "parts": [
         "row detent wedge",
         "row detent roller"
@@ -12707,21 +11859,21 @@
        "mass_g": 1.62
       },
       {
-       "body": 261,
+       "body": 263,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 294,
+       "body": 296,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 301,
+       "body": 303,
        "parts": [
         "read lock axle",
         "read lock axle clip"
@@ -12729,14 +11881,14 @@
        "mass_g": 0.28
       },
       {
-       "body": 307,
+       "body": 310,
        "parts": [
-        "line space rack"
+        "line space rack pin"
        ],
-       "mass_g": 1.71
+       "mass_g": 0.58
       },
       {
-       "body": 308,
+       "body": 311,
        "parts": [
         "return lever",
         "return lever grip"
@@ -12744,7 +11896,7 @@
        "mass_g": 7.97
       },
       {
-       "body": 311,
+       "body": 314,
        "parts": [
         "escapement dog",
         "dog release wire end"
@@ -12752,42 +11904,42 @@
        "mass_g": 0.31
       },
       {
-       "body": 312,
+       "body": 315,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 313,
+       "body": 316,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 315,
+       "body": 318,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 316,
+       "body": 319,
        "parts": [
         "back pawl"
        ],
        "mass_g": 0.16
       },
       {
-       "body": 317,
+       "body": 320,
        "parts": [
         "memory lever M"
        ],
        "mass_g": 0.75
       },
       {
-       "body": 318,
+       "body": 321,
        "parts": [
         "memory coupling wedge"
        ],
@@ -12798,7 +11950,7 @@
    }
   },
   "declared": {
-   "nbodies": 394,
+   "nbodies": 397,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -12983,39 +12135,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.035,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -13451,49 +12571,49 @@
        "mass_g": 3.12
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -13501,56 +12621,56 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -13600,24 +12720,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.032,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -14297,13 +13400,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 254,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 255,
        "parts": [
         "detent pawl",
@@ -14326,119 +13422,119 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 322,
+       "body": 324,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 324,
+       "body": 326,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 325,
+       "body": 327,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -14446,63 +13542,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 360,
+       "body": 363,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -14511,7 +13607,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -14561,7 +13657,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -14578,24 +13674,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.038,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -15125,91 +14204,91 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 326,
+       "body": 328,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -15217,63 +14296,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 363,
+       "body": 366,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -15282,7 +14361,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -15332,7 +14411,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -15349,24 +14428,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.042,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -15765,49 +14827,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 212,
@@ -15925,7 +14949,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -15959,91 +14984,91 @@
        "mass_g": 0.06
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 272,
+       "body": 274,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 337,
+       "body": 339,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -16052,7 +15077,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 344,
+       "body": 346,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -16061,7 +15086,7 @@
        "mass_g": 2.85
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -16069,63 +15094,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -16134,7 +15159,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -16143,28 +15168,28 @@
        "mass_g": 13.72
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 392,
+       "body": 395,
        "parts": [
         "H finger"
        ],
@@ -16214,24 +15239,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.032,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -16597,9 +15605,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 175,
@@ -16630,49 +15639,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 212,
@@ -16790,7 +15761,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -16832,84 +15804,84 @@
        "mass_g": 0.31
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
        "mass_g": 0.46
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -16918,7 +15890,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -16926,70 +15898,70 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 366,
+       "body": 369,
        "parts": [
         "ribbon link"
        ],
        "mass_g": 8.3
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -16998,7 +15970,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -17007,7 +15979,7 @@
        "mass_g": 13.72
       },
       {
-       "body": 373,
+       "body": 376,
        "parts": [
         "governor sliding collar",
         "governor fixed collar",
@@ -17017,28 +15989,28 @@
        "mass_g": 3.26
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 393,
+       "body": 396,
        "parts": [
         "shift rocker"
        ],
@@ -17088,7 +16060,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -17105,7 +16077,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -17122,7 +16094,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -17139,7 +16111,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -17156,7 +16128,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -17173,24 +16145,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.026,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -17870,13 +16825,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 254,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 255,
        "parts": [
         "detent pawl",
@@ -17899,84 +16847,84 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 322,
+       "body": 324,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 324,
+       "body": 326,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 325,
+       "body": 327,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -17984,63 +16932,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 360,
+       "body": 363,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -18049,7 +16997,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -18099,7 +17047,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -18116,7 +17064,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -18133,7 +17081,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -18150,7 +17098,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -18167,7 +17115,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -18184,7 +17132,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -18201,24 +17149,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.042,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -18748,56 +17679,56 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 326,
+       "body": 328,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -18805,63 +17736,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 363,
+       "body": 366,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -18870,7 +17801,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -18920,7 +17851,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -18937,7 +17868,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -18954,7 +17885,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -18971,7 +17902,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -18988,7 +17919,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -19005,7 +17936,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -19022,24 +17953,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.054,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -19438,49 +18352,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 212,
@@ -19598,7 +18474,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -19632,56 +18509,56 @@
        "mass_g": 0.06
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 272,
+       "body": 274,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 337,
+       "body": 339,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -19690,7 +18567,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 344,
+       "body": 346,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -19699,7 +18576,7 @@
        "mass_g": 2.85
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -19707,63 +18584,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -19772,7 +18649,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -19781,28 +18658,28 @@
        "mass_g": 13.72
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 392,
+       "body": 395,
        "parts": [
         "H finger"
        ],
@@ -19852,7 +18729,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -19869,7 +18746,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -19886,7 +18763,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -19903,7 +18780,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -19920,7 +18797,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -19937,24 +18814,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.036,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -20320,9 +19180,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 175,
@@ -20353,49 +19214,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 212,
@@ -20513,7 +19336,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -20555,56 +19379,56 @@
        "mass_g": 0.31
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -20613,7 +19437,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -20621,70 +19445,70 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 366,
+       "body": 369,
        "parts": [
         "ribbon link"
        ],
        "mass_g": 8.3
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -20693,7 +19517,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -20702,7 +19526,7 @@
        "mass_g": 13.72
       },
       {
-       "body": 373,
+       "body": 376,
        "parts": [
         "governor sliding collar",
         "governor fixed collar",
@@ -20712,28 +19536,28 @@
        "mass_g": 3.26
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 393,
+       "body": 396,
        "parts": [
         "shift rocker"
        ],
@@ -20783,7 +19607,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -20800,7 +19624,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -20817,7 +19641,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -20834,7 +19658,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -20851,7 +19675,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -20868,7 +19692,7 @@
        ]
       },
       {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -21548,13 +20372,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 254,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 255,
        "parts": [
         "detent pawl",
@@ -21577,84 +20394,77 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 322,
+       "body": 324,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 324,
+       "body": 326,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 325,
+       "body": 327,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71
-      },
-      {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -21662,63 +20472,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 360,
+       "body": 363,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -21727,7 +20537,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -21760,24 +20570,6 @@
        ]
       },
       {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.035,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
        "body": 257,
        "parts": [
         "hammer trip link"
@@ -21795,7 +20587,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -21812,7 +20604,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -21829,7 +20621,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -21846,7 +20638,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -21863,7 +20655,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -21880,7 +20672,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -21897,24 +20689,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.046,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -22314,6 +21089,14 @@
        "mass_g": 2.83
       },
       {
+       "body": 209,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 210,
        "parts": [
         "selector bar r4",
@@ -22436,56 +21219,56 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 326,
+       "body": 328,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -22493,63 +21276,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 363,
+       "body": 366,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -22558,7 +21341,7 @@
        "mass_g": 17.64
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
@@ -22591,24 +21374,6 @@
        ]
       },
       {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.047,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
        "body": 257,
        "parts": [
         "hammer trip link"
@@ -22626,7 +21391,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -22643,7 +21408,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -22660,7 +21425,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -22677,7 +21442,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -22694,7 +21459,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -22711,7 +21476,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -22728,24 +21493,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.07,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -23144,41 +21892,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 212,
@@ -23303,7 +22021,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -23337,56 +22056,56 @@
        "mass_g": 0.06
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 272,
+       "body": 274,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 337,
+       "body": 339,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -23395,7 +22114,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 344,
+       "body": 346,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -23404,7 +22123,7 @@
        "mass_g": 2.85
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -23412,63 +22131,63 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -23477,7 +22196,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -23486,28 +22205,28 @@
        "mass_g": 13.72
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 392,
+       "body": 395,
        "parts": [
         "H finger"
        ],
@@ -23540,24 +22259,6 @@
        ]
       },
       {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.046,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
        "body": 257,
        "parts": [
         "hammer trip link"
@@ -23575,7 +22276,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -23592,7 +22293,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -23609,7 +22310,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -23626,7 +22327,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -23643,7 +22344,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -23660,7 +22361,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -23677,24 +22378,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.044,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -24060,9 +22744,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 175,
@@ -24093,41 +22778,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 212,
@@ -24252,7 +22907,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -24294,49 +22950,49 @@
        "mass_g": 0.31
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 287,
+       "body": 289,
        "parts": [
         "pulley and detent wheel"
        ],
        "mass_g": 23.05
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 328,
+       "body": 330,
        "parts": [
         "read slide B"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 329,
+       "body": 331,
        "parts": [
         "read slide C"
        ],
        "mass_g": 1.57
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -24345,7 +23001,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -24353,70 +23009,70 @@
        "mass_g": 7.97
       },
       {
-       "body": 347,
+       "body": 350,
        "parts": [
         "escapement wheel and pinion"
        ],
        "mass_g": 16.77
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 353,
+       "body": 356,
        "parts": [
         "back lever B"
        ],
        "mass_g": 1.53
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 366,
+       "body": 369,
        "parts": [
         "ribbon link"
        ],
        "mass_g": 8.3
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -24425,7 +23081,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -24434,7 +23090,7 @@
        "mass_g": 13.72
       },
       {
-       "body": 373,
+       "body": 376,
        "parts": [
         "governor sliding collar",
         "governor fixed collar",
@@ -24444,28 +23100,28 @@
        "mass_g": 3.26
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 386,
+       "body": 389,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 393,
+       "body": 396,
        "parts": [
         "shift rocker"
        ],
@@ -24498,24 +23154,6 @@
        ]
       },
       {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.189,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
        "body": 257,
        "parts": [
         "hammer trip link"
@@ -24533,7 +23171,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -24550,7 +23188,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -24567,7 +23205,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -24584,7 +23222,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -24601,7 +23239,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -24618,7 +23256,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -24635,24 +23273,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.005,
-        -0.074,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -24700,41 +23321,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 215,
@@ -24845,7 +23436,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -24879,35 +23471,35 @@
        "mass_g": 0.06
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 272,
+       "body": 274,
        "parts": [
         "hammer lock pin"
        ],
        "mass_g": 1.34
       },
       {
-       "body": 337,
+       "body": 339,
        "parts": [
         "read lock pin"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -24916,7 +23508,7 @@
        "mass_g": 6.98
       },
       {
-       "body": 344,
+       "body": 346,
        "parts": [
         "line space pinion",
         "line space pawl",
@@ -24925,28 +23517,28 @@
        "mass_g": 2.85
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -24955,7 +23547,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -24964,21 +23556,21 @@
        "mass_g": 13.72
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 392,
+       "body": 395,
        "parts": [
         "H finger"
        ],
@@ -24993,24 +23585,6 @@
       0
      ],
      "unheld": [
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.187,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
       {
        "body": 257,
        "parts": [
@@ -25029,7 +23603,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -25046,7 +23620,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -25063,7 +23637,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -25080,7 +23654,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -25097,7 +23671,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -25114,7 +23688,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -25131,24 +23705,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        -0.004,
-        -0.042,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -25187,9 +23744,10 @@
       {
        "body": 166,
        "parts": [
-        "memory sleeve R"
+        "memory sleeve R",
+        "memory trip hub R"
        ],
-       "mass_g": 1.22
+       "mass_g": 1.32
       },
       {
        "body": 175,
@@ -25220,41 +23778,11 @@
        "mass_g": 2.83
       },
       {
-       "body": 206,
-       "parts": [
-        "selector rod l4"
-       ],
-       "mass_g": 6.02
-      },
-      {
        "body": 207,
        "parts": [
         "selector bar r1"
        ],
        "mass_g": 2.64
-      },
-      {
-       "body": 208,
-       "parts": [
-        "selector rod r1"
-       ],
-       "mass_g": 5.31
-      },
-      {
-       "body": 210,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
-      },
-      {
-       "body": 211,
-       "parts": [
-        "selector bar r8",
-        "selector rod r8"
-       ],
-       "mass_g": 8.43
       },
       {
        "body": 218,
@@ -25365,7 +23893,8 @@
       {
        "body": 254,
        "parts": [
-        "lift push rod"
+        "lift push rod",
+        "lift push rod pin"
        ],
        "mass_g": 5.15
       },
@@ -25407,21 +23936,21 @@
        "mass_g": 0.31
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 342,
+       "body": 344,
        "parts": [
         "pinch roller -1",
         "pinch roller +1",
@@ -25430,35 +23959,35 @@
        "mass_g": 6.98
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 365,
+       "body": 368,
        "parts": [
         "carriage release key"
        ],
-       "mass_g": 1.91
+       "mass_g": 1.83
       },
       {
-       "body": 366,
+       "body": 369,
        "parts": [
         "ribbon link"
        ],
        "mass_g": 8.3
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
        "mass_g": 5.16
       },
       {
-       "body": 369,
+       "body": 372,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -25467,7 +23996,7 @@
        "mass_g": 53.01
       },
       {
-       "body": 370,
+       "body": 373,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -25476,7 +24005,7 @@
        "mass_g": 13.72
       },
       {
-       "body": 373,
+       "body": 376,
        "parts": [
         "governor sliding collar",
         "governor fixed collar",
@@ -25486,21 +24015,21 @@
        "mass_g": 3.26
       },
       {
-       "body": 374,
+       "body": 377,
        "parts": [
         "governor flywheel"
        ],
        "mass_g": 18.73
       },
       {
-       "body": 389,
+       "body": 392,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 393,
+       "body": 396,
        "parts": [
         "shift rocker"
        ],
@@ -25533,24 +24062,6 @@
        ]
       },
       {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.033,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
        "body": 257,
        "parts": [
         "hammer trip link"
@@ -25568,7 +24079,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -25585,7 +24096,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -25602,7 +24113,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -25619,7 +24130,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -25636,7 +24147,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -26187,6 +24698,14 @@
        "mass_g": 0.26
       },
       {
+       "body": 209,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 210,
        "parts": [
         "selector bar r4",
@@ -26280,13 +24799,6 @@
        "mass_g": 1.19
       },
       {
-       "body": 254,
-       "parts": [
-        "lift push rod"
-       ],
-       "mass_g": 5.15
-      },
-      {
        "body": 258,
        "parts": [
         "hammer cocking rod"
@@ -26294,70 +24806,70 @@
        "mass_g": 3.17
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 322,
+       "body": 324,
        "parts": [
         "feeler W"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 323,
+       "body": 325,
        "parts": [
         "feeler B"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 324,
+       "body": 326,
        "parts": [
         "feeler C"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 325,
+       "body": 327,
        "parts": [
         "feeler H"
        ],
        "mass_g": 0.51
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 360,
+       "body": 363,
        "parts": [
         "bksp rocker"
        ],
        "mass_g": 0.41
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -26374,24 +24886,6 @@
       0
      ],
      "unheld": [
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.166,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
       {
        "body": 257,
        "parts": [
@@ -26410,7 +24904,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -26427,7 +24921,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -26444,7 +24938,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -26461,7 +24955,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -26478,7 +24972,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -26495,7 +24989,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -26512,24 +25006,7 @@
        ]
       },
       {
-       "body": 345,
-       "parts": [
-        "line space rack"
-       ],
-       "mass_g": 1.71,
-       "slack_F": [
-        0.0,
-        -0.031,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -26820,6 +25297,14 @@
        "mass_g": 6.14
       },
       {
+       "body": 209,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 210,
        "parts": [
         "selector bar r4",
@@ -26928,49 +25413,49 @@
        "mass_g": 3.17
       },
       {
-       "body": 266,
+       "body": 268,
        "parts": [
         "row detent roller"
        ],
        "mass_g": 0.34
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 274,
+       "body": 276,
        "parts": [
         "hammer lock axle"
        ],
        "mass_g": 0.21
       },
       {
-       "body": 326,
+       "body": 328,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 363,
+       "body": 366,
        "parts": [
         "bksp rocker axle"
        ],
        "mass_g": 0.6
       },
       {
-       "body": 371,
+       "body": 374,
        "parts": [
         "bevel pinion 12",
         "lay shaft",
@@ -26987,24 +25472,6 @@
       1
      ],
      "unheld": [
-      {
-       "body": 209,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55,
-       "slack_F": [
-        0.0,
-        0.055,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
       {
        "body": 221,
        "parts": [
@@ -27142,7 +25609,7 @@
        ]
       },
       {
-       "body": 330,
+       "body": 332,
        "parts": [
         "read cable end R"
        ],
@@ -27159,7 +25626,7 @@
        ]
       },
       {
-       "body": 331,
+       "body": 333,
        "parts": [
         "read cable end W"
        ],
@@ -27176,7 +25643,7 @@
        ]
       },
       {
-       "body": 332,
+       "body": 334,
        "parts": [
         "read cable end B"
        ],
@@ -27193,7 +25660,7 @@
        ]
       },
       {
-       "body": 333,
+       "body": 335,
        "parts": [
         "read cable end C"
        ],
@@ -27210,7 +25677,7 @@
        ]
       },
       {
-       "body": 334,
+       "body": 336,
        "parts": [
         "read cable end H"
        ],
@@ -27227,7 +25694,7 @@
        ]
       },
       {
-       "body": 336,
+       "body": 338,
        "parts": [
         "read rocker"
        ],
@@ -27244,7 +25711,7 @@
        ]
       },
       {
-       "body": 350,
+       "body": 353,
        "parts": [
         "dog release wire end"
        ],
@@ -27617,6 +26084,14 @@
        "mass_g": 2.83
       },
       {
+       "body": 209,
+       "parts": [
+        "selector bar r2",
+        "selector rod r2"
+       ],
+       "mass_g": 9.55
+      },
+      {
        "body": 210,
        "parts": [
         "selector bar r4",
@@ -27640,42 +26115,42 @@
        "mass_g": 3.12
       },
       {
-       "body": 269,
+       "body": 271,
        "parts": [
         "hammer"
        ],
        "mass_g": 4.55
       },
       {
-       "body": 288,
+       "body": 290,
        "parts": [
         "shaft"
        ],
        "mass_g": 62.51
       },
       {
-       "body": 289,
+       "body": 291,
        "parts": [
         "guide rod"
        ],
        "mass_g": 25.57
       },
       {
-       "body": 326,
+       "body": 328,
        "parts": [
         "reading retract bar"
        ],
        "mass_g": 0.12
       },
       {
-       "body": 327,
+       "body": 329,
        "parts": [
         "reading arm nut"
        ],
        "mass_g": 1.59
       },
       {
-       "body": 339,
+       "body": 341,
        "parts": [
         "read lock axle",
         "read lock axle clip"
@@ -27683,14 +26158,14 @@
        "mass_g": 0.28
       },
       {
-       "body": 345,
+       "body": 348,
        "parts": [
-        "line space rack"
+        "line space rack pin"
        ],
-       "mass_g": 1.71
+       "mass_g": 0.58
       },
       {
-       "body": 346,
+       "body": 349,
        "parts": [
         "return lever",
         "return lever grip"
@@ -27698,56 +26173,56 @@
        "mass_g": 7.97
       },
       {
-       "body": 349,
+       "body": 352,
        "parts": [
         "escapement dog"
        ],
        "mass_g": 0.26
       },
       {
-       "body": 351,
+       "body": 354,
        "parts": [
         "escapement stop"
        ],
        "mass_g": 1.12
       },
       {
-       "body": 352,
+       "body": 355,
        "parts": [
         "escapement stop finger"
        ],
        "mass_g": 0.09
       },
       {
-       "body": 354,
+       "body": 357,
        "parts": [
         "backspace arm K"
        ],
        "mass_g": 1.27
       },
       {
-       "body": 355,
+       "body": 358,
        "parts": [
         "back pawl"
        ],
        "mass_g": 0.16
       },
       {
-       "body": 356,
+       "body": 359,
        "parts": [
         "memory lever M"
        ],
        "mass_g": 0.75
       },
       {
-       "body": 357,
+       "body": 360,
        "parts": [
         "memory coupling wedge"
        ],
        "mass_g": 0.07
       },
       {
-       "body": 367,
+       "body": 370,
        "parts": [
         "ribbon vibrator"
        ],
@@ -27758,7 +26233,7 @@
    }
   },
   "model": {
-   "nbodies": 661,
+   "nbodies": 673,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -27830,7 +26305,7 @@
     "return lever spring"
    ],
    "not_connected": [],
-   "unheld_work": 9
+   "unheld_work": 8
   }
  },
  "mobility": [
@@ -30308,33 +28783,25 @@
   {
    "body": 166,
    "parts": [
-    "memory sleeve R"
+    "memory sleeve R",
+    "memory trip hub R"
    ],
-   "nparts": 1,
+   "nparts": 2,
    "mov": [
     "followR"
    ],
-   "dof": 1,
-   "twists": [
-    {
-     "kind": "сдвиг",
-     "d": [
-      1.0,
-      -0.0,
-      0.0
-     ],
-     "harmless": false
-    }
-   ],
+   "dof": 0,
+   "twists": [],
    "fixed": false,
    "extra": 0
   },
   {
    "body": 167,
    "parts": [
-    "memory sleeve B"
+    "memory sleeve B",
+    "memory sector B"
    ],
-   "nparts": 1,
+   "nparts": 2,
    "mov": [
     "followB"
    ],
@@ -30932,18 +29399,8 @@
    "mov": [
     "bitl4"
    ],
-   "dof": 1,
-   "twists": [
-    {
-     "kind": "сдвиг",
-     "d": [
-      1.0,
-      -0.0,
-      0.0
-     ],
-     "harmless": false
-    }
-   ],
+   "dof": 0,
+   "twists": [],
    "fixed": false,
    "extra": 0
   },
@@ -30980,18 +29437,8 @@
    "mov": [
     "bitr1"
    ],
-   "dof": 1,
-   "twists": [
-    {
-     "kind": "сдвиг",
-     "d": [
-      -1.0,
-      0.0,
-      -0.0
-     ],
-     "harmless": false
-    }
-   ],
+   "dof": 0,
+   "twists": [],
    "fixed": false,
    "extra": 0
   },
@@ -31005,37 +29452,13 @@
    "mov": [
     "bitr2"
    ],
-   "dof": 3,
+   "dof": 1,
    "twists": [
     {
-     "kind": "поворот",
-     "d": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "p_mm": [
-      63.9,
-      11.7,
-      83.1
-     ],
-     "pitch_mm": 0.0,
-     "harmless": false
-    },
-    {
      "kind": "сдвиг",
      "d": [
       0.0,
-      1.0,
-      0.0
-     ],
-     "harmless": false
-    },
-    {
-     "kind": "сдвиг",
-     "d": [
-      1.0,
-      0.0,
+      -1.0,
       0.0
      ],
      "harmless": false
@@ -31054,37 +29477,13 @@
    "mov": [
     "bitr4"
    ],
-   "dof": 3,
+   "dof": 1,
    "twists": [
     {
-     "kind": "поворот",
-     "d": [
-      -0.0,
-      -0.0,
-      -1.0
-     ],
-     "p_mm": [
-      53.2,
-      14.4,
-      82.4
-     ],
-     "pitch_mm": -0.0,
-     "harmless": false
-    },
-    {
      "kind": "сдвиг",
      "d": [
+      0.0,
       -1.0,
-      0.0,
-      0.0
-     ],
-     "harmless": false
-    },
-    {
-     "kind": "сдвиг",
-     "d": [
-      0.0,
-      1.0,
       0.0
      ],
      "harmless": false
@@ -31103,32 +29502,8 @@
    "mov": [
     "bitr8"
    ],
-   "dof": 3,
+   "dof": 1,
    "twists": [
-    {
-     "kind": "поворот",
-     "d": [
-      0.0,
-      0.0,
-      -1.0
-     ],
-     "p_mm": [
-      87.1,
-      16.7,
-      83.8
-     ],
-     "pitch_mm": -0.0,
-     "harmless": false
-    },
-    {
-     "kind": "сдвиг",
-     "d": [
-      1.0,
-      0.0,
-      0.0
-     ],
-     "harmless": false
-    },
     {
      "kind": "сдвиг",
      "d": [
@@ -32013,43 +30388,20 @@
   {
    "body": 250,
    "parts": [
-    "lift push rod"
+    "lift push rod",
+    "lift push rod pin"
    ],
-   "nparts": 1,
+   "nparts": 2,
    "mov": [
     "wtree"
    ],
-   "dof": 3,
+   "dof": 1,
    "twists": [
     {
      "kind": "сдвиг",
      "d": [
-      -0.0,
-      -1.0,
-      -0.0
-     ],
-     "harmless": false
-    },
-    {
-     "kind": "поворот",
-     "d": [
-      0.0,
-      -0.0,
-      1.0
-     ],
-     "p_mm": [
-      -116.4,
-      -60.6,
-      110.7
-     ],
-     "pitch_mm": 0.0,
-     "harmless": false
-    },
-    {
-     "kind": "сдвиг",
-     "d": [
       1.0,
-      0.0,
+      -0.0,
       -0.0
      ],
      "harmless": false
@@ -32181,6 +30533,34 @@
   {
    "body": 258,
    "parts": [
+    "lift collar pin -1"
+   ],
+   "nparts": 1,
+   "mov": [
+    "collar"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 259,
+   "parts": [
+    "lift collar pin +1"
+   ],
+   "nparts": 1,
+   "mov": [
+    "collar"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 260,
+   "parts": [
     "row detent wedge",
     "row detent roller"
    ],
@@ -32194,7 +30574,7 @@
    "extra": 0
   },
   {
-   "body": 259,
+   "body": 261,
    "parts": [
     "lift fork bracket"
    ],
@@ -32208,7 +30588,7 @@
    "extra": 0
   },
   {
-   "body": 260,
+   "body": 262,
    "parts": [
     "lift fork pin"
    ],
@@ -32222,37 +30602,9 @@
    "extra": 0
   },
   {
-   "body": 261,
-   "parts": [
-    "hammer"
-   ],
-   "nparts": 1,
-   "mov": [
-    "hammer"
-   ],
-   "dof": 0,
-   "twists": [],
-   "fixed": false,
-   "extra": 0
-  },
-  {
-   "body": 262,
-   "parts": [
-    "hammer axle"
-   ],
-   "nparts": 1,
-   "mov": [
-    "uframe"
-   ],
-   "dof": 0,
-   "twists": [],
-   "fixed": false,
-   "extra": 0
-  },
-  {
    "body": 263,
    "parts": [
-    "hammer collar"
+    "hammer"
    ],
    "nparts": 1,
    "mov": [
@@ -32266,6 +30618,34 @@
   {
    "body": 264,
    "parts": [
+    "hammer axle"
+   ],
+   "nparts": 1,
+   "mov": [
+    "uframe"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 265,
+   "parts": [
+    "hammer collar"
+   ],
+   "nparts": 1,
+   "mov": [
+    "hammer"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 266,
+   "parts": [
     "hammer lock pin"
    ],
    "nparts": 1,
@@ -32278,7 +30658,7 @@
    "extra": 0
   },
   {
-   "body": 265,
+   "body": 267,
    "parts": [
     "hammer lock lever"
    ],
@@ -32292,7 +30672,7 @@
    "extra": 0
   },
   {
-   "body": 266,
+   "body": 268,
    "parts": [
     "shuttle",
     "font ring",
@@ -32313,7 +30693,7 @@
    "extra": 0
   },
   {
-   "body": 267,
+   "body": 269,
    "parts": [
     "pulley and detent wheel",
     "shaft",
@@ -32329,7 +30709,7 @@
    "extra": 0
   },
   {
-   "body": 268,
+   "body": 270,
    "parts": [
     "comb pin 0 0"
    ],
@@ -32343,7 +30723,7 @@
    "extra": 0
   },
   {
-   "body": 269,
+   "body": 271,
    "parts": [
     "comb pin 0 1"
    ],
@@ -32357,7 +30737,7 @@
    "extra": 0
   },
   {
-   "body": 270,
+   "body": 272,
    "parts": [
     "comb pin 1 0"
    ],
@@ -32371,7 +30751,7 @@
    "extra": 0
   },
   {
-   "body": 271,
+   "body": 273,
    "parts": [
     "comb pin 1 1"
    ],
@@ -32385,7 +30765,7 @@
    "extra": 0
   },
   {
-   "body": 272,
+   "body": 274,
    "parts": [
     "comb pin 2 0"
    ],
@@ -32399,7 +30779,7 @@
    "extra": 0
   },
   {
-   "body": 273,
+   "body": 275,
    "parts": [
     "comb pin 2 1"
    ],
@@ -32413,7 +30793,7 @@
    "extra": 0
   },
   {
-   "body": 274,
+   "body": 276,
    "parts": [
     "comb pin 3 0"
    ],
@@ -32427,7 +30807,7 @@
    "extra": 0
   },
   {
-   "body": 275,
+   "body": 277,
    "parts": [
     "comb pin 3 1"
    ],
@@ -32441,7 +30821,7 @@
    "extra": 0
   },
   {
-   "body": 276,
+   "body": 278,
    "parts": [
     "comb pin 4 0"
    ],
@@ -32455,7 +30835,7 @@
    "extra": 0
   },
   {
-   "body": 277,
+   "body": 279,
    "parts": [
     "comb pin 4 1"
    ],
@@ -32469,7 +30849,7 @@
    "extra": 0
   },
   {
-   "body": 278,
+   "body": 280,
    "parts": [
     "comb pin 5 0"
    ],
@@ -32483,7 +30863,7 @@
    "extra": 0
   },
   {
-   "body": 279,
+   "body": 281,
    "parts": [
     "comb pin 5 1"
    ],
@@ -32497,7 +30877,7 @@
    "extra": 0
   },
   {
-   "body": 280,
+   "body": 282,
    "parts": [
     "comb pin 6 0"
    ],
@@ -32511,7 +30891,7 @@
    "extra": 0
   },
   {
-   "body": 281,
+   "body": 283,
    "parts": [
     "comb pin 6 1"
    ],
@@ -32525,7 +30905,7 @@
    "extra": 0
   },
   {
-   "body": 282,
+   "body": 284,
    "parts": [
     "comb pin 7 0"
    ],
@@ -32539,7 +30919,7 @@
    "extra": 0
   },
   {
-   "body": 283,
+   "body": 285,
    "parts": [
     "comb pin 7 1"
    ],
@@ -32553,7 +30933,7 @@
    "extra": 0
   },
   {
-   "body": 284,
+   "body": 286,
    "parts": [
     "comb pin 8 0"
    ],
@@ -32567,7 +30947,7 @@
    "extra": 0
   },
   {
-   "body": 285,
+   "body": 287,
    "parts": [
     "comb pin 8 1"
    ],
@@ -32581,7 +30961,7 @@
    "extra": 0
   },
   {
-   "body": 286,
+   "body": 288,
    "parts": [
     "comb pin 9 0"
    ],
@@ -32595,7 +30975,7 @@
    "extra": 0
   },
   {
-   "body": 287,
+   "body": 289,
    "parts": [
     "comb pin 9 1"
    ],
@@ -32609,7 +30989,7 @@
    "extra": 0
   },
   {
-   "body": 288,
+   "body": 290,
    "parts": [
     "comb pin 10 0"
    ],
@@ -32623,7 +31003,7 @@
    "extra": 0
   },
   {
-   "body": 289,
+   "body": 291,
    "parts": [
     "comb pin 10 1"
    ],
@@ -32637,7 +31017,7 @@
    "extra": 0
   },
   {
-   "body": 290,
+   "body": 292,
    "parts": [
     "feeler W"
    ],
@@ -32651,7 +31031,7 @@
    "extra": 0
   },
   {
-   "body": 291,
+   "body": 293,
    "parts": [
     "feeler B"
    ],
@@ -32665,7 +31045,7 @@
    "extra": 0
   },
   {
-   "body": 292,
+   "body": 294,
    "parts": [
     "feeler C"
    ],
@@ -32679,7 +31059,7 @@
    "extra": 0
   },
   {
-   "body": 293,
+   "body": 295,
    "parts": [
     "feeler H"
    ],
@@ -32693,7 +31073,7 @@
    "extra": 0
   },
   {
-   "body": 294,
+   "body": 296,
    "parts": [
     "reading retract bar"
    ],
@@ -32707,7 +31087,7 @@
    "extra": 0
   },
   {
-   "body": 295,
+   "body": 297,
    "parts": [
     "read slide B"
    ],
@@ -32721,7 +31101,7 @@
    "extra": 0
   },
   {
-   "body": 296,
+   "body": 298,
    "parts": [
     "read slide C"
    ],
@@ -32735,7 +31115,7 @@
    "extra": 0
   },
   {
-   "body": 297,
+   "body": 299,
    "parts": [
     "cam read",
     "bevel cycle 1:1",
@@ -32756,7 +31136,7 @@
    "extra": 0
   },
   {
-   "body": 298,
+   "body": 300,
    "parts": [
     "read rocker"
    ],
@@ -32786,7 +31166,7 @@
    "extra": 0
   },
   {
-   "body": 299,
+   "body": 301,
    "parts": [
     "read lock pin"
    ],
@@ -32800,7 +31180,7 @@
    "extra": 0
   },
   {
-   "body": 300,
+   "body": 302,
    "parts": [
     "read lock lever"
    ],
@@ -32814,7 +31194,7 @@
    "extra": 0
   },
   {
-   "body": 301,
+   "body": 303,
    "parts": [
     "read lock axle",
     "read lock axle clip"
@@ -32829,7 +31209,7 @@
    "extra": 0
   },
   {
-   "body": 302,
+   "body": 304,
    "parts": [
     "carriage end plate -1",
     "carriage bushing -1 92",
@@ -32850,7 +31230,7 @@
    "extra": 0
   },
   {
-   "body": 303,
+   "body": 305,
    "parts": [
     "feed roller",
     "roller knob -1",
@@ -32869,7 +31249,7 @@
    "extra": 0
   },
   {
-   "body": 304,
+   "body": 306,
    "parts": [
     "pinch roller -1",
     "pinch roller +1",
@@ -32895,7 +31275,7 @@
    "extra": 0
   },
   {
-   "body": 305,
+   "body": 307,
    "parts": [
     "feed roller shaft right",
     "roller knob +1"
@@ -32910,7 +31290,7 @@
    "extra": 0
   },
   {
-   "body": 306,
+   "body": 308,
    "parts": [
     "line space pinion",
     "line space pawl",
@@ -32926,7 +31306,7 @@
    "extra": 0
   },
   {
-   "body": 307,
+   "body": 309,
    "parts": [
     "line space rack"
    ],
@@ -32940,7 +31320,21 @@
    "extra": 0
   },
   {
-   "body": 308,
+   "body": 310,
+   "parts": [
+    "line space rack pin"
+   ],
+   "nparts": 1,
+   "mov": [
+    "lsrack"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 311,
    "parts": [
     "return lever",
     "return lever grip"
@@ -32965,7 +31359,7 @@
    "extra": 0
   },
   {
-   "body": 309,
+   "body": 312,
    "parts": [
     "escapement wheel and pinion"
    ],
@@ -32979,7 +31373,7 @@
    "extra": 0
   },
   {
-   "body": 310,
+   "body": 313,
    "parts": [
     "escapement shaft"
    ],
@@ -32993,7 +31387,7 @@
    "extra": 0
   },
   {
-   "body": 311,
+   "body": 314,
    "parts": [
     "escapement dog",
     "dog release wire end"
@@ -33033,7 +31427,7 @@
    "extra": 0
   },
   {
-   "body": 312,
+   "body": 315,
    "parts": [
     "escapement stop"
    ],
@@ -33057,7 +31451,7 @@
    "extra": 0
   },
   {
-   "body": 313,
+   "body": 316,
    "parts": [
     "escapement stop finger"
    ],
@@ -33105,7 +31499,7 @@
    "extra": 0
   },
   {
-   "body": 314,
+   "body": 317,
    "parts": [
     "back lever B"
    ],
@@ -33129,7 +31523,7 @@
    "extra": 0
   },
   {
-   "body": 315,
+   "body": 318,
    "parts": [
     "backspace arm K"
    ],
@@ -33153,7 +31547,7 @@
    "extra": 0
   },
   {
-   "body": 316,
+   "body": 319,
    "parts": [
     "back pawl"
    ],
@@ -33177,7 +31571,7 @@
    "extra": 0
   },
   {
-   "body": 317,
+   "body": 320,
    "parts": [
     "memory lever M"
    ],
@@ -33191,7 +31585,7 @@
    "extra": 0
   },
   {
-   "body": 318,
+   "body": 321,
    "parts": [
     "memory coupling wedge"
    ],
@@ -33205,7 +31599,7 @@
    "extra": 0
   },
   {
-   "body": 319,
+   "body": 322,
    "parts": [
     "memory holding pawl"
    ],
@@ -33219,7 +31613,7 @@
    "extra": 0
   },
   {
-   "body": 320,
+   "body": 323,
    "parts": [
     "bksp tail pin"
    ],
@@ -33233,7 +31627,7 @@
    "extra": 0
   },
   {
-   "body": 321,
+   "body": 324,
    "parts": [
     "bksp rocker"
    ],
@@ -33247,7 +31641,7 @@
    "extra": 0
   },
   {
-   "body": 322,
+   "body": 325,
    "parts": [
     "back tail pin"
    ],
@@ -33261,7 +31655,7 @@
    "extra": 0
   },
   {
-   "body": 323,
+   "body": 326,
    "parts": [
     "back rocker"
    ],
@@ -33275,7 +31669,7 @@
    "extra": 0
   },
   {
-   "body": 324,
+   "body": 327,
    "parts": [
     "bksp rocker axle"
    ],
@@ -33289,7 +31683,7 @@
    "extra": 0
   },
   {
-   "body": 325,
+   "body": 328,
    "parts": [
     "back rocker axle"
    ],
@@ -33303,7 +31697,7 @@
    "extra": 0
   },
   {
-   "body": 326,
+   "body": 329,
    "parts": [
     "carriage release key"
    ],
@@ -33316,9 +31710,9 @@
     {
      "kind": "сдвиг",
      "d": [
-      -1.0,
-      -0.0,
-      -0.0
+      1.0,
+      0.0,
+      0.0
      ],
      "harmless": false
     }
@@ -33327,7 +31721,7 @@
    "extra": 0
   },
   {
-   "body": 327,
+   "body": 330,
    "parts": [
     "ribbon link",
     "ribbon vibrator"
@@ -33352,7 +31746,7 @@
    "extra": 0
   },
   {
-   "body": 328,
+   "body": 331,
    "parts": [
     "barrel gear"
    ],
@@ -33366,7 +31760,7 @@
    "extra": 0
   },
   {
-   "body": 329,
+   "body": 332,
    "parts": [
     "int1 shaft",
     "int1 pinion",
@@ -33392,7 +31786,7 @@
    "extra": 0
   },
   {
-   "body": 330,
+   "body": 333,
    "parts": [
     "int2 shaft",
     "int2 pinion",
@@ -33418,7 +31812,7 @@
    "extra": 0
   },
   {
-   "body": 331,
+   "body": 334,
    "parts": [
     "bevel pinion 12",
     "lay shaft",
@@ -33444,7 +31838,7 @@
    "extra": 0
   },
   {
-   "body": 332,
+   "body": 335,
    "parts": [
     "governor pinion",
     "governor fan",
@@ -33465,7 +31859,7 @@
    "extra": 0
   },
   {
-   "body": 333,
+   "body": 336,
    "parts": [
     "cam rod lift"
    ],
@@ -33479,7 +31873,7 @@
    "extra": 0
   },
   {
-   "body": 334,
+   "body": 337,
    "parts": [
     "cam rod rotate"
    ],
@@ -33493,7 +31887,7 @@
    "extra": 0
   },
   {
-   "body": 335,
+   "body": 338,
    "parts": [
     "cam rod detent"
    ],
@@ -33507,7 +31901,7 @@
    "extra": 0
   },
   {
-   "body": 336,
+   "body": 339,
    "parts": [
     "cam rod hammer"
    ],
@@ -33521,7 +31915,7 @@
    "extra": 0
   },
   {
-   "body": 337,
+   "body": 340,
    "parts": [
     "cam rod ribbon"
    ],
@@ -33535,7 +31929,7 @@
    "extra": 0
   },
   {
-   "body": 338,
+   "body": 341,
    "parts": [
     "return rocker rotate"
    ],
@@ -33549,7 +31943,7 @@
    "extra": 0
   },
   {
-   "body": 339,
+   "body": 342,
    "parts": [
     "return rod rotate"
    ],
@@ -33563,7 +31957,7 @@
    "extra": 0
   },
   {
-   "body": 340,
+   "body": 343,
    "parts": [
     "return rocker lift"
    ],
@@ -33577,7 +31971,7 @@
    "extra": 0
   },
   {
-   "body": 341,
+   "body": 344,
    "parts": [
     "return rod lift"
    ],
@@ -33591,7 +31985,7 @@
    "extra": 0
   },
   {
-   "body": 342,
+   "body": 345,
    "parts": [
     "H axle"
    ],
@@ -33605,7 +31999,7 @@
    "extra": 0
   },
   {
-   "body": 343,
+   "body": 346,
    "parts": [
     "H sleeve"
    ],
@@ -33619,7 +32013,7 @@
    "extra": 0
   },
   {
-   "body": 344,
+   "body": 347,
    "parts": [
     "H slide H"
    ],
@@ -33633,7 +32027,7 @@
    "extra": 0
   },
   {
-   "body": 345,
+   "body": 348,
    "parts": [
     "H pawl axle"
    ],
@@ -33647,7 +32041,7 @@
    "extra": 0
   },
   {
-   "body": 346,
+   "body": 349,
    "parts": [
     "H pawl"
    ],
@@ -33661,7 +32055,7 @@
    "extra": 0
   },
   {
-   "body": 347,
+   "body": 350,
    "parts": [
     "H pawl lifter"
    ],
@@ -33685,7 +32079,7 @@
    "extra": 0
   },
   {
-   "body": 348,
+   "body": 351,
    "parts": [
     "H carrier rod"
    ],
@@ -33699,7 +32093,7 @@
    "extra": 0
   },
   {
-   "body": 349,
+   "body": 352,
    "parts": [
     "H carrier"
    ],
@@ -33713,7 +32107,7 @@
    "extra": 0
   },
   {
-   "body": 350,
+   "body": 353,
    "parts": [
     "H finger"
    ],
@@ -33727,7 +32121,7 @@
    "extra": 0
   },
   {
-   "body": 351,
+   "body": 354,
    "parts": [
     "shift rocker"
    ],
@@ -34979,7 +33373,7 @@
    "to": "selector post -1",
    "fastener": "screw M3",
    "status": "described",
-   "mass_g": 19.3,
+   "mass_g": 18.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -34990,7 +33384,7 @@
    "to": "selector post +1",
    "fastener": "screw M3",
    "status": "described",
-   "mass_g": 19.3,
+   "mass_g": 18.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -34998,10 +33392,87 @@
   },
   {
    "part": "selector comb",
+   "to": "selector comb keeper l1",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "selector comb keeper l2",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "selector comb keeper l4",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "selector comb keeper r1",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "selector comb keeper r2",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "selector comb keeper r4",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "selector comb keeper r8",
+   "fastener": "screw M2",
+   "status": "described",
+   "mass_g": 18.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
    "to": "pusher guide hanger -1",
    "fastener": "screw M3",
    "status": "described",
-   "mass_g": 19.3,
+   "mass_g": 18.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -35012,7 +33483,7 @@
    "to": "pusher guide hanger +1",
    "fastener": "screw M3",
    "status": "described",
-   "mass_g": 19.3,
+   "mass_g": 18.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -35273,18 +33744,7 @@
   },
   {
    "part": "carriage end plate -1",
-   "to": "paper rest arm -1",
-   "fastener": "screw M3",
-   "status": "described",
-   "mass_g": 89.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": 20.0,
-   "margin": null
-  },
-  {
-   "part": "carriage end plate -1",
-   "to": "shift cable bracket",
+   "to": "line space guide",
    "fastener": "screw M3",
    "status": "described",
    "mass_g": 89.7,
@@ -35306,7 +33766,18 @@
   },
   {
    "part": "carriage end plate -1",
-   "to": "line space guide",
+   "to": "paper rest arm -1",
+   "fastener": "screw M3",
+   "status": "described",
+   "mass_g": 89.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 20.0,
+   "margin": null
+  },
+  {
+   "part": "carriage end plate -1",
+   "to": "shift cable bracket",
    "fastener": "screw M3",
    "status": "described",
    "mass_g": 89.7,
@@ -35372,7 +33843,7 @@
   },
   {
    "part": "carriage end plate +1",
-   "to": "paper rest arm +1",
+   "to": "paper deflector cheek +1",
    "fastener": "screw M3",
    "status": "described",
    "mass_g": 89.7,
@@ -35383,7 +33854,7 @@
   },
   {
    "part": "carriage end plate +1",
-   "to": "paper deflector cheek +1",
+   "to": "paper rest arm +1",
    "fastener": "screw M3",
    "status": "described",
    "mass_g": 89.7,
@@ -37113,7 +35584,7 @@
    "to": "case keyboard deck 2",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 15.6,
+   "mass_g": 15.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37124,7 +35595,7 @@
    "to": "case keyboard deck 2 inlay",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 15.6,
+   "mass_g": 15.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37135,7 +35606,7 @@
    "to": "case tower wall -1",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 15.6,
+   "mass_g": 15.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37146,7 +35617,7 @@
    "to": "case fascia 1",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 15.6,
+   "mass_g": 15.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37157,7 +35628,7 @@
    "to": "case fascia 2",
    "fastener": "screw M3 + insert",
    "status": "described",
-   "mass_g": 15.6,
+   "mass_g": 15.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37463,21 +35934,7 @@
  ],
  "gravity_work": [
   {
-   "body": 208,
-   "parts": [
-    "selector bar r2",
-    "selector rod r2"
-   ],
-   "mov": [
-    "bitr2"
-   ],
-   "travel_mm": 4.0,
-   "t_free_ms": 28.6,
-   "t_mu_ms": 33.0,
-   "tilt15_fails": []
-  },
-  {
-   "body": 298,
+   "body": 300,
    "parts": [
     "read rocker"
    ],
@@ -37960,6 +36417,6 @@
   ],
   "hanging": []
  },
- "n_missing": 513,
- "time_s": 271.2
+ "n_missing": 522,
+ "time_s": 327.5
 }

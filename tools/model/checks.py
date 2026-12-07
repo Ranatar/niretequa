@@ -110,6 +110,11 @@ ALLOW = [
     ('escapement stop', 'escapement wheel'), ('hammer cocking rod', 'U-frame arm'),
     ('sector axis', 'memory sleeve'), ('memory sleeve', 'memory sleeve'), ('sector axis', 'sector bracket'), ('sector bracket', 'motor cheek'), ('sector axis', 'motor cheek'),
     ('memory pawl', 'sector bracket'), ('memory pawl', 'memory sleeve'), ('memory pawl', 'memory pawl'),
+    # rev. 0.16b (order of assembly): parts made separate so that the machine can be put together
+    ('memory pawl', 'memory sector'), ('stop finger', 'memory sector'), ('memory sector', 'memory sleeve'), ('memory trip hub', 'memory sleeve'),
+    ('memory trip hub', 'memory sector'), ('memory trip hub', 'sector bracket'), ('memory pawl lifter', 'memory trip hub'), ('sector axis', 'memory trip hub'),
+    ('memory sector', 'plate'), ('read slide', 'memory sector'), ('lift collar pin', 'lift collar'), ('lift push rod pin', 'lift push rod'),
+    ('line space rack pin', 'line space rack'), ('selector comb keeper', 'selector comb'),
     ('spring barrel', 'spring barrel lid'), ('spring barrel lid', 'mainspring'), ('spring barrel lid', 'barrel arbor'), ('memory sleeve', 'plate'), ('W follower', 'W follower axis'),
     ('W follower axis', 'W follower bracket'), ('W follower bracket', 'frame side'), ('W follower', 'plate'), ('W follower', 'escapement rod Y'),
     ('escapement rod Y', 'escapement bellcrank'), ('escapement bellcrank', 'escapement rod X'), ('escapement rod X', 'escapement stop'),

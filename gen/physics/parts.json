@@ -1115,9 +1115,9 @@
 "kind": "print",
 "bom": "spacebar",
 "mat": "PETG",
-"note": "",
+"note": "колпачок с перемычкой к штоку, стоящему в стороне: надевается на конец штока гнездом 3 мм с натягом (ред. 0.16b)",
 "mov": "key-1",
-"nv": 640
+"nv": 660
 },
 {
 "name": "stem space4",
@@ -1127,7 +1127,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "key-1",
-"nv": 56
+"nv": 48
 },
 {
 "name": "cap space6",
@@ -1135,9 +1135,9 @@
 "kind": "print",
 "bom": "spacebar",
 "mat": "PETG",
-"note": "",
+"note": "колпачок с перемычкой к штоку, стоящему в стороне: надевается на конец штока гнездом 3 мм с натягом (ред. 0.16b)",
 "mov": "key44",
-"nv": 2165
+"nv": 2185
 },
 {
 "name": "stem space6",
@@ -1147,7 +1147,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "key44",
-"nv": 56
+"nv": 48
 },
 {
 "name": "cap shift",
@@ -1175,9 +1175,9 @@
 "kind": "print",
 "bom": "keycap",
 "mat": "PETG",
-"note": "",
+"note": "колпачок с перемычкой к штоку, стоящему в стороне: надевается на конец штока гнездом 3 мм с натягом (ред. 0.16b)",
 "mov": "key46",
-"nv": 52
+"nv": 68
 },
 {
 "name": "stem bksp",
@@ -1187,7 +1187,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "key46",
-"nv": 56
+"nv": 48
 },
 {
 "name": "cap back",
@@ -1195,9 +1195,9 @@
 "kind": "print",
 "bom": "keycap",
 "mat": "PETG",
-"note": "",
+"note": "колпачок с перемычкой к штоку, стоящему в стороне: надевается на конец штока гнездом 3 мм с натягом (ред. 0.16b)",
 "mov": "key47",
-"nv": 1368
+"nv": 1384
 },
 {
 "name": "stem back",
@@ -1207,7 +1207,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "key47",
-"nv": 59
+"nv": 51
 },
 {
 "name": "key comb",
@@ -4155,9 +4155,19 @@
 "kind": "print",
 "bom": "sleeve_R",
 "mat": "PETG",
-"note": "втулка R с повторителем и пальцем сброса",
+"note": "втулка R с повторителем; на правом торце паз под шпонку ступицы (ред. 0.16b)",
 "mov": "followR",
-"nv": 192
+"nv": 154
+},
+{
+"name": "memory trip hub R",
+"group": "sectors",
+"kind": "print",
+"bom": "trip_hub_R",
+"mat": "PETG",
+"note": "палец сброса на ступице: надевается на торец втулки R, шпонка в её пазу; упирается в ступицу сектора B и в накладку на щёке двигателя (ред. 0.16b)",
+"mov": "followR",
+"nv": 120
 },
 {
 "name": "memory sleeve B",
@@ -4165,9 +4175,19 @@
 "kind": "print",
 "bom": "sleeve_B",
 "mat": "PETG",
-"note": "втулка-трубка с повторителем и сектором",
+"note": "втулка B с повторителем; на правом торце паз под шпонку ступицы (ред. 0.16b)",
 "mov": "followB",
-"nv": 341
+"nv": 152
+},
+{
+"name": "memory sector B",
+"group": "sectors",
+"kind": "print",
+"bom": "sector_hub_B",
+"mat": "PETG",
+"note": "сектор B на ступице: надевается на торец втулки B, шпонка в её пазу; держит его ступица пальца сброса (ред. 0.16b)",
+"mov": "followB",
+"nv": 223
 },
 {
 "name": "memory sleeve C",
@@ -4900,14 +4920,84 @@
 "nv": 134
 },
 {
+"name": "selector comb keeper l1",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
+"name": "selector comb keeper l2",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
+"name": "selector comb keeper l4",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
+"name": "selector comb keeper r1",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
+"name": "selector comb keeper r2",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
+"name": "selector comb keeper r4",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
+"name": "selector comb keeper r8",
+"group": "select",
+"kind": "print",
+"bom": "sel_comb_keeper",
+"mat": "PETG",
+"note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
+"mov": "fixed",
+"nv": 64
+},
+{
 "name": "selector comb",
 "group": "select",
 "kind": "print",
 "bom": "sel_comb",
 "mat": "PETG",
-"note": "",
+"note": "гребёнка тяг выбора: отверстия открыты к переднему краю, их закрывают замки (ред. 0.16b)",
 "mov": "fixed",
-"nv": 219
+"nv": 346
 },
 {
 "name": "U-frame base",
@@ -5465,9 +5555,19 @@
 "kind": "buy",
 "bom": "rod4x40",
 "mat": "сталь",
-"note": "толкатель вилки с вилкой-серьгой и пальцем",
+"note": "толкатель вилки с вилкой-серьгой",
 "mov": "wtree",
-"nv": 138
+"nv": 162
+},
+{
+"name": "lift push rod pin",
+"group": "uframe",
+"kind": "buy",
+"bom": "pin2_4x10",
+"mat": "сталь",
+"note": "палец серьги толкателя 2,4×10, вставляется через отверстие в плече вилки, с натягом в щёчках серьги (ред. 0.16b)",
+"mov": "wtree",
+"nv": 24
 },
 {
 "name": "lift bellcrank bracket",
@@ -5577,7 +5677,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "lift",
-"nv": 685
+"nv": 709
 },
 {
 "name": "lift collar",
@@ -5585,9 +5685,29 @@
 "kind": "print",
 "bom": "lift_collar",
 "mat": "PETG",
-"note": "муфта подъёма на упорной шайбе; пальцы 2 мм в пазах вилки",
+"note": "муфта подъёма на упорной шайбе; пальцы — отдельные штифты 2 мм в пазах вилки (ред. 0.16b)",
 "mov": "collar",
-"nv": 252
+"nv": 208
+},
+{
+"name": "lift collar pin -1",
+"group": "uframe",
+"kind": "buy",
+"bom": "pin2x8",
+"mat": "сталь",
+"note": "палец муфты подъёма 2×7,5: запрессовывается в муфту сквозь паз плеча вилки (ред. 0.16b)",
+"mov": "collar",
+"nv": 32
+},
+{
+"name": "lift collar pin +1",
+"group": "uframe",
+"kind": "buy",
+"bom": "pin2x8",
+"mat": "сталь",
+"note": "палец муфты подъёма 2×7,5: запрессовывается в муфту сквозь паз плеча вилки (ред. 0.16b)",
+"mov": "collar",
+"nv": 32
 },
 {
 "name": "row detent wedge",
@@ -6885,9 +7005,19 @@
 "kind": "print",
 "bom": "ls_rack",
 "mat": "PETG",
-"note": "рейка перевода строки m1 поверх шестерни; штифт с буртиком висит на направляющей и идёт в паз рычага; концы паза — упоры хода (ред. 0.16b)",
+"note": "рейка перевода строки m1 поверх шестерни; в ней с натягом ступенчатый штифт, который висит буртиком на направляющей и идёт в паз рычага; концы паза — упоры хода (ред. 0.16b)",
 "mov": "lsrack",
-"nv": 168
+"nv": 112
+},
+{
+"name": "line space rack pin",
+"group": "carriage",
+"kind": "buy",
+"bom": "pin3_step",
+"mat": "сталь",
+"note": "ступенчатый штифт рейки 3 мм с буртиком 5,2×0,95: запрессовывается в рейку сквозь паз направляющей (ред. 0.16b)",
+"mov": "lsrack",
+"nv": 80
 },
 {
 "name": "line space guide",
@@ -7307,7 +7437,7 @@
 "mat": "PETG",
 "note": "клавиша освобождения каретки: рычажок 14/14 мм, нажим 3 мм выводит собачку спуска",
 "mov": "release",
-"nv": 94
+"nv": 92
 },
 {
 "name": "carriage release axle",
@@ -8997,7 +9127,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 92
+"nv": 84
 },
 {
 "name": "case keyboard deck 1 inlay",
@@ -9017,7 +9147,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 100
+"nv": 92
 },
 {
 "name": "case keyboard deck 2 inlay",

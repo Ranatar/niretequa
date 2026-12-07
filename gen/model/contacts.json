@@ -457,9 +457,9 @@
  {
   "group": "cycle",
   "title": "привод деревьев",
-  "a": "lift push rod",
+  "a": "lift push rod pin",
   "b": "lift fork",
-  "note": "толкатель → вилка",
+  "note": "палец серьги толкателя → вилка",
   "n": 10,
   "gap_min": 0.0,
   "gap_max": 0.028,
@@ -471,8 +471,8 @@
   "group": "cycle",
   "title": "привод деревьев",
   "a": "lift fork",
-  "b": "lift collar",
-  "note": "вилка → кольцо",
+  "b": "lift collar pin +1",
+  "note": "вилка → палец кольца",
   "n": 10,
   "gap_min": 0.0,
   "gap_max": 0.016,
@@ -491,7 +491,7 @@
   "gap_max": 0.0,
   "ovl_max": 0.0,
   "ok": true,
-  "worst": "300°"
+  "worst": "105°"
  },
  {
   "group": "cycle",
@@ -1107,7 +1107,7 @@
  {
   "group": "height",
   "title": "покой",
-  "a": "line space rack",
+  "a": "line space rack pin",
   "b": "line space guide",
   "note": "штифт рейки перевода строки на переднем конце паза направляющей",
   "n": 1,
@@ -1160,7 +1160,7 @@
   "group": "height",
   "title": "покой",
   "a": "return lever",
-  "b": "line space rack",
+  "b": "line space rack pin",
   "note": "паз рычага на штифте рейки",
   "n": 1,
   "gap_min": 0.05,

@@ -115,7 +115,7 @@ $(T)/bar_timing.tex: gen/physics/mass.json data/springs.json $(PHYS)/bar_timing.
 	$(PY) $(PHYS)/bar_timing.py
 physics: $(T)/tab_stage1.tex $(T)/tab_stage2.tex $(T)/tab_stage2b.tex $(T)/bar_timing.tex
 
-TEX_IN=$(T)/tab_stage1.tex $(T)/tab_stage2.tex $(T)/tab_stage2b.tex $(T)/bar_timing.tex $(T)/ringswap_num.tex $(T)/tab_fonts.tex \
+TEX_IN=$(T)/tab_stage1.tex $(T)/tab_stage2.tex $(T)/tab_stage2b.tex $(T)/bar_timing.tex $(T)/ringswap_num.tex $(T)/asm_num.tex $(T)/tab_fonts.tex \
   $(T)/freq_num.tex gen/shuttle/stats.json gen/fdm/fdmsim_thick.json gen/fdm/fdm_panel.png gen/fdm/fdm_panel2.png $(T)/tab_stamps.tex \
   $(T)/tab_model_buy.tex $(T)/read_num.tex gen/model/renders/read_head.png
 # rev. 0.16b: LaTeX runs in docs/src and keeps its own files in docs/src/build (three runs: a fresh build settles the
@@ -131,7 +131,7 @@ doc: $(DOC).pdf $(DOC).html
 # rev. 0.16b: GitHub Pages (the branch gh-pages): the model's page at the top, the document in doc/ (tools/docs/pages.py);
 # the branch is checked out beside the repository, committing and pushing it is left to the author
 PAGES?=../$(notdir $(CURDIR))-pages
-pages: $(DOC).html gen/web/tpm2-model.html
+pages: $(DOC).html gen/web/tpm2-model.html gen/web/tpm2-assembly-data.js
 	test -d $(PAGES) || git worktree add $(PAGES) gh-pages
 	$(PY) tools/docs/pages.py $(PAGES)
 
@@ -143,7 +143,23 @@ gen/web/tpm2-model.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
 	$(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web/tpm2-model.html
 gen/web/tpm2-model-single.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
 	$(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web/tpm2-model-single.html --single
-web: gen/web/tpm2-model.html
+web: gen/web/tpm2-model.html gen/web/tpm2-assembly-data.js
+# rev. 0.16b: the order of assembly (tools/assembly): the paths of every part out of the finished machine (facts.py,
+# about 4 minutes on 2 cores; kept in gen/assembly/facts.json with the md5 of the model and the code, so it is computed
+# again only when they change), the order (plan.py, about 2 minutes), its independent check (verify.py, under a minute)
+# and the page gen/web/tpm2-assembly.html with its script and data (webdata.py); the page uses tpm2-model-data.js
+ASM_SRC=tools/assembly/meshes.py tools/assembly/geom.py
+gen/assembly/facts.json: gen/web/model.json $(ASM_SRC) tools/assembly/facts.py
+	mkdir -p gen/assembly && $(PY) tools/assembly/facts.py gen/web gen/assembly/facts.json
+gen/assembly/plan.json: gen/assembly/facts.json $(ASM_SRC) tools/assembly/plan.py gen/model/bores.json
+	$(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
+gen/assembly/verify.json: gen/assembly/plan.json tools/assembly/verify.py
+	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json
+gen/web/tpm2-assembly-data.js: gen/assembly/verify.json tools/assembly/webdata.py tools/web/assembly.html tools/web/assembly.js gen/model/printable.json gen/model/assembly.json
+	$(PY) tools/assembly/webdata.py gen/web gen/assembly/plan.json gen/assembly/verify.json tools/web
+assembly: gen/web/tpm2-assembly-data.js
+$(T)/asm_num.tex: gen/web/tpm2-assembly-data.js
+	@test -f $@
 web-single: gen/web/tpm2-model-single.html
 # readable geometry (plain integer arrays, one line per shape) for tools/web/compare_model.py only: built on demand,
 # not kept (rev. 0.16b)
@@ -157,5 +173,5 @@ model: $(T)/tab_model_buy.tex
 pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
-	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
-.PHONY: all doc pages web web-single web-plain stl model physics pack clean
+	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
+.PHONY: all doc pages web web-single web-plain stl model physics pack clean assembly
