@@ -60,6 +60,44 @@
         border-radius: 6px;
         pointer-events: none;
       }
+      .legend .l-hint {
+        margin-top: 3px;
+        font-size: 10.5px;
+        line-height: 1.35;
+      }
+      .tip {
+        position: absolute;
+        display: none;
+        pointer-events: none;
+        width: max-content;
+        max-width: 380px;
+        white-space: normal;
+        border: 1px solid var(--line);
+        padding: 7px 10px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--panel) 94%, transparent);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+        font: 12px/1.4 var(--font-body);
+        color: var(--ink, inherit);
+        z-index: 5;
+      }
+      .tip b {
+        display: block;
+        font: 600 13px/1.3 var(--font-display);
+      }
+      .tip .tn {
+        display: block;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .tip i {
+        font-style: normal;
+        color: var(--muted);
+      }
+      .tip .tg {
+        color: var(--muted);
+        margin-top: 2px;
+      }
       .legend i {
         display: inline-block;
         width: 10px;
@@ -242,12 +280,15 @@
             </select></label
           >
           <label title="Камера медленно облетает машинку"><input type="checkbox" id="t-spin" /> облёт</label>
+          <span id="t-hidden" hidden>скрыто деталей: <b id="n-hidden">0</b> <button id="b-unhide" type="button">показать</button></span>
         </div>
+        <div class="tip" id="tip" role="tooltip"></div>
         <div class="legend" aria-hidden="true">
           <span><i style="background: var(--move)"></i>ставится прямым ходом</span>
           <span><i style="background: var(--sub)"></i>подузел целиком</span>
           <span><i style="background: var(--flex)"></i>гибкая деталь, ставится с изгибом</span>
           <span><i style="background: var(--bad)"></i>в модели так не поставить</span>
+          <span class="l-hint">наведите на деталь — с чем она сопрягается;<br />Ctrl+щелчок — скрыть её</span>
         </div>
       </div>
       <aside>
