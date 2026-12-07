@@ -268,6 +268,15 @@
     if (op.k === 's') return `Подузел из ${op.p.length} деталей — целиком`;
     return partName(op.p[0]);
   }
+  function heldGap(op) {
+    // how many steps later the part it stands on goes in
+    const k = OPS.indexOf(op);
+    for (let j = k + 1; j < OPS.length; j++) if (OPS[j].p.some((x) => P[x].n === op.held_by)) {
+      const n = j - k;
+      return n === 1 ? 'следующий шаг' : `через ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'шаг' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'шага' : 'шагов'}`;
+    }
+    return 'позже';
+  }
   function opHow(op) {
     if (op.k === 's') return `собран отдельно, ставится ${fromWhere(op.d)}`;
     const t = [];
@@ -278,7 +287,7 @@
     if (op.how === 'bend') t.push(op.flex || 'гибкая деталь: ставится с изгибом');
     else if (op.turn) t.push(`${fromWhere(op.d)}, затем поворот на ${Math.abs(op.turn.deg)}° на своей оси`);
     else t.push(fromWhere(op.d) + (op.flex ? ' · ' + op.flex : ''));
-    if (op.loose) t.push('опору ставят следом — придерживать');
+    if (op.loose) t.push(op.held_by ? `придерживать, пока не встанет ${op.held_by} (${heldGap(op)})` : 'опору ставят следом — придерживать');
     if (op.base) t.push('основание');
     return t.join('; ');
   }
