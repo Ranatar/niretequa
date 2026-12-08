@@ -631,6 +631,13 @@ async function loadModel() {
     return { T, phi: (tm) => (360 * tm) / T, feed: null, ev: [] };
   }
   const snd = (kind, scale, delay) => SND && SND.hit(kind, scale, delay);
+  // rev. 0.16b: the numbers quoted in the page's text come from the build (build_page.py -> C.NUM, page-numbers.json)
+  if (C.NUM) {
+    const fmtN = (v) => (typeof v === 'number' ? String(v).replace('.', ',') : String(v));
+    for (const el of document.querySelectorAll('[data-num]')) if (C.NUM[el.dataset.num] !== undefined) el.textContent = fmtN(C.NUM[el.dataset.num]);
+    for (const el of document.querySelectorAll('[data-num-title]'))
+      el.title = el.dataset.numTitle.replace(/\{(\w+)\}/g, (m, k) => (C.NUM[k] !== undefined ? fmtN(C.NUM[k]) : m));
+  }
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const deg = Math.PI / 180;
 
