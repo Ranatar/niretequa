@@ -1,14 +1,14 @@
 {
  "numbers": {
-  "parts": 972,
-  "unique_print": 376,
+  "parts": 1048,
+  "unique_print": 371,
   "rest_interferences": 0,
   "contacts": 113,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
-  "numbered": 188,
-  "numbered_top": 85,
+  "numbered": 186,
+  "numbered_top": 83,
   "numbered_rear": 48,
   "scen": {
    "shuttle": 42,
@@ -218,7 +218,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 47,
-   "vol": 108211.17069177654,
+   "vol": 106051.17069177654,
    "names": [
     "cap k00",
     "cap k01",
@@ -276,7 +276,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 49,
-   "vol": 15519.596963609658,
+   "vol": 17679.59696360966,
    "names": [
     "stem k00",
     "stem k01",
@@ -347,7 +347,7 @@
    "kind": "print",
    "group": "keys",
    "mat": "PETG",
-   "note": "печатается двумя частями, стыкуется на накладке",
+   "note": "печатается двумя частями; стык над средней лапкой бруса, по винту М2 в каждую половину (ред. 0.16b)",
    "qty": 1,
    "vol": 61163.25,
    "names": [
@@ -359,7 +359,7 @@
    "kind": "print",
    "group": "keys",
    "mat": "PETG",
-   "note": "",
+   "note": "печатается целиком, по диагонали стола (ред. 0.16b)",
    "qty": 1,
    "vol": 12865.5,
    "names": [
@@ -373,7 +373,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 49,
-   "vol": 506851.6828591537,
+   "vol": 506172.0370832733,
    "names": [
     "lever k00",
     "lever k01",
@@ -424,6 +424,91 @@
     "lever shift",
     "lever bksp",
     "lever back"
+   ]
+  },
+  {
+   "id": "pin2x3",
+   "kind": "buy",
+   "group": "levers",
+   "mat": "сталь",
+   "note": "штифт 2×3 мм поперёк нахлёста рычага, в натяг, заподлицо с гранями (ред. 0.16b)",
+   "qty": 74,
+   "vol": 679.6457758803997,
+   "names": [
+    "lever lap pin k10 1",
+    "lever lap pin k10 2",
+    "lever lap pin k11 1",
+    "lever lap pin k11 2",
+    "lever lap pin k12 1",
+    "lever lap pin k12 2",
+    "lever lap pin k13 1",
+    "lever lap pin k13 2",
+    "lever lap pin k14 1",
+    "lever lap pin k14 2",
+    "lever lap pin k15 1",
+    "lever lap pin k15 2",
+    "lever lap pin k16 1",
+    "lever lap pin k16 2",
+    "lever lap pin k17 1",
+    "lever lap pin k17 2",
+    "lever lap pin k18 1",
+    "lever lap pin k18 2",
+    "lever lap pin k19 1",
+    "lever lap pin k19 2",
+    "lever lap pin k110 1",
+    "lever lap pin k110 2",
+    "lever lap pin k20 1",
+    "lever lap pin k20 2",
+    "lever lap pin k21 1",
+    "lever lap pin k21 2",
+    "lever lap pin k22 1",
+    "lever lap pin k22 2",
+    "lever lap pin k23 1",
+    "lever lap pin k23 2",
+    "lever lap pin k24 1",
+    "lever lap pin k24 2",
+    "lever lap pin k25 1",
+    "lever lap pin k25 2",
+    "lever lap pin k26 1",
+    "lever lap pin k26 2",
+    "lever lap pin k27 1",
+    "lever lap pin k27 2",
+    "lever lap pin k28 1",
+    "lever lap pin k28 2",
+    "lever lap pin k29 1",
+    "lever lap pin k29 2",
+    "lever lap pin k210 1",
+    "lever lap pin k210 2",
+    "lever lap pin k30 1",
+    "lever lap pin k30 2",
+    "lever lap pin k31 1",
+    "lever lap pin k31 2",
+    "lever lap pin k32 1",
+    "lever lap pin k32 2",
+    "lever lap pin k33 1",
+    "lever lap pin k33 2",
+    "lever lap pin k34 1",
+    "lever lap pin k34 2",
+    "lever lap pin k35 1",
+    "lever lap pin k35 2",
+    "lever lap pin k36 1",
+    "lever lap pin k36 2",
+    "lever lap pin k37 1",
+    "lever lap pin k37 2",
+    "lever lap pin k38 1",
+    "lever lap pin k38 2",
+    "lever lap pin k39 1",
+    "lever lap pin k39 2",
+    "lever lap pin k310 1",
+    "lever lap pin k310 2",
+    "lever lap pin space4 1",
+    "lever lap pin space4 2",
+    "lever lap pin space6 1",
+    "lever lap pin space6 2",
+    "lever lap pin shift 1",
+    "lever lap pin shift 2",
+    "lever lap pin back 1",
+    "lever lap pin back 2"
    ]
   },
   {
@@ -1525,7 +1610,7 @@
    "kind": "print",
    "group": "select",
    "mat": "PETG",
-   "note": "планка выбора; печатается двумя частями",
+   "note": "планка выбора; печатается целиком, по диагонали стола (ред. 0.16b: была из двух частей встык)",
    "qty": 3,
    "vol": 6678.0,
    "names": [
@@ -1557,7 +1642,7 @@
    "kind": "print",
    "group": "select",
    "mat": "PETG",
-   "note": "планка выбора; печатается двумя частями",
+   "note": "планка выбора; печатается целиком, по диагонали стола (ред. 0.16b: была из двух частей встык)",
    "qty": 4,
    "vol": 8328.599999999999,
    "names": [
@@ -1586,11 +1671,23 @@
    ]
   },
   {
+   "id": "sel_comb_splice",
+   "kind": "cut",
+   "group": "select",
+   "mat": "Д16Т",
+   "note": "накладка на стык половин гребёнки тяг выбора: лист 1,5 мм, по два винта М2 в каждую половину (ред. 0.16b)",
+   "qty": 1,
+   "vol": 1680.0,
+   "names": [
+    "selector comb splice"
+   ]
+  },
+  {
    "id": "sel_comb",
    "kind": "print",
    "group": "select",
    "mat": "PETG",
-   "note": "гребёнка тяг выбора: отверстия открыты к переднему краю, их закрывают замки (ред. 0.16b)",
+   "note": "гребёнка тяг выбора: отверстия открыты к переднему краю, их закрывают замки; печатается двумя частями, стык под накладкой (ред. 0.16b)",
    "qty": 1,
    "vol": 29248.77000000001,
    "names": [
@@ -3187,7 +3284,7 @@
    "kind": "print",
    "group": "carriage",
    "mat": "PETG",
-   "note": "модуль 1,0106 мм; печатается двумя частями",
+   "note": "модуль 1,0106 мм; печатается целиком, по диагонали стола",
    "qty": 1,
    "vol": 9488.172700953508,
    "names": [
@@ -3359,7 +3456,7 @@
    "mat": "Д16Т",
    "note": "рычаг возврата каретки и перевода строки: лист Д16Т 2 мм, рука к пишущему с отгибом вниз; ход около 30° до упора рейки, дальше ведёт каретку (ред. 0.16b)",
    "qty": 1,
-   "vol": 2016.6647904405934,
+   "vol": 1999.9951001267705,
    "names": [
     "return lever"
    ]
@@ -3369,9 +3466,9 @@
    "kind": "print",
    "group": "carriage",
    "mat": "PETG",
-   "note": "грибок рычага возврата, надет на конец руки на клею (ред. 0.16b)",
+   "note": "грибок рычага возврата на конце руки: винт М3 сверху сквозь руку во вставку М3×4 в грибке (ред. 0.16b)",
    "qty": 1,
-   "vol": 1858.216394717197,
+   "vol": 1723.6124917236461,
    "names": [
     "return lever grip"
    ]
@@ -4355,7 +4452,7 @@
    "kind": "print",
    "group": "drive",
    "mat": "PETG",
-   "note": "щёки двигателя; печатаются плашмя, двумя частями",
+   "note": "щёка двигателя; печатается плашмя целиком (ред. 0.16b: была из двух частей встык)",
    "qty": 2,
    "vol": 163944.55788920383,
    "names": [
@@ -4663,6 +4760,18 @@
    "names": [
     "key comb tab -1",
     "key comb tab +1"
+   ]
+  },
+  {
+   "id": "comb_tab_key_mid",
+   "kind": "print",
+   "group": "keys",
+   "mat": "PETG",
+   "note": "средняя лапка гребёнки клавиш под стыком её половин, по винту М2 в каждую (ред. 0.16b)",
+   "qty": 1,
+   "vol": 1356.6000000000042,
+   "names": [
+    "key comb tab 0"
    ]
   },
   {

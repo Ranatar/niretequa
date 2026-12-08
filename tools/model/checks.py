@@ -36,6 +36,8 @@ ALLOW = [
     ('governor leaf spring', 'governor sliding collar'), ('governor leaf spring', 'governor fixed collar'), ('governor weight', 'governor leaf spring'),
     ('governor brake plate', 'governor arbor'), ('governor brake plate', 'base plate'),
     # rev. 0.14b: key return springs under the levers, their bar and posts; the stem's collar under the comb (rest stop)
+    # rev. 0.16b: the stems in their caps' sockets; the pins across the laps of the levers printed in two pieces
+    ('cap ', 'stem '), ('lever lap pin', 'lever '),
     ('key return spring', 'lever '), ('key return spring', 'key return bar'), ('key return bar post', 'key return bar'),
     ('key return bar post', 'base plate'),
     # rev. 0.14 (physics checks): the clips on the lever pivot rod (in their grooves, against the brackets)

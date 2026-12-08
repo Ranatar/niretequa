@@ -152,7 +152,10 @@ def keyboard(st):
         z0 = STEM_Z0
         # rev. 0.14b: every stem is 3 x 4 mm, as wide as the lever: its lower end goes down between the code plates of
         # the neighbouring levers (0.2 mm on each side of a lever); not round, so no cap turns about its stem
-        stem = box(sx - STEM_X, sx + STEM_X, k['y'] - STEM_Y, k['y'] + STEM_Y, z0 + 1.0, k['top'] - 8)
+        # rev. 0.16b: the stem goes 4 mm up into its cap (a socket, press fit, no glue); it used to end at the cap's
+        # underside, the cap standing on its end. A cap on a bridge (below) has its socket in the bridge
+        top = k['top'] - (8 if abs(sx - k['x']) > 0.1 else 4)
+        stem = box(sx - STEM_X, sx + STEM_X, k['y'] - STEM_Y, k['y'] + STEM_Y, z0 + 1.0, top)
         # the collar's foot is an arc (R 6 about X): it rolls on the lever, which tilts 5 deg over the stroke
         foot = cyl((sx - 3, k['y'], z0 + COLLAR_R), (sx + 3, k['y'], z0 + COLLAR_R), COLLAR_R, 48)
         stem = stem + (box(sx - STEM_X, sx + STEM_X, k['y'] - COLLAR_Y, k['y'] + COLLAR_Y, z0, P.COMB_Z[0]) ^ foot) + \
@@ -177,12 +180,12 @@ def keyboard(st):
     holes = [hole(k) for k in key_list() if k['kind'] != 'space']
     comb = comb - union(holes)
     parts.append(Part('key comb', 'keys', 'print', comb, (110, 112, 120), 'comb', 'PETG',
-                      note='печатается двумя частями, стыкуется на накладке', printable=with_rebuild(lambda comb=comb: split_planes(comb, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
+                      note='печатается двумя частями; стык над средней лапкой бруса, по винту М2 в каждую половину (ред. 0.16b)', printable=with_rebuild(lambda comb=comb: split_planes(comb, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
     # space bar guide: a second, short comb under the space bars
     sc = box(-120, 120, P.SPACE_Y - 9, P.SPACE_Y + 9, *P.COMB_Z) - union(
         [hole(k) for k in key_list() if k['kind'] == 'space'])
     parts.append(Part('space comb', 'keys', 'print', sc, (110, 112, 120), 'comb_space', 'PETG',
-                      printable=with_rebuild(lambda sc=sc: split_planes(sc, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
+                      note='печатается целиком, по диагонали стола (ред. 0.16b)'))
     return parts
 
 
@@ -334,6 +337,11 @@ def levers(st):
         m = lever_move(lever_mesh(k), k, frac)
         parts.append(Part(f"lever {k['id']}", 'levers', 'print', m, COL['lever'], 'lever', 'PETG',
                           mov=f"key{k['n']}", printable=with_rebuild(lambda k=k: lever_pieces(k), lambda m, k=k: lever_pieces(k, m))))
+        if lever_split(k):
+            for i, pin in enumerate(lap_pins(k)):
+                parts.append(Part(f"lever lap pin {k['id']} {i + 1}", 'levers', 'buy', lever_move(pin, k, frac), COL['steel'], 'pin2x3',
+                                  'сталь', note='штифт 2×3 мм поперёк нахлёста рычага, в натяг, заподлицо с гранями (ред. 0.16b)',
+                                  mov=f"key{k['n']}"))
     zc = (P.LEVER_Z0 + P.LEVER_Z1) / 2
     # rev. 0.14 (physics checks): the rod ended 2 mm short of its brackets; it passes through them, E-clips outside
     parts.append(Part('lever pivot rod', 'levers', 'buy', cyl((-157.5, P.LEVER_PIVOT_Y, zc), (157.5, P.LEVER_PIVOT_Y, zc), 2.0, 16),
@@ -418,12 +426,31 @@ def split_planes(m, axis, cuts):
     return out
 
 
+LAP_Y = (-160.0, -120.0)              # rev. 0.16b: the lap of a lever printed in two pieces (was -150 .. -130)
+LAP_PIN_Y = (-155.0, -125.0)          # two steel pins 2 x 3 across the lap, pressed in, flush with both faces
+BED_DIAG = 215.0                      # the bed is 220 x 220; a lever laid diagonally fits if (L + H) / sqrt 2 <= this
+
+
+def lever_split(k):
+    """rev. 0.16b: a lever is printed in two pieces only if it does not fit the bed laid diagonally (row 0 fits)."""
+    b = lever_mesh(k).bounding_box()
+    return (b[4] - b[1] + b[5] - b[2]) / math.sqrt(2) > BED_DIAG
+
+
+def lap_pins(k):
+    """The two pins of a split lever's lap, at rest (axis X, through the lever's thickness)."""
+    x = k['lx']; zc = (P.LEVER_Z0 + P.LEVER_Z1) / 2
+    return [cyl((x - P.LEVER_T / 2, y, zc), (x + P.LEVER_T / 2, y, zc), 1.0, 16) for y in LAP_PIN_Y]
+
+
 def lever_pieces(k, m=None):
-    """Long levers are printed in two pieces with a lap joint 20 mm long (glued and two M2 screws)."""
+    """Levers longer than the bed's diagonal are printed in two pieces with a lap 40 mm long, half the thickness each,
+    and two steel pins 2 x 3 pressed across it flush with both faces (rev. 0.16b: no glue; screw heads would not pass
+    between the levers, 1.75 mm apart)."""
     m = lever_mesh(k) if m is None else m; x = k['lx']
-    if P.LEVER_TAIL_Y - (k['y'] - 4) <= 205:
+    if not lever_split(k):
         return [lay_flat_x(m)]
-    y0, y1 = -150.0, -130.0
+    y0, y1 = LAP_Y
     big = 1000
     front = (m ^ box(x - 5, x + 5, -big, y0, -big, big)) + (m ^ box(x - 5, x, y0, y1, -big, big))
     rear = (m ^ box(x - 5, x + 5, y1, big, -big, big)) + (m ^ box(x, x + 5, y0, y1, -big, big))
@@ -1052,8 +1079,7 @@ def selectors(st):
         rod = rod + box(rx + FINGER_X[0], rx + FINGER_X[1], fy[0], fy[1], P.UF_Z - 4.0, P.UF_Z - 2.0)
         rod = rod + zcyl(rx, yb, 87.0, 88.5, 2.4, 16)          # rev. 0.9b: collar resting on the comb (the rest stop of the bar)
         parts.append(Part(f'selector bar {b}', 'select', 'print', bar.translate((0, 0, up)), COL['bail'], f'sel_bar_{b[0]}', 'PETG',
-                          note='планка выбора; печатается двумя частями', mov=f'bit{b}',
-                          printable=with_rebuild(lambda bar=bar: split_planes(bar, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
+                          note='планка выбора; печатается целиком, по диагонали стола (ред. 0.16b: была из двух частей встык)', mov=f'bit{b}'))
         parts.append(Part(f'selector rod {b}', 'select', 'buy', rod.translate((0, 0, up)), COL['steel'], 'rod3x40', 'сталь',
                           'пруток 3 мм', mov=f'bit{b}'))
     # comb guiding the selector rods (fixed, on the selector posts)
@@ -1077,8 +1103,12 @@ def selectors(st):
         comb = comb - zcyl(rx + 4.75, -6.25, 83.0, 86.0, 0.8, 12)
         parts.append(Part(f'selector comb keeper {b}', 'select', 'print', kp, (110, 112, 120), 'sel_comb_keeper', 'PETG',
                           note='замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)'))
+    # rev. 0.16b: the comb is printed in two pieces split at x = 0 and each was held only at its outer end (the posts):
+    # a plate of Д16Т 1.5 mm over the split, two M2 into each piece
+    parts.append(Part('selector comb splice', 'select', 'cut', box(-20.0, 20.0, -8.0, 20.0, 87.0, 88.5), COL['steel'], 'sel_comb_splice',
+                      'Д16Т', note='накладка на стык половин гребёнки тяг выбора: лист 1,5 мм, по два винта М2 в каждую половину (ред. 0.16b)'))
     parts.append(Part('selector comb', 'select', 'print', comb, (110, 112, 120), 'sel_comb', 'PETG',
-                      note='гребёнка тяг выбора: отверстия открыты к переднему краю, их закрывают замки (ред. 0.16b)',
+                      note='гребёнка тяг выбора: отверстия открыты к переднему краю, их закрывают замки; печатается двумя частями, стык под накладкой (ред. 0.16b)',
                       printable=with_rebuild(lambda comb=comb: split_planes(comb, 0, [0.0]), lambda m: split_planes(m, 0, [0.0]))))
     return parts
 
@@ -2127,7 +2157,7 @@ def carriage(st):
     rack = rack + box(xc - P.CAR_HALF - 3, xc - 115, P.CAR_RAIL_HI[0] + 6, rack_y - 1.2, P.CAR_RAIL_LO[1] - 2, P.CAR_RAIL_LO[1] + 4)
     rack = rack + box(xc + 115, xc + P.CAR_HALF + 3, P.CAR_RAIL_HI[0] + 6, rack_y - 1.2, P.CAR_RAIL_LO[1] - 2, P.CAR_RAIL_LO[1] + 4)
     parts.append(Part('carriage rack', 'carriage', 'print', rack, COL['carriage'], 'rack', 'PETG',
-                      note='модуль 1,0106 мм; печатается двумя частями', mov='carriage'))
+                      note='модуль 1,0106 мм; печатается целиком, по диагонали стола', mov='carriage'))
     parts += margins(st, rack_y)
     parts += roller_knobs(st) + return_lever(st)
     # paper: from the guide up past the print line, round the roller onto the rest. rev. 0.16a: out of the nip (the pinch
@@ -2381,11 +2411,16 @@ def return_lever(st):
     lv = lv + geo.Manifold.batch_hull([box(xA - 3.0, xA + 3.0, yb_, yb_ + 0.01, zl0, zl1), box(xA - 3.0, xA + 3.0, yt + 12.0, yt + 12.01, zt - 1.0, zt + 1.0)])
     lv = lv + box(xA - 3.0, xA + 3.0, yt - 8.0, yt + 12.01, zt - 1.0, zt + 1.0)                     # the end, straight, into the grip
     lv = lv - box(xA + d0 - 1.6, xA + d0 + 8.5, yA - 1.55, yA + 1.55, zl0 - 1, zl1 + 1) - zcyl(xA, yA, zl0 - 1, zl1 + 1, 1.55, 16)
+    lv = lv - zcyl(xA, yt - 2.0, zt - 2.0, zt + 2.0, 1.65, 16)          # rev. 0.16b: the hole for the grip's screw
     parts.append(Part('return lever', 'carriage', 'cut', rotz(lv, th, xA, yA), (200, 60, 60), 'return_lever', 'Д16Т',
                       note='рычаг возврата каретки и перевода строки: лист Д16Т 2 мм, рука к пишущему с отгибом вниз; ход около 30° до упора рейки, дальше ведёт каретку (ред. 0.16b)', mov='retlever'))
     grip = cyl((xA, yt + 4.0, zt), (xA, yt - 14.0, zt), 6.0, 24) - box(xA - 3.05, xA + 3.05, yt - 8.05, yt + 4.05, zt - 1.05, zt + 1.05)
+    # rev. 0.16b: no glue -- an M3 from the top through the grip and the arm's end into an insert in the grip's lower half
+    # (a counterbore for the head, a hole for the shank, a bore for the insert M3 x 4)
+    ys = yt - 2.0
+    grip = grip - zcyl(xA, ys, zt + 3.5, zt + 7.0, 2.9, 24) - zcyl(xA, ys, zt - 1.0, zt + 4.0, 1.65, 16) - zcyl(xA, ys, zt - 5.5, zt - 1.0, 2.0, 16)
     parts.append(Part('return lever grip', 'carriage', 'print', rotz(grip, th, xA, yA), (60, 62, 70), 'ret_grip', 'PETG',
-                      note='грибок рычага возврата, надет на конец руки на клею (ред. 0.16b)', mov='retlever'))
+                      note='грибок рычага возврата на конце руки: винт М3 сверху сквозь руку во вставку М3×4 в грибке (ред. 0.16b)', mov='retlever'))
     br = box(xA - 4.0, x0 - 2.5, yA - 4.0, yA + 4.0, zg0, zg1) + zcyl(xA, yA, zg0, zg1, 4.5, 24)
     br = br - zcyl(xA, yA, zg0 - 1, zg1 + 1, 1.55, 16)
     parts.append(Part('return lever bracket', 'carriage', 'print', br, COL['carriage'], 'ret_lever_br', 'PETG',
@@ -2956,9 +2991,7 @@ def drive(st):
         plate = plate - cyl((xp - 3, yb, zb), (xp + 3, yb, zb), 5.1, 24) - cyl((xp - 3, y1, z1), (xp + 3, y1, z1), 3.1, 16)
         plate = plate - cyl((xp - 3, y2, z2), (xp + 3, y2, z2), 2.1, 16)
         parts.append(Part(f'motor cheek {xp:.0f}', 'drive', 'print', plate, (110, 112, 120), 'motor_cheek', 'PETG',
-                          note='щёки двигателя; печатаются плашмя, двумя частями',
-                          printable=with_rebuild(lambda plate=plate: split_planes(plate, 1, [yb + 30]),
-                                                 lambda m, yb=yb: split_planes(m, 1, [yb + 30]))))
+                          note='щёка двигателя; печатается плашмя целиком (ред. 0.16b: была из двух частей встык)'))
     parts.append(Part('lay shaft bearing', 'drive', 'print', box(X_LAY - 5, X_LAY + 5, -80, -70, 0, zC + 6) -
                       cyl((X_LAY, -81, zC), (X_LAY, -69, zC), 2.1, 16), (110, 112, 120), 'lay_bearing', 'PETG'))
     return parts

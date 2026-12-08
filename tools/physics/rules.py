@@ -34,6 +34,26 @@ def rule(pa, pb):
     if {a, b} in ({'lever keeper', 'pivot bracket -148'}, {'lever keeper', 'pivot bracket +148'}):
         return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
                     note='прижимная планка рычагов на кронштейне оси, винт М3 (ред. 0.16b)')
+    # --- rev. 0.16b: glue taken out of the machine
+    if any(n.startswith('lever lap pin ') for n in both) and any(n.startswith('lever ') and not n.startswith('lever lap pin') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R16B,
+                    note='штифт 2×3 поперёк нахлёста рычага, печатаемого из двух частей: в натяг, заподлицо с гранями (ред. 0.16b)')
+    if any(n.startswith('governor leaf spring') for n in both) and (any(n.startswith('governor weight') for n in both) or
+                                                                   any(n.endswith(' collar') and n.startswith('governor') for n in both)):
+        return dict(type='rigid', fastener='solder', status='described', doc=R16B,
+                    note='плоская пружина регулятора впаяна в латунную муфту, грузик напаян на её конец (ред. 0.16b)')
+    if both == {'key comb tab 0', 'key comb'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
+                    note='средняя лапка под стыком половин гребёнки клавиш, по винту М2 в каждую (ред. 0.16b)')
+    if both == {'key comb tab 0', 'comb bridge'}:
+        return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
+                    note='средняя лапка гребёнки клавиш на брусе, винт М3 (ред. 0.16b)')
+    if both == {'selector comb splice', 'selector comb'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
+                    note='накладка на стык половин гребёнки тяг выбора, по два винта М2 в каждую половину (ред. 0.16b)')
+    if both == {'return lever grip', 'return lever'}:
+        return dict(type='rigid', fastener='screw M3 + insert', status='described', doc=R16B,
+                    note='грибок на конце руки: винт М3 сверху сквозь руку во вставку в нижней половине грибка (ред. 0.16b)')
     if any(n.endswith(' drive bellcrank post') for n in both) and 'U-frame base' in both:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
                     note='стойки оси качалки на плите рамы U (ред. 0.16b)')
@@ -88,7 +108,7 @@ def rule(pa, pb):
                     note='касание корпуса с механизмом')
     # --- keys: cap on stem
     if {ga, gb} == {'keys'} and any(n.startswith('cap ') for n in both) and any(n.startswith('stem ') for n in both):
-        return dict(type='rigid', fastener='press', status='described', doc=R14, note='колпачок на штоке: посадка с натягом и капля клея (ред. 0.14)')
+        return dict(type='rigid', fastener='press', status='described', doc=R14, note='колпачок на штоке: шток входит в гнездо колпачка на 4 мм (у колпачков на перемычке — на 3 мм), посадка с натягом, без клея (ред. 0.16b)')
     # --- shuttle: type blocks in sockets with an adjusting screw; comb pins pressed into the ring
     if 'shuttle' in both:
         o = pb if a == 'shuttle' else pa

@@ -100,7 +100,11 @@
 заготовок и нашла два места: запорная гребёнка распадалась прорезями на
 47 зубьев (теперь зубья стоят на ножках на хребте под ней), а от
 площадки плиты рамы U прорези толкателей кулачков отрезали два островка
-(убраны).</p>
+(убраны). Клей убран из машинки (): рычаги длиннее стола соединены
+штифтами по нахлёсту (винтам там не было места), планки выбора и щёки
+двигателя печатаются целиком, стыки половин гребёнок легли на лапку и
+накладку, колпачки сидят на штоках в гнёздах, грибок рычага возврата —
+на винте.</p>
 <p><strong>Что нового в редакции 0.16a.</strong> Над подающим валиком
 стоит отклонитель бумаги: из-под прижимных роликов лист выходил
 вертикально вверх, и ничто не уводило его на подставку; теперь печатная
@@ -7225,7 +7229,7 @@ class="header-section-number">19.5</span> Физические проверки<
 <tr class="odd">
 <td style="text-align: left;">тел (по замыслу / объявлено / в
 модели)</td>
-<td style="text-align: right;">356 / 398 / 684</td>
+<td style="text-align: right;">356 / 398 / 641</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">тел без пути к раме (по замыслу)</td>
@@ -7284,7 +7288,7 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="odd">
 <td style="text-align: left;">строк в списке недостающего крепежа</td>
-<td style="text-align: right;">535</td>
+<td style="text-align: right;">494</td>
 </tr>
 </tbody>
 </table>
@@ -7386,10 +7390,11 @@ class="math inline">\times</span>4 мм опущен до рычага и пр�
 кареток MGN12). Крепёж стыков в 0.14 назван
 (<code>tools/physics/rules.py</code>): детали на плите узла — винты М3 в
 резьбу плиты Д16Т; сборка каретки — винты М3, LM8UU в запрессовку;
-колпачки — посадка с натягом и капля клея; стержни выбора и прутки
-ярусов — в запрессовку; упоры корпуса — винты М3 во вставки. Из 468
-строк перечня <code>gen/physics/stage1_missing.csv</code> без названного
-крепежа осталось 22 — пары деталей одного движения.</p></li>
+колпачки — шток в гнезде колпачка с натягом (ред. 0.16b: без клея);
+стержни выбора и прутки ярусов — в запрессовку; упоры корпуса — винты М3
+во вставки. Из 468 строк перечня
+<code>gen/physics/stage1_missing.csv</code> без названного крепежа
+осталось 22 — пары деталей одного движения.</p></li>
 <li><p><strong>Весом работали</strong> клавиши и планки разрядов r2, r8:
 в 0.14 у клавиш возвратные пружины (с дополнения — под рычагом,
 0,2–0,29 Н на клавише), у планок — 0,2 Н.</p></li>
@@ -7726,7 +7731,7 @@ style="text-align: right;">170<span>,</span>3–170<span>,</span>6</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">каретка: запас до Д, мс</td>
-<td style="text-align: right;">14<span>,</span>4–126<span>,</span>6</td>
+<td style="text-align: right;">14<span>,</span>5–126<span>,</span>6</td>
 <td style="text-align: right;">41<span>,</span>8–43<span>,</span>6</td>
 <td style="text-align: right;">14<span>,</span>6–127<span>,</span>5</td>
 <td style="text-align: right;">13<span>,</span>3–108<span>,</span>6</td>
@@ -8253,7 +8258,13 @@ class="math inline">\cdot</span>м (знак E006, запас 7 % до 39,4), 
 class="math inline">\cdot</span>м); с нынешней (6,83) в его разбросе из
 200 сочетаний не проходят четыре: одно — каретка, три — пробел на полном
 заводе при большом трении, где прижим толкателя взвода 0,25–0,30 Н при
-пороге 0,3; таблица вариантов регулятора пересчитана.</p>
+пороге 0,3; таблица вариантов регулятора пересчитана. После того как из
+машинки убран клей (; 1047 деталей: 74 штифта нахлёста рычагов, средняя
+лапка гребёнки клавиш, накладка гребёнки тяг выбора) ступени повторены
+ещё раз: ступень 1 по замыслу та же (356 тел, в рабочем положении ничего
+не падает и не оседает), недостающего крепежа в перечне 494 строки
+вместо 535; приведённая масса клавиши 99,8 г вместо 99,7, времена
+клавиши и все числа ступени 2б — в пределах 0,1 мс прежних.</p>
 <p><strong>Что не проверено.</strong> Без стенда остаются характеристика
 тормоза регулятора (уставка и крутизна: в расчёте 0,08 Н<span
 class="math inline">\cdot</span>м на рад/с; с пружиной из стали 2000 МПа
@@ -8326,9 +8337,11 @@ class="header-section-number">19.7</span> Печать</h2>
 <p>Все печатные детали уложены на стол 220<span
 class="math inline">\times</span>220 мм: укладка выбирает положение с
 наименьшей высотой, литерные блоки и кодовые пластины печатаются в
-заданном положении (литеры лицом вверх). Рычаги длиннее стола и
-печатаются двумя частями с замком внахлёст на 20 мм; клавишная гребёнка
-— двумя частями.</p>
+заданном положении (литеры лицом вверх). Рычаги длиннее диагонали стола
+печатаются двумя частями с нахлёстом на 40 мм и двумя штифтами 2<span
+class="math inline">\times</span>3 поперёк него (ряд 0 — целиком, по
+диагонали); клавишная гребёнка и гребёнка тяг выбора — двумя частями,
+стык на лапке или под накладкой ().</p>
 <div class="center">
 <table>
 <thead>
@@ -9261,11 +9274,12 @@ class="header-section-number">20.2</span> Цикл</h2>
 пропорционально корню момента, и на полном заводе вал крутился бы вдвое
 быстрее задуманного. Тормоз — граммофонного типа: на той же оси слева от
 шестерни регулятора три латунных грузика на плоских пружинах между
-неподвижной и скользящей муфтами; выше уставки (0,25 с на свободный
-оборот циклового вала, 25 рад/с) грузики расходятся, скользящая муфта
-прижимается войлоком к неподвижной тормозной шайбе, и лишний момент
-пружины уходит в трение. Шайба на стойке служит и левой опорой оси;
-уставка — её винтом, на стенде (§19.5).</p>
+неподвижной и скользящей муфтами (пружины впаяны в муфты, грузики
+напаяны на их концы); выше уставки (0,25 с на свободный оборот циклового
+вала, 25 рад/с) грузики расходятся, скользящая муфта прижимается
+войлоком к неподвижной тормозной шайбе, и лишний момент пружины уходит в
+трение. Шайба на стойке служит и левой опорой оси; уставка — её винтом,
+на стенде (§19.5).</p>
 <p><strong>Энергия на знак.</strong> Пружина держит на валу постоянный
 момент, и за оборот отдаёт <span class="math inline">2\pi\tau</span>
 независимо от знака: часть уходит на потери в кулачках при разгоне и
@@ -10214,8 +10228,8 @@ label="sec:asmorder"></span> Листы показывают, из чего со
 ставится подузлом (так собирают кольцо шрифта с кодовыми гребёнками и
 челноком); рычаг клавиши с кодовой пластиной и её установочными винтами
 собирается на верстаке всегда; если нельзя и так — опора переносится
-вперёд, к детали. Остаются 59 деталей, которые держат рукой, пока не
-встанет то, на чём они стоят, из них 30 — не дольше трёх шагов: кулачки
+вперёд, к детали. Остаются 61 деталей, которые держат рукой, пока не
+встанет то, на чём они стоят, из них 29 — не дольше трёх шагов: кулачки
 и колёса, сквозь которые затем проходит вал, рычаги до своей оси;
 остальных (тяги выбора с замками до гребёнки, рычаг B до тяги, колесо
 промежуточного вала, планки рамок до каретки ярусов и др.) — дольше:
@@ -10223,13 +10237,13 @@ label="sec:asmorder"></span> Листы показывают, из чего со
 они стоят, не поставить раньше. На странице у каждой такой детали
 сказано, что её держит и через сколько шагов это поставят. Готовый
 порядок проверен заново (<code>verify.py</code>): каждый шаг проведён по
-своему пути сквозь детали, поставленные к нему. Итог: 971 деталей
-(печатных 522, вставок корпуса 34, покупных 379, из заготовок 35,
-лента), 72 подузлов, 1043 шагов; по прямой ставятся 954, с изгибом — 17,
-невыполнимых шагов — 0. Страница <code>tpm2-assembly.html</code> (рядом
-со страницей модели) показывает этот порядок анимацией на геометрии
-модели — всю машинку или любой узел, с остальным собранным прозрачным,
-скрытым или как есть.</p>
+своему пути сквозь детали, поставленные к нему. Итог: 1047 деталей
+(печатных 523, вставок корпуса 34, покупных 453, из заготовок 36,
+лента), 75 подузлов, 1122 шагов; по прямой ставятся 1030, с изгибом —
+17, невыполнимых шагов — 0. Страница <code>tpm2-assembly.html</code>
+(рядом со страницей модели) показывает этот порядок анимацией на
+геометрии модели — всю машинку или любой узел, с остальным собранным
+прозрачным, скрытым или как есть.</p>
 <p>Первый прогон нашёл шесть мест, где модель нельзя было собрать:
 детали в них сцеплялись так, что ни одну нельзя было ввести ни прямым
 ходом, ни поворотом на своей оси. Все шесть переделаны без клея:</p>
@@ -10303,6 +10317,55 @@ class="math inline">\times</span>16 с одной стороны (с друго�
 планка-направляющая на правом подшипнике цикла: пазы открыты вперёд
 (снизу у толкателя ролик, сверху палец — сквозь отверстие его не
 продеть) и закрываются крышкой.</p></li>
+</ul>
+<p><strong>Без клея.</strong> Клей в машинке оставался в шести местах, и
+почти везде он один держал стык. Теперь клея нет нигде, кроме войлока
+тормоза регулятора; плоские пружины регулятора впаиваются в латунные
+муфты, грузики напаиваются на их концы.</p>
+<ul>
+<li><p><strong>Рычаги клавиш.</strong> Рычаг длиннее стола печатался
+двумя частями с нахлёстом 20 мм по толщине (по 1,5 мм) на клею и двух
+винтах М2. Винты туда не встают: рычаги идут с шагом 4,75 мм при толщине
+3 мм, между соседями 1,75 мм, и все нахлёсты на одной линии — головки
+соседей упёрлись бы друг в друга; стык держал один клей (момент в стыке
+при 3 Н на клавише — 0,33–0,57 Н<span
+class="math inline">\cdot</span>м). Рычаги ряда 0 и «назад на литеру»
+(278 мм) печатаются целиком, по диагонали стола; у остальных 37 нахлёст
+40 мм (<span class="math inline">y</span> от <span
+class="math inline">-160</span> до <span
+class="math inline">-120</span>) и два стальных штифта 2<span
+class="math inline">\times</span>3 мм в натяг поперёк него, в 30 мм друг
+от друга, заподлицо с обеими гранями: на штифт приходится до 18 Н,
+смятие PETG около 6 МПа. Штифты запрессовывают на верстаке, вместе с
+кодовой пластиной.</p></li>
+<li><p><strong>Планки выбора</strong> печатались двумя частями встык (по
+<span class="math inline">x = 0</span>, без замка и крепежа) — подвижная
+планка 3<span class="math inline">\times</span>2,8 мм держалась на
+клеевом шве встык. Их длина 265 мм, по диагонали стола они встают
+целиком (190 мм) и теперь так и печатаются. Так же целиком печатаются
+гребёнка пробела и рейка каретки.</p></li>
+<li><p><strong>Щёки двигателя</strong> печатались стоя, двумя частями
+встык; каждая часть стояла на основании, а вверху, у осей барабана и
+трибки, их ничто не соединяло. Щека (160<span
+class="math inline">\times</span>129 мм) ложится на стол плашмя
+целиком.</p></li>
+<li><p><strong>Гребёнка клавиш</strong> (278<span
+class="math inline">\times</span>76 мм) печатается двумя частями; стык
+по <span class="math inline">x = 0</span> лежит теперь на средней лапке
+от бруса гребёнок, по винту М2 в каждую половину (лапка проходит в 1 мм
+от буртиков штоков переднего ряда). <strong>Гребёнка тяг выбора</strong>
+тоже двумя частями, и каждая половина держалась только на своей крайней
+стойке, неся при этом подвесы направляющей толкателей; стык перекрыт
+накладкой из Д16Т 1,5 мм, по два винта М2 в каждую половину.</p></li>
+<li><p><strong>Колпачки клавиш</strong> стояли на торце штока «на натяге
+и капле клея»: в модели шток кончался у нижней грани колпачка, гнезда не
+было, и держал бы его только клей. Шток теперь входит в гнездо колпачка
+на 4 мм с натягом (у колпачков на перемычке — как и было, на 3 мм в
+перемычке).</p></li>
+<li><p><strong>Грибок рычага возврата</strong> был надет на конец руки
+на клею; теперь его держит винт М3 сверху сквозь грибок и руку во
+вставку М3<span class="math inline">\times</span>4 в нижней половине
+грибка.</p></li>
 </ul>
 <figure>
 <img src="../gen/model/renders/asm_frame.png" />
@@ -11193,15 +11256,15 @@ style="text-align: left;"><code>case standoff side -1 -330</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">118</td>
-<td style="text-align: left;"><code>space comb</code></td>
-<td style="text-align: right;">1</td>
+<td style="text-align: left;"><code>key comb tab -1</code></td>
+<td style="text-align: right;">2</td>
 <td style="text-align: left;">Клавиши и гребёнки</td>
-<td style="text-align: left;">сверху</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">119</td>
-<td style="text-align: left;"><code>key comb tab -1</code></td>
-<td style="text-align: right;">2</td>
+<td style="text-align: left;"><code>key comb tab 0</code></td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">Клавиши и гребёнки</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -11853,28 +11916,28 @@ style="text-align: left;"><code>escapement wheel and pinion</code></td>
 <tr class="even">
 <td style="text-align: right;">210</td>
 <td style="text-align: left;"><code>stem k00</code></td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
 <td style="text-align: left;">Клавиши и гребёнки</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">211</td>
 <td style="text-align: left;"><code>stem k10</code></td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
 <td style="text-align: left;">Клавиши и гребёнки</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">212</td>
 <td style="text-align: left;"><code>stem k20</code></td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
 <td style="text-align: left;">Клавиши и гребёнки</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">213</td>
 <td style="text-align: left;"><code>stem k30</code></td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
 <td style="text-align: left;">Клавиши и гребёнки</td>
 <td style="text-align: left;">—</td>
 </tr>
@@ -11929,97 +11992,83 @@ style="text-align: left;"><code>escapement wheel and pinion</code></td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">221</td>
-<td style="text-align: left;"><code>lever bksp</code></td>
-<td style="text-align: right;">1</td>
+<td style="text-align: left;"><code>lever k00</code></td>
+<td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">222</td>
-<td style="text-align: left;"><code>lever k00</code></td>
+<td style="text-align: left;"><code>lever k10</code></td>
 <td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">223</td>
-<td style="text-align: left;"><code>lever k00</code></td>
+<td style="text-align: left;"><code>lever k10</code></td>
 <td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">224</td>
-<td style="text-align: left;"><code>lever k10</code></td>
+<td style="text-align: left;"><code>lever k20</code></td>
 <td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">225</td>
-<td style="text-align: left;"><code>lever k10</code></td>
+<td style="text-align: left;"><code>lever k20</code></td>
 <td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">226</td>
-<td style="text-align: left;"><code>lever k20</code></td>
+<td style="text-align: left;"><code>lever k30</code></td>
 <td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">227</td>
-<td style="text-align: left;"><code>lever k20</code></td>
+<td style="text-align: left;"><code>lever k30</code></td>
 <td style="text-align: right;">11</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">228</td>
-<td style="text-align: left;"><code>lever k30</code></td>
-<td style="text-align: right;">11</td>
+<td style="text-align: left;"><code>lever shift</code></td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">229</td>
-<td style="text-align: left;"><code>lever k30</code></td>
-<td style="text-align: right;">11</td>
+<td style="text-align: left;"><code>lever shift</code></td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">230</td>
-<td style="text-align: left;"><code>lever shift</code></td>
-<td style="text-align: right;">1</td>
+<td style="text-align: left;"><code>lever space4</code></td>
+<td style="text-align: right;">2</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">231</td>
-<td style="text-align: left;"><code>lever shift</code></td>
-<td style="text-align: right;">1</td>
+<td style="text-align: left;"><code>lever space4</code></td>
+<td style="text-align: right;">2</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">232</td>
-<td style="text-align: left;"><code>lever space4</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">Рычаги клавиш</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">233</td>
-<td style="text-align: left;"><code>lever space4</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">Рычаги клавиш</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">234</td>
 <td style="text-align: left;"><code>lift collar</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
@@ -12027,7 +12076,7 @@ style="text-align: left;"><code>escapement wheel and pinion</code></td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">235</td>
+<td style="text-align: right;">233</td>
 <td style="text-align: left;"><code>lift fork</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
@@ -12035,7 +12084,7 @@ style="text-align: left;"><code>escapement wheel and pinion</code></td>
 <td style="text-align: left;">снизу</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">236</td>
+<td style="text-align: right;">234</td>
 <td style="text-align: left;"><code>lift output guide</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
@@ -12043,21 +12092,21 @@ style="text-align: left;"><code>escapement wheel and pinion</code></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">237</td>
+<td style="text-align: right;">235</td>
 <td style="text-align: left;"><code>lock bail guide +1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">238</td>
+<td style="text-align: right;">236</td>
 <td style="text-align: left;"><code>lock bail guide -1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">239</td>
+<td style="text-align: right;">237</td>
 <td style="text-align: left;"><code>hammer lock lever</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
@@ -12065,471 +12114,488 @@ style="text-align: left;"><code>escapement wheel and pinion</code></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">240</td>
+<td style="text-align: right;">238</td>
 <td style="text-align: left;"><code>read lock lever</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">241</td>
+<td style="text-align: right;">239</td>
 <td style="text-align: left;"><code>line space guide</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">снизу</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">242</td>
+<td style="text-align: right;">240</td>
 <td style="text-align: left;"><code>line space pawl</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">243</td>
+<td style="text-align: right;">241</td>
 <td style="text-align: left;"><code>line space pinion</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">244</td>
+<td style="text-align: right;">242</td>
 <td style="text-align: left;"><code>line space rack</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">245</td>
+<td style="text-align: right;">243</td>
 <td style="text-align: left;"><code>line space ratchet</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">246</td>
+<td style="text-align: right;">244</td>
 <td style="text-align: left;"><code>line space shield</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">247</td>
+<td style="text-align: right;">245</td>
 <td style="text-align: left;"><code>margin abutment</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">248</td>
+<td style="text-align: right;">246</td>
 <td style="text-align: left;"><code>margin stop L</code></td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">249</td>
+<td style="text-align: right;">247</td>
 <td style="text-align: left;"><code>margin strip</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">250</td>
+<td style="text-align: right;">248</td>
 <td style="text-align: left;"><code>memory pawl C</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">251</td>
+<td style="text-align: right;">249</td>
 <td style="text-align: left;"><code>motor cheek 175</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">252</td>
-<td style="text-align: left;"><code>motor cheek 175</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">Двигатель и цикловой вал</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">253</td>
+<td style="text-align: right;">250</td>
 <td style="text-align: left;"><code>motor cheek 228</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
-<td style="text-align: left;">—</td>
+<td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">254</td>
+<tr class="odd">
+<td style="text-align: right;">251</td>
 <td style="text-align: left;"><code>N wire eyelet</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">255</td>
+<tr class="even">
+<td style="text-align: right;">252</td>
 <td style="text-align: left;"><code>N wire housing block</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">256</td>
+<tr class="odd">
+<td style="text-align: right;">253</td>
 <td style="text-align: left;"><code>stop selector bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">снизу</td>
 </tr>
+<tr class="even">
+<td style="text-align: right;">254</td>
+<td style="text-align: left;"><code>stop selector lever</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">255</td>
+<td style="text-align: left;"><code>O bellcrank</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">256</td>
+<td style="text-align: left;"><code>O bellcrank bracket</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Остов</td>
+<td style="text-align: left;">—</td>
+</tr>
 <tr class="odd">
 <td style="text-align: right;">257</td>
-<td style="text-align: left;"><code>stop selector lever</code></td>
+<td style="text-align: left;"><code>O follower</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">258</td>
-<td style="text-align: left;"><code>O bellcrank</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">259</td>
-<td style="text-align: left;"><code>O bellcrank bracket</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Остов</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">260</td>
-<td style="text-align: left;"><code>O follower</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">261</td>
 <td style="text-align: left;"><code>O post</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">262</td>
+<tr class="odd">
+<td style="text-align: right;">259</td>
 <td style="text-align: left;"><code>O rocker</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">263</td>
+<tr class="even">
+<td style="text-align: right;">260</td>
 <td style="text-align: left;"><code>O wire clip</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">264</td>
+<tr class="odd">
+<td style="text-align: right;">261</td>
 <td style="text-align: left;"><code>paper guide</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">265</td>
+<tr class="even">
+<td style="text-align: right;">262</td>
 <td style="text-align: left;"><code>paper rest</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">сверху</td>
 </tr>
+<tr class="odd">
+<td style="text-align: right;">263</td>
+<td style="text-align: left;"><code>memory pawl lifter</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">264</td>
+<td style="text-align: left;"><code>governor pinion</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">265</td>
+<td style="text-align: left;"><code>pivot bracket -148</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Рычаги клавиш</td>
+<td style="text-align: left;">сверху</td>
+</tr>
 <tr class="even">
 <td style="text-align: right;">266</td>
-<td style="text-align: left;"><code>memory pawl lifter</code></td>
+<td style="text-align: left;"><code>pm-u bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">267</td>
-<td style="text-align: left;"><code>governor pinion</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Двигатель и цикловой вал</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">268</td>
-<td style="text-align: left;"><code>pivot bracket -148</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;">Рычаги клавиш</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">269</td>
-<td style="text-align: left;"><code>pm-u bracket</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">270</td>
 <td style="text-align: left;"><code>pm-u detent</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">271</td>
+<tr class="even">
+<td style="text-align: right;">268</td>
 <td style="text-align: left;"><code>pm-u eccentric</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">272</td>
+<tr class="odd">
+<td style="text-align: right;">269</td>
 <td style="text-align: left;"><code>lift push rod bush cap</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">снизу</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">273</td>
+<tr class="even">
+<td style="text-align: right;">270</td>
 <td style="text-align: left;"><code>pusher guide</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">274</td>
+<tr class="odd">
+<td style="text-align: right;">271</td>
 <td style="text-align: left;"><code>pusher guide hanger -1</code></td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">275</td>
+<tr class="even">
+<td style="text-align: right;">272</td>
 <td style="text-align: left;"><code>carriage rack</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">276</td>
+<tr class="odd">
+<td style="text-align: right;">273</td>
 <td style="text-align: left;"><code>reading head</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">277</td>
+<tr class="even">
+<td style="text-align: right;">274</td>
 <td style="text-align: left;"><code>read lock guide</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
 <td style="text-align: left;">—</td>
 </tr>
+<tr class="odd">
+<td style="text-align: right;">275</td>
+<td style="text-align: left;"><code>reading post</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">276</td>
+<td style="text-align: left;"><code>read rocker</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">277</td>
+<td style="text-align: left;"><code>read rocker bracket</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;">снизу</td>
+</tr>
 <tr class="even">
 <td style="text-align: right;">278</td>
-<td style="text-align: left;"><code>reading post</code></td>
+<td style="text-align: left;"><code>read slide B</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">279</td>
-<td style="text-align: left;"><code>read rocker</code></td>
+<td style="text-align: left;"><code>read slide C</code></td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">280</td>
-<td style="text-align: left;"><code>read rocker bracket</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Двигатель и цикловой вал</td>
-<td style="text-align: left;">снизу</td>
+<td style="text-align: left;"><code>read slide B stop</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">281</td>
-<td style="text-align: left;"><code>read slide B</code></td>
+<td style="text-align: left;"><code>reading stem and arm</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">282</td>
-<td style="text-align: left;"><code>read slide C</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">283</td>
-<td style="text-align: left;"><code>read slide B stop</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">284</td>
-<td style="text-align: left;"><code>reading stem and arm</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">285</td>
 <td style="text-align: left;"><code>carriage release bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Остов</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">286</td>
+<tr class="odd">
+<td style="text-align: right;">283</td>
 <td style="text-align: left;"><code>carriage release key</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Остов</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">287</td>
+<tr class="even">
+<td style="text-align: right;">284</td>
 <td style="text-align: left;"><code>dog release sheath stop</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">288</td>
+<tr class="odd">
+<td style="text-align: right;">285</td>
 <td style="text-align: left;"><code>reset wire clip</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">289</td>
+<tr class="even">
+<td style="text-align: right;">286</td>
 <td style="text-align: left;"><code>reset wire eyelet</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">290</td>
+<tr class="odd">
+<td style="text-align: right;">287</td>
 <td style="text-align: left;"><code>paper rest arm -1</code></td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">291</td>
+<tr class="even">
+<td style="text-align: right;">288</td>
 <td style="text-align: left;"><code>return lever grip</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">292</td>
+<tr class="odd">
+<td style="text-align: right;">289</td>
 <td style="text-align: left;"><code>return lever bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">293</td>
+<tr class="even">
+<td style="text-align: right;">290</td>
 <td style="text-align: left;"><code>return rocker post lift</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">294</td>
+<tr class="odd">
+<td style="text-align: right;">291</td>
 <td
 style="text-align: left;"><code>return rocker post rotate</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">295</td>
+<tr class="even">
+<td style="text-align: right;">292</td>
 <td style="text-align: left;"><code>return rocker lift</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">296</td>
+<tr class="odd">
+<td style="text-align: right;">293</td>
 <td style="text-align: left;"><code>return rocker rotate</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Двигатель и цикловой вал</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">297</td>
+<tr class="even">
+<td style="text-align: right;">294</td>
 <td style="text-align: left;"><code>ribbon guide -1</code></td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Лента</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">298</td>
+<tr class="odd">
+<td style="text-align: right;">295</td>
 <td style="text-align: left;"><code>ribbon post +1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Остов</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">299</td>
+<tr class="even">
+<td style="text-align: right;">296</td>
 <td style="text-align: left;"><code>ribbon post -1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Остов</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">300</td>
+<tr class="odd">
+<td style="text-align: right;">297</td>
 <td style="text-align: left;"><code>back rocker</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">301</td>
+<tr class="even">
+<td style="text-align: right;">298</td>
 <td style="text-align: left;"><code>bksp rocker</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">302</td>
+<tr class="odd">
+<td style="text-align: right;">299</td>
 <td style="text-align: left;"><code>rocker bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">303</td>
+<tr class="even">
+<td style="text-align: right;">300</td>
 <td style="text-align: left;"><code>roller knob +1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">снизу</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">304</td>
+<tr class="odd">
+<td style="text-align: right;">301</td>
 <td style="text-align: left;"><code>roller knob -1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">сверху</td>
 </tr>
+<tr class="even">
+<td style="text-align: right;">302</td>
+<td style="text-align: left;"><code>row detent link</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Печатающий узел: плита, деревья,
+фиксаторы</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">303</td>
+<td style="text-align: left;"><code>row detent wedge lug</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Печатающий узел: плита, деревья,
+фиксаторы</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">304</td>
+<td style="text-align: left;"><code>row detent post</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Печатающий узел: плита, деревья,
+фиксаторы</td>
+<td style="text-align: left;">—</td>
+</tr>
 <tr class="odd">
 <td style="text-align: right;">305</td>
-<td style="text-align: left;"><code>row detent link</code></td>
+<td style="text-align: left;"><code>hammer sear bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
@@ -12537,404 +12603,366 @@ style="text-align: left;"><code>return rocker post rotate</code></td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">306</td>
-<td style="text-align: left;"><code>row detent wedge lug</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Печатающий узел: плита, деревья,
-фиксаторы</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">307</td>
-<td style="text-align: left;"><code>row detent post</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Печатающий узел: плита, деревья,
-фиксаторы</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">308</td>
-<td style="text-align: left;"><code>hammer sear bracket</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Печатающий узел: плита, деревья,
-фиксаторы</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">309</td>
 <td style="text-align: left;"><code>sector bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">310</td>
+<tr class="odd">
+<td style="text-align: right;">307</td>
 <td style="text-align: left;"><code>memory sector B</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">311</td>
+<tr class="even">
+<td style="text-align: right;">308</td>
 <td style="text-align: left;"><code>selector bar l1</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
+<tr class="odd">
+<td style="text-align: right;">309</td>
+<td style="text-align: left;"><code>selector bar r1</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">310</td>
+<td style="text-align: left;"><code>selector comb</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
+<td style="text-align: left;">сверху</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">311</td>
+<td style="text-align: left;"><code>selector comb</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
+<td style="text-align: left;">сверху</td>
+</tr>
 <tr class="even">
 <td style="text-align: right;">312</td>
-<td style="text-align: left;"><code>selector bar l1</code></td>
-<td style="text-align: right;">3</td>
+<td style="text-align: left;"><code>selector comb keeper l1</code></td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">313</td>
-<td style="text-align: left;"><code>selector bar r1</code></td>
-<td style="text-align: right;">4</td>
+<td style="text-align: left;"><code>selector comb keeper l2</code></td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">314</td>
-<td style="text-align: left;"><code>selector bar r1</code></td>
-<td style="text-align: right;">4</td>
+<td style="text-align: left;"><code>selector comb keeper l4</code></td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">315</td>
-<td style="text-align: left;"><code>selector comb</code></td>
+<td style="text-align: left;"><code>selector comb keeper r1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">сверху</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">316</td>
-<td style="text-align: left;"><code>selector comb</code></td>
+<td style="text-align: left;"><code>selector comb keeper r2</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">сверху</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">317</td>
-<td style="text-align: left;"><code>selector comb keeper l1</code></td>
+<td style="text-align: left;"><code>selector comb keeper r4</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">318</td>
-<td style="text-align: left;"><code>selector comb keeper l2</code></td>
+<td style="text-align: left;"><code>selector comb keeper r8</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">319</td>
-<td style="text-align: left;"><code>selector comb keeper l4</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">320</td>
-<td style="text-align: left;"><code>selector comb keeper r1</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">321</td>
-<td style="text-align: left;"><code>selector comb keeper r2</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">322</td>
-<td style="text-align: left;"><code>selector comb keeper r4</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">323</td>
-<td style="text-align: left;"><code>selector comb keeper r8</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">324</td>
 <td style="text-align: left;"><code>selector post +1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">325</td>
+<tr class="even">
+<td style="text-align: right;">320</td>
 <td style="text-align: left;"><code>selector post -1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Выбор: толкатели, планки, стержни</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">326</td>
+<tr class="odd">
+<td style="text-align: right;">321</td>
 <td style="text-align: left;"><code>pulley and detent wheel</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">снизу</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">327</td>
+<tr class="even">
+<td style="text-align: right;">322</td>
 <td style="text-align: left;"><code>shift cable bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">328</td>
+<tr class="odd">
+<td style="text-align: right;">323</td>
 <td style="text-align: left;"><code>shift detent wheel</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">329</td>
+<tr class="even">
+<td style="text-align: right;">324</td>
 <td style="text-align: left;"><code>shift rocker</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Каретка</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">330</td>
+<tr class="odd">
+<td style="text-align: right;">325</td>
 <td style="text-align: left;"><code>shuttle</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">331</td>
+<tr class="even">
+<td style="text-align: right;">326</td>
 <td style="text-align: left;"><code>memory sleeve B</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">332</td>
+<tr class="odd">
+<td style="text-align: right;">327</td>
 <td style="text-align: left;"><code>memory sleeve C</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">снизу</td>
 </tr>
+<tr class="even">
+<td style="text-align: right;">328</td>
+<td style="text-align: left;"><code>memory sleeve R</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">329</td>
+<td style="text-align: left;"><code>cap space4</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Клавиши и гребёнки</td>
+<td style="text-align: left;">сзади</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">330</td>
+<td style="text-align: left;"><code>cap space6</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Клавиши и гребёнки</td>
+<td style="text-align: left;">сзади</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">331</td>
+<td style="text-align: left;"><code>cycle stop arm</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">332</td>
+<td style="text-align: left;"><code>stop bellcrank</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">—</td>
+</tr>
 <tr class="odd">
 <td style="text-align: right;">333</td>
-<td style="text-align: left;"><code>memory sleeve R</code></td>
+<td style="text-align: left;"><code>stop bellcrank bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">334</td>
-<td style="text-align: left;"><code>cap space4</code></td>
+<td style="text-align: left;"><code>stop carrier</code></td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">Клавиши и гребёнки</td>
-<td style="text-align: left;">сзади</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">335</td>
-<td style="text-align: left;"><code>cap space6</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Клавиши и гребёнки</td>
-<td style="text-align: left;">сзади</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">336</td>
-<td style="text-align: left;"><code>cycle stop arm</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
+<td style="text-align: right;">335</td>
+<td style="text-align: left;"><code>stop finger</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Сектора памяти и повторители</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">336</td>
+<td style="text-align: left;"><code>cycle stop latch</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Двигатель и цикловой вал</td>
+<td style="text-align: left;">сверху</td>
+</tr>
+<tr class="odd">
 <td style="text-align: right;">337</td>
-<td style="text-align: left;"><code>stop bellcrank</code></td>
+<td style="text-align: left;"><code>stop carrier rod bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">338</td>
-<td style="text-align: left;"><code>stop bellcrank bracket</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">339</td>
-<td style="text-align: left;"><code>stop carrier</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">340</td>
-<td style="text-align: left;"><code>stop finger</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">341</td>
-<td style="text-align: left;"><code>cycle stop latch</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Двигатель и цикловой вал</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">342</td>
-<td style="text-align: left;"><code>stop carrier rod bracket</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Сектора памяти и повторители</td>
-<td style="text-align: left;">—</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">343</td>
 <td style="text-align: left;"><code>tape clamp</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">344</td>
+<tr class="odd">
+<td style="text-align: right;">339</td>
 <td style="text-align: left;"><code>rotate tape tensioner</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">345</td>
+<tr class="even">
+<td style="text-align: right;">340</td>
 <td style="text-align: left;"><code>tier carriage +1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Рамки (мерные планки)</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">346</td>
+<tr class="odd">
+<td style="text-align: right;">341</td>
 <td style="text-align: left;"><code>tier carriage -1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Рамки (мерные планки)</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">347</td>
+<tr class="even">
+<td style="text-align: right;">342</td>
 <td style="text-align: left;"><code>shaft tower</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">снизу</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">348</td>
+<tr class="odd">
+<td style="text-align: right;">343</td>
 <td style="text-align: left;"><code>memory trip hub R</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">349</td>
+<tr class="even">
+<td style="text-align: right;">344</td>
 <td style="text-align: left;"><code>cycle trip lever</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">350</td>
+<tr class="odd">
+<td style="text-align: right;">345</td>
 <td style="text-align: left;"><code>cycle trip post</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Рычаги клавиш</td>
 <td style="text-align: left;">—</td>
 </tr>
+<tr class="even">
+<td style="text-align: right;">346</td>
+<td style="text-align: left;"><code>type block 0</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Челнок</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">347</td>
+<td style="text-align: left;"><code>type block 1</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Челнок</td>
+<td style="text-align: left;">сверху</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">348</td>
+<td style="text-align: left;"><code>type block 2</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Челнок</td>
+<td style="text-align: left;">сверху</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">349</td>
+<td style="text-align: left;"><code>type block 3</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Челнок</td>
+<td style="text-align: left;">сверху</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">350</td>
+<td style="text-align: left;"><code>type block 4</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Челнок</td>
+<td style="text-align: left;">сверху</td>
+</tr>
 <tr class="odd">
 <td style="text-align: right;">351</td>
-<td style="text-align: left;"><code>type block 0</code></td>
+<td style="text-align: left;"><code>type block 5</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">352</td>
-<td style="text-align: left;"><code>type block 1</code></td>
+<td style="text-align: left;"><code>type block 6</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">353</td>
-<td style="text-align: left;"><code>type block 2</code></td>
+<td style="text-align: left;"><code>type block 7</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">354</td>
-<td style="text-align: left;"><code>type block 3</code></td>
+<td style="text-align: left;"><code>type block 8</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">355</td>
-<td style="text-align: left;"><code>type block 4</code></td>
+<td style="text-align: left;"><code>type block 9</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">сверху</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">356</td>
-<td style="text-align: left;"><code>type block 5</code></td>
+<td style="text-align: left;"><code>type block 10</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Челнок</td>
 <td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">357</td>
-<td style="text-align: left;"><code>type block 6</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Челнок</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">358</td>
-<td style="text-align: left;"><code>type block 7</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Челнок</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">359</td>
-<td style="text-align: left;"><code>type block 8</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Челнок</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">360</td>
-<td style="text-align: left;"><code>type block 9</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Челнок</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">361</td>
-<td style="text-align: left;"><code>type block 10</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;">Челнок</td>
-<td style="text-align: left;">сверху</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">362</td>
 <td
 style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 <td style="text-align: right;">1</td>
@@ -12942,104 +12970,104 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 фиксаторы</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">363</td>
+<tr class="even">
+<td style="text-align: right;">358</td>
 <td style="text-align: left;"><code>ribbon vibrator</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Лента</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">364</td>
+<tr class="odd">
+<td style="text-align: right;">359</td>
 <td style="text-align: left;"><code>W follower</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">365</td>
+<tr class="even">
+<td style="text-align: right;">360</td>
 <td style="text-align: left;"><code>W latch pawl</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">366</td>
+<tr class="odd">
+<td style="text-align: right;">361</td>
 <td style="text-align: left;"><code>W latch rack</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">367</td>
+<tr class="even">
+<td style="text-align: right;">362</td>
 <td style="text-align: left;"><code>W wire bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">368</td>
+<tr class="odd">
+<td style="text-align: right;">363</td>
 <td style="text-align: left;"><code>W follower bracket</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">369</td>
+<tr class="even">
+<td style="text-align: right;">364</td>
 <td style="text-align: left;"><code>lift summing lever 1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">370</td>
+<tr class="odd">
+<td style="text-align: right;">365</td>
 <td style="text-align: left;"><code>lift summing lever 2</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">371</td>
+<tr class="even">
+<td style="text-align: right;">366</td>
 <td style="text-align: left;"><code>rotate summing lever 1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">372</td>
+<tr class="odd">
+<td style="text-align: right;">367</td>
 <td style="text-align: left;"><code>rotate summing lever 2</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">373</td>
+<tr class="even">
+<td style="text-align: right;">368</td>
 <td style="text-align: left;"><code>rotate summing lever 3</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Печатающий узел: плита, деревья,
 фиксаторы</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">374</td>
+<tr class="odd">
+<td style="text-align: right;">369</td>
 <td style="text-align: left;"><code>Y rod eye</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Сектора памяти и повторители</td>
 <td style="text-align: left;">—</td>
 </tr>
-<tr class="odd">
-<td style="text-align: right;">375</td>
+<tr class="even">
+<td style="text-align: right;">370</td>
 <td style="text-align: left;"><code>zero stop M bridge</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Спуск, забой, «назад на литеру»</td>
 <td style="text-align: left;">сверху</td>
 </tr>
-<tr class="even">
-<td style="text-align: right;">376</td>
+<tr class="odd">
+<td style="text-align: right;">371</td>
 <td style="text-align: left;"><code>zero stop</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Остов</td>

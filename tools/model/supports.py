@@ -47,6 +47,10 @@ def parts(st, Part, COL):
     for k, (x0, x1) in enumerate(KEY_TABS):
         out.append(Part(f'key comb tab {-1 if k == 0 else 1:+d}', 'keys', 'print', box(x0, x1, BRIDGE['y'][1], -308.0, *TAB_Z),
                         (110, 112, 120), 'comb_tab_key', 'PETG', note='лапка гребёнки клавиш от бруса (ред. 0.14)'))
+    # rev. 0.16b: the key comb is printed in two pieces split at x = 0; a middle tab under the split carries both, one
+    # M2 into each piece (it stops 1 mm short of the collars of the stems at x -11.9 and 7.1 in the front row)
+    out.append(Part('key comb tab 0', 'keys', 'print', box(-9.4, 4.6, BRIDGE['y'][1], -310.0, *TAB_Z),
+                    (110, 112, 120), 'comb_tab_key_mid', 'PETG', note='средняя лапка гребёнки клавиш под стыком её половин, по винту М2 в каждую (ред. 0.16b)'))
     for k, (x0, x1) in enumerate(SPACE_TABS):
         out.append(Part(f'space comb tab {-1 if k == 0 else 1:+d}', 'keys', 'print', box(x0, x1, BRIDGE['y'][1], -335.0, *TAB_Z),
                         (110, 112, 120), 'comb_tab_space', 'PETG', note='лапка гребёнки пробела от бруса (ред. 0.14)'))

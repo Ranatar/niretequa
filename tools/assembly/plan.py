@@ -244,10 +244,16 @@ def static_turn(i, t):
 # rev. 0.16b: parts put together at the bench and handled as one in the machine: a key lever with its code plate (an
 # M2 at the key) and the plate's grubs -- the lever with the plate is laid on its rod from above (the rod's hole is open
 # downwards), it is not threaded along the rod with the plate hanging under it
+# rev. 0.16b: a lever printed in two pieces comes with the two pins pressed across its lap
 BENCH = []
 for i in range(N):
-    if names[i].startswith('plate ') and 'lever ' + names[i][6:] in _ix:
-        BENCH.append(frozenset([i, _ix['lever ' + names[i][6:]]] + [j for j in range(N) if names[j].startswith('grub ' + names[i][6:] + ' ')]))
+    if names[i].startswith('lever ') and not names[i].startswith('lever lap pin') and names[i] not in ('lever keeper', 'lever pivot rod'):
+        kid = names[i][6:]
+        g = [i] + [j for j in range(N) if names[j].startswith('lever lap pin ' + kid + ' ')]
+        if 'plate ' + kid in _ix:
+            g += [_ix['plate ' + kid]] + [j for j in range(N) if names[j].startswith('grub ' + kid + ' ')]
+        if len(g) > 1:
+            BENCH.append(frozenset(g))
 BENCH_OF = {j: g for g in BENCH for j in g}
 
 

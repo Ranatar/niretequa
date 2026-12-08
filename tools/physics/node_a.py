@@ -25,6 +25,10 @@ def key_chain(kid, frames):
     L = abs(cap['c'][1] - PIV[0])                                     # key to pivot along Y
     lc = np.array(lev['c'][1:]) - PIV
     I_lev = np.array(lev['I'])[0, 0] + lev['m'] * (lc @ lc)
+    for n in MASS:                                                    # rev. 0.16b: the pins across the lap turn with the lever
+        if n.startswith(f'lever lap pin {kid} '):
+            pc = np.array(MASS[n]['c'][1:]) - PIV
+            I_lev += MASS[n]['m'] * (pc @ pc)
     grubs = sum(MASS[n]['m'] for n in MASS if n.startswith(f'grub {kid} '))
     m_direct = cap['m'] + stem['m'] + pl['m'] + grubs
     m_eff = m_direct + I_lev / L ** 2
