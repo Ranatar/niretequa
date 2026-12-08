@@ -27,6 +27,16 @@ async function loadModel() {
     S_FONT = C.EM / 1000,
     MOTOR = C.MOTOR;
   const $ = (id) => document.getElementById(id);
+  // rev. 0.16b: the sound (sound.js) and the law of the cycle from stage 2b: the shaft's angle against time for the
+  // sign's cell at the present wind (without the sound data: a uniform turn in the average time, as before)
+  const SND = typeof TPM2_Sound === 'function' ? TPM2_Sound(C.SOUND) : null;
+  const windFrac = () => Math.max(0, Math.min(1, st.reserve / MOTOR.chars));
+  function cycleLaw(cell) {
+    if (SND) return SND.law(cell, windFrac());
+    const T = 1000 * MOTOR.t_avg;
+    return { T, phi: (tm) => (360 * tm) / T, feed: null, ev: [] };
+  }
+  const snd = (kind, scale, delay) => SND && SND.hit(kind, scale, delay);
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const deg = Math.PI / 180;
 
@@ -1286,6 +1296,8 @@ async function loadModel() {
     });
   }
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const easeInv = (y) => (y < 0.5 ? Math.sqrt(y / 2) : 1 - Math.sqrt((1 - y) * 2) / 2); // rev. 0.16b: when ease reaches y
+  const clickTimes = (n, ms) => Array.from({ length: n }, (_, i) => easeInv((i + 1) / n) * ms);
   function lugs(it) {
     if (isAdv(it)) return { R: C.TP }; // rev. 0.10: W, B and C are read from the shuttle in the cycle
     const o = { O: C.TP };
@@ -1321,6 +1333,15 @@ async function loadModel() {
       st.msg = 'лист кончился — вставлен новый';
     } else lines.unshift([]);
     drawSheet();
+    if (SND) {
+      // the line-space pawl over its ratchet while the lever turns the roller; the lever's stroke is eased
+      const nt = Math.max(1, Math.round(C.LS.LF_DEG / (360 / SND.teeth.ls))),
+        f0 = C.LS.ENG / C.LS.STROKE,
+        f1 = (C.LS.ENG + C.LS.FEED) / C.LS.STROKE,
+        tt = [];
+      for (let i = 1; i <= nt; i++) tt.push(easeInv(f0 + ((f1 - f0) * i) / nt) * 220 * slow);
+      SND.train('ratchet_ls', tt, 1);
+    }
     await tween(220, (t) => {
       st.lever = ease(t);
       if (!full) sheetUp = up0 + LS * lfFrac();
@@ -1329,13 +1350,24 @@ async function loadModel() {
     st.lfLines = (st.lfLines || 0) + 1;
     st.leverBack = true;
     if (!full) sheetUp = up0 + LS;
+    if (SND) {
+      // the carriage back to the left margin: it runs on its rails, the escapement's dog clicks over each tooth
+      // (1u), and it stops on the margin stop
+      const nu = Math.round(Math.abs(st.margL - car0) / U),
+        tt = [];
+      for (let i = 1; i <= nu; i++) tt.push(easeInv(i / nu) * 300 * slow);
+      SND.train('esc_click', tt, 0.6);
+      SND.roll(300 * slow, 1.6);
+    }
     await tween(300, (t) => {
       st.car = car0 + (st.margL - car0) * ease(t);
     });
     st.car = st.margL;
+    snd('margin', Math.min(1, Math.abs(st.margL - car0) / 60));
     await tween(150, (t) => {
       st.lever = 1 - ease(t);
     });
+    snd('lever_stop', 1);
     st.lever = 0;
     st.leverBack = false;
     if (!full) typed += '\n';
@@ -1346,18 +1378,25 @@ async function loadModel() {
     await tween(90, (t) => {
       st.f[n] = ease(t);
     });
+    snd('key_bottom', 0.7);
     await tween(90, (t) => {
       st.f[n] = 1 - ease(t);
     });
+    snd('key_top', 0.8);
     hit(n, false);
   }
   async function backspace() {
     await tapKey(46);
+    snd('esc_click', 1);
     await carriageTo(Math.min(C.CAR0, st.car + U), 100);
+    snd('finger', 0.25);
   }
   async function backLetter() {
     await tapKey(47);
+    const nu = Math.round(Math.min(C.CAR0 - st.car, (st.mem.w || 0) * U) / U);
+    if (SND && nu > 0) SND.train('esc_click', clickTimes(nu, 120 * slow), 0.8);
     await carriageTo(Math.min(C.CAR0, st.car + (st.mem.w || 0) * U), 120);
+    snd('finger', 0.3);
   }
   async function press(n, tier) {
     const k = keyByN[n];
@@ -1384,8 +1423,19 @@ async function loadModel() {
         st.lockRead = st.lockHammer = f;
         st.bits.r1 = st.bits.r4 = f;
       });
-      await tween(1000 * MOTOR.t_avg, (t) => {
-        st.phi = 360 * t;
+      snd('key_bottom', 0.8);
+      const L = cycleLaw('idle'),
+        car0 = st.car,
+        carT = Math.max(st.car - w * U, st.margR);
+      if (SND) SND.cycle(L, slow);
+      await tween(L.T, (t) => {
+        const tm = t * L.T;
+        st.phi = L.phi(tm);
+        if (L.feed && tm >= L.feed[1]) {
+          // rev. 0.16b: the feed inside the cycle, as in stage 2b: the carriage spring takes it to U's finger
+          const x = Math.min(1, (tm - L.feed[1]) / L.feed[2]);
+          st.car = car0 + (carT - car0) * x * x;
+        }
         const o = camLift('out', st.phi);
         st.pos = HOMEP;
         st.row = C.REST_ROW + (0 - C.REST_ROW) * o;
@@ -1394,8 +1444,9 @@ async function loadModel() {
         st.hammer = 0;
         st.cock = camLift('cock', st.phi);
         st.lock = lockAt(st.phi);
-        st.uIn = st.phi >= 300 && st.phi <= 350;
+        st.uIn = L.feed ? st.phi >= C.CYCLE.u_in[0] && st.phi <= C.CYCLE.u_in[1] : st.phi >= 300 && st.phi <= 350;
       });
+      if (L.feed) st.car = carT;
       st.phi = 0;
       st.ncyc++;
       st.reserve--;
@@ -1411,9 +1462,14 @@ async function loadModel() {
         st.bits.r1 = st.bits.r4 = f;
       });
       for (const b of Object.keys(st.frames)) st.frames[b] = 0;
+      snd('key_top', 1);
+      snd('frame', 1, 2);
+      snd('frame', 0.7, 4);
       st.lockRead = st.lockHammer = 0;
-      st.uIn = true;
-      await carriageTo(Math.max(st.car - w * U, st.margR), 100);
+      if (!L.feed) {
+        st.uIn = true;
+        await carriageTo(Math.max(st.car - w * U, st.margR), 100);
+      }
       st.uIn = false;
       typed += ' ';
       hit(n, false);
@@ -1452,8 +1508,21 @@ async function loadModel() {
     // 2. one revolution of the cycle shaft, paid for by the spring
     const rowT = code + 4 * tier;
     let printed = false;
-    await tween(1000 * MOTOR.t_avg, (t) => {
-      st.phi = 360 * t;
+    snd('key_bottom', 1);
+    const L = cycleLaw(k.c + ',' + rowT),
+      adv0 = isAdv(it),
+      car0 = st.car,
+      carT = adv0 ? Math.max(st.car - it.w * U, st.margR) : st.car,
+      inFeed = !!(L.feed && adv0);
+    if (SND) SND.cycle(L, slow);
+    await tween(L.T, (t) => {
+      const tm = t * L.T;
+      st.phi = L.phi(tm);
+      if (inFeed && tm >= L.feed[1]) {
+        // rev. 0.16b: the feed inside the cycle (stage 2b), after the blow: the spring takes the carriage to U's finger
+        const x = Math.min(1, (tm - L.feed[1]) / L.feed[2]);
+        st.car = car0 + (carT - car0) * x * x;
+      }
       const o = camLift('out', st.phi);
       st.pos = HOMEP + (k.c - HOMEP) * o;
       st.row = C.REST_ROW + (rowT - C.REST_ROW) * o;
@@ -1462,7 +1531,7 @@ async function loadModel() {
       st.hammer = camLift('strike', st.phi);
       st.cock = camLift('cock', st.phi);
       st.lock = lockAt(st.phi);
-      st.uIn = isAdv(it) && st.phi >= 300 && st.phi <= 350;
+      st.uIn = isAdv(it) && (inFeed ? st.phi >= C.CYCLE.u_in[0] && st.phi <= C.CYCLE.u_in[1] : st.phi >= 300 && st.phi <= 350);
       {
         // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg. rev. 0.16: a
         // dead mark reads too -- its W, B and C tabs are at zero (the memory keeps what it holds), its H tab at k_bar
@@ -1509,13 +1578,21 @@ async function loadModel() {
       for (const b in bits) st.bits[b] = bits[b] * f;
       st.slide = ret * f;
     });
-    for (const b of Object.keys(st.frames)) st.frames[b] = 0;
+    let nf = 0;
+    for (const b of Object.keys(st.frames)) {
+      if (fr0[b] > 0.5) snd('frame', 1, 1 + 1.5 * nf++);
+      st.frames[b] = 0;
+    }
+    snd('key_top', 1);
     st.lockRead = 0;
     st.tier = 0;
     if (isAdv(it)) {
       st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
-      st.uIn = true;
-      await carriageTo(Math.max(st.car - it.w * U, st.margR), 110); // the right margin stop on the abutment
+      if (inFeed) st.car = carT;
+      else {
+        st.uIn = true;
+        await carriageTo(carT, 110); // the right margin stop on the abutment
+      }
       st.uIn = false;
     } else if (it.bar) st.mem.h = Math.max(st.mem.h || 0, kbarNow()); // rev. 0.15: the ratchet keeps k_bar for the tehta
     hit(n, false);
@@ -1546,6 +1623,12 @@ async function loadModel() {
     const r0 = st.reserve,
       w0 = st.wind,
       arbor = need * MOTOR.turns;
+    if (SND) {
+      // the crank's ratchet on the barrel's arbor (its teeth are not modelled: 12 to a turn assumed)
+      const dur = Math.min(3000, 400 + 2600 * need),
+        nc = Math.round(arbor * SND.teeth.wind);
+      SND.train('wind_click', clickTimes(nc, dur), 1);
+    }
     await tween(
       Math.min(3000, 400 + 2600 * need),
       (t) => {
@@ -1569,6 +1652,8 @@ async function loadModel() {
     if (!k) return;
     if (k.id === 'shift') {
       setShift(!st.shift);
+      snd('key_bottom', 0.5);
+      snd('key_top', 0.5, 90);
       return;
     }
     if (k.id === 'bksp') {
@@ -1667,6 +1752,15 @@ async function loadModel() {
   $('speed').addEventListener('change', (e) => {
     slow = +e.target.value;
   });
+  // rev. 0.16b: sound on and off, its volume (the browser lets sound start only after a click)
+  if (SND) {
+    $('snd').addEventListener('click', () => {
+      SND.setOn(!SND.on);
+      $('snd').setAttribute('aria-pressed', SND.on ? 'true' : 'false');
+      $('snd').textContent = SND.on ? 'Звук: вкл' : 'Звук: выкл';
+    });
+    $('vol').addEventListener('input', (e) => SND.setVolume(+e.target.value));
+  } else $('snd').disabled = true;
   $('clear').addEventListener('click', () =>
     enqueue(async () => {
       lines = [[]];

@@ -1,7 +1,7 @@
 """Build the viewer page from the exported model.
 Usage: python3 -I build_page.py MODEL_JSON WEB_SRC_DIR OUT_HTML [--single] [--plain]
 
-WEB_SRC_DIR holds page.html (markup), viewer.css, transcribe.js and viewer.js (joined into tpm2-model.js). Next to OUT_HTML go tpm2-model.css, tpm2-model.js and
+WEB_SRC_DIR holds page.html (markup), viewer.css, transcribe.js, sound.js and viewer.js (joined into tpm2-model.js). Next to OUT_HTML go tpm2-model.css, tpm2-model.js and
 tpm2-model-data.js: the model metadata as JSON (one part per line) and the geometry (model.bin, re-encoded, deflated,
 base64 in lines of 100 characters). The page loads them with ordinary <link> and <script src>, so it also opens from
 the disk (file://). With --single everything is inlined into one self-contained file. rev. 0.14: the font sets go into fonts/ beside the page.
@@ -32,6 +32,10 @@ for f in FONTSETS:
     if f['id'] != 'alcarin':
         font_files[fn] = (W, open(os.path.join(fdir, f['id'], 'web.bin'), 'rb').read())
 meta['C']['FONTS'] = fonts_meta
+# rev. 0.16b: the sound of the machine (tools/web/sound.py -> sound.json beside model.json), if it is there
+_snd = os.path.join(os.path.dirname(os.path.abspath(src)), 'sound.json')
+if os.path.exists(_snd):
+    meta['C']['SOUND'] = json.load(open(_snd, encoding='utf-8'))
 # rev. 0.12a: the owner's device as a texture of its plaque (drawn here from data/device/device_regions.json)
 from PIL import Image, ImageDraw
 import io
@@ -123,7 +127,7 @@ for fn, (W, fb) in font_files.items():
                             + ['"' + c + '"' + (',' if i < len(ch) - 1 else '') for i, c in enumerate(ch)] + [']};', '']).replace('</', '<\\/')
 
 rd = lambda n: open(os.path.join(web, n), encoding='utf-8').read()
-page, css, js = rd('page.html'), rd('viewer.css'), rd('transcribe.js') + '\n' + rd('viewer.js')
+page, css, js = rd('page.html'), rd('viewer.css'), rd('transcribe.js') + '\n' + rd('sound.js') + '\n' + rd('viewer.js')
 links = {'<link rel="stylesheet" href="tpm2-model.css" />': ('<style>\n' + css + '</style>', 'tpm2-model.css', css),
          '<script src="tpm2-model-data.js"></script>': ('<script>\n' + data_js + '</script>', 'tpm2-model-data.js', data_js),
          '<script src="tpm2-model.js"></script>': ('<script>\n' + js.replace('</', '<\\/') + '</script>', 'tpm2-model.js', js)}
