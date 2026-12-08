@@ -1,16 +1,15 @@
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ТПМ-2: порядок сборки</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="tpm2-model.css" />
-    <style>
+<!DOCTYPE html>
+
+<html class="i18n-wait" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="a.004">ТПМ-2: порядок сборки</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="tpm2-model.css" rel="stylesheet"/>
+<style>
+      html.i18n-wait body { visibility: hidden; }
       /* the assembly page: the model page's look (tpm2-model.css) and a few things of its own */
       :root {
         --move: #c77a12;
@@ -258,131 +257,93 @@
         font: 12px var(--font-mono);
       }
     </style>
-  </head>
-  <body>
-    <div class="app">
-      <div class="view">
-        <canvas id="gl" aria-label="Трёхмерная анимация сборки машинки ТПМ-2 по деталям"></canvas>
-        <div class="loading" id="loading">Собираю модель…</div>
-        <div class="caption" aria-live="polite">
-          <div class="nr" id="c-nr"></div>
-          <div class="what" id="c-what"></div>
-          <div class="how" id="c-how"></div>
-        </div>
-        <div class="toggles">
-          <label title="Камера плавно наводится на ставящуюся деталь"><input type="checkbox" id="t-follow" checked /> следить за деталью</label>
-          <label title="Уже поставленные детали других узлов"
-            >прочие узлы
-            <select id="t-ctx" aria-label="Как показывать уже поставленные детали других узлов">
-              <option value="ghost">прозрачными</option>
-              <option value="show">как есть</option>
-              <option value="hide">скрыть</option>
-            </select></label
-          >
-          <label title="Камера медленно облетает машинку"><input type="checkbox" id="t-spin" /> облёт</label>
-          <span id="t-hidden" hidden>скрыто деталей: <b id="n-hidden">0</b> <button id="b-unhide" type="button">показать</button></span>
-        </div>
-        <div class="tip" id="tip" role="tooltip"></div>
-        <div class="legend" aria-hidden="true">
-          <span><i style="background: var(--move)"></i>ставится прямым ходом</span>
-          <span><i style="background: var(--sub)"></i>подузел целиком</span>
-          <span><i style="background: var(--flex)"></i>гибкая деталь, ставится с изгибом</span>
-          <span><i style="background: var(--bad)"></i>в модели так не поставить</span>
-          <span class="l-hint">наведите на деталь — с чем она сопрягается;<br />Ctrl+щелчок — скрыть её</span>
-        </div>
-      </div>
-      <aside>
-        <header>
-          <h1>ТПМ-2 — порядок сборки</h1>
-          <p class="lede" id="lede">
-            Сборка машинки деталь за деталью — печатные, покупные, из заготовок и вставки корпуса, — из той же
-            геометрии, что на странице модели. Порядок найден разборкой готовой машинки и проверен заново: каждая
-            деталь приходит в своё место по прямой (иногда после поворота на своей оси), не задевая уже поставленного.
-          </p>
-          <p class="doclinks">
-            <a href="tpm2-model.html" id="l-model">Модель машинки</a> ·
-            <a href="https://ranatar.github.io/niretequa/doc/">Проектный документ</a> ·
-            <a href="https://github.com/Ranatar/niretequa">исходники</a>
-          </p>
-        </header>
-        <section>
-          <h2>Что собирать</h2>
-          <div class="nodes" id="nodes"></div>
-          <p class="note" id="node-note"></p>
-        </section>
-        <section>
-          <h2>Проигрывание</h2>
-          <div class="transport">
-            <button id="b-first" title="В начало (Home)" aria-label="В начало">⏮</button>
-            <button id="b-prev" title="Шаг назад (←)" aria-label="Шаг назад">◀</button>
-            <button id="play" title="Пуск и пауза (пробел)">▶ Пуск</button>
-            <button id="b-next" title="Шаг вперёд (→)" aria-label="Шаг вперёд">▶|</button>
-            <button id="b-last" title="Собрать всё (End)" aria-label="В конец">⏭</button>
-            <label class="count">скорость
-              <select id="speed" aria-label="Скорость">
-                <option value="0.5">×0,5</option>
-                <option value="1" selected>×1</option>
-                <option value="2">×2</option>
-                <option value="4">×4</option>
-                <option value="10">×10</option>
-                <option value="30">×30</option>
-              </select></label
-            >
-          </div>
-          <input type="range" id="seek" min="0" max="1" value="0" step="1" aria-label="Шаг сборки" />
-          <div class="count" id="count"></div>
-        </section>
-        <section>
-          <h2>Сейчас</h2>
-          <div class="card" id="card"></div>
-        </section>
-        <section>
-          <h2>Шаги</h2>
-          <div class="steps" id="steps"><ol id="steplist"></ol></div>
-        </section>
-        <section>
-          <h2>Где модель не собирается</h2>
-          <div id="problems"></div>
-        </section>
-        <section class="method">
-          <h2>Как найден порядок</h2>
-          <p>
-            Детали вынимались из готовой машинки по одной: деталь выходит, когда её путь — по осям машинки, по своим
-            главным осям (штифт — вдоль себя, пластина — поперёк), литерный блок — по радиусу кольца — свободен от
-            оставшихся. Вынимание детали никогда не мешает вынуть другую, поэтому такой разбор всегда доходит до
-            конца, если конец есть. Касание не считается помехой: деталь может скользить по соседке (штифт в
-            отверстии), её останавливает только заход внутрь соседки на 0,05 мм и больше.
-          </p>
-          <p>
-            Где ни одна деталь не выходит сама, целиком выходит наименьший набор, свободный вдоль одной оси, —
-            подузел: его собирают отдельно и ставят в машинку сразу (так челнок ставят вместе со вставками
-            кольца шрифта, а муфту подъёма — с её держателем). Пружины, стопорные шайбы, стальные ленты, шаровые наконечники и наконечники тросов ставятся с
-            изгибом или вместе с тросом — после всех деталей, которых касаются. Пишущая лента — расходный материал,
-            её заправляют последней; лист бумаги в сборку не входит.
-          </p>
-          <p>
-            Порядок сборки выбирался вперёд по узлам (как на сборочных листах): сначала основание, затем узел за
-            узлом, внутри узла — сначала то, что опирается на уже собранное, крепёж и пружины — как только их можно
-            поставить. Каждый шаг проверялся тем, что оставшееся ещё можно поставить.
-          </p>
-          <p>
-            Затем порядок выправлен так, чтобы ничего не висело в воздухе: каждая деталь стоит на основании через
-            уже поставленные. Опорой считается посадка (резьба, натяг) или прилегание пятном — плоскость к плоскости,
-            вал в отверстии; касание по линии или точке (торец винта на круглой планке, кулачок и толкатель, зубья
-            колёс) передаёт движение, но деталь не держит. Деталь, оказавшаяся раньше своей опоры, переносится сразу за опору; если после опоры
-            ей уже не пройти — её собирают с опорой отдельно, на верстаке, и ставят подузлом; если и так нельзя —
-            опору переносят вперёд, к ней. Остаются детали, которые держат рукой, пока не встанет то, на чём они
-            стоят: кулачки и колёса, сквозь которые затем проходит вал, рычаги до своей оси. У каждой на карточке
-            сказано, что её держит и через сколько шагов это поставят.
-          </p>
-          <p class="ver" id="ver"></p>
-        </section>
-      </aside>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="tpm2-model-data.js"></script>
-    <script src="tpm2-assembly-data.js"></script>
-    <script src="tpm2-assembly.js"></script>
-  </body>
+</head>
+<body>
+<div class="app">
+<div class="view">
+<canvas aria-label="Трёхмерная анимация сборки машинки ТПМ-2 по деталям" data-i18n-attr="aria-label:a.gl.arialabel" id="gl"></canvas>
+<div class="loading" data-i18n="a.loading" id="loading">Собираю модель…</div>
+<div aria-live="polite" class="caption">
+<div class="nr" id="c-nr"></div>
+<div class="what" id="c-what"></div>
+<div class="how" id="c-how"></div>
+</div>
+<div class="toggles">
+<label data-i18n-attr="title:a.001" title="Камера плавно наводится на ставящуюся деталь"><input checked="" id="t-follow" type="checkbox"/> <span data-i18n="a.005">следить за деталью</span></label>
+<label data-i18n-attr="title:a.002" title="Уже поставленные детали других узлов"><span data-i18n="a.006">прочие узлы</span> <select aria-label="Как показывать уже поставленные детали других узлов" data-i18n-attr="aria-label:a.t-ctx.arialabel" id="t-ctx">
+<option data-i18n="a.007" value="ghost">прозрачными</option>
+<option data-i18n="a.008" value="show">как есть</option>
+<option data-i18n="a.009" value="hide">скрыть</option>
+</select></label>
+<label data-i18n-attr="title:a.003" title="Камера медленно облетает машинку"><input id="t-spin" type="checkbox"/> <span data-i18n="a.010">облёт</span></label>
+<span hidden="" id="t-hidden"><span data-i18n="a.011">скрыто деталей:</span> <b id="n-hidden">0</b> <button data-i18n="a.b-unhide" id="b-unhide" type="button">показать</button></span>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div aria-hidden="true" class="legend" data-i18n-html="a.012"><span><i style="background: var(--move)"></i>ставится прямым ходом</span> <span><i style="background: var(--sub)"></i>подузел целиком</span> <span><i style="background: var(--flex)"></i>гибкая деталь, ставится с изгибом</span> <span><i style="background: var(--bad)"></i>в модели так не поставить</span> <span class="l-hint">наведите на деталь — с чем она сопрягается;<br/>Ctrl+щелчок — скрыть её</span></div>
+</div>
+<aside>
+<header>
+<h1 data-i18n="a.013">ТПМ-2 — порядок сборки</h1>
+<p class="lede" data-i18n="a.lede" id="lede">Сборка машинки деталь за деталью — печатные, покупные, из заготовок и вставки корпуса, — из той же геометрии, что на странице модели. Порядок найден разборкой готовой машинки и проверен заново: каждая деталь приходит в своё место по прямой (иногда после поворота на своей оси), не задевая уже поставленного.</p>
+<p class="doclinks">
+<a data-i18n="a.l-model" data-keep-lang="" href="tpm2-model.html" id="l-model">Модель машинки</a> ·
+            <a data-i18n="a.014" href="https://ranatar.github.io/niretequa/doc/">Проектный документ</a> ·
+            <a data-i18n="a.015" href="https://github.com/Ranatar/niretequa">исходники</a>
+</p>
+<p class="doclinks"><button class="lang-toggle" type="button">English</button></p>
+</header>
+<section>
+<h2 data-i18n="a.016">Что собирать</h2>
+<div class="nodes" id="nodes"></div>
+<p class="note" id="node-note"></p>
+</section>
+<section>
+<h2 data-i18n="a.017">Проигрывание</h2>
+<div class="transport">
+<button aria-label="В начало" data-i18n-attr="title:a.b-first.title;aria-label:a.b-first.arialabel" id="b-first" title="В начало (Home)">⏮</button>
+<button aria-label="Шаг назад" data-i18n-attr="title:a.b-prev.title;aria-label:a.b-prev.arialabel" id="b-prev" title="Шаг назад (←)">◀</button>
+<button data-i18n="a.play" data-i18n-attr="title:a.play.title" id="play" title="Пуск и пауза (пробел)">▶ Пуск</button>
+<button aria-label="Шаг вперёд" data-i18n-attr="title:a.b-next.title;aria-label:a.b-next.arialabel" id="b-next" title="Шаг вперёд (→)">▶|</button>
+<button aria-label="В конец" data-i18n-attr="title:a.b-last.title;aria-label:a.b-last.arialabel" id="b-last" title="Собрать всё (End)">⏭</button>
+<label class="count"><span data-i18n="a.018">скорость</span> <select aria-label="Скорость" data-i18n-attr="aria-label:a.speed.arialabel" id="speed">
+<option value="0.5">×0,5</option>
+<option selected="" value="1">×1</option>
+<option value="2">×2</option>
+<option value="4">×4</option>
+<option value="10">×10</option>
+<option value="30">×30</option>
+</select></label>
+</div>
+<input aria-label="Шаг сборки" data-i18n-attr="aria-label:a.seek.arialabel" id="seek" max="1" min="0" step="1" type="range" value="0"/>
+<div class="count" id="count"></div>
+</section>
+<section>
+<h2 data-i18n="a.019">Сейчас</h2>
+<div class="card" id="card"></div>
+</section>
+<section>
+<h2 data-i18n="a.020">Шаги</h2>
+<div class="steps" id="steps"><ol id="steplist"></ol></div>
+</section>
+<section>
+<h2 data-i18n="a.021">Где модель не собирается</h2>
+<div id="problems"></div>
+</section>
+<section class="method">
+<h2 data-i18n="a.022">Как найден порядок</h2>
+<p data-i18n="a.023">Детали вынимались из готовой машинки по одной: деталь выходит, когда её путь — по осям машинки, по своим главным осям (штифт — вдоль себя, пластина — поперёк), литерный блок — по радиусу кольца — свободен от оставшихся. Вынимание детали никогда не мешает вынуть другую, поэтому такой разбор всегда доходит до конца, если конец есть. Касание не считается помехой: деталь может скользить по соседке (штифт в отверстии), её останавливает только заход внутрь соседки на 0,05 мм и больше.</p>
+<p data-i18n="a.024">Где ни одна деталь не выходит сама, целиком выходит наименьший набор, свободный вдоль одной оси, — подузел: его собирают отдельно и ставят в машинку сразу (так челнок ставят вместе со вставками кольца шрифта, а муфту подъёма — с её держателем). Пружины, стопорные шайбы, стальные ленты, шаровые наконечники и наконечники тросов ставятся с изгибом или вместе с тросом — после всех деталей, которых касаются. Пишущая лента — расходный материал, её заправляют последней; лист бумаги в сборку не входит.</p>
+<p data-i18n="a.025">Порядок сборки выбирался вперёд по узлам (как на сборочных листах): сначала основание, затем узел за узлом, внутри узла — сначала то, что опирается на уже собранное, крепёж и пружины — как только их можно поставить. Каждый шаг проверялся тем, что оставшееся ещё можно поставить.</p>
+<p data-i18n="a.026">Затем порядок выправлен так, чтобы ничего не висело в воздухе: каждая деталь стоит на основании через уже поставленные. Опорой считается посадка (резьба, натяг) или прилегание пятном — плоскость к плоскости, вал в отверстии; касание по линии или точке (торец винта на круглой планке, кулачок и толкатель, зубья колёс) передаёт движение, но деталь не держит. Деталь, оказавшаяся раньше своей опоры, переносится сразу за опору; если после опоры ей уже не пройти — её собирают с опорой отдельно, на верстаке, и ставят подузлом; если и так нельзя — опору переносят вперёд, к ней. Остаются детали, которые держат рукой, пока не встанет то, на чём они стоят: кулачки и колёса, сквозь которые затем проходит вал, рычаги до своей оси. У каждой на карточке сказано, что её держит и через сколько шагов это поставят.</p>
+<p class="ver" id="ver"></p>
+</section>
+</aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="tpm2-i18n.js"></script>
+<script src="tpm2-model-data.js"></script>
+<script src="tpm2-assembly-data.js"></script>
+<script src="tpm2-assembly.js"></script>
+</body>
 </html>

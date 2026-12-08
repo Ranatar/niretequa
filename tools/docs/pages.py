@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 SITE = os.path.abspath(sys.argv[1])
 DOC = os.path.join(SITE, 'doc')
 MODEL_FILES = ('tpm2-model.html', 'tpm2-model.js', 'tpm2-model.css', 'tpm2-model-data.js', 'model.json', 'model.bin',
-               'tpm2-assembly.html', 'tpm2-assembly.js', 'tpm2-assembly-data.js')     # rev. 0.16b: the order of assembly
+               'tpm2-assembly.html', 'tpm2-assembly.js', 'tpm2-assembly-data.js',
+               'tpm2-i18n.js')                                  # rev. 0.16b: the pages' languages     # rev. 0.16b: the order of assembly
 
 
 def copy(src, dst):

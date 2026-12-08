@@ -432,3 +432,11 @@ button[aria-pressed='true'] {
 #tr-warn {
   color: var(--warn);
 }
+
+/* rev. 0.16b: the page is shown once its text is in the chosen language (i18n.js) */
+html.i18n-wait body {
+  visibility: hidden;
+}
+.lang-toggle {
+  font: inherit;
+}

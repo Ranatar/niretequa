@@ -95,7 +95,7 @@ const TPM2_TR = (function () {
     const U = units(w, Q, QDIPH), out = [];
     for (let i = 0; i < U.length; i++) {
       const u = U[i], nx = U[i + 1];
-      if (u.bad) { out.push({ k: null, src: u.bad, warn: `«${u.bad}» — нет в правилах классического режима` }); continue; }
+      if (u.bad) { out.push({ k: null, src: u.bad, warn: ['tr.w.classical', { s: u.bad }] }); continue; }
       if (u.c) {
         if (!u.c.length) continue;
         let letters = u.c.slice();
@@ -152,7 +152,7 @@ const TPM2_TR = (function () {
     };
     for (let i = 0; i < U.length; i++) {
       const u = U[i];
-      if (u.bad) { flush(); out.push({ k: null, src: u.bad, warn: `«${u.bad}» — нет в правилах общего режима` }); continue; }
+      if (u.bad) { flush(); out.push({ k: null, src: u.bad, warn: ['tr.w.general', { s: u.bad }] }); continue; }
       if (u.c) {
         if (!u.c.length) continue;
         const letters = u.c.slice();
@@ -163,7 +163,7 @@ const TPM2_TR = (function () {
           out.push({ k: tehta(pend.v), src: pend.src });
           pend = null;
         }
-        if (u.lab) out.push({ k: TW.vala, src: '', warn: 'завитка w на челноке нет: w записано валой' });
+        if (u.lab) out.push({ k: TW.vala, src: '', warn: ['tr.w.vala'] });
         continue;
       }
       flush();
@@ -213,7 +213,7 @@ const TPM2_TR = (function () {
         if (ch === 'щ') u.m.push(bar('harma', 'dbl'));
         else if (u.dbl) u.m.push(bar(u.c, 'dbl'));
         if (w[i] === 'ь') {
-          if (u.m.length) u.warn = `ь после «${u.src}» опущен: под литерой уже черта`;
+          if (u.m.length) u.warn = ['tr.w.soft', { s: u.src }];
           else u.m.push('mark:ddotb');
           u.soft = true; u.src += 'ь'; i++;
         }
@@ -223,7 +223,7 @@ const TPM2_TR = (function () {
         continue;
       }
       if (ch === 'ь' || ch === 'ъ') {
-        U.push(ch === 'ъ' ? { c: 'vilya', src: 'ъ', l: 'ъ', m: [], sign: true } : { note: '«ь» без согласной перед ним', src: 'ь' });
+        U.push(ch === 'ъ' ? { c: 'vilya', src: 'ъ', l: 'ъ', m: [], sign: true } : { note: ['tr.w.lonesoft'], src: 'ь' });
         i++; continue;
       }
       if (isV(ch)) { U.push({ v: ch, src: ch }); i++; continue; }
@@ -231,7 +231,7 @@ const TPM2_TR = (function () {
     }
     for (let j = 0; j < U.length; j++) {
       const u = U[j], nx = U[j + 1];
-      if (u.bad) { out.push({ k: null, src: u.bad, warn: `«${u.bad}» — нет в правилах русского режима` }); continue; }
+      if (u.bad) { out.push({ k: null, src: u.bad, warn: ['tr.w.russian', { s: u.bad }] }); continue; }
       if (u.note) { out.push({ k: null, src: u.src, warn: u.note }); continue; }
       if (u.c) {
         // does the next vowel sit on this consonant?
@@ -283,7 +283,7 @@ const TPM2_TR = (function () {
       else if (/[0-9]/.test(ch)) items.push({ k: 0xe070 + +ch, src: ch });
       else if (PUNCT[ch] !== undefined) items.push({ k: PUNCT[ch], src: ch });
       else if (ch === '-' || ch === '–' || ch === '—') continue;
-      else items.push({ k: null, src: ch, warn: `знака «${ch}» на челноке нет` });
+      else items.push({ k: null, src: ch, warn: ['tr.w.nosign', { s: ch }] });
     }
     pushWord();
     while (items.length && items[items.length - 1].k === ' ') items.pop();
@@ -294,7 +294,7 @@ const TPM2_TR = (function () {
       else if (it.k === 'mark:ddotb' && (base === TW.lambe || base === TW.alda)) it.k = 'mark:ddotbL';
       else if (typeof it.k !== 'string' || !it.k.startsWith('mark:')) base = null;
     }
-    return { items, warnings: items.filter((x) => x.warn).map((x) => x.warn) };
+    return { items, warnings: items.filter((x) => x.warn).map((x) => x.warn) }; // warnings: [message key, params] (i18n.js)
   }
   return { transcribe, TW };
 })();

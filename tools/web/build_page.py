@@ -52,6 +52,17 @@ def page_numbers():
 meta['C']['NUM'] = page_numbers()
 json.dump(meta['C']['NUM'], open(os.path.join(os.path.dirname(os.path.abspath(out)), 'page-numbers.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
+# rev. 0.16b: the languages of the pages (i18n.js, messages.json; after Quettamin): checked, then written as
+# tpm2-i18n.js beside the page (the assembly page uses it too)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_i18n
+_f = check_i18n.check()
+assert not _f, '\n'.join(_f)
+_msgs = json.load(open(os.path.join(web, 'messages.json'), encoding='utf-8'))
+i18n_js = (
+    '// TPM-2: the pages\' texts in Russian and English (tools/web/messages.json) and i18n.js; made by build_page.py\n'
+    'window.TPM2_MESSAGES = ' + json.dumps(_msgs, ensure_ascii=False).replace('</', '<\\/') + ';\n' +
+    open(os.path.join(web, 'i18n.js'), encoding='utf-8').read())
 # rev. 0.16b: the sound of the machine (tools/web/sound.py -> sound.json beside model.json), if it is there
 _snd = os.path.join(os.path.dirname(os.path.abspath(src)), 'sound.json')
 if os.path.exists(_snd):
@@ -148,7 +159,8 @@ for fn, (W, fb) in font_files.items():
 
 rd = lambda n: open(os.path.join(web, n), encoding='utf-8').read()
 page, css, js = rd('page.html'), rd('viewer.css'), rd('transcribe.js') + '\n' + rd('sound.js') + '\n' + rd('viewer.js')
-links = {'<link rel="stylesheet" href="tpm2-model.css" />': ('<style>\n' + css + '</style>', 'tpm2-model.css', css),
+links = {'<link href="tpm2-model.css" rel="stylesheet"/>': ('<style>\n' + css + '</style>', 'tpm2-model.css', css),
+         '<script src="tpm2-i18n.js"></script>': ('<script>\n' + i18n_js.replace('</', '<\\/') + '</script>', 'tpm2-i18n.js', i18n_js),
          '<script src="tpm2-model-data.js"></script>': ('<script>\n' + data_js + '</script>', 'tpm2-model-data.js', data_js),
          '<script src="tpm2-model.js"></script>': ('<script>\n' + js.replace('</', '<\\/') + '</script>', 'tpm2-model.js', js)}
 odir = os.path.dirname(out) or '.'

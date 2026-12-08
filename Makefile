@@ -138,7 +138,7 @@ pages: $(DOC).html gen/web/tpm2-model.html gen/web/tpm2-assembly-data.js
 gen/web/model.json: gen/model/model.json gen/model/motor.json tools/model/webexport.py
 	mkdir -p gen/web && $(PY) tools/model/webexport.py gen/web/model.json
 # the page and its data file tpm2-model-data.js; `make web-single` gives one self-contained file instead
-WEB_SRC=tools/web/page.html tools/web/transcribe.js tools/web/sound.js tools/web/viewer.js tools/web/viewer.css tools/web/build_page.py gen/web/sound.json
+WEB_SRC=tools/web/page.html tools/web/i18n.js tools/web/messages.json tools/web/check_i18n.py tools/web/transcribe.js tools/web/sound.js tools/web/viewer.js tools/web/viewer.css tools/web/build_page.py gen/web/sound.json
 # rev. 0.16b: the sound of the machine on the model page, from the model and the physics (tools/web/sound.py)
 gen/web/sound.json: tools/web/sound.py gen/physics/stage2b.json gen/physics/mass.json gen/physics/node_c.json gen/physics/node_d.json
 	$(PY) tools/web/sound.py gen/web/sound.json
