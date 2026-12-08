@@ -32,6 +32,26 @@ for f in FONTSETS:
     if f['id'] != 'alcarin':
         font_files[fn] = (W, open(os.path.join(fdir, f['id'], 'web.bin'), 'rb').read())
 meta['C']['FONTS'] = fonts_meta
+# rev. 0.16b: the numbers the page's text quotes, from the model and the checks (gen/web/page-numbers.json, rebuilt with
+# the page); the page puts them into its elements marked data-num="key" (and data-num-title="... {key} ...")
+def page_numbers():
+    import glob, re
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    gm = os.path.join(root, 'gen', 'model')
+    M = json.load(open(os.path.join(gm, 'model.json'), encoding='utf-8'))
+    mot = json.load(open(os.path.join(gm, 'motor.json'), encoding='utf-8'))
+    allnames = [n for b in M['bom'] for n in b['names']]
+    mk = open(os.path.join(root, 'Makefile'), encoding='utf-8').read()
+    ver = re.search(r'^VERSION=(\S+)', mk, re.M).group(1)
+    nb = sum(1 for n in allnames if n.startswith('type block '))
+    nc = sum(1 for n in allnames if n.startswith('code comb '))
+    nprint = sum(b['qty'] for b in M['bom'] if b['kind'] == 'print')
+    return dict(rev=ver, parts=sum(1 for p in meta['parts'] if p['g'] != 'paper'), parts_print=nprint, blocks=nb, combs=nc, ring=nb + nc,
+                crank=round(mot['crank_turns']), crank_ratio=round(54 / 18), chars=round(mot.get('chars_usable', 0)),
+                printed_files=M['numbers'].get('unique_print'))
+meta['C']['NUM'] = page_numbers()
+json.dump(meta['C']['NUM'], open(os.path.join(os.path.dirname(os.path.abspath(out)), 'page-numbers.json'), 'w', encoding='utf-8'),
+          ensure_ascii=False, indent=1)
 # rev. 0.16b: the sound of the machine (tools/web/sound.py -> sound.json beside model.json), if it is there
 _snd = os.path.join(os.path.dirname(os.path.abspath(src)), 'sound.json')
 if os.path.exists(_snd):

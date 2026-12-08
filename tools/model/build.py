@@ -102,8 +102,13 @@ print('unique printable shapes', len(uniq))
 
 fit_rows = []
 SAFE = lambda t: ''.join(c if (c.isascii() and (c.isalnum() or c in '_+.-')) else '_' for c in t)
-for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: (kv[0][0], kv[1]['names'][0], kv[1]['piece']))):
-    num_ = i + 1
+# rev. 0.16b: numbers NNDD by the order of assembly, frozen in data/numbers.json (numbering.py)
+import numbering
+_grp = {p.name: p.group for p in stl_parts}
+_key = {sig: numbering.key(u['bom'], u['names'], u['piece'] if u['npcs'] > 1 else 0) for sig, u in uniq.items()}
+_num = numbering.assign(sorted(((_key[sig], u['names']) for sig, u in uniq.items()), key=lambda kn: kn[0]), _grp)
+for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: _num[_key[kv[0]]])):
+    num_ = _num[_key[sig]]
     m = u['mesh']
     rear = None
     if u['bom'] in ('keycap', 'spacebar'):          # rev. 0.14: the number goes to the cap's rear face, the top keeps the legend
@@ -120,7 +125,7 @@ for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: (kv[0][0], kv[1
     assert bodies == 1, f'{u["names"][0]}: {bodies} bodies'
     base = SAFE(u['names'][0].replace(' ', '_'))
     suf = f"_p{u['piece'] + 1}" if u['npcs'] > 1 else ''
-    fn = f"{num_:03d}_{SAFE(u['bom'])}__{base}{suf}" + (f"_x{len(u['names'])}" if len(u['names']) > 1 else '') + '.stl'
+    fn = f"{num_}_{SAFE(u['bom'])}__{base}{suf}" + (f"_x{len(u['names'])}" if len(u['names']) > 1 else '') + '.stl'
     V, F = geo.to_arrays(mm)
     trimesh.Trimesh(V, F, process=False).export(os.path.join(out, 'stl', fn))
     fit_rows.append(dict(num=num_, file=fn, bom=u['bom'], qty=len(u['names']), dims=[round(float(d), 1) for d in dims], fits=bool(fits),

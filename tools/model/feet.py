@@ -27,7 +27,11 @@ BORE_R, BORE_D = 2.0, 5.0
 BOSS_R = 3.6            # room the insert needs round it
 HOLE_R, CSK_R, CSK_D = 1.7, 3.25, 1.6
 MARGIN_MOVING = 6.0
-SKIP = ('tier carriage',)       # they slide on the plate with the shift key: not fastened
+SKIP = ('tier carriage',)
+# rev. 0.16b: chosen by hand where neither an insert nor a pad finds room. The cycle trip post (4 x 6.3 mm, in the
+# window of the shift's carriage between the frames' guides and springs): two thread-forming screws 2.2 x 8 for
+# plastics from below into the post itself (pilot 1.8 mm, 3.3 mm apart): its place sets the moment of the trip
+MANUAL = {'cycle trip post': [dict(kind='self', x=125.0, y=-250.0), dict(kind='self', x=125.0, y=-246.7)]}       # they slide on the plate with the shift key: not fastened
 
 
 _DONE = {}
@@ -62,7 +66,7 @@ def apply(parts):
         if key in _DONE:                    # the builders hand back copies over the same meshes: do the cuts once
             p.mesh, note = _DONE[key]
             p.note = note
-            holes += [(q['x'], q['y'], q['kind'] == 'inner2') for q in pts]
+            holes += [(q['x'], q['y'], q['kind'] in ('inner2', 'self')) for q in pts]
             pr = p.printable
             if pr is not None and hasattr(pr, 'rebuild'):
                 from parts import with_rebuild
@@ -75,8 +79,11 @@ def apply(parts):
             if q['kind'] == 'pad':
                 b = q['box']
                 m = m + box(b[0], b[1], b[2], b[3], 0.0, FOOT_H)
-            small = q['kind'] == 'inner2'
-            m = m - zcyl(x, y, -1.0, 4.5 if small else BORE_D, 1.5 if small else BORE_R, 24)
+            small = q['kind'] in ('inner2', 'self')
+            if q['kind'] == 'self':
+                m = m - zcyl(x, y, -1.0, 7.0, 0.9, 16)
+            else:
+                m = m - zcyl(x, y, -1.0, 4.5 if small else BORE_D, 1.5 if small else BORE_R, 24)
             holes.append((x, y, small))
         if m is not p.mesh:
             p.mesh = m
@@ -85,7 +92,10 @@ def apply(parts):
                 from parts import with_rebuild
                 p.printable = with_rebuild(lambda pr=pr, m=m: pr.rebuild(m), pr.rebuild)
             n = len(pts)
-            if any(q['kind'] == 'inner2' for q in pts):
+            if any(q['kind'] == 'self' for q in pts):
+                add = (f'к основанию — {n} самореза 2,2×8 для пластика снизу сквозь фанеру прямо в деталь (засверловка 1,8 мм; '
+                       'для вставки места нет; ред. 0.16b)')
+            elif any(q['kind'] == 'inner2' for q in pts):
                 add = 'к основанию — винт М2×8 потайной снизу сквозь фанеру во вставку М2×4 (для М3 места нет; ред. 0.16b)'
             else:
                 add = (f'к основанию — {n} винт{"а" if n in (2, 3, 4) else ""} М3×8 потайных снизу сквозь фанеру во вставки М3×4' +
@@ -124,10 +134,7 @@ def plan():
     fixed = [p for p in ps if p.mov == 'fixed' and p.name != 'base plate' and p.kind not in ('ref', 'inlay')]
     moving = [p for p in ps if p.mov != 'fixed' and p.kind not in ('ref', 'inlay')]
     bbs = {p.name: np.array(p.mesh.bounding_box()) for p in ps}
-    windows = []
-    for x0, x1 in SUP.BAIL_WINDOWS:
-        for s in (-1, 1):
-            a, b = sorted((s * x0, s * x1)); windows.append((a, b, -391.0, -230.0))
+    windows = list(SUP.windows())
     bp = bbs['base plate']
 
     def free(bx, me):
@@ -252,6 +259,8 @@ def plan():
                     c = zcyl(x, y, 0.0, 5.0, 2.6, 16)
                     if not best and abs((m ^ c).volume() - c.volume()) < 0.02 * c.volume():
                         best = [dict(kind='inner2', x=float(x), y=float(y))]
+        if p.name in MANUAL:
+            best = [dict(q) for q in MANUAL[p.name]]
         if not best:
             report.append(f'{p.name}: места нет')
             continue

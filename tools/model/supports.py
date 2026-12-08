@@ -22,6 +22,25 @@ from geo import box, cyl
 
 PLATE_Z = (-4.0, 0.0)
 BAIL_WINDOWS = [(109.0, 120.5), (147.5, 154.5)]       # |x| of the side plates of frames R, O (109..120) and N (148..154)
+
+
+def windows():
+    """rev. 0.16b: the openings in the plywood. At full travel (16 mm down) only the bosses of the frames' side plates
+    round their bars (the wall 1.5 mm under the bar) go 0.5 mm under the plate's top -- a pocket under each boss, over
+    the shift's 4.5 mm, is enough. (Until 0.16b: four slots 7..11.5 x 161 mm under the whole side plates.)
+    -> [(x0, x1, y0, y1)]"""
+    import parts as PT
+    out = []
+    for i, name in enumerate(P.BAIL_ORDER):
+        if name not in ('R', 'O', 'N'):
+            continue
+        x = PT.LANES[name]
+        for zone in (P.ZONE_A, P.ZONE_B):
+            yy = PT.bar_y(zone, i)
+            for s in (-1, 1):
+                a, b = sorted((s * (x - 2.5), s * (x + 2.5)))
+                out.append((a, b, yy - 4.5 + min(0.0, P.TIER_SHIFT), yy + 4.5 + max(0.0, P.TIER_SHIFT)))
+    return out
 BRIDGE = dict(x=(-207.0, 206.0), y=(-373.0, -367.0), z=(56.0, 62.0))
 POSTS = ((-206.0, -200.0), (199.0, 205.0))
 KEY_TABS = ((-138.0, -134.5), (134.5, 138.0))
@@ -32,13 +51,12 @@ TAB_Z = (60.3, 62.0)
 def parts(st, Part, COL):
     out = []
     pl = box(-P.FRAME_X, P.FRAME_X, P.FRAME_Y0, P.FRAME_Y1, *PLATE_Z)
-    for x0, x1 in BAIL_WINDOWS:
-        for s in (-1, 1):
-            a, b = sorted((s * x0, s * x1))
-            pl = pl - box(a, b, -391.0, -230.0, PLATE_Z[0] - 1, PLATE_Z[1] + 1)
+    for a, b, c, d in windows():
+        pl = pl - box(a, b, c, d, PLATE_Z[0] - 1, PLATE_Z[1] + 1)
     out.append(Part('base plate', 'frame', 'cut', pl, (196, 170, 130), 'plywood4_500x525', 'фанера',
                     note='основание: фанера 4 мм под рамой, на винтах М5 с Т-гайками в нижние пазы профиля; детали, стоящие на '
-                         'основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14)'))
+                         'основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14); 12 окон 5×18 мм под бобышками боковин '
+                         'рамок R, O, N — на полном ходу они уходят на 0,5 мм ниже фанеры (ред. 0.16b; были четыре прорези во всю длину рамок)'))
     out.append(Part('comb bridge', 'keys', 'cut', box(BRIDGE['x'][0], BRIDGE['x'][1], *BRIDGE['y'], *BRIDGE['z']), COL['steel'],
                     'bar6x6x413', 'Д16Т', note='брус гребёнок: квадрат 6×6 мм, на двух стойках; гребёнки клавиш и пробела на лапках, на винтах М3 (ред. 0.14)'))
     for k, (x0, x1) in enumerate(POSTS):
