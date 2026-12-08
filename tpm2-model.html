@@ -1,244 +1,165 @@
-<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ТПМ-2: модель машинки</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="tpm2-model.css" />
-  </head>
-  <body>
-    <div class="app">
-      <div class="view">
-        <canvas id="gl" aria-label="Трёхмерная модель машинки ТПМ-2; клавиши, рычаг возврата, ручку завода и клавишу освобождения каретки можно нажимать"></canvas>
-        <div class="loading" id="loading">Собираю модель…</div>
-        <div class="views" role="group" aria-label="Вид">
-          <button id="v-all" aria-pressed="true">Общий вид</button>
-          <button id="v-kb" aria-pressed="false">Клавиатура</button>
-          <button id="v-unit" aria-pressed="false">Печатающий узел</button>
-          <button id="v-code" aria-pressed="false">Кодовая часть снизу</button>
-          <button id="v-drive" aria-pressed="false">Двигатель</button>
-          <button id="v-sheet" aria-pressed="false">Лист</button>
-          <button
-            id="v-eye"
-            aria-pressed="false"
-            title="Глаз пишущего в 720 мм перед строкой и 460 мм над столом: так видно, что строка не закрыта"
-          >
-            С места пишущего
-          </button>
-        </div>
-        <div class="hint">клик по клавише — печать<br />рычаг слева на каретке — новая строка<br />ручку завода — тянуть по кругу<br />красную клавишу слева спереди — тянуть вбок<br />тащить — облёт · колесо — ближе<br />правая кнопка — сдвиг</div>
-        <div class="tip" id="tip"></div>
-        <div class="toggles">
-          <label title="Рама и каркас полупрозрачны: виден механизм внутри"
-            ><input type="checkbox" id="t-ghost" /> прозрачная рама</label
-          >
-          <label title="Узлы раздвигаются, чтобы было видно, из чего собрана машинка; печатать можно и так"
-            ><input type="checkbox" id="t-expl" /> разнесённый вид</label
-          >
-          <label><input type="checkbox" id="t-car" /> скрыть каретку и лист</label>
-          <label><input type="checkbox" id="t-keys" /> скрыть клавиши</label>
-          <label title="Нолдорский корпус (ред. 0.12): виден, полупрозрачен или скрыт; механизму он не мешает"
-            >корпус
-            <select id="t-case" aria-label="Корпус">
-              <option value="show">виден</option>
-              <option value="glass">стекло</option>
-              <option value="hide">скрыт</option>
-            </select></label
-          >
-          <label title="Камера медленно облетает машинку"><input type="checkbox" id="t-spin" /> облёт</label>
-        </div>
-      </div>
-      <aside>
-        <header>
-          <h1>ТПМ-2 — тенгварская пишущая машинка</h1>
-          <p class="lede">
-            Компоновочная модель редакции <span data-num="rev">0.16b</span>: <span data-num="parts">1038</span> деталей (из них печатных — <span data-num="parts_print">515</span>) и нолдорский корпус; шрифт челнока можно сменить (ниже). Нажмите клавишу — прямо на модели или ниже: машинка
-            наберёт код, запорная гребёнка запрёт клавиатуру, коромысла сложат разряды, цикловой вал поднимет челнок
-            из-под строки и повернёт к литере, кулачок взведёт и спустит молоток, каретка пройдёт ширину литеры. Вид «С
-            места пишущего» показывает, что напечатанное не закрыто. Текст можно набрать и латиницей — страница переведёт его в тенгвар по правилам режима и сама нажмёт клавиши.
-          </p>
-          <p class="doclinks">
-            <a href="https://ranatar.github.io/niretequa/doc/">Проектный документ</a>
-            (<a href="https://ranatar.github.io/niretequa/doc/tpm2-design.pdf">PDF</a>) ·
-            <a href="tpm2-assembly.html">Порядок сборки</a> ·
-            <a href="https://github.com/Ranatar/niretequa">исходники</a>
-          </p>
-        </header>
-        <section>
-          <h2>Шрифт челнока</h2>
-          <div class="controls">
-            <select id="font" aria-label="Набор литер"></select>
-          </div>
-          <p class="note" id="font-note"></p>
-          <p class="note">
-            Набор — <span data-num="blocks">11</span> литерных блоков и <span data-num="combs">11</span> кодовых гребёнок на своём кольце шрифта; остальная машинка общая. В машинке
-            шрифт меняют целиком, кольцом, без регулировки: всё, что задаёт шрифт (и подъём техты над чертой k<sub>bar</sub>),
-            записано на гребёнках. Смена набора здесь заменяет на модели эти <span data-num="ring">22</span> детали, коды литер и их рисунок; клавиатура на странице рисуется выбранным шрифтом, а колпачки клавиш модели остаются с гравировкой Alcarin (они — часть машинки, не набора). Каждый набор
-            построен и проверен той же цепочкой, что и Alcarin (tools/model/fontset.py).
-          </p>
-        </section>
-        <section>
-          <h2>Клавиатура</h2>
-          <div class="kb" id="kb"></div>
-          <div class="kb-service" style="margin-top: 4px">
-            <button id="k-shift" aria-pressed="false" title="Верхний регистр для следующей литеры">Регистр</button>
-            <button id="k-sp4">пробел 4u</button>
-            <button id="k-sp6">пробел 6u</button>
-            <button id="k-bk" title="Каретка назад на 1u">забой</button>
-            <button id="k-back" title="Каретка назад на ширину последней литеры">назад на литеру</button>
-            <button id="k-nl" title="Рычаг возврата: валик на строку, каретка к левому полю">новая строка</button>
-          </div>
-          <p class="note">
-            С клавиатуры компьютера: раскладка совпадает с QWERTY, Shift — верхний регистр, пробел — 6u, Enter — новая
-            строка, Backspace — назад на литеру. Голубые клавиши — мёртвые знаки (техты): они встают над или под
-            последней буквой; пунктирный кружок показывает, где стоит буква. На клавишах гласных в верхнем регистре —
-            долгие гласные на ára.
-          </p>
-        </section>
-        <section>
-          <h2>Набор по транскрипции</h2>
-          <textarea id="tr-in" rows="3" spellcheck="false" placeholder="Латиницей: Elen síla lúmenn’ omentielvo"></textarea>
-          <div class="controls">
-            <select id="tr-mode" aria-label="Язык и режим">
-              <option value="quenya">квенья — классический режим</option>
-              <option value="sindarin">синдарин — общий режим Третьей эпохи</option>
-              <option value="russian">русский — по hex.pp.ua, с поправками</option>
-            </select>
-            <button id="tr-print">Напечатать</button>
-            <select id="demo" aria-label="Пример">
-              <option value="">Пример фразы…</option>
-            </select>
-          </div>
-          <div class="tr-prev" id="tr-prev" aria-live="polite"></div>
-          <div class="tr-keys" id="tr-keys"></div>
-          <p class="note" id="tr-warn"></p>
-          <div class="row">
-            <button id="tr-svg">Картинка SVG</button>
-            <button id="tr-png">Картинка PNG</button>
-          </div>
-          <p class="note">
-            Страница переводит латиницу в знаки раскладки по правилам режима с техтами (по описанию Måns Björkman,
-            Amanyë Tenceli; ср. Glǽmscribe) и показывает, какие клавиши она нажмёт: сначала тенгва, потом её техты и
-            черты. «Напечатать» нажимает их на модели в этом порядке. Долгие гласные — на ára; в квенья гласная пишется
-            над предыдущей согласной, в синдарине — над следующей. Знаков, которых нет на челноке, страница не
-            подставляет, а показывает красным.
-          </p>
-        </section>
-        <section>
-          <h2>Лист</h2>
-          <canvas id="sheet" width="1728" height="2232" aria-label="Напечатанный текст"></canvas>
-          <div class="row">
-            <button
-              id="copy"
-              title="Скопировать набранное как текст тенгвара в кодировке CSUR (для шрифтов Alcarin, Tengwar Telcontar и т. п.)"
-            >
-              Копировать текст
-            </button>
-            <button id="sheet-svg" title="Напечатанное на листе — векторной картинкой">SVG</button>
-            <button id="sheet-png" title="Напечатанное на листе — растром 600 точек на дюйм">PNG</button>
-            <span class="note" id="copied" style="margin: 0" aria-live="polite"></span>
-          </div>
-          <div class="controls" style="margin-top: 6px">
-            <button id="clear">Новый лист</button>
-          </div>
-          <div class="controls" style="margin-top: 6px">
-            <label for="marg-l">Левое поле</label>
-            <input id="marg-l" type="number" min="0" max="40" step="1" value="0" style="width: 4em" />
-            <label for="marg-r">правое</label>
-            <input id="marg-r" type="number" min="0" max="40" step="1" value="0" style="width: 4em" />
-            <span class="note" style="margin: 0">зубьев рейки</span>
-          </div>
-          <p class="note" id="marg-note"></p>
-          <p class="note">
-            Упоры полей — защёлки на рейке каретки; возврат каретки останавливает упор левого поля, подачу за конец
-            строки — упор правого. Лист вставлен так, что первая строка — в 25 мм от верхнего края. Новая строка — рычаг
-            возврата слева, рука к пишущему перед кареткой: нажатый вправо, он сначала поворачивает валик на строку (рейка, шестерня
-            с собачкой, храповик), потом упирается и ведёт каретку к левому полю.
-          </p>
-          <p class="note">
-            Литеры — рисунок набора шрифта, стоящего на челноке (по умолчанию Alcarin Tengwar, OFL); знак печатается тем
-            набором, который стоял в момент удара, поэтому на одном листе могут быть разные шрифты. Положение каждого знака считается так же, как в машинке:
-            продвигающая литера — от оси молотка, знак — с отводом печатающего узла на запомненное b или c. С ред. 0.15 знак сверху
-            ложится на ту высоту, которую ему даёт шрифт над этой буквой: перед ударом валик опускает лист на запомненное h
-            (шаг u/2), а над носовой чертой — не меньше чем на k<sub>bar</sub> (с ред. 0.16 его читает щуп с гребёнки в цикле самой черты); знак снизу печатается без сдвига.
-          </p>
-        </section>
-        <section>
-          <h2>Ход и каретка</h2>
-          <div class="controls">
-            <label for="speed">Скорость</label>
-            <select id="speed">
-              <option value="1" selected>как в машинке</option>
-              <option value="4">в 4 раза медленнее</option>
-              <option value="15">в 15 раз медленнее</option>
-            </select>
-          </div>
-          <div class="controls" style="margin-top: 6px">
-            <button id="snd" aria-pressed="false" title="Звук машинки: синтез по модели и расчётам, записей нет">Звук: выкл</button>
-            <label for="vol">громкость</label>
-            <input id="vol" type="range" min="0" max="1.5" step="0.05" value="0.7" />
-          </div>
-          <div class="controls" style="margin-top: 6px">
-            <span class="note" style="margin: 0">Освобождение каретки:</span>
-            <button id="free-l">← точка печати</button>
-            <input id="free-n" type="number" min="1" max="300" step="1" value="6" style="width: 4em" />
-            <span class="note" style="margin: 0">u</span>
-            <button id="free-r">точка печати →</button>
-          </div>
-          <p class="note">
-            Клавиша освобождения (красная, слева на передней раме, выходит в окно корпуса) выводит собачку спуска из
-            колеса: каретку можно сдвинуть рукой в любую сторону — на модели нажмите клавишу и тяните вбок, а когда клавиша отпущена, каретка встаёт на целую
-            единицу (1u — зуб колеса спуска). Красная бусина на головке чтения — указатель точки печати: с места пишущего она
-            стоит на строке там, где ляжет левый край следующей литеры (для мёртвого знака — с отводом узла).
-          </p>
-          <p class="note">
-            Звук не записан, а построен по модели: каждый удар — отклик столкнувшихся деталей (их собственные частоты
-            оценены по массе, моменту инерции и материалу) на импульс длиной в их контакт, и отклик основания, рамы и
-            корпуса; громкость — по энергии удара из расчётов (боёк, защёлка цикла, каретка на пальце U, упор полей,
-            щупы, клавиша и рамки на упорах). Моменты цикла и сам ход вала берутся из ступени 2б для клетки литеры и
-            нынешнего завода — по ним же теперь идёт и анимация; на полном заводе цикл короче и звуки чаще.
-            Тембр — оценка: на стенде его задаст корпус.
-          </p>
-        </section>
-        <section>
-          <h2>Завод</h2>
-          <div class="wind">
-            <div class="meter" id="meter" role="meter" aria-label="Завод пружины" aria-valuemin="0" aria-valuemax="100">
-              <div></div>
-            </div>
-            <button id="wind" title="Ручка завода справа: около 60 оборотов через пару 1:3" data-num-title="Ручка завода справа: около {crank} оборотов через пару 1:{crank_ratio}">Завести</button>
-            <div class="lbl" id="windlbl">—</div>
-          </div>
-          <p class="note">
-            Пружина отдаёт на каждое нажатие одну и ту же работу — оборот циклового вала; пробел тоже идёт холостым
-            циклом (без чтения и без удара). Число нажатий на завод взято из расчёта двигателя (§ «Пружинный
-            двигатель» проекта).
-          </p>
-        </section>
-        <section>
-          <h2>Приборы</h2>
-          <dl class="state" id="state"></dl>
-          <canvas
-            id="cyc"
-            width="796"
-            height="264"
-            aria-label="Диаграмма цикла: ходы кулачков по углу циклового вала"
-          ></canvas>
-          <p class="note">
-            Диаграмма — законы кулачков за оборот: вывод челнока (поворот и подъём), фиксаторы, взвод и удар молотка,
-            окно подачи. Вертикальная черта — текущий угол вала.
-          </p>
-        </section>
-      </aside>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="tpm2-model-data.js"></script>
-    <script src="tpm2-model.js"></script>
-  </body>
+<!DOCTYPE html>
+
+<html class="i18n-wait" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-i18n="m.007">ТПМ-2: модель машинки</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="tpm2-model.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app">
+<div class="view">
+<canvas aria-label="Трёхмерная модель машинки ТПМ-2; клавиши, рычаг возврата, ручку завода и клавишу освобождения каретки можно нажимать" data-i18n-attr="aria-label:m.gl.arialabel" id="gl"></canvas>
+<div class="loading" data-i18n="m.loading" id="loading">Собираю модель…</div>
+<div aria-label="Вид" class="views" data-i18n-attr="aria-label:m.001" role="group">
+<button aria-pressed="true" data-i18n="m.v-all" id="v-all">Общий вид</button>
+<button aria-pressed="false" data-i18n="m.v-kb" id="v-kb">Клавиатура</button>
+<button aria-pressed="false" data-i18n="m.v-unit" id="v-unit">Печатающий узел</button>
+<button aria-pressed="false" data-i18n="m.v-code" id="v-code">Кодовая часть снизу</button>
+<button aria-pressed="false" data-i18n="m.v-drive" id="v-drive">Двигатель</button>
+<button aria-pressed="false" data-i18n="m.v-sheet" id="v-sheet">Лист</button>
+<button aria-pressed="false" data-i18n="m.v-eye" data-i18n-attr="title:m.v-eye.title" id="v-eye" title="Глаз пишущего в 720 мм перед строкой и 460 мм над столом: так видно, что строка не закрыта">С места пишущего</button>
+</div>
+<div class="hint" data-i18n-html="m.008">клик по клавише — печать<br/>рычаг слева на каретке — новая строка<br/>ручку завода — тянуть по кругу<br/>красную клавишу слева спереди — тянуть вбок<br/>тащить — облёт · колесо — ближе<br/>правая кнопка — сдвиг</div>
+<div class="tip" id="tip"></div>
+<div class="toggles">
+<label data-i18n-attr="title:m.002" title="Рама и каркас полупрозрачны: виден механизм внутри"><input id="t-ghost" type="checkbox"/> <span data-i18n="m.009">прозрачная рама</span></label>
+<label data-i18n-attr="title:m.003" title="Узлы раздвигаются, чтобы было видно, из чего собрана машинка; печатать можно и так"><input id="t-expl" type="checkbox"/> <span data-i18n="m.010">разнесённый вид</span></label>
+<label><input id="t-car" type="checkbox"/> <span data-i18n="m.011">скрыть каретку и лист</span></label>
+<label><input id="t-keys" type="checkbox"/> <span data-i18n="m.012">скрыть клавиши</span></label>
+<label data-i18n-attr="title:m.004" title="Нолдорский корпус (ред. 0.12): виден, полупрозрачен или скрыт; механизму он не мешает"><span data-i18n="m.013">корпус</span> <select aria-label="Корпус" data-i18n-attr="aria-label:m.t-case.arialabel" id="t-case">
+<option data-i18n="m.014" value="show">виден</option>
+<option data-i18n="m.015" value="glass">стекло</option>
+<option data-i18n="m.016" value="hide">скрыт</option>
+</select></label>
+<label data-i18n-attr="title:m.005" title="Камера медленно облетает машинку"><input id="t-spin" type="checkbox"/> <span data-i18n="m.017">облёт</span></label>
+</div>
+</div>
+<aside>
+<header>
+<h1 data-i18n="m.018">ТПМ-2 — тенгварская пишущая машинка</h1>
+<p class="lede" data-i18n="m.019">Компоновочная модель редакции {rev}: {parts} деталей (из них печатных — {parts_print}) и нолдорский корпус; шрифт челнока можно сменить (ниже). Нажмите клавишу — прямо на модели или ниже: машинка наберёт код, запорная гребёнка запрёт клавиатуру, коромысла сложат разряды, цикловой вал поднимет челнок из-под строки и повернёт к литере, кулачок взведёт и спустит молоток, каретка пройдёт ширину литеры. Вид «С места пишущего» показывает, что напечатанное не закрыто. Текст можно набрать и латиницей — страница переведёт его в тенгвар по правилам режима и сама нажмёт клавиши.</p>
+<p class="doclinks" data-i18n-html="m.020"><a href="https://ranatar.github.io/niretequa/doc/">Проектный документ</a> (<a href="https://ranatar.github.io/niretequa/doc/tpm2-design.pdf">PDF</a>) · <a href="tpm2-assembly.html">Порядок сборки</a> · <a href="https://github.com/Ranatar/niretequa">исходники</a></p>
+<p class="doclinks"><button class="lang-toggle" type="button">English</button></p>
+</header>
+<section>
+<h2 data-i18n="m.021">Шрифт челнока</h2>
+<div class="controls">
+<select aria-label="Набор литер" data-i18n-attr="aria-label:m.font.arialabel" id="font"></select>
+</div>
+<p class="note" id="font-note"></p>
+<p class="note" data-i18n-html="m.022">Набор — {blocks} литерных блоков и {combs} кодовых гребёнок на своём кольце шрифта; остальная машинка общая. В машинке шрифт меняют целиком, кольцом, без регулировки: всё, что задаёт шрифт (и подъём техты над чертой k<sub>bar</sub>), записано на гребёнках. Смена набора здесь заменяет на модели эти {ring} детали, коды литер и их рисунок; клавиатура на странице рисуется выбранным шрифтом, а колпачки клавиш модели остаются с гравировкой Alcarin (они — часть машинки, не набора). Каждый набор построен и проверен той же цепочкой, что и Alcarin (tools/model/fontset.py).</p>
+</section>
+<section>
+<h2 data-i18n="m.023">Клавиатура</h2>
+<div class="kb" id="kb"></div>
+<div class="kb-service" style="margin-top: 4px">
+<button aria-pressed="false" data-i18n="m.k-shift" data-i18n-attr="title:m.k-shift.title" id="k-shift" title="Верхний регистр для следующей литеры">Регистр</button>
+<button data-i18n="m.k-sp4" id="k-sp4">пробел 4u</button>
+<button data-i18n="m.k-sp6" id="k-sp6">пробел 6u</button>
+<button data-i18n="m.k-bk" data-i18n-attr="title:m.k-bk.title" id="k-bk" title="Каретка назад на 1u">забой</button>
+<button data-i18n="m.k-back" data-i18n-attr="title:m.k-back.title" id="k-back" title="Каретка назад на ширину последней литеры">назад на литеру</button>
+<button data-i18n="m.k-nl" data-i18n-attr="title:m.k-nl.title" id="k-nl" title="Рычаг возврата: валик на строку, каретка к левому полю">новая строка</button>
+</div>
+<p class="note" data-i18n="m.024">С клавиатуры компьютера: раскладка совпадает с QWERTY, Shift — верхний регистр, пробел — 6u, Enter — новая строка, Backspace — назад на литеру. Голубые клавиши — мёртвые знаки (техты): они встают над или под последней буквой; пунктирный кружок показывает, где стоит буква. На клавишах гласных в верхнем регистре — долгие гласные на ára.</p>
+</section>
+<section>
+<h2 data-i18n="m.025">Набор по транскрипции</h2>
+<textarea data-i18n-attr="placeholder:m.tr-in.placeholder" id="tr-in" placeholder="Латиницей: Elen síla lúmenn’ omentielvo" rows="3" spellcheck="false"></textarea>
+<div class="controls">
+<select aria-label="Язык и режим" data-i18n-attr="aria-label:m.tr-mode.arialabel" id="tr-mode">
+<option data-i18n="m.026" value="quenya">квенья — классический режим</option>
+<option data-i18n="m.027" value="sindarin">синдарин — общий режим Третьей эпохи</option>
+<option data-i18n="m.028" value="russian">русский — по hex.pp.ua, с поправками</option>
+</select>
+<button data-i18n="m.tr-print" id="tr-print">Напечатать</button>
+<select aria-label="Пример" data-i18n-attr="aria-label:m.demo.arialabel" id="demo">
+<option data-i18n="m.029" value="">Пример фразы…</option>
+</select>
+</div>
+<div aria-live="polite" class="tr-prev" id="tr-prev"></div>
+<div class="tr-keys" id="tr-keys"></div>
+<p class="note" id="tr-warn"></p>
+<div class="row">
+<button data-i18n="m.tr-svg" id="tr-svg">Картинка SVG</button>
+<button data-i18n="m.tr-png" id="tr-png">Картинка PNG</button>
+</div>
+<p class="note" data-i18n="m.030">Страница переводит латиницу в знаки раскладки по правилам режима с техтами (по описанию Måns Björkman, Amanyë Tenceli; ср. Glǽmscribe) и показывает, какие клавиши она нажмёт: сначала тенгва, потом её техты и черты. «Напечатать» нажимает их на модели в этом порядке. Долгие гласные — на ára; в квенья гласная пишется над предыдущей согласной, в синдарине — над следующей. Знаков, которых нет на челноке, страница не подставляет, а показывает красным.</p>
+</section>
+<section>
+<h2 data-i18n="m.031">Лист</h2>
+<canvas aria-label="Напечатанный текст" data-i18n-attr="aria-label:m.sheet.arialabel" height="2232" id="sheet" width="1728"></canvas>
+<div class="row">
+<button data-i18n="m.copy" data-i18n-attr="title:m.copy.title" id="copy" title="Скопировать набранное как текст тенгвара в кодировке CSUR (для шрифтов Alcarin, Tengwar Telcontar и т. п.)">Копировать текст</button>
+<button data-i18n-attr="title:m.sheet-svg.title" id="sheet-svg" title="Напечатанное на листе — векторной картинкой">SVG</button>
+<button data-i18n-attr="title:m.sheet-png.title" id="sheet-png" title="Напечатанное на листе — растром 600 точек на дюйм">PNG</button>
+<span aria-live="polite" class="note" id="copied" style="margin: 0"></span>
+</div>
+<div class="controls" style="margin-top: 6px">
+<button data-i18n="m.clear" id="clear">Новый лист</button>
+</div>
+<div class="controls" style="margin-top: 6px">
+<label data-i18n="m.032" for="marg-l">Левое поле</label>
+<input id="marg-l" max="40" min="0" step="1" style="width: 4em" type="number" value="0"/>
+<label data-i18n="m.033" for="marg-r">правое</label>
+<input id="marg-r" max="40" min="0" step="1" style="width: 4em" type="number" value="0"/>
+<span class="note" data-i18n="m.034" style="margin: 0">зубьев рейки</span>
+</div>
+<p class="note" id="marg-note"></p>
+<p class="note" data-i18n="m.035">Упоры полей — защёлки на рейке каретки; возврат каретки останавливает упор левого поля, подачу за конец строки — упор правого. Лист вставлен так, что первая строка — в 25 мм от верхнего края. Новая строка — рычаг возврата слева, рука к пишущему перед кареткой: нажатый вправо, он сначала поворачивает валик на строку (рейка, шестерня с собачкой, храповик), потом упирается и ведёт каретку к левому полю.</p>
+<p class="note" data-i18n-html="m.036">Литеры — рисунок набора шрифта, стоящего на челноке (по умолчанию Alcarin Tengwar, OFL); знак печатается тем набором, который стоял в момент удара, поэтому на одном листе могут быть разные шрифты. Положение каждого знака считается так же, как в машинке: продвигающая литера — от оси молотка, знак — с отводом печатающего узла на запомненное b или c. С ред. 0.15 знак сверху ложится на ту высоту, которую ему даёт шрифт над этой буквой: перед ударом валик опускает лист на запомненное h (шаг u/2), а над носовой чертой — не меньше чем на k<sub>bar</sub> (с ред. 0.16 его читает щуп с гребёнки в цикле самой черты); знак снизу печатается без сдвига.</p>
+</section>
+<section>
+<h2 data-i18n="m.037">Ход и каретка</h2>
+<div class="controls">
+<label data-i18n="m.038" for="speed">Скорость</label>
+<select id="speed">
+<option data-i18n="m.039" selected="" value="1">как в машинке</option>
+<option data-i18n="m.040" value="4">в 4 раза медленнее</option>
+<option data-i18n="m.041" value="15">в 15 раз медленнее</option>
+</select>
+</div>
+<div class="controls" style="margin-top: 6px">
+<button aria-pressed="false" data-i18n="m.snd" data-i18n-attr="title:m.snd.title" id="snd" title="Звук машинки: синтез по модели и расчётам, записей нет">Звук: выкл</button>
+<label data-i18n="m.042" for="vol">громкость</label>
+<input id="vol" max="1.5" min="0" step="0.05" type="range" value="0.7"/>
+</div>
+<div class="controls" style="margin-top: 6px">
+<span class="note" data-i18n="m.043" style="margin: 0">Освобождение каретки:</span>
+<button data-i18n="m.free-l" id="free-l">← точка печати</button>
+<input id="free-n" max="300" min="1" step="1" style="width: 4em" type="number" value="6"/>
+<span class="note" style="margin: 0">u</span>
+<button data-i18n="m.free-r" id="free-r">точка печати →</button>
+</div>
+<p class="note" data-i18n="m.044">Клавиша освобождения (красная, слева на передней раме, выходит в окно корпуса) выводит собачку спуска из колеса: каретку можно сдвинуть рукой в любую сторону — на модели нажмите клавишу и тяните вбок, а когда клавиша отпущена, каретка встаёт на целую единицу (1u — зуб колеса спуска). Красная бусина на головке чтения — указатель точки печати: с места пишущего она стоит на строке там, где ляжет левый край следующей литеры (для мёртвого знака — с отводом узла).</p>
+<p class="note" data-i18n="m.045">Звук не записан, а построен по модели: каждый удар — отклик столкнувшихся деталей (их собственные частоты оценены по массе, моменту инерции и материалу) на импульс длиной в их контакт, и отклик основания, рамы и корпуса; громкость — по энергии удара из расчётов (боёк, защёлка цикла, каретка на пальце U, упор полей, щупы, клавиша и рамки на упорах). Моменты цикла и сам ход вала берутся из ступени 2б для клетки литеры и нынешнего завода — по ним же теперь идёт и анимация; на полном заводе цикл короче и звуки чаще. Тембр — оценка: на стенде его задаст корпус.</p>
+</section>
+<section>
+<h2 data-i18n="m.046">Завод</h2>
+<div class="wind">
+<div aria-label="Завод пружины" aria-valuemax="100" aria-valuemin="0" class="meter" data-i18n-attr="aria-label:m.meter.arialabel" id="meter" role="meter">
+<div></div>
+</div>
+<button data-i18n="m.wind" data-i18n-attr="title:m.006" id="wind" title="Ручка завода справа: около 60 оборотов через пару 1:3">Завести</button>
+<div class="lbl" id="windlbl">—</div>
+</div>
+<p class="note" data-i18n="m.047">Пружина отдаёт на каждое нажатие одну и ту же работу — оборот циклового вала; пробел тоже идёт холостым циклом (без чтения и без удара). Число нажатий на завод взято из расчёта двигателя (§ «Пружинный двигатель» проекта).</p>
+</section>
+<section>
+<h2 data-i18n="m.048">Приборы</h2>
+<dl class="state" id="state"></dl>
+<canvas aria-label="Диаграмма цикла: ходы кулачков по углу циклового вала" data-i18n-attr="aria-label:m.cyc.arialabel" height="264" id="cyc" width="796"></canvas>
+<p class="note" data-i18n="m.049">Диаграмма — законы кулачков за оборот: вывод челнока (поворот и подъём), фиксаторы, взвод и удар молотка, окно подачи. Вертикальная черта — текущий угол вала.</p>
+</section>
+</aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="tpm2-i18n.js"></script>
+<script src="tpm2-model-data.js"></script>
+<script src="tpm2-model.js"></script>
+</body>
 </html>

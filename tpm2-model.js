@@ -95,7 +95,7 @@ const TPM2_TR = (function () {
     const U = units(w, Q, QDIPH), out = [];
     for (let i = 0; i < U.length; i++) {
       const u = U[i], nx = U[i + 1];
-      if (u.bad) { out.push({ k: null, src: u.bad, warn: `«${u.bad}» — нет в правилах классического режима` }); continue; }
+      if (u.bad) { out.push({ k: null, src: u.bad, warn: ['tr.w.classical', { s: u.bad }] }); continue; }
       if (u.c) {
         if (!u.c.length) continue;
         let letters = u.c.slice();
@@ -152,7 +152,7 @@ const TPM2_TR = (function () {
     };
     for (let i = 0; i < U.length; i++) {
       const u = U[i];
-      if (u.bad) { flush(); out.push({ k: null, src: u.bad, warn: `«${u.bad}» — нет в правилах общего режима` }); continue; }
+      if (u.bad) { flush(); out.push({ k: null, src: u.bad, warn: ['tr.w.general', { s: u.bad }] }); continue; }
       if (u.c) {
         if (!u.c.length) continue;
         const letters = u.c.slice();
@@ -163,7 +163,7 @@ const TPM2_TR = (function () {
           out.push({ k: tehta(pend.v), src: pend.src });
           pend = null;
         }
-        if (u.lab) out.push({ k: TW.vala, src: '', warn: 'завитка w на челноке нет: w записано валой' });
+        if (u.lab) out.push({ k: TW.vala, src: '', warn: ['tr.w.vala'] });
         continue;
       }
       flush();
@@ -213,7 +213,7 @@ const TPM2_TR = (function () {
         if (ch === 'щ') u.m.push(bar('harma', 'dbl'));
         else if (u.dbl) u.m.push(bar(u.c, 'dbl'));
         if (w[i] === 'ь') {
-          if (u.m.length) u.warn = `ь после «${u.src}» опущен: под литерой уже черта`;
+          if (u.m.length) u.warn = ['tr.w.soft', { s: u.src }];
           else u.m.push('mark:ddotb');
           u.soft = true; u.src += 'ь'; i++;
         }
@@ -223,7 +223,7 @@ const TPM2_TR = (function () {
         continue;
       }
       if (ch === 'ь' || ch === 'ъ') {
-        U.push(ch === 'ъ' ? { c: 'vilya', src: 'ъ', l: 'ъ', m: [], sign: true } : { note: '«ь» без согласной перед ним', src: 'ь' });
+        U.push(ch === 'ъ' ? { c: 'vilya', src: 'ъ', l: 'ъ', m: [], sign: true } : { note: ['tr.w.lonesoft'], src: 'ь' });
         i++; continue;
       }
       if (isV(ch)) { U.push({ v: ch, src: ch }); i++; continue; }
@@ -231,7 +231,7 @@ const TPM2_TR = (function () {
     }
     for (let j = 0; j < U.length; j++) {
       const u = U[j], nx = U[j + 1];
-      if (u.bad) { out.push({ k: null, src: u.bad, warn: `«${u.bad}» — нет в правилах русского режима` }); continue; }
+      if (u.bad) { out.push({ k: null, src: u.bad, warn: ['tr.w.russian', { s: u.bad }] }); continue; }
       if (u.note) { out.push({ k: null, src: u.src, warn: u.note }); continue; }
       if (u.c) {
         // does the next vowel sit on this consonant?
@@ -283,7 +283,7 @@ const TPM2_TR = (function () {
       else if (/[0-9]/.test(ch)) items.push({ k: 0xe070 + +ch, src: ch });
       else if (PUNCT[ch] !== undefined) items.push({ k: PUNCT[ch], src: ch });
       else if (ch === '-' || ch === '–' || ch === '—') continue;
-      else items.push({ k: null, src: ch, warn: `знака «${ch}» на челноке нет` });
+      else items.push({ k: null, src: ch, warn: ['tr.w.nosign', { s: ch }] });
     }
     pushWord();
     while (items.length && items[items.length - 1].k === ' ') items.pop();
@@ -294,7 +294,7 @@ const TPM2_TR = (function () {
       else if (it.k === 'mark:ddotb' && (base === TW.lambe || base === TW.alda)) it.k = 'mark:ddotbL';
       else if (typeof it.k !== 'string' || !it.k.startsWith('mark:')) base = null;
     }
-    return { items, warnings: items.filter((x) => x.warn).map((x) => x.warn) };
+    return { items, warnings: items.filter((x) => x.warn).map((x) => x.warn) }; // warnings: [message key, params] (i18n.js)
   }
   return { transcribe, TW };
 })();
@@ -595,7 +595,7 @@ function TPM2_Sound(S) {
 // the model comes from tpm2-model-data.js: metadata as JSON and the shapes as one deflated binary
 async function loadModel() {
   const T = window.TPM2_DATA;
-  if (!T) throw new Error('нет файла tpm2-model-data.js рядом со страницей');
+  if (!T) throw new Error(I18N.t('v.err.data'));
   if (T.shapes) {
     // readable variant (build_page.py --plain): plain arrays per shape
     T.meta.plain = T.shapes;
@@ -608,12 +608,16 @@ async function loadModel() {
 }
 (async function () {
   'use strict';
+  // rev. 0.16b: the language (i18n.js); the numbers the static text quotes come from the build (C.NUM)
+  const T0 = window.TPM2_DATA;
+  I18N.setParams((T0 && T0.meta && T0.meta.C && T0.meta.C.NUM) || {});
+  I18N.ready();
   let D;
   try {
     D = await loadModel();
   } catch (e) {
     const l = document.getElementById('loading');
-    if (l) l.textContent = 'Модель не загрузилась: ' + e.message;
+    if (l) l.textContent = I18N.t('v.load_failed', { e: e.message });
     throw e;
   }
   const C = D.C,
@@ -631,13 +635,6 @@ async function loadModel() {
     return { T, phi: (tm) => (360 * tm) / T, feed: null, ev: [] };
   }
   const snd = (kind, scale, delay) => SND && SND.hit(kind, scale, delay);
-  // rev. 0.16b: the numbers quoted in the page's text come from the build (build_page.py -> C.NUM, page-numbers.json)
-  if (C.NUM) {
-    const fmtN = (v) => (typeof v === 'number' ? String(v).replace('.', ',') : String(v));
-    for (const el of document.querySelectorAll('[data-num]')) if (C.NUM[el.dataset.num] !== undefined) el.textContent = fmtN(C.NUM[el.dataset.num]);
-    for (const el of document.querySelectorAll('[data-num-title]'))
-      el.title = el.dataset.numTitle.replace(/\{(\w+)\}/g, (m, k) => (C.NUM[k] !== undefined ? fmtN(C.NUM[k]) : m));
-  }
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const deg = Math.PI / 180;
 
@@ -1044,14 +1041,14 @@ async function loadModel() {
   async function loadFont(id) {
     if (FONTS[id]) return FONTS[id];
     const fm = (C.FONTS || []).find((f) => f.id === id);
-    if (!fm) throw new Error('нет набора ' + id);
+    if (!fm) throw new Error(I18N.t('v.err.noset', { id }));
     window.TPM2_FONTS = window.TPM2_FONTS || {};
     if (!window.TPM2_FONTS[id])
       await new Promise((res, rej) => {
         const sc = document.createElement('script');
         sc.src = fm.file;
         sc.onload = res;
-        sc.onerror = () => rej(new Error('нет файла ' + fm.file + ' (папка fonts рядом со страницей)'));
+        sc.onerror = () => rej(new Error(I18N.t('v.err.nofile', { f: fm.file })));
         document.head.appendChild(sc);
       });
     const T = window.TPM2_FONTS[id];
@@ -1931,7 +1928,7 @@ async function loadModel() {
       // the page is full: a fresh sheet
       lines = [[]];
       sheetUp = 0;
-      st.msg = 'лист кончился — вставлен новый';
+      st.msg = 'v.msg.sheet_new';
     } else lines.unshift([]);
     drawSheet();
     if (SND) {
@@ -2004,7 +2001,7 @@ async function loadModel() {
     if (!k) return;
     if (k.kind === 'space') {
       if (st.reserve <= 0) {
-        st.msg = 'пружина спущена — заведите';
+        st.msg = 'v.msg.wind';
         flashWind();
         renderState();
         return;
@@ -2080,7 +2077,7 @@ async function loadModel() {
     if (!it) return;
     if (isAdv(it) && st.car - it.w * U < st.margR - 1e-3) await newLine();
     if (st.reserve <= 0) {
-      st.msg = 'пружина спущена — заведите';
+      st.msg = 'v.msg.wind';
       flashWind();
       renderState();
       return;
@@ -2295,8 +2292,8 @@ async function loadModel() {
     const lat = D.legends[k.r][k.c].toUpperCase();
     const lo = keyItem(k, 0),
       up = keyItem(k, 1); // the sign's name from Alcarin's layout, its presence from the current set
-    const nm = (it, f) => it.label + (f && (f.missing || !f.glyph) ? ' (в этом шрифте нет)' : '');
-    return `${lat}: ${k.lo ? nm(k.lo, lo) : 'резерв'}${k.up ? '; с регистром — ' + nm(k.up, up) : ''}`;
+    const nm = (it, f) => it.label + (f && (f.missing || !f.glyph) ? I18N.t('v.key.absent') : '');
+    return `${lat}: ${k.lo ? nm(k.lo, lo) : I18N.t('v.key.reserve')}${k.up ? I18N.t('v.key.shift', { s: nm(k.up, up) }) : ''}`;
   }
   // rev. 0.16: the on-screen keyboard is drawn in the shuttle's current font set (the model's caps stay as engraved)
   function drawKbd() {
@@ -2349,7 +2346,12 @@ async function loadModel() {
   $('k-nl').addEventListener('click', () => enqueue(newLine));
   $('wind').addEventListener('click', () => enqueue(wind));
   // rev. 0.15: what one sign takes at 1x: the finger's stroke, the cycle (motor.py, average spring), the release, the feed
-  $('speed').options[0].text = `как в машинке (≈ ${((T_PRESS + 1000 * MOTOR.t_avg + T_REL + 100) / 1000).toFixed(1).replace('.', ',')} с на знак, из них цикл ${MOTOR.t_avg.toFixed(2).replace('.', ',')} с)`;
+  const speedLabel = () =>
+    ($('speed').options[0].text = I18N.t('v.speed.real', {
+      s: +((T_PRESS + 1000 * MOTOR.t_avg + T_REL + 100) / 1000).toFixed(1),
+      c: +MOTOR.t_avg.toFixed(2),
+    }));
+  speedLabel();
   $('speed').addEventListener('change', (e) => {
     slow = +e.target.value;
   });
@@ -2358,7 +2360,7 @@ async function loadModel() {
     $('snd').addEventListener('click', () => {
       SND.setOn(!SND.on);
       $('snd').setAttribute('aria-pressed', SND.on ? 'true' : 'false');
-      $('snd').textContent = SND.on ? 'Звук: вкл' : 'Звук: выкл';
+      $('snd').textContent = I18N.t(SND.on ? 'v.sound.on' : 'v.sound.off');
     });
     $('vol').addEventListener('input', (e) => SND.setVolume(+e.target.value));
   } else $('snd').disabled = true;
@@ -2395,10 +2397,15 @@ async function loadModel() {
     $('marg-r').value = r;
     st.margL = C.CAR0 - l * C.RACKP;
     st.margR = C.CAREND + r * C.RACKP;
-    $('marg-note').textContent =
-      'строка ' + ((st.margL - st.margR) / U).toFixed(0) + 'u (' + (st.margL - st.margR).toFixed(1).replace('.', ',') +
-      ' мм); шаг упора — зуб рейки, 6u = ' + C.RACKP.toFixed(2).replace('.', ',') + ' мм';
+    margNote();
     dirty = true;
+  }
+  function margNote() {
+    $('marg-note').textContent = I18N.t('v.marg.note', {
+      u: +((st.margL - st.margR) / U).toFixed(0),
+      mm: +(st.margL - st.margR).toFixed(1),
+      p: +C.RACKP.toFixed(2),
+    });
   }
   // rev. 0.11: the carriage release: the key down, the carriage by hand, the key up (the dog drops between two teeth)
   async function freeMove(du) {
@@ -2429,14 +2436,14 @@ async function loadModel() {
     if (!f) return '';
     const i = f.info || {};
     const parts = [f.author ? f.name + ' — ' + f.author : f.name];
-    if (id !== 'alcarin') parts.push('кегль ' + (i.scale || 1).toFixed(3).replace('.', ',') + ' от Alcarin');
+    if (id !== 'alcarin') parts.push(I18N.t('v.font.scale', { s: +(i.scale || 1).toFixed(3) }));
     parts.push('w ' + i.ranges.w.join('–') + ', b ' + i.ranges.b.join('–') + ', c ' + i.ranges.c.join('–') +
-      (i.ranges.h ? ', высота техты до ' + i.ranges.h[1] : '') + (i.k_bar !== undefined ? ', над чертой ' + i.k_bar : ''));
-    parts.push('чтение ' + i.read + ', удар ' + i.strike);
-    if (i.shift) parts.push('литер, сдвинутых в клетке вправо: ' + i.shift);
-    if (i.pad) parts.push('носителей, дополненных до 4u: ' + i.pad);
-    if (i.shrunk && i.shrunk.length) parts.push('уменьшены: ' + i.shrunk.join(', '));
-    if (i.missing && i.missing.length) parts.push('нет знаков: ' + i.missing.join(', '));
+      (i.ranges.h ? I18N.t('v.font.h', { h: i.ranges.h[1] }) : '') + (i.k_bar !== undefined ? I18N.t('v.font.kbar', { k: i.k_bar }) : ''));
+    parts.push(I18N.t('v.font.read', { r: i.read, s: i.strike }));
+    if (i.shift) parts.push(I18N.t('v.font.shift', { n: i.shift }));
+    if (i.pad) parts.push(I18N.t('v.font.pad', { n: i.pad }));
+    if (i.shrunk && i.shrunk.length) parts.push(I18N.t('v.font.shrunk', { l: i.shrunk.join(', ') }));
+    if (i.missing && i.missing.length) parts.push(I18N.t('v.font.missing', { l: i.missing.join(', ') }));
     return parts.join('; ') + '.';
   }
   async function setFont(id) {
@@ -2444,7 +2451,7 @@ async function loadModel() {
     try {
       F = id === 'alcarin' ? FONTS.alcarin : await loadFont(id);
     } catch (e) {
-      fontNote.textContent = 'Набор не загрузился: ' + e.message;
+      fontNote.textContent = I18N.t('v.font.failed', { e: e.message });
       fontSel.value = curFont;
       return;
     }
@@ -2585,6 +2592,7 @@ async function loadModel() {
   }
   const sheetLines = () => lines.slice().reverse().filter((ln, i, a) => ln.length || i < a.length - 1);
   let trRes = { items: [], warnings: [] };
+  const trWarn = (w) => (Array.isArray(w) ? I18N.t(w[0], w[1]) : String(w)); // rev. 0.16b: a warning is [key, params]
   function trUpdate() {
     trRes = TPM2_TR.transcribe($('tr-in').value, $('tr-mode').value);
     const ls = compose(trRes.items);
@@ -2602,7 +2610,7 @@ async function loadModel() {
       if (!w) {
         d.className = 'tk bad';
         d.textContent = x.src || '?';
-        d.title = x.warn || 'знака нет на раскладке';
+        d.title = x.warn ? trWarn(x.warn) : I18N.t('v.tr.nokey');
         keys.appendChild(d);
         continue;
       }
@@ -2613,12 +2621,12 @@ async function loadModel() {
       d.className = 'tk' + (isAdv(it) ? '' : ' dead') + (absent ? ' bad' : '');
       d.innerHTML = legendSvg(fi || it, '', curFont) + `<span>${(w[1] ? '⇧' : '') + D.legends[k.r][k.c].toUpperCase()}</span>`;
       d.title =
-        (x.src ? x.src + ': ' : '') + (it.label || '') + (x.warn ? ' — ' + x.warn : '') + (absent ? ' — в этом шрифте знака нет' : '');
-      if (absent) trRes.warnings.push('в шрифте ' + FONTS[curFont].name + ' нет знака «' + (it.label || x.src || '?') + '»');
+        (x.src ? x.src + ': ' : '') + (it.label || '') + (x.warn ? ' — ' + trWarn(x.warn) : '') + (absent ? I18N.t('v.tr.absent') : '');
+      if (absent) trRes.warnings.push(['v.tr.absent_in', { f: FONTS[curFont].name, s: it.label || x.src || '?' }]);
       keys.appendChild(d);
     }
-    const ws = [...new Set(trRes.warnings)];
-    $('tr-warn').textContent = ws.length ? 'Не напечатается: ' + ws.join('; ') + '.' : '';
+    const ws = [...new Set(trRes.warnings.map(trWarn))];
+    $('tr-warn').textContent = ws.length ? I18N.t('v.tr.wont', { l: ws.join('; ') }) : '';
   }
   $('tr-in').addEventListener('input', trUpdate);
   $('tr-mode').addEventListener('change', trUpdate);
@@ -2642,12 +2650,12 @@ async function loadModel() {
     const out = $('copied'),
       text = typed.replace(/^\n+/, '');
     if (!text) {
-      out.textContent = 'лист пуст';
+      out.textContent = I18N.t('v.copy.empty');
       return;
     }
     try {
       await navigator.clipboard.writeText(text);
-      out.textContent = 'скопировано: ' + [...text].length + ' знаков';
+      out.textContent = I18N.tn('v.copy.n', [...text].length);
     } catch (e) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -2658,7 +2666,7 @@ async function loadModel() {
         ok = document.execCommand('copy');
       } catch (e2) {}
       ta.remove();
-      out.textContent = ok ? 'скопировано' : 'браузер не дал скопировать';
+      out.textContent = I18N.t(ok ? 'v.copy.ok' : 'v.copy.denied');
     }
   });
 
@@ -2741,9 +2749,15 @@ async function loadModel() {
     'carriage release key': 'release',
   };
   const CTL_TIP = {
-    lever: 'Рычаг возврата: нажмите — валик на строку, каретка к левому полю',
-    crank: 'Ручка завода: тяните по кругу, чтобы завести; щелчок — завести до конца',
-    release: 'Клавиша освобождения каретки: нажмите и тяните в сторону — каретка пойдёт рукой',
+    get lever() {
+      return I18N.t('v.tip.lever');
+    },
+    get crank() {
+      return I18N.t('v.tip.crank');
+    },
+    get release() {
+      return I18N.t('v.tip.release');
+    },
   };
   const ctlList = meshes.filter((m) => CTL[m.userData.n]);
   function pick(ev) {
@@ -2903,42 +2917,42 @@ async function loadModel() {
   });
 
   // ---------------------------------------------------------------- instruments
-  const f1 = (x) => x.toFixed(1).replace('.', ',');
+  const f1 = (x) => (I18N.lang === 'ru' ? x.toFixed(1).replace('.', ',') : x.toFixed(1));
   let stateT = 0;
   function renderState() {
     const it = st.item;
     const phase =
       st.hammer > 0.95
-        ? ' — удар'
+        ? I18N.t('v.ph.blow')
         : st.detent > 0.5
-          ? ' — фиксаторы'
+          ? I18N.t('v.ph.detent')
           : st.phi > C.CYCLE.out[0] && st.phi < C.CYCLE.out[1]
-            ? ' — вывод челнока'
+            ? I18N.t('v.ph.out')
             : st.phi > C.CYCLE.back[0] && st.phi < C.CYCLE.back[1]
-              ? ' — возврат'
+              ? I18N.t('v.ph.back')
               : '';
     const rows = [
-      ['литера', it ? it.label : '—'],
+      [I18N.t('v.st.letter'), it ? it.label : '—'],
       [
-        'код',
+        I18N.t('v.st.code'),
         it
           ? isAdv(it)
             ? `w ${it.w}  b ${it.b}  c ${it.c}  h ${it.h || 0}`
             : it.below
-              ? 'знак снизу (отвод c)'
-              : 'знак сверху (отвод b)'
+              ? I18N.t('v.st.below')
+              : I18N.t('v.st.above')
           : '—',
       ],
-      ['память', `b ${st.mem.b}  c ${st.mem.c}  w ${st.mem.w}  h ${hHeld()}`],
-      ['регистр', st.shift || st.shiftHeld ? 'верхний' : 'нижний'],
-      ['отвод узла', `${f1(st.slide)} u (${f1(st.slide * U)} мм)`],
-      ['лист опущен', `${(sheetShift() / C.HB.HU).toFixed(1).replace('.', ',')} шага (${sheetShift().toFixed(2).replace('.', ',')} мм)`],
-      ['челнок', `позиция ${f1(st.pos + 1)}, ряд ${f1(st.row + 1)}`],
-      ['цикловой вал', `${Math.round(st.phi)}°${phase}`],
-      ['каретка', `${f1((C.CAR0 - st.car) / U)} u от начала строки`],
-      ['знаков набрано', String(st.ncyc)],
+      [I18N.t('v.st.memory'), `b ${st.mem.b}  c ${st.mem.c}  w ${st.mem.w}  h ${hHeld()}`],
+      [I18N.t('v.st.shift'), I18N.t(st.shift || st.shiftHeld ? 'v.st.upper' : 'v.st.lower')],
+      [I18N.t('v.st.slide'), I18N.t('v.st.slide_v', { u: f1(st.slide), mm: f1(st.slide * U) })],
+      [I18N.t('v.st.sheet'), I18N.t('v.st.sheet_v', { s: +(sheetShift() / C.HB.HU).toFixed(1), mm: +sheetShift().toFixed(2) })],
+      [I18N.t('v.st.shuttle'), I18N.t('v.st.shuttle_v', { p: f1(st.pos + 1), r: f1(st.row + 1) })],
+      [I18N.t('v.st.shaft'), `${Math.round(st.phi)}°${phase}`],
+      [I18N.t('v.st.carriage'), I18N.t('v.st.carriage_v', { u: f1((C.CAR0 - st.car) / U) })],
+      [I18N.t('v.st.typed'), String(st.ncyc)],
     ];
-    if (st.msg) rows.push(['', st.msg]);
+    if (st.msg) rows.push(['', I18N.t(st.msg)]);
     $('state').innerHTML = rows
       .map(([a, b]) => `<dt>${a}</dt><dd${a === '' ? ' class="warn"' : ''}>${b}</dd>`)
       .join('');
@@ -2949,10 +2963,10 @@ async function loadModel() {
     meter.setAttribute('aria-valuenow', Math.round(100 * pct));
     const left = (1 - pct) * MOTOR.crank;
     $('windlbl').textContent =
-      `осталось ${st.reserve} знаков из ${MOTOR.chars}` +
+      I18N.t('v.wind.left', { r: st.reserve, n: MOTOR.chars }) +
       (st.reserve >= MOTOR.chars
-        ? ' · заведена полностью'
-        : ` · до полного завода ${left < 1 ? 'меньше оборота' : Math.round(left) + ' об.'} ручки`);
+        ? I18N.t('v.wind.full')
+        : I18N.t('v.wind.more', { t: left < 1 ? I18N.t('v.wind.lt1') : I18N.t('v.wind.turns', { t: Math.round(left) }) }));
     drawCycle();
   }
   // timing diagram of the cycle cams
@@ -2981,10 +2995,10 @@ async function loadModel() {
     cx2.fillRect(X(c.feed[0]), top, X(c.feed[1]) - X(c.feed[0]), bot - top);
     cx2.globalAlpha = 1;
     const lanes = [
-      ['челнок', (a) => camLift('out', a), acc],
-      ['фиксаторы', (a) => camLift('detent', a), stl],
-      ['щупы', (a) => 1 - camLift('read', a), acc],
-      ['молоток', (a) => camLift('strike', a), warn],
+      [I18N.t('v.cy.shuttle'), (a) => camLift('out', a), acc],
+      [I18N.t('v.cy.detent'), (a) => camLift('detent', a), stl],
+      [I18N.t('v.cy.feelers'), (a) => 1 - camLift('read', a), acc],
+      [I18N.t('v.cy.hammer'), (a) => camLift('strike', a), warn],
     ];
     const lh = (bot - top) / lanes.length;
     lanes.forEach(([name, f, col], i) => {
@@ -3014,7 +3028,7 @@ async function loadModel() {
     cx2.save();
     cx2.translate((X(c.feed[0]) + X(c.feed[1])) / 2, (top + bot) / 2);
     cx2.rotate(-Math.PI / 2);
-    cx2.fillText('подача', 0, 0);
+    cx2.fillText(I18N.t('v.cy.feed'), 0, 0);
     cx2.restore();
     cx2.strokeStyle = ink;
     cx2.lineWidth = 2;
@@ -3228,5 +3242,16 @@ async function loadModel() {
     scene,
     apply: applyState,
   };
+  // rev. 0.16b: the language changed: what the page drew in words is drawn again
+  window.addEventListener('tpm2:lang', () => {
+    speedLabel();
+    margNote();
+    fontNote.textContent = fontInfo(curFont);
+    drawKbd();
+    trUpdate();
+    if (SND) $('snd').textContent = I18N.t(SND.on ? 'v.sound.on' : 'v.sound.off');
+    renderState();
+    dirty = true;
+  });
   window.__READY = true;
 })();

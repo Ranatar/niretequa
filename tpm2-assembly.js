@@ -8,8 +8,9 @@
   const T = window.TPM2_DATA,
     A = window.TPM2_ASM;
   const $ = (id) => document.getElementById(id);
+  I18N.ready(); // rev. 0.16b: the language (i18n.js)
   if (!T || !A) {
-    $('loading').textContent = 'Нет файлов данных рядом со страницей (tpm2-model-data.js, tpm2-assembly-data.js).';
+    $('loading').textContent = I18N.t('a.err.data');
     return;
   }
   // ---------------------------------------------------------------- the shapes (as tools/web/viewer.js)
@@ -268,21 +269,37 @@
   const opNodes = OPS.map((op) => new Set(op.p.map((i) => P[i].g)));
 
   // ---------------------------------------------------------------- words
-  const KIND = { print: 'печатная', buy: 'покупная', cut: 'из заготовки', inlay: 'вставка корпуса (печать)', ref: 'расходный материал' };
+  const KIND = {
+    get print() {
+      return I18N.t('a.kind.print');
+    },
+    get buy() {
+      return I18N.t('a.kind.buy');
+    },
+    get cut() {
+      return I18N.t('a.kind.cut');
+    },
+    get inlay() {
+      return I18N.t('a.kind.inlay');
+    },
+    get ref() {
+      return I18N.t('a.kind.ref');
+    },
+  };
   function fromWhere(d) {
     const w = [];
-    if (d[2] > 0.35) w.push('сверху');
-    if (d[2] < -0.35) w.push('снизу');
-    if (d[1] < -0.35) w.push('спереди');
-    if (d[1] > 0.35) w.push('сзади');
-    if (d[0] < -0.35) w.push('слева');
-    if (d[0] > 0.35) w.push('справа');
+    if (d[2] > 0.35) w.push(I18N.t('a.dir.top'));
+    if (d[2] < -0.35) w.push(I18N.t('a.dir.bottom'));
+    if (d[1] < -0.35) w.push(I18N.t('a.dir.front'));
+    if (d[1] > 0.35) w.push(I18N.t('a.dir.back'));
+    if (d[0] < -0.35) w.push(I18N.t('a.dir.left'));
+    if (d[0] > 0.35) w.push(I18N.t('a.dir.right'));
     const ax = Math.max(Math.abs(d[0]), Math.abs(d[1]), Math.abs(d[2]));
-    return (w.join('-') || 'наклонно') + (ax < 0.985 ? ' (наклонно)' : '');
+    return (w.join(I18N.t('a.dir.join')) || I18N.t('a.dir.slant')) + (ax < 0.985 ? I18N.t('a.dir.slanted') : '');
   }
-  const partName = (i) => P[i].n + (A.num[i] ? ` (№${String(A.num[i]).padStart(3, '0')})` : '');
+  const partName = (i) => P[i].n + (A.num[i] ? ` (№${A.num[i]})` : '');
   function opTitle(op) {
-    if (op.k === 's') return `Подузел из ${op.p.length} деталей — целиком`;
+    if (op.k === 's') return I18N.tn('a.op.sub', op.p.length);
     return partName(op.p[0]);
   }
   function heldGap(op) {
@@ -290,22 +307,22 @@
     const k = OPS.indexOf(op);
     for (let j = k + 1; j < OPS.length; j++) if (OPS[j].p.some((x) => P[x].n === op.held_by)) {
       const n = j - k;
-      return n === 1 ? 'следующий шаг' : `через ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'шаг' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'шага' : 'шагов'}`;
+      return n === 1 ? I18N.t('a.gap.next') : I18N.tn('a.gap.n', n);
     }
-    return 'позже';
+    return I18N.t('a.gap.later');
   }
   function opHow(op) {
-    if (op.k === 's') return `собран отдельно, ставится ${fromWhere(op.d)}`;
+    if (op.k === 's') return I18N.t('a.how.sub', { d: fromWhere(op.d) });
     const t = [];
     if (op.how === 'captive') {
-      t.push('в модели так не поставить — мешает ' + (op.stop || []).map((j) => P[j].n).join(', '));
+      t.push(I18N.t('a.how.captive', { l: (op.stop || []).map((j) => P[j].n).join(', ') }));
       return t.join('; ');
     }
-    if (op.how === 'bend') t.push(op.flex || 'гибкая деталь: ставится с изгибом');
-    else if (op.turn) t.push(`${fromWhere(op.d)}, затем поворот на ${Math.abs(op.turn.deg)}° на своей оси`);
-    else t.push(fromWhere(op.d) + (op.flex ? ' · ' + op.flex : ''));
-    if (op.loose) t.push(op.held_by ? `придерживать, пока не встанет ${op.held_by} (${heldGap(op)})` : 'опору ставят следом — придерживать');
-    if (op.base) t.push('основание');
+    if (op.how === 'bend') t.push(op.flex ? I18N.d(op.flex) : I18N.t('a.how.bend'));
+    else if (op.turn) t.push(I18N.t('a.how.turn', { d: fromWhere(op.d), a: Math.abs(op.turn.deg) }));
+    else t.push(fromWhere(op.d) + (op.flex ? ' · ' + I18N.d(op.flex) : ''));
+    if (op.loose) t.push(op.held_by ? I18N.t('a.how.hold', { p: op.held_by, g: heldGap(op) }) : I18N.t('a.how.holdnext'));
+    if (op.base) t.push(I18N.t('a.how.base'));
     return t.join('; ');
   }
   const kindOf = (op) => (op.how === 'captive' ? 'bad' : op.k === 's' ? 'sub' : op.how === 'bend' ? 'flex' : 'move');
@@ -422,7 +439,7 @@
   function card(k) {
     const el = $('card');
     if (k >= NOPS) {
-      el.innerHTML = `<div class="nm">Машинка собрана</div><p class="flag">${mode === 'all' ? 'Все ' + A.counts.parts + ' деталей на месте.' : 'Узел «' + nodeTitle[mode] + '» на месте.'}</p>`;
+      el.innerHTML = `<div class="nm">${I18N.t('a.done')}</div><p class="flag">${mode === 'all' ? I18N.t('a.done.all', { n: A.counts.parts }) : I18N.t('a.done.node', { t: I18N.d(nodeTitle[mode]) })}</p>`;
       return;
     }
     const op = OPS[k];
@@ -431,35 +448,35 @@
     if (op.k === 'p') {
       const i = op.p[0],
         p = P[i];
-      h += `<dt>вид</dt><dd>${KIND[p.k] || p.k}${A.num[i] ? ', номер на детали ' + String(A.num[i]).padStart(3, '0') : ''}</dd>`;
-      if (p.mt) h += `<dt>материал</dt><dd>${esc(p.mt)}</dd>`;
-      if (A.bom[i]) h += `<dt>позиция</dt><dd><code>${esc(A.bom[i])}</code>${A.note[i] ? ' — ' + esc(A.note[i]) : ''}</dd>`;
+      h += `<dt>${I18N.t('a.c.kind')}</dt><dd>${KIND[p.k] || p.k}${A.num[i] ? I18N.t('a.c.num', { n: A.num[i] }) : ''}</dd>`;
+      if (p.mt) h += `<dt>${I18N.t('a.c.mat')}</dt><dd>${esc(I18N.d(p.mt))}</dd>`;
+      if (A.bom[i]) h += `<dt>${I18N.t('a.c.bom')}</dt><dd><code>${esc(A.bom[i])}</code>${A.note[i] ? ' — ' + esc(A.note[i]) : ''}</dd>`;
     } else {
       const byKind = {};
       for (const i of op.p) byKind[P[i].k] = (byKind[P[i].k] || 0) + 1;
-      h += `<dt>состав</dt><dd>${op.p.map((i) => esc(P[i].n)).join(', ')}</dd>`;
-      h += `<dt>детали</dt><dd>${Object.entries(byKind)
+      h += `<dt>${I18N.t('a.c.of')}</dt><dd>${op.p.map((i) => esc(P[i].n)).join(', ')}</dd>`;
+      h += `<dt>${I18N.t('a.c.parts')}</dt><dd>${Object.entries(byKind)
         .map(([kk, n]) => (KIND[kk] || kk) + ' — ' + n)
         .join(', ')}</dd>`;
     }
-    h += `<dt>узел</dt><dd>${esc(nodeTitle[op.node] || op.node)}</dd>`;
-    if (op.sub >= 0) h += `<dt>собирается</dt><dd>в подузел (${SUBS[op.sub].parts.length} деталей), отдельно от машинки</dd>`;
-    h += `<dt>как</dt><dd>${esc(opHow(op))}</dd></dl>`;
+    h += `<dt>${I18N.t('a.c.node')}</dt><dd>${esc(I18N.d(nodeTitle[op.node]) || op.node)}</dd>`;
+    if (op.sub >= 0) h += `<dt>${I18N.t('a.c.built')}</dt><dd>${I18N.tn('a.c.insub', SUBS[op.sub].parts.length)}</dd>`;
+    h += `<dt>${I18N.t('a.c.how')}</dt><dd>${esc(opHow(op))}</dd></dl>`;
     if (op.how === 'captive') {
       const pr = A.problems.find((q) => q.ops.includes(k));
-      if (pr) h += `<p class="flag bad">${esc(pr.why)}</p>`;
+      if (pr) h += `<p class="flag bad">${esc(I18N.d(pr.why))}</p>`;
     }
     el.innerHTML = h;
   }
   function caption(k) {
     if (k >= NOPS) {
       $('c-nr').textContent = '';
-      $('c-what').textContent = mode === 'all' ? 'Машинка собрана' : 'Узел «' + nodeTitle[mode] + '» собран';
+      $('c-what').textContent = mode === 'all' ? I18N.t('a.done') : I18N.t('a.done.node2', { t: I18N.d(nodeTitle[mode]) });
       $('c-how').textContent = '';
       return;
     }
     const op = OPS[k];
-    $('c-nr').textContent = `шаг ${k + 1} из ${NOPS}` + (mode !== 'all' ? ` · в узле ${m + 1} из ${seq.length}` : '');
+    $('c-nr').textContent = I18N.t('a.cap.step', { k: k + 1, n: NOPS }) + (mode !== 'all' ? I18N.t('a.cap.innode', { k: m + 1, n: seq.length }) : '');
     $('c-what').textContent = opTitle(op);
     $('c-how').textContent = opHow(op);
     $('c-how').className = 'how' + (op.how === 'captive' ? ' bad' : '');
@@ -475,13 +492,13 @@
       if (mode === 'all' && op.sub < 0 && op.node !== lastNode) {
         const hd = document.createElement('li');
         hd.className = 'stage';
-        hd.textContent = nodeTitle[op.node] || op.node;
+        hd.textContent = I18N.d(nodeTitle[op.node]) || op.node;
         list.appendChild(hd);
         lastNode = op.node;
       }
       const li = document.createElement('li');
       li.innerHTML = `<span class="n">${k + 1}</span><span class="t"></span>`;
-      li.querySelector('.t').textContent = opTitle(op) + (op.how === 'captive' ? ' — не ставится' : '');
+      li.querySelector('.t').textContent = opTitle(op) + (op.how === 'captive' ? I18N.t('a.li.captive') : '');
       li.className = (op.how === 'captive' ? 'bad ' : '') + (op.k === 's' ? 'sub ' : '') + (op.sub >= 0 ? 'insub' : '');
       li.addEventListener('click', () => go(j, true));
       list.appendChild(li);
@@ -493,7 +510,7 @@
     const k = m < seq.length ? seq[m] : NOPS;
     seek.max = seq.length;
     seek.value = m;
-    count.textContent = `${Math.min(m + 1, seq.length)} / ${seq.length}` + (mode === 'all' ? ' операций' : ' операций узла');
+    count.textContent = `${Math.min(m + 1, seq.length)} / ${seq.length}` + I18N.t(mode === 'all' ? 'a.count.all' : 'a.count.node');
     card(k);
     caption(k);
     if (lastItem >= 0 && items[lastItem]) items[lastItem].classList.remove('cur');
@@ -516,7 +533,7 @@
   }
   function setPlay(v) {
     playing = v && m < seq.length;
-    $('play').textContent = playing ? '⏸ Пауза' : '▶ Пуск';
+    $('play').textContent = I18N.t(playing ? 'a.pause' : 'a.play');
   }
   $('play').addEventListener('click', () => {
     if (m >= seq.length) go(0);
@@ -553,49 +570,58 @@
     nodesEl.append(b, c);
     b.dataset.id = id;
   }
-  nodeButton('all', 'Вся машинка — все узлы по порядку', A.counts.parts + ' дет.');
-  for (const n of A.nodes) nodeButton(n.id, n.title, n.n + ' дет.');
+  function nodeButtons() {
+    nodesEl.innerHTML = '';
+    nodeButton('all', I18N.t('a.node.all'), I18N.t('a.node.n', { n: A.counts.parts }));
+    for (const n of A.nodes) nodeButton(n.id, I18N.d(n.title), I18N.t('a.node.n', { n: n.n }));
+  }
+  nodeButtons();
   function setMode(id, at) {
     mode = id;
     for (const b of nodesEl.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false');
     buildSeq();
     buildList();
-    $('node-note').textContent =
-      id === 'all'
-        ? 'Вся машинка: шаги в найденном порядке, узел за узлом; где узлы перемежаются, это требует геометрия.'
-        : 'Узел в общем порядке сборки: его детали ставятся на тех же шагах, что и при сборке всей машинки. Детали других узлов, поставленные раньше, — как выбрано внизу картинки («прозрачными», «как есть» или «скрыть»).';
+    nodeNote();
     lastItem = -1;
     go(at === undefined ? 0 : at, true);
   }
 
+  function nodeNote() {
+    $('node-note').textContent = I18N.t(mode === 'all' ? 'a.note.all' : 'a.note.node');
+  }
   // problems and the check
   const prEl = $('problems');
-  if (!A.problems.length) prEl.innerHTML = '<p class="note">Нет: каждая деталь ставится.</p>';
-  for (const q of A.problems) {
-    const d = document.createElement('div');
-    d.className = 'problem';
-    d.innerHTML = '<b></b><p class="why"></p><p class="fix"></p><div class="row"></div>';
-    d.querySelector('b').textContent = q.title;
-    d.querySelector('.why').textContent = q.why;
-    d.querySelector('.fix').textContent = q.fix ? 'Как исправить: ' + q.fix : '';
-    for (const k of q.ops) {
-      const b = document.createElement('button');
-      b.textContent = `шаг ${k + 1}: ${P[OPS[k].p[0]].n}`;
-      b.addEventListener('click', () => {
-        if (mode !== 'all') setMode('all');
-        go(seq.indexOf(k), true);
-      });
-      d.querySelector('.row').appendChild(b);
+  function problems() {
+    prEl.innerHTML = '';
+    if (!A.problems.length) prEl.innerHTML = `<p class="note">${I18N.t('a.pr.none')}</p>`;
+    for (const q of A.problems) {
+      const d = document.createElement('div');
+      d.className = 'problem';
+      d.innerHTML = '<b></b><p class="why"></p><p class="fix"></p><div class="row"></div>';
+      d.querySelector('b').textContent = I18N.d(q.title);
+      d.querySelector('.why').textContent = I18N.d(q.why);
+      d.querySelector('.fix').textContent = q.fix ? I18N.t('a.pr.fix', { f: I18N.d(q.fix) }) : '';
+      for (const k of q.ops) {
+        const b = document.createElement('button');
+        b.textContent = I18N.t('a.pr.step', { k: k + 1, p: P[OPS[k].p[0]].n });
+        b.addEventListener('click', () => {
+          if (mode !== 'all') setMode('all');
+          go(seq.indexOf(k), true);
+        });
+        d.querySelector('.row').appendChild(b);
+      }
+      prEl.appendChild(d);
     }
-    prEl.appendChild(d);
   }
+  problems();
   const V = A.verify,
     C = A.counts;
-  $('ver').textContent =
-    `Проверка порядка (tools/assembly/verify.py): ${C.parts} деталей — печатных ${C.print}, вставок корпуса ${C.inlay}, ` +
-    `покупных ${C.buy}, из заготовок ${C.cut}, лента ${C.ref}; подузлов ${C.subs}. Каждый шаг заново проведён по своему пути сквозь ` +
-    `поставленные к нему детали: свободно ${V.ok}, гибких с изгибом ${V.bend}, не ставится в модели ${V.captive}` +
-    (V.bad.length ? `; ошибок проверки ${V.bad.length}: ${V.bad.join('; ')}` : '; ошибок проверки нет') + '.';
+  function verText() {
+    $('ver').textContent =
+      I18N.t('a.ver', { n: C.parts, pr: C.print, inl: C.inlay, buy: C.buy, cut: C.cut, ref: C.ref, subs: C.subs, ok: V.ok, bend: V.bend, cap: V.captive }) +
+      (V.bad.length ? I18N.t('a.ver.bad', { n: V.bad.length, l: V.bad.join('; ') }) : I18N.t('a.ver.ok'));
+  }
+  verText();
 
   // ---------------------------------------------------------------- camera
   const VIEW0 = [new THREE.Vector3(-620, -820, 640), new THREE.Vector3(0, -130, 150)];
@@ -662,7 +688,7 @@
   }
   function names(list, max) {
     const out = list.slice(0, max).map((j) => escH(partName(j)));
-    if (list.length > max) out.push(`и ещё ${list.length - max}`);
+    if (list.length > max) out.push(I18N.t('a.tip.more', { n: list.length - max }));
     return out.join(', ');
   }
   function tipHtml(i) {
@@ -673,15 +699,15 @@
     const before = con.filter((j) => placeOp[j] < me),
       same = con.filter((j) => placeOp[j] === me),
       after = con.filter((j) => placeOp[j] > me);
-    let h = `<b>${escH(partName(i))}</b><span class="tn">${escH(KIND[P[i].k] || P[i].k)} · ${escH(nodeTitle[P[i].g] || P[i].g)}</span>`;
-    if (before.length) h += `<div><i>опирается на, сопрягается с поставленными раньше:</i> ${names(before, 8)}</div>`;
-    if (same.length) h += `<div><i>ставится вместе с:</i> ${names(same, 8)}</div>`;
-    if (after.length) h += `<div><i>к ней ставят потом:</i> ${names(after, 8)}</div>`;
+    let h = `<b>${escH(partName(i))}</b><span class="tn">${escH(KIND[P[i].k] || P[i].k)} · ${escH(I18N.d(nodeTitle[P[i].g]) || P[i].g)}</span>`;
+    if (before.length) h += `<div><i>${I18N.t('a.tip.before')}</i> ${names(before, 8)}</div>`;
+    if (same.length) h += `<div><i>${I18N.t('a.tip.same')}</i> ${names(same, 8)}</div>`;
+    if (after.length) h += `<div><i>${I18N.t('a.tip.after')}</i> ${names(after, 8)}</div>`;
     const wrk = (A.wrk ? A.wrk[i] : []).filter((j) => meshes[j]).sort(byOrder);
-    if (gap.length) h += `<div><i>в зазоре до 0,6 мм (вал в отверстии, направляющая):</i> ${names(gap, 6)}</div>`;
-    if (wrk.length) h += `<div class="tg"><i>рабочее касание по точке или линии (кулачок, зубья, упор) — не опора:</i> ${names(wrk, 6)}</div>`;
-    if (!con.length && !gap.length && !wrk.length) h += `<div class="tg">ни с чем не соприкасается</div>`;
-    h += `<div class="tg">Ctrl+щелчок — скрыть деталь</div>`;
+    if (gap.length) h += `<div><i>${I18N.t('a.tip.gap')}</i> ${names(gap, 6)}</div>`;
+    if (wrk.length) h += `<div class="tg"><i>${I18N.t('a.tip.wrk')}</i> ${names(wrk, 6)}</div>`;
+    if (!con.length && !gap.length && !wrk.length) h += `<div class="tg">${I18N.t('a.tip.none')}</div>`;
+    h += `<div class="tg">${I18N.t('a.tip.hide')}</div>`;
     return h;
   }
   function setHover(i, ev) {
@@ -775,6 +801,19 @@
     }
     requestAnimationFrame(loop);
   })(t0);
+  // rev. 0.16b: the language changed: what the page drew in words is drawn again
+  window.addEventListener('tpm2:lang', () => {
+    nodeButtons();
+    nodeNote();
+    buildList();
+    lastItem = -1;
+    panel();
+    problems();
+    verText();
+    setPlay(playing);
+    tip.style.display = 'none';
+    hov = -2;
+  });
   window.__asm = { go, setMode, seq: () => seq, m: () => m, OPS, meshes, camera, controls, hidden, setHover, refresh, showHidden };
   window.__READY = true;
 })();
