@@ -64,7 +64,7 @@ ALLOW = [
     # rev. 0.11: the indicator's wire in the reading head's top, the margin abutment on the escapement bracket
     ('print point indicator', 'reading head'), ('margin abutment', 'escapement bracket'),
     # rev. 0.11: the idle cycle's locks (axles in their bores, the hammer lock's bar bonded to the post plate)
-    ('read lock lever', 'read lock axle'), ('read lock guide', 'read lock axle'), ('hammer lock lever', 'hammer lock axle'),
+    ('read lock lever', 'read lock axle'), ('read rocker bracket', 'read lock axle'), ('hammer lock lever', 'hammer lock axle'),
     ('hammer lock guide', 'hammer lock axle'), ('hammer lock guide', 'U-frame arm and hammer post'),
     # rev. 0.10: code combs on the ring, the reading head, receivers and the read cam
     ('code comb', 'shuttle'), ('comb pin', 'shuttle'), ('comb pin', 'code comb'), ('feeler', 'reading head'),

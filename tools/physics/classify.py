@@ -220,7 +220,8 @@ def main():
         if typ == 'rigid':
             t, f, st, why = basis_rigid(pa, pb, pr, owners)
             rec.update(type=t, fastener=f, status=st, source='auto:geom', basis=why)
-            if t == 'planar_rest' and pr['overlap'] == 0.0 and (is_rod(pa) or is_rod(pb)):
+            # rev. 0.16b: not on the base plate -- its screw holes (feet.py) are no bores, and 'Y rod eye' is no rod
+            if t == 'planar_rest' and pr['overlap'] == 0.0 and (is_rod(pa) or is_rod(pb)) and 'base plate' not in (a, b):
                 ir, io = (i, j) if is_rod(pa) else (j, i)
                 cov, c, d = bore_cover(S, ir, io, pr['gap'])
                 rec['cover_deg'] = round(cov, 1)

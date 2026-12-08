@@ -24,6 +24,19 @@ def rule(pa, pb):
     both = {a, b}
     # --- rev. 0.14: the base plate and the supports added after stage 1 (tools/model/supports.py)
     if 'base plate' in both:
+        o = b if a == 'base plate' else a
+        if o.startswith('frame '):
+            return dict(type='rigid', fastener='screw M5 + T-nut', status='described', doc=R14,
+                        note='основание к профилю 2020: винты М5 снизу в Т-гайки нижнего паза')
+        po = pb if a == 'base plate' else pa
+        if 'винт' in (po.get('note') or '') and 'к основанию' in (po.get('note') or ''):
+            m2 = 'М2×8' in po['note']
+            return dict(type='rigid', fastener='screw M2' if m2 else 'screw M3 + insert', status='described', doc='tools/model/feet.py (ред. 0.16b)',
+                        note=('деталь на основании: винт М2×8 потайной снизу во вставку М2×4' if m2 else
+                              'деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4') + '; отверстия и гнёзда построены')
+        if po.get('kind') == 'print':                  # rev. 0.16b: feet.py found no room for a screw
+            return dict(type='rigid', fastener='screw M3 + insert', status='missing', doc='tools/model/feet.py (ред. 0.16b)',
+                        note='деталь на основании без своего винта: места под вставку и лапку нет (feet.py)')
         return dict(type='rigid', fastener='screw M3 + insert', status='described', doc=R14,
                     note='деталь на основании: винт М3 снизу во вставку (основание к профилю — М5 с Т-гайками)')
     if any('clip' in n and _bom(pp).startswith('eclip') for n, pp in ((a, pa), (b, pb))):

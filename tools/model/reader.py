@@ -321,9 +321,12 @@ def receivers(st, Part, COL, LK=None):
         rods = union([zcyl(x, y, STOP_Z[1], SLIDE_Z[1] - 5.5 - 9.5, 1.0, 12) for y in SLIDE_RODS_Y])
         parts.append(Part(f'read slide {name} guides', 'reader', 'buy', rods, COL['steel'], 'rod2x25', 'сталь',
                           'направляющие ползунка 2 мм'))
-        stop = box(x - 2.5, x + 2.5, SLIDE_Y[0] - 1.0, SLIDE_Y[1] + 1.0, *STOP_Z)
-        parts.append(Part(f'read slide {name} stop', 'reader', 'print', stop, (110, 112, 120), 'read_slide_stop', 'PETG',
-                          note='колодка: упор оболочки троса и основания направляющих'))
+    # rev. 0.16b: one block under both slides (were two of 5 mm side by side: the outer one had no room for a screw
+    # to the base plate)
+    x0, x1 = min(SLIDE_X.values()) - 2.5, max(SLIDE_X.values()) + 2.5
+    stop = box(x0, x1, SLIDE_Y[0] - 1.0, SLIDE_Y[1] + 1.0, *STOP_Z)
+    parts.append(Part('read slide stops', 'reader', 'print', stop, (110, 112, 120), 'read_slide_stop', 'PETG',
+                      note='колодка под обоими ползунками: упоры оболочек тросов и основания направляющих (ред. 0.16b: одна вместо двух)'))
     return parts
 
 

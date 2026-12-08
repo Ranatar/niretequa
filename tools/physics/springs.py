@@ -119,7 +119,7 @@ def build():
     out.append(sp('pm-u detent spring', 'pm-u detent', 'escapement bellcrank', 'flat', source='деталь pm-u detent (фиксатор эксцентрика ±u)', status='missing'))
     out.append(sp('carriage release key spring', 'carriage release key', 'carriage release bracket', 'torsion', source='main.tex: «Когда клавиша отпущена, пружина собачки вводит её»',
                   status='described', note='возврат — пружиной собачки Д (0,3 Н) через трос'))
-    out.append(sp('read lock spring', 'read lock pin', 'read lock guide', '?', source='§«Холостой цикл»', status='missing', note='возврат штыря запора чтения'))
+    out.append(sp('read lock spring', 'read lock pin', 'read rocker bracket', '?', source='§«Холостой цикл»', status='missing', note='возврат штыря запора чтения'))
     out.append(sp('hammer lock spring', 'hammer lock pin', 'hammer lock guide', '?', source='§«Холостой цикл»', status='missing', note='возврат штыря запора удара'))
     # rev. 0.14b: one spring per key of letters and spaces, under the lever on the bar at y = params.KRS_Y (the stem has
     # no room for one); the stem's collar with a rubber pad bears on the comb's underside -- the rest stop

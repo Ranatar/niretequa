@@ -293,11 +293,12 @@ def _build():
     add('case bay back', body, 'case_bay', printable=_face_up(bf, body, inl),
         note='ниша над спуском: спуск выходит за раму назад до 151 мм')
     add('case bay back inlay', inl, None, SILVER, 'inlay')
+    # rev. 0.16b: the two cheeks and the roof are one piece (were three), printed roof down, the cheeks standing on it
+    hood = geo.box(-BAY, BAY, YB0, BAY_Y, ZT - TD, ZT)
     for sx in (-1, 1):
-        ch = geo.box(sx * BAY - (T if sx > 0 else 0), sx * BAY + (0 if sx > 0 else T), YB, BAY_Y - T, 0.0, ZT)
-        add(f'case bay cheek {sx:+d}', ch, 'case_bay_cheek', printable=_lay(ch, 'x'))
-    roof = geo.box(-BAY, BAY, YB0, BAY_Y, ZT - TD, ZT)
-    add('case bay roof', roof, 'case_bay_roof', printable=_lay(roof, 'z'))
+        hood = hood + geo.box(sx * BAY - (T if sx > 0 else 0), sx * BAY + (0 if sx > 0 else T), YB, BAY_Y - T, 0.0, ZT - TD + 0.01)
+    add('case bay hood', hood, 'case_bay_hood', printable=_lay_flip(hood),
+        note='щёки и крыша ниши одной деталью (ред. 0.16b: были три), печатается крышей вниз')
 
     # ---------------------------------------------------------------- standoffs to the frame (M5 into the T-slots)
     so = []
@@ -323,7 +324,7 @@ def _build():
     orn = unary_union([lozenges(-XI + 12, XI - 12, (YFI + YT) / 2, 11.0, 19.0),
                        frame_rule(well.buffer(-4.0), 1.0).difference(holes.buffer(1.0))])
     xs = _free_cut(holes, -4.0, 4.0, YT, YFA)
-    for i, (a, b) in enumerate(((-XI - 1, -88.0), (-88.0, 88.0), (88.0, XI + 1))):
+    for i, (a, b) in enumerate(((-XI - 1, 0.0), (0.0, XI + 1))):          # rev. 0.16b: two pieces of 261 x 32 mm (were three)
         cell = sbox(a, -1000, b, YT)
         _deck_piece(add, f'case keyboard strip {i + 1}', kd.intersection(cell), orn.intersection(cell), top, 'case_kbd_strip')
     for i, (a, b) in enumerate(((-XT - 1, xs), (xs, XT + 1))):
@@ -386,10 +387,11 @@ def _build():
                                            (dev_c[0] - 59, dev_c[1])]), 1.2)]).intersection(tdeck)
     cells = {'tower -1': sbox(-XI - 1, YT - 1, -XT, YFA), 'tower +1': sbox(XT, YT - 1, XI + 1, YFA),
              'band -1': sbox(-COURT[0], YFA, 0.0, COURT[1]), 'band +1': sbox(0.0, YFA, COURT[0], COURT[1]),
-             'side -1 a': sbox(-XI - 1, YFA, -COURT[0], -121.0), 'side +1 a': sbox(COURT[0], YFA, XI + 1, -121.0),
-             'side -1 b': sbox(-XI - 1, -121.0, -COURT[0], COURT[2]), 'side +1 b': sbox(COURT[0], -121.0, XI + 1, COURT[2]),
+             # rev. 0.16b: the side strips in one piece each (226 x 69 mm lies on the bed diagonally; were two)
+             'side -1': sbox(-XI - 1, YFA, -COURT[0], COURT[2]), 'side +1': sbox(COURT[0], YFA, XI + 1, COURT[2]),
              'pit -1': sbox(-XI - 1, PIT[1], -PIT[0], PIT[2]), 'pit +1': sbox(PIT[0], PIT[1], XI + 1, PIT[2]),
-             'back -1': sbox(-XI - 1, PIT[2], -87.0, YB0), 'back 0': sbox(-87.0, PIT[2], 87.0, YB0), 'back +1': sbox(87.0, PIT[2], XI + 1, YB0)}
+             # rev. 0.16b: the back strip in two pieces (261 x 17 mm, diagonally; were three)
+             'back -1': sbox(-XI - 1, PIT[2], 0.0, YB0), 'back +1': sbox(0.0, PIT[2], XI + 1, YB0)}
     # rev. 0.14: the device is a relief (data/device/mire_nolmeo_v12_relief.stl, 112 mm, the author's v12) -- a separate
     # printed insert in a lozenge opening of the left tower's deck, on a ledge under the deck: its field stands 1.1 mm
     # over the deck, the stones up to 5.2 mm. The page paints it with the decal (data/device/*.svg, projected from above);
@@ -474,6 +476,13 @@ def _face_up(face, body, inlay):
         m = body if inlay is None else body + inlay
         return m.transform(M)
     f.rebuild = lambda nb: (nb if inlay is None else nb + inlay).transform(M)      # rev. 0.15: after bores.py
+    return f
+
+
+def _lay_flip(m):
+    """rev. 0.16b: printable upside down (its top on the bed)"""
+    f = lambda: m.rotate((180, 0, 0))
+    f.rebuild = lambda nm: nm.rotate((180, 0, 0))
     return f
 
 

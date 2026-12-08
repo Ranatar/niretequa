@@ -2992,8 +2992,11 @@ def drive(st):
         plate = plate - cyl((xp - 3, y2, z2), (xp + 3, y2, z2), 2.1, 16)
         parts.append(Part(f'motor cheek {xp:.0f}', 'drive', 'print', plate, (110, 112, 120), 'motor_cheek', 'PETG',
                           note='щёка двигателя; печатается плашмя целиком (ред. 0.16b: была из двух частей встык)'))
-    parts.append(Part('lay shaft bearing', 'drive', 'print', box(X_LAY - 5, X_LAY + 5, -80, -70, 0, zC + 6) -
-                      cyl((X_LAY, -81, zC), (X_LAY, -69, zC), 2.1, 16), (110, 112, 120), 'lay_bearing', 'PETG'))
+    # rev. 0.16b: the bearing stood in the cross profile (y -80..-60): the model cut a pocket 10 x 10 x 20 for it in the
+    # aluminium. It stands now in front of the profile, against its face, on the base plate
+    parts.append(Part('lay shaft bearing', 'drive', 'print', box(X_LAY - 5, X_LAY + 5, -90, -80, 0, zC + 6) -
+                      cyl((X_LAY, -91, zC), (X_LAY, -79, zC), 2.1, 16), (110, 112, 120), 'lay_bearing', 'PETG',
+                      note='опора промежуточного вала перед поперечным профилем (ред. 0.16b: стояла в профиле)'))
     return parts
 
 
@@ -3048,11 +3051,14 @@ def reading(st):
     brk = box(x0 + 3.5, x0 + 6.5, py - 4.0, py + 4.0, 0.0, pz + 4.0) - cyl((x0 + 3, py, pz), (x0 + 7, py, pz), 1.05, 12)
     brk = brk - cyl((x0 + 3, READ_LOCK['y'], READ_LOCK['z']), (x0 + 7, READ_LOCK['y'], READ_LOCK['z']), 1.6, 16)   # rev. 0.11: bore of the read lock
     brk = brk + box(x0 - 2.0, x0 + 6.5, py - 36.0, py - 28.0, 0.0, 6.0) + box(x0 + 3.5, x0 + 6.5, py - 30.0, py - 3.0, 0.0, 6.0)
+    _GUIDE.clear()
+    lock = read_lock(st)
+    brk = brk + _GUIDE[0]
     parts.append(Part('read rocker bracket', 'drive', 'print', brk, (110, 112, 120), 'read_rocker_bracket', 'PETG',
-                      note='стойка коромысла чтения и упор оболочки троса отвода'))
+                      note='стойка коромысла чтения и упор оболочки троса отвода; с ней одной деталью — направляющая запора чтения (ред. 0.16b)'))
     parts.append(Part('read rocker axle', 'drive', 'buy', cyl((x0 - 0.5, py, pz), (x0 + 7.0, py, pz), 1.0, 12), COL['steel'], 'rod2x10',
                       'сталь', 'ось коромысла 2 мм'))
-    parts += read_lock(st)
+    parts += lock
     parts += pointer(st)
     return parts
 
@@ -3080,6 +3086,9 @@ def lock_pin(x0, x1, y, z, head_left, head):
     return p + cyl((hx[0], y, z), (hx[1], y, z), d / 2, 24)
 
 
+_GUIDE = []
+
+
 def read_lock(st):
     parts = []
     g = READ_LOCK; y, z = g['y'], g['z']
@@ -3095,8 +3104,9 @@ def read_lock(st):
     gd = gd - cyl((66.0, y, z), (gx1 + 1.0, y, z), 1.6, 16)
     gd = gd + box(gx1 - 2.0, ax + 3.0, ay - 3.0, y - 3.0, 0.0, 4.0) + zcyl(ax, ay, 4.0, 6.0, 2.5, 16)
     gd = gd - zcyl(ax, ay, 0.0, 7.0, 1.05, 12)
-    parts.append(Part('read lock guide', 'drive', 'print', gd, (110, 112, 120), 'read_lock_guide', 'PETG',
-                      note='направляющая запора чтения на кронштейне коромысла'))
+    # rev. 0.16b: the guide is printed with the rocker's bracket (reading(), below): it stood beside it on the plate
+    # with no room for a screw of its own
+    _GUIDE.append(gd)
     phi = lock_phi(g['travel'] * st.lock_read)
     zl = (z - 1.2, z + 1.2)
     lev = zcyl(ax, ay, 6.2, zl[1], 2.5, 16) + box(ax - 1.2, ax + 1.2, ay - LOCK_LEVER_R - 1.0, ay + LOCK_LEVER_R + 1.0, *zl)
@@ -3219,6 +3229,8 @@ def build(st):
         out += _memo_call(fn, st)
     import supports as SUP
     out += SUP.parts(st, Part, COL)                 # rev. 0.14: base plate, comb bridge, E-clips (physics checks)
+    import feet as FEET
+    out = FEET.apply(out)                           # rev. 0.16b: the parts on the base plate screwed to it (data/feet.json)
     if st.case:
         import case as CASE
         out += CASE.parts()
