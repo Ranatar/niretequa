@@ -299,6 +299,299 @@ const TPM2_TR = (function () {
   return { transcribe, TW };
 })();
 
+// rev. 0.16b: the sound of the machine, synthesised from the model and the physics (tools/web/sound.py -> C.SOUND).
+// Nothing is recorded. A blow is the response of the parts that meet (their modes: damped sines, estimated from each
+// part's mass, inertia and material) to a half-sine force pulse as long as the contact, plus the contact's own noise,
+// passed partly through the body (base plate, frame and case: a convolution with their modes). Loudness goes as the
+// square root of the blow's energy. The moments of a cycle (the blow, the feelers, the feed, the latch) and the shaft's
+// angle against time come from stage 2b for the sign's cell at three winds; the page turns the cycle by that law.
+// eslint-disable-next-line no-unused-vars
+function TPM2_Sound(S) {
+  'use strict';
+  if (!S) return null;
+  let ctx = null,
+    out = null,
+    dry = null,
+    wet = null,
+    on = false,
+    vol = 0.7;
+  const cache = new Map();
+  const E_REF = 0.02; // J: the hammer's blow is the loudest ordinary sound
+
+  // ---------------------------------------------------------------- the law of a cycle
+  const WN = S.winds; // barrel torque at the end of wind, middle, full
+  function lawOf(cell, frac) {
+    // frac: the reserve over the full wind (1 full, 0 end); the spring's torque is linear in the wound turns
+    const c = S.cyc[cell] || S.cyc.idle;
+    const M = WN[0] + (WN[2] - WN[0]) * Math.max(0, Math.min(1, frac));
+    let i = M <= WN[1] ? 0 : 1;
+    const f = (M - WN[i]) / (WN[i + 1] - WN[i]);
+    const a = c[S.wind_names[i]],
+      b = c[S.wind_names[i + 1]];
+    const T = a.T + (b.T - a.T) * f;
+    const near = f < 0.5 ? a : b,
+      k = T / near.T;
+    const tab = near.tab.map(([ang, t]) => [ang, t * k]);
+    const ev = near.ev.map(([kind, t, x]) => [kind, t * k, kind === 'roll' ? x * k : x]);
+    return {
+      T,
+      tab,
+      ev,
+      phi(tm) {
+        // shaft angle (deg) at tm (ms) from the trip
+        if (tm <= 0) return 0;
+        for (let j = 1; j < tab.length; j++)
+          if (tm <= tab[j][1]) return tab[j - 1][0] + ((tab[j][0] - tab[j - 1][0]) * (tm - tab[j - 1][1])) / (tab[j][1] - tab[j - 1][1]);
+        return 360;
+      },
+      omega(tm) {
+        // rad/s
+        for (let j = 1; j < tab.length; j++)
+          if (tm <= tab[j][1]) return ((tab[j][0] - tab[j - 1][0]) * (Math.PI / 180)) / ((tab[j][1] - tab[j - 1][1]) / 1000);
+        return 0;
+      },
+      feed: ev.find((e) => e[0] === 'roll') || null,
+    };
+  }
+
+  // ---------------------------------------------------------------- audio graph
+  function body() {
+    // the body's response: its modes summed, 1.2 s
+    const sr = ctx.sampleRate,
+      n = Math.round(sr * 1.2),
+      b = ctx.createBuffer(1, n, sr),
+      y = b.getChannelData(0);
+    let s = 12345;
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    for (const [f, d, g] of S.body) {
+      const w = 2 * Math.PI * f,
+        ph = rnd() * Math.PI,
+        sign = rnd() < 0 ? -1 : 1;
+      const m = Math.min(n, Math.round(sr * d * 7));
+      for (let i = 0; i < m; i++) y[i] += sign * g * Math.exp(-i / sr / d) * Math.sin((w * i) / sr + ph);
+    }
+    let pk = 0;
+    for (let i = 0; i < n; i++) pk = Math.max(pk, Math.abs(y[i]));
+    if (pk > 0) for (let i = 0; i < n; i++) y[i] /= pk * 6;
+    y[0] += 1; // the direct path
+    return b;
+  }
+  let base = null; // the offline check sets the moment of each call itself
+  function init(given) {
+    if (ctx && !given) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC && !given) return;
+    ctx = given || new AC();
+    out = ctx.createGain();
+    out.gain.value = vol;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -10;
+    comp.ratio.value = 4;
+    out.connect(comp).connect(ctx.destination);
+    dry = ctx.createGain();
+    dry.gain.value = 0.45;
+    dry.connect(out);
+    const cv = ctx.createConvolver();
+    cv.normalize = false;
+    cv.buffer = body();
+    wet = ctx.createGain();
+    wet.gain.value = 0.55;
+    wet.connect(cv).connect(out);
+  }
+
+  // ---------------------------------------------------------------- one blow
+  const pulse = (f, tau) => {
+    // the half-sine force pulse of length tau: its spectrum at f, 1 at f = 0
+    const x = 2 * f * tau;
+    if (Math.abs(1 - x * x) < 1e-6) return Math.PI / 4;
+    return Math.abs(Math.cos((Math.PI * x) / 2) / (1 - x * x));
+  };
+  function render(kind, scale) {
+    const key = kind + '|' + scale.toFixed(2);
+    if (cache.has(key)) return cache.get(key);
+    const K = S.K[kind],
+      src = S.src[kind] || [];
+    const sr = ctx.sampleRate,
+      tau = K.tau,
+      E = K.E * scale * scale,
+      amp = Math.sqrt(E / E_REF);
+    let dmax = 0.02;
+    for (const p of src) for (const [, d] of S.modes[p]) dmax = Math.max(dmax, d);
+    const n = Math.round(sr * Math.min(1.0, 5 * dmax + 3 * tau)),
+      buf = ctx.createBuffer(1, n, sr),
+      y = buf.getChannelData(0);
+    let s = key.length * 7919 + 17;
+    const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647) * 2 - 1;
+    // the parts' modes, excited by the pulse
+    const wp = 1 / Math.sqrt(Math.max(1, src.length));
+    for (const p of src)
+      for (const [f, d, g] of S.modes[p]) {
+        const a = wp * g * pulse(f, tau) * 3.0,
+          w = (2 * Math.PI * f) / sr,
+          ph = rnd() * 0.3;
+        if (a < 1e-4) continue;
+        const m = Math.min(n, Math.round(sr * d * 7));
+        for (let i = 0; i < m; i++) y[i] += a * Math.exp(-i / sr / d) * Math.sin(w * i + ph);
+      }
+    // the contact itself: noise under a half-sine of the contact's length, low-passed at about 1/tau
+    const nc = Math.max(4, Math.round(sr * tau * 1.5)),
+      lp = Math.exp((-2 * Math.PI * Math.min(0.45 * sr, 0.8 / tau)) / sr);
+    let z = 0;
+    for (let i = 0; i < nc && i < n; i++) {
+      z = (1 - lp) * rnd() + lp * z;
+      y[i] += 1.0 * z * Math.sin((Math.PI * i) / nc);
+    }
+    for (let i = 0; i < n; i++) y[i] *= amp;
+    const fade = Math.min(n, Math.round(sr * 0.005));
+    for (let i = 0; i < fade; i++) y[n - 1 - i] *= i / fade;
+    cache.set(key, buf);
+    return buf;
+  }
+  function blowAt(t, kind, scale) {
+    if (!S.K[kind]) return;
+    const b = ctx.createBufferSource();
+    b.buffer = render(kind, Math.max(0.05, Math.min(2, scale)));
+    b.connect(dry);
+    b.connect(wet);
+    b.start(t);
+  }
+  let noiseBuf = null;
+  function noise() {
+    if (noiseBuf) return noiseBuf;
+    const n = ctx.sampleRate * 2;
+    noiseBuf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const y = noiseBuf.getChannelData(0);
+    for (let i = 0; i < n; i++) y[i] = Math.random() * 2 - 1;
+    return noiseBuf;
+  }
+  function rollAt(t, dur, level) {
+    // a carriage on its rails: rolling noise rising with the speed, cut at the stop
+    const src = ctx.createBufferSource();
+    src.buffer = noise();
+    src.loop = true;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1800;
+    bp.Q.value = 0.8;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.05 * level, t + dur);
+    g.gain.linearRampToValueAtTime(0, t + dur + 0.004);
+    src.connect(bp).connect(g);
+    g.connect(dry);
+    g.connect(wet);
+    src.start(t);
+    src.stop(t + dur + 0.01);
+  }
+  function whirr(t0, law, slow) {
+    // the governor's fan (four blades, 32/8 above the shaft) and the gears' mesh, following the shaft's speed
+    const dt = 0.004,
+      Ts = (law.T / 1000) * slow,
+      N = Math.max(2, Math.ceil(Ts / dt) + 1);
+    const om = new Float32Array(N),
+      fb = new Float32Array(N),
+      gm = new Float32Array(N),
+      gn = new Float32Array(N);
+    const r = S.gov.ratio;
+    for (let i = 0; i < N; i++) {
+      const w = law.omega((i * dt * 1000) / slow) / slow; // rad/s of the shaft
+      om[i] = w;
+      fb[i] = Math.max(1, (S.gov.blades * r * w) / (2 * Math.PI));
+      gm[i] = Math.max(1, (32 * w) / (2 * Math.PI));
+      const x = Math.min(1.5, w / 25);
+      gn[i] = 0.06 * x * x;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = noise();
+    src.loop = true;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1100;
+    bp.Q.value = 0.6;
+    const am = ctx.createGain();
+    am.gain.value = 0.5;
+    const lfo = ctx.createOscillator();
+    lfo.frequency.setValueCurveAtTime(fb, t0, Ts);
+    const lg = ctx.createGain();
+    lg.gain.value = 0.5;
+    lfo.connect(lg).connect(am.gain);
+    const g = ctx.createGain();
+    g.gain.setValueCurveAtTime(gn, t0, Ts);
+    src.connect(bp).connect(am).connect(g);
+    // the mesh: a soft triangle at the tooth frequency of the 32-tooth gear
+    const tri = ctx.createOscillator();
+    tri.type = 'triangle';
+    tri.frequency.setValueCurveAtTime(gm, t0, Ts);
+    const tg = ctx.createGain();
+    const tgn = gn.map((v) => v * 0.25);
+    tg.gain.setValueCurveAtTime(tgn, t0, Ts);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 700;
+    tri.connect(tg).connect(lp);
+    for (const n of [g, lp]) {
+      n.connect(dry);
+      n.connect(wet);
+    }
+    for (const o of [src, lfo, tri]) {
+      o.start(t0);
+      o.stop(t0 + Ts + 0.02);
+    }
+  }
+
+  // ---------------------------------------------------------------- what the page calls
+  const now = () => (base === null ? ctx.currentTime : base) + 0.02;
+  return {
+    law: lawOf,
+    get on() {
+      return on;
+    },
+    setOn(v) {
+      on = !!v;
+      if (on) {
+        init();
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+      }
+    },
+    setVolume(v) {
+      vol = v;
+      if (out) out.gain.value = v;
+    },
+    cycle(law, slow) {
+      // schedule a whole cycle from now: its blows at their moments, the carriage's run, the governor's whirr
+      if (!on || !ctx) return;
+      const t0 = now();
+      for (const [kind, t, x] of law.ev) {
+        const ts = t0 + (t / 1000) * slow;
+        if (kind === 'roll') rollAt(ts, (x / 1000) * slow, 1);
+        else blowAt(ts, kind, x);
+      }
+      whirr(t0, law, slow);
+    },
+    hit(kind, scale, delayMs) {
+      if (!on || !ctx) return;
+      blowAt(now() + (delayMs || 0) / 1000, kind, scale === undefined ? 1 : scale);
+    },
+    train(kind, times, scale) {
+      // a run of clicks at the given moments (ms from now): ratchets
+      if (!on || !ctx) return;
+      const t0 = now();
+      for (const t of times) blowAt(t0 + t / 1000, kind, scale === undefined ? 1 : scale);
+    },
+    roll(durMs, level, delayMs) {
+      if (!on || !ctx) return;
+      rollAt(now() + (delayMs || 0) / 1000, durMs / 1000, level);
+    },
+    teeth: { ls: S.ls_teeth, wind: S.wind_teeth },
+    // for a check outside the browser (tools/web/sound_preview.js): the same synthesis into plain arrays
+    _offline(octx) {
+      init(octx);
+      on = true;
+      return { at: (t) => (base = t) };
+    },
+  };
+}
+
 // the model comes from tpm2-model-data.js: metadata as JSON and the shapes as one deflated binary
 async function loadModel() {
   const T = window.TPM2_DATA;
@@ -328,6 +621,16 @@ async function loadModel() {
     S_FONT = C.EM / 1000,
     MOTOR = C.MOTOR;
   const $ = (id) => document.getElementById(id);
+  // rev. 0.16b: the sound (sound.js) and the law of the cycle from stage 2b: the shaft's angle against time for the
+  // sign's cell at the present wind (without the sound data: a uniform turn in the average time, as before)
+  const SND = typeof TPM2_Sound === 'function' ? TPM2_Sound(C.SOUND) : null;
+  const windFrac = () => Math.max(0, Math.min(1, st.reserve / MOTOR.chars));
+  function cycleLaw(cell) {
+    if (SND) return SND.law(cell, windFrac());
+    const T = 1000 * MOTOR.t_avg;
+    return { T, phi: (tm) => (360 * tm) / T, feed: null, ev: [] };
+  }
+  const snd = (kind, scale, delay) => SND && SND.hit(kind, scale, delay);
   const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const deg = Math.PI / 180;
 
@@ -1587,6 +1890,8 @@ async function loadModel() {
     });
   }
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const easeInv = (y) => (y < 0.5 ? Math.sqrt(y / 2) : 1 - Math.sqrt((1 - y) * 2) / 2); // rev. 0.16b: when ease reaches y
+  const clickTimes = (n, ms) => Array.from({ length: n }, (_, i) => easeInv((i + 1) / n) * ms);
   function lugs(it) {
     if (isAdv(it)) return { R: C.TP }; // rev. 0.10: W, B and C are read from the shuttle in the cycle
     const o = { O: C.TP };
@@ -1622,6 +1927,15 @@ async function loadModel() {
       st.msg = 'лист кончился — вставлен новый';
     } else lines.unshift([]);
     drawSheet();
+    if (SND) {
+      // the line-space pawl over its ratchet while the lever turns the roller; the lever's stroke is eased
+      const nt = Math.max(1, Math.round(C.LS.LF_DEG / (360 / SND.teeth.ls))),
+        f0 = C.LS.ENG / C.LS.STROKE,
+        f1 = (C.LS.ENG + C.LS.FEED) / C.LS.STROKE,
+        tt = [];
+      for (let i = 1; i <= nt; i++) tt.push(easeInv(f0 + ((f1 - f0) * i) / nt) * 220 * slow);
+      SND.train('ratchet_ls', tt, 1);
+    }
     await tween(220, (t) => {
       st.lever = ease(t);
       if (!full) sheetUp = up0 + LS * lfFrac();
@@ -1630,13 +1944,24 @@ async function loadModel() {
     st.lfLines = (st.lfLines || 0) + 1;
     st.leverBack = true;
     if (!full) sheetUp = up0 + LS;
+    if (SND) {
+      // the carriage back to the left margin: it runs on its rails, the escapement's dog clicks over each tooth
+      // (1u), and it stops on the margin stop
+      const nu = Math.round(Math.abs(st.margL - car0) / U),
+        tt = [];
+      for (let i = 1; i <= nu; i++) tt.push(easeInv(i / nu) * 300 * slow);
+      SND.train('esc_click', tt, 0.6);
+      SND.roll(300 * slow, 1.6);
+    }
     await tween(300, (t) => {
       st.car = car0 + (st.margL - car0) * ease(t);
     });
     st.car = st.margL;
+    snd('margin', Math.min(1, Math.abs(st.margL - car0) / 60));
     await tween(150, (t) => {
       st.lever = 1 - ease(t);
     });
+    snd('lever_stop', 1);
     st.lever = 0;
     st.leverBack = false;
     if (!full) typed += '\n';
@@ -1647,18 +1972,25 @@ async function loadModel() {
     await tween(90, (t) => {
       st.f[n] = ease(t);
     });
+    snd('key_bottom', 0.7);
     await tween(90, (t) => {
       st.f[n] = 1 - ease(t);
     });
+    snd('key_top', 0.8);
     hit(n, false);
   }
   async function backspace() {
     await tapKey(46);
+    snd('esc_click', 1);
     await carriageTo(Math.min(C.CAR0, st.car + U), 100);
+    snd('finger', 0.25);
   }
   async function backLetter() {
     await tapKey(47);
+    const nu = Math.round(Math.min(C.CAR0 - st.car, (st.mem.w || 0) * U) / U);
+    if (SND && nu > 0) SND.train('esc_click', clickTimes(nu, 120 * slow), 0.8);
     await carriageTo(Math.min(C.CAR0, st.car + (st.mem.w || 0) * U), 120);
+    snd('finger', 0.3);
   }
   async function press(n, tier) {
     const k = keyByN[n];
@@ -1685,8 +2017,19 @@ async function loadModel() {
         st.lockRead = st.lockHammer = f;
         st.bits.r1 = st.bits.r4 = f;
       });
-      await tween(1000 * MOTOR.t_avg, (t) => {
-        st.phi = 360 * t;
+      snd('key_bottom', 0.8);
+      const L = cycleLaw('idle'),
+        car0 = st.car,
+        carT = Math.max(st.car - w * U, st.margR);
+      if (SND) SND.cycle(L, slow);
+      await tween(L.T, (t) => {
+        const tm = t * L.T;
+        st.phi = L.phi(tm);
+        if (L.feed && tm >= L.feed[1]) {
+          // rev. 0.16b: the feed inside the cycle, as in stage 2b: the carriage spring takes it to U's finger
+          const x = Math.min(1, (tm - L.feed[1]) / L.feed[2]);
+          st.car = car0 + (carT - car0) * x * x;
+        }
         const o = camLift('out', st.phi);
         st.pos = HOMEP;
         st.row = C.REST_ROW + (0 - C.REST_ROW) * o;
@@ -1695,8 +2038,9 @@ async function loadModel() {
         st.hammer = 0;
         st.cock = camLift('cock', st.phi);
         st.lock = lockAt(st.phi);
-        st.uIn = st.phi >= 300 && st.phi <= 350;
+        st.uIn = L.feed ? st.phi >= C.CYCLE.u_in[0] && st.phi <= C.CYCLE.u_in[1] : st.phi >= 300 && st.phi <= 350;
       });
+      if (L.feed) st.car = carT;
       st.phi = 0;
       st.ncyc++;
       st.reserve--;
@@ -1712,9 +2056,14 @@ async function loadModel() {
         st.bits.r1 = st.bits.r4 = f;
       });
       for (const b of Object.keys(st.frames)) st.frames[b] = 0;
+      snd('key_top', 1);
+      snd('frame', 1, 2);
+      snd('frame', 0.7, 4);
       st.lockRead = st.lockHammer = 0;
-      st.uIn = true;
-      await carriageTo(Math.max(st.car - w * U, st.margR), 100);
+      if (!L.feed) {
+        st.uIn = true;
+        await carriageTo(Math.max(st.car - w * U, st.margR), 100);
+      }
       st.uIn = false;
       typed += ' ';
       hit(n, false);
@@ -1753,8 +2102,21 @@ async function loadModel() {
     // 2. one revolution of the cycle shaft, paid for by the spring
     const rowT = code + 4 * tier;
     let printed = false;
-    await tween(1000 * MOTOR.t_avg, (t) => {
-      st.phi = 360 * t;
+    snd('key_bottom', 1);
+    const L = cycleLaw(k.c + ',' + rowT),
+      adv0 = isAdv(it),
+      car0 = st.car,
+      carT = adv0 ? Math.max(st.car - it.w * U, st.margR) : st.car,
+      inFeed = !!(L.feed && adv0);
+    if (SND) SND.cycle(L, slow);
+    await tween(L.T, (t) => {
+      const tm = t * L.T;
+      st.phi = L.phi(tm);
+      if (inFeed && tm >= L.feed[1]) {
+        // rev. 0.16b: the feed inside the cycle (stage 2b), after the blow: the spring takes the carriage to U's finger
+        const x = Math.min(1, (tm - L.feed[1]) / L.feed[2]);
+        st.car = car0 + (carT - car0) * x * x;
+      }
       const o = camLift('out', st.phi);
       st.pos = HOMEP + (k.c - HOMEP) * o;
       st.row = C.REST_ROW + (rowT - C.REST_ROW) * o;
@@ -1763,7 +2125,7 @@ async function loadModel() {
       st.hammer = camLift('strike', st.phi);
       st.cock = camLift('cock', st.phi);
       st.lock = lockAt(st.phi);
-      st.uIn = isAdv(it) && st.phi >= 300 && st.phi <= 350;
+      st.uIn = isAdv(it) && (inFeed ? st.phi >= C.CYCLE.u_in[0] && st.phi <= C.CYCLE.u_in[1] : st.phi >= 300 && st.phi <= 350);
       {
         // rev. 0.10: the feelers go out to the tabs of this cell; the latch holds the W rod till 345 deg. rev. 0.16: a
         // dead mark reads too -- its W, B and C tabs are at zero (the memory keeps what it holds), its H tab at k_bar
@@ -1810,13 +2172,21 @@ async function loadModel() {
       for (const b in bits) st.bits[b] = bits[b] * f;
       st.slide = ret * f;
     });
-    for (const b of Object.keys(st.frames)) st.frames[b] = 0;
+    let nf = 0;
+    for (const b of Object.keys(st.frames)) {
+      if (fr0[b] > 0.5) snd('frame', 1, 1 + 1.5 * nf++);
+      st.frames[b] = 0;
+    }
+    snd('key_top', 1);
     st.lockRead = 0;
     st.tier = 0;
     if (isAdv(it)) {
       st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
-      st.uIn = true;
-      await carriageTo(Math.max(st.car - it.w * U, st.margR), 110); // the right margin stop on the abutment
+      if (inFeed) st.car = carT;
+      else {
+        st.uIn = true;
+        await carriageTo(carT, 110); // the right margin stop on the abutment
+      }
       st.uIn = false;
     } else if (it.bar) st.mem.h = Math.max(st.mem.h || 0, kbarNow()); // rev. 0.15: the ratchet keeps k_bar for the tehta
     hit(n, false);
@@ -1847,6 +2217,12 @@ async function loadModel() {
     const r0 = st.reserve,
       w0 = st.wind,
       arbor = need * MOTOR.turns;
+    if (SND) {
+      // the crank's ratchet on the barrel's arbor (its teeth are not modelled: 12 to a turn assumed)
+      const dur = Math.min(3000, 400 + 2600 * need),
+        nc = Math.round(arbor * SND.teeth.wind);
+      SND.train('wind_click', clickTimes(nc, dur), 1);
+    }
     await tween(
       Math.min(3000, 400 + 2600 * need),
       (t) => {
@@ -1870,6 +2246,8 @@ async function loadModel() {
     if (!k) return;
     if (k.id === 'shift') {
       setShift(!st.shift);
+      snd('key_bottom', 0.5);
+      snd('key_top', 0.5, 90);
       return;
     }
     if (k.id === 'bksp') {
@@ -1968,6 +2346,15 @@ async function loadModel() {
   $('speed').addEventListener('change', (e) => {
     slow = +e.target.value;
   });
+  // rev. 0.16b: sound on and off, its volume (the browser lets sound start only after a click)
+  if (SND) {
+    $('snd').addEventListener('click', () => {
+      SND.setOn(!SND.on);
+      $('snd').setAttribute('aria-pressed', SND.on ? 'true' : 'false');
+      $('snd').textContent = SND.on ? 'Звук: вкл' : 'Звук: выкл';
+    });
+    $('vol').addEventListener('input', (e) => SND.setVolume(+e.target.value));
+  } else $('snd').disabled = true;
   $('clear').addEventListener('click', () =>
     enqueue(async () => {
       lines = [[]];
