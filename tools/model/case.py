@@ -426,14 +426,16 @@ def _build():
     add('case device relief', device_relief(dev_c, ZT - TD), 'device_relief', (28, 34, 70),
         note='герб Mírë Nolmeo рельефом (ред. 0.14): вставка в гнездо деки левой башни на уступе; роспись или многоцветная печать; '
              'запасной вариант — плоская вставка с наклейкой (data/device/mire_nolmeo_plain_insert.stl)')
-    # stiffening lips under the free edges (court, pit)
-    lips = [geo.box(-COURT[0] - 3.0, COURT[0] + 3.0, COURT[1] - 3.0, COURT[1], ZT - TD - 6.0, ZT - TD)]
+    # stiffening lips under the free edges (court, pit). rev. 0.16b: 7 mm wide (were 3): each is held to its deck by M3
+    # screws from below, through the lip into the deck (a screw for plastics, 2.4 mm of thread under 0.6 of skin)
+    LW = 7.0
+    lips = [geo.box(-COURT[0] - LW, COURT[0] + LW, COURT[1] - LW, COURT[1], ZT - TD - 6.0, ZT - TD)]
     for sx in (-1, 1):
-        lips.append(geo.box(min(sx * COURT[0], sx * (COURT[0] + 3.0)), max(sx * COURT[0], sx * (COURT[0] + 3.0)), COURT[1], COURT[2],
+        lips.append(geo.box(min(sx * COURT[0], sx * (COURT[0] + LW)), max(sx * COURT[0], sx * (COURT[0] + LW)), COURT[1], COURT[2],
                             ZT - TD - 6.0, ZT - TD))
-        lips.append(geo.box(min(sx * PIT[0], sx * (PIT[0] + 3.0)), max(sx * PIT[0], sx * (PIT[0] + 3.0)), PIT[1], PIT[2] + 3.0,
+        lips.append(geo.box(min(sx * PIT[0], sx * (PIT[0] + LW)), max(sx * PIT[0], sx * (PIT[0] + LW)), PIT[1], PIT[2] + LW,
                             ZT - TD - 6.0, ZT - TD))
-    lips.append(geo.box(-PIT[0], PIT[0], PIT[2], PIT[2] + 3.0, ZT - TD - 6.0, ZT - TD))
+    lips.append(geo.box(-PIT[0], PIT[0], PIT[2], PIT[2] + LW, ZT - TD - 6.0, ZT - TD))
     pieces = []
     for m in lips:                                # the long ones in two halves (the bed is 220 mm)
         b_ = np.array(m.bounding_box())

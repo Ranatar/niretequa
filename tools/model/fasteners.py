@@ -53,7 +53,7 @@ def label(e):
     t, z = e['type'], e['size']
     return {'insert': f'screw {z} + insert', 'tap': f'screw {z}', 'nut': f'screw {z} + nut', 'tnut': f'screw {z} + T-nut',
             'corner': 'corner bracket + 2 screw M5 + T-nut', 'csk': f'screw {z} + insert', 'self': 'screw self-tapping 2.2',
-            'grub': f'setscrew {z}', 'pt': f'screw {z} thread-forming', 'pin': 'pin'}.get(t, t)
+            'grub': f'setscrew {z}', 'pt': f'screw {z} thread-forming', 'pin': 'pin', 'clamp': f'screw {z} + washer'}.get(t, t)
 
 
 def std_len(L):
@@ -174,6 +174,12 @@ def parts_of(entry, k):
             q = np.array(entry['q'])
             out.append(('insert', f'insert{size}x{int(S["li"])}', tube_mesh(q, d, S['ri'], S['d'] / 2, entry['li']), f'резьбовая вставка {size} под установочный винт'))
         return out
+    if t == 'clamp':
+        from geo import cyl
+        S = SIZE[size]
+        w = np.array(entry['washer'])
+        return [('screw', f'screwPT{size}x{L}', screw_mesh(p, d, size, L, core=0.8), f'винт для пластика {size}×{L}: прижимает планку шайбой'),
+                ('washer', f'washer{size}_DIN9021', tube_mesh(w, -d, 4.5, S['d'] / 2 + 0.1, 0.8), f'шайба {size} увеличенная (DIN 9021, Ø9)')]
     if t == 'pt':
         S = SIZE[size]
         return [('screw', f'screwPT{size}x{L}' + ('csk' if csk else ''), screw_mesh(p, d, size, L, csk=csk, core=0.8),
@@ -374,7 +380,7 @@ def apply(parts, st=None):
     return out
 
 
-PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'grub M', 'case seam plate')
+PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'grub M', 'washer M', 'case seam plate')
 
 
 # ------------------------------------------------------------------ the plan
@@ -414,7 +420,7 @@ def plan():
     for su in (9, 17):
         for pos in (0, 10):
             sts.append(PT.State(pos=pos, slide_u=su, row=7, hammer=1.0))
-    for car in np.linspace(P.CAR_X_START, P.CAR_X_END, 9):
+    for car in np.linspace(P.CAR_X_START, P.CAR_X_END, 33):
         sts.append(PT.State(car=float(car), hammer=1.0, slide_u=0))
     sts += [s_ for s_, _ in SC.escape_states()]
     allfr, pressed = {}, {}
@@ -488,6 +494,41 @@ def plan():
 
     def inlays(n):
         return {q.name for q in ps if q.kind == 'inlay' and q.name.startswith(n + ' ')}
+
+    HOSTPOSE = {}
+
+    def host_poses(n):
+        """the rigid motions of a moving part from rest to its poses in the sweep"""
+        if n not in HOSTPOSE:
+            out_ = []
+            A_ = _verts(by[n].mesh)
+            for _, qm in SWEEP.get(n, []):
+                B_ = _verts(qm)
+                if len(B_) != len(A_):
+                    continue
+                ca, cb = A_.mean(0), B_.mean(0)
+                U_, _, Vt = np.linalg.svd((A_ - ca).T @ (B_ - cb))
+                dd = np.sign(np.linalg.det(Vt.T @ U_.T))
+                R = Vt.T @ np.diag([1.0, 1.0, dd]) @ U_.T
+                t = cb - R @ ca
+                if np.abs(A_ @ R.T + t - B_).max() < 0.05 and (np.abs(R - np.eye(3)).max() > 1e-6 or np.abs(t).max() > 1e-3):
+                    out_.append((R, t))
+            HOSTPOSE[n] = out_
+        return HOSTPOSE[n]
+
+    def carried_free(m, host, skip):
+        """a fastener on a moving part, carried with it through its poses, clear of the fixed parts"""
+        for Rt in host_poses(host):
+            mm = _moved(m, Rt)
+            bm = np.array(mm.bounding_box())
+            for q in ps:
+                if q.mov != 'fixed' or q.name in skip:
+                    continue
+                qb = bbs[q.name]
+                if (qb[:3] < bm[3:]).all() and (qb[3:] > bm[:3]).all() and (q.mesh ^ mm).volume() > 1e-3:
+                    BLK.append('%' + q.name)
+                    return False
+        return True
 
     def reach_free(m, mov, skip):
         """no pose of a part of another motion within G of m"""
@@ -584,7 +625,33 @@ def plan():
         f = try_screw0(a, b, p, d, size, kinds)
         if f is not None and not sane(f, a, b):
             WHY.append('third'); return None
+        if f is not None and not access(f, a, b):
+            WHY.append('access'); return None
         return f
+
+    def rest_free(m, skip):
+        bm = np.array(m.bounding_box())
+        for q in ps:
+            if q.name in skip:
+                continue
+            qb = bbs[q.name]
+            if (qb[:3] < bm[3:]).all() and (qb[3:] > bm[:3]).all() and (q.mesh ^ m).volume() > 1e-3:
+                BLK.append('@' + q.name); return False
+        for t in taken:
+            tb = t.bounding_box()
+            if tb[0] < bm[3] and tb[3] > bm[0] and tb[1] < bm[4] and tb[4] > bm[1] and tb[2] < bm[5] and tb[5] > bm[2]:
+                if (t ^ m).volume() > 1e-3:
+                    BLK.append('@fastener'); return False
+        return True
+
+    def access(f, a, b):
+        """the screw goes in along its axis: its length's worth of room over its head (the machine at rest, the
+        other fasteners in)"""
+        S = SIZE[f['size']] if f['size'] in SIZE else SIZE['M3']
+        d = np.array(f['d']); h = np.array(f['p'])
+        top = h if (f.get('csk') or f['type'] in ('csk', 'self')) else h - S['k'] * d
+        m = cyl(tuple(top - 0.05 * d), tuple(top - (f['L'] + 2.0) * d), S['dk'] / 2 + 0.3, 24)
+        return rest_free(m, {a, b})
 
     def try_screw0(a, b, p, d, size, kinds):
         """a screw with its head on a's side bearing at a's outer face, into b at the contact point p along d (a -> b).
@@ -607,8 +674,8 @@ def plan():
             csk = True
         tB = 0.05 + ray_len(b, p + 0.05 * d, d)
         ears = [[a, earA]] if earA is not None else []
-        if by[b].group == 'case' and not b.startswith(('case standoff', 'case seam plate')):
-            kinds = [k_ for k_ in kinds if k_ == 'insert'] or ['insert']     # nothing on the ornament: a blind insert only
+        if by[b].group == 'case' and not b.startswith(('case standoff', 'case seam plate', 'case lip')):
+            kinds = ['insert', 'pt']                     # nothing on the ornament: blind, an insert or a screw for plastics
         for kind in kinds:
             if kind == 'insert' and not is_metal(b):
                 li = S['li']
@@ -638,13 +705,18 @@ def plan():
                         return dict(type='tap', size=size, p=h.tolist(), d=d.tolist(), L=L, tA=round(tA, 2), tB=round(tB, 2), ears=ears, csk=csk)
                 WHY.append('tapB')
             if kind == 'pt' and not is_metal(b):
-                # a thread-forming screw for plastics straight into the printed part (a pilot of 0.8 d)
-                ok, earB = column(b, p + 0.02 * d, p + (2.2 * S['d'] + 0.6) * d, S['d'] / 2 + (0.7 if size == 'M2' else 1.0), a)
-                if ok:
-                    L = std_len(tA + 2.0 * S['d'])
-                    if L - tA > 2.2 * S['d'] + 0.3:
-                        L = max([x for x in LENGTHS if x - tA <= 2.2 * S['d'] + 0.3] or [0])
-                    if L - tA >= 1.5 * S['d']:
+                # a thread-forming screw for plastics straight into the printed part (a pilot of 0.8 d); into a panel of
+                # the case as deep as 0.6 mm under its face (a deck is 3 mm: 2.4 of thread)
+                deep = 2.2 * S['d']
+                panel = by[b].group == 'case' and not b.startswith(('case standoff', 'case seam plate'))
+                if panel:
+                    deep = min(deep, tB - 0.6)
+                ok, earB = column(b, p + 0.02 * d, p + (deep + (0.0 if panel else 0.6)) * d, S['d'] / 2 + (0.7 if size == 'M2' else 1.0), a)
+                if ok and deep >= (2.2 if panel else 1.5 * S['d']):
+                    L = std_len(tA + min(2.0 * S['d'], deep - 0.1))
+                    if L - tA > deep + 0.3:
+                        L = max([x for x in LENGTHS if x - tA <= deep + 0.05] or [0])
+                    if L - tA >= min(1.5 * S['d'], deep - 0.4):
                         e2 = ears + ([[b, earB]] if earB is not None else [])
                         return dict(type='pt', size=size, p=h.tolist(), d=d.tolist(), L=L, tA=round(tA, 2), ears=e2, csk=csk)
                 WHY.append('ptB')
@@ -662,9 +734,13 @@ def plan():
         return None
 
     def sane(f, a, b):
-        """the fastener's own parts go into nothing but its two parts (a pin, a neighbour behind the wall)"""
+        """the fastener's own parts go into nothing but its two parts (a pin, a neighbour behind the wall); on a
+        moving part, carried through its poses, into no fixed part"""
+        mv = by[b].mov if b in by else 'fixed'
         for _, _, m, _ in parts_of(f, 0):
-            if not free(m, by[b].mov if b in by else 'fixed', {a, b}):
+            if not free(m, mv, {a, b}):
+                return False
+            if mv != 'fixed' and not carried_free(m, b, {a, b}):
                 return False
         return True
 
@@ -816,12 +892,37 @@ def plan():
                 return [g]
         return None
 
+    C_IN = np.array([0.0, -130.0, 70.0])
+    _CT = []
+
+    def enclosed_g(q):
+        if not _CT:
+            ms_ = [geo.to_arrays(p_.mesh) for p_ in ps if p_.group == 'case']
+            Vs, Fs, off = [], [], 0
+            for V_, F_ in ms_:
+                Vs.append(V_); Fs.append(F_ + off); off += len(V_)
+            _CT.append(trimesh.Trimesh(np.vstack(Vs), np.vstack(Fs), process=False))
+        dirs = [np.array(v, float) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+        dirs += [np.array((sx, sy, sz), float) / math.sqrt(3) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+        return int(_CT[0].ray.intersects_any(np.repeat([q], len(dirs), 0), np.array(dirs)).sum())
+
+    def inner_side(head, other):
+        """the other part lies on the outer side of the panel (its head then is inside the case); by the panel's
+        thickness axis and which side of it is the more enclosed by the case"""
+        ch, co = (bbs[head][:3] + bbs[head][3:]) / 2, (bbs[other][:3] + bbs[other][3:]) / 2
+        k = int(np.argmin(bbs[head][3:] - bbs[head][:3]))
+        e = np.zeros(3); e[k] = 1.0
+        side_other = np.sign(co[k] - ch[k]) or 1.0
+        q_in = ch - side_other * e * ((bbs[head][3 + k] - bbs[head][k]) / 2 + 8.0)
+        q_out = ch + side_other * e * ((bbs[head][3 + k] - bbs[head][k]) / 2 + 8.0)
+        return enclosed_g(q_in) > enclosed_g(q_out)
+
     def rodlike(n):
         bm = by[n].bom or ''
         if not (ROD.search(n) or bm.startswith(('rod', 'pin', 'shaft'))) or by[n].kind not in ('buy', 'cut') or not by[n].mat.startswith(METAL):
             return False
         e = np.sort(bbs[n][3:] - bbs[n][:3])
-        return e[2] >= 3 * e[1] and e[1] <= 1.3 * e[0] + 0.5
+        return e[2] >= 2.5 * e[1] and e[1] <= 1.3 * e[0] + 0.5
 
     def dominant(normals, k=0):
         """the k-th largest cluster of normals (within 8 deg): (mean normal, mask)"""
@@ -846,8 +947,9 @@ def plan():
         for head, other, kc in ((a, b, 0), (b, a, 0), (a, b, 1), (b, a, 1), (a, b, 2), (b, a, 2)):
             if is_profile(head):
                 WHY.append('prof-head'); continue
-            if by[head].group == 'case' and not head.startswith(('case standoff', 'case seam plate')):
-                WHY.append('case-head'); continue          # the panels' faces carry the ornament
+            if by[head].group == 'case' and not head.startswith(('case standoff', 'case seam plate', 'case lip')) and \
+                    not inner_side(head, other):
+                WHY.append('case-head'); continue          # the panels' outer faces carry the ornament
             pts, nrm = patch(head, other, tol=max(0.2, (gap or 0) + 0.15))
             if pts is None or len(pts) < 5:
                 WHY.append('patch'); continue
@@ -889,7 +991,43 @@ def plan():
                 break
         if not out:
             out = lugged(a, b, size, prefer, gap)
+        if not out:
+            out = brute(a, b, size, prefer)
         return out
+
+    def brute(a, b, size, prefer):
+        """along the machine's axes: a line through both parts where one follows the other (gap <= 0.5 mm), a screw
+        along it -- for stacks whose touching faces are small or not the largest"""
+        ba, bb_ = bbs[a], bbs[b]
+        lo, hi = np.maximum(ba[:3], bb_[:3]) - 6.0, np.minimum(ba[3:], bb_[3:]) + 6.0
+        for k in range(3):
+            j1, j2 = [x for x in range(3) if x != k]
+            for sgn in (1.0, -1.0):
+                d = np.zeros(3); d[k] = sgn
+                for head, other in ((a, b), (b, a)):
+                    if is_profile(head) or (by[head].group == 'case' and not head.startswith(('case standoff', 'case seam plate', 'case lip'))
+                                            and not inner_side(head, other)):
+                        continue
+                    for sz in ([size, 'M2'] if size == 'M3' else [size]):
+                        for u in np.linspace(lo[j1], hi[j1], 7):
+                            for v in np.linspace(lo[j2], hi[j2], 7):
+                                o = np.zeros(3); o[k] = (lo[k] - 40.0) if sgn > 0 else (hi[k] + 40.0); o[j1] = u; o[j2] = v
+                                Lh, _, _ = tm(head).ray.intersects_location([o], [d])
+                                Lo, _, _ = tm(other).ray.intersects_location([o], [d])
+                                if not len(Lh) or not len(Lo):
+                                    continue
+                                th = np.sort((Lh - o) @ d); to = np.sort((Lo - o) @ d)
+                                # the head part's exit followed by the other part's entry
+                                for e_ in th[1::2]:
+                                    nxt = to[(to >= e_ - 0.05)]
+                                    if len(nxt) and nxt[0] - e_ <= 0.5:
+                                        p = o + e_ * d
+                                        f = try_screw(head, other, p, d, sz, prefer + ['pt', 'nut'])
+                                        if f:
+                                            f['a'], f['b'] = head, other
+                                            WHY.append('brute')
+                                            return [f]
+        return []
 
     def lugged(a, b, size, prefer, gap):
         """a lug grown from the printed part beside its contact, flat on the other part's face, and the screw through
@@ -979,6 +1117,7 @@ def plan():
             print(f'  checkpoint: {len(DONE)} steps done, {len(res)} fasteners', flush=True)
             # entries of the checkpoint that a moving part reaches (states added to the sweep since): planned again
             bad = []
+            ME = []
             for g in res:
                 if g['type'] in ('csk', 'self') or 'rail MGN' in g['a'] or 'rail MGN' in g['b']:
                     continue                    # under the plywood; in a rail under its carriages (checks.EXTRA)
@@ -987,6 +1126,18 @@ def plan():
                 ms = [x[2] for x in parts_of(g, 0)] + [ear_mesh(sp[1:]) for sp in g.get('ears', [])]
                 if any(not reach_free(m, mv, {g['a'], g['b']}) for m in ms):
                     bad.append(g); continue
+                if mv != 'fixed' and host in by and any(not carried_free(m, host, {g['a'], g['b']}) for m in ms):
+                    bad.append(g); continue
+                if g['type'] in ('insert', 'tap', 'nut', 'pt', 'clamp') and g['a'] in by and g['b'] in by:
+                    if not ME:
+                        ME.extend([[y[2] for y in parts_of(x, 0)] for x in res])
+                    gi = next(i_ for i_, x in enumerate(res) if x is g)
+                    t_save = list(taken)
+                    taken[:] = [m_ for i_, ms_ in enumerate(ME) if i_ != gi for m_ in ms_]
+                    ok_acc = access(g, g['a'], g['b'])
+                    taken[:] = t_save
+                    if not ok_acc:
+                        bad.append(g); continue
                 if any(sp[0] in by and by[sp[0]].mov != 'fixed' and sp[0] != 'font ring' and
                        (ear_mesh(sp[1:]) - (by[g['a']].mesh + by[g['b']].mesh).hull()).volume() > max(0.05, 0.1 * (ear_mesh(sp[1:]) - by[sp[0]].mesh).volume())
                        for sp in g.get('ears', []) if g['a'] in by and g['b'] in by):
@@ -1078,7 +1229,7 @@ def plan():
         if (j.get('note') or '').startswith(CASE_SEAM):
             continue
         f = j.get('fastener') or ''
-        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'snap', 'glue'):
+        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue'):
             continue
         if j['a'] not in by or j['b'] not in by:
             continue
@@ -1111,6 +1262,8 @@ def plan():
     for g in ('frame front', 'frame back', 'frame side -1', 'frame side +1'):
         join(g, 'frame front')
     for e in res:
+        join(e['a'], e['b'])
+    for e in pressfit:
         join(e['a'], e['b'])
     todo.sort(key=lambda j: (j['status'] == 'missing', not j.get('fastener')))
     pending = [None]
@@ -1175,6 +1328,28 @@ def plan():
                 if g:
                     g['a'], g['b'] = rail, beam
                     got.append(g)
+        elif 'lever keeper' in (a, b):
+            # rev. 0.16b: the keeper (a strip 3 mm wide: no hole fits in it) is clamped by the wide washer of a screw for
+            # plastics beside it, in the bracket's top
+            br = b if a == 'lever keeper' else a
+            kb_, bb2 = bbs['lever keeper'], bbs[br]
+            x_ = (bb2[0] + bb2[3]) / 2
+            y_ = kb_[4] + 2.7
+            p_ = np.array([x_, y_, bb2[5]])
+            got = []
+            for dx_ in (0.0, -3.0, 3.0, -4.5, 4.5):
+                for sy_ in (1.0, -1.0):
+                    yy_ = kb_[4] + 2.7 if sy_ > 0 else kb_[1] - 2.7
+                    xx_ = x_ + dx_
+                    if not (bb2[1] < yy_ - 2.6 and yy_ + 2.6 < bb2[4] and bb2[0] < xx_ - 2.6 and xx_ + 2.6 < bb2[3]):
+                        continue
+                    e_ = dict(type='clamp', size='M3', p=[xx_, yy_, kb_[5] + 0.8], d=[0.0, 0.0, -1.0], L=8, washer=[xx_, yy_, kb_[5]],
+                              a='lever keeper', b=br, ears=[])
+                    if all(free(m_, 'fixed', {'lever keeper', br}) for _, _, m_, _ in parts_of(e_, 0)):
+                        got = [e_]
+                        break
+                if got:
+                    break
         elif 'font ring' in (a, b) and any(x.startswith('type block') for x in (a, b)):
             # rev. 0.16b: the block's adjusting screw -- an M2 for plastics from under the ring's lower rim up into the
             # block's foot (the block is set in its socket by it once, on its own ring); from above if there is no room
@@ -1201,6 +1376,7 @@ def plan():
             if not got:
                 # an axle with no room for a set screw sits in its bore with interference (as the design's other axles do)
                 pressfit.append(dict(a=a, b=b, fastener=f))
+                join(a, b)
                 print(f'  {a} | {b}: press (no room for a set screw)', flush=True)
                 WHY.clear(); BLK.clear()
                 continue
@@ -1245,6 +1421,22 @@ def plan():
                 return None
             return x + float(ds[1] - 30.0) * w           # in through the outer face, out through the inner one
 
+        CASE_TM = None
+
+        def enclosed(q):
+            """how many of 14 rays from q meet the case (the inside of the case: nearly all)"""
+            nonlocal CASE_TM
+            if CASE_TM is None:
+                ms_ = [geo.to_arrays(p_.mesh) for p_ in ps if p_.group == 'case']
+                Vs, Fs, off = [], [], 0
+                for V_, F_ in ms_:
+                    Vs.append(V_); Fs.append(F_ + off); off += len(V_)
+                CASE_TM = trimesh.Trimesh(np.vstack(Vs), np.vstack(Fs), process=False)
+            dirs = [np.array(v, float) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+            dirs += [np.array((sx, sy, sz), float) / math.sqrt(3) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+            hit = CASE_TM.ray.intersects_any(np.repeat([q], len(dirs), 0), np.array(dirs))
+            return int(hit.sum())
+
         def plate_part(name, mesh):
             q = PT.Part(name, 'case', 'print', mesh, (70, 80, 110), 'case_seam_plate', 'PETG')
             by[name] = q
@@ -1266,6 +1458,9 @@ def plan():
             A, B = j['a'], j['b']
             if 'inlay' in A or 'inlay' in B or frozenset((A, B)) in done_pairs:
                 continue
+            _sf = [x for x in os.environ.get('TPM_FAST_SEAMS', '').split(',') if x]
+            if _sf and not any(x in A or x in B for x in _sf):
+                continue
             done_pairs.add(frozenset((A, B)))
             if f'seam|{A}|{B}' in DONE:
                 continue
@@ -1282,6 +1477,15 @@ def plan():
             ka, kb = ta[0], tb[0]
             wA = np.zeros(3); wA[ka] = 1.0 if C0[ka] > P_.mean(0)[ka] else -1.0
             wB = np.zeros(3); wB[kb] = 1.0 if C0[kb] > P_.mean(0)[kb] else -1.0
+            # the inside of the case: the side a few mm off the seam from which (almost) every ray meets the case
+            for w_, P2, k_ in ((wA, A, ka), (wB, B, kb)):
+                c_ = P_.mean(0)
+                t2 = thick_axis(P2, c_ - 0.8 * nAB if P2 == A else c_ + 0.8 * nAB)
+                th_ = t2[1] if t2 else 4.0
+                s_in = enclosed(c_ + (th_ + 6.0) * w_ - 3.0 * nAB * (1 if P2 == A else -1))
+                s_out = enclosed(c_ - (th_ + 6.0) * w_ - 3.0 * nAB * (1 if P2 == A else -1))
+                if s_out > s_in:
+                    w_[k_] = -w_[k_]
             kn = int(np.argmax(np.abs(nAB)))
             ks = [k for k in range(3) if k not in (ka, kn)]
             if ka == kb:
@@ -1300,7 +1504,7 @@ def plan():
                 for shift in (0.0, 8.0, -8.0, 16.0, -16.0, 24.0, -24.0):
                     tpos = lo_ + fr * Ls + shift
                     if not (lo_ + 7 <= tpos <= hi_ - 7):
-                        continue
+                        WHY.append('S-short'); continue
                     x = P_.mean(0).copy(); x[kv] = tpos
                     H = 6.0
                     if ka == kb:
@@ -1308,7 +1512,7 @@ def plan():
                         fa = inner_face(A, x - 3.0 * u * np.sign(nAB[kn]), wA)
                         fb = inner_face(B, x + 3.0 * u * np.sign(nAB[kn]), wA)
                         if fa is None or fb is None or abs((fa - fb) @ wA) > 0.3:
-                            continue
+                            WHY.append('S-face'); continue
                         o = x.copy(); o[ka] = fa[ka]; o = o - 13.0 * u
                         sA, sB = (A, o + 6.0 * u), (B, o + 20.0 * u)
                         if np.sign(nAB[kn]) < 0:
@@ -1320,7 +1524,7 @@ def plan():
                         fa = inner_face(A, x - 2.0 * nAB, wA)
                         fb = inner_face(B, x + 2.0 * nAB, wB)
                         if fa is None or fb is None:
-                            continue
+                            WHY.append('S-face2'); continue
                         o = x.copy(); o[ka] = fa[ka]; o[kb] = fb[kb]
                         cA, cB = o + 15.0 * wB, o + 15.0 * wA       # the two heads clear of each other
                         bosses = [(A, ['col', (cA - 0.5 * wA).tolist(), (cA + H * wA).tolist(), 3.4]),
@@ -1329,7 +1533,7 @@ def plan():
                         mesh = slab(corner_ - 0.0 * wB, wB, v, wA, 19.0, 12.0, 3.0) + slab(corner_, wA, v, wB, 19.0, 12.0, 3.0)
                         heads = [(cA + (H + 0.02) * wA, -wA, A), (cB + (H + 0.02) * wB, -wB, B)]
                     if not free(mesh, 'fixed', {A, B}):
-                        continue
+                        WHY.append('S-plate'); continue
                     ok_b = True
                     for P2, sp in bosses:
                         em = ear_mesh(sp)
@@ -1337,7 +1541,7 @@ def plan():
                         if (em ^ by[P2].mesh).volume() < 3.0 or not free(bm, 'fixed', {P2}) or (bm ^ mesh).volume() > 1e-3:
                             ok_b = False; break
                     if not ok_b:
-                        continue
+                        WHY.append('S-boss'); continue
                     name = f'case seam plate {max([int(pl["name"].split()[-1]) for pl in plates] + [0]) + 1:03d}'
                     plate_part(name, mesh)
                     saved = {P2: by[P2].mesh for P2, _ in bosses}
@@ -1356,6 +1560,7 @@ def plan():
                         for P2, m0 in saved.items():
                             by[P2].mesh = m0; TM.pop(P2, None)
                     if len(got) < 2:
+                        WHY.append('S-screw')
                         del by[name]; del bbs[name]; TM.pop(name, None)
                         continue
                     pinfo = dict(name=name, a=A, b=B, kind='strip' if ka == kb else 'angle', mesh=[list(map(list, geo.to_arrays(mesh)[0])), geo.to_arrays(mesh)[1].tolist()],
@@ -1365,12 +1570,23 @@ def plan():
                     put(got)
                     made += 1
                     break
+            if not made:
+                # no plate: a screw straight from the inside, through one panel (a lip, a deck from below) into the other
+                got_ = fasten(A, B, 'M3', ['insert', 'pt'], j.get('gap') or 0.0) or fasten(A, B, 'M2', ['pt'], j.get('gap') or 0.0)
+                if got_:
+                    for g_ in got_:
+                        g_.pop('_c', None)
+                    put(got_)
+                    join(A, B)
+                    print(f'  {A} | {B}: seam direct ' + ', '.join(f"{g['type']} {g['size']}x{g['L']}" for g in got_), flush=True)
+                    WHY.clear(); BLK.clear()
+                    continue
             if made:
                 join(A, B)
                 print(f'  {A} | {B}: seam ' + ('strip' if ka == kb else 'angle') + f' x{made}', flush=True)
             else:
                 fails.append(dict(a=A, b=B, fastener='seam plate', note=j.get('note', '')))
-                print(f'  no room: {A} | {B} | seam', dict(__import__('collections').Counter(WHY)), flush=True)
+                print(f'  no room: {A} | {B} | seam', dict(__import__('collections').Counter(WHY)), __import__('collections').Counter(BLK).most_common(4), flush=True)
             WHY.clear(); BLK.clear()
 
     # the base plate's screws (feet.py)

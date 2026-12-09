@@ -140,7 +140,7 @@ for i in UNHELD:
 # are left out of the search and put into the order afterwards, each by its joint: an insert or a T-nut right after
 # the part it goes into, the screw (and its nut) once both of its parts are in (FAST_ORDER below)
 _FJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(web)), '..', 'data', 'fasteners.json'), encoding='utf-8'))
-FAST_PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'grub M')
+FAST_PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'grub M', 'washer M')
 FAST = {i for i in range(N) if names[i].startswith(FAST_PREFIX) and i not in skip}
 if FAST:
     paths = [pp if i in FAST else [(d, h - FAST) for d, h in pp] for i, pp in enumerate(paths)]
@@ -178,6 +178,8 @@ def fast_order(steps):
         elif kind == 'bracket':
             k, order = max(ka, kb), 1
             d = np.asarray(e['m'], float) - np.asarray(e['n'], float)
+        elif kind == 'washer':
+            k, order = max(ka, kb), 1
         elif kind == 'nut':
             k, order = max(ka, kb), 3
             d = -d
@@ -195,6 +197,67 @@ def fast_order(steps):
     for k, st in enumerate(steps):
         out.append(st)
         out += [x for _, _, x in sorted(ins.get(k, []), key=lambda x: x[:2])]
+    return fast_repair(out)
+
+
+def _hits(st, present):
+    if st['t'] != 'part' or st.get('how') in ('bend', 'bench', 'base', 'captive') or 'turn' in st:
+        return []
+    pr = mask(set(present) - {st['i']})
+    h = SW.sweep(st['i'], st['d'], pr)
+    if st.get('reach'):
+        h = [x for x in h if x[0] <= st['reach'] and not (x[0] < 0.5 and names[x[1]] in st.get('own', ()))]
+    return h
+
+
+def fast_repair(out):
+    """a part whose way is blocked by a fastener put in before it: the fastener goes in after it; a fastener blocked
+    by a part before it: another way in (a bracket), else it stays as it is (listed by verify.py)"""
+    for _ in range(3):
+        moved = False
+        present = set()
+        k = 0
+        while k < len(out):
+            st = out[k]
+            h = _hits(st, present)
+            if h:
+                blockers = [j for _, j in h if j in FAST]
+                if blockers and st['t'] == 'part':
+                    j = blockers[0]
+                    kj = next((q for q in range(k) if out[q]['t'] == 'part' and out[q]['i'] == j), None)
+                    if kj is not None:
+                        sj = out.pop(kj)
+                        out.insert(k, sj)                 # now just after the blocked part (k shifted down by one)
+                        moved = True
+                        present = set()
+                        for q in range(k):
+                            present |= set(members(out[q]))
+                        continue
+                elif st.get('fastener'):
+                    # put in before the part in its way, if its own parts are in by then
+                    j = h[0][1]
+                    kj = next((q for q in range(k) if j in members(out[q])), None)
+                    own = {_ix[n] for n in st.get('own', ()) if n in _ix}
+                    kown = [q for q in range(k) if set(members(out[q])) & own]
+                    if kj is not None and (not kown or max(kown) < kj):
+                        sj = out.pop(k)
+                        out.insert(kj, sj)
+                        moved = True
+                        present = set()
+                        for q in range(kj):
+                            present |= set(members(out[q]))
+                        k = kj
+                        continue
+                    for d in ([0, 0, 1], [0, 0, -1], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0]):
+                        if names[st['i']].startswith('bracket'):
+                            st2 = dict(st, d=d)
+                            if not _hits(st2, present):
+                                out[k] = st2; moved = True
+                                break
+            present |= set(members(st))
+            k += 1
+        if not moved:
+            break
     return out
 
 
@@ -906,7 +969,13 @@ def main():
         if cache:
             json.dump([steps, log], open(cache, 'w', encoding='utf-8'))
     n0 = sum(1 for st in steps if st.get('loose'))
-    steps = settle(steps, log)
+    sc = (cache + '.settled') if cache else None
+    if sc and os.path.exists(sc):
+        steps, log = json.load(open(sc, encoding='utf-8'))
+    else:
+        steps = settle(steps, log)
+        if sc:
+            json.dump([steps, log], open(sc, 'w', encoding='utf-8'))
     print(f"plan: held in the air {n0} -> {sum(1 for st in steps if st.get('loose'))}")
     steps = fast_order(steps)
     for i in sorted(ribbon):

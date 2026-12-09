@@ -3272,6 +3272,11 @@ def _memo_call(fn, st):
     return [copy.copy(p) for p in out]
 
 
+def copy_part(p):
+    import copy
+    return copy.copy(p)
+
+
 def build(st):
     out = []
     for fn in (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle, reading, carriage,
@@ -3279,6 +3284,15 @@ def build(st):
         out += _memo_call(fn, st)
     import supports as SUP
     out += SUP.parts(st, Part, COL)                 # rev. 0.14: base plate, comb bridge, E-clips (physics checks)
+    # rev. 0.16b: the wires' eyelets are printed with their parts (were separate parts 1-2 mm across, on nothing)
+    by_ = {p.name: p for p in out}
+    for host, eye, txt in (('memory pawl lifter', 'reset wire eyelet', 'ушко троса сброса на передней планке'),
+                           ('stop selector lever', 'N wire eyelet', 'ушко троса N на верхней планке')):
+        if host in by_ and eye in by_:
+            h_ = copy_part(by_[host])
+            h_.mesh = h_.mesh + by_[eye].mesh
+            h_.note = (h_.note + '; ' if h_.note else '') + txt + ' печатается вместе с деталью (ред. 0.16b)'
+            out = [h_ if p is by_[host] else p for p in out if p is not by_[eye]]
     import feet as FEET
     out = FEET.apply(out)                           # rev. 0.16b: the parts on the base plate screwed to it (data/feet.json)
     if st.case:

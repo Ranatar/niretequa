@@ -46,7 +46,14 @@ def page_numbers():
     nb = sum(1 for n in allnames if n.startswith('type block '))
     nc = sum(1 for n in allnames if n.startswith('code comb '))
     nprint = sum(b['qty'] for b in M['bom'] if b['kind'] == 'print')
-    return dict(rev=ver, parts=sum(1 for p in meta['parts'] if p['g'] != 'paper'), parts_print=nprint, blocks=nb, combs=nc, ring=nb + nc,
+    # rev. 0.16b: the whole count broken down: printed, the case's inlays, bought, cut from stock, fasteners
+    FP = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'grub M', 'washer M')
+    ps_ = [p for p in meta['parts'] if p['g'] != 'paper']
+    nfast = sum(1 for p in ps_ if p['n'].startswith(FP))
+    nbuy = sum(1 for p in ps_ if p['k'] == 'buy' and not p['n'].startswith(FP))
+    ncut = sum(1 for p in ps_ if p['k'] == 'cut')
+    ninl = sum(1 for p in ps_ if p['k'] == 'inlay')
+    return dict(rev=ver, parts=sum(1 for p in meta['parts'] if p['g'] != 'paper'), parts_print=nprint, parts_buy=nbuy, parts_cut=ncut, parts_fast=nfast, parts_inlay=ninl, blocks=nb, combs=nc, ring=nb + nc,
                 crank=round(mot['crank_turns']), crank_ratio=round(54 / 18), chars=round(mot.get('chars_usable', 0)),
                 printed_files=M['numbers'].get('unique_print'))
 meta['C']['NUM'] = page_numbers()

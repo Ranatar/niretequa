@@ -21,21 +21,18 @@
    "MGN12_300",
    "corner2020",
    "grubM3x20",
-   "insertM3x5",
    "pin5x21",
    "plywood4_500x525",
    "rod2x20",
    "rod3x20",
    "rod8x460",
    "screwM3x10",
-   "screwM3x6csk",
    "screwM5x10",
    "screwM5x14",
    "screwM5x14csk",
    "screwM5x8",
    "screwM5x8csk",
    "screwPTM3x20",
-   "screwPTM3x20csk",
    "spring_ret",
    "tnutM3_2020",
    "tnutM5_2020"
@@ -113,7 +110,6 @@
    "bar6x6x413",
    "insertM3x4",
    "insertM3x5",
-   "screwM3x10",
    "screwM3x6",
    "screwM3x8",
    "screwM3x8csk",
@@ -152,12 +148,15 @@
    "pin2x3",
    "pin2x8",
    "rod4x315",
+   "screwM2x8",
    "screwM3x8csk",
+   "screwPTM3x8",
    "screwST2.2x8csk",
    "spring_key",
    "strip2x2_5",
    "strip3x2_5",
-   "strip3x2x308"
+   "strip3x2x308",
+   "washerM3_DIN9021"
   ]
  },
  {
@@ -254,7 +253,6 @@
    "rod3x30",
    "rod4x70",
    "screwM2x6",
-   "screwM3x14",
    "screwM3x8",
    "screwM3x8csk",
    "spring_oA",
@@ -307,8 +305,6 @@
    "screwM3x8",
    "screwM3x8csk",
    "screwPTM2x6",
-   "screwPTM3x10",
-   "screwPTM3x8",
    "screwPTM3x8csk",
    "sel_comb_splice"
   ]
@@ -378,12 +374,14 @@
    "rod4x24",
    "rod4x40",
    "row_wedge",
+   "screwM2x14",
    "screwM2x6",
    "screwM3x10",
    "screwM3x12",
    "screwM3x12csk",
-   "screwM3x14csk",
+   "screwM3x6",
    "screwM3x8",
+   "screwPTM3x12",
    "spring_ext_0.5N",
    "strip3x1_5",
    "strip4x3x12",
@@ -436,7 +434,6 @@
    "pin3x8",
    "rod6x120",
    "screwM3x11_knurl",
-   "screwM3x6",
    "screwPTM2x6",
    "shaft8x160"
   ]
@@ -493,12 +490,11 @@
    "rod6x24",
    "rod6x41",
    "roller14",
+   "screwM3x10",
    "screwM3x12",
    "screwM3x14",
-   "screwM3x6csk",
    "screwPTM3x10",
-   "screwPTM3x12",
-   "screwPTM3x12csk"
+   "screwPTM3x12"
   ]
  },
  {
@@ -545,9 +541,11 @@
   "file": "asm_ribbon.png",
   "numbers": [
    "1501",
-   "1502"
+   "1502",
+   "1503"
   ],
   "buy": [
+   "screwPTM3x10",
    "spool",
    "strip3x3"
   ]
@@ -629,10 +627,8 @@
    "rod6x60",
    "rod8x380",
    "screwM2x10",
-   "screwM2x10csk",
    "screwM3x8",
-   "screwM3x8csk",
-   "screwPTM3x8"
+   "screwM3x8csk"
   ]
  },
  {
@@ -654,8 +650,6 @@
   "numbers": [
    "0508",
    "1201",
-   "1202",
-   "1203",
    "1204",
    "1205",
    "1206",
@@ -724,8 +718,6 @@
    "1743",
    "1744",
    "1745",
-   "1746",
-   "1747",
    "1748",
    "1749",
    "1750",
@@ -733,15 +725,21 @@
    "1752",
    "1753",
    "1754",
-   "1755"
+   "1755",
+   "1756",
+   "1757",
+   "1758",
+   "1759",
+   "1760"
   ],
   "buy": [
    "insertM3x3",
    "insertM3x5",
    "screwM3x6",
-   "screwM3x6csk",
    "screwM3x8",
-   "screwM3x8csk"
+   "screwPTM2x10",
+   "screwPTM2x6",
+   "screwPTM3x8"
   ]
  }
 ]

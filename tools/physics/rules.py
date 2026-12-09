@@ -60,6 +60,11 @@ def rule(pa, pb):
     if 'reading stem and arm' in both and ({'reading arm nut', 'reading arm pin', 'reading post'} & both):
         return dict(type='rigid', fastener='via', status='modeled', doc=R16F,
                     note='кронштейн головки зажат гайкой с накаткой на оси стойки и стоит на фиксирующем штифте (ред. 0.16)')
+    if any(n.startswith('read slide') and n.endswith('guides') for n in both) and 'read slide stops' in both:
+        return dict(type='rigid', fastener='press', status='described', doc=R16F, note='прутки направляющих запрессованы в колодку (ред. 0.16b)')
+    if 'paper tube' in both and any(n.startswith('carriage end plate') for n in both):
+        return dict(type='rigid', fastener='seat', status='described', doc=R16F,
+                    note='труба бумаги концами в гнёздах торцевых стенок, зажата между ними: стенки стянуты рейкой, валиком и прутками (ред. 0.16b)')
     if 'H bracket' in both and 'H slide H guides' in both:
         return dict(type='rigid', fastener='press', status='described', doc=R16F, note='прутки направляющих запрессованы в кронштейн (ред. 0.16b)')
     if 'row detent wedge' in both and 'row detent roller' in both:
