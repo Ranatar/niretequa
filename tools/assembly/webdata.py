@@ -49,6 +49,8 @@ def approach(members, d):
 # how a flexible part goes in, by its kind in the bill of materials (plan.py only marks it flexible)
 FLEX_WORDS = [('mainspring', 'заводная пружина: навивается в барабан'),
               ('eclip', 'стопорное кольцо: разжимается и защёлкивается в канавку'),
+              ('tnut', 'Т-гайка: заводится в паз профиля и встаёт поворотом'),
+              ('insert', 'резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят'),
               ('ball_link', 'шаровой наконечник: защёлкивается на шар'),
               ('bowden_end', 'наконечник троса: заводится вместе с гибким тросом'), ('cable_end', 'наконечник троса: заводится вместе с гибким тросом'),
               ('tape', 'стальная лента: изгибается по шкивам'), ('gov_leaf', 'плоская пружина: изгибается между муфтами'),
@@ -86,8 +88,12 @@ def lay(steps, sub):
                 op['flex'] = flex_words(i)
             if 'stop' in st:
                 op['stop'] = st['stop']
+            if op['how'] == 'bench':              # rev. 0.16b: a heat-set insert (shown as put in with its part)
+                op['how'] = 'bend'; op['flex'] = flex_words(i)
             if op['how'] == 'bend' or (op['how'] == 'flex' and 'd' not in st):
                 op['L'] = 35.0
+            if st.get('fastener'):
+                op['L'] = min(op['L'], 30.0)
             ops.append(op)
         else:
             sid = len(subs)
@@ -227,7 +233,7 @@ def held_gap(o):
 
 
 nums = dict(asmparts=c['parts'], asmprint=c['print'], asmint=c['inlay'], asmbuy=c['buy'], asmcut=c['cut'], asmsubs=c['subs'],
-            asmops=len(ops), asmclear=ver['ok'], asmbend=ver['bend'], asmcaptive=ver['captive'],
+            asmops=len(ops), asmclear=ver['ok'], asmbend=ver['bend'], asmcaptive=ver['captive'], asmbad=len(ver['bad']),
             asmheld=sum(1 for o in ops if o.get('loose')), asmheldnext=sum(1 for o in ops if o.get('loose') and held_gap(o) <= 3))
 open(paths.tex('asm_num.tex'), 'w', encoding='utf-8').write(
     '% the order of assembly (tools/assembly/webdata.py); do not edit\n' + ''.join(f'\\newcommand\\{k}{{{v}}}\n' for k, v in nums.items()))

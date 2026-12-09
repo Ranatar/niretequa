@@ -7,6 +7,7 @@ Statuses: 'described' -- the document says how it is held (or says that the fast
 import re
 
 R14 = 'main.tex §«Физические проверки», «Крепёж» (ред. 0.14)'
+R16F = 'main.tex §«Крепёж» (ред. 0.16b)'
 R15 = 'main.tex §«Высота техты» (ред. 0.15)'
 FRAME_NOTE = ('main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, '
               'но не назван и не построен')
@@ -22,6 +23,55 @@ def rule(pa, pb):
     ga, gb = pa['group'], pb['group']
     ba, bb = _bom(pa), _bom(pb)
     both = {a, b}
+    # --- rev. 0.16b: joints that are not screwed by nature (fasteners.py builds the screws of all the others)
+    if 'bowden_end' in (ba, bb) or 'cable_end' in (ba, bb):
+        return dict(type='rigid', fastener='seat', status='described', doc=R16F,
+                    note='наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)')
+    if any(n.startswith('margin stop') for n in both) and ({'carriage rack', 'margin strip'} & both):
+        return dict(type='rigid', fastener='snap', status='described', doc='main.tex §«Рычаг возврата», упоры полей',
+                    note='упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)')
+    if any(n.startswith('carriage bushing') for n in both) and any(n.startswith('carriage end plate') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R14, note='LM8UU запрессован в торцевую стенку (ред. 0.14)')
+    if 'barrel arbor' in both and any(n.startswith('motor cheek') for n in both):
+        return dict(type='revolute', fastener=None, status='described', doc=R16F,
+                    note='заводной вал вращается в щеке, когда машинку заводят; назад его держит собачка храповика (ред. 0.16b)')
+    if both == {'winding gear', 'winding pinion'}:
+        return dict(type='gear', fastener=None, status='described', doc=R16F, note='пара завода в зацеплении (ред. 0.16b)')
+    if both == {'line space pawl', 'line space pawl pin'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R16F, note='собачка перевода строки качается на своём штифте (ред. 0.16)')
+    if (ba.startswith('608') or bb.startswith('608')) or ba.startswith('MR') or bb.startswith('MR'):
+        return dict(type='rigid', fastener='press', status='described', doc=R16F, note='подшипник запрессован в гнездо (ред. 0.16b)')
+    if 'font ring' in both and any(n.startswith('code comb') for n in both):
+        return dict(type='rigid', fastener='via', status='described', doc=R16F,
+                    note='гребёнка на двух штифтах с натягом, штифты запрессованы в пояс кольца (ред. 0.16b)')
+    if 'governor brake pad' in both and 'governor brake plate' in both:
+        return dict(type='rigid', fastener='glue', status='described', doc='main.tex §«Без клея»',
+                    note='войлочное кольцо наклеено на тормозную шайбу — единственный клей в машинке (ред. 0.16b)')
+    if 'governor arbor' in both:
+        if 'governor sliding collar' in both:
+            return dict(type='cylindrical', fastener=None, status='described', doc=R16F,
+                        note='скользящая муфта ходит по оси регулятора: её ведут грузики (ред. 0.16b)')
+        if 'governor fixed collar' in both:
+            return dict(type='rigid', fastener='solder', status='described', doc=R16F, note='неподвижная муфта напаяна на ось (ред. 0.16b)')
+        if 'governor flywheel' in both:
+            return dict(type='rigid', fastener='press', status='described', doc=R16F, note='маховик напрессован на ось (ред. 0.16b)')
+    if 'reading arm pin' in both and 'reading arm nut' in both:
+        return dict(type='rigid', fastener='thread M4', status='modeled', doc=R16F, note='гайка с накаткой на резьбовом конце оси (ред. 0.16)')
+    if 'reading stem and arm' in both and ({'reading arm nut', 'reading arm pin', 'reading post'} & both):
+        return dict(type='rigid', fastener='via', status='modeled', doc=R16F,
+                    note='кронштейн головки зажат гайкой с накаткой на оси стойки и стоит на фиксирующем штифте (ред. 0.16)')
+    if 'H bracket' in both and 'H slide H guides' in both:
+        return dict(type='rigid', fastener='press', status='described', doc=R16F, note='прутки направляющих запрессованы в кронштейн (ред. 0.16b)')
+    if 'row detent wedge' in both and 'row detent roller' in both:
+        return dict(type='revolute', fastener=None, status='described', doc=R16F, note='ролик катится на своей оси в щеках клина (ред. 0.16b)')
+    if 'bksp rocker' in both and 'bksp link' in both:
+        return dict(type='revolute', fastener=None, status='described', doc=R16F, note='шаровой наконечник тяги на пальце качалки (ред. 0.16b)')
+    if both == {'hammer trip link', 'hammer cocking rod'}:
+        return dict(type='rigid', fastener='thread M3', status='described', doc=R16F,
+                    note='толкатель взвода ввёрнут в тягу: резьба М3 на нижнем конце прутка 3 мм, контргайка (ред. 0.16b)')
+    if both == {'ribbon link', 'ribbon vibrator'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R16F,
+                    note='толкает снизу: деталь стоит на конце тяги, прижата пружиной или весом (ред. 0.16b)')
     # --- rev. 0.14: the base plate and the supports added after stage 1 (tools/model/supports.py)
     if 'base plate' in both:
         o = b if a == 'base plate' else a
@@ -135,11 +185,11 @@ def rule(pa, pb):
             return dict(type='rigid', fastener='press', status='described', doc='§«Литерные блоки и челнок»: «в кольце штифты сидят с натягом»',
                         note='в модели штифт касается отверстия без натяга')
         if o['name'].startswith('code comb'):
-            return dict(type='planar_rest', fastener=None, status='described', doc='§«Чтение»: гребёнка на двух штифтах, «прижим к поясу»',
-                        note='прижим к поясу — чем? (держит гребёнку на штифтах по их оси)')
+            return dict(type='rigid', fastener='via', status='described', doc=R16F,
+                        note='гребёнка на двух штифтах с натягом, штифты запрессованы в пояс кольца (ред. 0.16b)')
     if any(n.startswith('code comb') for n in both) and any(n.startswith('comb pin') for n in both):
-        return dict(type='prismatic_pins', fastener=None, status='described', doc='§«Чтение»: «полоса … на двух стальных штифтах Ø2»',
-                    note='гребёнка надета на штифты с зазором: сдвиг вдоль штифтов держит только «прижим к поясу»')
+        return dict(type='rigid', fastener='press', status='described', doc=R16F,
+                    note='гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)')
     # --- rev. 0.14: the pinch rollers' bail (shaft in slots of the end plates, pulled by two springs to the feed roller)
     if 'pinch roller shaft' in both and any(n.startswith('pinch roller ') and n != 'pinch roller shaft' for n in both):
         return dict(type='rigid', fastener='press', status='described', doc=R14, note='резиновый ролик надет на ось с натягом (ред. 0.14)')

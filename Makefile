@@ -31,7 +31,7 @@ $(T)/tab_stamps.tex: gen/fdm/fdmsim.json gen/fdm/stamps/stamps.json tools/fdm/ta
 	$(PY) tools/fdm/tables_fdm.py gen gen/fdm/stamps
 
 MODEL_DEPS=gen/shuttle/stats.json tools/paths.py tools/model/*.py tools/shuttle/items.py tools/font/fontprof.py tools/font/fontsets.py tools/shuttle/layout.py \
-  data/inscription.json data/device/device_regions.json
+  data/inscription.json data/device/device_regions.json data/feet.json data/fasteners.json
 # rev. 0.12: the case's inscription (transcribed by the page's transcriber) and the device's colour regions
 data/inscription.json: tools/case/inscription.py tools/web/transcribe.js
 	$(PY) tools/case/inscription.py data/inscription.json
@@ -79,7 +79,7 @@ gen/physics/mass.json: gen/physics/rest.npz $(PHYS)/mass.py
 	$(PY) $(PHYS)/mass.py
 data/springs.json: $(PHYS)/springs.py gen/model/links.json gen/model/motor.json
 	$(PY) $(PHYS)/springs.py
-data/joints.json: gen/physics/pairs.json $(PHYS)/classify.py $(PHYS)/rules.py
+data/joints.json: gen/physics/pairs.json $(PHYS)/classify.py $(PHYS)/rules.py data/fasteners.json
 	$(PY) $(PHYS)/classify.py
 gen/physics/stage1.json: data/joints.json data/springs.json gen/physics/mass.json $(PHYS)/stage1.py $(PHYS)/stage1_run.py $(PHYS)/contactgeo.py
 	rm -f gen/physics/patches_rest.pkl && $(PY) $(PHYS)/stage1_run.py

@@ -55,6 +55,8 @@ def flex_kind(i):
         return FLEX_BOM[b]
     if b.startswith('eclip'):
         return 'стопорное кольцо: надевается с разжимом'
+    if b.startswith('tnut'):
+        return 'Т-гайка: заводится в паз профиля сверху и встаёт поворотом (ред. 0.16b)'
     if b == 'tape':
         return 'стальная лента: заводится изгибом'
     if b == 'mainspring':
@@ -69,7 +71,10 @@ ribbon = {i for i in range(N) if parts[i]['k'] == 'ref' and i not in skip}
 FASTEN = re.compile(r'\b(grub|pin|dowels?|screws?|inserts?|axle|rod|shaft|nut)\b')
 fasten = {i for i in range(N) if parts[i]['k'] == 'buy' and FASTEN.search(names[i])}
 touch = {i: set() for i in range(N)}
+_tnut = {i for i in range(N) if bom.get(names[i], '').startswith('tnut')}
 for a, b in F['touch'] + F['overlap']:
+    if (a in _tnut and b in fasten) or (b in _tnut and a in fasten):
+        continue                  # rev. 0.16b: a T-nut goes into its slot before its screw (it touches the screw's thread)
     touch[a].add(b); touch[b].add(a)
 # rev. 0.16b: a part stands only on what bears it (seats.py). A fit or a shaft in its bore hold both ways; a seat holds
 # up the part above it, and the part below it only where the two are fastened; two parts side by side hold each other
@@ -131,6 +136,68 @@ for i in UNHELD:
     for a, b, kd, hold in SEATS['pairs']:
         if i in (a, b):
             _holds(a, b); _holds(b, a)
+# rev. 0.16b: the fasteners of fasteners.py (screws, inserts, nuts, T-nuts, brackets, set screws -- some 740 parts)
+# are left out of the search and put into the order afterwards, each by its joint: an insert or a T-nut right after
+# the part it goes into, the screw (and its nut) once both of its parts are in (FAST_ORDER below)
+_FJ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(web)), '..', 'data', 'fasteners.json'), encoding='utf-8'))
+FAST_PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'grub M')
+FAST = {i for i in range(N) if names[i].startswith(FAST_PREFIX) and i not in skip}
+if FAST:
+    paths = [pp if i in FAST else [(d, h - FAST) for d, h in pp] for i, pp in enumerate(paths)]
+    for i in range(N):
+        touch[i] -= FAST; support[i] -= FAST; carries[i] -= FAST
+    skip = skip | FAST
+    flex = {i: v for i, v in flex.items() if i not in FAST}
+    fasten -= FAST
+
+
+def fast_order(steps):
+    """the fasteners into the order of the other parts"""
+    at = {}
+    for k, st in enumerate(steps):
+        for j in members(st):
+            at[j] = k
+    ins = {}                                      # step index -> [fastener steps after it]
+    ix = {n: i for i, n in enumerate(names)}
+    for i in sorted(FAST):
+        nm = names[i]
+        e = _FJ['fasteners'][int(nm.split()[2].split('/')[0]) - 1]
+        a, b = ix.get(e['a']), ix.get(e['b'])
+        ka, kb = at.get(a, -1), at.get(b, -1)
+        d = -np.asarray(e['d'], float)
+        kind = nm.split()[0]
+        if e['type'] == 'corner' and kind in ('screw', 'T-nut'):
+            d = -np.asarray(e['screws'][int(nm.split('/')[1]) - 1]['d'], float)
+        if kind in ('insert', 'T-nut'):
+            k = kb if (kb >= 0 and (ka < 0 or kb <= ka)) else max(ka, kb)
+            if e['type'] == 'grub':
+                k = ka
+            if kind == 'T-nut' and ka > kb >= 0:
+                k = ka - 1                         # into the slot just before the part it holds
+            order = 0
+        elif kind == 'bracket':
+            k, order = max(ka, kb), 1
+            d = np.asarray(e['m'], float) - np.asarray(e['n'], float)
+        elif kind == 'nut':
+            k, order = max(ka, kb), 3
+            d = -d
+        else:
+            k, order = max(ka, kb), 2
+        how = 'bend' if kind == 'T-nut' else 'bench' if kind == 'insert' else 'path'
+        st = dict(t='part', i=i, how=how, d=(d / (np.linalg.norm(d) or 1)).round(6).tolist(),
+                  node=grp[b if b is not None else i], fastener=True, reach=float(e.get('L', 10)) + 2.0, own=[e['a'], e['b']])
+        if how == 'bench':
+            st['flex'] = 'резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят'
+        if kind == 'T-nut':
+            st['flex'] = 'Т-гайка: заводится в паз профиля и встаёт поворотом'
+        ins.setdefault(max(k, -1), []).append((order, i, st))
+    out = [st for _, _, st in sorted(ins.get(-1, []), key=lambda x: x[:2])]
+    for k, st in enumerate(steps):
+        out.append(st)
+        out += [x for _, _, x in sorted(ins.get(k, []), key=lambda x: x[:2])]
+    return out
+
+
 zc = np.array([(v[:, 2].min() + v[:, 2].max()) / 2 for v, f in PM])
 
 # node order wished for (first put in first); geometry decides where it must differ
@@ -841,6 +908,7 @@ def main():
     n0 = sum(1 for st in steps if st.get('loose'))
     steps = settle(steps, log)
     print(f"plan: held in the air {n0} -> {sum(1 for st in steps if st.get('loose'))}")
+    steps = fast_order(steps)
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
     json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),

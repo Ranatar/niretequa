@@ -465,14 +465,56 @@
    ]
   },
   {
-   "file": "MGN12H__MGN12H_block_-150_-60_x4.stl",
+   "file": "MGN12H__MGN12H_block_-150_+60.stl",
    "bom": "MGN12H",
-   "qty": 4,
+   "qty": 1,
    "names": [
-    "MGN12H block -150 -60",
-    "MGN12H block -150 +60",
-    "MGN12H block -20 -60",
+    "MGN12H block -150 +60"
+   ],
+   "mat": "сталь",
+   "note": "каретка MGN12H",
+   "dims": [
+    27.0,
+    27.0,
+    10.0
+   ]
+  },
+  {
+   "file": "MGN12H__MGN12H_block_-150_-60.stl",
+   "bom": "MGN12H",
+   "qty": 1,
+   "names": [
+    "MGN12H block -150 -60"
+   ],
+   "mat": "сталь",
+   "note": "каретка MGN12H",
+   "dims": [
+    27.0,
+    27.0,
+    10.0
+   ]
+  },
+  {
+   "file": "MGN12H__MGN12H_block_-20_+60.stl",
+   "bom": "MGN12H",
+   "qty": 1,
+   "names": [
     "MGN12H block -20 +60"
+   ],
+   "mat": "сталь",
+   "note": "каретка MGN12H",
+   "dims": [
+    27.0,
+    27.0,
+    10.0
+   ]
+  },
+  {
+   "file": "MGN12H__MGN12H_block_-20_-60.stl",
+   "bom": "MGN12H",
+   "qty": 1,
+   "names": [
+    "MGN12H block -20 -60"
    ],
    "mat": "сталь",
    "note": "каретка MGN12H",
@@ -697,6 +739,161 @@
     2.6,
     23.9,
     2.6
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0001.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0001"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    20.0,
+    18.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0002.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0002"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: frame side -1 — frame back (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    20.0,
+    18.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0003.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0003"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: frame side +1 — frame back (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    20.0,
+    18.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0004_x6.stl",
+   "bom": "corner2020",
+   "qty": 6,
+   "names": [
+    "bracket M5 0004",
+    "bracket M5 0005",
+    "bracket M5 0006",
+    "bracket M5 0008",
+    "bracket M5 0009",
+    "bracket M5 0010"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: beam post -150 -1 — frame side -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    18.0,
+    20.0,
+    20.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0007.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0007"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: frame cross pivot — frame side -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    20.0,
+    18.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0011.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0011"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: frame cross pivot — frame side +1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    20.0,
+    18.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0012.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0012"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: beam -150 — beam post -150 -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    18.0,
+    20.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0013.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0013"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: beam -150 — beam post -150 +1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    18.0,
+    20.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0014.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0014"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: beam -20 — beam post -20 -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    18.0,
+    20.0
+   ]
+  },
+  {
+   "file": "corner2020__bracket_M5_0015.stl",
+   "bom": "corner2020",
+   "qty": 1,
+   "names": [
+    "bracket M5 0015"
+   ],
+   "mat": "алюминий",
+   "note": "уголок 20×20 для профиля 2020: beam -20 — beam post -20 +1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    18.0,
+    20.0
    ]
   },
   {
@@ -945,6 +1142,55 @@
    ]
   },
   {
+   "file": "grubM2x5__grub_M2_0040_x4.stl",
+   "bom": "grubM2x5",
+   "qty": 4,
+   "names": [
+    "grub M2 0040",
+    "grub M2 0041",
+    "grub M2 0042",
+    "grub M2 0159"
+   ],
+   "mat": "сталь",
+   "note": "установочный винт M2×5 с плоским концом: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
+   "dims": [
+    2.0,
+    5.0,
+    2.0
+   ]
+  },
+  {
+   "file": "grubM3x12__grub_M3_0063_x2.stl",
+   "bom": "grubM3x12",
+   "qty": 2,
+   "names": [
+    "grub M3 0063",
+    "grub M3 0064"
+   ],
+   "mat": "сталь",
+   "note": "установочный винт M3×12 с плоским концом: cam lift — cycle shaft (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.0,
+    12.0,
+    3.0
+   ]
+  },
+  {
+   "file": "grubM3x20__grub_M3_0359.stl",
+   "bom": "grubM3x20",
+   "qty": 1,
+   "names": [
+    "grub M3 0359"
+   ],
+   "mat": "сталь",
+   "note": "установочный винт M3×20 с плоским концом: pulley and detent wheel — shaft (ред. 0.16b, fasteners.py)",
+   "dims": [
+    20.0,
+    3.0,
+    3.0
+   ]
+  },
+  {
    "file": "grubM3x20__zero_stop_screw.stl",
    "bom": "grubM3x20",
    "qty": 1,
@@ -1073,6 +1319,21 @@
    ]
   },
   {
+   "file": "grubM3x4__grub_M3_0065.stl",
+   "bom": "grubM3x4",
+   "qty": 1,
+   "names": [
+    "grub M3 0065"
+   ],
+   "mat": "сталь",
+   "note": "установочный винт M3×4 с плоским концом: cam rotate return — cycle shaft (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.0,
+    4.0,
+    3.0
+   ]
+  },
+  {
    "file": "grubM3x6__grub_space4_W0_x2.stl",
    "bom": "grubM3x6",
    "qty": 2,
@@ -1086,6 +1347,21 @@
     3.0,
     3.0,
     6.0
+   ]
+  },
+  {
+   "file": "grubM3x8__grub_M3_0066.stl",
+   "bom": "grubM3x8",
+   "qty": 1,
+   "names": [
+    "grub M3 0066"
+   ],
+   "mat": "сталь",
+   "note": "установочный винт M3×8 с плоским концом: cam lift return — cycle shaft (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.0,
+    8.0,
+    3.0
    ]
   },
   {
@@ -1120,6 +1396,59 @@
    ]
   },
   {
+   "file": "insertM2x4__insert_M2_0040_x9.stl",
+   "bom": "insertM2x4",
+   "qty": 9,
+   "names": [
+    "insert M2 0040",
+    "insert M2 0041",
+    "insert M2 0042",
+    "insert M2 0053",
+    "insert M2 0057",
+    "insert M2 0058",
+    "insert M2 0159",
+    "insert M2 0371",
+    "insert M2 0372"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M2 под установочный винт: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.2,
+    4.0,
+    3.2
+   ]
+  },
+  {
+   "file": "insertM2x4__insert_M2_0373.stl",
+   "bom": "insertM2x4",
+   "qty": 1,
+   "names": [
+    "insert M2 0373"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M2: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.1,
+    0.0,
+    1.3
+   ]
+  },
+  {
+   "file": "insertM2x4__insert_M2_0374.stl",
+   "bom": "insertM2x4",
+   "qty": 1,
+   "names": [
+    "insert M2 0374"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M2: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.2,
+    0.0,
+    3.2
+   ]
+  },
+  {
    "file": "insertM3x3__font_ring_inserts.stl",
    "bom": "insertM3x3",
    "qty": 1,
@@ -1132,6 +1461,268 @@
     93.9,
     9.9,
     3.0
+   ]
+  },
+  {
+   "file": "insertM3x3__insert_M3_0144_x13.stl",
+   "bom": "insertM3x3",
+   "qty": 13,
+   "names": [
+    "insert M3 0144",
+    "insert M3 0164",
+    "insert M3 0165",
+    "insert M3 0166",
+    "insert M3 0167",
+    "insert M3 0168",
+    "insert M3 0169",
+    "insert M3 0170",
+    "insert M3 0171",
+    "insert M3 0172",
+    "insert M3 0173",
+    "insert M3 0174",
+    "insert M3 0175"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M3: case standoff front -185 — case front wall 1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    4.0,
+    3.0,
+    4.0
+   ]
+  },
+  {
+   "file": "insertM3x4__insert_M3_0093_x49.stl",
+   "bom": "insertM3x4",
+   "qty": 49,
+   "names": [
+    "insert M3 0093",
+    "insert M3 0094",
+    "insert M3 0095",
+    "insert M3 0096",
+    "insert M3 0097",
+    "insert M3 0098",
+    "insert M3 0099",
+    "insert M3 0100",
+    "insert M3 0101",
+    "insert M3 0102",
+    "insert M3 0103",
+    "insert M3 0104",
+    "insert M3 0105",
+    "insert M3 0106",
+    "insert M3 0107",
+    "insert M3 0108",
+    "insert M3 0109",
+    "insert M3 0110",
+    "insert M3 0111",
+    "insert M3 0112",
+    "insert M3 0113",
+    "insert M3 0114",
+    "insert M3 0115",
+    "insert M3 0116",
+    "insert M3 0117",
+    "insert M3 0118",
+    "insert M3 0119",
+    "insert M3 0120",
+    "insert M3 0121",
+    "insert M3 0122",
+    "insert M3 0123",
+    "insert M3 0124",
+    "insert M3 0125",
+    "insert M3 0126",
+    "insert M3 0127",
+    "insert M3 0128",
+    "insert M3 0129",
+    "insert M3 0130",
+    "insert M3 0131",
+    "insert M3 0132",
+    "insert M3 0133",
+    "insert M3 0134",
+    "insert M3 0135",
+    "insert M3 0136",
+    "insert M3 0137",
+    "insert M3 0140",
+    "insert M3 0141",
+    "insert M3 0142",
+    "insert M3 0143"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M3: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    4.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "file": "insertM3x5__insert_M3_0033_x158.stl",
+   "bom": "insertM3x5",
+   "qty": 158,
+   "names": [
+    "insert M3 0033",
+    "insert M3 0034",
+    "insert M3 0036",
+    "insert M3 0037",
+    "insert M3 0038",
+    "insert M3 0039",
+    "insert M3 0044",
+    "insert M3 0045",
+    "insert M3 0048",
+    "insert M3 0049",
+    "insert M3 0050",
+    "insert M3 0061",
+    "insert M3 0062",
+    "insert M3 0067",
+    "insert M3 0068",
+    "insert M3 0069",
+    "insert M3 0176",
+    "insert M3 0177",
+    "insert M3 0178",
+    "insert M3 0208",
+    "insert M3 0209",
+    "insert M3 0210",
+    "insert M3 0211",
+    "insert M3 0212",
+    "insert M3 0213",
+    "insert M3 0214",
+    "insert M3 0215",
+    "insert M3 0216",
+    "insert M3 0217",
+    "insert M3 0218",
+    "insert M3 0219",
+    "insert M3 0220",
+    "insert M3 0221",
+    "insert M3 0222",
+    "insert M3 0223",
+    "insert M3 0224",
+    "insert M3 0225",
+    "insert M3 0226",
+    "insert M3 0227",
+    "insert M3 0228",
+    "insert M3 0229",
+    "insert M3 0230",
+    "insert M3 0231",
+    "insert M3 0232",
+    "insert M3 0233",
+    "insert M3 0234",
+    "insert M3 0235",
+    "insert M3 0236",
+    "insert M3 0237",
+    "insert M3 0238",
+    "insert M3 0239",
+    "insert M3 0240",
+    "insert M3 0241",
+    "insert M3 0242",
+    "insert M3 0243",
+    "insert M3 0244",
+    "insert M3 0245",
+    "insert M3 0246",
+    "insert M3 0247",
+    "insert M3 0248",
+    "insert M3 0249",
+    "insert M3 0250",
+    "insert M3 0251",
+    "insert M3 0252",
+    "insert M3 0253",
+    "insert M3 0254",
+    "insert M3 0255",
+    "insert M3 0256",
+    "insert M3 0257",
+    "insert M3 0258",
+    "insert M3 0259",
+    "insert M3 0260",
+    "insert M3 0261",
+    "insert M3 0262",
+    "insert M3 0263",
+    "insert M3 0264",
+    "insert M3 0265",
+    "insert M3 0266",
+    "insert M3 0267",
+    "insert M3 0268",
+    "insert M3 0269",
+    "insert M3 0270",
+    "insert M3 0271",
+    "insert M3 0272",
+    "insert M3 0273",
+    "insert M3 0274",
+    "insert M3 0275",
+    "insert M3 0276",
+    "insert M3 0277",
+    "insert M3 0278",
+    "insert M3 0279",
+    "insert M3 0280",
+    "insert M3 0281",
+    "insert M3 0282",
+    "insert M3 0283",
+    "insert M3 0284",
+    "insert M3 0285",
+    "insert M3 0286",
+    "insert M3 0287",
+    "insert M3 0288",
+    "insert M3 0289",
+    "insert M3 0290",
+    "insert M3 0291",
+    "insert M3 0292",
+    "insert M3 0293",
+    "insert M3 0294",
+    "insert M3 0295",
+    "insert M3 0296",
+    "insert M3 0297",
+    "insert M3 0298",
+    "insert M3 0299",
+    "insert M3 0300",
+    "insert M3 0301",
+    "insert M3 0302",
+    "insert M3 0303",
+    "insert M3 0304",
+    "insert M3 0305",
+    "insert M3 0306",
+    "insert M3 0307",
+    "insert M3 0308",
+    "insert M3 0309",
+    "insert M3 0310",
+    "insert M3 0311",
+    "insert M3 0312",
+    "insert M3 0313",
+    "insert M3 0314",
+    "insert M3 0315",
+    "insert M3 0316",
+    "insert M3 0317",
+    "insert M3 0318",
+    "insert M3 0319",
+    "insert M3 0320",
+    "insert M3 0321",
+    "insert M3 0322",
+    "insert M3 0323",
+    "insert M3 0324",
+    "insert M3 0325",
+    "insert M3 0326",
+    "insert M3 0327",
+    "insert M3 0328",
+    "insert M3 0329",
+    "insert M3 0330",
+    "insert M3 0331",
+    "insert M3 0332",
+    "insert M3 0333",
+    "insert M3 0334",
+    "insert M3 0335",
+    "insert M3 0336",
+    "insert M3 0337",
+    "insert M3 0338",
+    "insert M3 0339",
+    "insert M3 0340",
+    "insert M3 0341",
+    "insert M3 0342",
+    "insert M3 0343",
+    "insert M3 0355",
+    "insert M3 0359",
+    "insert M3 0375"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M3: ribbon guide -1 — ribbon post -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    4.0,
+    4.0,
+    5.0
    ]
   },
   {
@@ -1162,6 +1753,45 @@
     32.0,
     114.0,
     114.0
+   ]
+  },
+  {
+   "file": "nutM2__nut_M2_0054_x3.stl",
+   "bom": "nutM2",
+   "qty": 3,
+   "names": [
+    "nut M2 0054",
+    "nut M2 0055",
+    "nut M2 0056"
+   ],
+   "mat": "сталь",
+   "note": "гайка M2: selector comb keeper r2 — selector comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    4.0,
+    4.6,
+    1.6
+   ]
+  },
+  {
+   "file": "nutM3__nut_M3_0344_x8.stl",
+   "bom": "nutM3",
+   "qty": 8,
+   "names": [
+    "nut M3 0344",
+    "nut M3 0345",
+    "nut M3 0347",
+    "nut M3 0350",
+    "nut M3 0352",
+    "nut M3 0353",
+    "nut M3 0354",
+    "nut M3 0356"
+   ],
+   "mat": "сталь",
+   "note": "гайка M3: U-frame base — lift guide plate (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    6.4,
+    2.4
    ]
   },
   {
@@ -2688,6 +3318,161 @@
    ]
   },
   {
+   "file": "screwM2x10__screw_M2_0373.stl",
+   "bom": "screwM2x10",
+   "qty": 1,
+   "names": [
+    "screw M2 0373"
+   ],
+   "mat": "сталь",
+   "note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    12.0,
+    3.8
+   ]
+  },
+  {
+   "file": "screwM2x10csk__screw_M2_0374.stl",
+   "bom": "screwM2x10csk",
+   "qty": 1,
+   "names": [
+    "screw M2 0374"
+   ],
+   "mat": "сталь",
+   "note": "винт M2×10 потайной: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    10.0,
+    3.8
+   ]
+  },
+  {
+   "file": "screwM2x5__screw_M2_0057_x2.stl",
+   "bom": "screwM2x5",
+   "qty": 2,
+   "names": [
+    "screw M2 0057",
+    "screw M2 0058"
+   ],
+   "mat": "сталь",
+   "note": "винт M2×5 с цилиндрической головкой: selector comb splice — selector comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    3.8,
+    7.0
+   ]
+  },
+  {
+   "file": "screwM2x6__screw_M2_0053_x8.stl",
+   "bom": "screwM2x6",
+   "qty": 8,
+   "names": [
+    "screw M2 0053",
+    "screw M2 0203",
+    "screw M2 0204",
+    "screw M2 0205",
+    "screw M2 0206",
+    "screw M2 0207",
+    "screw M2 0371",
+    "screw M2 0372"
+   ],
+   "mat": "сталь",
+   "note": "винт M2×6 с цилиндрической головкой: selector comb — selector comb keeper r1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    3.8,
+    8.0
+   ]
+  },
+  {
+   "file": "screwM2x8__screw_M2_0054_x3.stl",
+   "bom": "screwM2x8",
+   "qty": 3,
+   "names": [
+    "screw M2 0054",
+    "screw M2 0055",
+    "screw M2 0056"
+   ],
+   "mat": "сталь",
+   "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r2 — selector comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    3.8,
+    10.0
+   ]
+  },
+  {
+   "file": "screwM3x10__screw_M3_0068_x3.stl",
+   "bom": "screwM3x10",
+   "qty": 3,
+   "names": [
+    "screw M3 0068",
+    "screw M3 0069",
+    "screw M3 0355"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×10 с цилиндрической головкой: comb bridge — comb post -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    13.0
+   ]
+  },
+  {
+   "file": "screwM3x10__screw_M3_0179_x24.stl",
+   "bom": "screwM3x10",
+   "qty": 24,
+   "names": [
+    "screw M3 0179",
+    "screw M3 0180",
+    "screw M3 0181",
+    "screw M3 0182",
+    "screw M3 0183",
+    "screw M3 0184",
+    "screw M3 0185",
+    "screw M3 0186",
+    "screw M3 0187",
+    "screw M3 0188",
+    "screw M3 0189",
+    "screw M3 0190",
+    "screw M3 0191",
+    "screw M3 0192",
+    "screw M3 0193",
+    "screw M3 0194",
+    "screw M3 0195",
+    "screw M3 0196",
+    "screw M3 0197",
+    "screw M3 0198",
+    "screw M3 0199",
+    "screw M3 0200",
+    "screw M3 0201",
+    "screw M3 0202"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.0,
+    3.0,
+    5.4
+   ]
+  },
+  {
+   "file": "screwM3x10__screw_M3_0344.stl",
+   "bom": "screwM3x10",
+   "qty": 1,
+   "names": [
+    "screw M3 0344"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×10 с цилиндрической головкой: U-frame base — lift guide plate (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    13.0
+   ]
+  },
+  {
    "file": "screwM3x11_knurl__font_ring_screws.stl",
    "bom": "screwM3x11_knurl",
    "qty": 1,
@@ -2700,6 +3485,792 @@
     97.3,
     13.3,
     14.0
+   ]
+  },
+  {
+   "file": "screwM3x12__screw_M3_0060.stl",
+   "bom": "screwM3x12",
+   "qty": 1,
+   "names": [
+    "screw M3 0060"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×12 с цилиндрической головкой: U-frame arm and hammer post — U-frame base (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    15.0,
+    5.5
+   ]
+  },
+  {
+   "file": "screwM3x12__screw_M3_0345_x3.stl",
+   "bom": "screwM3x12",
+   "qty": 3,
+   "names": [
+    "screw M3 0345",
+    "screw M3 0353",
+    "screw M3 0356"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×12 с цилиндрической головкой: U-frame base — lift guide plate (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    15.0
+   ]
+  },
+  {
+   "file": "screwM3x12csk__screw_M3_0354.stl",
+   "bom": "screwM3x12csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0354"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×12 потайной: U-frame base — lift output guide (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    12.0
+   ]
+  },
+  {
+   "file": "screwM3x14__screw_M3_0044_x3.stl",
+   "bom": "screwM3x14",
+   "qty": 3,
+   "names": [
+    "screw M3 0044",
+    "screw M3 0347",
+    "screw M3 0350"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×14 с цилиндрической головкой: W follower bracket — W wire bracket (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    17.0,
+    5.5
+   ]
+  },
+  {
+   "file": "screwM3x14csk__screw_M3_0352.stl",
+   "bom": "screwM3x14csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0352"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×14 потайной: O post — U-frame base (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    14.0
+   ]
+  },
+  {
+   "file": "screwM3x6__screw_M3_0036_x6.stl",
+   "bom": "screwM3x6",
+   "qty": 6,
+   "names": [
+    "screw M3 0036",
+    "screw M3 0166",
+    "screw M3 0167",
+    "screw M3 0168",
+    "screw M3 0170",
+    "screw M3 0171"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×6 с цилиндрической головкой: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    9.0
+   ]
+  },
+  {
+   "file": "screwM3x6__screw_M3_0164_x3.stl",
+   "bom": "screwM3x6",
+   "qty": 3,
+   "names": [
+    "screw M3 0164",
+    "screw M3 0169",
+    "screw M3 0360"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×6 с цилиндрической головкой: case standoff front 0 — case front wall 2 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    9.0,
+    5.5
+   ]
+  },
+  {
+   "file": "screwM3x6csk__screw_M3_0033_x8.stl",
+   "bom": "screwM3x6csk",
+   "qty": 8,
+   "names": [
+    "screw M3 0033",
+    "screw M3 0034",
+    "screw M3 0144",
+    "screw M3 0165",
+    "screw M3 0172",
+    "screw M3 0173",
+    "screw M3 0174",
+    "screw M3 0175"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×6 потайной: ribbon guide -1 — ribbon post -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    6.0
+   ]
+  },
+  {
+   "file": "screwM3x6csk__screw_M3_0061.stl",
+   "bom": "screwM3x6csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0061"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×6 потайной: line space shield — carriage end plate -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    6.0,
+    5.5,
+    5.5
+   ]
+  },
+  {
+   "file": "screwM3x8__screw_M3_0038_x135.stl",
+   "bom": "screwM3x8",
+   "qty": 135,
+   "names": [
+    "screw M3 0038",
+    "screw M3 0045",
+    "screw M3 0049",
+    "screw M3 0050",
+    "screw M3 0067",
+    "screw M3 0070",
+    "screw M3 0071",
+    "screw M3 0085",
+    "screw M3 0086",
+    "screw M3 0088",
+    "screw M3 0089",
+    "screw M3 0090",
+    "screw M3 0091",
+    "screw M3 0092",
+    "screw M3 0161",
+    "screw M3 0162",
+    "screw M3 0163",
+    "screw M3 0176",
+    "screw M3 0177",
+    "screw M3 0208",
+    "screw M3 0209",
+    "screw M3 0214",
+    "screw M3 0215",
+    "screw M3 0216",
+    "screw M3 0217",
+    "screw M3 0218",
+    "screw M3 0219",
+    "screw M3 0220",
+    "screw M3 0221",
+    "screw M3 0222",
+    "screw M3 0223",
+    "screw M3 0224",
+    "screw M3 0225",
+    "screw M3 0226",
+    "screw M3 0227",
+    "screw M3 0230",
+    "screw M3 0231",
+    "screw M3 0234",
+    "screw M3 0235",
+    "screw M3 0236",
+    "screw M3 0237",
+    "screw M3 0238",
+    "screw M3 0239",
+    "screw M3 0240",
+    "screw M3 0242",
+    "screw M3 0243",
+    "screw M3 0244",
+    "screw M3 0245",
+    "screw M3 0246",
+    "screw M3 0247",
+    "screw M3 0248",
+    "screw M3 0249",
+    "screw M3 0250",
+    "screw M3 0251",
+    "screw M3 0252",
+    "screw M3 0253",
+    "screw M3 0254",
+    "screw M3 0255",
+    "screw M3 0256",
+    "screw M3 0258",
+    "screw M3 0259",
+    "screw M3 0260",
+    "screw M3 0261",
+    "screw M3 0262",
+    "screw M3 0263",
+    "screw M3 0266",
+    "screw M3 0267",
+    "screw M3 0268",
+    "screw M3 0269",
+    "screw M3 0270",
+    "screw M3 0271",
+    "screw M3 0272",
+    "screw M3 0273",
+    "screw M3 0274",
+    "screw M3 0275",
+    "screw M3 0276",
+    "screw M3 0277",
+    "screw M3 0278",
+    "screw M3 0279",
+    "screw M3 0280",
+    "screw M3 0281",
+    "screw M3 0282",
+    "screw M3 0283",
+    "screw M3 0284",
+    "screw M3 0285",
+    "screw M3 0286",
+    "screw M3 0287",
+    "screw M3 0288",
+    "screw M3 0289",
+    "screw M3 0290",
+    "screw M3 0291",
+    "screw M3 0292",
+    "screw M3 0293",
+    "screw M3 0294",
+    "screw M3 0295",
+    "screw M3 0297",
+    "screw M3 0299",
+    "screw M3 0301",
+    "screw M3 0303",
+    "screw M3 0306",
+    "screw M3 0307",
+    "screw M3 0308",
+    "screw M3 0309",
+    "screw M3 0310",
+    "screw M3 0311",
+    "screw M3 0312",
+    "screw M3 0313",
+    "screw M3 0314",
+    "screw M3 0315",
+    "screw M3 0316",
+    "screw M3 0317",
+    "screw M3 0318",
+    "screw M3 0319",
+    "screw M3 0322",
+    "screw M3 0323",
+    "screw M3 0324",
+    "screw M3 0325",
+    "screw M3 0326",
+    "screw M3 0327",
+    "screw M3 0328",
+    "screw M3 0329",
+    "screw M3 0330",
+    "screw M3 0331",
+    "screw M3 0332",
+    "screw M3 0333",
+    "screw M3 0334",
+    "screw M3 0335",
+    "screw M3 0336",
+    "screw M3 0337",
+    "screw M3 0338",
+    "screw M3 0339",
+    "screw M3 0340",
+    "screw M3 0341",
+    "screw M3 0342",
+    "screw M3 0343"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×8 с цилиндрической головкой: space comb — space comb tab -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    11.0
+   ]
+  },
+  {
+   "file": "screwM3x8__screw_M3_0048_x5.stl",
+   "bom": "screwM3x8",
+   "qty": 5,
+   "names": [
+    "screw M3 0048",
+    "screw M3 0062",
+    "screw M3 0087",
+    "screw M3 0228",
+    "screw M3 0229"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×8 с цилиндрической головкой: selector comb — selector post -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    11.0
+   ]
+  },
+  {
+   "file": "screwM3x8__screw_M3_0210_x9.stl",
+   "bom": "screwM3x8",
+   "qty": 9,
+   "names": [
+    "screw M3 0210",
+    "screw M3 0211",
+    "screw M3 0212",
+    "screw M3 0213",
+    "screw M3 0264",
+    "screw M3 0265",
+    "screw M3 0320",
+    "screw M3 0321",
+    "screw M3 0375"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×8 с цилиндрической головкой: case seam plate 002 — case front wall 1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    11.0,
+    5.5
+   ]
+  },
+  {
+   "file": "screwM3x8csk__screw_M3_0037_x3.stl",
+   "bom": "screwM3x8csk",
+   "qty": 3,
+   "names": [
+    "screw M3 0037",
+    "screw M3 0105",
+    "screw M3 0117"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×8 потайной: space comb — key comb tab 0 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    8.0
+   ]
+  },
+  {
+   "file": "screwM3x8csk__screw_M3_0039_x58.stl",
+   "bom": "screwM3x8csk",
+   "qty": 58,
+   "names": [
+    "screw M3 0039",
+    "screw M3 0093",
+    "screw M3 0094",
+    "screw M3 0095",
+    "screw M3 0096",
+    "screw M3 0097",
+    "screw M3 0098",
+    "screw M3 0099",
+    "screw M3 0100",
+    "screw M3 0101",
+    "screw M3 0102",
+    "screw M3 0103",
+    "screw M3 0104",
+    "screw M3 0106",
+    "screw M3 0107",
+    "screw M3 0108",
+    "screw M3 0109",
+    "screw M3 0110",
+    "screw M3 0111",
+    "screw M3 0112",
+    "screw M3 0113",
+    "screw M3 0114",
+    "screw M3 0116",
+    "screw M3 0118",
+    "screw M3 0119",
+    "screw M3 0120",
+    "screw M3 0121",
+    "screw M3 0122",
+    "screw M3 0123",
+    "screw M3 0124",
+    "screw M3 0125",
+    "screw M3 0126",
+    "screw M3 0127",
+    "screw M3 0128",
+    "screw M3 0129",
+    "screw M3 0130",
+    "screw M3 0131",
+    "screw M3 0132",
+    "screw M3 0133",
+    "screw M3 0134",
+    "screw M3 0135",
+    "screw M3 0136",
+    "screw M3 0137",
+    "screw M3 0140",
+    "screw M3 0141",
+    "screw M3 0142",
+    "screw M3 0143",
+    "screw M3 0178",
+    "screw M3 0232",
+    "screw M3 0233",
+    "screw M3 0241",
+    "screw M3 0257",
+    "screw M3 0296",
+    "screw M3 0298",
+    "screw M3 0300",
+    "screw M3 0302",
+    "screw M3 0304",
+    "screw M3 0305"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×8 потайной: space comb — space comb tab +1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    8.0
+   ]
+  },
+  {
+   "file": "screwM3x8csk__screw_M3_0115.stl",
+   "bom": "screwM3x8csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0115"
+   ],
+   "mat": "сталь",
+   "note": "винт M3×8 потайной: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    8.0
+   ]
+  },
+  {
+   "file": "screwM5x10__screw_M5_0020_x7.stl",
+   "bom": "screwM5x10",
+   "qty": 7,
+   "names": [
+    "screw M5 0020",
+    "screw M5 0026",
+    "screw M5 0027",
+    "screw M5 0028",
+    "screw M5 0029",
+    "screw M5 0030",
+    "screw M5 0031"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×10 с цилиндрической головкой: pm-u bracket — frame back (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    15.0,
+    8.5
+   ]
+  },
+  {
+   "file": "screwM5x14__screw_M5_0032.stl",
+   "bom": "screwM5x14",
+   "qty": 1,
+   "names": [
+    "screw M5 0032"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×14 с цилиндрической головкой: lay shaft bearing — frame cross pivot (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    19.0,
+    8.5
+   ]
+  },
+  {
+   "file": "screwM5x14csk__screw_M5_0016.stl",
+   "bom": "screwM5x14csk",
+   "qty": 1,
+   "names": [
+    "screw M5 0016"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×14 потайной: carriage release bracket — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    8.5,
+    14.0
+   ]
+  },
+  {
+   "file": "screwM5x8__screw_M5_0001_1_x15.stl",
+   "bom": "screwM5x8",
+   "qty": 15,
+   "names": [
+    "screw M5 0001/1",
+    "screw M5 0002/1",
+    "screw M5 0003/1",
+    "screw M5 0004/1",
+    "screw M5 0005/1",
+    "screw M5 0006/1",
+    "screw M5 0007/2",
+    "screw M5 0008/1",
+    "screw M5 0009/1",
+    "screw M5 0010/1",
+    "screw M5 0011/2",
+    "screw M5 0012/2",
+    "screw M5 0013/2",
+    "screw M5 0014/2",
+    "screw M5 0015/2"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    13.0,
+    8.5,
+    8.5
+   ]
+  },
+  {
+   "file": "screwM5x8__screw_M5_0001_2_x31.stl",
+   "bom": "screwM5x8",
+   "qty": 31,
+   "names": [
+    "screw M5 0001/2",
+    "screw M5 0002/2",
+    "screw M5 0003/2",
+    "screw M5 0004/2",
+    "screw M5 0005/2",
+    "screw M5 0006/2",
+    "screw M5 0007/1",
+    "screw M5 0008/2",
+    "screw M5 0009/2",
+    "screw M5 0010/2",
+    "screw M5 0011/1",
+    "screw M5 0012/1",
+    "screw M5 0013/1",
+    "screw M5 0014/1",
+    "screw M5 0015/1",
+    "screw M5 0021",
+    "screw M5 0022",
+    "screw M5 0023",
+    "screw M5 0024",
+    "screw M5 0025",
+    "screw M5 0072",
+    "screw M5 0074",
+    "screw M5 0075",
+    "screw M5 0076",
+    "screw M5 0077",
+    "screw M5 0078",
+    "screw M5 0079",
+    "screw M5 0080",
+    "screw M5 0081",
+    "screw M5 0082",
+    "screw M5 0083"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    13.0,
+    8.5
+   ]
+  },
+  {
+   "file": "screwM5x8__screw_M5_0073_x2.stl",
+   "bom": "screwM5x8",
+   "qty": 2,
+   "names": [
+    "screw M5 0073",
+    "screw M5 0084"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×8 с цилиндрической головкой: case standoff front 0 — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    8.5,
+    13.0
+   ]
+  },
+  {
+   "file": "screwM5x8csk__screw_M5_0017_x15.stl",
+   "bom": "screwM5x8csk",
+   "qty": 15,
+   "names": [
+    "screw M5 0017",
+    "screw M5 0018",
+    "screw M5 0019",
+    "screw M5 0145",
+    "screw M5 0146",
+    "screw M5 0147",
+    "screw M5 0148",
+    "screw M5 0149",
+    "screw M5 0150",
+    "screw M5 0151",
+    "screw M5 0152",
+    "screw M5 0153",
+    "screw M5 0154",
+    "screw M5 0155",
+    "screw M5 0156"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×8 потайной: base plate — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    8.5,
+    8.0
+   ]
+  },
+  {
+   "file": "screwPTM2x6__screw_M2_0051_x12.stl",
+   "bom": "screwPTM2x6",
+   "qty": 12,
+   "names": [
+    "screw M2 0051",
+    "screw M2 0052",
+    "screw M2 0361",
+    "screw M2 0362",
+    "screw M2 0363",
+    "screw M2 0364",
+    "screw M2 0365",
+    "screw M2 0366",
+    "screw M2 0367",
+    "screw M2 0368",
+    "screw M2 0369",
+    "screw M2 0370"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper l1 — selector comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    3.8,
+    8.0
+   ]
+  },
+  {
+   "file": "screwPTM3x10__screw_M3_0035_x5.stl",
+   "bom": "screwPTM3x10",
+   "qty": 5,
+   "names": [
+    "screw M3 0035",
+    "screw M3 0046",
+    "screw M3 0047",
+    "screw M3 0357",
+    "screw M3 0358"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): key comb tab -1 — key comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    13.0
+   ]
+  },
+  {
+   "file": "screwPTM3x10__screw_M3_0348.stl",
+   "bom": "screwPTM3x10",
+   "qty": 1,
+   "names": [
+    "screw M3 0348"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): line space guide — carriage end plate -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    13.0
+   ]
+  },
+  {
+   "file": "screwPTM3x12__screw_M3_0346_x2.stl",
+   "bom": "screwPTM3x12",
+   "qty": 2,
+   "names": [
+    "screw M3 0346",
+    "screw M3 0351"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×12 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): U-frame base — reading post (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    15.0
+   ]
+  },
+  {
+   "file": "screwPTM3x12csk__screw_M3_0349.stl",
+   "bom": "screwPTM3x12csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0349"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×12 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): carriage end plate -1 — paper rest arm -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    12.0,
+    5.5,
+    5.5
+   ]
+  },
+  {
+   "file": "screwPTM3x20__screw_M3_0158.stl",
+   "bom": "screwPTM3x20",
+   "qty": 1,
+   "names": [
+    "screw M3 0158"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×20 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): ribbon spool +1 — ribbon post +1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    23.0
+   ]
+  },
+  {
+   "file": "screwPTM3x20csk__screw_M3_0157.stl",
+   "bom": "screwPTM3x20csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0157"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×20 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): ribbon spool -1 — ribbon post -1 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    5.5,
+    20.0
+   ]
+  },
+  {
+   "file": "screwPTM3x8__screw_M3_0043_x2.stl",
+   "bom": "screwPTM3x8",
+   "qty": 2,
+   "names": [
+    "screw M3 0043",
+    "screw M3 0160"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): sector bracket — motor cheek 175 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    11.0,
+    5.5,
+    5.5
+   ]
+  },
+  {
+   "file": "screwPTM3x8csk__screw_M3_0059.stl",
+   "bom": "screwPTM3x8csk",
+   "qty": 1,
+   "names": [
+    "screw M3 0059"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M3×8 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): pusher guide hanger -1 — selector comb (ред. 0.16b, fasteners.py)",
+   "dims": [
+    5.5,
+    8.0,
+    5.5
+   ]
+  },
+  {
+   "file": "screwST2.2x8csk__screw_2.2_0138_x2.stl",
+   "bom": "screwST2.2x8csk",
+   "qty": 2,
+   "names": [
+    "screw 2.2 0138",
+    "screw 2.2 0139"
+   ],
+   "mat": "сталь",
+   "note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
+   "dims": [
+    4.2,
+    4.2,
+    8.0
    ]
   },
   {
@@ -2718,12 +4289,26 @@
    ]
   },
   {
-   "file": "spool__ribbon_spool_-1_x2.stl",
+   "file": "spool__ribbon_spool_+1.stl",
    "bom": "spool",
-   "qty": 2,
+   "qty": 1,
    "names": [
-    "ribbon spool -1",
     "ribbon spool +1"
+   ],
+   "mat": "пластик",
+   "note": "катушка ленты 13 мм",
+   "dims": [
+    32.0,
+    32.0,
+    14.0
+   ]
+  },
+  {
+   "file": "spool__ribbon_spool_-1.stl",
+   "bom": "spool",
+   "qty": 1,
+   "names": [
+    "ribbon spool -1"
    ],
    "mat": "пластик",
    "note": "катушка ленты 13 мм",
@@ -3119,6 +4704,130 @@
     8.2,
     72.1,
     2.5
+   ]
+  },
+  {
+   "file": "tnutM3_2020__T-nut_M3_0179_x24.stl",
+   "bom": "tnutM3_2020",
+   "qty": 24,
+   "names": [
+    "T-nut M3 0179",
+    "T-nut M3 0180",
+    "T-nut M3 0181",
+    "T-nut M3 0182",
+    "T-nut M3 0183",
+    "T-nut M3 0184",
+    "T-nut M3 0185",
+    "T-nut M3 0186",
+    "T-nut M3 0187",
+    "T-nut M3 0188",
+    "T-nut M3 0189",
+    "T-nut M3 0190",
+    "T-nut M3 0191",
+    "T-nut M3 0192",
+    "T-nut M3 0193",
+    "T-nut M3 0194",
+    "T-nut M3 0195",
+    "T-nut M3 0196",
+    "T-nut M3 0197",
+    "T-nut M3 0198",
+    "T-nut M3 0199",
+    "T-nut M3 0200",
+    "T-nut M3 0201",
+    "T-nut M3 0202"
+   ],
+   "mat": "сталь",
+   "note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+   "dims": [
+    10.0,
+    9.6,
+    2.3
+   ]
+  },
+  {
+   "file": "tnutM5_2020__T-nut_M5_0001_1_x72.stl",
+   "bom": "tnutM5_2020",
+   "qty": 72,
+   "names": [
+    "T-nut M5 0001/1",
+    "T-nut M5 0001/2",
+    "T-nut M5 0002/1",
+    "T-nut M5 0002/2",
+    "T-nut M5 0003/1",
+    "T-nut M5 0003/2",
+    "T-nut M5 0004/1",
+    "T-nut M5 0004/2",
+    "T-nut M5 0005/1",
+    "T-nut M5 0005/2",
+    "T-nut M5 0006/1",
+    "T-nut M5 0006/2",
+    "T-nut M5 0007/1",
+    "T-nut M5 0007/2",
+    "T-nut M5 0008/1",
+    "T-nut M5 0008/2",
+    "T-nut M5 0009/1",
+    "T-nut M5 0009/2",
+    "T-nut M5 0010/1",
+    "T-nut M5 0010/2",
+    "T-nut M5 0011/1",
+    "T-nut M5 0011/2",
+    "T-nut M5 0012/1",
+    "T-nut M5 0012/2",
+    "T-nut M5 0013/1",
+    "T-nut M5 0013/2",
+    "T-nut M5 0014/1",
+    "T-nut M5 0014/2",
+    "T-nut M5 0015/1",
+    "T-nut M5 0015/2",
+    "T-nut M5 0016",
+    "T-nut M5 0017",
+    "T-nut M5 0018",
+    "T-nut M5 0019",
+    "T-nut M5 0020",
+    "T-nut M5 0021",
+    "T-nut M5 0022",
+    "T-nut M5 0023",
+    "T-nut M5 0024",
+    "T-nut M5 0025",
+    "T-nut M5 0026",
+    "T-nut M5 0027",
+    "T-nut M5 0028",
+    "T-nut M5 0029",
+    "T-nut M5 0030",
+    "T-nut M5 0031",
+    "T-nut M5 0032",
+    "T-nut M5 0072",
+    "T-nut M5 0073",
+    "T-nut M5 0074",
+    "T-nut M5 0075",
+    "T-nut M5 0076",
+    "T-nut M5 0077",
+    "T-nut M5 0078",
+    "T-nut M5 0079",
+    "T-nut M5 0080",
+    "T-nut M5 0081",
+    "T-nut M5 0082",
+    "T-nut M5 0083",
+    "T-nut M5 0084",
+    "T-nut M5 0145",
+    "T-nut M5 0146",
+    "T-nut M5 0147",
+    "T-nut M5 0148",
+    "T-nut M5 0149",
+    "T-nut M5 0150",
+    "T-nut M5 0151",
+    "T-nut M5 0152",
+    "T-nut M5 0153",
+    "T-nut M5 0154",
+    "T-nut M5 0155",
+    "T-nut M5 0156"
+   ],
+   "mat": "сталь",
+   "note": "Т-гайка M5 для паза 6 профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
+   "dims": [
+    2.3,
+    10.0,
+    9.6
    ]
   },
   {

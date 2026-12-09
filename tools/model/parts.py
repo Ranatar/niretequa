@@ -896,10 +896,60 @@ def escape_link(st):
 
 
 # -------------------------------------------------------------------------------------------- frame
+SLOT_OPEN, SLOT_LIP, SLOT_DEPTH, CORE_BORE = 6.2, 1.8, 6.1, 2.1
+SLOT_W_LIP, SLOT_W_BOT = 10.0, 5.5          # the cavity: 10 wide under the lip, 5.5 at its bottom (the corner webs between)
+
+
+def slot_section(m):
+    """the profile's axis and centre: (ax, c, lo, hi)"""
+    b = m.bounding_box()
+    lo, hi = np.array(b[:3]), np.array(b[3:])
+    return int(np.argmax(hi - lo)), (lo + hi) / 2, lo, hi
+
+
+def slot_cavity(ax, k, sgn, c, a0, a1, w_lip=SLOT_W_LIP, w_bot=SLOT_W_BOT, d0=SLOT_LIP, d1=SLOT_DEPTH):
+    """the trapezoid under the lip of the slot in face k (sgn) of a profile along ax, from a0 to a1 along ax"""
+    j = 3 - ax - k
+    face = c[k] + sgn * 10.0
+    slabs = []
+    for w, d in ((w_lip, d0), (w_bot, d1)):
+        bl, bh = [0.0] * 3, [0.0] * 3
+        bl[ax], bh[ax] = a0, a1
+        bl[j], bh[j] = c[j] - w / 2, c[j] + w / 2
+        z = face - sgn * d
+        bl[k], bh[k] = min(z, z + sgn * 0.01), max(z, z + sgn * 0.01)
+        slabs.append(box(bl[0], bh[0], bl[1], bh[1], bl[2], bh[2]))
+    return geo.Manifold.batch_hull(slabs)
+
+
+def slotted(m):
+    """rev. 0.16b: a 2020 profile with its four T-slots (opening 6.2 through a lip of 1.8, a cavity 10 -> 5.5 wide to a
+    depth of 6.1, webs at the corners) and the core's bore 4.2, along its longest side (was a plain bar: the T-nuts of
+    the fasteners had nowhere to sit)"""
+    ax, c, lo, hi = slot_section(m)
+    out = m
+    for k in range(3):
+        if k == ax:
+            continue
+        j = 3 - ax - k
+        for sgn in (-1, 1):
+            face = c[k] + sgn * 10.0
+            bl, bh = [0.0] * 3, [0.0] * 3
+            bl[ax], bh[ax] = lo[ax] - 1, hi[ax] + 1
+            bl[j], bh[j] = c[j] - SLOT_OPEN / 2, c[j] + SLOT_OPEN / 2
+            bl[k], bh[k] = sorted((face + sgn * 0.5, face - sgn * (SLOT_LIP + 0.05)))
+            out = out - box(bl[0], bh[0], bl[1], bh[1], bl[2], bh[2])
+            out = out - slot_cavity(ax, k, sgn, c, lo[ax] - 1, hi[ax] + 1)
+    p0, p1 = c.copy(), c.copy()
+    p0[ax], p1[ax] = lo[ax] - 1, hi[ax] + 1
+    return out - cyl(tuple(p0), tuple(p1), CORE_BORE, 16)
+
+
 def frame(st):
     parts = []
     X, Y0, Y1, E = P.FRAME_X, P.FRAME_Y0, P.FRAME_Y1, P.EXT
     def ext(name, m, L):
+        m = slotted(m)
         parts.append(Part(name, 'frame', 'cut', m, COL['frame'], f'2020x{int(round(L))}', 'алюминий',
                           f'профиль 2020, {int(round(L))} мм'))
     ext('frame front', box(-X, X, Y0, Y0 + E, 0, E), 2 * X)
@@ -3234,7 +3284,8 @@ def build(st):
     if st.case:
         import case as CASE
         out += CASE.parts()
-    return press_all(drive_motion(out, st), st)
+    import fasteners as FAST
+    return FAST.apply(press_all(drive_motion(out, st), st), st)     # rev. 0.16b: every screw, nut and insert (data/fasteners.json)
 
 
 def height(st):

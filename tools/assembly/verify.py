@@ -34,6 +34,8 @@ def check_part(st, present):
         res['bend'] += 1; return
     if how == 'captive':
         res['captive'] += 1; return
+    if how == 'bench':                    # rev. 0.16b: a heat-set insert, put into its part before (not swept)
+        res['bend'] += 1; return
     pr = np.zeros(N, bool); pr[list(present)] = True
     if 'turn' in st:
         t = st['turn']
@@ -43,6 +45,8 @@ def check_part(st, present):
         h = SW.sweep(i, st['d'], pr, pose=pose)
     else:
         h = SW.sweep(i, st['d'], pr)
+    if h and st.get('reach'):            # rev. 0.16b: a fastener needs its way only as far as the driver goes
+        h = [x for x in h if x[0] <= st['reach'] and not (x[0] < 0.5 and names[x[1]] in st.get('own', ()))]
     if h:
         res['bad'].append(f"{names[i]}: путь {np.round(st['d'], 3).tolist()} упирается в {names[h[0][1]]} через {h[0][0]:.1f} мм")
     else:

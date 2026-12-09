@@ -68,7 +68,25 @@ def _rebored(p):
         if hasattr(p.printable, 'rebuild'):
             q.printable = (lambda f, m: (lambda: f(m)))(p.printable.rebuild, _stl_m[p.name])
         else:
-            _no_rebuild.append(p.name)
+            # rev. 0.16b: the laying out found from the part as built (a rigid motion of the same vertices) and put on
+            # the part with its holes and bosses
+            import fasteners as _F
+            base = getattr(p, '_pre', None) or p.mesh
+            P0 = p.printable()
+            A, B = _F._verts(base), _F._verts(P0)
+            Rt = None
+            if len(A) == len(B):
+                ca, cb = A.mean(0), B.mean(0)
+                U_, _s, Vt = np.linalg.svd((A - ca).T @ (B - cb))
+                dd = np.sign(np.linalg.det(Vt.T @ U_.T))
+                R = Vt.T @ np.diag([1.0, 1.0, dd]) @ U_.T
+                t = cb - R @ ca
+                if np.abs(A @ R.T + t - B).max() < 0.02:
+                    Rt = (R, t)
+            if Rt is not None:
+                q.printable = (lambda m, Rt: (lambda: _F._moved(m, Rt)))(_stl_m[p.name], Rt)
+            else:
+                _no_rebuild.append(p.name)
     return q
 stl_parts = [_rebored(p) for p in parts]
 view_parts = [dataclasses.replace(p, mesh=_view_m[p.name]) if p.name in _view_m else p for p in parts]
@@ -95,6 +113,10 @@ for p in stl_parts:
         Vn = np.round(V - V.min(0), 2)
         Vn = Vn[np.lexsort(Vn.T[::-1])]
         sig = (p.bom, hashlib.md5(Vn.tobytes()).hexdigest())
+        if (p.bom or '').startswith('case_seam_'):
+            # rev. 0.16b: the seam plates are one shape each kind wherever they sit (the triangulation of the posed
+            # plate differs; its size, volume and holes do not)
+            sig = (p.bom, round(m.volume(), 0), tuple(np.round(np.sort(V.max(0) - V.min(0)), 1)), len(m.decompose()))
         keep = p.printable is not None and p.bom not in ('comb', 'comb_space')
         u = uniq.setdefault(sig, dict(bom=p.bom, mesh=m, names=[], vol=m.volume(), keep=keep, piece=pi, npcs=len(pcs)))
         u['names'].append(p.name)
@@ -369,6 +391,19 @@ num = dict(parts=len(parts), unique_print=len(uniq), rest_interferences=len(rest
            device_colours=len(__import__('case').decal_meshes()), inscription=__import__('case').info(),
            print_mass_g=round(sum(b['vol'] for b in bom.values() if b['kind'] == 'print') * DENS, 0),
            not_fit=[r['file'] for r in fit_rows if not r['fits']])
+# rev. 0.16b: the fasteners built (fasteners.py)
+import fasteners as _FS
+_F = _FS.load()
+_fp = [p for p in parts if p.name.startswith(_FS.PREFIX) and not p.name.startswith('case seam plate')]
+num['fast'] = dict(entries=len(_F.get('fasteners', [])), parts=len(_fp),
+                   screws=sum(1 for p in _fp if p.name.startswith('screw')), inserts=sum(1 for p in _fp if p.name.startswith('insert')),
+                   tnuts=sum(1 for p in _fp if p.name.startswith('T-nut')), nuts=sum(1 for p in _fp if p.name.startswith('nut')),
+                   brackets=sum(1 for p in _fp if p.name.startswith('bracket')), grubs=sum(1 for p in _fp if p.name.startswith('grub')),
+                   plates=len(_F.get('plates', [])), ears=sum(len(e.get('ears', [])) for e in _F.get('fasteners', [])),
+                   pressed=len(_F.get('pressed', [])), redundant=len(_F.get('redundant', [])), fails=len(_F.get('fails', [])))
+with open(paths.tex('tab_fast_fails.tex'), 'w') as f_:
+    for r in _F.get('fails', []):
+        f_.write(f"\\texttt{{\\footnotesize {TT(r['a'])}}} & \\texttt{{\\footnotesize {TT(r['b'])}}} & {TT(r.get('fastener') or '—')} \\\\\n")
 json.dump(dict(numbers=num, bom=list(bom.values()), rest=rest_int, scen=scen), open(os.path.join(out, 'model.json'), 'w'),
           ensure_ascii=False, indent=1)
 print(json.dumps(num, ensure_ascii=False, indent=1))

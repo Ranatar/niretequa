@@ -28,7 +28,7 @@
 0222 & \texttt{\footnotesize governor fan} & 1 & Двигатель и цикловой вал & — \\
 0223 & \texttt{\footnotesize cycle stop latch post} & 1 & Двигатель и цикловой вал & — \\
 0224 & \texttt{\footnotesize cycle stop latch} & 1 & Двигатель и цикловой вал & — \\
-0225 & \texttt{\footnotesize lay shaft bearing} & 1 & Двигатель и цикловой вал & сверху \\
+0225 & \texttt{\footnotesize lay shaft bearing} & 1 & Двигатель и цикловой вал & — \\
 0226 & \texttt{\footnotesize bevel lay 1:1} & 1 & Двигатель и цикловой вал & снизу \\
 0227 & \texttt{\footnotesize bevel pinion 12} & 1 & Двигатель и цикловой вал & — \\
 0228 & \texttt{\footnotesize motor cheek 175} & 1 & Двигатель и цикловой вал & — \\
@@ -61,20 +61,20 @@
 0320 & \texttt{\footnotesize lever k10} & 11 & Рычаги клавиш & сверху \\
 0321 & \texttt{\footnotesize lever shift} & 1 & Рычаги клавиш & сверху \\
 0322 & \texttt{\footnotesize lever shift} & 1 & Рычаги клавиш & сверху \\
-0401 & \texttt{\footnotesize comb post -1} & 2 & Клавиши и гребёнки & — \\
+0401 & \texttt{\footnotesize comb post +1} & 1 & Клавиши и гребёнки & — \\
 0402 & \texttt{\footnotesize stem k20} & 12 & Клавиши и гребёнки & — \\
 0403 & \texttt{\footnotesize stem k30} & 13 & Клавиши и гребёнки & — \\
 0404 & \texttt{\footnotesize stem space4} & 2 & Клавиши и гребёнки & — \\
 0405 & \texttt{\footnotesize space comb} & 1 & Клавиши и гребёнки & сверху \\
 0406 & \texttt{\footnotesize key comb tab 0} & 1 & Клавиши и гребёнки & — \\
-0407 & \texttt{\footnotesize space comb tab -1} & 2 & Клавиши и гребёнки & — \\
+0407 & \texttt{\footnotesize space comb tab +1} & 1 & Клавиши и гребёнки & — \\
 0408 & \texttt{\footnotesize stem k10} & 11 & Клавиши и гребёнки & — \\
 0409 & \texttt{\footnotesize stem k00} & 11 & Клавиши и гребёнки & — \\
 0410 & \texttt{\footnotesize cap space6} & 1 & Клавиши и гребёнки & сзади \\
 0411 & \texttt{\footnotesize cap space4} & 1 & Клавиши и гребёнки & сзади \\
-0412 & \texttt{\footnotesize key comb} & 1 & Клавиши и гребёнки & сверху \\
-0413 & \texttt{\footnotesize key comb} & 1 & Клавиши и гребёнки & сверху \\
-0414 & \texttt{\footnotesize key comb tab -1} & 2 & Клавиши и гребёнки & — \\
+0412 & \texttt{\footnotesize key comb} & 1 & Клавиши и гребёнки & снизу \\
+0413 & \texttt{\footnotesize key comb} & 1 & Клавиши и гребёнки & снизу \\
+0414 & \texttt{\footnotesize key comb tab +1} & 1 & Клавиши и гребёнки & — \\
 0415 & \texttt{\footnotesize cap shift} & 1 & Клавиши и гребёнки & сзади \\
 0416 & \texttt{\footnotesize cap k39} & 2 & Клавиши и гребёнки & сзади \\
 0417 & \texttt{\footnotesize cap k38} & 1 & Клавиши и гребёнки & сзади \\
@@ -121,6 +121,9 @@
 0458 & \texttt{\footnotesize cap k12} & 1 & Клавиши и гребёнки & сзади \\
 0459 & \texttt{\footnotesize cap k11} & 1 & Клавиши и гребёнки & сзади \\
 0460 & \texttt{\footnotesize cap k10} & 1 & Клавиши и гребёнки & сзади \\
+0461 & \texttt{\footnotesize comb post -1} & 1 & Клавиши и гребёнки & — \\
+0462 & \texttt{\footnotesize key comb tab -1} & 1 & Клавиши и гребёнки & — \\
+0463 & \texttt{\footnotesize space comb tab -1} & 1 & Клавиши и гребёнки & — \\
 0501 & \texttt{\footnotesize Y rod eye} & 1 & Сектора памяти и повторители & — \\
 0502 & \texttt{\footnotesize O bellcrank} & 1 & Сектора памяти и повторители & — \\
 0503 & \texttt{\footnotesize O rocker} & 1 & Сектора памяти и повторители & — \\
@@ -128,7 +131,7 @@
 0505 & \texttt{\footnotesize memory sleeve B} & 1 & Сектора памяти и повторители & — \\
 0506 & \texttt{\footnotesize memory sleeve R} & 1 & Сектора памяти и повторители & — \\
 0507 & \texttt{\footnotesize memory sleeve C} & 1 & Сектора памяти и повторители & снизу \\
-0508 & \texttt{\footnotesize memory pawl C} & 3 & Сектора памяти и повторители & — \\
+0508 & \texttt{\footnotesize H pawl} & 1 & Высота техты: сектор H, каретка сдвига, качалка листа & — \\
 0509 & \texttt{\footnotesize memory pawl lifter} & 1 & Сектора памяти и повторители & — \\
 0510 & \texttt{\footnotesize memory sector B} & 1 & Сектора памяти и повторители & сверху \\
 0511 & \texttt{\footnotesize memory trip hub R} & 1 & Сектора памяти и повторители & — \\
@@ -149,15 +152,17 @@
 0526 & \texttt{\footnotesize W latch rack} & 1 & Сектора памяти и повторители & — \\
 0527 & \texttt{\footnotesize stop bellcrank} & 1 & Сектора памяти и повторители & — \\
 0528 & \texttt{\footnotesize W follower bracket} & 1 & Сектора памяти и повторители & — \\
+0529 & \texttt{\footnotesize memory pawl B} & 1 & Сектора памяти и повторители & — \\
+0530 & \texttt{\footnotesize memory pawl C} & 1 & Сектора памяти и повторители & — \\
 0601 & \texttt{\footnotesize bail O plate -1} & 2 & Рамки (мерные планки) & — \\
 0602 & \texttt{\footnotesize bail R plate -1} & 2 & Рамки (мерные планки) & — \\
 0603 & \texttt{\footnotesize bail N plate -1} & 2 & Рамки (мерные планки) & — \\
 0604 & \texttt{\footnotesize bail W plate -1} & 2 & Рамки (мерные планки) & — \\
 0605 & \texttt{\footnotesize tier carriage +1} & 1 & Рамки (мерные планки) & — \\
 0606 & \texttt{\footnotesize tier carriage -1} & 1 & Рамки (мерные планки) & — \\
-0701 & \texttt{\footnotesize selector post +1} & 1 & Выбор: толкатели, планки, стержни & снизу \\
+0701 & \texttt{\footnotesize selector post +1} & 1 & Выбор: толкатели, планки, стержни & — \\
 0702 & \texttt{\footnotesize selector comb keeper l4} & 1 & Выбор: толкатели, планки, стержни & — \\
-0703 & \texttt{\footnotesize pusher guide} & 1 & Выбор: толкатели, планки, стержни & сверху \\
+0703 & \texttt{\footnotesize pusher guide} & 1 & Выбор: толкатели, планки, стержни & — \\
 0704 & \texttt{\footnotesize column pusher 0} & 1 & Выбор: толкатели, планки, стержни & сверху \\
 0705 & \texttt{\footnotesize column pusher 10} & 1 & Выбор: толкатели, планки, стержни & — \\
 0706 & \texttt{\footnotesize column pusher 9} & 1 & Выбор: толкатели, планки, стержни & — \\
@@ -179,9 +184,10 @@
 0722 & \texttt{\footnotesize selector comb keeper l2} & 1 & Выбор: толкатели, планки, стержни & — \\
 0723 & \texttt{\footnotesize selector comb keeper l1} & 1 & Выбор: толкатели, планки, стержни & — \\
 0724 & \texttt{\footnotesize selector bar l1} & 3 & Выбор: толкатели, планки, стержни & — \\
-0725 & \texttt{\footnotesize selector comb} & 1 & Выбор: толкатели, планки, стержни & сверху \\
-0726 & \texttt{\footnotesize selector comb} & 1 & Выбор: толкатели, планки, стержни & сверху \\
-0727 & \texttt{\footnotesize pusher guide hanger -1} & 2 & Выбор: толкатели, планки, стержни & — \\
+0725 & \texttt{\footnotesize selector comb} & 1 & Выбор: толкатели, планки, стержни & — \\
+0726 & \texttt{\footnotesize selector comb} & 1 & Выбор: толкатели, планки, стержни & — \\
+0727 & \texttt{\footnotesize pusher guide hanger +1} & 1 & Выбор: толкатели, планки, стержни & — \\
+0728 & \texttt{\footnotesize pusher guide hanger -1} & 1 & Выбор: толкатели, планки, стержни & — \\
 0801 & \texttt{\footnotesize read slide stops} & 1 &  & снизу \\
 0802 & \texttt{\footnotesize read slide B} & 1 &  & — \\
 0803 & \texttt{\footnotesize read slide C} & 1 &  & — \\
@@ -205,7 +211,7 @@
 0915 & \texttt{\footnotesize escapement dog} & 1 & Спуск, забой, «назад на литеру» & — \\
 0916 & \texttt{\footnotesize memory coupling wedge} & 1 & Спуск, забой, «назад на литеру» & — \\
 0917 & \texttt{\footnotesize margin abutment} & 1 & Спуск, забой, «назад на литеру» & — \\
-0918 & \texttt{\footnotesize zero stop M bridge} & 1 & Спуск, забой, «назад на литеру» & сверху \\
+0918 & \texttt{\footnotesize zero stop M bridge} & 1 & Спуск, забой, «назад на литеру» & — \\
 0919 & \texttt{\footnotesize dog release sheath stop} & 1 & Спуск, забой, «назад на литеру» & сверху \\
 1001 & \texttt{\footnotesize plate k25} & 5 & Кодовые пластины & — \\
 1002 & \texttt{\footnotesize plate k20} & 5 & Кодовые пластины & — \\
@@ -299,12 +305,12 @@
 1403 & \texttt{\footnotesize margin strip} & 1 & Каретка & — \\
 1404 & \texttt{\footnotesize shift rocker} & 1 & Каретка & — \\
 1405 & \texttt{\footnotesize shift detent wheel} & 1 & Каретка & — \\
-1406 & \texttt{\footnotesize paper guide cheek -1} & 2 & Каретка & сверху \\
+1406 & \texttt{\footnotesize paper guide cheek +1} & 1 & Каретка & сверху \\
 1407 & \texttt{\footnotesize shift cable bracket} & 1 & Каретка & — \\
 1408 & \texttt{\footnotesize paper deflector} & 1 & Каретка & — \\
 1409 & \texttt{\footnotesize paper deflector cheek +1} & 1 & Каретка & — \\
 1410 & \texttt{\footnotesize paper deflector cheek -1} & 1 & Каретка & — \\
-1411 & \texttt{\footnotesize paper rest arm -1} & 2 & Каретка & — \\
+1411 & \texttt{\footnotesize paper rest arm +1} & 1 & Каретка & — \\
 1412 & \texttt{\footnotesize carriage end plate -1} & 1 & Каретка & — \\
 1413 & \texttt{\footnotesize line space guide} & 1 & Каретка & снизу \\
 1414 & \texttt{\footnotesize return lever bracket} & 1 & Каретка & — \\
@@ -319,50 +325,62 @@
 1423 & \texttt{\footnotesize paper rest} & 1 & Каретка & сверху \\
 1424 & \texttt{\footnotesize carriage end plate +1} & 1 & Каретка & — \\
 1425 & \texttt{\footnotesize roller knob +1} & 1 & Каретка & снизу \\
+1426 & \texttt{\footnotesize paper guide cheek -1} & 1 & Каретка & сверху \\
+1427 & \texttt{\footnotesize paper rest arm -1} & 1 & Каретка & — \\
 1501 & \texttt{\footnotesize ribbon vibrator} & 1 & Лента & — \\
 1502 & \texttt{\footnotesize ribbon guide -1} & 2 & Лента & — \\
 1601 & \texttt{\footnotesize hammer collar} & 1 & Молоток & — \\
 1602 & \texttt{\footnotesize hammer} & 1 & Молоток & — \\
-1701 & \texttt{\footnotesize case standoff back -200} & 4 & Корпус & — \\
-1702 & \texttt{\footnotesize case standoff front -160} & 3 & Корпус & — \\
-1703 & \texttt{\footnotesize case standoff side -1 -330} & 6 & Корпус & снизу \\
-1704 & \texttt{\footnotesize case front wall 2} & 1 & Корпус & снизу \\
-1705 & \texttt{\footnotesize case front wall 3} & 1 & Корпус & снизу \\
-1706 & \texttt{\footnotesize case front wall 1} & 1 & Корпус & снизу \\
-1707 & \texttt{\footnotesize case right wall 1} & 1 & Корпус & снизу \\
-1708 & \texttt{\footnotesize case keyboard strip 2} & 1 & Корпус & снизу \\
-1709 & \texttt{\footnotesize case keyboard strip 1} & 1 & Корпус & снизу \\
-1710 & \texttt{\footnotesize case left wall 3} & 1 & Корпус & снизу \\
-1711 & \texttt{\footnotesize case right wall 2} & 1 & Корпус & снизу \\
-1712 & \texttt{\footnotesize case right wall 3} & 1 & Корпус & снизу \\
-1713 & \texttt{\footnotesize case back wall 1} & 1 & Корпус & снизу \\
-1714 & \texttt{\footnotesize case back wall 2} & 1 & Корпус & снизу \\
-1715 & \texttt{\footnotesize case top back +1} & 1 & Корпус & снизу \\
+1701 & \texttt{\footnotesize case standoff back -200} & 4 & Корпус & снизу \\
+1704 & \texttt{\footnotesize case front wall 2} & 1 & Корпус & — \\
+1705 & \texttt{\footnotesize case front wall 3} & 1 & Корпус & — \\
+1706 & \texttt{\footnotesize case front wall 1} & 1 & Корпус & — \\
+1707 & \texttt{\footnotesize case right wall 1} & 1 & Корпус & — \\
+1708 & \texttt{\footnotesize case keyboard strip 2} & 1 & Корпус & — \\
+1709 & \texttt{\footnotesize case keyboard strip 1} & 1 & Корпус & — \\
+1710 & \texttt{\footnotesize case left wall 3} & 1 & Корпус & — \\
+1711 & \texttt{\footnotesize case right wall 2} & 1 & Корпус & — \\
+1712 & \texttt{\footnotesize case right wall 3} & 1 & Корпус & — \\
+1713 & \texttt{\footnotesize case back wall 1} & 1 & Корпус & — \\
+1714 & \texttt{\footnotesize case back wall 2} & 1 & Корпус & — \\
+1715 & \texttt{\footnotesize case top back +1} & 1 & Корпус & — \\
 1716 & \texttt{\footnotesize case bay hood} & 1 & Корпус & снизу \\
-1717 & \texttt{\footnotesize case back wall 4} & 1 & Корпус & снизу \\
-1718 & \texttt{\footnotesize case top back -1} & 1 & Корпус & снизу \\
-1719 & \texttt{\footnotesize case back wall 5} & 1 & Корпус & снизу \\
-1720 & \texttt{\footnotesize case left wall 2} & 1 & Корпус & снизу \\
-1721 & \texttt{\footnotesize case keyboard deck 2} & 1 & Корпус & снизу \\
-1722 & \texttt{\footnotesize case keyboard deck 1} & 1 & Корпус & снизу \\
-1723 & \texttt{\footnotesize case fascia 2} & 1 & Корпус & снизу \\
-1724 & \texttt{\footnotesize case fascia 1} & 1 & Корпус & снизу \\
+1717 & \texttt{\footnotesize case back wall 4} & 1 & Корпус & — \\
+1718 & \texttt{\footnotesize case top back -1} & 1 & Корпус & — \\
+1719 & \texttt{\footnotesize case back wall 5} & 1 & Корпус & — \\
+1720 & \texttt{\footnotesize case left wall 2} & 1 & Корпус & — \\
+1721 & \texttt{\footnotesize case keyboard deck 2} & 1 & Корпус & — \\
+1722 & \texttt{\footnotesize case keyboard deck 1} & 1 & Корпус & — \\
+1723 & \texttt{\footnotesize case fascia 2} & 1 & Корпус & — \\
+1724 & \texttt{\footnotesize case fascia 1} & 1 & Корпус & — \\
 1725 & \texttt{\footnotesize case top tower -1} & 1 & Корпус & — \\
 1726 & \texttt{\footnotesize case tower wall -1} & 2 & Корпус & снизу \\
 1727 & \texttt{\footnotesize case lip 7} & 2 & Корпус & — \\
-1728 & \texttt{\footnotesize case left wall 1} & 1 & Корпус & снизу \\
-1729 & \texttt{\footnotesize case top pit +1} & 1 & Корпус & снизу \\
+1728 & \texttt{\footnotesize case left wall 1} & 1 & Корпус & — \\
+1729 & \texttt{\footnotesize case top pit +1} & 1 & Корпус & — \\
 1730 & \texttt{\footnotesize case lip 4} & 2 & Корпус & — \\
-1731 & \texttt{\footnotesize case tower front -1} & 2 & Корпус & снизу \\
-1732 & \texttt{\footnotesize case top pit -1} & 1 & Корпус & снизу \\
-1733 & \texttt{\footnotesize case top tower +1} & 1 & Корпус & снизу \\
+1731 & \texttt{\footnotesize case tower front +1} & 1 & Корпус & — \\
+1732 & \texttt{\footnotesize case top pit -1} & 1 & Корпус & — \\
+1733 & \texttt{\footnotesize case top tower +1} & 1 & Корпус & — \\
 1734 & \texttt{\footnotesize case device relief} & 1 & Корпус & снизу \\
 1735 & \texttt{\footnotesize case bay back} & 1 & Корпус & снизу \\
 1736 & \texttt{\footnotesize case pillar -1} & 1 & Корпус & снизу \\
-1737 & \texttt{\footnotesize case top band +1} & 1 & Корпус & снизу \\
+1737 & \texttt{\footnotesize case top band +1} & 1 & Корпус & — \\
 1738 & \texttt{\footnotesize case lip 1} & 2 & Корпус & — \\
-1739 & \texttt{\footnotesize case top band -1} & 1 & Корпус & снизу \\
+1739 & \texttt{\footnotesize case top band -1} & 1 & Корпус & — \\
 1740 & \texttt{\footnotesize case lip 3} & 2 & Корпус & — \\
-1741 & \texttt{\footnotesize case top side +1} & 1 & Корпус & снизу \\
-1742 & \texttt{\footnotesize case top side -1} & 1 & Корпус & снизу \\
+1741 & \texttt{\footnotesize case top side +1} & 1 & Корпус & — \\
+1742 & \texttt{\footnotesize case top side -1} & 1 & Корпус & — \\
 1743 & \texttt{\footnotesize case pillar +1} & 1 & Корпус & снизу \\
+1744 & \texttt{\footnotesize case seam plate 002} & 36 & Корпус & — \\
+1745 & \texttt{\footnotesize case seam plate 001} & 24 & Корпус & снизу \\
+1746 & \texttt{\footnotesize case seam plate 013} & 2 & Корпус & снизу \\
+1747 & \texttt{\footnotesize case seam plate 017} & 6 & Корпус & снизу \\
+1748 & \texttt{\footnotesize case standoff front -185} & 1 & Корпус & снизу \\
+1749 & \texttt{\footnotesize case standoff front 0} & 1 & Корпус & снизу \\
+1750 & \texttt{\footnotesize case standoff front 185} & 1 & Корпус & снизу \\
+1751 & \texttt{\footnotesize case standoff side +1 -360} & 1 & Корпус & снизу \\
+1752 & \texttt{\footnotesize case standoff side +1 -80} & 2 & Корпус & снизу \\
+1753 & \texttt{\footnotesize case standoff side -1 -360} & 1 & Корпус & снизу \\
+1754 & \texttt{\footnotesize case standoff side -1 -80} & 2 & Корпус & снизу \\
+1755 & \texttt{\footnotesize case tower front -1} & 1 & Корпус & — \\

@@ -179,8 +179,13 @@ ALLOW = [
 ]
 
 
+EXTRA = {}        # rev. 0.16b: a fastener -> the parts it sits in (fasteners.apply, filled before any check)
+
+
 @functools.lru_cache(maxsize=None)          # rev. 0.16a: a pure function of the two names, asked again in every state
 def allowed(a, b):
+    if b in EXTRA.get(a, ()) or a in EXTRA.get(b, ()):
+        return True
     if a.startswith('bail ') and b.startswith('bail ') and a.split()[1] == b.split()[1]:
         return True          # bar and side of the same frame
     for x, y in ALLOW:

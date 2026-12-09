@@ -214,6 +214,13 @@ num = dict(parts=N['parts'], printfiles=len(PR), printpieces=tot_q, printmass=f(
            nnumtop=str(N['numbered_top']), nnumbot=str(N['numbered'] - N['numbered_top'] - N.get('numbered_rear', 0)), nnumrear=str(N.get('numbered_rear', 0)), nnonum=str(N['unique_print'] - N['numbered']),
            nescst=str(N['nstates']['escape']),
            # rev. 0.12: the case
+           fastentries=str(N.get('fast', {}).get('entries', 0)), fastparts=str(N.get('fast', {}).get('parts', 0)),
+           fastscrews=str(N.get('fast', {}).get('screws', 0)), fastinserts=str(N.get('fast', {}).get('inserts', 0)),
+           fasttnuts=str(N.get('fast', {}).get('tnuts', 0)), fastnuts=str(N.get('fast', {}).get('nuts', 0)),
+           fastbrackets=str(N.get('fast', {}).get('brackets', 0)), fastgrubs=str(N.get('fast', {}).get('grubs', 0)),
+           fastplates=str(N.get('fast', {}).get('plates', 0)), fastears=str(N.get('fast', {}).get('ears', 0)),
+           fastpressed=str(N.get('fast', {}).get('pressed', 0)), fastvia=str(N.get('fast', {}).get('redundant', 0)),
+           fastfails=str(N.get('fast', {}).get('fails', 0)),
            casepieces=str(N['case_parts']), caseinlays=str(N['case_inlays']), casemass=f(N['case_mass_g'] / 1000, 1),
            devcol=str(N['device_colours']), insw=f(N['inscription']['width'], 0), insk=f(N['inscription']['scale'], 2),
            extw=f(N['extent'][1][0] - N['extent'][0][0], 0), extd=f(N['extent'][1][1] - N['extent'][0][1], 0),

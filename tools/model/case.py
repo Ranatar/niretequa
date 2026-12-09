@@ -301,16 +301,24 @@ def _build():
         note='щёки и крыша ниши одной деталью (ред. 0.16b: были три), печатается крышей вниз')
 
     # ---------------------------------------------------------------- standoffs to the frame (M5 into the T-slots)
+    # rev. 0.16b: an angle on the frame's top face (was a block between the wall and the frame's outer face: in front
+    # and behind the gap is 1.8 and 0.8 mm, and neither a screw's head nor a key reached it). The flange lies on the
+    # profile and takes an M5 into the top slot (T-nut); the wall bears on the upright leg and is held to it by an M3
+    # from inside into a short insert M3x3 in the wall (4 mm: 1 mm of skin is left on the face)
     so = []
-    for y in (-330.0, -150.0, 40.0):
+    LEG, FL, ZF = 4.0, 3.0, 20.0
+    for y in (-360.0, -80.0, 20.0):
         for sx in (-1, 1):
-            so.append((f'case standoff side {sx:+d} {y:.0f}', geo.box(min(sx * 250.2, sx * XI), max(sx * 250.2, sx * XI), y - 10, y + 10, 4.0, 16.0)))
-    for x in (-160.0, 0.0, 160.0):
-        so.append((f'case standoff front {x:.0f}', geo.box(x - 10, x + 10, YFI, -395.2, 4.0, 16.0)))
+            x0, x1 = sorted((sx * 232.0, sx * XI))
+            u0, u1 = sorted((sx * (XI - LEG), sx * XI))
+            so.append((f'case standoff side {sx:+d} {y:.0f}', geo.box(x0, x1, y - 10, y + 10, ZF, ZF + FL) + geo.box(u0, u1, y - 10, y + 10, ZF, ZF + 16.0)))
+    for x in (-185.0, 0.0, 185.0):
+        so.append((f'case standoff front {x:.0f}', geo.box(x - 10, x + 10, YFI, -377.0, ZF, ZF + FL) + geo.box(x - 10, x + 10, YFI, YFI + LEG, ZF, ZF + 16.0)))
     for x in (-200.0, -100.0, 100.0, 200.0):
-        so.append((f'case standoff back {x:.0f}', geo.box(x - 10, x + 10, 130.2, YB0, 4.0, 16.0)))
+        so.append((f'case standoff back {x:.0f}', geo.box(x - 10, x + 10, 112.0, YB0, ZF, ZF + FL) + geo.box(x - 10, x + 10, YB0 - LEG, YB0, ZF, ZF + 16.0)))
     for nm, m in so:
-        add(nm, m, 'case_standoff', (70, 80, 110), printable=_lay(m, 'z'), note='упор стенки на раму: винт М5 в паз профиля')
+        add(nm, m, 'case_standoff', (70, 80, 110), printable=_lay(m, 'z'),
+            note='уголок стенки на раме: полка на верхней грани профиля, винт М5 в паз с Т-гайкой; стенка — на винте М3 изнутри во вставку М3×3 (ред. 0.16b)')
 
     # ---------------------------------------------------------------- keyboard deck: the well and the front strip
     import parts as PT

@@ -9,6 +9,7 @@ import units as U
 import numpy as np
 import meshes as MS
 import rules as RL
+import fasteners as FAST
 
 DEFORM_RES = 0.02          # mm, rigid-body residual (spec)
 RESHAPE_STATES = 0.05      # parts reshaped in more than 5 % of states are 'deformable'; fewer: those states are skipped
@@ -210,6 +211,13 @@ def main():
         pa, pb = S.p(a), S.p(b)
         i, j = S.idx[a], S.idx[b]
         rec = dict(a=a, b=b, gap=pr['gap'], overlap=pr['overlap'], allow=pr['allow'], doc='', note='')
+        fa, fb = a.startswith(FAST.PREFIX), b.startswith(FAST.PREFIX)
+        if fa or fb:
+            # rev. 0.16b: a screw, nut, insert, T-nut, bracket of fasteners.py with a part it holds (or another of its set)
+            fp = pa if fa else pb
+            rec.update(type='rigid', fastener=fp['bom'], status='modeled', source='auto:fastener', range={},
+                       basis=f'крепёж в модели: {fp["note"].split(":")[0]}', doc='tools/model/fasteners.py (ред. 0.16b)')
+            joints.append(rec); continue
         if a in dfm or b in dfm:
             rec.update(type='flex', source='auto:pose', status='modeled', fastener=None,
                        note='деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)')
@@ -229,6 +237,10 @@ def main():
                     rec.update(type='revolute', status='modeled', fastener=None, source='auto:geom', axis=dict(p=c.tolist(), d=d.tolist()),
                                basis=f'{S.names[ir]} в отверстии {S.names[io]} с зазором {pr["gap"]} мм (охват {cov:.0f}°); вращение модель не показывает',
                                rod=S.names[ir])
+            if rec['type'] == 'revolute' and rec.get('source') == 'auto:geom':
+                r = RL.rule(pa, pb)                 # rev. 0.16b: a pin pressed into its bore (the code combs) is no axle
+                if r and r['type'] == 'rigid' and r.get('fastener') == 'press':
+                    rec.update(r, source='doc', axis=None)
             if rec['type'] == 'planar_rest':
                 r = RL.rule(pa, pb)
                 if r:
@@ -248,6 +260,24 @@ def main():
         if not any({j['a'], j['b']} == {n, o} for j in joints):
             joints.append(dict(a=n, b=o, type='rigid', fastener='print', status='modeled', source='auto:geom', gap=None, overlap=None,
                                basis='одна печать', doc='§«Корпус»', note=''))
+    # rev. 0.16b: a fixed joint whose fasteners are built (fasteners.py) is modeled; a joint whose parts are one body
+    # through other built joints needs none of its own
+    F = FAST.load()
+    built = {}
+    for e in F.get('fasteners', []):
+        built.setdefault(frozenset((e['a'], e['b'])), []).append(e)
+    via = {frozenset((r['a'], r['b'])) for r in F.get('redundant', [])}
+    for rec in joints:
+        k = frozenset((rec['a'], rec['b']))
+        if rec.get('type') not in ('rigid', 'planar_rest') or rec.get('source') == 'auto:fastener':
+            continue
+        if k in built:
+            es = built[k]
+            rec.update(type='rigid', status='modeled', built=True, fastener=FAST.label(es[0]),
+                       basis=f'крепёж построен: {len(es)} × ' + FAST.label(es[0]) + ' (fasteners.py)')
+        elif k in via and rec['status'] in ('described', 'missing'):
+            rec.update(type='rigid', status='modeled', built=True, fastener='via',
+                       basis='детали — одно тело через другие скреплённые стыки; своего крепежа стыку не нужно (fasteners.py)')
     joints = manual + joints
     out = dict(version=1, model_revision='0.12', ground=ground, deformable=sorted(dfm), bodies_override={}, joints=joints)
     json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)

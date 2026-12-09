@@ -31,7 +31,7 @@ SKIP = ('tier carriage',)
 # rev. 0.16b: chosen by hand where neither an insert nor a pad finds room. The cycle trip post (4 x 6.3 mm, in the
 # window of the shift's carriage between the frames' guides and springs): two thread-forming screws 2.2 x 8 for
 # plastics from below into the post itself (pilot 1.8 mm, 3.3 mm apart): its place sets the moment of the trip
-MANUAL = {'cycle trip post': [dict(kind='self', x=125.0, y=-250.0), dict(kind='self', x=125.0, y=-246.7)]}       # they slide on the plate with the shift key: not fastened
+MANUAL = {'cycle trip post': [dict(kind='self', x=121.6, y=-249.8), dict(kind='self', x=125.4, y=-246.6)]}       # they slide on the plate with the shift key: not fastened
 
 
 _DONE = {}
