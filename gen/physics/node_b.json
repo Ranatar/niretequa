@@ -1,8 +1,8 @@
 {
  "I_rot": 0.00029973083547297504,
- "m_lift": 0.1242727828955417,
- "rot_own_kg": 0.050063392446388626,
- "lift_own_kg": 0.06163567131641022,
+ "m_lift": 0.12427278289554171,
+ "rot_own_kg": 0.05006339244638862,
+ "lift_own_kg": 0.06163567131641023,
  "tau": 0.0394,
  "c_gov": 1.419813746380079e-05,
  "validation": [
@@ -10,30 +10,30 @@
    "target": "дальняя",
    "pos": 0,
    "row": 7,
-   "t_motor": 0.47917860321017125,
-   "t_here": 0.4789038327098025,
-   "diff_pct": -0.05734198032382176
+   "t_motor": 0.47917860321017114,
+   "t_here": 0.4789038327098026,
+   "diff_pct": -0.057341980323788455
   },
   {
    "target": "средняя",
    "pos": 2,
    "row": 3,
-   "t_motor": 0.3421749108525541,
-   "t_here": 0.3420768636944319,
-   "diff_pct": -0.028654104965752936
+   "t_motor": 0.3421749108525539,
+   "t_here": 0.3420768636944317,
+   "diff_pct": -0.02865410496577514
   },
   {
    "target": "без хода",
    "pos": 5,
    "row": -1,
-   "t_motor": 0.27178256136533824,
-   "t_here": 0.2717297641785429,
-   "diff_pct": -0.019426259922683542
+   "t_motor": 0.27178256136533807,
+   "t_here": 0.27172976417854267,
+   "diff_pct": -0.019426259922705746
   }
  ],
  "F_ret_known": {
-  "rot": 1.6530789010102798,
-  "lift": 1.2547607563812337,
+  "rot": 1.6530789010102795,
+  "lift": 1.254760756381234,
   "note": "возврат толкателя: пружины ползунов разрядов 0,4 Н × 4 (3) и вес толкателя; приведение 1:1 (допущение)"
  },
  "cases": [
@@ -41,44 +41,44 @@
    "target": "дальняя (0, 7)",
    "pos": 0,
    "row": 7,
-   "t_cycle": 0.46912849197464945,
+   "t_cycle": 0.4691284919746496,
    "w_max": 27.07580364723862,
-   "N_rot_min": -9.250650706269884,
+   "N_rot_min": -9.250650706269955,
    "N_rot_min_deg": 109.59999999999805,
-   "N_lift_min": -41.963572001140435,
+   "N_lift_min": -41.963572001140776,
    "N_lift_min_deg": 109.59999999999805,
-   "collar_acc_min": -54.97947376467839,
+   "collar_acc_min": -54.97947376467874,
    "collar_acc_min_deg": 109.59999999999805,
    "collar_separates": [
     99.7999999999986,
     223.99999999999156
    ],
-   "tape_min_N": -5.033144105286777,
+   "tape_min_N": -5.033144105286809,
    "tape_min_deg": 109.59999999999805,
-   "F_ret_rot_needed": 10.903729607280164,
-   "F_ret_lift_needed": 43.218332757521665,
+   "F_ret_rot_needed": 10.903729607280233,
+   "F_ret_lift_needed": 43.218332757522006,
    "m_rot": 1.5112261707541805,
-   "m_lift_eff": 7.277460246476301,
-   "slot_friction_rotate_mJ": 0.9642734529569806,
-   "main_rotate_max_N": 16.4680783231086,
-   "ret_rotate_max_N": 21.766236955929138,
+   "m_lift_eff": 7.277460246476302,
+   "slot_friction_rotate_mJ": 0.9642734529569772,
+   "main_rotate_max_N": 16.468078323108696,
+   "ret_rotate_max_N": 21.766236955929305,
    "ret_rotate_at_deg": 109.59999999999805,
    "ret_rotate_needed_in_relief_N": 0.0,
-   "slot_friction_lift_mJ": 2.361438692168361,
-   "main_lift_max_N": 81.88753097955492,
-   "ret_lift_max_N": 96.516215602623,
+   "slot_friction_lift_mJ": 2.3614386921683534,
+   "main_lift_max_N": 81.8875309795554,
+   "ret_lift_max_N": 96.51621560262379,
    "ret_lift_at_deg": 109.59999999999805,
    "ret_lift_needed_in_relief_N": 0.0,
-   "keeper_max_N": 5.613336206663743,
-   "tape_branch_min_N": 9.161420018946988,
-   "tape_branch_max_N": 22.838579981053012,
+   "keeper_max_N": 5.613336206663788,
+   "tape_branch_min_N": 9.161420018946943,
+   "tape_branch_max_N": 22.83857998105306,
    "flights": [
     {
      "leave_deg": 99.7999999999986,
      "land_deg": 247.39999999999023,
-     "gap_max_mm": 7.979146689687119,
-     "over_target_mm": 7.979146689687119,
-     "v_land": -0.28660927988133844
+     "gap_max_mm": 7.9791466896871475,
+     "over_target_mm": 7.9791466896871475,
+     "v_land": -0.28660927988134033
     }
    ]
   },
@@ -86,44 +86,44 @@
    "target": "дальняя (10, 7)",
    "pos": 10,
    "row": 7,
-   "t_cycle": 0.46912849197464945,
+   "t_cycle": 0.4691284919746496,
    "w_max": 27.07580364723862,
-   "N_rot_min": -9.250650706269884,
+   "N_rot_min": -9.250650706269955,
    "N_rot_min_deg": 109.59999999999805,
-   "N_lift_min": -41.963572001140435,
+   "N_lift_min": -41.963572001140776,
    "N_lift_min_deg": 109.59999999999805,
-   "collar_acc_min": -54.97947376467839,
+   "collar_acc_min": -54.97947376467874,
    "collar_acc_min_deg": 109.59999999999805,
    "collar_separates": [
     99.7999999999986,
     223.99999999999156
    ],
-   "tape_min_N": -5.033144105286777,
+   "tape_min_N": -5.033144105286809,
    "tape_min_deg": 109.59999999999805,
-   "F_ret_rot_needed": 10.903729607280164,
-   "F_ret_lift_needed": 43.218332757521665,
+   "F_ret_rot_needed": 10.903729607280233,
+   "F_ret_lift_needed": 43.218332757522006,
    "m_rot": 1.5112261707541805,
-   "m_lift_eff": 7.277460246476301,
-   "slot_friction_rotate_mJ": 0.9642734529569806,
-   "main_rotate_max_N": 16.4680783231086,
-   "ret_rotate_max_N": 21.766236955929138,
+   "m_lift_eff": 7.277460246476302,
+   "slot_friction_rotate_mJ": 0.9642734529569772,
+   "main_rotate_max_N": 16.468078323108696,
+   "ret_rotate_max_N": 21.766236955929305,
    "ret_rotate_at_deg": 109.59999999999805,
    "ret_rotate_needed_in_relief_N": 0.0,
-   "slot_friction_lift_mJ": 2.361438692168361,
-   "main_lift_max_N": 81.88753097955492,
-   "ret_lift_max_N": 96.516215602623,
+   "slot_friction_lift_mJ": 2.3614386921683534,
+   "main_lift_max_N": 81.8875309795554,
+   "ret_lift_max_N": 96.51621560262379,
    "ret_lift_at_deg": 109.59999999999805,
    "ret_lift_needed_in_relief_N": 0.0,
-   "keeper_max_N": 5.613336206663743,
-   "tape_branch_min_N": 9.161420018946988,
-   "tape_branch_max_N": 22.838579981053012,
+   "keeper_max_N": 5.613336206663788,
+   "tape_branch_min_N": 9.161420018946943,
+   "tape_branch_max_N": 22.83857998105306,
    "flights": [
     {
      "leave_deg": 99.7999999999986,
      "land_deg": 247.39999999999023,
-     "gap_max_mm": 7.979146689687119,
-     "over_target_mm": 7.979146689687119,
-     "v_land": -0.28660927988133844
+     "gap_max_mm": 7.9791466896871475,
+     "over_target_mm": 7.9791466896871475,
+     "v_land": -0.28660927988134033
     }
    ]
   },
@@ -131,44 +131,44 @@
    "target": "поворот (0, 0)",
    "pos": 0,
    "row": 0,
-   "t_cycle": 0.3117694662993898,
+   "t_cycle": 0.3117694662993896,
    "w_max": 26.6475871440131,
-   "N_rot_min": -15.914460402734557,
+   "N_rot_min": -15.914460402734623,
    "N_rot_min_deg": 100.89999999999854,
-   "N_lift_min": 0.3888208310028043,
+   "N_lift_min": 0.3888208310027972,
    "N_lift_min_deg": 100.89999999999854,
-   "collar_acc_min": -11.072519461773403,
+   "collar_acc_min": -11.07251946177344,
    "collar_acc_min_deg": 100.89999999999854,
    "collar_separates": [
     98.69999999999867,
     104.79999999999832
    ],
-   "tape_min_N": -8.109147977404096,
+   "tape_min_N": -8.109147977404124,
    "tape_min_deg": 100.89999999999854,
-   "F_ret_rot_needed": 17.567539303744837,
-   "F_ret_lift_needed": 0.8659399253784295,
+   "F_ret_rot_needed": 17.5675393037449,
+   "F_ret_lift_needed": 0.8659399253784368,
    "m_rot": 1.5112261707541805,
-   "m_lift_eff": 0.1743829303032835,
-   "slot_friction_rotate_mJ": 7.435768998381003,
-   "main_rotate_max_N": 21.827440289665613,
-   "ret_rotate_max_N": 37.44578918290484,
+   "m_lift_eff": 0.17438293030328353,
+   "slot_friction_rotate_mJ": 7.435768998380995,
+   "main_rotate_max_N": 21.82744028966582,
+   "ret_rotate_max_N": 37.445789182904996,
    "ret_rotate_at_deg": 100.89999999999854,
    "ret_rotate_needed_in_relief_N": 0.0,
    "slot_friction_lift_mJ": 0.0,
-   "main_lift_max_N": 4.7439222481995,
+   "main_lift_max_N": 4.7439222481995245,
    "ret_lift_max_N": 0.0,
    "ret_lift_at_deg": 100.89999999999854,
    "ret_lift_needed_in_relief_N": 0.0,
-   "keeper_max_N": 0.15689680697436223,
-   "tape_branch_min_N": 6.687547127595721,
-   "tape_branch_max_N": 25.31245287240428,
+   "keeper_max_N": 0.1568968069743669,
+   "tape_branch_min_N": 6.687547127595627,
+   "tape_branch_max_N": 25.31245287240437,
    "flights": [
     {
      "leave_deg": 98.69999999999867,
      "land_deg": 115.49999999999771,
-     "gap_max_mm": 0.02648729368673157,
-     "over_target_mm": 0.0022802833395361988,
-     "v_land": -0.017095695606224245
+     "gap_max_mm": 0.026487293686733304,
+     "over_target_mm": 0.0022802833395379335,
+     "v_land": -0.01709569560622401
     }
    ]
   },
@@ -177,12 +177,12 @@
    "pos": 5,
    "row": 7,
    "t_cycle": 0.4430531051625301,
-   "w_max": 27.058254119343378,
-   "N_rot_min": 1.2682730033057874,
+   "w_max": 27.05825411934339,
+   "N_rot_min": 1.268273003305785,
    "N_rot_min_deg": 108.89999999999809,
-   "N_lift_min": -45.39284777423504,
+   "N_lift_min": -45.39284777423538,
    "N_lift_min_deg": 108.89999999999809,
-   "collar_acc_min": -58.57016069472837,
+   "collar_acc_min": -58.57016069472872,
    "collar_acc_min_deg": 108.89999999999809,
    "collar_separates": [
     98.49999999999868,
@@ -190,30 +190,30 @@
    ],
    "tape_min_N": 0.0,
    "tape_min_deg": 0.0,
-   "F_ret_rot_needed": 0.38480589770449236,
-   "F_ret_lift_needed": 46.64760853061627,
-   "m_rot": 0.050063392446388626,
-   "m_lift_eff": 7.277460246476301,
+   "F_ret_rot_needed": 0.3848058977044946,
+   "F_ret_lift_needed": 46.64760853061661,
+   "m_rot": 0.05006339244638862,
+   "m_lift_eff": 7.277460246476302,
    "slot_friction_rotate_mJ": 0.0,
-   "main_rotate_max_N": 2.1675753169470338,
+   "main_rotate_max_N": 2.167575316947035,
    "ret_rotate_max_N": 0.0,
    "ret_rotate_at_deg": 108.89999999999809,
    "ret_rotate_needed_in_relief_N": 0.0,
-   "slot_friction_lift_mJ": 2.9901191637750673,
-   "main_lift_max_N": 85.33414688751881,
-   "ret_lift_max_N": 104.4035498807406,
+   "slot_friction_lift_mJ": 2.9901191637750584,
+   "main_lift_max_N": 85.33414688751903,
+   "ret_lift_max_N": 104.40354988074137,
    "ret_lift_at_deg": 108.89999999999809,
    "ret_lift_needed_in_relief_N": 0.0,
-   "keeper_max_N": 6.059560863967704,
+   "keeper_max_N": 6.059560863967748,
    "tape_branch_min_N": 16.0,
    "tape_branch_max_N": 16.0,
    "flights": [
     {
      "leave_deg": 98.49999999999868,
      "land_deg": 264.49999999999164,
-     "gap_max_mm": 11.490089720807603,
-     "over_target_mm": 10.11909220616443,
-     "v_land": -0.41069702139746356
+     "gap_max_mm": 11.490089720807644,
+     "over_target_mm": 10.119092206164456,
+     "v_land": -0.4106970213974662
     }
    ]
   },
@@ -221,44 +221,44 @@
    "target": "средняя (3, 2)",
    "pos": 3,
    "row": 2,
-   "t_cycle": 0.301318149521654,
-   "w_max": 26.54145558164417,
-   "N_rot_min": -1.7844795481668434,
+   "t_cycle": 0.30131814952165376,
+   "w_max": 26.541455581644172,
+   "N_rot_min": -1.7844795481668907,
    "N_rot_min_deg": 99.39999999999863,
-   "N_lift_min": -8.296884593608755,
+   "N_lift_min": -8.296884593608933,
    "N_lift_min_deg": 99.39999999999863,
-   "collar_acc_min": -34.605752166303546,
+   "collar_acc_min": -34.605752166304015,
    "collar_acc_min_deg": 99.39999999999863,
    "collar_separates": [
     88.79999999999923,
     238.69999999999072
    ],
-   "tape_min_N": -3.3792148348861564,
+   "tape_min_N": -3.3792148348862026,
    "tape_min_deg": 99.39999999999863,
-   "F_ret_rot_needed": 3.437558449177123,
-   "F_ret_lift_needed": 9.55164534998999,
+   "F_ret_rot_needed": 3.4375584491771702,
+   "F_ret_lift_needed": 9.551645349990167,
    "m_rot": 0.2838494369756353,
    "m_lift_eff": 1.0763610021982704,
-   "slot_friction_rotate_mJ": 0.45161332649913544,
-   "main_rotate_max_N": 5.4837519755809305,
-   "ret_rotate_max_N": 4.1987754074513965,
+   "slot_friction_rotate_mJ": 0.45161332649913655,
+   "main_rotate_max_N": 5.483751975580974,
+   "ret_rotate_max_N": 4.198775407451508,
    "ret_rotate_at_deg": 99.39999999999863,
    "ret_rotate_needed_in_relief_N": 0.0,
-   "slot_friction_lift_mJ": 1.5467693345741635,
-   "main_lift_max_N": 19.26435015980644,
-   "ret_lift_max_N": 19.08283456530014,
+   "slot_friction_lift_mJ": 1.546769334574164,
+   "main_lift_max_N": 19.264350159806607,
+   "ret_lift_max_N": 19.082834565300548,
    "ret_lift_at_deg": 99.39999999999863,
    "ret_lift_needed_in_relief_N": 0.0,
-   "keeper_max_N": 3.081437125694698,
-   "tape_branch_min_N": 12.234342638075935,
-   "tape_branch_max_N": 19.765657361924067,
+   "keeper_max_N": 3.0814371256947566,
+   "tape_branch_min_N": 12.234342638075892,
+   "tape_branch_max_N": 19.76565736192411,
    "flights": [
     {
      "leave_deg": 88.79999999999923,
      "land_deg": 211.29999999999228,
-     "gap_max_mm": 6.546429767607075,
-     "over_target_mm": 6.546429767607075,
-     "v_land": -0.27399101318027763
+     "gap_max_mm": 6.546429767607109,
+     "over_target_mm": 6.546429767607109,
+     "v_land": -0.27399101318027674
     }
    ]
   },
@@ -266,13 +266,13 @@
    "target": "пробел (5, 0)",
    "pos": 5,
    "row": 0,
-   "t_cycle": 0.2668674319696627,
+   "t_cycle": 0.26686743196966256,
    "w_max": 25.616094546882213,
-   "N_rot_min": 0.9882354479666483,
+   "N_rot_min": 0.9882354479666468,
    "N_rot_min_deg": 227.79999999999134,
-   "N_lift_min": 0.10015785423948342,
+   "N_lift_min": 0.1001578542394781,
    "N_lift_min_deg": 227.79999999999134,
-   "collar_acc_min": -12.649230467196196,
+   "collar_acc_min": -12.649230467196226,
    "collar_acc_min_deg": 227.79999999999134,
    "collar_separates": [
     81.59999999999964,
@@ -280,30 +280,30 @@
    ],
    "tape_min_N": 0.0,
    "tape_min_deg": 0.0,
-   "F_ret_rot_needed": 0.6648434530436315,
-   "F_ret_lift_needed": 1.1546029021417503,
-   "m_rot": 0.050063392446388626,
-   "m_lift_eff": 0.1743829303032835,
+   "F_ret_rot_needed": 0.6648434530436328,
+   "F_ret_lift_needed": 1.1546029021417559,
+   "m_rot": 0.05006339244638862,
+   "m_lift_eff": 0.17438293030328353,
    "slot_friction_rotate_mJ": 0.0,
-   "main_rotate_max_N": 2.3555877199742996,
+   "main_rotate_max_N": 2.3555877199743045,
    "ret_rotate_max_N": 0.0,
    "ret_rotate_at_deg": 227.79999999999134,
    "ret_rotate_needed_in_relief_N": 0.0,
    "slot_friction_lift_mJ": 0.0,
-   "main_lift_max_N": 4.862977237781817,
+   "main_lift_max_N": 4.862977237781836,
    "ret_lift_max_N": 0.0,
    "ret_lift_at_deg": 227.79999999999134,
    "ret_lift_needed_in_relief_N": 0.0,
-   "keeper_max_N": 0.3528390714402802,
+   "keeper_max_N": 0.352839071440284,
    "tape_branch_min_N": 16.0,
    "tape_branch_max_N": 16.0,
    "flights": [
     {
      "leave_deg": 81.59999999999964,
      "land_deg": 130.0999999999969,
-     "gap_max_mm": 0.39665569737685863,
+     "gap_max_mm": 0.39665569737686035,
      "over_target_mm": 0.39476261689345116,
-     "v_land": -0.08824557135074068
+     "v_land": -0.08824557135074065
     },
     {
      "leave_deg": 215.59999999999204,
@@ -317,20 +317,20 @@
  ],
  "hertz": {
   "rotate": {
-   "F_main": 21.827440289665613,
-   "F_ret": 37.44578918290484,
-   "p_main_petg_MPa": 44.13016245120746,
-   "p_ret_petg_MPa": 74.62081542371041,
-   "p_main_steel_MPa": 301.4249882230915,
-   "p_ret_steel_MPa": 509.6871881031104
+   "F_main": 21.82744028966582,
+   "F_ret": 37.445789182904996,
+   "p_main_petg_MPa": 44.13016245120767,
+   "p_ret_petg_MPa": 74.62081542371055,
+   "p_main_steel_MPa": 301.4249882230929,
+   "p_ret_steel_MPa": 509.68718810311145
   },
   "lift": {
-   "F_main": 85.33414688751881,
-   "F_ret": 104.4035498807406,
-   "p_main_petg_MPa": 87.25604965522788,
-   "p_ret_petg_MPa": 124.59945116423303,
-   "p_main_steel_MPa": 595.990412879183,
-   "p_ret_steel_MPa": 851.0593665116905
+   "F_main": 85.33414688751903,
+   "F_ret": 104.40354988074137,
+   "p_main_petg_MPa": 87.25604965522798,
+   "p_ret_petg_MPa": 124.59945116423349,
+   "p_main_steel_MPa": 595.9904128791837,
+   "p_ret_steel_MPa": 851.0593665116936
   }
  },
  "pressure": {
@@ -371,25 +371,25 @@
    "collar_acc": 98.45906326969889,
    "ret_roller_rot_N": 45.94531825262023,
    "ret_roller_lift_N": 194.90981147859355,
-   "keeper_N": 11.016665793608428
+   "keeper_N": 11.01666579360843
   },
   {
    "target": "подъём (5, 7)",
-   "F_ret_rot_needed": 0.646875948080675,
+   "F_ret_rot_needed": 0.6468759480806748,
    "F_ret_lift_needed": 84.74339629504068,
    "collar_acc": 98.45906326969889,
-   "ret_roller_rot_N": 1.5220610543074704,
+   "ret_roller_rot_N": 1.5220610543074702,
    "ret_roller_lift_N": 194.90981147859355,
-   "keeper_N": 11.016665793608428
+   "keeper_N": 11.01666579360843
   },
   {
    "target": "поворот (0, 0)",
    "F_ret_rot_needed": 19.5267602573636,
-   "F_ret_lift_needed": 1.09201772737489,
+   "F_ret_lift_needed": 1.0920177273748903,
    "collar_acc": 12.307382908712361,
    "ret_roller_rot_N": 45.94531825262023,
-   "ret_roller_lift_N": 2.5116407729622465,
-   "keeper_N": 0.3103567240214476
+   "ret_roller_lift_N": 2.511640772962248,
+   "keeper_N": 0.31035672402144765
   }
  ],
  "spring_cost": [
@@ -417,15 +417,15 @@
  "cycle_vs_motor": [
   {
    "target": "дальняя (0, 7)",
-   "t": 0.46912849197464945
+   "t": 0.4691284919746496
   },
   {
    "target": "дальняя (10, 7)",
-   "t": 0.46912849197464945
+   "t": 0.4691284919746496
   },
   {
    "target": "поворот (0, 0)",
-   "t": 0.3117694662993898
+   "t": 0.3117694662993896
   },
   {
    "target": "подъём (5, 7)",
@@ -433,11 +433,11 @@
   },
   {
    "target": "средняя (3, 2)",
-   "t": 0.301318149521654
+   "t": 0.30131814952165376
   },
   {
    "target": "пробел (5, 0)",
-   "t": 0.2668674319696627
+   "t": 0.26686743196966256
   }
  ]
 }

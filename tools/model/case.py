@@ -258,7 +258,7 @@ def _build():
                 stem = on_plane(st, face, -NICHE_D, 0.0)
                 if stem is not None:
                     inl = stem if inl is None else inl + stem
-            pr = _face_up(face, body, inl)
+            pr = _face_up(face, body, inl, [nm + ' inlay'] if inl is not None else [])
             add(nm, body, bom, printable=pr, note='стенка корпуса; орнамент — серебром, сменой прутка на высоте лица')
             if inl is not None:
                 add(nm + ' inlay', inl, None, SILVER, 'inlay')
@@ -290,7 +290,7 @@ def _build():
     body = on_plane(bb, bf, -T, 0.0)
     inl = on_plane(unary_union([sbox(-BAY, 0, BAY, 9.0), sbox(-BAY, ZT - 9.0, BAY, ZT), feanor(0.0, 70.0, 34.0),
                                 frame_rule(Point(0, 70).buffer(38.0, 64), 1.4)]), bf, 0.0, H_IN)
-    add('case bay back', body, 'case_bay', printable=_face_up(bf, body, inl),
+    add('case bay back', body, 'case_bay', printable=_face_up(bf, body, inl, ['case bay back inlay']),
         note='ниша над спуском: спуск выходит за раму назад до 151 мм')
     add('case bay back inlay', inl, None, SILVER, 'inlay')
     # rev. 0.16b: the two cheeks and the roof are one piece (were three), printed roof down, the cheeks standing on it
@@ -348,7 +348,7 @@ def _build():
         cx = (x0 + x1) / 2
         inl = on_plane(unary_union([feanor(cx, (ZK + ZT - TD) / 2, 23.0), frame_rule(Point(cx, (ZK + ZT - TD) / 2).buffer(27.0, 64), 1.4),
                                     sbox(x0, ZT - TD - 5.0, x1, ZT - TD)]), fface, 0.0, H_IN)
-        add(f'case tower front {sx:+d}', body, 'case_tower_front', printable=_face_up(fface, body, inl))
+        add(f'case tower front {sx:+d}', body, 'case_tower_front', printable=_face_up(fface, body, inl, [f'case tower front {sx:+d} inlay']))
         add(f'case tower front {sx:+d} inlay', inl, None, SILVER, 'inlay')
         wi = geo.box(min(sx * XT, sx * (XT + 3.0)), max(sx * XT, sx * (XT + 3.0)), YT + T, YFA + T, ZK, ZT - TD)
         add(f'case tower wall {sx:+d}', wi, 'case_tower_wall', printable=_lay(wi, 'x'))
@@ -368,7 +368,7 @@ def _build():
         cell = sbox(a, -10, b_, 1000)
         body = on_plane(pan.intersection(cell), fface, -T, 0.0)
         inl = on_plane(orn.intersection(cell), fface, 0.0, H_IN)
-        add(f'case fascia {i + 1}', body, 'case_fascia', printable=_face_up(fface, body, inl),
+        add(f'case fascia {i + 1}', body, 'case_fascia', printable=_face_up(fface, body, inl, [f'case fascia {i + 1} inlay']),
             note='лицо за клавишами: надпись «' + J['text'] + '»')
         add(f'case fascia {i + 1} inlay', inl, None, SILVER, 'inlay')
     _CACHE['inscription'] = dict(text=J['text'], translation=J['translation'], width=round(bi[2] - bi[0], 1),
@@ -420,7 +420,7 @@ def _build():
         if nm == 'tower -1':
             g = g.difference(hole)
         _deck_piece(add, f'case top {nm}', g, orn.intersection(cell).difference(hole), topf, 'case_top', z0=ZT - TD,
-                    extra=[ledge] if nm == 'tower -1' else [])
+                    extra=[ledge] if nm == 'tower -1' else [], extra_names=['case top tower -1 ledge'] if nm == 'tower -1' else [])
         if nm == 'tower -1':
             add('case top tower -1 ledge', ledge, None, BODY, 'inlay')
     add('case device relief', device_relief(dev_c, ZT - TD), 'device_relief', (28, 34, 70),
@@ -464,7 +464,11 @@ def _build():
         fin = on_plane(unary_union([feanor(0.0, 0.0, 24.0), sbox(-5.0, -24.4, 5.0, -17.0)]),
                        plane((cx, cy, fin_c), (1, 0, 0), (0, 0, 1)), -3.0, 3.0)
         whole = shaft + base_ + cap + fin
-        add(f'case pillar {sx:+d}', shaft, 'case_pillar', PILLAR, printable=_lay(whole, 'z'),
+        pl_ = _lay(whole, 'z')
+        # rev. 0.16c: rebuilt from the bored shaft and the bored silver pieces (the inserts and screws in the base)
+        pl_.inlays = [f'case pillar base {sx:+d}', f'case pillar capital {sx:+d}', f'case finial {sx:+d}']
+        pl_.rebuild = (lambda pieces: (lambda nb, inls=None: _lay(nb + geo.union(inls or pieces), 'z')()))([base_, cap, fin])
+        add(f'case pillar {sx:+d}', shaft, 'case_pillar', PILLAR, printable=pl_,
             note='пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, '
                  'серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель)')
         add(f'case pillar base {sx:+d}', base_, None, SILVER, 'inlay')
@@ -476,8 +480,9 @@ def _build():
 # ------------------------------------------------------------------ helpers for the printed pieces
 
 
-def _face_up(face, body, inlay):
-    """Printable: the panel with its silver relief, the decorated face up."""
+def _face_up(face, body, inlay, names=()):
+    """Printable: the panel with its silver relief, the decorated face up. names: the parts the relief is in the model
+    (rev. 0.16c: build.py gives rebuild() their meshes with the holes of the fasteners in them)"""
     O, U, V, N = face
     R = np.column_stack([U, V, N]).T                       # world -> (u, v, n)
     M = np.column_stack([R, -R @ O])
@@ -485,7 +490,12 @@ def _face_up(face, body, inlay):
     def f():
         m = body if inlay is None else body + inlay
         return m.transform(M)
-    f.rebuild = lambda nb: (nb if inlay is None else nb + inlay).transform(M)      # rev. 0.15: after bores.py
+
+    def rebuild(nb, inls=None):                          # rev. 0.15: after bores.py
+        il = geo.union(inls) if inls else inlay
+        return (nb if il is None else nb + il).transform(M)
+    f.rebuild = rebuild
+    f.inlays = list(names)
     return f
 
 
@@ -561,7 +571,7 @@ def device_relief(c, z_bottom, web=False):
     return out
 
 
-def _deck_piece(add, name, g, orn, face, bom, z0=None, extra=()):
+def _deck_piece(add, name, g, orn, face, bom, z0=None, extra=(), extra_names=()):
     g = polys_only(g)
     if g is None:
         return
@@ -571,7 +581,7 @@ def _deck_piece(add, name, g, orn, face, bom, z0=None, extra=()):
     pr = inl
     for e in extra:
         pr = e if pr is None else pr + e
-    add(name, body, bom, printable=_face_up(face, body, pr))
+    add(name, body, bom, printable=_face_up(face, body, pr, ([name + ' inlay'] if inl is not None else []) + list(extra_names)))
     if inl is not None:
         add(name + ' inlay', inl, None, SILVER, 'inlay')
 

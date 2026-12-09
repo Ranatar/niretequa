@@ -41,7 +41,15 @@ CASE_SEAM = 'шов панелей'
 RAILS_RE = 'rail MGN12'
 import re
 ROD = re.compile(r'(axle|shaft|\bpin\b|\brod\b|\baxis\b|arbor|spindle)')
-MANUAL = {}
+MANUAL = {
+    # rev. 0.16c: the return lever's grip, as the registry says it: the arm's end (Д16Т 2 mm, 6 mm wide) lies in the
+    # grip's slot; an M3 x 8 from the grip's top in a counterbore (the head inside the grip), through the arm, into an
+    # M3 x 4 insert in the grip's lower half (pressed in from below, a floor of 1 mm). The plan cannot find it: the head
+    # and the insert are in the same part, the arm between them
+    ('return lever', 'return lever grip'): [dict(type='insert', size='M3', p=[-75.0, -110.0, 302.8], d=[0.0, 0.0, -1.0], L=8,
+                                                q=[-75.0, -110.0, 299.0], li=4.0, tA=3.2, tB=4.0, csk=False, ears=[],
+                                                a='return lever grip', b='return lever')],
+}
 CK_VERSION = '1'          # change it when the plan's rules change: the checkpoint is not used then
 WHY = []
 BLK = []
@@ -315,7 +323,7 @@ def apply(parts, st=None):
                 nm = f'{suffix} {e["size"]} {i + 1:04d}' + (f'/{cnt[suffix]}' if seen[suffix] > 1 else '')
                 names.append(nm)
                 _PARTS.append((i, nm, suffix, bom, mesh, note))
-            near = {e['a'], e['b']}
+            near = {e['a'], e['b']} | set(e.get('through', []))      # rev. 0.16c: parts the screw only passes through
             near |= {p.name for p in parts if p.kind == 'inlay' and p.name.startswith((e['a'] + ' ', e['b'] + ' '))}
             for r_ in (e['a'], e['b']):
                 if r_.startswith('rail MGN12 '):        # the carriages run over the heads sunk in the rail
@@ -799,6 +807,8 @@ def plan():
             return None
         j = 3 - k - axB
         if abs(cA[j] - cB[j]) > 1.0:
+            if os.environ.get('TPM_FAST_DEBUG'):
+                print('    corner: slots off', A, B, round(float(cA[j] - cB[j]), 2))
             return None
         plane = hiA[k] if n[k] > 0 else loA[k]
         for sg in (1, -1):
@@ -806,30 +816,62 @@ def plan():
             face = hiA[axB] if sg > 0 else loA[axB]
             # B must reach 21 mm beyond A's face along m
             if (sg > 0 and hiB[axB] < face + 21) or (sg < 0 and loB[axB] > face - 21):
+                if os.environ.get('TPM_FAST_DEBUG'):
+                    print('    corner: B too short', A, B, m.tolist())
                 continue
             o = np.zeros(3); o[k] = plane; o[axB] = face; o[j] = cA[j]
             jv = np.zeros(3); jv[j] = 1.0
             br = corner_mesh(o, n, m, jv)
             if not free(br, 'fixed', {A, B}):
+                if os.environ.get('TPM_FAST_DEBUG'):
+                    print('    corner: bracket not free', A, B, m.tolist(), BLK[-3:])
                 continue
             sc = []
             ok = True
             for cpt, dd, prof in ((o - 10 * n + 3 * m, -m, A), (o + 10 * m - 3 * n, n, B)):
                 f = try_tnut(None, prof, cpt, dd, 'M5', seat=3.0)
                 if f is None:
+                    if os.environ.get('TPM_FAST_DEBUG'):
+                        print('    corner: no T-nut', A, B, prof, m.tolist(), WHY[-3:], BLK[-3:])
                     ok = False; break
                 h = np.array(f['p'])
                 if not free(cyl(tuple(h - 6.0 * dd), tuple(h - 0.02 * dd), 4.6, 24), 'fixed', {A, B}):
+                    if os.environ.get('TPM_FAST_DEBUG'):
+                        print('    corner: no key room', A, B, prof, m.tolist(), BLK[-3:])
                     ok = False; break
                 sc.append(f)
             if not ok:
                 continue
             nuts = [tnut_mesh(np.array(f['q']), np.array(f['d']), f['ax'], f['side']) for f in sc]
             if any((t ^ x).volume() > 1e-3 for t in taken for x in nuts):
+                if os.environ.get('TPM_FAST_DEBUG'):
+                    print('    corner: T-nut in a taken place', A, B, m.tolist())
                 continue
             return dict(type='corner', size='M5', o=o.tolist(), n=list(map(float, n)), m=m.tolist(), j=jv.tolist(), screws=sc,
                         p=sc[0]['p'], d=sc[0]['d'], L=sc[0]['L'], a=A, b=B)
         return None
+
+    def endtap(A, B):
+        """rev. 0.16c: where no angle bracket finds room between a post standing on a profile and that profile (the
+        bracket's place taken in front, the profile too short behind): an M5 countersunk screw from under the plywood,
+        through the lying profile, into the post's end (the core's bore 4.2 mm tapped M5), as the plywood is held"""
+        axA, cA, loA, hiA = PT.slot_section(by[A].mesh)
+        if axA != 2 or abs(bbs[A][2] - bbs[B][5]) > 0.05 or abs(bbs[B][2] - bbs['base plate'][5]) > 0.05:
+            return None
+        z0 = float(bbs['base plate'][2])
+        thick = float(bbs[B][5] - z0)
+        L = next((x for x in LENGTHS if x >= thick + 10.0), None)
+        if L is None:
+            return None
+        p = np.array([cA[0], cA[1], z0])
+        d = np.array([0.0, 0.0, 1.0])
+        m = screw_mesh(p, d, 'M5', L, csk=True)
+        if not free(m, 'fixed', {A, B, 'base plate'}):
+            if os.environ.get('TPM_FAST_DEBUG'):
+                print('    endtap: not free', A, B, BLK[-2:])
+            return None
+        return dict(type='tap', size='M5', p=p.tolist(), d=d.tolist(), L=L, csk=True, a=B, b=A, tA=round(thick, 2), ears=[],
+                    through=['base plate'])
 
     def try_grub(rod, holder):
         """a set screw M3 radially through the holder's wall onto the rod (a heat-set insert in a printed holder, a
@@ -1212,6 +1254,17 @@ def plan():
                 got = corner(X_, Y_, n)
                 if got:
                     break
+            if not got:
+                for X_, Y_ in ((A, B), (B, A)):
+                    got = endtap(X_, Y_)
+                    if got:
+                        break
+                if got:
+                    put([got]); print(f'  {A} | {B}: end tap M5x{got["L"]} from under the plywood', flush=True)
+                    DONE.add(f'corner|{A}|{B}')
+                    if not ONLY:
+                        save_ck()
+                    continue
             if got:
                 put([got]); print(f'  {A} | {B}: corner', flush=True)
             else:
@@ -1222,6 +1275,10 @@ def plan():
 
     todo = []
     for j in joints:
+        if 'font ring' in (j['a'], j['b']) and any(x.startswith('type block ') for x in (j['a'], j['b'])):
+            # rev. 0.16c: the block's adjusting screw (M2 from below through the ring's rim) is the block's fastener;
+            # the registry calls the pair flex (the blocks are set by it), the plan must not skip it
+            j = dict(j, type='rigid', status='described', fastener='screw M2')
         if j['type'] != 'rigid' or (j['status'] not in ('described', 'missing') and not j.get('built')):
             continue
         if j.get('fastener') == 'via':
@@ -1360,9 +1417,12 @@ def plan():
             Vb = np.asarray(by[blk].mesh.to_mesh().vert_properties)[:, :3]
             u_ = Vb[:, :2].mean(0) - ax0; u_ /= np.linalg.norm(u_)
             got = []
-            for rr in (56.8, 56.5, 57.1):
+            # rev. 0.16c: deeper into the rim and a little aside too (block 7: the ribbon vibrator's fork, thicker since
+            # 0.16b, takes the boss's place over it at the rim's edge)
+            t_ = np.array([-u_[1], u_[0]])
+            for rr, tt in [(56.8, 0.0), (56.5, 0.0), (57.1, 0.0)] + [(r_, t2) for r_ in (56.2, 55.9, 56.5) for t2 in (-1.5, 1.5, -2.5, 2.5)]:
                 for zz, dz in ((bb_[2], 1.0), (bb_[5], -1.0)):
-                    q_ = np.array([ax0[0] + rr * u_[0], ax0[1] + rr * u_[1], zz])
+                    q_ = np.array([ax0[0] + rr * u_[0] + tt * t_[0], ax0[1] + rr * u_[1] + tt * t_[1], zz])
                     f_ = try_screw('font ring', blk, q_, np.array([0.0, 0.0, dz]), 'M2', ['pt'])
                     if f_:
                         f_['a'], f_['b'] = 'font ring', blk
@@ -1382,6 +1442,12 @@ def plan():
                 continue
         else:
             got = fasten(a, b, size, prefer, j.get('gap') or 0.0)
+            if not got and size == 'M3':
+                # rev. 0.16c: the registry says M3 of small brackets and cheeks by habit; where it finds no room, M2
+                WHY.clear(); BLK.clear()
+                got = fasten(a, b, 'M2', prefer, j.get('gap') or 0.0)
+                if got:
+                    print(f'  {a} | {b}: M2 instead of M3', flush=True)
         if not got:
             fails.append(dict(a=a, b=b, fastener=f, note=j.get('note', '')))
             from collections import Counter as _C

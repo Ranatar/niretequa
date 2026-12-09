@@ -1,14 +1,14 @@
 {
  "numbers": {
-  "parts": 1860,
-  "unique_print": 388,
+  "parts": 1887,
+  "unique_print": 409,
   "rest_interferences": 0,
   "contacts": 113,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
-  "numbered": 127,
-  "numbered_top": 46,
+  "numbered": 125,
+  "numbered_top": 44,
   "numbered_rear": 48,
   "scen": {
    "shuttle": 42,
@@ -53,7 +53,7 @@
   ],
   "case_parts": 123,
   "case_inlays": 33,
-  "case_mass_g": 2599.0,
+  "case_mass_g": 2598.0,
   "case_extent": [
    [
     -265.8,
@@ -74,22 +74,22 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 5325.0,
+  "print_mass_g": 5324.0,
   "not_fit": [],
   "fast": {
-   "entries": 399,
-   "parts": 759,
-   "screws": 404,
-   "inserts": 224,
-   "tnuts": 96,
-   "nuts": 8,
-   "brackets": 15,
+   "entries": 414,
+   "parts": 786,
+   "screws": 420,
+   "inserts": 229,
+   "tnuts": 98,
+   "nuts": 11,
+   "brackets": 16,
    "grubs": 10,
    "plates": 64,
-   "ears": 222,
+   "ears": 237,
    "pressed": 19,
-   "redundant": 10,
-   "fails": 36
+   "redundant": 11,
+   "fails": 21
   }
  },
  "bom": [
@@ -113,7 +113,7 @@
    "mat": "алюминий",
    "note": "профиль 2020, 485 мм",
    "qty": 2,
-   "vol": 202154.72065097504,
+   "vol": 201976.3738716269,
    "names": [
     "frame side -1",
     "frame side +1"
@@ -155,7 +155,7 @@
    "mat": "сталь",
    "note": "линейная направляющая MGN12, 300 мм",
    "qty": 2,
-   "vol": 57600.0,
+   "vol": 55148.407842504224,
    "names": [
     "rail MGN12 -150",
     "rail MGN12 -20"
@@ -194,7 +194,7 @@
    "mat": "алюминий",
    "note": "профиль 2020, 252 мм",
    "qty": 2,
-   "vol": 105037.09196710466,
+   "vol": 104913.16376436755,
    "names": [
     "carriage post hi -1",
     "carriage post hi +1"
@@ -364,7 +364,7 @@
    "mat": "PETG",
    "note": "печатается двумя частями; стык над средней лапкой бруса, по винту М2 в каждую половину (ред. 0.16b)",
    "qty": 1,
-   "vol": 61247.96639768538,
+   "vol": 61298.0403892923,
    "names": [
     "key comb"
    ]
@@ -630,7 +630,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 2,
-   "vol": 16147.570995211649,
+   "vol": 16102.053404047056,
    "names": [
     "pivot bracket -148",
     "pivot bracket +148"
@@ -725,7 +725,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 46,
-   "vol": 141255.3605380188,
+   "vol": 141038.79803753464,
    "names": [
     "plate k00",
     "plate k01",
@@ -1168,7 +1168,7 @@
    "mat": "PETG",
    "note": "собачка храповика памяти, пружина 0,15 Н",
    "qty": 3,
-   "vol": 560.5342647353341,
+   "vol": 517.8945840339036,
    "names": [
     "memory pawl C",
     "memory pawl B",
@@ -1194,7 +1194,7 @@
    "mat": "PETG",
    "note": "накладка на щёку двигателя: ось секторов и ось собачек",
    "qty": 1,
-   "vol": 2047.1057112021351,
+   "vol": 2019.4508208765628,
    "names": [
     "sector bracket"
    ]
@@ -1206,7 +1206,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 1,
-   "vol": 3872.000045542527,
+   "vol": 3841.385370953318,
    "names": [
     "W follower bracket"
    ]
@@ -1254,7 +1254,7 @@
    "mat": "PETG",
    "note": "кронштейн оболочки троса W и собачки тяги Y на стойке повторителя W; стенка вдоль площадки тяги — от проворота (ред. 0.14)",
    "qty": 1,
-   "vol": 1762.363580983813,
+   "vol": 1884.365650982928,
    "names": [
     "W wire bracket"
    ]
@@ -1278,7 +1278,7 @@
    "mat": "PETG",
    "note": "собачка тяги Y: держит считанную ширину до подачи",
    "qty": 1,
-   "vol": 324.63722153000936,
+   "vol": 297.0060611699969,
    "names": [
     "W latch pawl"
    ]
@@ -1365,8 +1365,8 @@
    "vol": 396.69457130286446,
    "names": [
     "zero stop screw",
-    "grub M3 0198",
-    "grub M3 0233"
+    "grub M3 0196",
+    "grub M3 0231"
    ]
   },
   {
@@ -1436,7 +1436,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 1,
-   "vol": 293.9625,
+   "vol": 472.5136497055509,
    "names": [
     "stop carrier rod bracket"
    ]
@@ -1605,7 +1605,7 @@
    "mat": "PETG",
    "note": "направляющая толкателей; спереди — гребёнка, на зубьях лежат передние концы толкателей (ред. 0.16)",
    "qty": 1,
-   "vol": 17212.355500000005,
+   "vol": 17217.27700488307,
    "names": [
     "pusher guide"
    ]
@@ -1677,7 +1677,7 @@
    "mat": "PETG",
    "note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
    "qty": 7,
-   "vol": 1658.8181757216755,
+   "vol": 1639.3075903192864,
    "names": [
     "selector comb keeper l1",
     "selector comb keeper l2",
@@ -2370,7 +2370,7 @@
    "mat": "PETG",
    "note": "стойка с направляющей клина",
    "qty": 1,
-   "vol": 2512.191075247375,
+   "vol": 2505.8208326386944,
    "names": [
     "row detent post"
    ]
@@ -2394,7 +2394,7 @@
    "mat": "PETG",
    "note": "ушко пружины клина на стойке (ред. 0.14)",
    "qty": 1,
-   "vol": 382.83039447944736,
+   "vol": 369.60721038463595,
    "names": [
     "row detent wedge lug"
    ]
@@ -2553,7 +2553,7 @@
    "mat": "PETG",
    "note": "кольцо шрифта 106°, R 60, с окнами между рядами: несёт литерные блоки и кодовые гребёнки; на трёх штифтах, два винта с накаткой (ред. 0.16)",
    "qty": 1,
-   "vol": 25164.952049373875,
+   "vol": 25171.27689289015,
    "names": [
     "font ring"
    ]
@@ -2593,19 +2593,19 @@
    "vol": 239.37755299613679,
    "names": [
     "font ring inserts",
+    "insert M3 0149",
+    "insert M3 0150",
     "insert M3 0151",
     "insert M3 0152",
     "insert M3 0153",
     "insert M3 0154",
     "insert M3 0155",
-    "insert M3 0156",
-    "insert M3 0157",
+    "insert M3 0224",
+    "insert M3 0225",
     "insert M3 0226",
     "insert M3 0227",
     "insert M3 0228",
-    "insert M3 0229",
-    "insert M3 0230",
-    "insert M3 0231"
+    "insert M3 0229"
    ]
   },
   {
@@ -2699,7 +2699,7 @@
    "mat": "PETG",
    "note": "литерный блок: 8 литер, лицом вверх, слой 0,1",
    "qty": 1,
-   "vol": 3167.2924449652946,
+   "vol": 3159.4550762318745,
    "names": [
     "type block 7"
    ]
@@ -2747,7 +2747,7 @@
    "mat": "PETG",
    "note": "шкив ленты R 30 и колесо фиксатора с 11 вырезами",
    "qty": 1,
-   "vol": 36290.6974682187,
+   "vol": 36219.90096974506,
    "names": [
     "pulley and detent wheel"
    ]
@@ -3304,7 +3304,7 @@
    "mat": "PETG",
    "note": "модуль 1,0106 мм; печатается целиком, по диагонали стола",
    "qty": 1,
-   "vol": 9488.172700953508,
+   "vol": 9456.369016691278,
    "names": [
     "carriage rack"
    ]
@@ -3316,7 +3316,7 @@
    "mat": "PETG",
    "note": "планка полей на рейке каретки, пазы через зуб рейки (6u)",
    "qty": 1,
-   "vol": 3135.999999999997,
+   "vol": 3128.8265970816906,
    "names": [
     "margin strip"
    ]
@@ -3474,7 +3474,7 @@
    "mat": "Д16Т",
    "note": "рычаг возврата каретки и перевода строки: лист Д16Т 2 мм, рука к пишущему с отгибом вниз; ход около 30° до упора рейки, дальше ведёт каретку (ред. 0.16b)",
    "qty": 1,
-   "vol": 1999.9951001267705,
+   "vol": 1986.3316117001987,
    "names": [
     "return lever"
    ]
@@ -3486,7 +3486,7 @@
    "mat": "PETG",
    "note": "грибок рычага возврата на конце руки: винт М3 сверху сквозь руку во вставку М3×4 в грибке (ред. 0.16b)",
    "qty": 1,
-   "vol": 1723.6124917236461,
+   "vol": 1621.0415664266116,
    "names": [
     "return lever grip"
    ]
@@ -3559,7 +3559,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 1,
-   "vol": 29599.999999999825,
+   "vol": 29674.739088348182,
    "names": [
     "paper rest"
    ]
@@ -3571,7 +3571,7 @@
    "mat": "PETG",
    "note": "кронштейн подставки бумаги на торцевой стенке (ред. 0.14)",
    "qty": 2,
-   "vol": 5606.824120277513,
+   "vol": 5586.0535233272185,
    "names": [
     "paper rest arm -1",
     "paper rest arm +1"
@@ -4189,7 +4189,7 @@
    "mat": "PETG",
    "note": "тормозная шайба регулятора на стойке (два самореза в основание); левая опора оси; винт уставки скорости; к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
    "qty": 1,
-   "vol": 1470.3137640909233,
+   "vol": 1442.7494024268233,
    "names": [
     "governor brake plate"
    ]
@@ -4289,7 +4289,7 @@
    "mat": "сталь",
    "note": "кулачок: сталь 45 5 мм, закалка; ролик закалённый (ред. 0.14)",
    "qty": 1,
-   "vol": 3803.1804758836374,
+   "vol": 3696.1107033820363,
    "names": [
     "cam lift"
    ]
@@ -4301,7 +4301,7 @@
    "mat": "сталь",
    "note": "кулачок: сталь 45 5 мм, закалка; ролик закалённый (ред. 0.14)",
    "qty": 1,
-   "vol": 3803.1804758836374,
+   "vol": 3696.1107033820394,
    "names": [
     "cam rotate"
    ]
@@ -4349,7 +4349,7 @@
    "mat": "сталь",
    "note": "обратный кулачок: сталь 45 5 мм, закалка; профиль — основной через коромысло, в выстое отступ 0,5 мм (ред. 0.14)",
    "qty": 1,
-   "vol": 1541.3924104104808,
+   "vol": 1508.5824619616076,
    "names": [
     "cam rotate return"
    ]
@@ -4361,7 +4361,7 @@
    "mat": "сталь",
    "note": "обратный кулачок: сталь 45 5 мм, закалка; профиль — основной через коромысло, в выстое отступ 0,5 мм (ред. 0.14)",
    "qty": 1,
-   "vol": 3241.20865292766,
+   "vol": 3179.0090592150345,
    "names": [
     "cam lift return"
    ]
@@ -4385,7 +4385,7 @@
    "mat": "PETG",
    "note": "защёлка цикла; спускается последней точкой хода клавиши; упорная грань с накладкой из полиуретана 2 мм (ред. 0.14)",
    "qty": 1,
-   "vol": 615.9597008031915,
+   "vol": 588.3953391390916,
    "names": [
     "cycle stop latch"
    ]
@@ -4446,7 +4446,7 @@
    "mat": "PETG",
    "note": "крышка пазов направляющей толкателей, два винта М2 (ред. 0.16b)",
    "qty": 1,
-   "vol": 320.4836993344128,
+   "vol": 300.96720531109924,
    "names": [
     "cam rod guide cap"
    ]
@@ -4458,7 +4458,7 @@
    "mat": "PETG",
    "note": "к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
    "qty": 3,
-   "vol": 10309.936811610754,
+   "vol": 10282.296081672606,
    "names": [
     "cycle bearing block -153",
     "cycle bearing block 120",
@@ -4472,7 +4472,7 @@
    "mat": "PETG",
    "note": "щёка двигателя; печатается плашмя целиком (ред. 0.16b: была из двух частей встык); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
    "qty": 2,
-   "vol": 165457.88464838645,
+   "vol": 165448.68343062306,
    "names": [
     "motor cheek 175",
     "motor cheek 228"
@@ -4653,7 +4653,7 @@
    "mat": "PETG",
    "note": "упор оболочки троса сдвига на левой стенке, за концом плеча",
    "qty": 1,
-   "vol": 64.16792113176636,
+   "vol": 56.54741184829392,
    "names": [
     "shift cable bracket"
    ]
@@ -4677,7 +4677,7 @@
    "mat": "PETG",
    "note": "хомут на оси повторителей W и O: упор оболочки троса O за пальцем второго плеча",
    "qty": 1,
-   "vol": 248.277388083845,
+   "vol": 436.33955220714176,
    "names": [
     "O wire clip"
    ]
@@ -4713,7 +4713,7 @@
    "mat": "фанера",
    "note": "основание: фанера 4 мм под рамой, на винтах М5 с Т-гайками в нижние пазы профиля; детали, стоящие на основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14); 12 окон 5×18 мм под бобышками боковин рамок R, O, N — на полном ходу они уходят на 0,5 мм ниже фанеры (ред. 0.16b; были четыре прорези во всю длину рамок); 51 отверстий с зенковкой под винты деталей на основании (ред. 0.16b)",
    "qty": 1,
-   "vol": 1042545.5465588535,
+   "vol": 1042332.8476565479,
    "names": [
     "base plate"
    ]
@@ -4849,7 +4849,7 @@
    "mat": "PETG",
    "note": "подвес направляющей толкателей к гребёнке выбора (ред. 0.14)",
    "qty": 2,
-   "vol": 627.9690052966772,
+   "vol": 811.3910965927986,
    "names": [
     "pusher guide hanger -1",
     "pusher guide hanger +1"
@@ -4912,7 +4912,7 @@
    "mat": "PETG",
    "note": "стенка корпуса; орнамент — серебром, сменой прутка на высоте лица",
    "qty": 6,
-   "vol": 511666.9883865481,
+   "vol": 511060.57242993783,
    "names": [
     "case right wall 1",
     "case right wall 2",
@@ -5207,8 +5207,8 @@
    "group": "frame",
    "mat": "алюминий",
    "note": "уголок 20×20 для профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
-   "qty": 15,
-   "vol": 30306.57382620355,
+   "qty": 16,
+   "vol": 32327.012081283785,
    "names": [
     "bracket M5 0001",
     "bracket M5 0002",
@@ -5224,7 +5224,8 @@
     "bracket M5 0012",
     "bracket M5 0013",
     "bracket M5 0014",
-    "bracket M5 0015"
+    "bracket M5 0015",
+    "bracket M5 0396"
    ]
   },
   {
@@ -5233,8 +5234,8 @@
    "group": "frame",
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
-   "qty": 48,
-   "vol": 20487.696421665663,
+   "qty": 50,
+   "vol": 21333.26063408564,
    "names": [
     "screw M5 0001/1",
     "screw M5 0001/2",
@@ -5283,7 +5284,9 @@
     "screw M5 0071",
     "screw M5 0072",
     "screw M5 0073",
-    "screw M5 0074"
+    "screw M5 0074",
+    "screw M5 0396/1",
+    "screw M5 0396/2"
    ]
   },
   {
@@ -5292,8 +5295,8 @@
    "group": "frame",
    "mat": "сталь",
    "note": "Т-гайка M5 для паза 6 профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
-   "qty": 72,
-   "vol": 10079.381180017042,
+   "qty": 74,
+   "vol": 10359.36399057307,
    "names": [
     "T-nut M5 0001/1",
     "T-nut M5 0001/2",
@@ -5355,6 +5358,8 @@
     "T-nut M5 0072",
     "T-nut M5 0073",
     "T-nut M5 0074",
+    "T-nut M5 0132",
+    "T-nut M5 0133",
     "T-nut M5 0134",
     "T-nut M5 0135",
     "T-nut M5 0136",
@@ -5365,8 +5370,8 @@
     "T-nut M5 0141",
     "T-nut M5 0142",
     "T-nut M5 0143",
-    "T-nut M5 0144",
-    "T-nut M5 0145"
+    "T-nut M5 0396/1",
+    "T-nut M5 0396/2"
    ]
   },
   {
@@ -5393,6 +5398,8 @@
     "screw M5 0017",
     "screw M5 0018",
     "screw M5 0019",
+    "screw M5 0132",
+    "screw M5 0133",
     "screw M5 0134",
     "screw M5 0135",
     "screw M5 0136",
@@ -5402,9 +5409,7 @@
     "screw M5 0140",
     "screw M5 0141",
     "screw M5 0142",
-    "screw M5 0143",
-    "screw M5 0144",
-    "screw M5 0145"
+    "screw M5 0143"
    ]
   },
   {
@@ -5447,10 +5452,10 @@
    "vol": 572.7430821880981,
    "names": [
     "screw M3 0033",
-    "screw M3 0191",
-    "screw M3 0197",
-    "screw M3 0211",
-    "screw M3 0212"
+    "screw M3 0189",
+    "screw M3 0195",
+    "screw M3 0209",
+    "screw M3 0210"
    ]
   },
   {
@@ -5463,20 +5468,20 @@
    "vol": 1676.8994358688647,
    "names": [
     "screw M3 0034",
+    "screw M3 0149",
+    "screw M3 0150",
     "screw M3 0151",
     "screw M3 0152",
     "screw M3 0153",
     "screw M3 0154",
     "screw M3 0155",
-    "screw M3 0156",
-    "screw M3 0157",
-    "screw M3 0219",
+    "screw M3 0217",
+    "screw M3 0224",
+    "screw M3 0225",
     "screw M3 0226",
     "screw M3 0227",
     "screw M3 0228",
-    "screw M3 0229",
-    "screw M3 0230",
-    "screw M3 0231"
+    "screw M3 0229"
    ]
   },
   {
@@ -5497,15 +5502,17 @@
     "insert M3 0043",
     "insert M3 0054",
     "insert M3 0059",
-    "insert M3 0158",
-    "insert M3 0159",
-    "insert M3 0195",
-    "insert M3 0198",
-    "insert M3 0213",
-    "insert M3 0216",
+    "insert M3 0156",
+    "insert M3 0157",
+    "insert M3 0193",
+    "insert M3 0196",
+    "insert M3 0211",
+    "insert M3 0214",
+    "insert M3 0219",
+    "insert M3 0220",
     "insert M3 0221",
-    "insert M3 0222",
-    "insert M3 0223",
+    "insert M3 0231",
+    "insert M3 0232",
     "insert M3 0233",
     "insert M3 0234",
     "insert M3 0235",
@@ -5591,8 +5598,8 @@
     "insert M3 0315",
     "insert M3 0316",
     "insert M3 0317",
-    "insert M3 0318",
     "insert M3 0319",
+    "insert M3 0320",
     "insert M3 0321",
     "insert M3 0322",
     "insert M3 0323",
@@ -5601,8 +5608,8 @@
     "insert M3 0326",
     "insert M3 0327",
     "insert M3 0328",
-    "insert M3 0329",
     "insert M3 0330",
+    "insert M3 0331",
     "insert M3 0332",
     "insert M3 0333",
     "insert M3 0334",
@@ -5627,19 +5634,17 @@
     "insert M3 0353",
     "insert M3 0354",
     "insert M3 0355",
-    "insert M3 0356",
-    "insert M3 0357",
-    "insert M3 0360",
-    "insert M3 0361",
-    "insert M3 0364",
-    "insert M3 0365",
-    "insert M3 0369",
-    "insert M3 0370",
-    "insert M3 0377",
-    "insert M3 0380",
-    "insert M3 0381",
-    "insert M3 0385",
-    "insert M3 0399"
+    "insert M3 0358",
+    "insert M3 0359",
+    "insert M3 0362",
+    "insert M3 0363",
+    "insert M3 0367",
+    "insert M3 0368",
+    "insert M3 0375",
+    "insert M3 0378",
+    "insert M3 0379",
+    "insert M3 0383",
+    "insert M3 0414"
    ]
   },
   {
@@ -5649,7 +5654,7 @@
    "mat": "сталь",
    "note": "винт M3×8 потайной: space comb — key comb tab 0 (ред. 0.16b, fasteners.py)",
    "qty": 54,
-   "vol": 3488.475644886501,
+   "vol": 3488.4756448865014,
    "names": [
     "screw M3 0035",
     "screw M3 0036",
@@ -5696,15 +5701,15 @@
     "screw M3 0123",
     "screw M3 0124",
     "screw M3 0125",
-    "screw M3 0126",
-    "screw M3 0127",
+    "screw M3 0128",
+    "screw M3 0129",
     "screw M3 0130",
     "screw M3 0131",
-    "screw M3 0132",
-    "screw M3 0133",
-    "screw M3 0213",
-    "screw M3 0216",
-    "screw M3 0223"
+    "screw M3 0211",
+    "screw M3 0214",
+    "screw M3 0221",
+    "screw M3 0408",
+    "screw M3 0409"
    ]
   },
   {
@@ -5719,7 +5724,7 @@
     "grub M2 0037",
     "grub M2 0038",
     "grub M2 0039",
-    "grub M2 0147"
+    "grub M2 0145"
    ]
   },
   {
@@ -5728,8 +5733,8 @@
    "group": "levers",
    "mat": "латунь",
    "note": "резьбовая вставка M2 под установочный винт: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
-   "qty": 10,
-   "vol": 176.06165024183434,
+   "qty": 14,
+   "vol": 273.80940197120765,
    "names": [
     "insert M2 0037",
     "insert M2 0038",
@@ -5737,10 +5742,14 @@
     "insert M2 0046",
     "insert M2 0050",
     "insert M2 0051",
-    "insert M2 0147",
-    "insert M2 0208",
-    "insert M2 0209",
-    "insert M2 0398"
+    "insert M2 0145",
+    "insert M2 0206",
+    "insert M2 0207",
+    "insert M2 0399",
+    "insert M2 0401",
+    "insert M2 0403",
+    "insert M2 0404",
+    "insert M2 0413"
    ]
   },
   {
@@ -5749,8 +5758,8 @@
    "group": "sectors",
    "mat": "сталь",
    "note": "винт M3×8 с цилиндрической головкой: W wire bracket — W latch pawl (ред. 0.16b, fasteners.py)",
-   "qty": 156,
-   "vol": 19588.904289198537,
+   "qty": 157,
+   "vol": 19714.47418848827,
    "names": [
     "screw M3 0040",
     "screw M3 0041",
@@ -5768,13 +5777,15 @@
     "screw M3 0080",
     "screw M3 0081",
     "screw M3 0082",
+    "screw M3 0146",
+    "screw M3 0147",
     "screw M3 0148",
-    "screw M3 0149",
-    "screw M3 0150",
-    "screw M3 0158",
-    "screw M3 0159",
-    "screw M3 0224",
-    "screw M3 0225",
+    "screw M3 0156",
+    "screw M3 0157",
+    "screw M3 0222",
+    "screw M3 0223",
+    "screw M3 0232",
+    "screw M3 0233",
     "screw M3 0234",
     "screw M3 0235",
     "screw M3 0236",
@@ -5859,8 +5870,8 @@
     "screw M3 0315",
     "screw M3 0316",
     "screw M3 0317",
-    "screw M3 0318",
     "screw M3 0319",
+    "screw M3 0320",
     "screw M3 0321",
     "screw M3 0322",
     "screw M3 0323",
@@ -5869,8 +5880,8 @@
     "screw M3 0326",
     "screw M3 0327",
     "screw M3 0328",
-    "screw M3 0329",
     "screw M3 0330",
+    "screw M3 0331",
     "screw M3 0332",
     "screw M3 0333",
     "screw M3 0334",
@@ -5895,19 +5906,18 @@
     "screw M3 0353",
     "screw M3 0354",
     "screw M3 0355",
-    "screw M3 0356",
-    "screw M3 0357",
-    "screw M3 0360",
-    "screw M3 0361",
-    "screw M3 0364",
-    "screw M3 0365",
-    "screw M3 0369",
-    "screw M3 0370",
-    "screw M3 0377",
-    "screw M3 0380",
-    "screw M3 0381",
-    "screw M3 0385",
-    "screw M3 0399"
+    "screw M3 0358",
+    "screw M3 0359",
+    "screw M3 0362",
+    "screw M3 0363",
+    "screw M3 0367",
+    "screw M3 0368",
+    "screw M3 0375",
+    "screw M3 0378",
+    "screw M3 0379",
+    "screw M3 0383",
+    "screw M3 0412",
+    "screw M3 0414"
    ]
   },
   {
@@ -5916,11 +5926,13 @@
    "group": "select",
    "mat": "сталь",
    "note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper l1 — selector comb (ред. 0.16b, fasteners.py)",
-   "qty": 14,
-   "vol": 478.52163953913123,
+   "qty": 15,
+   "vol": 512.7017566490691,
    "names": [
     "screw M2 0044",
     "screw M2 0045",
+    "screw M2 0197",
+    "screw M2 0198",
     "screw M2 0199",
     "screw M2 0200",
     "screw M2 0201",
@@ -5928,11 +5940,10 @@
     "screw M2 0203",
     "screw M2 0204",
     "screw M2 0205",
-    "screw M2 0206",
-    "screw M2 0207",
-    "screw M2 0232",
-    "screw M2 0320",
-    "screw M2 0331"
+    "screw M2 0230",
+    "screw M2 0318",
+    "screw M2 0329",
+    "screw M2 0410"
    ]
   },
   {
@@ -5941,17 +5952,19 @@
    "group": "select",
    "mat": "сталь",
    "note": "винт M2×6 с цилиндрической головкой: selector comb — selector comb keeper r1 (ред. 0.16b, fasteners.py)",
-   "qty": 8,
-   "vol": 326.34309456965354,
+   "qty": 10,
+   "vol": 407.9288682120675,
    "names": [
     "screw M2 0046",
+    "screw M2 0182",
+    "screw M2 0183",
     "screw M2 0184",
     "screw M2 0185",
     "screw M2 0186",
-    "screw M2 0187",
-    "screw M2 0188",
-    "screw M2 0208",
-    "screw M2 0209"
+    "screw M2 0206",
+    "screw M2 0207",
+    "screw M2 0399",
+    "screw M2 0401"
    ]
   },
   {
@@ -5960,14 +5973,15 @@
    "group": "select",
    "mat": "сталь",
    "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r2 — selector comb (ред. 0.16b, fasteners.py)",
-   "qty": 5,
-   "vol": 234.57910869524048,
+   "qty": 6,
+   "vol": 281.4949304342887,
    "names": [
     "screw M2 0047",
     "screw M2 0048",
     "screw M2 0049",
-    "screw M2 0214",
-    "screw M2 0215"
+    "screw M2 0212",
+    "screw M2 0213",
+    "screw M2 0403"
    ]
   },
   {
@@ -5976,12 +5990,15 @@
    "group": "select",
    "mat": "сталь",
    "note": "гайка M2: selector comb keeper r2 — selector comb (ред. 0.16b, fasteners.py)",
-   "qty": 3,
-   "vol": 51.815707207825255,
+   "qty": 6,
+   "vol": 103.63141441565105,
    "names": [
     "nut M2 0047",
     "nut M2 0048",
-    "nut M2 0049"
+    "nut M2 0049",
+    "nut M2 0400",
+    "nut M2 0402",
+    "nut M2 0411"
    ]
   },
   {
@@ -6007,7 +6024,7 @@
    "vol": 95.67600207539942,
    "names": [
     "screw M3 0052",
-    "screw M3 0397"
+    "screw M3 0395"
    ]
   },
   {
@@ -6020,7 +6037,7 @@
    "vol": 306.2462128400416,
    "names": [
     "screw M3 0053",
-    "screw M3 0196"
+    "screw M3 0194"
    ]
   },
   {
@@ -6054,8 +6071,8 @@
    "group": "levers",
    "mat": "латунь",
    "note": "резьбовая вставка M3: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
-   "qty": 49,
-   "vol": 1084.8624269404727,
+   "qty": 50,
+   "vol": 1107.00247646987,
    "names": [
     "insert M3 0083",
     "insert M3 0084",
@@ -6100,12 +6117,13 @@
     "insert M3 0123",
     "insert M3 0124",
     "insert M3 0125",
-    "insert M3 0126",
-    "insert M3 0127",
+    "insert M3 0128",
+    "insert M3 0129",
     "insert M3 0130",
     "insert M3 0131",
-    "insert M3 0132",
-    "insert M3 0133"
+    "insert M3 0408",
+    "insert M3 0409",
+    "insert M3 0412"
    ]
   },
   {
@@ -6117,8 +6135,8 @@
    "qty": 2,
    "vol": 51.440686387423824,
    "names": [
-    "screw 2.2 0128",
-    "screw 2.2 0129"
+    "screw 2.2 0126",
+    "screw 2.2 0127"
    ]
   },
   {
@@ -6130,8 +6148,8 @@
    "qty": 2,
    "vol": 317.26749569215656,
    "names": [
-    "screw M3 0146",
-    "screw M3 0210"
+    "screw M3 0144",
+    "screw M3 0208"
    ]
   },
   {
@@ -6141,8 +6159,10 @@
    "mat": "сталь",
    "note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
    "qty": 28,
-   "vol": 1450.1099224407938,
+   "vol": 3901.702079936569,
    "names": [
+    "screw M3 0158",
+    "screw M3 0159",
     "screw M3 0160",
     "screw M3 0161",
     "screw M3 0162",
@@ -6165,12 +6185,10 @@
     "screw M3 0179",
     "screw M3 0180",
     "screw M3 0181",
-    "screw M3 0182",
-    "screw M3 0183",
-    "screw M3 0195",
-    "screw M3 0220",
-    "screw M3 0221",
-    "screw M3 0222"
+    "screw M3 0193",
+    "screw M3 0218",
+    "screw M3 0219",
+    "screw M3 0220"
    ]
   },
   {
@@ -6182,6 +6200,8 @@
    "qty": 24,
    "vol": 4035.7657416020443,
    "names": [
+    "T-nut M3 0158",
+    "T-nut M3 0159",
     "T-nut M3 0160",
     "T-nut M3 0161",
     "T-nut M3 0162",
@@ -6203,9 +6223,7 @@
     "T-nut M3 0178",
     "T-nut M3 0179",
     "T-nut M3 0180",
-    "T-nut M3 0181",
-    "T-nut M3 0182",
-    "T-nut M3 0183"
+    "T-nut M3 0181"
    ]
   },
   {
@@ -6217,9 +6235,9 @@
    "qty": 3,
    "vol": 370.09692815793403,
    "names": [
-    "screw M3 0189",
-    "screw M3 0193",
-    "screw M3 0218"
+    "screw M3 0187",
+    "screw M3 0191",
+    "screw M3 0216"
    ]
   },
   {
@@ -6231,8 +6249,8 @@
    "qty": 2,
    "vol": 333.79941997032824,
    "names": [
-    "screw M3 0190",
-    "screw M3 0192"
+    "screw M3 0188",
+    "screw M3 0190"
    ]
   },
   {
@@ -6244,11 +6262,11 @@
    "qty": 5,
    "vol": 231.7076001828925,
    "names": [
+    "nut M3 0188",
     "nut M3 0190",
     "nut M3 0192",
     "nut M3 0194",
-    "nut M3 0196",
-    "nut M3 0220"
+    "nut M3 0218"
    ]
   },
   {
@@ -6260,7 +6278,7 @@
    "qty": 1,
    "vol": 92.15460796151785,
    "names": [
-    "screw M3 0194"
+    "screw M3 0192"
    ]
   },
   {
@@ -6272,7 +6290,7 @@
    "qty": 1,
    "vol": 65.2846264925723,
    "names": [
-    "screw M2 0217"
+    "screw M2 0215"
    ]
   },
   {
@@ -6284,32 +6302,32 @@
    "qty": 26,
    "vol": 2749.0213440541265,
    "names": [
-    "screw M3 0358",
-    "screw M3 0359",
-    "screw M3 0362",
-    "screw M3 0363",
+    "screw M3 0356",
+    "screw M3 0357",
+    "screw M3 0360",
+    "screw M3 0361",
+    "screw M3 0364",
+    "screw M3 0365",
     "screw M3 0366",
-    "screw M3 0367",
-    "screw M3 0368",
+    "screw M3 0369",
+    "screw M3 0370",
     "screw M3 0371",
     "screw M3 0372",
     "screw M3 0373",
     "screw M3 0374",
-    "screw M3 0375",
     "screw M3 0376",
-    "screw M3 0378",
-    "screw M3 0379",
+    "screw M3 0377",
+    "screw M3 0380",
+    "screw M3 0381",
     "screw M3 0382",
-    "screw M3 0383",
     "screw M3 0384",
+    "screw M3 0385",
     "screw M3 0386",
     "screw M3 0387",
     "screw M3 0388",
     "screw M3 0389",
-    "screw M3 0390",
-    "screw M3 0391",
-    "screw M3 0395",
-    "screw M3 0396"
+    "screw M3 0393",
+    "screw M3 0394"
    ]
   },
   {
@@ -6318,12 +6336,13 @@
    "group": "case",
    "mat": "сталь",
    "note": "винт для пластика M2×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case lip 2 — case lip 5 (ред. 0.16b, fasteners.py)",
-   "qty": 3,
-   "vol": 126.05242141432552,
+   "qty": 4,
+   "vol": 168.06989521910043,
    "names": [
+    "screw M2 0390",
+    "screw M2 0391",
     "screw M2 0392",
-    "screw M2 0393",
-    "screw M2 0394"
+    "screw M2 0407"
    ]
   },
   {
@@ -6335,8 +6354,71 @@
    "qty": 2,
    "vol": 88.08907402412055,
    "names": [
-    "washer M3 0395",
-    "washer M3 0396"
+    "washer M3 0393",
+    "washer M3 0394"
+   ]
+  },
+  {
+   "id": "screwM5x35csk",
+   "kind": "buy",
+   "group": "frame",
+   "mat": "сталь",
+   "note": "винт M5×35 потайной: frame side -1 — carriage post hi -1 (ред. 0.16b, fasteners.py)",
+   "qty": 2,
+   "vol": 1399.4002260696964,
+   "names": [
+    "screw M5 0397",
+    "screw M5 0398"
+   ]
+  },
+  {
+   "id": "screwM2x16",
+   "kind": "buy",
+   "group": "sectors",
+   "mat": "сталь",
+   "note": "винт M2×16 с цилиндрической головкой: W wire bracket — W follower bracket (ред. 0.16b, fasteners.py)",
+   "qty": 1,
+   "vol": 71.4075614104138,
+   "names": [
+    "screw M2 0400"
+   ]
+  },
+  {
+   "id": "screwM2x25",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "винт M2×25 с цилиндрической головкой: pusher guide hanger +1 — pusher guide (ред. 0.16b, fasteners.py)",
+   "qty": 2,
+   "vol": 197.92153708140128,
+   "names": [
+    "screw M2 0402",
+    "screw M2 0411"
+   ]
+  },
+  {
+   "id": "screwM2x18",
+   "kind": "buy",
+   "group": "carriage",
+   "mat": "сталь",
+   "note": "винт M2×18 с цилиндрической головкой: paper rest arm -1 — paper rest (ред. 0.16b, fasteners.py)",
+   "qty": 1,
+   "vol": 77.53049632825582,
+   "names": [
+    "screw M2 0404"
+   ]
+  },
+  {
+   "id": "screwPTM2x18",
+   "kind": "buy",
+   "group": "carriage",
+   "mat": "сталь",
+   "note": "винт для пластика M2×18 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper rest arm +1 — paper rest (ред. 0.16b, fasteners.py)",
+   "qty": 2,
+   "vol": 115.38437438889872,
+   "names": [
+    "screw M2 0405",
+    "screw M2 0406"
    ]
   },
   {
@@ -6348,7 +6430,7 @@
    "qty": 1,
    "vol": 53.03875665688938,
    "names": [
-    "screw M2 0398"
+    "screw M2 0413"
    ]
   }
  ],

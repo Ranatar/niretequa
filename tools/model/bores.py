@@ -16,6 +16,9 @@ AXLE = re.compile(r'(axle|shaft|\bpin\b|pin [a-z0-9]|\brod\b|rod [A-Z]|axis|arbo
 GEARS = {frozenset(p) for p in (('governor gear', 'governor pinion'), ('carriage rack', 'escapement wheel and pinion'),
                                   ('barrel gear', 'int1 pinion'), ('int1 gear', 'int2 pinion'), ('winding gear', 'winding pinion'))}
 RAILS = re.compile(r'\brail\b')
+# rev. 0.16c: the fasteners of fasteners.py and feet.py: they always sit in the other part (a screw's head in a rail's
+# counterbore, an insert in a part whose name looks like an axle's, a screw in a case inlay)
+FAST = re.compile(r'^(screw|grub|insert|nut|T-nut|washer|bracket) ')
 
 
 def _decide(a, b, v):
@@ -24,6 +27,9 @@ def _decide(a, b, v):
         return (a, b, 'view') if a.kind == 'ref' else (b, a, 'view')
     if {a.name, b.name} == {'rotate amplifier', 'tape slider MGN7H'}:   # the output pin in the M2 hole of the carriage's top
         return (b, a, 'view') if a.name == 'rotate amplifier' else (a, b, 'view')
+    fa, fb = bool(FAST.match(a.name)), bool(FAST.match(b.name))
+    if fa != fb:
+        return (b, a, 'all') if fa else (a, b, 'all')
     if frozenset((a.name, b.name)) in GEARS:
         return None, None, 'зубья в зацеплении'
     if a.kind == 'inlay' or b.kind == 'inlay':
@@ -59,6 +65,74 @@ def plan(parts):
     return cut, left
 
 
+SLIVER = 0.05        # mm3: a shell smaller than this (a cube of 0.37 mm, under the 0.4 mm nozzle) is a sliver of a cut
+#                      along a coinciding face, not a body; build.py drops such slivers from the STL
+
+
+def bodies(m):
+    """rev. 0.16c: the solid bodies of a mesh; a cut that leaves a closed cavity (a set screw cut from a hub before the
+    shaft's bore, an insert before its screw's hole) adds a shell of negative volume, which is not a piece"""
+    return sum(1 for c in m.decompose() if c.volume() > SLIVER)
+
+
+_GRUB_D = None
+
+
+def _grub_dir(name):
+    """the direction a set screw of fasteners.py points (into its rod), from its entry in data/fasteners.json"""
+    global _GRUB_D
+    if _GRUB_D is None:
+        try:
+            import fasteners as _FA
+            _GRUB_D = {i + 1: e['d'] for i, e in enumerate(_FA.load().get('fasteners', [])) if e['type'] == 'grub'}
+        except Exception:
+            _GRUB_D = {}
+    try:
+        return _GRUB_D.get(int(name.split()[2].split('/')[0]))
+    except (IndexError, ValueError):
+        return None
+
+
+def _grub_hole(name, m, host=None, inward=1.5, cap=12.0):
+    """rev. 0.16c: the hole of a set screw: its own shape is sunk under the hub's face and only touches the shaft, so cut
+    by itself it leaves a closed cavity, and where the hub's face is curved (a cam) a cap over it. The hole runs inward
+    mm past its inner end (into the shaft's bore) and outward to where it leaves the host's material (rays over its
+    section, the farthest first exit and 0.3 mm more; a rim beyond a gap is not reached), at most cap mm"""
+    import numpy as np
+    from manifold3d import Manifold
+    d = _grub_dir(name)
+    if d is None:                                   # not one of fasteners.py's: along its axis both ways
+        V = np.asarray(m.to_mesh().vert_properties)[:, :3]
+        c = V.mean(0)
+        w, E = np.linalg.eigh((V - c).T @ (V - c))
+        a = E[:, 2]
+        return Manifold.batch_hull([m.translate(tuple(-inward * a)), m.translate(tuple(inward * a))])
+    d = np.asarray(d, float) / np.linalg.norm(d)
+    out = 1.5
+    if host is not None:
+        import trimesh, geo
+        V = np.asarray(m.to_mesh().vert_properties)[:, :3]
+        t = V @ (-d)
+        end = V[t > t.max() - 1e-3].mean(0)            # the centre of the outer end
+        r = float(np.linalg.norm((V - V.mean(0)) - np.outer((V - V.mean(0)) @ d, d), axis=1).max())
+        HV, HF = geo.to_arrays(host)
+        T = trimesh.Trimesh(HV, HF, process=False)
+        u = np.cross(d, [1.0, 0, 0] if abs(d[0]) < 0.9 else [0, 1.0, 0]); u /= np.linalg.norm(u); w_ = np.cross(d, u)
+        exits = []
+        for k in range(16):
+            ang = 2 * np.pi * k / 16
+            for rr in (0.0, 0.95 * r):
+                o = end + rr * (np.cos(ang) * u + np.sin(ang) * w_) + 0.01 * d
+                loc, _, _ = T.ray.intersects_location([o], [-d])
+                if len(loc):
+                    s_ = np.sort((loc - o) @ (-d))
+                    # inside the material at the start: the first hit is where the ray leaves it
+                    exits.append(float(s_[0]) if T.contains([o + 0.05 * (-d)])[0] else 0.0)
+        if exits:
+            out = min(cap, max(exits) + 0.3)
+    return Manifold.batch_hull([m.translate(tuple(inward * d)), m.translate(tuple(-max(out, 0.3) * d))])
+
+
 def apply(parts, cuts, scope):
     """{host name: new mesh} for scope 'stl' (no inlays) or 'view' (all); hosts that would fall apart keep their mesh
     (listed in the second result)."""
@@ -69,19 +143,22 @@ def apply(parts, cuts, scope):
             continue
         if c['host'] in by and c['guest'] in by:
             h, g = c['host'], c['guest']
-            # the other way round when the cut would split the host (a post that goes into a spool, a pinion on a crank)
-            m2 = by[h].mesh - by[g].mesh
-            if (m2.is_empty() or len(m2.decompose()) > len(by[h].mesh.decompose())) and c['scope'] != 'view':
-                h, g = g, h
+            # the other way round when the cut would split the host (a post that goes into a spool, a pinion on a crank);
+            # never for a fastener (rev. 0.16c): a cut that splits its part is listed, not made the other way round
+            if not FAST.match(g):
+                m2 = by[h].mesh - by[g].mesh
+                if (m2.is_empty() or bodies(m2) > bodies(by[h].mesh)) and c['scope'] != 'view':
+                    h, g = g, h
             guests.setdefault(h, []).append(g)
     out, split = {}, []
     for h, gs in guests.items():
         m0 = by[h].mesh
-        n0 = len(m0.decompose())
+        n0 = bodies(m0)
         m = m0
         for g in gs:
-            m2 = m - by[g].mesh
-            if m2.is_empty() or len(m2.decompose()) > n0:
+            gm = _grub_hole(g, by[g].mesh, m0) if g.startswith('grub ') and not FAST.match(h) else by[g].mesh
+            m2 = m - gm
+            if m2.is_empty() or bodies(m2) > n0:
                 split.append((h, g))
                 continue
             m = m2

@@ -228,5 +228,24 @@ num = dict(parts=N['parts'], printfiles=len(PR), printpieces=tot_q, printmass=f(
            caseh=f(N['case_extent'][1][2], 0),
            mechmass=f((tot_m - agg['корпус (ред. 0.12)']['mass']) / 1000, 1) if 'корпус (ред. 0.12)' in agg else f(tot_m / 1000, 1),
            casepmass=f(agg['корпус (ред. 0.12)']['mass'] / 1000, 1) if 'корпус (ред. 0.12)' in agg else '0')
+# rev. 0.16c: the STL folders of the parts not printed (stock_parts.json of build.py): shapes and parts in each
+_SP = json.load(open(os.path.join(paths.MODEL, 'stock_parts.json'), encoding='utf-8'))
+for _k in ('cut', 'buy', 'fast'):
+    num[f'stock{_k}files'] = str(len(_SP.get(_k, [])))
+    num[f'stock{_k}parts'] = str(sum(r['qty'] for r in _SP.get(_k, [])))
+# rev. 0.16c: the joints whose fastener found no room, with what is proposed for each (data/fast_todo.json)
+_FJ = json.load(open(os.path.join(paths.ROOT, 'data', 'fasteners.json'), encoding='utf-8'))
+_TODO = json.load(open(os.path.join(paths.ROOT, 'data', 'fast_todo.json'), encoding='utf-8'))['todo']
+_TT = lambda t: t.replace('_', '\\_').replace('&', '\\&').replace('#', '\\#')
+with open(paths.tex('tab_fast_fails.tex'), 'w') as _f:
+    for r in _FJ.get('fails', []):
+        _t = _TODO.get(f"{r['a']}|{r['b']}") or _TODO.get(f"{r['b']}|{r['a']}") or '—'
+        _f.write(f"\\texttt{{\\footnotesize {_TT(r['a'])}}} & \\texttt{{\\footnotesize {_TT(r['b'])}}} & "
+                 f"{_TT(r.get('fastener') or '—')} & {_TT(_t)} \\\\\n")
+# rev. 0.16c: cuts not made because they would split the part (bores.py), the fasteners among them
+_BJ = json.load(open(os.path.join(paths.MODEL, 'bores.json'), encoding='utf-8'))
+_FR = re.compile(r'^(screw|grub|insert|nut|T-nut|washer|bracket) ')
+num['boressplit'] = str(len({tuple(x) for x in _BJ.get('split', [])}))
+num['boressplitprint'] = str(len({tuple(x) for x in _BJ.get('split', []) if not x[0].startswith('bracket M')}))
 w('model_num.tex', ''.join(f'\\newcommand\\m{k}{{{v}}}\n' for k, v in num.items()))
 print(num)

@@ -60,12 +60,18 @@ _view_m, _split_v = bores.apply(parts, _cuts, 'view')
 json.dump(dict(cuts=_cuts, left=_left, split=sorted(set(map(tuple, _split_s + _split_v)))), open(os.path.join(out, 'bores.json'), 'w'),
           ensure_ascii=False, indent=1)
 _no_rebuild = []
+_by0 = {p.name: p for p in parts}
 def _rebored(p):
-    if p.name not in _stl_m:
+    # rev. 0.16c: a case panel or pillar printed with its silver pieces is rebuilt when only those got holes, too
+    inl_names = [n for n in getattr(p.printable, 'inlays', []) if n in _by0]
+    if p.name not in _stl_m and not any(n in _stl_m for n in inl_names):
         return p
-    q = dataclasses.replace(p, mesh=_stl_m[p.name])
+    q = dataclasses.replace(p, mesh=_stl_m.get(p.name, p.mesh))
     if p.printable is not None:
-        if hasattr(p.printable, 'rebuild'):
+        if hasattr(p.printable, 'rebuild') and inl_names:
+            inls = [_stl_m.get(n, _by0[n].mesh) for n in inl_names]
+            q.printable = (lambda f, m, il: (lambda: f(m, il)))(p.printable.rebuild, q.mesh, inls)
+        elif hasattr(p.printable, 'rebuild'):
             q.printable = (lambda f, m: (lambda: f(m)))(p.printable.rebuild, _stl_m[p.name])
         else:
             # rev. 0.16b: the laying out found from the part as built (a rigid motion of the same vertices) and put on
@@ -143,8 +149,14 @@ for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: _num[_key[kv[0]
         where = rear
     else:
         mm, where = relief.number_part(mm, num_, bottom_only=u['bom'].startswith('case'))   # rev. 0.12: the case's faces stay clean
-    bodies = len(mm.decompose())
+    # rev. 0.16c: slivers of no volume that a cut along a coinciding face may leave are dropped; a closed cavity (a
+    # shell of negative volume) is a fault as a second body is
+    _cs = mm.decompose()
+    assert not any(c.volume() < -bores.SLIVER for c in _cs), f'{u["names"][0]}: a closed cavity'
+    _cs = [c for c in _cs if c.volume() > bores.SLIVER]
+    bodies = len(_cs)
     assert bodies == 1, f'{u["names"][0]}: {bodies} bodies'
+    mm = _cs[0]
     base = SAFE(u['names'][0].replace(' ', '_'))
     suf = f"_p{u['piece'] + 1}" if u['npcs'] > 1 else ''
     fn = f"{num_}_{SAFE(u['bom'])}__{base}{suf}" + (f"_x{len(u['names'])}" if len(u['names']) > 1 else '') + '.stl'
@@ -173,22 +185,92 @@ def _sig(V):
     return hashlib.md5(Vn[np.lexsort(Vn.T[::-1])].tobytes()).hexdigest()
 
 
-def _export_kind(kind, sub):
+# rev. 0.16c: one file per shape, whatever the triangulation and however the part is turned in the machine (a pin of a
+# comb at another angle, a bracket whose faces another cut split differently): the two surfaces laid on their principal
+# axes and matched by a proper rotation only (a left and a right bent rod stay two files), checked point by point
+import trimesh as _tm
+from scipy.spatial import cKDTree as _KD
+SAME_TOL = 0.05                  # mm: farthest a point of one surface may be from the other
+
+
+def _frame(mesh):
+    """the mesh's centre of mass, principal axes (columns, right-handed) and moments"""
+    c = mesh.center_mass
+    I = mesh.moment_inertia
+    w, E = np.linalg.eigh(I)
+    if np.linalg.det(E) < 0:
+        E[:, 2] = -E[:, 2]
+    return c, E, w
+
+
+def _rotations(w):
+    """proper rotations of the principal frame worth trying: the four sign flips; round an axis of symmetry (two equal
+    moments) every 2 degrees, too"""
+    flips = [np.diag(d) for d in ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))]
+    rel = lambda a, b: abs(a - b) / max(abs(a), abs(b), 1e-9)
+    out = list(flips)
+    for k in range(3):
+        i, j = [x for x in range(3) if x != k]
+        if rel(w[i], w[j]) < 2e-3:              # axis k unique, the plane (i, j) symmetric: turn round k
+            for a in np.radians(np.arange(2.0, 360.0, 2.0)):
+                R = np.eye(3)
+                R[i, i] = R[j, j] = math.cos(a); R[i, j] = -math.sin(a); R[j, i] = math.sin(a)
+                out += [R @ F for F in flips]
+    return out
+
+
+def _same_shape(A, B):
+    """A, B: trimesh meshes. True if B is A turned (a proper rotation) and moved, within SAME_TOL"""
+    if abs(A.volume - B.volume) > 1e-3 * max(A.volume, 1.0) or abs(A.area - B.area) > 1e-3 * max(A.area, 1.0):
+        return False
+    ca, Ea, wa = _frame(A)
+    cb, Eb, wb = _frame(B)
+    if np.abs(wa - wb).max() > 2e-3 * max(np.abs(wa).max(), 1e-9):
+        return False
+    Pa = (_tm.sample.sample_surface(A, 1500, seed=1)[0] - ca) @ Ea       # A's points in its principal frame
+    best, bR = None, None
+    kd_b = _KD((_tm.sample.sample_surface(B, 4000, seed=2)[0] - cb) @ Eb)
+    for R in _rotations(wa):
+        d, _ = kd_b.query(Pa @ R.T, k=1)
+        m = float(np.percentile(d, 95))
+        if best is None or m < best:
+            best, bR = m, R
+    if best is None or best > 3.0:
+        return False
+    # exact: A's points against B's surface, B's against A's, in the best pose
+    Bt = _tm.Trimesh(((np.asarray(B.vertices) - cb) @ Eb) @ bR, B.faces, process=False)
+    At = _tm.Trimesh((np.asarray(A.vertices) - ca) @ Ea, A.faces, process=False)
+    _, d1, _ = _tm.proximity.closest_point(Bt, Pa)
+    pb = (_tm.sample.sample_surface(B, 1500, seed=3)[0] - cb) @ Eb @ bR
+    _, d2, _ = _tm.proximity.closest_point(At, pb)
+    return max(float(d1.max()), float(d2.max())) <= SAME_TOL
+
+
+FAST_NAME = __import__('re').compile(r'^(screw|grub|insert|nut|T-nut|washer|bracket) (M\d|ST|2\.2)')   # fasteners.py, feet.py (not the code's set screws of the keys)
+
+
+def _export_kind(kind, sub, pick=lambda p: True):
     d = os.path.join(out, sub)
     os.makedirs(d, exist_ok=True)
     for _f in os.listdir(d):
         os.remove(os.path.join(d, _f))
-    uq = {}
+    groups = {}                                   # (bom, volume) -> [shape dicts]
     for p in stl_parts:
-        if p.kind != kind or p.bom is None or p.mesh.is_empty():
+        if p.kind != kind or p.bom is None or p.mesh.is_empty() or not pick(p):
             continue
-        V = np.asarray(p.mesh.to_mesh().vert_properties)[:, :3]
-        sig = min(_sig(V @ R.T) for R in _ROT24)     # the same shape turned by right angles is one shape (exact)
-        u = uq.setdefault((p.bom, sig),
-                          dict(bom=p.bom, mesh=p.mesh, names=[], mat=p.mat, note=p.note, vol=p.mesh.volume()))
-        u['names'].append(p.name)
+        V, F = geo.to_arrays(p.mesh)
+        T = _tm.Trimesh(V, F, process=False)
+        key = (p.bom, round(float(T.volume), 0))
+        L = groups.setdefault(key, [])
+        sig = min(_sig(V @ R.T) for R in _ROT24)     # the same shape turned by right angles: exact, cheap
+        for u in L:
+            if u['sig'] == sig or _same_shape(u['tm'], T):
+                u['names'].append(p.name)
+                break
+        else:
+            L.append(dict(bom=p.bom, mesh=p.mesh, tm=T, sig=sig, names=[p.name], mat=p.mat, note=p.note, vol=p.mesh.volume()))
     rows, used = [], set()
-    for u in sorted(uq.values(), key=lambda u: (u['bom'], u['names'][0])):
+    for u in sorted((u for L in groups.values() for u in L), key=lambda u: (u['bom'], u['names'][0])):
         b = u['mesh'].bounding_box()
         mm = u['mesh'].translate((-b[0], -b[1], -b[2]))
         fn = f"{SAFE(u['bom'])}__{SAFE(u['names'][0].replace(' ', '_'))}" + (f"_x{len(u['names'])}" if len(u['names']) > 1 else '')
@@ -199,16 +281,22 @@ def _export_kind(kind, sub):
         # rev. 0.16b: a part cut from stock is one piece too (the lock comb's slots had cut it into 47 teeth); a bought
         # one may be a set (two guide rods, the ring's dowels)
         if kind == 'cut':
-            _nb = len(mm.decompose())
+            _cs = [c for c in mm.decompose() if abs(c.volume()) > bores.SLIVER]
+            assert not any(c.volume() < 0 for c in _cs), f"{u['names'][0]}: a closed cavity"
+            _nb = len(_cs)
             assert _nb == 1, f"{u['names'][0]}: {_nb} bodies"
+            mm = _cs[0]
         V, F = geo.to_arrays(mm)
         trimesh.Trimesh(V, F, process=False).export(os.path.join(d, fn + '.stl'))
         rows.append(dict(file=fn + '.stl', bom=u['bom'], qty=len(u['names']), names=u['names'], mat=u['mat'], note=u['note'],
                          dims=[round(float(b[3] - b[0]), 1), round(float(b[4] - b[1]), 1), round(float(b[5] - b[2]), 1)]))
     return rows
-stock = dict(cut=_export_kind('cut', 'stl_cut'), buy=_export_kind('buy', 'stl_buy'))
+# rev. 0.16c: the fasteners (screws, inserts, nuts, T-nuts, washers, angle brackets, set screws of fasteners.py and
+# feet.py) in a folder of their own, gen/model/stl_fast; the other bought parts stay in stl_buy
+stock = dict(cut=_export_kind('cut', 'stl_cut'), buy=_export_kind('buy', 'stl_buy', lambda p: not FAST_NAME.match(p.name)),
+             fast=_export_kind('buy', 'stl_fast', lambda p: bool(FAST_NAME.match(p.name))))
 json.dump(stock, open(os.path.join(out, 'stock_parts.json'), 'w'), ensure_ascii=False, indent=1)
-print('stl of stock parts: cut', len(stock['cut']), 'buy', len(stock['buy']))
+print('stl of stock parts: cut', len(stock['cut']), 'buy', len(stock['buy']), 'fasteners', len(stock['fast']))
 # rev. 0.12a: the device is a decal (data/device/*.svg), not parts: no colour files
 import shutil
 shutil.rmtree(os.path.join(out, 'stl', 'device'), ignore_errors=True)
@@ -401,9 +489,7 @@ num['fast'] = dict(entries=len(_F.get('fasteners', [])), parts=len(_fp),
                    brackets=sum(1 for p in _fp if p.name.startswith('bracket')), grubs=sum(1 for p in _fp if p.name.startswith('grub')),
                    plates=len(_F.get('plates', [])), ears=sum(len(e.get('ears', [])) for e in _F.get('fasteners', [])),
                    pressed=len(_F.get('pressed', [])), redundant=len(_F.get('redundant', [])), fails=len(_F.get('fails', [])))
-with open(paths.tex('tab_fast_fails.tex'), 'w') as f_:
-    for r in _F.get('fails', []):
-        f_.write(f"\\texttt{{\\footnotesize {TT(r['a'])}}} & \\texttt{{\\footnotesize {TT(r['b'])}}} & {TT(r.get('fastener') or '—')} \\\\\n")
+# rev. 0.16c: the table of the joints with no room is written by tables.py (with what is proposed for each)
 json.dump(dict(numbers=num, bom=list(bom.values()), rest=rest_int, scen=scen), open(os.path.join(out, 'model.json'), 'w'),
           ensure_ascii=False, indent=1)
 print(json.dumps(num, ensure_ascii=False, indent=1))
