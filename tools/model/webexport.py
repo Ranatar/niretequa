@@ -64,7 +64,7 @@ def wtree_motion(n):
         if rest == 'bellcrank':
             hb = PT.LIFT_BC_H
             return dict(t='wt', tr=name, w='obc', p=[P.AXIS_Y + hb, PT.SL_PIN_Z - hb], h=hb)
-        if rest == 'push rod':
+        if rest in ('push rod', 'push rod pin', 'push rod cross pin'):     # rev. 0.16e: the pins ride the rod (they stood still)
             return dict(t='wt', tr=name, w='push')
     return dict(t='unit', s='unit')
 
@@ -90,7 +90,7 @@ def _deform_data():
     out = {}
     # the return run of the rotate tape: its last straight from the idler to the slider follows the slider
     out['rotate tape return'] = dict(t='yband', x=PT.SLIDER_X + 2 * PT.RET_IDLER_R - 0.01, y0=PT.RET_IDLER_Y,
-                                     y1=PT.tape_y(st) - 14.0)
+                                     y1=PT.tape_y(st) - PT.TENS_DY)   # rev. 0.16e: TENS_DY (was 14)
     # the escapement tape: wound round the U drum to its anchor on the drum; the anchor turns with the drum
     import escape as E_
     cx, cy = E_.ESC
@@ -190,6 +190,8 @@ def motion(p):
         return dict(t='hslide', s='H')
     if m == 'hpawl':
         return dict(t='hpawl', p=list(HB.PAX))
+    if n == 'shift drive spring':                    # rev. 0.16e: in the O wire before its anchor: moves with the carrier, stretched by the pull past it
+        return dict(t='hdrvS', yb=HB.CAR_Y[1] - 4.0 - 0.1, L=8.9)
     if m in ('hcar', 'hfin'):
         return dict(t=m)
     if m == 'hcarS':
@@ -323,32 +325,100 @@ TRAIN = {
 
 # geometry: quantised vertices (uint16 x 3, step Q from the part's own corner) and triangle indices, packed into one
 # binary file; identical shapes (key caps, grub screws, bars...) are stored once and shared
+# rev. 0.16e: the springs on the pages are drawn as helices (in the model, the STL and the checks they stay tubes: the
+# space they take); a tube drawn plain could not be told from a rod. The coils are schematic: no more than 14, the
+# pitch at least 2.2 wires (a close-wound spring would be a tube again), the wire as it is
+import re as _re
+_SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring)')
+
+
+def _helix(V):
+    """a helix mesh for a spring drawn as a tube (V: its vertices); None if V is not a tube"""
+    c = V.mean(0)
+    best = None
+    for u in np.linalg.svd(V - c, full_matrices=False)[2]:
+        t = (V - c) @ u
+        rad = np.linalg.norm((V - c) - np.outer(t, u), axis=1)
+        r = rad.max()
+        if r <= 0:
+            continue
+        # the axis: the vertices of a tube lie on its two end rings, at two places along it and on one outer radius
+        sc = -len(np.unique(np.round(t, 2))) + (rad > r * 0.98 - 0.02).mean()
+        if best is None or sc > best[0]:
+            best = (sc, u, t, rad, r)
+    sc, u, t, rad, r = best
+    inner = rad[rad < r * 0.98]
+    if sc < -2.5 or t.max() - t.min() < 0.2:
+        return None
+    w = min(max(r - (inner.max() if len(inner) else r * 0.75), 0.15), r * 0.6)
+    a, L = c + u * t.min(), t.max() - t.min()
+    pitch = max(2.2 * w, L / 14.0)
+    turns = max(1.5, L / pitch)
+    nseg, nrad = int(np.ceil(turns * 12)), 5
+    e1 = np.cross(u, [1.0, 0, 0] if abs(u[0]) < 0.9 else [0, 1.0, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1)
+    R0, rw = r - w / 2, w / 2
+    s_ = np.linspace(0, 1, nseg + 1)
+    ph = 2 * np.pi * turns * s_
+    # the wire runs from end to end (the first and last points on the ends' planes, rw inside)
+    ax = rw + (L - 2 * rw) * s_
+    P_ = a + np.outer(ax, u) + R0 * (np.outer(np.cos(ph), e1) + np.outer(np.sin(ph), e2))
+    Tn = np.gradient(P_, axis=0); Tn /= np.linalg.norm(Tn, axis=1)[:, None]
+    N1 = np.cos(ph)[:, None] * e1 + np.sin(ph)[:, None] * e2            # radial
+    N1 -= (N1 * Tn).sum(1)[:, None] * Tn; N1 /= np.linalg.norm(N1, axis=1)[:, None]
+    N2 = np.cross(Tn, N1)
+    ang = 2 * np.pi * np.arange(nrad) / nrad
+    Vh = (P_[:, None, :] + rw * (np.cos(ang)[None, :, None] * N1[:, None, :] + np.sin(ang)[None, :, None] * N2[:, None, :])).reshape(-1, 3)
+    Fh = []
+    for i in range(nseg):
+        for j in range(nrad):
+            p00, p01 = i * nrad + j, i * nrad + (j + 1) % nrad
+            p10, p11 = p00 + nrad, p01 + nrad
+            Fh += [(p00, p10, p11), (p00, p11, p01)]
+    k0, k1 = len(Vh), len(Vh) + 1                                       # end caps
+    Vh = np.vstack([Vh, P_[0], P_[-1]])
+    for j in range(nrad):
+        Fh += [(k0, j, (j + 1) % nrad), (k1, nseg * nrad + (j + 1) % nrad, nseg * nrad + j)]
+    return Vh.astype(np.float32), np.asarray(Fh, np.int32)
+
+
 out_parts, geoms, blob, seen = [], [], bytearray(), {}
 import case as CASE_
+n_helix = 0
 for p in ps:
     V, F = geo.to_arrays(p.mesh)
+    hel = None
+    if p.kind == 'buy' and 'spring' in p.name and not _SPRING_SKIP.match(p.name) and (p.name not in _DEFORM or _DEFORM[p.name]['t'] == 'unit'):
+        hel = _helix(np.asarray(V, float))
+        n_helix += hel is not None
     if p.name == 'case device relief':           # rev. 0.14: the page takes the relief's lighter copy (20k triangles)
         bb = p.mesh.bounding_box()
         V, F = CASE_.device_relief(((bb[0] + bb[3]) / 2, (bb[1] + bb[4]) / 2), bb[2], web=True)
     if len(F) == 0:
         continue
-    o = V.min(0)
-    q = np.round((V - o) / Q).astype(np.int32)
-    assert q.max() < 65535
-    pos = q.astype(np.uint16).tobytes()
-    idx = F.astype(np.uint16 if len(V) < 65536 else np.uint32)
-    key = pos + idx.tobytes()
-    if key not in seen:
-        while len(blob) % 4:
-            blob.append(0)
-        seen[key] = len(geoms)
-        geoms.append([len(blob), len(V), int(F.size), bool(idx.dtype == np.uint32)])
-        blob += pos
-        while len(blob) % 4:
-            blob.append(0)
-        blob += idx.tobytes()
+
+    def put(V, F):
+        o = V.min(0)
+        q = np.round((V - o) / Q).astype(np.int32)
+        assert q.max() < 65535
+        pos = q.astype(np.uint16).tobytes()
+        idx = F.astype(np.uint16 if len(V) < 65536 else np.uint32)
+        key = pos + idx.tobytes()
+        if key not in seen:
+            while len(blob) % 4:
+                blob.append(0)
+            seen[key] = len(geoms)
+            geoms.append([len(blob), len(V), int(F.size), bool(idx.dtype == np.uint32)])
+            blob.extend(pos)
+            while len(blob) % 4:
+                blob.append(0)
+            blob.extend(idx.tobytes())
+        return o, seen[key]
+    o, g_ = put(V, F)
     rec = dict(n=p.name, g=p.group, c=[int(v) for v in p.color], k=p.kind, mt=p.mat, m=motion(p),
-               o=[round(float(v), 3) for v in o], geo=seen[key])
+               o=[round(float(v), 3) for v in o], geo=g_)
+    if hel is not None:          # rev. 0.16e: drawn as a helix (hg, ho); geo stays the tube (the order of assembly sweeps it)
+        ho, rec['hg'] = put(*hel)
+        rec['ho'] = [round(float(v), 3) for v in ho]
     if p.name in _DEFORM and _DEFORM[p.name]['t'] != 'unit':
         rec['d'] = _DEFORM[p.name]
     out_parts.append(rec)
@@ -494,4 +564,4 @@ C.update(MOTOR=dict(chars=round(MJ.get('chars_usable', min(MJ['chars_energy'], M
                     E_char=MJ['E_char'], U_use=MJ['spring']['U_use'], turns=MJ['spring']['turns'], t_avg=MJ['pick']['avg']))
 res = dict(Q=Q, C=C, demo=demo, geoms=geoms, parts=out_parts, keys=kj, paths=paths, bbox=bbox, legends=D.LEGENDS)
 json.dump(res, open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
-print(len(out_parts), 'parts,', len(geoms), 'shapes,', len(blob) / 1e6, 'MB of geometry')
+print(len(out_parts), 'parts,', len(geoms), 'shapes,', len(blob) / 1e6, 'MB of geometry;', n_helix, 'springs as helices')

@@ -223,12 +223,14 @@
   for (let i = 0; i < NP; i++) {
     const p = P[i];
     if (p.n === 'paper') continue;
-    const [q, idx] = decodeShape(p.geo);
+    const hel = p.hg !== undefined, // rev. 0.16e: a spring is drawn as a helix
+      o = hel ? p.ho : p.o;
+    const [q, idx] = decodeShape(hel ? p.hg : p.geo);
     const pos = new Float32Array(q.length);
     for (let j = 0; j < q.length; j += 3) {
-      pos[j] = p.o[0] + q[j] * D.Q;
-      pos[j + 1] = p.o[1] + q[j + 1] * D.Q;
-      pos[j + 2] = p.o[2] + q[j + 2] * D.Q;
+      pos[j] = o[0] + q[j] * D.Q;
+      pos[j + 1] = o[1] + q[j + 1] * D.Q;
+      pos[j + 2] = o[2] + q[j + 2] * D.Q;
     }
     const g = creased(pos, idx, 32);
     g.computeBoundingBox();

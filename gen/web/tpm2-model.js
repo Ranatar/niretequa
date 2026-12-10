@@ -837,8 +837,9 @@ async function loadModel() {
     ribbonRest = null,
     ribbonLast = -1;
   for (const p of D.parts) {
-    const [q, idx] = shape(p.geo);
-    const g = partGeometry(p.o, q, idx, D.Q);
+    const hel = p.hg !== undefined; // rev. 0.16e: a spring is drawn as a helix
+    const [q, idx] = shape(hel ? p.hg : p.geo);
+    const g = partGeometry(hel ? p.ho : p.o, q, idx, D.Q);
     let mat = matFor(p);
     if (p.n.startsWith('cap ')) mat = mat.clone(); // each key cap lights up on its own
     const m = new THREE.Mesh(g, mat);
@@ -1318,9 +1319,12 @@ async function loadModel() {
     const S = C.STOPS;
     return C.HB.NGATE * Math.min(1, Math.min(S.N_SHIFT, S.N_OUT * Math.min(1, (st.frames.N || 0) / S.N_IN)) / S.N_SHIFT);
   }
-  function hCarrier() {
+  function hPull() {
     const S = C.STOPS, F = C.FOLLOW, sO = Math.min(st.frames.O || 0, S.O_CLAMP);
-    const pull = C.HB.OARM2 * Math.sin(Math.asin((F.H0 + sO) / F.R) - F.TH0 * deg);
+    return C.HB.OARM2 * Math.sin(Math.asin((F.H0 + sO) / F.R) - F.TH0 * deg);
+  }
+  function hCarrier() {
+    const pull = hPull();
     if (pull <= 0) return 0;
     const stop = hGate() >= C.HB.NGATE - 1e-6 ? C.HB.S0 : C.HB.S0 + C.HB.DS * hHeld();
     return Math.min(pull, stop);
@@ -1430,8 +1434,8 @@ async function loadModel() {
     switch (m.t) {
       case 'spr': {
         // rev. 0.16e: a spring between two parts: its ends follow each its own part
-        const pa = new THREE.Vector3(...m.a0).applyMatrix4(matrixFor(m.ma)),
-          pb = new THREE.Vector3(...m.b0).applyMatrix4(matrixFor(m.mb));
+        const pa = new THREE.Vector3(...m.a0).applyMatrix4(matrixFor(m.ma) || ID),
+          pb = new THREE.Vector3(...m.b0).applyMatrix4(matrixFor(m.mb) || ID);
         return stretch(m.a0, m.b0, [pa.x, pa.y, pa.z], [pb.x, pb.y, pb.z]);
       }
       case 'lever':
@@ -1564,6 +1568,11 @@ async function loadModel() {
       case 'hpawl': return rX((st.hReset || 0) * C.HB.PAWL_UP * deg, m.p[0], m.p[1]);
       case 'hcar': return T(0, -hCarrier(), 0);
       case 'hfin': return T(-hGate(), -hCarrier(), 0);
+      case 'hdrvS': {        // rev. 0.16e: the shift drive spring in the O wire: its back end on the carriage's anchor,
+        // its front end where the wire is (the pull past the carrier stretches it)
+        const c = hCarrier(), yb = m.yb - c, yf = m.yb - m.L - c - Math.max(0, hPull() - c), k = (yb - yf) / m.L;
+        return new M().set(1, 0, 0, 0, 0, k, 0, yb - k * m.yb, 0, 0, 1, 0, 0, 0, 0, 1);
+      }
       case 'hcarS': {        // the carrier's return spring stretches from its post to the carrier
         const k = (m.L + hCarrier()) / m.L, y1 = m.y1;
         return new M().set(1, 0, 0, 0, 0, k, 0, y1 - k * y1, 0, 0, 1, 0, 0, 0, 0, 1);
