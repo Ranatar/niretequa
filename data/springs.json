@@ -177,10 +177,10 @@
    "preload": 3.0,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "hammer rod return spring",
    "source": "ред. 0.14: толкатель взвода идёт за спадом кулачка (175..330°)",
    "status": "decided",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: от ушка стойки на зажим толкателя"
   },
   {
    "name": "hammer sear spring",
@@ -192,10 +192,10 @@
    "preload": 0.3,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "hammer sear spring",
    "source": "ред. 0.14: шептало падает перед зубом втулки",
    "status": "decided",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на оси шептала"
   },
   {
    "name": "rotate tape tensioner spring",
@@ -207,10 +207,10 @@
    "preload": 16.0,
    "travel": null,
    "points": null,
-   "part": "rotate tape tensioner",
+   "part": "rotate tape tensioner spring",
    "source": "ред. 0.14: замкнутая лента поворота; ступень 2б: params.TAPE_PRELOAD_N (ветви не провисают на настоящем законе вала)",
    "status": "decided",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели (была только деталь натяжителя): от стойки натяжителя к ушку плиты каретки"
   },
   {
    "name": "governor leaf spring 1",
@@ -258,19 +258,109 @@
    "note": ""
   },
   {
-   "name": "selector bar return springs",
-   "a": "selector bar r1 (all selector bars)",
-   "b": "pusher guide",
-   "kind": "extension",
+   "name": "selector bar return spring r1",
+   "a": "selector bar r1",
+   "b": "selector comb",
+   "kind": "compression",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "selector bar return spring r1",
    "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
    "status": "decided",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
+  },
+  {
+   "name": "selector bar return spring r2",
+   "a": "selector bar r2",
+   "b": "selector comb",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.2,
+   "travel": null,
+   "points": null,
+   "part": "selector bar return spring r2",
+   "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
+   "status": "decided",
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
+  },
+  {
+   "name": "selector bar return spring r4",
+   "a": "selector bar r4",
+   "b": "selector comb",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.2,
+   "travel": null,
+   "points": null,
+   "part": "selector bar return spring r4",
+   "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
+   "status": "decided",
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
+  },
+  {
+   "name": "selector bar return spring r8",
+   "a": "selector bar r8",
+   "b": "selector comb",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.2,
+   "travel": null,
+   "points": null,
+   "part": "selector bar return spring r8",
+   "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
+   "status": "decided",
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
+  },
+  {
+   "name": "selector bar return spring l1",
+   "a": "selector bar l1",
+   "b": "selector comb",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.2,
+   "travel": null,
+   "points": null,
+   "part": "selector bar return spring l1",
+   "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
+   "status": "decided",
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
+  },
+  {
+   "name": "selector bar return spring l2",
+   "a": "selector bar l2",
+   "b": "selector comb",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.2,
+   "travel": null,
+   "points": null,
+   "part": "selector bar return spring l2",
+   "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
+   "status": "decided",
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
+  },
+  {
+   "name": "selector bar return spring l4",
+   "a": "selector bar l4",
+   "b": "selector comb",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.2,
+   "travel": null,
+   "points": null,
+   "part": "selector bar return spring l4",
+   "source": "ред. 0.14 (узел G: планки r2, r8 опускались весом и на 15° не возвращались)",
+   "status": "decided",
+   "note": "ред. 0.16e: деталь в модели: сжатия от гребёнки на штырьке вниз на планку (было «растяжения, все планки»)"
   },
   {
    "name": "row detent wedge spring",
@@ -312,10 +402,10 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring r1",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
-   "note": "палец защёлки 3 мм «с пружиной вниз»; пружины в модели нет"
+   "note": "палец защёлки 3 мм «с пружиной вниз»; ред. 0.16e: деталь в модели: от буртика пальца к ползуну"
   },
   {
    "name": "latch pin spring r2",
@@ -327,10 +417,10 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring r2",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
-   "note": "палец защёлки 3 мм «с пружиной вниз»; пружины в модели нет"
+   "note": "палец защёлки 3 мм «с пружиной вниз»; ред. 0.16e: деталь в модели: от буртика пальца к ползуну"
   },
   {
    "name": "latch pin spring r4",
@@ -342,10 +432,10 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring r4",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
-   "note": "палец защёлки 3 мм «с пружиной вниз»; пружины в модели нет"
+   "note": "палец защёлки 3 мм «с пружиной вниз»; ред. 0.16e: деталь в модели: от буртика пальца к ползуну"
   },
   {
    "name": "latch pin spring r8",
@@ -357,10 +447,10 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring r8",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
-   "note": "палец защёлки 3 мм «с пружиной вниз»; пружины в модели нет"
+   "note": "палец защёлки 3 мм «с пружиной вниз»; ред. 0.16e: деталь в модели: от буртика пальца к ползуну"
   },
   {
    "name": "latch pin spring l1",
@@ -372,7 +462,7 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring l1",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
    "note": "как у r1..r8"
@@ -387,7 +477,7 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring l2",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
    "note": "как у r1..r8"
@@ -402,40 +492,115 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "latch pin spring l4",
    "source": "links.json selection.latch.spring_N",
    "status": "described",
    "note": "как у r1..r8"
   },
   {
-   "name": "rotate slider return springs",
-   "a": "rotate bit slider r1 (all bit sliders)",
-   "b": "U-frame base",
-   "kind": "extension",
+   "name": "rotate slider return spring r1",
+   "a": "rotate bit slider r1",
+   "b": "rotate guide plate",
+   "kind": "compression",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.4,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "rotate slider return spring r1",
    "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
    "status": "described",
-   "note": "возврат ползунов разрядов; в модели нет; жёсткость не задана"
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (сжатия в языке направляющей плиты)"
   },
   {
-   "name": "lift slider return springs",
-   "a": "lift bit slider r1 (all bit sliders)",
-   "b": "U-frame base",
+   "name": "rotate slider return spring r2",
+   "a": "rotate bit slider r2",
+   "b": "rotate guide plate",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.4,
+   "travel": null,
+   "points": null,
+   "part": "rotate slider return spring r2",
+   "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
+   "status": "described",
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (сжатия в языке направляющей плиты)"
+  },
+  {
+   "name": "rotate slider return spring r4",
+   "a": "rotate bit slider r4",
+   "b": "rotate guide plate",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.4,
+   "travel": null,
+   "points": null,
+   "part": "rotate slider return spring r4",
+   "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
+   "status": "described",
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (сжатия в языке направляющей плиты)"
+  },
+  {
+   "name": "rotate slider return spring r8",
+   "a": "rotate bit slider r8",
+   "b": "rotate guide plate",
+   "kind": "compression",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.4,
+   "travel": null,
+   "points": null,
+   "part": "rotate slider return spring r8",
+   "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
+   "status": "described",
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (сжатия в языке направляющей плиты)"
+  },
+  {
+   "name": "lift slider return spring l1",
+   "a": "lift bit slider l1",
+   "b": "lift guide plate",
    "kind": "extension",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.4,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "lift slider return spring l1",
    "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
    "status": "described",
-   "note": "возврат ползунов разрядов; в модели нет; жёсткость не задана"
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (растяжения к стойке на полосе плиты)"
+  },
+  {
+   "name": "lift slider return spring l2",
+   "a": "lift bit slider l2",
+   "b": "lift guide plate",
+   "kind": "extension",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.4,
+   "travel": null,
+   "points": null,
+   "part": "lift slider return spring l2",
+   "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
+   "status": "described",
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (растяжения к стойке на полосе плиты)"
+  },
+  {
+   "name": "lift slider return spring l4",
+   "a": "lift bit slider l4",
+   "b": "lift guide plate",
+   "kind": "extension",
+   "k": null,
+   "k_unit": "N/mm",
+   "preload": 0.4,
+   "travel": null,
+   "points": null,
+   "part": "lift slider return spring l4",
+   "source": "links.json selection.forces.F_return (0,4 Н на ползун)",
+   "status": "described",
+   "note": "возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (растяжения к стойке на полосе плиты)"
   },
   {
    "name": "feeler spring W",
@@ -516,16 +681,16 @@
    "name": "memory pawl spring B",
    "a": "memory pawl B",
    "b": "sector bracket",
-   "kind": "flat/torsion",
+   "kind": "torsion",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.15,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "memory pawl spring B",
    "source": "links.json sectors.ratchet.pawl_spring_N; note детали",
    "status": "described",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
   },
   {
    "name": "sector return spring B",
@@ -537,25 +702,25 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "sector return spring B",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 8.9 мм / 33°, m_эфф 9.0 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "числа нет нигде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора · число расчётное, уточнить на стенде"
   },
   {
    "name": "memory pawl spring C",
    "a": "memory pawl C",
    "b": "sector bracket",
-   "kind": "flat/torsion",
+   "kind": "torsion",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.15,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "memory pawl spring C",
    "source": "links.json sectors.ratchet.pawl_spring_N; note детали",
    "status": "described",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
   },
   {
    "name": "sector return spring C",
@@ -567,10 +732,10 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "sector return spring C",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 9.4 мм / 33°, m_эфф 8.9 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "числа нет нигде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора · число расчётное, уточнить на стенде"
   },
   {
    "name": "memory pawl spring H",
@@ -582,10 +747,10 @@
    "preload": 0.15,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "memory pawl spring H",
    "source": "как у B и C (heightblock.py)",
    "status": "described",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
   },
   {
    "name": "sector return spring H",
@@ -597,10 +762,10 @@
    "preload": 0.15,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "sector return spring H",
    "source": "heightblock.py: «пружина к нулю 0,15 Н·мм»",
    "status": "described",
-   "note": "меньше нагрузки щупа H (0,3 Н) на ролике 16 мм"
+   "note": "меньше нагрузки щупа H (0,3 Н) на ролике 16 мм; ред. 0.16e: деталь в модели"
   },
   {
    "name": "H carrier spring",
@@ -612,7 +777,7 @@
    "preload": 0.5,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "H carrier spring",
    "source": "heightblock.py: возврат каретки сдвига",
    "status": "described",
    "note": ""
@@ -627,7 +792,7 @@
    "preload": 2.5,
    "travel": 11.0,
    "points": null,
-   "part": null,
+   "part": "shift drive spring",
    "source": "bar_timing.py: трос O тянет каретку сдвига через неё; 2,5 Н + 0,05 Н/мм (ред. 0.16)",
    "status": "calculated",
    "note": "с 0.16 черта читает k_bar в своём цикле: лист должен опуститься между 118° и 158°"
@@ -642,7 +807,7 @@
    "preload": 0.3,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "shift rocker spring",
    "source": "heightblock.py: возврат качалки",
    "status": "described",
    "note": ""
@@ -657,7 +822,7 @@
    "preload": 1.5,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "shift detent spring",
    "source": "heightblock.py: фиксатор качалки в вырезе колеса (ред. 0.16)",
    "status": "described",
    "note": "держит валик против сопротивления листа при сдвиге; рычаг возврата перещёлкивает его на 4 выреза"
@@ -687,25 +852,25 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "line space pawl spring",
    "source": "parts.py return_lever: собачка храповика перевода строки (ред. 0.16)",
    "status": "described",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
   },
   {
    "name": "escapement dog spring",
    "a": "escapement dog",
-   "b": "escapement bracket",
+   "b": "dog release sheath stop",
    "kind": "compression",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.3,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "escapement dog spring",
    "source": "note детали escapement dog (0,3 Н)",
    "status": "described",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: на тросе освобождения между хвостом собачки и упором оболочки"
   },
   {
    "name": "back pawl spring",
@@ -717,10 +882,10 @@
    "preload": 0.2,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "back pawl spring",
    "source": "note детали back pawl (0,2 Н)",
    "status": "described",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на пальце рычага B"
   },
   {
    "name": "bksp link spring",
@@ -732,10 +897,10 @@
    "preload": 0.1,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "bksp link spring",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 5.4 мм / 2°, m_эфф 2.3 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "«остаток забирает пружина в тяге»; числа нет; подбор по стенду Э2 · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "«остаток забирает пружина в тяге»; числа нет; подбор по стенду Э2; ред. 0.16e: деталь в модели · число расчётное, уточнить на стенде"
   },
   {
    "name": "back link spring",
@@ -747,10 +912,10 @@
    "preload": 0.15,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "back link spring",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 21.3 мм / 7°, m_эфф 2.6 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "подбор по стенду Э2 · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "подбор по стенду Э2; ред. 0.16e: деталь в модели · число расчётное, уточнить на стенде"
   },
   {
    "name": "memory lever M return spring",
@@ -762,10 +927,10 @@
    "preload": 0.9,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "memory lever M return spring",
    "source": "узел H (ред. 0.14): возврат за 15 мс, ход 6.2 мм / 102°, m_эфф 7.9 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "подбор по стенду Э2 · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "подбор по стенду Э2; ред. 0.16e: деталь в модели: кручения над ступицей M · число расчётное, уточнить на стенде"
   },
   {
    "name": "memory holding pawl spring",
@@ -777,25 +942,25 @@
    "preload": 0.1,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "memory holding pawl spring",
    "source": "узел H (ред. 0.14): собачка: держится на упоре против толчков 3 g",
    "status": "calculated",
-   "note": " · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: деталь в модели: проволочная ножка на рычаге M · число расчётное, уточнить на стенде"
   },
   {
    "name": "stop carrier spring",
    "a": "stop carrier",
-   "b": "stop carrier rod bracket",
-   "kind": "extension",
+   "b": "stop carrier rod clip 0",
+   "kind": "compression",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.3,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "stop carrier spring",
    "source": "узел H (ред. 0.14): возврат за 15 мс, ход 9.0 мм / 0°, m_эфф 1.7 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": " · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: деталь в модели: сжатия на направляющей от шплинта к бобышке каретки (была растяжения) · число расчётное, уточнить на стенде"
   },
   {
    "name": "carriage drive spring",
@@ -816,31 +981,31 @@
    "name": "W latch pawl spring",
    "a": "W latch pawl",
    "b": "W wire bracket",
-   "kind": "flat/torsion",
+   "kind": "flat (гибкая собачка)",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.1,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "W latch pawl",
    "source": "узел H (ред. 0.14): собачка: держится на упоре против толчков 3 g",
    "status": "calculated",
-   "note": " · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: отдельной пружины нет — собачка гибкая: её верхнее плечо 3×2 мм PETG прижато к храповой планке · число расчётное, уточнить на стенде"
   },
   {
    "name": "pm-u detent spring",
-   "a": "pm-u detent",
-   "b": "escapement bellcrank",
-   "kind": "flat",
+   "a": "pm-u eccentric",
+   "b": "pm-u detent",
+   "kind": "flat (гибкий рычажок)",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.1,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "pm-u eccentric",
    "source": "узел H (ред. 0.14): собачка: держится на упоре против толчков 3 g",
    "status": "calculated",
-   "note": " · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: отдельной пружины нет — рычажок ±u (полоса 3×2 мм PETG, 16 мм) пружинит и держит шарик в гнезде гребёнки · число расчётное, уточнить на стенде"
   },
   {
    "name": "carriage release key spring",
@@ -852,40 +1017,40 @@
    "preload": 0.1,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "carriage release key spring",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 2.4 мм / 12°, m_эфф 3.4 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "возврат — пружиной собачки Д (0,3 Н) через трос · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "возврат — пружиной собачки Д (0,3 Н) через трос; ред. 0.16e: деталь в модели: кручения на оси снаружи щеки держит клавишу при слабом тросе · число расчётное, уточнить на стенде"
   },
   {
    "name": "read lock spring",
    "a": "read lock pin",
    "b": "read rocker bracket",
-   "kind": "?",
+   "kind": "compression",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.15,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "read lock spring",
    "source": "узел H (ред. 0.14): возврат за 15 мс, ход 5.0 мм / 0°, m_эфф 1.1 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "возврат штыря запора чтения · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "возврат штыря запора чтения; ред. 0.16e: деталь в модели: сжатия на штыре между направляющей и головкой · число расчётное, уточнить на стенде"
   },
   {
    "name": "hammer lock spring",
    "a": "hammer lock pin",
    "b": "hammer lock guide",
-   "kind": "?",
+   "kind": "compression",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.25,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "hammer lock spring",
    "source": "узел H (ред. 0.14): возврат за 15 мс, ход 9.0 мм / 0°, m_эфф 1.3 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "возврат штыря запора удара · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "возврат штыря запора удара; ред. 0.16e: деталь в модели: сжатия на штыре между направляющей и головкой · число расчётное, уточнить на стенде"
   },
   {
    "name": "key return spring k00",
@@ -1610,17 +1775,17 @@
   {
    "name": "ribbon vibrator return",
    "a": "ribbon vibrator",
-   "b": "ribbon post -1",
-   "kind": "?",
+   "b": "ribbon vibrator peg",
+   "kind": "extension",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.7,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "ribbon vibrator spring",
    "source": "узел H (ред. 0.14): возврат за 40 мс, ход 11.8 мм / 0°, m_эфф 15.0 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "возврат вибратора — кулачок или вес? см. §4.8 · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: деталь в модели: растяжения от перекладины вибратора к штырю на основании П-рамы · число расчётное, уточнить на стенде"
   },
   {
    "name": "cycle stop latch spring",
@@ -1632,25 +1797,25 @@
    "preload": 0.3,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "cycle stop latch spring",
    "source": "ред. 0.14: защёлка на своей стойке",
    "status": "decided",
-   "note": ""
+   "note": "ред. 0.16e: деталь в модели: кручения на оси защёлки"
   },
   {
    "name": "detent pawl return",
    "a": "detent pawl",
-   "b": "U-frame base",
-   "kind": "?",
+   "b": "detent pawl peg",
+   "kind": "extension",
    "k": null,
    "k_unit": "N/mm",
    "preload": 0.6,
    "travel": null,
    "points": null,
-   "part": null,
+   "part": "detent pawl spring",
    "source": "узел H (ред. 0.14): возврат за 15 мс, ход 9.3 мм / 0°, m_эфф 3.5 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": " · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: деталь в модели: растяжения от ползуна к штырю на основании П-рамы · число расчётное, уточнить на стенде"
   }
  ]
 }

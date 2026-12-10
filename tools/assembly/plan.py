@@ -263,6 +263,28 @@ def bench_corner(out, k, st):
     return True
 
 
+def bench_own(out, k, st, j):
+    """rev. 0.16e: a fastener blocked by a part j that came in a bench unit together with all the fastener's own parts
+    (the frame's front member with the carriage release key: the key's spring made them one unit): the fastener goes
+    into that unit just after the last of its own parts, if its way is free there; False otherwise"""
+    own = {_ix[n] for n in st.get('own', ()) if n in _ix}
+    kj = next((q for q in range(k) if j in members(out[q])), None)
+    if kj is None or out[kj]['t'] != 'sub' or not own or not own <= set(out[kj]['parts']):
+        return False
+    sub = out[kj]
+    pos = max(q for q, t in enumerate(sub['steps']) if set(members(t)) & own) + 1
+    present = set()
+    for q in range(kj):
+        present |= set(members(out[q]))
+    for t in sub['steps'][:pos]:
+        present |= set(members(t))
+    if _hits(st, present):
+        return False
+    out.pop(k)
+    out[kj] = dict(sub, parts=sorted(set(sub['parts']) | {st['i']}), steps=sub['steps'][:pos] + [st] + sub['steps'][pos:])
+    return True
+
+
 def fast_repair(out):
     """a part whose way is blocked by a fastener put in before it: the fastener goes in after it; a fastener blocked
     by a part before it: another way in (a bracket), else it stays as it is (listed by verify.py)"""
@@ -301,6 +323,11 @@ def fast_repair(out):
                     kj = next((q for q in range(k) if j in members(out[q])), None)
                     own = {_ix[n] for n in st.get('own', ()) if n in _ix}
                     kown = [q for q in range(k) if set(members(out[q])) & own]
+                    if kj is not None and kown and max(kown) == kj and bench_own(out, k, st, j):
+                        moved = True
+                        present = set()
+                        k = 0
+                        continue
                     if kj is not None and (not kown or max(kown) < kj):
                         sj = out.pop(k)
                         out.insert(kj, sj)
@@ -1022,6 +1049,48 @@ def settle(steps, log):
     return steps
 
 
+def sub_repair(steps):
+    """rev. 0.16e: the steps inside a bench unit swept again in their order: a part whose way an earlier part of the
+    same unit blocks takes another free way, else the blocking part goes in just after it (if it then has a way of
+    its own) -- the shuttle's unit put a comb pin before the font ring that it blocked by 0.2 mm"""
+    present = set()
+    for k, st in enumerate(steps):
+        if st['t'] == 'sub':
+            ss = list(st['steps'])
+            for _ in range(len(ss)):
+                bad = False
+                have = set(present)
+                for q, x in enumerate(ss):
+                    if x['t'] == 'part' and x.get('how') == 'path' and not x.get('fastener') and 'turn' not in x and \
+                            not clear([x['i']], np.asarray(x['d'], float), have):
+                        fw = free_way(x, have)
+                        if fw is not None:
+                            ss[q] = dict(x, d=fw[1]); bad = True; break
+                        blk = [j for j in members_hit(x, have)]
+                        qb = next((r for r in range(q) if set(members(ss[r])) & set(blk)), None)
+                        if qb is not None:
+                            y = ss.pop(qb)                       # now x is at q - 1: the blocker after it
+                            have2 = set(present)
+                            for r in range(q):
+                                have2 |= set(members(ss[r]))
+                            fy = free_way(y, have2)
+                            if fy is not None:
+                                ss.insert(q, dict(y, d=fy[1]) if y['t'] == 'part' and y.get('how') == 'path' else y)
+                                bad = True; break
+                            ss.insert(qb, y)
+                    have |= set(members(x))
+                if not bad:
+                    break
+            steps[k] = dict(st, steps=ss)
+        present |= set(members(st))
+    return steps
+
+
+def members_hit(x, have):
+    pr = mask(set(have) - {x['i']})
+    return [j for _, j in SW.sweep(x['i'], np.asarray(x['d'], float), pr)]
+
+
 def main():
     t0 = time.time()
     S = [i for i in range(N) if i not in skip and i not in ribbon]
@@ -1047,6 +1116,7 @@ def main():
             json.dump([steps, log], open(sc, 'w', encoding='utf-8'))
     print(f"plan: held in the air {n0} -> {sum(1 for st in steps if st.get('loose'))}")
     steps = fast_order(steps)
+    steps = sub_repair(steps)
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
     json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),

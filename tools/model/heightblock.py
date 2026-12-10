@@ -258,6 +258,15 @@ def h_block(st, Part, COL):
                       'наконечник оболочки троса под полкой'))
     # pawl, its axle, lifter (reset wire)
     parts.append(Part('H pawl axle', 'height', 'buy', cyl((XB[0], *PAX), (PAWL_X + 5.0, *PAX), 1.5, 12), COL['steel'], 'rod3x30', 'сталь'))
+    # rev. 0.16e (springs): the sector's return spring -- a torsion coil on the axle's free end beside the sleeve; the
+    # pawl's spring -- a torsion coil on the pawl's axle left of the lifter, its leg along the lifter onto the pawl
+    import parts as PT
+    parts.append(PT.spring('sector return spring H', 'height', (AX_X[1] - 2.8, Y_H, Z_H), (AX_X[1] - 0.2, Y_H, Z_H), 2.7, 'spring_t_5_4',
+                           'пружина кручения 5,4×0,4 мм на свободном конце оси сектора H, ножки на втулке и кронштейне, 0,15 Н·мм (ред. 0.16e)',
+                           'followH', wire=0.4))
+    parts.append(PT.spring('memory pawl spring H', 'height', (-205.0, *PAX), (-202.8, *PAX), 2.4, 'spring_t_5',
+                           'пружина кручения 5×0,4 мм на оси собачки H слева от подъёмника, ножка на собачке, 0,15 Н (ред. 0.16e)',
+                           'fixed', wire=0.4))
     up = 6.0 if st.mem.get('reset', 0.0) else 0.0
     parts.append(Part('H pawl', 'height', 'print', rotx(pawl_mesh(), up, *PAX), COL['sector'], 'memory_pawl', 'PETG',
                       note='собачка храповика сектора H, пружина 0,15 Н', mov='hpawl'))
@@ -277,6 +286,13 @@ def h_block(st, Part, COL):
                       'сталь', 'пружина растяжения: возврат каретки на упор, около 0,5 Н', mov='hcarS'))
     parts.append(Part('H cable end O', 'height', 'buy', cyl((x + 4.5, ROD_Y[0] - 6.0, z), (x + 4.5, ROD_Y[0] - 1.0, z), 1.8, 12), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса O (привод сдвига) в переднем блоке'))
+    # rev. 0.16e (springs): the shift drive spring sits in the O wire in front of its anchor: it stretches by what the
+    # wire pulls past the carrier's stop (the finger on its step)
+    pull = o_pull(st.frames.get('O', 0.0))
+    ya = CAR_Y[1] - 4.0 - c
+    parts.append(PT.spring('shift drive spring', 'height', (x + 4.5, ya - 0.1, z), (x + 4.5, ya - 9.0 - max(0.0, pull - c), z), 1.2,
+                           'spring_e_2_4x0_4', 'пружина растяжения 2,4×0,4 мм в тросе O перед его зажимом на каретке сдвига: 2,5 Н + 0,05 Н/мм (ред. 0.16e)',
+                           'hcar', wire=0.4))
     parts.append(Part('H cable end S', 'height', 'buy', cyl((x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, ROD_Y[1] + 6.0, z), 1.8, 12), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса сдвига к каретке в заднем блоке'))
     return parts

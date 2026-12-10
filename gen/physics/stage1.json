@@ -15,7 +15,7 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 1886
+  "parts": 1933
  },
  "readings": {
   "design": {
@@ -30,7 +30,25 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "rotate tape tensioner spring",
+    "selector bar return spring r1",
+    "selector bar return spring r2",
+    "selector bar return spring r4",
+    "selector bar return spring r8",
+    "selector bar return spring l1",
+    "selector bar return spring l2",
+    "selector bar return spring l4",
     "row detent wedge spring",
+    "rotate slider return spring r1",
+    "rotate slider return spring r2",
+    "rotate slider return spring r4",
+    "rotate slider return spring r8",
+    "lift slider return spring l1",
+    "lift slider return spring l2",
+    "lift slider return spring l4",
+    "H carrier spring",
+    "shift rocker spring",
+    "stop carrier spring",
     "key return spring k00",
     "key return spring k01",
     "key return spring k02",
@@ -78,17 +96,48 @@
     "key return spring space4",
     "key return spring space6",
     "pinch spring -1",
-    "pinch spring +1"
+    "pinch spring +1",
+    "ribbon vibrator spring"
    ],
    "springs_not_applied": [
     "slide return spring",
     "hammer spring",
-    "rotate tape tensioner",
+    "hammer rod return spring",
+    "hammer sear spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
-    "return lever spring"
+    "latch pin spring r1",
+    "latch pin spring r2",
+    "latch pin spring r4",
+    "latch pin spring r8",
+    "latch pin spring l1",
+    "latch pin spring l2",
+    "latch pin spring l4",
+    "memory pawl spring B",
+    "sector return spring B",
+    "memory pawl spring C",
+    "sector return spring C",
+    "memory pawl spring H",
+    "sector return spring H",
+    "shift drive spring",
+    "shift detent spring",
+    "return lever spring",
+    "line space pawl spring",
+    "escapement dog spring",
+    "back pawl spring",
+    "bksp link spring",
+    "back link spring",
+    "memory lever M return spring",
+    "memory holding pawl spring",
+    "W latch pawl",
+    "pm-u eccentric",
+    "carriage release key spring",
+    "read lock spring",
+    "hammer lock spring",
+    "cycle stop latch spring",
+    "detent pawl spring"
    ],
    "not_connected": [],
    "attitudes": {
@@ -494,6 +543,13 @@
        "mass_g": 5.73
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 244,
        "parts": [
         "detent pawl",
@@ -548,8 +604,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -566,7 +622,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -587,7 +643,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -595,6 +651,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 310,
@@ -1218,6 +1281,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -1301,7 +1371,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -1371,8 +1441,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -1389,7 +1459,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -1410,7 +1480,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -1418,6 +1488,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 303,
@@ -1951,6 +2028,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -1985,7 +2069,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -2027,8 +2111,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -2045,7 +2129,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -2066,7 +2150,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -2074,6 +2158,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 306,
@@ -2582,13 +2673,6 @@
        "mass_g": 0.75
       },
       {
-       "body": 234,
-       "parts": [
-        "lift node slider 2"
-       ],
-       "mass_g": 5.18
-      },
-      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -2637,7 +2721,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -2674,7 +2758,7 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 277,
@@ -2695,7 +2779,7 @@
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -2712,7 +2796,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 289,
@@ -2726,8 +2810,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -2744,7 +2828,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -2765,7 +2849,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -2773,6 +2857,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 308,
@@ -3350,7 +3441,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -3424,8 +3515,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -3442,7 +3533,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -3463,7 +3554,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -3471,6 +3562,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 308,
@@ -4121,6 +4219,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -4204,7 +4309,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -4274,8 +4379,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -4292,7 +4397,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -4313,7 +4418,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -4321,6 +4426,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 303,
@@ -4884,6 +4996,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -4918,7 +5037,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -4960,8 +5079,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -4978,7 +5097,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -4999,7 +5118,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -5007,6 +5126,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 306,
@@ -5545,13 +5671,6 @@
        "mass_g": 0.75
       },
       {
-       "body": 234,
-       "parts": [
-        "lift node slider 2"
-       ],
-       "mass_g": 5.18
-      },
-      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -5600,7 +5719,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -5637,7 +5756,7 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 277,
@@ -5658,7 +5777,7 @@
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -5675,7 +5794,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 289,
@@ -5689,8 +5808,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -5707,7 +5826,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -5728,7 +5847,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -5736,6 +5855,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 308,
@@ -6328,7 +6454,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -6409,8 +6535,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -6427,7 +6553,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -6448,7 +6574,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -6456,6 +6582,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 308,
@@ -7106,6 +7239,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -7189,7 +7329,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -7252,8 +7392,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -7270,7 +7410,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -7291,7 +7431,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -7299,6 +7439,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 303,
@@ -7862,6 +8009,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -7896,7 +8050,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -7938,8 +8092,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -7956,7 +8110,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -7977,7 +8131,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -7985,6 +8139,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 306,
@@ -8585,7 +8746,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -8622,7 +8783,7 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 277,
@@ -8643,7 +8804,7 @@
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -8660,7 +8821,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 289,
@@ -8674,8 +8835,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -8692,7 +8853,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -8713,7 +8874,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -8721,6 +8882,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 308,
@@ -9392,7 +9560,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -9466,8 +9634,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -9484,7 +9652,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -9505,7 +9673,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -9513,6 +9681,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 298,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 308,
@@ -9633,8 +9808,8 @@
        "parts": [
         "escapement rod Y",
         "W latch rack",
-        "screw M2 0401",
-        "nut M2 0401"
+        "screw M2 0400",
+        "nut M2 0400"
        ],
        "mass_g": 3.04
       },
@@ -9651,14 +9826,6 @@
         "O rod A rear"
        ],
        "mass_g": 6.14
-      },
-      {
-       "body": 201,
-       "parts": [
-        "selector bar r1",
-        "selector rod r1"
-       ],
-       "mass_g": 7.96
       },
       {
        "body": 207,
@@ -9787,7 +9954,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -9824,14 +9991,14 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 281,
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -9848,7 +10015,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 289,
@@ -9987,8 +10154,8 @@
        "parts": [
         "escapement rod Y",
         "W latch rack",
-        "screw M2 0401",
-        "nut M2 0401"
+        "screw M2 0400",
+        "nut M2 0400"
        ],
        "mass_g": 3.04
       },
@@ -10140,7 +10307,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -10830,6 +10997,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -10898,7 +11072,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 255,
@@ -10941,7 +11115,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -10956,6 +11130,13 @@
         "bksp rocker"
        ],
        "mass_g": 0.41
+      },
+      {
+       "body": 310,
+       "parts": [
+        "ribbon vibrator"
+       ],
+       "mass_g": 5.16
       },
       {
        "body": 315,
@@ -11366,6 +11547,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -11400,7 +11588,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -11429,7 +11617,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -11444,6 +11632,13 @@
         "bksp rocker axle"
        ],
        "mass_g": 0.6
+      },
+      {
+       "body": 310,
+       "parts": [
+        "ribbon vibrator"
+       ],
+       "mass_g": 5.16
       },
       {
        "body": 315,
@@ -11468,11 +11663,11 @@
        "parts": [
         "rotate latch pin r1"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -11500,11 +11695,11 @@
        "parts": [
         "rotate latch pin r2"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -11532,11 +11727,11 @@
        "parts": [
         "rotate latch pin r4"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -11564,11 +11759,11 @@
        "parts": [
         "rotate latch pin r8"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -11596,11 +11791,11 @@
        "parts": [
         "lift latch pin l1"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -11628,11 +11823,11 @@
        "parts": [
         "lift latch pin l2"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -11660,11 +11855,11 @@
        "parts": [
         "lift latch pin l4"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -12085,8 +12280,8 @@
        "parts": [
         "escapement rod Y",
         "W latch rack",
-        "screw M2 0401",
-        "nut M2 0401"
+        "screw M2 0400",
+        "nut M2 0400"
        ],
        "mass_g": 3.04
       },
@@ -12112,28 +12307,11 @@
        "mass_g": 0.84
       },
       {
-       "body": 201,
+       "body": 208,
        "parts": [
-        "selector bar r1",
-        "selector rod r1"
+        "rotate tape tensioner"
        ],
-       "mass_g": 7.96
-      },
-      {
-       "body": 202,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 203,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
+       "mass_g": 0.05
       },
       {
        "body": 244,
@@ -12185,8 +12363,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -12196,7 +12374,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 294,
@@ -12211,6 +12389,13 @@
         "escapement stop finger"
        ],
        "mass_g": 0.09
+      },
+      {
+       "body": 296,
+       "parts": [
+        "back lever B"
+       ],
+       "mass_g": 1.54
       },
       {
        "body": 297,
@@ -12263,7 +12448,25 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "rotate tape tensioner spring",
+    "selector bar return spring r1",
+    "selector bar return spring r2",
+    "selector bar return spring r4",
+    "selector bar return spring r8",
+    "selector bar return spring l1",
+    "selector bar return spring l2",
+    "selector bar return spring l4",
     "row detent wedge spring",
+    "rotate slider return spring r1",
+    "rotate slider return spring r2",
+    "rotate slider return spring r4",
+    "rotate slider return spring r8",
+    "lift slider return spring l1",
+    "lift slider return spring l2",
+    "lift slider return spring l4",
+    "H carrier spring",
+    "shift rocker spring",
+    "stop carrier spring",
     "key return spring k00",
     "key return spring k01",
     "key return spring k02",
@@ -12311,17 +12514,48 @@
     "key return spring space4",
     "key return spring space6",
     "pinch spring -1",
-    "pinch spring +1"
+    "pinch spring +1",
+    "ribbon vibrator spring"
    ],
    "springs_not_applied": [
     "slide return spring",
     "hammer spring",
-    "rotate tape tensioner",
+    "hammer rod return spring",
+    "hammer sear spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
-    "return lever spring"
+    "latch pin spring r1",
+    "latch pin spring r2",
+    "latch pin spring r4",
+    "latch pin spring r8",
+    "latch pin spring l1",
+    "latch pin spring l2",
+    "latch pin spring l4",
+    "memory pawl spring B",
+    "sector return spring B",
+    "memory pawl spring C",
+    "sector return spring C",
+    "memory pawl spring H",
+    "sector return spring H",
+    "shift drive spring",
+    "shift detent spring",
+    "return lever spring",
+    "line space pawl spring",
+    "escapement dog spring",
+    "back pawl spring",
+    "bksp link spring",
+    "back link spring",
+    "memory lever M return spring",
+    "memory holding pawl spring",
+    "W latch pawl",
+    "pm-u eccentric",
+    "carriage release key spring",
+    "read lock spring",
+    "hammer lock spring",
+    "cycle stop latch spring",
+    "detent pawl spring"
    ],
    "not_connected": [],
    "attitudes": {
@@ -12727,6 +12961,13 @@
        "mass_g": 5.73
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 244,
        "parts": [
         "detent pawl",
@@ -12781,8 +13022,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -12799,7 +13040,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -12820,7 +13061,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -12828,6 +13069,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 311,
@@ -13451,6 +13699,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -13534,7 +13789,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -13611,8 +13866,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -13629,7 +13884,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -13650,7 +13905,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -13658,6 +13913,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 304,
@@ -14191,6 +14453,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -14225,7 +14494,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -14274,8 +14543,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -14292,7 +14561,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -14313,7 +14582,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -14321,6 +14590,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 307,
@@ -14829,13 +15105,6 @@
        "mass_g": 0.75
       },
       {
-       "body": 234,
-       "parts": [
-        "lift node slider 2"
-       ],
-       "mass_g": 5.18
-      },
-      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -14884,7 +15153,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -14921,7 +15190,7 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 278,
@@ -14942,7 +15211,7 @@
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -14959,7 +15228,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 290,
@@ -14973,8 +15242,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -14991,7 +15260,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -15012,7 +15281,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -15020,6 +15289,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 309,
@@ -15597,7 +15873,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -15671,8 +15947,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -15689,7 +15965,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -15710,7 +15986,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -15718,6 +15994,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 309,
@@ -16368,6 +16651,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -16451,7 +16741,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -16528,8 +16818,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -16546,7 +16836,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -16567,7 +16857,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -16575,6 +16865,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 304,
@@ -17108,6 +17405,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -17142,7 +17446,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -17191,8 +17495,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -17209,7 +17513,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -17230,7 +17534,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -17238,6 +17542,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 307,
@@ -17746,13 +18057,6 @@
        "mass_g": 0.75
       },
       {
-       "body": 234,
-       "parts": [
-        "lift node slider 2"
-       ],
-       "mass_g": 5.18
-      },
-      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -17801,7 +18105,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -17838,7 +18142,7 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 278,
@@ -17859,7 +18163,7 @@
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -17876,7 +18180,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 290,
@@ -17890,8 +18194,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -17908,7 +18212,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -17929,7 +18233,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -17937,6 +18241,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 309,
@@ -18514,7 +18825,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -18595,8 +18906,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -18613,7 +18924,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -18634,7 +18945,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -18642,6 +18953,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 309,
@@ -19292,6 +19610,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -19375,7 +19700,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -19445,8 +19770,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -19463,7 +19788,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -19484,7 +19809,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -19492,6 +19817,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 304,
@@ -20025,6 +20357,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -20059,7 +20398,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -20108,8 +20447,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -20126,7 +20465,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -20147,7 +20486,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -20155,6 +20494,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 307,
@@ -20725,7 +21071,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -20762,7 +21108,7 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 278,
@@ -20783,7 +21129,7 @@
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -20800,7 +21146,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 290,
@@ -20814,8 +21160,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -20832,7 +21178,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -20853,7 +21199,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -20861,6 +21207,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 309,
@@ -21462,7 +21815,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -21536,8 +21889,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -21554,7 +21907,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -21575,7 +21928,7 @@
        "parts": [
         "back lever B"
        ],
-       "mass_g": 1.53
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -21583,6 +21936,13 @@
         "backspace arm K"
        ],
        "mass_g": 1.27
+      },
+      {
+       "body": 299,
+       "parts": [
+        "back pawl"
+       ],
+       "mass_g": 0.16
       },
       {
        "body": 309,
@@ -21703,8 +22063,8 @@
        "parts": [
         "escapement rod Y",
         "W latch rack",
-        "screw M2 0401",
-        "nut M2 0401"
+        "screw M2 0400",
+        "nut M2 0400"
        ],
        "mass_g": 3.04
       },
@@ -21721,14 +22081,6 @@
         "O rod A rear"
        ],
        "mass_g": 6.14
-      },
-      {
-       "body": 201,
-       "parts": [
-        "selector bar r1",
-        "selector rod r1"
-       ],
-       "mass_g": 7.96
       },
       {
        "body": 207,
@@ -21857,7 +22209,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -21894,14 +22246,14 @@
        "parts": [
         "hammer lock pin"
        ],
-       "mass_g": 1.34
+       "mass_g": 1.56
       },
       {
        "body": 282,
        "parts": [
         "read lock pin"
        ],
-       "mass_g": 1.12
+       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -21918,7 +22270,7 @@
         "line space pinion",
         "line space pawl pin"
        ],
-       "mass_g": 2.81
+       "mass_g": 2.82
       },
       {
        "body": 290,
@@ -22057,8 +22409,8 @@
        "parts": [
         "escapement rod Y",
         "W latch rack",
-        "screw M2 0401",
-        "nut M2 0401"
+        "screw M2 0400",
+        "nut M2 0400"
        ],
        "mass_g": 3.04
       },
@@ -22210,7 +22562,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 248,
@@ -22900,6 +23252,13 @@
        "mass_g": 0.26
       },
       {
+       "body": 208,
+       "parts": [
+        "rotate tape tensioner"
+       ],
+       "mass_g": 0.05
+      },
+      {
        "body": 217,
        "parts": [
         "rotate node slider 1"
@@ -22968,7 +23327,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 255,
@@ -23018,7 +23377,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 296,
@@ -23033,6 +23392,13 @@
         "bksp rocker"
        ],
        "mass_g": 0.41
+      },
+      {
+       "body": 311,
+       "parts": [
+        "ribbon vibrator"
+       ],
+       "mass_g": 5.16
       },
       {
        "body": 316,
@@ -23443,6 +23809,13 @@
        "mass_g": 0.75
       },
       {
+       "body": 234,
+       "parts": [
+        "lift node slider 2"
+       ],
+       "mass_g": 5.18
+      },
+      {
        "body": 237,
        "parts": [
         "lift amplifier"
@@ -23477,7 +23850,7 @@
         "hammer trip link",
         "hammer cocking rod"
        ],
-       "mass_g": 9.49
+       "mass_g": 9.56
       },
       {
        "body": 252,
@@ -23513,7 +23886,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 296,
@@ -23528,6 +23901,13 @@
         "bksp rocker axle"
        ],
        "mass_g": 0.6
+      },
+      {
+       "body": 311,
+       "parts": [
+        "ribbon vibrator"
+       ],
+       "mass_g": 5.16
       },
       {
        "body": 316,
@@ -23552,11 +23932,11 @@
        "parts": [
         "rotate latch pin r1"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -23569,11 +23949,11 @@
        "parts": [
         "rotate latch pin r2"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -23586,11 +23966,11 @@
        "parts": [
         "rotate latch pin r4"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -23603,11 +23983,11 @@
        "parts": [
         "rotate latch pin r8"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -23620,11 +24000,11 @@
        "parts": [
         "lift latch pin l1"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -23637,11 +24017,11 @@
        "parts": [
         "lift latch pin l2"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -23654,11 +24034,11 @@
        "parts": [
         "lift latch pin l4"
        ],
-       "mass_g": 0.87,
+       "mass_g": 0.91,
        "slack_F": [
         0.0,
         0.0,
-        -1.0
+        -1.071
        ],
        "slack_M": [
         0.0,
@@ -24009,8 +24389,8 @@
        "parts": [
         "escapement rod Y",
         "W latch rack",
-        "screw M2 0401",
-        "nut M2 0401"
+        "screw M2 0400",
+        "nut M2 0400"
        ],
        "mass_g": 3.04
       },
@@ -24036,28 +24416,11 @@
        "mass_g": 0.84
       },
       {
-       "body": 201,
+       "body": 208,
        "parts": [
-        "selector bar r1",
-        "selector rod r1"
+        "rotate tape tensioner"
        ],
-       "mass_g": 7.96
-      },
-      {
-       "body": 202,
-       "parts": [
-        "selector bar r2",
-        "selector rod r2"
-       ],
-       "mass_g": 9.55
-      },
-      {
-       "body": 203,
-       "parts": [
-        "selector bar r4",
-        "selector rod r4"
-       ],
-       "mass_g": 10.92
+       "mass_g": 0.05
       },
       {
        "body": 244,
@@ -24109,8 +24472,8 @@
        "parts": [
         "return lever",
         "return lever grip",
-        "screw M3 0399",
-        "insert M3 0399"
+        "screw M3 0398",
+        "insert M3 0398"
        ],
        "mass_g": 8.89
       },
@@ -24120,7 +24483,7 @@
         "escapement dog",
         "dog release wire end"
        ],
-       "mass_g": 0.31
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -24135,6 +24498,13 @@
         "escapement stop finger"
        ],
        "mass_g": 0.09
+      },
+      {
+       "body": 297,
+       "parts": [
+        "back lever B"
+       ],
+       "mass_g": 1.54
       },
       {
        "body": 298,
@@ -24187,7 +24557,25 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "rotate tape tensioner spring",
+    "selector bar return spring r1",
+    "selector bar return spring r2",
+    "selector bar return spring r4",
+    "selector bar return spring r8",
+    "selector bar return spring l1",
+    "selector bar return spring l2",
+    "selector bar return spring l4",
     "row detent wedge spring",
+    "rotate slider return spring r1",
+    "rotate slider return spring r2",
+    "rotate slider return spring r4",
+    "rotate slider return spring r8",
+    "lift slider return spring l1",
+    "lift slider return spring l2",
+    "lift slider return spring l4",
+    "H carrier spring",
+    "shift rocker spring",
+    "stop carrier spring",
     "key return spring k00",
     "key return spring k01",
     "key return spring k02",
@@ -24235,17 +24623,48 @@
     "key return spring space4",
     "key return spring space6",
     "pinch spring -1",
-    "pinch spring +1"
+    "pinch spring +1",
+    "ribbon vibrator spring"
    ],
    "springs_not_applied": [
     "slide return spring",
     "hammer spring",
-    "rotate tape tensioner",
+    "hammer rod return spring",
+    "hammer sear spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
-    "return lever spring"
+    "latch pin spring r1",
+    "latch pin spring r2",
+    "latch pin spring r4",
+    "latch pin spring r8",
+    "latch pin spring l1",
+    "latch pin spring l2",
+    "latch pin spring l4",
+    "memory pawl spring B",
+    "sector return spring B",
+    "memory pawl spring C",
+    "sector return spring C",
+    "memory pawl spring H",
+    "sector return spring H",
+    "shift drive spring",
+    "shift detent spring",
+    "return lever spring",
+    "line space pawl spring",
+    "escapement dog spring",
+    "back pawl spring",
+    "bksp link spring",
+    "back link spring",
+    "memory lever M return spring",
+    "memory holding pawl spring",
+    "W latch pawl",
+    "pm-u eccentric",
+    "carriage release key spring",
+    "read lock spring",
+    "hammer lock spring",
+    "cycle stop latch spring",
+    "detent pawl spring"
    ],
    "not_connected": [],
    "unheld_work": 4
@@ -26853,8 +27272,8 @@
    "parts": [
     "escapement rod Y",
     "W latch rack",
-    "screw M2 0401",
-    "nut M2 0401"
+    "screw M2 0400",
+    "nut M2 0400"
    ],
    "nparts": 4,
    "mov": [
@@ -27387,7 +27806,7 @@
     {
      "kind": "сдвиг",
      "d": [
-      0.0,
+      -0.0,
       -1.0,
       0.0
      ],
@@ -27769,7 +28188,7 @@
     {
      "kind": "поворот",
      "d": [
-      0.0,
+      -0.0,
       0.0,
       1.0
      ],
@@ -28113,21 +28532,30 @@
    "mov": [
     "wtree"
    ],
-   "dof": 1,
+   "dof": 2,
    "twists": [
     {
      "kind": "поворот",
      "d": [
-      0.0,
-      0.0,
+      -0.0,
+      -0.0,
       -1.0
      ],
      "p_mm": [
-      -106.0,
+      -104.0,
       -9.0,
       111.0
      ],
-     "pitch_mm": -0.0,
+     "pitch_mm": 0.0,
+     "harmless": false
+    },
+    {
+     "kind": "сдвиг",
+     "d": [
+      0.0,
+      1.0,
+      0.0
+     ],
      "harmless": false
     }
    ],
@@ -28392,8 +28820,8 @@
     {
      "kind": "сдвиг",
      "d": [
-      1.0,
-      -0.0,
+      -1.0,
+      0.0,
       0.0
      ],
      "harmless": false
@@ -28654,10 +29082,10 @@
     "pulley and detent wheel",
     "shaft",
     "guide rod",
-    "grub M3 0220",
-    "insert M3 0220",
-    "grub M3 0407",
-    "insert M3 0407"
+    "grub M3 0219",
+    "insert M3 0219",
+    "grub M3 0406",
+    "insert M3 0406"
    ],
    "nparts": 7,
    "mov": [
@@ -29114,8 +29542,8 @@
     {
      "kind": "сдвиг",
      "d": [
-      -1.0,
-      0.0,
+      1.0,
+      -0.0,
       0.0
      ],
      "harmless": false
@@ -29144,8 +29572,8 @@
    "parts": [
     "return lever",
     "return lever grip",
-    "screw M3 0399",
-    "insert M3 0399"
+    "screw M3 0398",
+    "insert M3 0398"
    ],
    "nparts": 4,
    "mov": [
@@ -29197,14 +29625,14 @@
      "d": [
       1.0,
       0.004,
-      0.006
+      0.005
      ],
      "p_mm": [
       0.1,
-      141.2,
-      64.3
+      140.5,
+      64.5
      ],
-     "pitch_mm": -0.02,
+     "pitch_mm": -0.01,
      "harmless": false
     },
     {
@@ -29308,7 +29736,7 @@
      "d": [
       0.0,
       0.0,
-      -1.0
+      1.0
      ],
      "harmless": false
     }
@@ -29354,8 +29782,8 @@
     {
      "kind": "сдвиг",
      "d": [
-      -0.0,
-      -0.0,
+      0.0,
+      0.0,
       1.0
      ],
      "harmless": false
@@ -30104,7 +30532,7 @@
   },
   {
    "part": "frame front",
-   "to": "bracket M5 0385",
+   "to": "bracket M5 0384",
    "fastener": "corner2020",
    "status": "modeled",
    "mass_g": 250.0,
@@ -30115,7 +30543,7 @@
   },
   {
    "part": "frame front",
-   "to": "T-nut M5 0385/2",
+   "to": "T-nut M5 0384/2",
    "fastener": "tnutM5_2020",
    "status": "modeled",
    "mass_g": 250.0,
@@ -31677,6 +32105,17 @@
   },
   {
    "part": "base plate",
+   "to": "screw M5 0385",
+   "fastener": "screwM5x35csk",
+   "status": "modeled",
+   "mass_g": 678.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "base plate",
    "to": "screw M5 0386",
    "fastener": "screwM5x35csk",
    "status": "modeled",
@@ -31688,8 +32127,19 @@
   },
   {
    "part": "base plate",
-   "to": "screw M5 0387",
-   "fastener": "screwM5x35csk",
+   "to": "screw M3 0395",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 678.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "base plate",
+   "to": "insert M3 0395",
+   "fastener": "insertM3x4",
    "status": "modeled",
    "mass_g": 678.7,
    "load_N": 0.0,
@@ -31711,28 +32161,6 @@
   {
    "part": "base plate",
    "to": "insert M3 0396",
-   "fastener": "insertM3x4",
-   "status": "modeled",
-   "mass_g": 678.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "base plate",
-   "to": "screw M3 0397",
-   "fastener": "screwM3x8csk",
-   "status": "modeled",
-   "mass_g": 678.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "base plate",
-   "to": "insert M3 0397",
    "fastener": "insertM3x4",
    "status": "modeled",
    "mass_g": 678.7,
@@ -32095,8 +32523,8 @@
   },
   {
    "part": "escapement bracket",
-   "to": "screw M3 0210",
-   "fastener": "screwM3x8csk",
+   "to": "screw M3 0419",
+   "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
    "load_N": 0.0,
@@ -32106,7 +32534,7 @@
   },
   {
    "part": "escapement bracket",
-   "to": "insert M3 0210",
+   "to": "insert M3 0419",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -32403,7 +32831,7 @@
   },
   {
    "part": "frame side -1",
-   "to": "bracket M5 0385",
+   "to": "bracket M5 0384",
    "fastener": "corner2020",
    "status": "modeled",
    "mass_g": 242.5,
@@ -32414,7 +32842,7 @@
   },
   {
    "part": "frame side -1",
-   "to": "T-nut M5 0385/1",
+   "to": "T-nut M5 0384/1",
    "fastener": "tnutM5_2020",
    "status": "modeled",
    "mass_g": 242.5,
@@ -32425,7 +32853,7 @@
   },
   {
    "part": "frame side -1",
-   "to": "screw M5 0386",
+   "to": "screw M5 0385",
    "fastener": "screwM5x35csk",
    "status": "modeled",
    "mass_g": 242.5,
@@ -32601,7 +33029,7 @@
   },
   {
    "part": "carriage post hi -1",
-   "to": "screw M5 0386",
+   "to": "screw M5 0385",
    "fastener": "screwM5x35csk",
    "status": "modeled",
    "mass_g": 126.0,
@@ -33074,7 +33502,7 @@
   },
   {
    "part": "frame side +1",
-   "to": "screw M5 0387",
+   "to": "screw M5 0386",
    "fastener": "screwM5x35csk",
    "status": "modeled",
    "mass_g": 242.5,
@@ -33250,7 +33678,7 @@
   },
   {
    "part": "carriage post hi +1",
-   "to": "screw M5 0387",
+   "to": "screw M5 0386",
    "fastener": "screwM5x35csk",
    "status": "modeled",
    "mass_g": 126.0,
@@ -34119,7 +34547,7 @@
   },
   {
    "part": "key comb",
-   "to": "screw M2 0388",
+   "to": "screw M2 0387",
    "fastener": "screwM2x6",
    "status": "modeled",
    "mass_g": 39.0,
@@ -34130,7 +34558,7 @@
   },
   {
    "part": "key comb",
-   "to": "insert M2 0388",
+   "to": "insert M2 0387",
    "fastener": "insertM2x4",
    "status": "modeled",
    "mass_g": 39.0,
@@ -34526,7 +34954,7 @@
   },
   {
    "part": "motor cheek 175",
-   "to": "screw M2 0389",
+   "to": "screw M2 0388",
    "fastener": "screwM2x6",
    "status": "modeled",
    "mass_g": 53.5,
@@ -34537,7 +34965,7 @@
   },
   {
    "part": "motor cheek 175",
-   "to": "insert M2 0389",
+   "to": "insert M2 0388",
    "fastener": "insertM2x4",
    "status": "modeled",
    "mass_g": 53.5,
@@ -34713,6 +35141,17 @@
   },
   {
    "part": "U-frame base",
+   "to": "detent pawl peg",
+   "fastener": "press",
+   "status": "modeled",
+   "mass_g": 798.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 5.0,
+   "margin": null
+  },
+  {
+   "part": "U-frame base",
    "to": "row detent post",
    "fastener": "screw M3 + insert",
    "status": "modeled",
@@ -34731,6 +35170,17 @@
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "U-frame base",
+   "to": "ribbon vibrator peg",
+   "fastener": "press",
+   "status": "modeled",
+   "mass_g": 798.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 5.0,
    "margin": null
   },
   {
@@ -34900,6 +35350,17 @@
   },
   {
    "part": "U-frame base",
+   "to": "screw M3 0403",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 798.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "U-frame base",
    "to": "screw M3 0404",
    "fastener": "screwM3x8",
    "status": "modeled",
@@ -34911,8 +35372,8 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M3 0405",
-   "fastener": "screwM3x8",
+   "to": "screw M2 0405",
+   "fastener": "screwM2x12",
    "status": "modeled",
    "mass_g": 798.7,
    "load_N": 0.0,
@@ -34922,8 +35383,19 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M2 0406",
-   "fastener": "screwM2x12",
+   "to": "screw M2 0408",
+   "fastener": "screwM2x6",
+   "status": "modeled",
+   "mass_g": 798.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "U-frame base",
+   "to": "screw M2 0409",
+   "fastener": "screwM2x6",
    "status": "modeled",
    "mass_g": 798.7,
    "load_N": 0.0,
@@ -34966,19 +35438,8 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M2 0413",
-   "fastener": "screwM2x6",
-   "status": "modeled",
-   "mass_g": 798.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "U-frame base",
    "to": "screw M2 0414",
-   "fastener": "screwM2x6",
+   "fastener": "screwM2x8",
    "status": "modeled",
    "mass_g": 798.7,
    "load_N": 0.0,
@@ -35009,17 +35470,6 @@
    "margin": null
   },
   {
-   "part": "U-frame base",
-   "to": "screw M2 0417",
-   "fastener": "screwM2x8",
-   "status": "modeled",
-   "mass_g": 798.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
    "part": "pusher guide",
    "to": "pusher guide hanger -1",
    "fastener": "screw M2 + nut",
@@ -35043,7 +35493,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "screw M2 0390",
+   "to": "screw M2 0389",
    "fastener": "screwM2x25",
    "status": "modeled",
    "mass_g": 22.0,
@@ -35054,7 +35504,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "nut M2 0390",
+   "to": "nut M2 0389",
    "fastener": "nutM2",
    "status": "modeled",
    "mass_g": 22.0,
@@ -35065,7 +35515,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "screw M2 0408",
+   "to": "screw M2 0413",
    "fastener": "screwM2x25",
    "status": "modeled",
    "mass_g": 22.0,
@@ -35076,7 +35526,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "nut M2 0408",
+   "to": "nut M2 0413",
    "fastener": "nutM2",
    "status": "modeled",
    "mass_g": 22.0,
@@ -35090,7 +35540,7 @@
    "to": "selector post -1",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -35101,7 +35551,7 @@
    "to": "selector post +1",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -35112,7 +35562,7 @@
    "to": "selector comb keeper l1",
    "fastener": "screw M2 thread-forming",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35123,7 +35573,7 @@
    "to": "selector comb keeper l2",
    "fastener": "seat",
    "status": "described",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35134,7 +35584,7 @@
    "to": "selector comb keeper l4",
    "fastener": "screw M2 thread-forming",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35145,7 +35595,7 @@
    "to": "selector comb keeper r1",
    "fastener": "screw M2 + insert",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35156,7 +35606,7 @@
    "to": "selector comb keeper r2",
    "fastener": "screw M2 thread-forming",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35167,7 +35617,7 @@
    "to": "selector comb keeper r4",
    "fastener": "screw M2 thread-forming",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35178,7 +35628,7 @@
    "to": "selector comb keeper r8",
    "fastener": "screw M2 + nut",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35189,7 +35639,7 @@
    "to": "selector comb splice",
    "fastener": "screw M2 + insert",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35200,7 +35650,7 @@
    "to": "pusher guide hanger -1",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35211,7 +35661,7 @@
    "to": "pusher guide hanger +1",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35222,7 +35672,7 @@
    "to": "screw M3 0041",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35233,7 +35683,7 @@
    "to": "insert M3 0041",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35244,7 +35694,7 @@
    "to": "screw M3 0042",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35255,7 +35705,7 @@
    "to": "insert M3 0042",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35266,7 +35716,7 @@
    "to": "screw M2 0044",
    "fastener": "screwPTM2x6",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35277,7 +35727,7 @@
    "to": "screw M2 0045",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35288,7 +35738,7 @@
    "to": "insert M2 0045",
    "fastener": "insertM2x4",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35299,7 +35749,7 @@
    "to": "screw M2 0046",
    "fastener": "screwM2x8",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35310,7 +35760,7 @@
    "to": "nut M2 0046",
    "fastener": "nutM2",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35321,7 +35771,7 @@
    "to": "screw M2 0047",
    "fastener": "screwM2x5",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35332,7 +35782,7 @@
    "to": "insert M2 0047",
    "fastener": "insertM2x4",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35343,7 +35793,7 @@
    "to": "screw M2 0048",
    "fastener": "screwM2x5",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35354,7 +35804,7 @@
    "to": "insert M2 0048",
    "fastener": "insertM2x4",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35365,7 +35815,7 @@
    "to": "screw M3 0049",
    "fastener": "screwPTM3x8csk",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35373,10 +35823,21 @@
   },
   {
    "part": "selector comb",
-   "to": "screw M3 0384",
+   "to": "screw M3 0383",
    "fastener": "screwPTM3x8csk",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "selector comb",
+   "to": "screw M2 0401",
+   "fastener": "screwPTM2x5",
+   "status": "modeled",
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35387,7 +35848,7 @@
    "to": "screw M2 0402",
    "fastener": "screwPTM2x5",
    "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35395,21 +35856,10 @@
   },
   {
    "part": "selector comb",
-   "to": "screw M2 0403",
+   "to": "screw M2 0407",
    "fastener": "screwPTM2x5",
    "status": "modeled",
-   "mass_g": 18.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "selector comb",
-   "to": "screw M2 0409",
-   "fastener": "screwPTM2x5",
-   "status": "modeled",
-   "mass_g": 18.7,
+   "mass_g": 18.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35420,7 +35870,7 @@
    "to": "hammer sear pin",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.3,
+   "mass_g": 24.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -35431,7 +35881,7 @@
    "to": "hammer lock guide",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.3,
+   "mass_g": 24.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -35442,7 +35892,7 @@
    "to": "screw M3 0050",
    "fastener": "screwM3x12",
    "status": "modeled",
-   "mass_g": 24.3,
+   "mass_g": 24.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35604,7 +36054,7 @@
   },
   {
    "part": "MGN12H block -20 +60",
-   "to": "screw M3 0404",
+   "to": "screw M3 0403",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.0,
@@ -35615,7 +36065,7 @@
   },
   {
    "part": "MGN12H block -20 +60",
-   "to": "screw M3 0405",
+   "to": "screw M3 0404",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.0,
@@ -35633,6 +36083,28 @@
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
+   "margin": null
+  },
+  {
+   "part": "tape rail MGN7",
+   "to": "screw M2 0408",
+   "fastener": "screwM2x6",
+   "status": "modeled",
+   "mass_g": 20.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "tape rail MGN7",
+   "to": "screw M2 0409",
+   "fastener": "screwM2x6",
+   "status": "modeled",
+   "mass_g": 20.6,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
    "margin": null
   },
   {
@@ -35660,28 +36132,6 @@
   {
    "part": "tape rail MGN7",
    "to": "screw M2 0412",
-   "fastener": "screwM2x6",
-   "status": "modeled",
-   "mass_g": 20.6,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "tape rail MGN7",
-   "to": "screw M2 0413",
-   "fastener": "screwM2x6",
-   "status": "modeled",
-   "mass_g": 20.6,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "tape rail MGN7",
-   "to": "screw M2 0414",
    "fastener": "screwM2x6",
    "status": "modeled",
    "mass_g": 20.6,
@@ -35846,7 +36296,7 @@
   },
   {
    "part": "font ring",
-   "to": "screw M2 0219",
+   "to": "screw M2 0218",
    "fastener": "screwPTM2x6",
    "status": "modeled",
    "mass_g": 16.0,
@@ -35857,7 +36307,7 @@
   },
   {
    "part": "font ring",
-   "to": "screw M2 0398",
+   "to": "screw M2 0397",
    "fastener": "screwPTM2x6",
    "status": "modeled",
    "mass_g": 16.0,
@@ -35868,7 +36318,7 @@
   },
   {
    "part": "pulley and detent wheel",
-   "to": "grub M3 0220",
+   "to": "grub M3 0219",
    "fastener": "grubM3x20",
    "status": "modeled",
    "mass_g": 23.3,
@@ -35879,7 +36329,7 @@
   },
   {
    "part": "pulley and detent wheel",
-   "to": "insert M3 0220",
+   "to": "insert M3 0219",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 23.3,
@@ -35890,7 +36340,7 @@
   },
   {
    "part": "pulley and detent wheel",
-   "to": "grub M3 0407",
+   "to": "grub M3 0406",
    "fastener": "grubM3x20",
    "status": "modeled",
    "mass_g": 23.3,
@@ -35901,7 +36351,7 @@
   },
   {
    "part": "pulley and detent wheel",
-   "to": "insert M3 0407",
+   "to": "insert M3 0406",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 23.3,
@@ -35912,7 +36362,7 @@
   },
   {
    "part": "shaft",
-   "to": "grub M3 0407",
+   "to": "grub M3 0406",
    "fastener": "grubM3x20",
    "status": "modeled",
    "mass_g": 62.5,
@@ -35923,7 +36373,7 @@
   },
   {
    "part": "guide rod",
-   "to": "grub M3 0220",
+   "to": "grub M3 0219",
    "fastener": "grubM3x20",
    "status": "modeled",
    "mass_g": 25.6,
@@ -36341,7 +36791,7 @@
   },
   {
    "part": "paper rest",
-   "to": "screw M2 0392",
+   "to": "screw M2 0391",
    "fastener": "screwM2x18",
    "status": "modeled",
    "mass_g": 18.9,
@@ -36352,7 +36802,7 @@
   },
   {
    "part": "paper rest",
-   "to": "insert M2 0392",
+   "to": "insert M2 0391",
    "fastener": "insertM2x4",
    "status": "modeled",
    "mass_g": 18.9,
@@ -36363,7 +36813,7 @@
   },
   {
    "part": "paper rest",
-   "to": "screw M2 0393",
+   "to": "screw M2 0392",
    "fastener": "screwPTM2x18",
    "status": "modeled",
    "mass_g": 18.9,
@@ -36374,7 +36824,7 @@
   },
   {
    "part": "paper rest",
-   "to": "screw M2 0394",
+   "to": "screw M2 0393",
    "fastener": "screwPTM2x18",
    "status": "modeled",
    "mass_g": 18.9,
@@ -36682,7 +37132,7 @@
   },
   {
    "part": "comb bridge",
-   "to": "screw M3 0211",
+   "to": "screw M3 0210",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 41.3,
@@ -36693,7 +37143,7 @@
   },
   {
    "part": "comb bridge",
-   "to": "screw M3 0212",
+   "to": "screw M3 0211",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 41.3,
@@ -36814,7 +37264,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "screw M3 0213",
+   "to": "screw M3 0212",
    "fastener": "screwM3x6",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36825,7 +37275,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "insert M3 0213",
+   "to": "insert M3 0212",
    "fastener": "insertM3x3",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36836,7 +37286,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "screw M3 0221",
+   "to": "screw M3 0220",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36847,7 +37297,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "insert M3 0221",
+   "to": "insert M3 0220",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36858,7 +37308,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "screw M3 0223",
+   "to": "screw M3 0222",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36869,7 +37319,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "insert M3 0223",
+   "to": "insert M3 0222",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36880,7 +37330,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "screw M3 0225",
+   "to": "screw M3 0224",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36891,7 +37341,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "insert M3 0225",
+   "to": "insert M3 0224",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36902,7 +37352,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "screw M3 0227",
+   "to": "screw M3 0226",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 27.8,
@@ -36913,7 +37363,7 @@
   },
   {
    "part": "case front wall 1",
-   "to": "insert M3 0227",
+   "to": "insert M3 0226",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 27.8,
@@ -37078,7 +37528,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "screw M3 0222",
+   "to": "screw M3 0221",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37089,7 +37539,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "insert M3 0222",
+   "to": "insert M3 0221",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37100,7 +37550,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "screw M3 0229",
+   "to": "screw M3 0228",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37111,7 +37561,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "insert M3 0229",
+   "to": "insert M3 0228",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37122,7 +37572,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "screw M3 0231",
+   "to": "screw M3 0230",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37133,7 +37583,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "insert M3 0231",
+   "to": "insert M3 0230",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37144,7 +37594,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "screw M3 0233",
+   "to": "screw M3 0232",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37155,7 +37605,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "insert M3 0233",
+   "to": "insert M3 0232",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37166,7 +37616,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "screw M3 0235",
+   "to": "screw M3 0234",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37177,7 +37627,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "insert M3 0235",
+   "to": "insert M3 0234",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37188,7 +37638,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "screw M3 0237",
+   "to": "screw M3 0236",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37199,7 +37649,7 @@
   },
   {
    "part": "case front wall 2",
-   "to": "insert M3 0237",
+   "to": "insert M3 0236",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 38.6,
@@ -37397,7 +37847,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0224",
+   "to": "screw M3 0223",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37408,7 +37858,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0224",
+   "to": "insert M3 0223",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37419,7 +37869,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0226",
+   "to": "screw M3 0225",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37430,7 +37880,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0226",
+   "to": "insert M3 0225",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37441,7 +37891,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0275",
+   "to": "screw M3 0274",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37452,7 +37902,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0275",
+   "to": "insert M3 0274",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37463,7 +37913,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0277",
+   "to": "screw M3 0276",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37474,7 +37924,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0277",
+   "to": "insert M3 0276",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37485,7 +37935,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0283",
+   "to": "screw M3 0282",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37496,7 +37946,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0283",
+   "to": "insert M3 0282",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37507,7 +37957,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0285",
+   "to": "screw M3 0284",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37518,7 +37968,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0285",
+   "to": "insert M3 0284",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37529,7 +37979,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "screw M3 0287",
+   "to": "screw M3 0286",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37540,7 +37990,7 @@
   },
   {
    "part": "case left wall 3",
-   "to": "insert M3 0287",
+   "to": "insert M3 0286",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 47.0,
@@ -37650,7 +38100,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "screw M3 0228",
+   "to": "screw M3 0227",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37661,7 +38111,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "insert M3 0228",
+   "to": "insert M3 0227",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37672,7 +38122,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "screw M3 0232",
+   "to": "screw M3 0231",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37683,7 +38133,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "insert M3 0232",
+   "to": "insert M3 0231",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37694,7 +38144,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "screw M3 0234",
+   "to": "screw M3 0233",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37705,7 +38155,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "insert M3 0234",
+   "to": "insert M3 0233",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37716,7 +38166,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "screw M3 0297",
+   "to": "screw M3 0296",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37727,7 +38177,7 @@
   },
   {
    "part": "case keyboard strip 1",
-   "to": "insert M3 0297",
+   "to": "insert M3 0296",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -37837,7 +38287,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "screw M3 0214",
+   "to": "screw M3 0213",
    "fastener": "screwM3x6",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37848,7 +38298,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "insert M3 0214",
+   "to": "insert M3 0213",
    "fastener": "insertM3x3",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37859,7 +38309,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "screw M3 0230",
+   "to": "screw M3 0229",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37870,7 +38320,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "insert M3 0230",
+   "to": "insert M3 0229",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37881,7 +38331,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "screw M3 0239",
+   "to": "screw M3 0238",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37892,7 +38342,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "insert M3 0239",
+   "to": "insert M3 0238",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37903,7 +38353,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "screw M3 0241",
+   "to": "screw M3 0240",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37914,7 +38364,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "insert M3 0241",
+   "to": "insert M3 0240",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37925,7 +38375,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "screw M3 0243",
+   "to": "screw M3 0242",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 28.9,
@@ -37936,7 +38386,7 @@
   },
   {
    "part": "case front wall 3",
-   "to": "insert M3 0243",
+   "to": "insert M3 0242",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 28.9,
@@ -38046,7 +38496,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "screw M3 0236",
+   "to": "screw M3 0235",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38057,7 +38507,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "insert M3 0236",
+   "to": "insert M3 0235",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38068,7 +38518,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "screw M3 0238",
+   "to": "screw M3 0237",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38079,7 +38529,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "insert M3 0238",
+   "to": "insert M3 0237",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38090,7 +38540,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "screw M3 0244",
+   "to": "screw M3 0243",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38101,7 +38551,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "insert M3 0244",
+   "to": "insert M3 0243",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38112,7 +38562,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "screw M3 0298",
+   "to": "screw M3 0297",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38123,7 +38573,7 @@
   },
   {
    "part": "case keyboard strip 2",
-   "to": "insert M3 0298",
+   "to": "insert M3 0297",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.5,
@@ -38277,7 +38727,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "screw M3 0240",
+   "to": "screw M3 0239",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38288,7 +38738,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "insert M3 0240",
+   "to": "insert M3 0239",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38299,7 +38749,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "screw M3 0242",
+   "to": "screw M3 0241",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38310,7 +38760,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "insert M3 0242",
+   "to": "insert M3 0241",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38321,7 +38771,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "screw M3 0245",
+   "to": "screw M3 0244",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38332,7 +38782,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "insert M3 0245",
+   "to": "insert M3 0244",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38343,7 +38793,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "screw M3 0247",
+   "to": "screw M3 0246",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38354,7 +38804,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "insert M3 0247",
+   "to": "insert M3 0246",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38365,7 +38815,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "screw M3 0249",
+   "to": "screw M3 0248",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38376,7 +38826,7 @@
   },
   {
    "part": "case right wall 1",
-   "to": "insert M3 0249",
+   "to": "insert M3 0248",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 46.1,
@@ -38508,7 +38958,7 @@
   },
   {
    "part": "case right wall 2",
-   "to": "screw M3 0251",
+   "to": "screw M3 0250",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 61.9,
@@ -38519,7 +38969,7 @@
   },
   {
    "part": "case right wall 2",
-   "to": "insert M3 0251",
+   "to": "insert M3 0250",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 61.9,
@@ -38530,7 +38980,7 @@
   },
   {
    "part": "case right wall 2",
-   "to": "screw M3 0253",
+   "to": "screw M3 0252",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 61.9,
@@ -38541,7 +38991,7 @@
   },
   {
    "part": "case right wall 2",
-   "to": "insert M3 0253",
+   "to": "insert M3 0252",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 61.9,
@@ -38552,7 +39002,7 @@
   },
   {
    "part": "case right wall 2",
-   "to": "screw M3 0255",
+   "to": "screw M3 0254",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 61.9,
@@ -38563,7 +39013,7 @@
   },
   {
    "part": "case right wall 2",
-   "to": "insert M3 0255",
+   "to": "insert M3 0254",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 61.9,
@@ -38651,7 +39101,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "screw M3 0246",
+   "to": "screw M3 0245",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38662,7 +39112,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "insert M3 0246",
+   "to": "insert M3 0245",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38673,7 +39123,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "screw M3 0312",
+   "to": "screw M3 0311",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38684,7 +39134,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "insert M3 0312",
+   "to": "insert M3 0311",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38695,7 +39145,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "screw M3 0314",
+   "to": "screw M3 0313",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38706,7 +39156,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "insert M3 0314",
+   "to": "insert M3 0313",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38717,7 +39167,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "screw M3 0316",
+   "to": "screw M3 0315",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38728,7 +39178,7 @@
   },
   {
    "part": "case tower front +1",
-   "to": "insert M3 0316",
+   "to": "insert M3 0315",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -38882,7 +39332,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0248",
+   "to": "screw M3 0247",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38893,7 +39343,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0248",
+   "to": "insert M3 0247",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38904,7 +39354,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0250",
+   "to": "screw M3 0249",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38915,7 +39365,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0250",
+   "to": "insert M3 0249",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38926,7 +39376,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0315",
+   "to": "screw M3 0314",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38937,7 +39387,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0315",
+   "to": "insert M3 0314",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38948,7 +39398,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0317",
+   "to": "screw M3 0316",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38959,7 +39409,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0317",
+   "to": "insert M3 0316",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38970,7 +39420,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0320",
+   "to": "screw M3 0319",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38981,7 +39431,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0320",
+   "to": "insert M3 0319",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -38992,7 +39442,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0322",
+   "to": "screw M3 0321",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -39003,7 +39453,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0322",
+   "to": "insert M3 0321",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -39014,7 +39464,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0337",
+   "to": "screw M3 0336",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -39025,7 +39475,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0337",
+   "to": "insert M3 0336",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -39036,7 +39486,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "screw M3 0339",
+   "to": "screw M3 0338",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 20.7,
@@ -39047,7 +39497,7 @@
   },
   {
    "part": "case top tower +1",
-   "to": "insert M3 0339",
+   "to": "insert M3 0338",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
@@ -39212,7 +39662,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "screw M3 0252",
+   "to": "screw M3 0251",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39223,7 +39673,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "insert M3 0252",
+   "to": "insert M3 0251",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39234,7 +39684,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "screw M3 0257",
+   "to": "screw M3 0256",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39245,7 +39695,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "insert M3 0257",
+   "to": "insert M3 0256",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39256,7 +39706,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "screw M3 0259",
+   "to": "screw M3 0258",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39267,7 +39717,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "insert M3 0259",
+   "to": "insert M3 0258",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39278,7 +39728,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "screw M3 0261",
+   "to": "screw M3 0260",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39289,7 +39739,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "insert M3 0261",
+   "to": "insert M3 0260",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39300,7 +39750,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "screw M3 0263",
+   "to": "screw M3 0262",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39311,7 +39761,7 @@
   },
   {
    "part": "case right wall 3",
-   "to": "insert M3 0263",
+   "to": "insert M3 0262",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -39432,7 +39882,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "screw M3 0254",
+   "to": "screw M3 0253",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39443,7 +39893,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "insert M3 0254",
+   "to": "insert M3 0253",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39454,7 +39904,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "screw M3 0256",
+   "to": "screw M3 0255",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39465,7 +39915,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "insert M3 0256",
+   "to": "insert M3 0255",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39476,7 +39926,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "screw M3 0340",
+   "to": "screw M3 0339",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39487,7 +39937,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "insert M3 0340",
+   "to": "insert M3 0339",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39498,7 +39948,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "screw M3 0348",
+   "to": "screw M3 0347",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39509,7 +39959,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "insert M3 0348",
+   "to": "insert M3 0347",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39520,7 +39970,7 @@
   },
   {
    "part": "case top side +1",
-   "to": "screw M3 0356",
+   "to": "screw M3 0355",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39531,8 +39981,19 @@
   },
   {
    "part": "case top side +1",
-   "to": "insert M3 0356",
+   "to": "insert M3 0355",
    "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 30.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top side +1",
+   "to": "screw M3 0357",
+   "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 30.4,
    "load_N": 0.0,
@@ -39554,17 +40015,6 @@
   {
    "part": "case top side +1",
    "to": "screw M3 0359",
-   "fastener": "screwPTM3x8",
-   "status": "modeled",
-   "mass_g": 30.4,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top side +1",
-   "to": "screw M3 0360",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -39674,7 +40124,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "screw M3 0215",
+   "to": "screw M3 0214",
    "fastener": "screwM3x6",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39685,7 +40135,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "insert M3 0215",
+   "to": "insert M3 0214",
    "fastener": "insertM3x3",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39696,7 +40146,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "screw M3 0258",
+   "to": "screw M3 0257",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39707,7 +40157,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "insert M3 0258",
+   "to": "insert M3 0257",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39718,7 +40168,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "screw M3 0260",
+   "to": "screw M3 0259",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39729,7 +40179,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "insert M3 0260",
+   "to": "insert M3 0259",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39740,7 +40190,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "screw M3 0290",
+   "to": "screw M3 0289",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39751,7 +40201,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "insert M3 0290",
+   "to": "insert M3 0289",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39762,7 +40212,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "screw M3 0292",
+   "to": "screw M3 0291",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39773,7 +40223,7 @@
   },
   {
    "part": "case back wall 1",
-   "to": "insert M3 0292",
+   "to": "insert M3 0291",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -39861,7 +40311,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "screw M3 0262",
+   "to": "screw M3 0261",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -39872,7 +40322,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "insert M3 0262",
+   "to": "insert M3 0261",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.9,
@@ -39883,7 +40333,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "screw M3 0264",
+   "to": "screw M3 0263",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -39894,7 +40344,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "insert M3 0264",
+   "to": "insert M3 0263",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.9,
@@ -39905,7 +40355,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "screw M3 0357",
+   "to": "screw M3 0356",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -39916,8 +40366,19 @@
   },
   {
    "part": "case top pit +1",
-   "to": "insert M3 0357",
+   "to": "insert M3 0356",
    "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 19.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top pit +1",
+   "to": "screw M3 0364",
+   "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 19.9,
    "load_N": 0.0,
@@ -39939,7 +40400,18 @@
   {
    "part": "case top pit +1",
    "to": "screw M3 0366",
-   "fastener": "screwPTM3x8",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 19.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top pit +1",
+   "to": "insert M3 0366",
+   "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.9,
    "load_N": 0.0,
@@ -39971,29 +40443,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "screw M3 0368",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 19.9,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top pit +1",
-   "to": "insert M3 0368",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 19.9,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top pit +1",
-   "to": "screw M3 0377",
+   "to": "screw M3 0376",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -40004,7 +40454,7 @@
   },
   {
    "part": "case top pit +1",
-   "to": "screw M3 0378",
+   "to": "screw M3 0377",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -40092,6 +40542,17 @@
   },
   {
    "part": "case top back +1",
+   "to": "screw M3 0373",
+   "fastener": "screwPTM3x8",
+   "status": "modeled",
+   "mass_g": 16.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top back +1",
    "to": "screw M3 0374",
    "fastener": "screwPTM3x8",
    "status": "modeled",
@@ -40135,11 +40596,22 @@
    "margin": null
   },
   {
-   "part": "case top back +1",
-   "to": "screw M3 0378",
-   "fastener": "screwPTM3x8",
+   "part": "case pillar base +1",
+   "to": "screw M3 0366",
+   "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 16.9,
+   "mass_g": 15.1,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case pillar base +1",
+   "to": "insert M3 0366",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 15.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -40169,29 +40641,7 @@
   },
   {
    "part": "case pillar base +1",
-   "to": "screw M3 0368",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 15.1,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case pillar base +1",
-   "to": "insert M3 0368",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 15.1,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case pillar base +1",
-   "to": "screw M3 0377",
+   "to": "screw M3 0376",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 15.1,
@@ -40202,7 +40652,7 @@
   },
   {
    "part": "case pillar base +1",
-   "to": "screw M3 0378",
+   "to": "screw M3 0377",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 15.1,
@@ -40378,6 +40828,28 @@
   },
   {
    "part": "case left wall 1",
+   "to": "screw M3 0265",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 54.3,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case left wall 1",
+   "to": "insert M3 0265",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 54.3,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case left wall 1",
    "to": "screw M3 0266",
    "fastener": "screwM3x8",
    "status": "modeled",
@@ -40400,7 +40872,7 @@
   },
   {
    "part": "case left wall 1",
-   "to": "screw M3 0267",
+   "to": "screw M3 0268",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -40411,7 +40883,7 @@
   },
   {
    "part": "case left wall 1",
-   "to": "insert M3 0267",
+   "to": "insert M3 0268",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -40422,7 +40894,7 @@
   },
   {
    "part": "case left wall 1",
-   "to": "screw M3 0269",
+   "to": "screw M3 0270",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -40433,7 +40905,7 @@
   },
   {
    "part": "case left wall 1",
-   "to": "insert M3 0269",
+   "to": "insert M3 0270",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -40444,7 +40916,7 @@
   },
   {
    "part": "case left wall 1",
-   "to": "screw M3 0271",
+   "to": "screw M3 0272",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 54.3,
@@ -40455,29 +40927,7 @@
   },
   {
    "part": "case left wall 1",
-   "to": "insert M3 0271",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 54.3,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case left wall 1",
-   "to": "screw M3 0273",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 54.3,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case left wall 1",
-   "to": "insert M3 0273",
+   "to": "insert M3 0272",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 54.3,
@@ -40620,7 +41070,7 @@
   },
   {
    "part": "case left wall 2",
-   "to": "screw M3 0265",
+   "to": "screw M3 0264",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 62.2,
@@ -40631,7 +41081,7 @@
   },
   {
    "part": "case left wall 2",
-   "to": "insert M3 0265",
+   "to": "insert M3 0264",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 62.2,
@@ -40642,7 +41092,7 @@
   },
   {
    "part": "case left wall 2",
-   "to": "screw M3 0276",
+   "to": "screw M3 0275",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 62.2,
@@ -40653,7 +41103,29 @@
   },
   {
    "part": "case left wall 2",
-   "to": "insert M3 0276",
+   "to": "insert M3 0275",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 62.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case left wall 2",
+   "to": "screw M3 0277",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 62.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case left wall 2",
+   "to": "insert M3 0277",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 62.2,
@@ -40686,7 +41158,7 @@
   },
   {
    "part": "case left wall 2",
-   "to": "screw M3 0279",
+   "to": "screw M3 0280",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 62.2,
@@ -40697,29 +41169,7 @@
   },
   {
    "part": "case left wall 2",
-   "to": "insert M3 0279",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 62.2,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case left wall 2",
-   "to": "screw M3 0281",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 62.2,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case left wall 2",
-   "to": "insert M3 0281",
+   "to": "insert M3 0280",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 62.2,
@@ -40829,7 +41279,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "screw M3 0218",
+   "to": "screw M3 0217",
    "fastener": "screwM3x6",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40840,7 +41290,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "insert M3 0218",
+   "to": "insert M3 0217",
    "fastener": "insertM3x3",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40851,7 +41301,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "screw M3 0268",
+   "to": "screw M3 0267",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40862,7 +41312,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "insert M3 0268",
+   "to": "insert M3 0267",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40873,7 +41323,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "screw M3 0270",
+   "to": "screw M3 0269",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40884,7 +41334,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "insert M3 0270",
+   "to": "insert M3 0269",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40895,7 +41345,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "screw M3 0293",
+   "to": "screw M3 0292",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40906,7 +41356,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "insert M3 0293",
+   "to": "insert M3 0292",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40917,7 +41367,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "screw M3 0295",
+   "to": "screw M3 0294",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.9,
@@ -40928,7 +41378,7 @@
   },
   {
    "part": "case back wall 5",
-   "to": "insert M3 0295",
+   "to": "insert M3 0294",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.9,
@@ -41060,7 +41510,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "screw M3 0280",
+   "to": "screw M3 0279",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41071,7 +41521,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "insert M3 0280",
+   "to": "insert M3 0279",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41082,7 +41532,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "screw M3 0282",
+   "to": "screw M3 0281",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41093,7 +41543,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "insert M3 0282",
+   "to": "insert M3 0281",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41104,7 +41554,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "screw M3 0336",
+   "to": "screw M3 0335",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41115,7 +41565,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "insert M3 0336",
+   "to": "insert M3 0335",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41126,7 +41576,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "screw M3 0343",
+   "to": "screw M3 0342",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41137,7 +41587,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "insert M3 0343",
+   "to": "insert M3 0342",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41148,7 +41598,7 @@
   },
   {
    "part": "case top side -1",
-   "to": "screw M3 0351",
+   "to": "screw M3 0350",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41159,8 +41609,19 @@
   },
   {
    "part": "case top side -1",
-   "to": "insert M3 0351",
+   "to": "insert M3 0350",
    "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 30.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top side -1",
+   "to": "screw M3 0352",
+   "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 30.4,
    "load_N": 0.0,
@@ -41182,17 +41643,6 @@
   {
    "part": "case top side -1",
    "to": "screw M3 0354",
-   "fastener": "screwPTM3x8",
-   "status": "modeled",
-   "mass_g": 30.4,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top side -1",
-   "to": "screw M3 0355",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 30.4,
@@ -41280,7 +41730,7 @@
   },
   {
    "part": "case top pit -1",
-   "to": "screw M3 0272",
+   "to": "screw M3 0271",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41291,7 +41741,7 @@
   },
   {
    "part": "case top pit -1",
-   "to": "insert M3 0272",
+   "to": "insert M3 0271",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41302,7 +41752,7 @@
   },
   {
    "part": "case top pit -1",
-   "to": "screw M3 0274",
+   "to": "screw M3 0273",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41313,7 +41763,7 @@
   },
   {
    "part": "case top pit -1",
-   "to": "insert M3 0274",
+   "to": "insert M3 0273",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41324,7 +41774,7 @@
   },
   {
    "part": "case top pit -1",
-   "to": "screw M3 0352",
+   "to": "screw M3 0351",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41335,8 +41785,19 @@
   },
   {
    "part": "case top pit -1",
-   "to": "insert M3 0352",
+   "to": "insert M3 0351",
    "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 19.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top pit -1",
+   "to": "screw M3 0360",
+   "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 19.9,
    "load_N": 0.0,
@@ -41369,17 +41830,6 @@
   {
    "part": "case top pit -1",
    "to": "screw M3 0363",
-   "fastener": "screwPTM3x8",
-   "status": "modeled",
-   "mass_g": 19.9,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top pit -1",
-   "to": "screw M3 0364",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41390,7 +41840,29 @@
   },
   {
    "part": "case top pit -1",
-   "to": "insert M3 0364",
+   "to": "insert M3 0363",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 19.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top pit -1",
+   "to": "screw M3 0371",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 19.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top pit -1",
+   "to": "insert M3 0371",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41402,28 +41874,6 @@
   {
    "part": "case top pit -1",
    "to": "screw M3 0372",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 19.9,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top pit -1",
-   "to": "insert M3 0372",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 19.9,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top pit -1",
-   "to": "screw M3 0373",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 19.9,
@@ -41500,6 +41950,17 @@
   },
   {
    "part": "case top back -1",
+   "to": "screw M3 0368",
+   "fastener": "screwPTM3x8",
+   "status": "modeled",
+   "mass_g": 16.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top back -1",
    "to": "screw M3 0369",
    "fastener": "screwPTM3x8",
    "status": "modeled",
@@ -41523,17 +41984,6 @@
   {
    "part": "case top back -1",
    "to": "screw M3 0371",
-   "fastener": "screwPTM3x8",
-   "status": "modeled",
-   "mass_g": 16.9,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top back -1",
-   "to": "screw M3 0372",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 16.9,
@@ -41544,7 +41994,7 @@
   },
   {
    "part": "case top back -1",
-   "to": "insert M3 0372",
+   "to": "insert M3 0371",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 16.9,
@@ -41555,10 +42005,21 @@
   },
   {
    "part": "case top back -1",
-   "to": "screw M3 0373",
+   "to": "screw M3 0372",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 16.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case pillar base -1",
+   "to": "screw M3 0362",
+   "fastener": "screwPTM3x8",
+   "status": "modeled",
+   "mass_g": 15.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41567,17 +42028,6 @@
   {
    "part": "case pillar base -1",
    "to": "screw M3 0363",
-   "fastener": "screwPTM3x8",
-   "status": "modeled",
-   "mass_g": 15.1,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case pillar base -1",
-   "to": "screw M3 0364",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 15.1,
@@ -41588,7 +42038,29 @@
   },
   {
    "part": "case pillar base -1",
-   "to": "insert M3 0364",
+   "to": "insert M3 0363",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 15.1,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case pillar base -1",
+   "to": "screw M3 0371",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 15.1,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case pillar base -1",
+   "to": "insert M3 0371",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 15.1,
@@ -41600,28 +42072,6 @@
   {
    "part": "case pillar base -1",
    "to": "screw M3 0372",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 15.1,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case pillar base -1",
-   "to": "insert M3 0372",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 15.1,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case pillar base -1",
-   "to": "screw M3 0373",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 15.1,
@@ -41786,7 +42236,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0286",
+   "to": "screw M3 0285",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41797,7 +42247,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0286",
+   "to": "insert M3 0285",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41808,7 +42258,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0288",
+   "to": "screw M3 0287",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41819,7 +42269,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0288",
+   "to": "insert M3 0287",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41830,7 +42280,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0304",
+   "to": "screw M3 0303",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41841,7 +42291,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0304",
+   "to": "insert M3 0303",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41852,7 +42302,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0306",
+   "to": "screw M3 0305",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41863,7 +42313,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0306",
+   "to": "insert M3 0305",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41874,7 +42324,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0309",
+   "to": "screw M3 0308",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41885,7 +42335,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0309",
+   "to": "insert M3 0308",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41896,7 +42346,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0311",
+   "to": "screw M3 0310",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41907,7 +42357,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0311",
+   "to": "insert M3 0310",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41918,7 +42368,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0333",
+   "to": "screw M3 0332",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41929,7 +42379,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0333",
+   "to": "insert M3 0332",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41940,7 +42390,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "screw M3 0335",
+   "to": "screw M3 0334",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 19.0,
@@ -41951,7 +42401,7 @@
   },
   {
    "part": "case top tower -1",
-   "to": "insert M3 0335",
+   "to": "insert M3 0334",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 19.0,
@@ -42028,7 +42478,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "screw M3 0284",
+   "to": "screw M3 0283",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42039,7 +42489,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "insert M3 0284",
+   "to": "insert M3 0283",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42050,7 +42500,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "screw M3 0301",
+   "to": "screw M3 0300",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42061,7 +42511,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "insert M3 0301",
+   "to": "insert M3 0300",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42072,7 +42522,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "screw M3 0303",
+   "to": "screw M3 0302",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42083,7 +42533,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "insert M3 0303",
+   "to": "insert M3 0302",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42094,7 +42544,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "screw M3 0305",
+   "to": "screw M3 0304",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42105,7 +42555,7 @@
   },
   {
    "part": "case tower front -1",
-   "to": "insert M3 0305",
+   "to": "insert M3 0304",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 18.8,
@@ -42171,7 +42621,7 @@
   },
   {
    "part": "case back wall 2",
-   "to": "screw M3 0216",
+   "to": "screw M3 0215",
    "fastener": "screwM3x6",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42182,7 +42632,7 @@
   },
   {
    "part": "case back wall 2",
-   "to": "insert M3 0216",
+   "to": "insert M3 0215",
    "fastener": "insertM3x3",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42193,7 +42643,7 @@
   },
   {
    "part": "case back wall 2",
-   "to": "screw M3 0289",
+   "to": "screw M3 0288",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42204,7 +42654,7 @@
   },
   {
    "part": "case back wall 2",
-   "to": "insert M3 0289",
+   "to": "insert M3 0288",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42215,7 +42665,7 @@
   },
   {
    "part": "case back wall 2",
-   "to": "screw M3 0291",
+   "to": "screw M3 0290",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42226,7 +42676,7 @@
   },
   {
    "part": "case back wall 2",
-   "to": "insert M3 0291",
+   "to": "insert M3 0290",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42336,7 +42786,7 @@
   },
   {
    "part": "case back wall 4",
-   "to": "screw M3 0217",
+   "to": "screw M3 0216",
    "fastener": "screwM3x6",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42347,7 +42797,7 @@
   },
   {
    "part": "case back wall 4",
-   "to": "insert M3 0217",
+   "to": "insert M3 0216",
    "fastener": "insertM3x3",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42358,7 +42808,7 @@
   },
   {
    "part": "case back wall 4",
-   "to": "screw M3 0294",
+   "to": "screw M3 0293",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42369,7 +42819,7 @@
   },
   {
    "part": "case back wall 4",
-   "to": "insert M3 0294",
+   "to": "insert M3 0293",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42380,7 +42830,7 @@
   },
   {
    "part": "case back wall 4",
-   "to": "screw M3 0296",
+   "to": "screw M3 0295",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42391,7 +42841,7 @@
   },
   {
    "part": "case back wall 4",
-   "to": "insert M3 0296",
+   "to": "insert M3 0295",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 34.2,
@@ -42578,7 +43028,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "screw M2 0307",
+   "to": "screw M2 0306",
    "fastener": "screwPTM2x6",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42589,7 +43039,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "screw M3 0323",
+   "to": "screw M3 0322",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42600,7 +43050,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "insert M3 0323",
+   "to": "insert M3 0322",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42611,7 +43061,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "screw M3 0325",
+   "to": "screw M3 0324",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42622,7 +43072,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "insert M3 0325",
+   "to": "insert M3 0324",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42633,7 +43083,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "screw M3 0327",
+   "to": "screw M3 0326",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42644,7 +43094,7 @@
   },
   {
    "part": "case fascia 1",
-   "to": "insert M3 0327",
+   "to": "insert M3 0326",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42765,7 +43215,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "screw M2 0318",
+   "to": "screw M2 0317",
    "fastener": "screwPTM2x6",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42776,7 +43226,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "screw M3 0324",
+   "to": "screw M3 0323",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42787,7 +43237,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "insert M3 0324",
+   "to": "insert M3 0323",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42798,7 +43248,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "screw M3 0329",
+   "to": "screw M3 0328",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42809,7 +43259,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "insert M3 0329",
+   "to": "insert M3 0328",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42820,7 +43270,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "screw M3 0331",
+   "to": "screw M3 0330",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42831,7 +43281,7 @@
   },
   {
    "part": "case fascia 2",
-   "to": "insert M3 0331",
+   "to": "insert M3 0330",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 21.2,
@@ -42919,7 +43369,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "screw M3 0300",
+   "to": "screw M3 0299",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42930,7 +43380,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "insert M3 0300",
+   "to": "insert M3 0299",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42941,7 +43391,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "screw M3 0313",
+   "to": "screw M3 0312",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42952,7 +43402,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "insert M3 0313",
+   "to": "insert M3 0312",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42963,7 +43413,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "screw M2 0318",
+   "to": "screw M2 0317",
    "fastener": "screwPTM2x6",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42974,7 +43424,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "screw M3 0319",
+   "to": "screw M3 0318",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42985,7 +43435,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "insert M3 0319",
+   "to": "insert M3 0318",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 15.0,
@@ -42996,7 +43446,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "screw M3 0321",
+   "to": "screw M3 0320",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 15.0,
@@ -43007,7 +43457,7 @@
   },
   {
    "part": "case tower wall +1",
-   "to": "insert M3 0321",
+   "to": "insert M3 0320",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 15.0,
@@ -43139,7 +43589,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "screw M3 0326",
+   "to": "screw M3 0325",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43150,7 +43600,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "insert M3 0326",
+   "to": "insert M3 0325",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43161,7 +43611,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "screw M3 0328",
+   "to": "screw M3 0327",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43172,7 +43622,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "insert M3 0328",
+   "to": "insert M3 0327",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43183,7 +43633,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "screw M3 0334",
+   "to": "screw M3 0333",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43194,7 +43644,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "insert M3 0334",
+   "to": "insert M3 0333",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43205,7 +43655,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "screw M3 0341",
+   "to": "screw M3 0340",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43216,7 +43666,29 @@
   },
   {
    "part": "case top band -1",
-   "to": "insert M3 0341",
+   "to": "insert M3 0340",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "mass_g": 24.8,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top band -1",
+   "to": "screw M3 0343",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "mass_g": 24.8,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case top band -1",
+   "to": "insert M3 0343",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43228,28 +43700,6 @@
   {
    "part": "case top band -1",
    "to": "screw M3 0344",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "mass_g": 24.8,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top band -1",
-   "to": "insert M3 0344",
-   "fastener": "insertM3x5",
-   "status": "modeled",
-   "mass_g": 24.8,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case top band -1",
-   "to": "screw M3 0345",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43260,7 +43710,7 @@
   },
   {
    "part": "case top band -1",
-   "to": "screw M3 0346",
+   "to": "screw M3 0345",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43370,7 +43820,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0330",
+   "to": "screw M3 0329",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43381,7 +43831,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "insert M3 0330",
+   "to": "insert M3 0329",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43392,7 +43842,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0332",
+   "to": "screw M3 0331",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43403,7 +43853,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "insert M3 0332",
+   "to": "insert M3 0331",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43414,7 +43864,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0338",
+   "to": "screw M3 0337",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43425,7 +43875,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "insert M3 0338",
+   "to": "insert M3 0337",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43436,7 +43886,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0342",
+   "to": "screw M3 0341",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43447,7 +43897,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "insert M3 0342",
+   "to": "insert M3 0341",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43458,7 +43908,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0347",
+   "to": "screw M3 0346",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43469,7 +43919,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "insert M3 0347",
+   "to": "insert M3 0346",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43480,7 +43930,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0349",
+   "to": "screw M3 0348",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43491,7 +43941,7 @@
   },
   {
    "part": "case top band +1",
-   "to": "screw M3 0350",
+   "to": "screw M3 0349",
    "fastener": "screwPTM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -43556,7 +44006,7 @@
    },
    {
     "a": "shaft",
-    "b": "grub M3 0407",
+    "b": "grub M3 0406",
     "status": "modeled",
     "fastener": "grubM3x20",
     "kind": "line",
@@ -43567,7 +44017,7 @@
    },
    {
     "a": "guide rod",
-    "b": "grub M3 0220",
+    "b": "grub M3 0219",
     "status": "modeled",
     "fastener": "grubM3x20",
     "kind": "point",
@@ -43886,7 +44336,7 @@
    },
    {
     "a": "case top pit -1",
-    "b": "insert M3 0372",
+    "b": "insert M3 0371",
     "status": "modeled",
     "fastener": "insertM3x5",
     "kind": "point",
@@ -43908,7 +44358,7 @@
    },
    {
     "a": "case top pit +1",
-    "b": "screw M3 0377",
+    "b": "screw M3 0376",
     "status": "modeled",
     "fastener": "screwPTM3x8",
     "kind": "point",
@@ -43940,8 +44390,8 @@
     ]
    },
    {
-    "a": "screw M3 0358",
-    "b": "screw M2 0379",
+    "a": "screw M3 0357",
+    "b": "screw M2 0378",
     "status": "modeled",
     "fastener": "screwPTM3x8",
     "kind": "point",
@@ -43951,8 +44401,8 @@
     ]
    },
    {
-    "a": "screw M3 0374",
-    "b": "screw M2 0381",
+    "a": "screw M3 0373",
+    "b": "screw M2 0380",
     "status": "modeled",
     "fastener": "screwPTM3x8",
     "kind": "point",
@@ -43962,8 +44412,8 @@
     ]
    },
    {
-    "a": "screw M3 0376",
-    "b": "screw M2 0381",
+    "a": "screw M3 0375",
+    "b": "screw M2 0380",
     "status": "modeled",
     "fastener": "screwPTM3x8",
     "kind": "line",
@@ -43979,5 +44429,5 @@
   ]
  },
  "n_missing": 259,
- "time_s": 341.9
+ "time_s": 283.5
 }

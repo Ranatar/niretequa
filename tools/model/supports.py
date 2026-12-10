@@ -88,8 +88,12 @@ def parts(st, Part, COL):
     out.append(Part('cycle stop latch post', 'drive', 'print', box(185.0, 190.0, -20.0, -15.0, 0.0, 44.4) +
                     box(181.6, 190.0, -15.0, -12.0, 36.0, 42.0), (110, 112, 120), 'latch_post', 'PETG',
                     note='стойка защёлки цикла на основании (ред. 0.14)'))
-    out.append(Part('cycle stop latch pin', 'drive', 'buy', cyl((174.5, -13.5, 39.0), (186.0, -13.5, 39.0), 1.0, 12), COL['steel'],
-                    'pin2x12', 'сталь', 'ось защёлки цикла (ред. 0.14)'))
+    out.append(Part('cycle stop latch pin', 'drive', 'buy', cyl((172.3, -13.5, 39.0), (186.0, -13.5, 39.0), 1.0, 12), COL['steel'],
+                    'pin2x14', 'сталь', 'ось защёлки цикла (ред. 0.14; ред. 0.16e: на 2 мм длиннее — на ней пружина)'))
+    import parts as PT
+    out.append(PT.spring('cycle stop latch spring', 'drive', (172.6, -13.5, 39.0), (175.4, -13.5, 39.0), 1.6, 'spring_t_3_2',
+                         'пружина кручения 3,2×0,35 мм на оси защёлки цикла слева от неё, ножки на защёлке и стойке, 0,3 Н (ред. 0.16e)',
+                         'fixed', wire=0.35))
     # the memory sector and the zero stop M were "hung from the top plate", which ended at y 104: the plate goes on
     out.append(Part('zero stop M bridge', 'esc', 'print', box(-10.0, 0.0, 98.0, 114.0, 103.6, 105.6) + box(-10.0, 0.0, 111.0, 114.0, 102.0, 103.6) -
                     cyl((-5.4, 101.0, 103.0), (-5.4, 101.0, 106.0), 1.5, 24), (110, 112, 120), 'zero_m_bridge', 'PETG',
@@ -105,7 +109,10 @@ def parts(st, Part, COL):
                         cyl((169.5, y0 - 1, 99.0), (169.5, y1 + 1, 99.0), 1.2, 12), COL['steel'], 'eclip2_3', 'сталь',
                         'стопорное кольцо на прутке каретки щупа (ред. 0.14)'))
     out.append(y_rod_eye(Part, COL))
-    out.append(Part('read lock axle clip', 'drive', 'buy', zcyl_(83.2, -14.1, 12.2, 12.7, 2.5) - zcyl_(83.2, -14.1, 11.0, 14.0, 0.8),
+    import parts as PT_
+    g_ = PT_.READ_LOCK                                   # rev. 0.16e: on the lever's axle wherever it is (it moved 4 mm with the pin)
+    ax_, ay_ = g_['x_in'] + g_['travel'] + g_['L'] + 1.2, g_['y'] + 1.0 - PT_.LOCK_LEVER_R
+    out.append(Part('read lock axle clip', 'drive', 'buy', zcyl_(ax_, ay_, 12.2, 12.7, 2.5) - zcyl_(ax_, ay_, 11.0, 14.0, 0.8),
                     COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо на оси запора чтения (ред. 0.14)'))
     return out
 

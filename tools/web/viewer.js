@@ -834,6 +834,12 @@ async function loadModel() {
     const lift = (st.row - C.HOME_ROW) * C.RH,
       th = (st.pos - HOMEP) * C.STEP_DEG * deg;
     switch (m.t) {
+      case 'spr': {
+        // rev. 0.16e: a spring between two parts: its ends follow each its own part
+        const pa = new THREE.Vector3(...m.a0).applyMatrix4(matrixFor(m.ma)),
+          pb = new THREE.Vector3(...m.b0).applyMatrix4(matrixFor(m.mb));
+        return stretch(m.a0, m.b0, [pa.x, pa.y, pa.z], [pb.x, pb.y, pb.z]);
+      }
       case 'lever':
         return rX(Math.atan2(C.KEY_TRAVEL * keyF(m.n), m.L), C.PIVOT[0], C.PIVOT[1]);
       case 'keyz':

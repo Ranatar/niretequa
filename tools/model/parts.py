@@ -86,6 +86,34 @@ class Part:
     cut: object = None        # rev. 0.16d: the shape cut out of the parts it sits in, when the part's own differs (a screw's drive)
 
 
+# rev. 0.16e (springs): the springs drawn as parts between their two seats. A spring whose ends move with two
+# different parts is built in every state from its seats; at rest its ends and parts are kept here, so that the page
+# stretches it between them (webexport: motion 'spr')
+SPRING_ENDS = {}
+HROD_LUG_Z = 170.0    # rev. 0.16e: the hammer post's lug round the cocking rod (guide, spring seat)
+BAR_SPRING_X = -20.0  # rev. 0.16e: where the selector bars' return springs press (clear of every rod's arm)
+RET_WALL = {}         # rev. 0.16e: y of the end wall of the bit sliders' return springs, per tree
+
+
+def T_pt(T, p):
+    """a point moved as T moves a mesh (T: the unit's transform, a function of a mesh)"""
+    m = T(cyl(tuple(np.asarray(p) - (0.05, 0, 0)), tuple(np.asarray(p) + (0.05, 0, 0)), 0.05, 6))
+    V = np.asarray(m.to_mesh().vert_properties)[:, :3]
+    return V.mean(0)
+
+
+def spring(name, group, p0, p1, r, bom, note, mov, a=None, b=None, st=None, wire=0.3, mat='сталь'):
+    """a coil spring drawn as a tube from p0 to p1 (outer radius r, wire wire), between parts a (at p0) and b (at p1)"""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    u = (p1 - p0) / np.linalg.norm(p1 - p0)
+    m = cyl(tuple(p0), tuple(p1), r, 16)
+    if r - wire > 0.15:
+        m = m - cyl(tuple(p0 - 0.1 * u), tuple(p1 + 0.1 * u), r - wire, 12)
+    if a and b and (st is None or st == State()):
+        SPRING_ENDS[name] = (a, b, [float(v) for v in p0], [float(v) for v in p1])
+    return Part(name, group, 'buy', m, COL['steel'], bom, mat, note, mov=mov)
+
+
 def with_rebuild(fn, rebuild):
     """rev. 0.15: a printable that can be made again from the part's mesh at rest after bores.py took the parts sitting
     in it (pins, axles, inserts) out of it."""
@@ -770,14 +798,26 @@ def sectors(st):
     # rev. 0.9b: each sector has its own pawl (they hold different teeth); a lifter under all three, raised by the
     # trip finger of sleeve R, lifts them together
     ax_y, ax_z = ys + 9.0, pz + 3.0
-    parts.append(Part('memory pawl shaft', 'sectors', 'buy', cyl((153.0, ax_y, ax_z), (172.9, ax_y, ax_z), 1.5, 12), COL['steel'],
-                      'rod3x20', 'сталь', 'ось собачек памяти'))
+    parts.append(Part('memory pawl shaft', 'sectors', 'buy', cyl((150.3, ax_y, ax_z), (172.9, ax_y, ax_z), 1.5, 12), COL['steel'],
+                      'rod3x23', 'сталь', 'ось собачек памяти (ред. 0.16e: на 2,7 мм длиннее — слева на ней пружина собачки C)'))
     for name, x in SECTOR_X.items():
         paw = box(x - 1.5, x + 1.5, ys - 1.0, ax_y, pz - 1.0, pz + 1.0) + box(x - 1.5, x + 1.5, ys - 1.0, ys + 1.0, pz - 3.0, pz) + \
             cyl((x - 1.5, ax_y, ax_z), (x + 1.5, ax_y, ax_z), 2.8, 16)
         paw = paw - cyl((x - 2, ax_y, ax_z), (x + 2, ax_y, ax_z), 1.55, 12)
         parts.append(Part(f'memory pawl {name}', 'sectors', 'print', paw, COL['sector'], f'memory_pawl', 'PETG',
                           note='собачка храповика памяти, пружина 0,15 Н'))
+    # rev. 0.16e (springs): the pawls' springs -- torsion coils on the pawl shaft (C: on its left end, 150.5..152.5,
+    # beside the pawl's hub; B: 164.8..167, between the reset wire's clip and the lifter -- between the pawls the hubs'
+    # bosses leave no room), one leg on the pawl, the other on the lifter's bar
+    for nm_, (x0_, x1_) in (('C', (150.5, 152.5)), ('B', (164.8, 166.9))):
+        parts.append(spring(f'memory pawl spring {nm_}', 'sectors', (x0_, ax_y, ax_z), (x1_, ax_y, ax_z), 2.5, 'spring_t_5',
+                            f'пружина кручения 5×0,4 мм на оси собачек рядом с собачкой {nm_}, 0,15 Н (ред. 0.16e)', 'fixed', wire=0.4))
+    # rev. 0.16e (springs): the sectors' return springs -- torsion coils on the sleeves: C on its tube between the
+    # follower and the sector, B on its tube where C ends, before sector B's hub; the fixed legs on the motor cheek
+    parts.append(spring('sector return spring C', 'sectors', (148.2, ys, zs), (153.6, ys, zs), 4.3, 'spring_t_8_6',
+                        'пружина кручения 8,6×0,5 мм на втулке C, ножка на щеке двигателя, 0,2 Н (ред. 0.16e)', 'followC', wire=0.5))
+    parts.append(spring('sector return spring B', 'sectors', (157.15, ys, zs), (158.85, ys, zs), 3.7, 'spring_t_7_4',
+                        'пружина кручения 7,4×0,5 мм на втулке B между втулкой C и ступицей сектора B, 0,2 Н (ред. 0.16e)', 'followB', wire=0.5))
     lif = box(153.0, 170.0, ys + 2.0, ys + 4.0, pz - 2.7, pz - 1.3) + box(TRIP_X - 1.5, TRIP_X + 1.5, ys + 2.0, ax_y, pz - 2.7, pz + 3.0) + \
         cyl((TRIP_X - 1.5, ax_y, ax_z), (TRIP_X + 1.5, ax_y, ax_z), 2.8, 16) + box(TRIP_X - 1.5, TRIP_X + 1.5, ys + 4.0, ax_y, pz + 1.0, pz + 3.0)
     lif = lif - cyl((TRIP_X - 2, ax_y, ax_z), (TRIP_X + 2, ax_y, ax_z), 1.55, 12)
@@ -1149,11 +1189,17 @@ def selectors(st):
                           note='планка выбора; печатается целиком, по диагонали стола (ред. 0.16b: была из двух частей встык)', mov=f'bit{b}'))
         parts.append(Part(f'selector rod {b}', 'select', 'buy', rod.translate((0, 0, up)), COL['steel'], 'rod3x40', 'сталь',
                           'пруток 3 мм', mov=f'bit{b}'))
+        # rev. 0.16e (springs): the bar's return spring -- compression, from the comb's underside down onto the bar at
+        # x = -20 (no rod's arm runs over any bar there), on a peg of the comb (16.7 mm, 12.7 when the bar is up)
+        parts.append(spring(f'selector bar return spring {b}', 'select', (BAR_SPRING_X, yb, zb + 3.0 + up), (BAR_SPRING_X, yb, 84.0), 1.2,
+                            'spring_c_2_4x17', 'пружина сжатия 2,4×0,25 мм, 17 мм, на штырьке гребёнки тяг выбора, 0,2 Н (ред. 0.16e)',
+                            f'bit{b}', a=f'selector bar {b}', b='selector comb', st=st, wire=0.25))
     # comb guiding the selector rods (fixed, on the selector posts)
     comb = box(-164, 167, -9, 25, 84, 87) - union([zcyl(ROD_X[b], yb, 83, 88, 1.5 if b in ('l1', 'l2') else 1.8, 12) for b, yb in BIT_Y.items()])   # rev. 0.16: l1, l2 in a sliding fit (they wandered in X)
     comb = comb - union([box(-150, -140, -10, 26, 83, 88), box(138.5, 162.2, -10, 23, 83, 88),
                          box(-24, 14, 21, 26, 83, 88)])     # cam push rods and the U-frame arm pass here
     comb = comb + box(-154, -136, 25, 29, 84, 87) + box(134.5, 162, 25, 29, 84, 87)       # rev. 0.9b: bridges
+    comb = comb + union([zcyl(BAR_SPRING_X, yb, 76.0, 84.1, 0.75, 12) for yb in BIT_Y.values()])   # rev. 0.16e: pegs in the bars' springs
     # rev. 0.16b (order of assembly): a rod has its bend under the comb and its finger and collar over it, so it could go
     # through a closed hole neither way. Each hole is open to the comb's front edge: the rod comes in from the front
     # whole (before the beam in front of the comb, 1 mm off its edge), and a keeper closes the slot -- a tongue that
@@ -1201,6 +1247,9 @@ TAPE_Z1 = (P.Z_PULLEY[0] + 0.3, P.Z_PULLEY[0] + 2.8)      # rev. 0.14: two track
 TAPE_Z2 = (P.Z_PULLEY[0] + 3.4, P.Z_PULLEY[0] + 5.9)
 RET_IDLER_Y, RET_IDLER_R = -96.0, 4.0
 SLIDER_Y0 = -14.0                              # slider at home (rev. 0.8: off the pulley flange at position 0)
+
+
+TENS_DY = 18.0                         # rev. 0.16e: the tensioner's front, mm in front of the slider's centre (was 14: room for its spring)
 
 
 def tape_y(st):
@@ -1345,6 +1394,21 @@ def selection_unit(st, T):
             yf_ = drive_bc_geom(t['cam'])['ytip']
             x_cut = max(x_cut, xc_ + 4.0 + P.SLIDE_MAX + 0.5)
         g = g - box(xc_ + CAM_FINGER_X[t['cam']][0] - 3, x_cut, min(CAM_Y, yf_) - 3, max(CAM_Y, yf_) + 3, Z_B0 - 1, Z_B0 + 2)
+        # rev. 0.16e (springs): the bit sliders' return springs, past the slider's -Y end in the groove's continuation (a
+        # tongue of the plate with walls round the spring and an end wall). Rotate (its sliders go -Y): a compression
+        # spring from the end wall to the slider's end, 17 mm, 5 when the bit is set; lift (they go +Y, over the base's
+        # edge): an extension spring from the end wall to the slider's end, 10 mm, 22 when set
+        ye = ya0 - 3.0
+        yw = ye - (18.0 if s < 0 else 10.0)
+        for x in xs_b:
+            if s < 0:           # walls 0.65 mm: lane r4 runs 0.2 mm beside the tape's carriage; lane r8 has the bellcrank's
+                # post 0.1 mm beside its +X side for that wall
+                xr_ = min(x + 2.8, 126.9) if name == 'rotate' else x + 2.8
+                g = g + (box(x - 2.8, xr_, yw - 2.0, ya0 - 4.5, Z_B0, SL_Z[1] + 0.6) -
+                         box(x - 2.15, x + 2.15, yw, ya0 - 3.5, Z_B0 + 0.5, SL_Z[1] + 1.0))
+            else:               # an anchor post on a strip of plate (lane l4 runs beside the output guide's wall)
+                g = g + box(x - 1.5, x + 1.5, yw - 2.0, yw, Z_B0, SL_Z[1] + 0.5) + box(x - 1.5, x + 1.5, yw - 2.0, ya0 - 4.5, Z_B0, Z_B0 + 1.5)
+        RET_WALL[name] = yw
         if name == 'rotate':
             # rev. 0.16d: the tape's carriage MGN7C (17 wide, 1.5 mm over the base) runs over the plate's -X edge: 0.5 mm off it
             g = g - box(x0g - 1, SLIDER_X + 19.5, -60.0, 30.0, Z_B0 + 1.0, Z_B0 + 2)
@@ -1357,8 +1421,27 @@ def selection_unit(st, T):
                               'ползун разряда: полоса 4×3 мм', mov='wtree'))
             up = SEL_RISE if b in st.bits else RISES.get(b, 0.0)   # rev. 0.9b: the rod lifts the pin; rev. 0.16: the pin rides on the finger
             pin = zcyl(x, yP + dy, PIN_LOW[0] + up, PIN_LOW[1] + up, 1.5, 12)
+            # rev. 0.16e (springs): a collar at the pin's foot and a compression spring from it up to the slider's
+            # underside (through the base's slot and the guide plate's window): it holds the pin down on the rod's
+            # finger and is 4 mm shorter when the rod lifts the pin
+            pin = pin + zcyl(x, yP + dy, PIN_LOW[0] + up, PIN_LOW[0] + up + 1.0, 1.9, 16)
             parts.append(Part(f'{name} latch pin {b}', 'uframe', 'buy', T(pin), COL['steel'], 'pin3x17', 'сталь',
-                              'палец защёлки 3 мм с пружиной вниз', mov='wtree'))
+                              'палец защёлки 3 мм с буртиком внизу, пружина на нём (ред. 0.16e)', mov='wtree'))
+            ye_ = ya0 - 3.0
+            if s < 0:
+                q0, q1 = (x, ye_ + dy, SL_Z[0] + 1.8), (x, RET_WALL[name], SL_Z[0] + 1.8)
+                parts.append(spring(f'{name} slider return spring {b}', 'uframe', T_pt(T, q0), T_pt(T, q1), 1.75, 'spring_c_3_5x17',
+                                    'пружина сжатия 3,5×0,3 мм, 17 мм, возврат ползуна разряда, 0,4 Н (ред. 0.16e)', 'wtree',
+                                    a=f'{name} bit slider {b}', b=f'{name} guide plate', st=st))
+            else:
+                q0, q1 = (x, ye_ + dy, SL_Z[0] + 2.3), (x, RET_WALL[name], SL_Z[0] + 2.3)
+                parts.append(spring(f'{name} slider return spring {b}', 'uframe', T_pt(T, q0), T_pt(T, q1), 1.2, 'spring_e_2_4x10',
+                                    'пружина растяжения 2,4×0,3 мм, 10 мм, возврат ползуна разряда, 0,4 Н (ред. 0.16e)', 'wtree',
+                                    a=f'{name} bit slider {b}', b=f'{name} guide plate', st=st))
+            p0_, p1_ = T_pt(T, (x, yP + dy, PIN_LOW[0] + up + 1.0)), T_pt(T, (x, yP + dy, SL_Z[0]))
+            parts.append(spring(f'latch pin spring {b}', 'uframe', p0_, p1_, 1.85, 'spring_c_3_2',
+                                'пружина сжатия 3,7×0,3 мм на пальце защёлки, 0,2 Н (ред. 0.16e)', 'wtree',
+                                a=f'{name} latch pin {b}', b=f'{name} bit slider {b}', st=st))
         # node sliders (intermediate nodes and the tree output)
         for k in range(1, nb):
             x = xs_n[k]; dy = s * yn[k]
@@ -1557,6 +1640,11 @@ def uframe(st):
     post = post - box(-4.5, 4.5, P.POST_Y[0] - 1, P.POST_Y[1] + 1, P.HAMMER_PIVOT[1] - 8, P.HAMMER_PIVOT[1] + 8)
     parts.append(Part('U-frame base', 'uframe', 'cut', T(base), COL['uframe'], 'uframe_plate', 'Д16Т',
                       note='плита 326×188×6 мм из алюминиевого сплава, сверловка по шаблону', mov='uframe'))
+    # rev. 0.16e (springs): a lug from the post round the cocking rod at z 170: the rod's guide and the seat of its return
+    # spring (compression, down onto a clip on the rod); the slot is open to +X: the rod comes in that way (a closed eye
+    # held it captive between its clip and its cross pin)
+    yr_ = P.HAMMER_PIVOT[0] + HAM_RC
+    post = post + (box(4.0, 16.0, 76.0, yr_ + 3.5, HROD_LUG_Z, HROD_LUG_Z + 3.0) - box(11.8, 17.0, yr_ - 1.7, yr_ + 1.7, HROD_LUG_Z - 1, HROD_LUG_Z + 4))
     parts.append(Part('U-frame arm and hammer post', 'uframe', 'print', T(arm + post), COL['uframe'], 'uframe_arm', 'PETG',
                       mov='uframe'))
     for yr in P.RAIL_Y:
@@ -1585,6 +1673,9 @@ def uframe(st):
     parts.append(Part('tape slider MGN7C', 'uframe', 'buy', T(sl), COL['buy'], 'MGN7C', 'сталь', 'каретка MGN7C (ред. 0.16d: была MGN7H)', mov='tape'))
     clamp = box(SLIDER_X, SLIDER_X + 1.8, ty - 8, ty + 8, Z_B0 + 1.5, Z_B0 + 8) + \
         box(SLIDER_X, xr + 3.5, ty - 6.5, ty + 11.25, Z_B0 + 8, Z_B0 + 10)
+    xt_ = SLIDER_X + 2 * RET_IDLER_R
+    # rev. 0.16e: the lug of the tensioner's spring: the plate reaches over the carriage's top and down its front
+    clamp = clamp + box(xt_ - 2.0, xt_ + 2.0, ty - 12.4, ty - 6.0, Z_B0 + 8.05, Z_B0 + 9.95) + box(xt_ - 1.9, xt_ + 1.9, ty - 12.3, ty - 11.35, Z_B0 + 6.0, Z_B0 + 9.9)
     parts.append(Part('tape clamp', 'uframe', 'print', T(clamp), COL['pin'], 'tape_clamp', 'PETG',
                       note='плита на каретке ленты: лента на лапке, палец усилителя во втулке, два винта М2 с потайной головкой в отверстия каретки (ред. 0.16d)',
                       mov='tape'))
@@ -1598,7 +1689,7 @@ def uframe(st):
     xi = SLIDER_X + RET_IDLER_R
     ret = box(SLIDER_X - 0.1, SLIDER_X, RET_IDLER_Y, P.AXIS_Y, *TAPE_Z2) + \
         geo.sector_xy(xi, RET_IDLER_Y, RET_IDLER_R, RET_IDLER_R + 0.1, 90.0, 270.0, *TAPE_Z2) + \
-        box(xi + RET_IDLER_R, xi + RET_IDLER_R + 0.1, RET_IDLER_Y, ty - 14.0, *TAPE_Z2)
+        box(xi + RET_IDLER_R, xi + RET_IDLER_R + 0.1, RET_IDLER_Y, ty - TENS_DY, *TAPE_Z2)
     parts.append(Part('rotate tape return', 'uframe', 'buy', T(ret), (60, 60, 70), 'tape', 'сталь',
                       'стальная лента 2,5×0,1 мм (обратная ветвь, ред. 0.14)', mov='tape'))
     parts.append(Part('rotate tape idler', 'uframe', 'buy', T(zcyl(xi, RET_IDLER_Y, TAPE_Z2[0] - 0.5, TAPE_Z2[1] + 0.5, RET_IDLER_R, 32)),
@@ -1608,9 +1699,13 @@ def uframe(st):
     # rev. 0.16d: the tensioner is the return tape's end fitting in front of the carriage, held by the tape and by its
     # spring (10 N) hooked over the carriage's front to the plate (it was a block touching the carriage, held by nothing)
     xt_ = xi + RET_IDLER_R
-    tens = box(xt_ - 5.0, xt_ + 5.0, ty - 14.0, ty - 12.5, Z_B0 + 5.5, TAPE_Z2[1]) + box(xt_ - 1.0, xt_ + 1.0, ty - 13.5, ty - 12.5, TAPE_Z2[1], Z_B0 + 9.8)
+    tens = box(xt_ - 5.0, xt_ + 5.0, ty - TENS_DY, ty - TENS_DY + 1.5, Z_B0 + 5.5, TAPE_Z2[1]) + \
+        box(xt_ - 1.0, xt_ + 1.0, ty - TENS_DY + 0.5, ty - TENS_DY + 1.5, TAPE_Z2[1], Z_B0 + 9.8)
     parts.append(Part('rotate tape tensioner', 'uframe', 'print', T(tens), COL['pin'], 'tape_tensioner', 'PETG',
                       note=f'натяжитель обратной ветви: наконечник ленты, пружина растяжения {P.TAPE_PRELOAD_N:.0f} Н к плите на каретке (ред. 0.16d)', mov='tape'))
+    parts.append(spring('rotate tape tensioner spring', 'uframe', T_pt(T, (xt_, ty - TENS_DY + 1.5, Z_B0 + 8.2)), T_pt(T, (xt_, ty - 12.4, Z_B0 + 8.2)), 1.5,
+                        'spring_e_3x0_6', f'пружина растяжения 3×0,6 мм от стойки натяжителя к ушку плиты перед кареткой, {P.TAPE_PRELOAD_N:.0f} Н (ред. 0.16e)',
+                        'tape', wire=0.6))
     # rev. 0.8: the selection unit worked out (whiffletrees with latches, bails, amplifiers, output links)
     parts += selection_unit(st, T)
     # detent: notched wheel on the shaft, pawl from +X
@@ -1629,6 +1724,12 @@ def uframe(st):
     pawl = pawl + box(78, 84, yA - 6, yA + 6, Z_B0, zd0 + 0.01)
     parts.append(Part('detent pawl', 'uframe', 'print', T(pawl.translate((-3.0 * eng, 0, 0))), COL['pin'], 'detent_pawl', 'PETG',
                       note='клин из стали 3 мм в печатном ползуне; наклон 2:1 под язык тяги', mov='detent'))
+    # rev. 0.16e (springs): the return spring -- an extension spring from the slider's back face to a post in the U-frame's base
+    parts.append(Part('detent pawl peg', 'uframe', 'buy', T(zcyl(96.0, yA, Z_B0 - 6.0, Z_B0 + 8.0, 1.5, 16)), COL['steel'], 'pin3x14',
+                      'сталь', 'штырь пружины фиксатора, запрессован в основание П-рамы (ред. 0.16e)', mov='uframe'))
+    parts.append(spring('detent pawl spring', 'uframe', T_pt(T, (84.0 - 3.0 * eng, yA, Z_B0 + 4.0)), T_pt(T, (94.5, yA, Z_B0 + 4.0)), 1.5,
+                        'spring_e_3x0_4', 'пружина растяжения 3×0,4 мм: ползун фиксатора к штырю на основании, 0,6 Н (ред. 0.16e)',
+                        'uframe', a='detent pawl', b='detent pawl peg', st=st, wire=0.4))
     xtr = inc(zl[1]) + 3.0
     tpts = [(inc(zd0 + 0.5), zd0 + 0.5), (xtr, zd0 + 0.5), (xtr, zl[1]), (inc(zl[1]), zl[1])]
     tongue = CrossSection([geo._ccw(tpts)]).extrude(5.0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yA - 2.5], [0, 1, 0, 0]], float))
@@ -1651,8 +1752,12 @@ def uframe(st):
     rc = HAM_RC
     # rev. 0.9c: the rod carries a pin (on the part that moves straight) in a radial slot of the lever: exact rc tan(phi)
     rod = box(12.0, 13.5, yp_ + rc - 1.5, yp_ + rc + 1.5, P.Z_DETENT[1] + 3.5, zp_ + 1.5) + cyl((8.0, yp_ + rc, zp_), (13.5, yp_ + rc, zp_), 1.2, 12)
+    rod = rod + box(11.3, 14.2, yp_ + rc - 2.2, yp_ + rc + 2.2, HROD_LUG_Z - 13.0, HROD_LUG_Z - 12.0)    # rev. 0.16e: the spring's clip
     parts.append(Part('hammer cocking rod', 'uframe', 'buy', T(rod.translate((0, 0, zc_))), COL['steel'], 'rod3x80', 'сталь',
-                      'толкатель взвода; возвратная пружина 2,5 Н (ред. 0.14)', mov='cock'))
+                      'толкатель взвода; пружина возврата на нём (ред. 0.16e)', mov='cock'))
+    parts.append(spring('hammer rod return spring', 'uframe', T_pt(T, (12.75, yp_ + rc, HROD_LUG_Z - 12.0 + zc_)), T_pt(T, (12.75, yp_ + rc, HROD_LUG_Z)),
+                        2.4, 'spring_c_4_8x12', 'пружина сжатия 4,8×0,5 мм, 12 мм, от ушка стойки вниз на зажим толкателя взвода, 3 Н (ред. 0.16e)',
+                        'cock', a='hammer cocking rod', b='U-frame arm and hammer post', st=st, wire=0.5))
     r_sl = math.hypot(rc, CAM_LIFT['hammer']) + 1.5
     lev = box(8.6, 11.9, yp_, yp_ + rc - 3.0, zp_ - 1.5, zp_ + 1.5) + box(8.6, 11.9, yp_ + rc - 3.0, yp_ + r_sl + 1.5, zp_ - 3.0, zp_ + 3.0) + \
         cyl((8.6, yp_, zp_), (11.9, yp_, zp_), 4.0, 16)
@@ -1676,6 +1781,10 @@ def uframe(st):
                       note='шептало: держит зуб втулки молотка; пружина 0,3 Н (ред. 0.14)', mov='cock'))
     parts.append(Part('hammer sear pin', 'uframe', 'buy', T(cyl((13.0, piv[0], piv[1]), (HX[1] + 0.8, piv[0], piv[1]), 1.0, 12)), COL['steel'],
                       'pin2x6', 'сталь', 'ось шептала (ред. 0.14)', mov='uframe'))
+    # rev. 0.16e (springs): the sear's spring -- a torsion coil on its pin between the bracket and the sear, one leg on
+    # the sear, the other on the bracket
+    parts.append(spring('hammer sear spring', 'uframe', T_pt(T, (13.7, piv[0], piv[1])), T_pt(T, (15.5, piv[0], piv[1])), 1.7,
+                        'spring_t_3_4', 'пружина кручения 3,4×0,3 мм на оси шептала, ножки на шептале и кронштейне, 0,3 Н (ред. 0.16e)', 'uframe'))
     brk = box(8.0, 13.6, 74.0, piv[0] + 2.0, 217.6, piv[1] + 2.0) + box(8.0, 13.6, 74.0, 79.5, zp_ + 4.3, 219.0)   # rev. 0.15: over the lever's hub
     parts.append(Part('hammer sear bracket', 'uframe', 'print', T(brk), COL['uframe'], 'sear_bracket', 'PETG',
                       note='кронштейн шептала на стойке молотка (ред. 0.14)', mov='uframe'))
@@ -2192,7 +2301,7 @@ def end_plate_profile():
 PINCH_Y, PINCH_R = -3.6, 1.0           # rev. 0.14: pinch rollers' shaft (y of its axis, radius)
 KNOB_X = (-152.0, -140.0)             # rev. 0.16: the left roller knob (x - xc); the right one mirrored at +128 .. +140
 PINCH_POST_Y = 12.0                   # the spring's boss on the end plate's outer face
-PINCH_POST_DZ = 8.0                   # rev. 0.16: the boss 8 mm under the roller's axis: the spring passes under its shaft
+PINCH_POST_DZ = 8.5                   # rev. 0.16: the boss under the roller's axis: the spring passes under its shaft (rev. 0.16e: 8.5, was 8 -- the line space pawl's spring passes over it)
 
 
 def carriage(st):
@@ -2465,11 +2574,16 @@ def return_lever(st):
     pw = geo.Manifold.batch_hull([cyl((xr0, *N_), (xr1, *N_), 0.6, 10), cyl((xr0, *P_), (xr1, *P_), 1.6, 16)]) + \
         geo.Manifold.batch_hull([cyl((xr0, *P_), (xr1, *P_), 1.6, 16), cyl((xr0, *T_), (xr1, *T_), 0.9, 10)])
     pw = pw - cyl((xr0 - 1, *P_), (xr1 + 1, *P_), 0.8, 10)
-    pp = cyl((x1 - 1.5, *P_), (xr1 + 0.3, *P_), 0.75, 10)
+    pp = cyl((x1 - 1.5, *P_), (xr1 + 1.3, *P_), 0.75, 10)          # rev. 0.16e: 1 mm longer -- the pawl's spring sits on it
     parts.append(Part('line space pawl', 'carriage', 'print', rotx(pw, a_pin, ry, rz), COL['pin'], 'ls_pawl', 'PETG',
                       note='собачка на шестерне; пружинка прижимает её к храповику, хвост лежит под щитком (ред. 0.16)', mov='lspin'))
     parts.append(Part('line space pawl pin', 'carriage', 'buy', rotx(pp, a_pin, ry, rz), COL['steel'], 'pin1_5x5', 'сталь',
                       'ось собачки 1,5 мм, запрессована в шестерню', mov='lspin'))
+    # rev. 0.16e (springs): a torsion coil on the pin's free end beside the pawl, one leg on the pawl, the other on the pinion's pin
+    parts.append(spring('line space pawl spring', 'carriage', T_pt(lambda m_: rotx(m_, a_pin, ry, rz), (xr1 + 0.1, *P_)),
+                        T_pt(lambda m_: rotx(m_, a_pin, ry, rz), (xr1 + 1.1, *P_)), 1.05, 'spring_t_2_1',
+                        'пружина кручения 2,1×0,25 мм на оси собачки перевода строки, ножка на собачке, 0,2 Н (ред. 0.16e)',
+                        'lspin', wire=0.25))
     tr = 0.98
     sh = box(xc - 126.7, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, T_[1] + tr, P.ROLLER[1] + 12.0) + \
         box(xc - 123.0, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, P.ROLLER[1] + 6.0, P.ROLLER[1] + 12.0)
@@ -2646,7 +2760,13 @@ def carriage_release(st):
     lev = lev - cyl((x0 - 1, y, z), (x1 + 1, y, z), 1.05, 12)
     parts.append(Part('carriage release key', 'frame', 'print', geo.rotx(lev, phi, y, z), (200, 60, 60), 'release_key', 'PETG',
                       note='клавиша освобождения каретки: рычажок 14/14 мм, нажим 3 мм выводит собачку спуска', mov='release'))
-    parts.append(Part('carriage release axle', 'frame', 'buy', cyl((-224.5, y, z), (-205.5, y, z), 1.0, 12), COL['steel'], 'rod2x20', 'сталь'))
+    parts.append(Part('carriage release axle', 'frame', 'buy', cyl((-227.5, y, z), (-205.5, y, z), 1.0, 12), COL['steel'], 'rod2x22', 'сталь',
+                      'ось клавиши (ред. 0.16e: на 3 мм длиннее — снаружи щеки пружина)'))
+    # rev. 0.16e (springs): a torsion coil on the axle outside the left cheek, its leg over the cheek onto the key's arm:
+    # it holds the key up on its rest when the wire is slack (the dog's spring alone pulls the wire)
+    parts.append(spring('carriage release key spring', 'frame', (-227.3, y, z), (-224.6, y, z), 1.6, 'spring_t_3_2',
+                        'пружина кручения 3,2×0,3 мм на оси клавиши снаружи левой щеки, ножка через щеку на плечо клавиши, 0,1 Н (ред. 0.16e)',
+                        'fixed', wire=0.3))
     return parts
 
 
@@ -2711,6 +2831,13 @@ def ribbon(st):
     parts.append(Part('ribbon vibrator', 'ribbon', 'print', vib, (90, 92, 100), 'vibrator', 'PETG',
                       'вибратор ленты: печатная вилка, стойки 5×3 мм, пальцы 4 мм, губы 2 и 1,2 мм; ход 10 мм (ред. 0.16b, была жесть)', mov='ribbon',
                       printable=lambda: _lay_back_y(union(fing) + stem)))
+    # rev. 0.16e (springs): the vibrator comes down on an extension spring from its cross bar to a post in the U-frame's base
+    yv = -4.5
+    parts.append(Part('ribbon vibrator peg', 'ribbon', 'buy', zcyl(dx, yv, 103.0, 112.0, 1.5, 16), COL['steel'], 'pin3x9', 'сталь',
+                      'штырь пружины вибратора, запрессован в основание П-рамы (ред. 0.16e)', mov='uframe'))
+    parts.append(spring('ribbon vibrator spring', 'ribbon', (dx, yv, zc0 + lz - 0.1), (dx, yv, 112.1), 1.5, 'spring_e_3x0_35',
+                        'пружина растяжения 3×0,35 мм: перекладина вибратора к штырю на основании, 0,7 Н (ред. 0.16e)',
+                        'ribbon', a='ribbon vibrator', b='ribbon vibrator peg', st=st, wire=0.35))
     return parts
 
 
@@ -3190,8 +3317,10 @@ def reading(st):
 #  * hammer lock: a pin 3 mm along X in a guide on the U-frame post, 0.3 mm in front of the hammer's arm at rest;
 #    at the release (160 deg) the cocking lever's lip strikes the hammer's tail, the hammer cannot go, and the spring's
 #    energy goes into the pin's rubber sleeve. The ribbon still lifts (no blow, no ink). Wire from W only.
-READ_LOCK = dict(y=-6.06, z=10.75, x_in=63.0, L=14.0, travel=5.0, head=(7.0, 1.5))
-HAM_LOCK = dict(y=55.2, z=220.4, x_in=-1.0, L=18.0, travel=6.2, head=(7.0, 1.5))
+# rev. 0.16e (springs): each pin is 4 mm longer (spr) and its guide stays: a compression spring on the pin between the
+# guide's end and the head pushes it out (the levers moved 4 mm along)
+READ_LOCK = dict(y=-6.06, z=10.75, x_in=63.0, L=18.0, travel=5.0, head=(7.0, 1.5), spr=4.0)
+HAM_LOCK = dict(y=55.2, z=220.4, x_in=-1.0, L=22.0, travel=6.2, head=(7.0, 1.5), spr=4.0)
 LOCK_LEVER_R = 9.0          # both levers: arms 9 mm (1:1), the wire pulls 1 mm per mm of pin travel
 
 
@@ -3210,10 +3339,13 @@ def read_lock(st):
     g = READ_LOCK; y, z = g['y'], g['z']
     t = g['travel'] * (1.0 - st.lock_read)                      # the pin moves -X to go in
     x0 = g['x_in'] + t; x1 = x0 + g['L']
-    parts.append(Part('read lock pin', 'drive', 'buy', lock_pin(x0, x1, y, z, False, g['head']), COL['steel'], 'pin3x14', 'сталь',
-                      'штырь запора чтения Ø3×14 с головкой Ø7; входит на 5 мм перед нижним плечом коромысла', mov='readlock'))
+    parts.append(Part('read lock pin', 'drive', 'buy', lock_pin(x0, x1, y, z, False, g['head']), COL['steel'], 'pin3x18', 'сталь',
+                      'штырь запора чтения Ø3×18 с головкой Ø7; входит на 5 мм перед нижним плечом коромысла', mov='readlock'))
     # guide: a block on the rocker bracket's stand (x 67..70), bored for the pin, with a pad for the lever's axle
-    gx1 = g['x_in'] + g['L'] - 1.5 - 0.5                        # 0.5 mm short of the head when the pin is in
+    gx1 = g['x_in'] + g['L'] - 1.5 - 0.5 - g['spr']             # 0.5 + spr mm short of the head when the pin is in
+    parts.append(spring('read lock spring', 'drive', (gx1 + 0.1, y, z), (x1 - g['head'][1] - 0.1, y, z), 2.2, 'spring_c_4_4x12',
+                        'пружина сжатия 4,4×0,3 мм на штыре запора между направляющей и головкой: выводит штырь, 0,15 Н (ред. 0.16e)',
+                        'readlock', a='read rocker bracket', b='read lock pin', st=st, wire=0.3))
     ax, ay = x1 - t + g['travel'] + 1.2, y + 1.0 - LOCK_LEVER_R     # lever axle: its arm's -X face on the head (pin out)
     ax = g['x_in'] + g['travel'] + g['L'] + 1.2
     gd = box(70.0, gx1, y - 3.5, y + 3.0, z - 4.0, z + 3.5) + box(70.0, gx1, y - 3.5, y + 3.0, 0.0, z - 4.0)
@@ -3240,9 +3372,12 @@ def hammer_lock(st, dx):
     t = g['travel'] * (1.0 - st.lock_hammer)                    # the pin moves -X to go in (it sits right of the hammer:
     x0 = g['x_in'] + t; x1 = x0 + g['L']                        # left of x -17 the carriage's end plate passes)
     parts.append(Part('hammer lock pin', 'uframe', 'buy', lock_pin(x0, x1, y, z, False, g['head']).translate((dx, 0, 0)), COL['steel'],
-                      'pin3x18', 'сталь', 'штырь запора удара Ø3×18 с головкой Ø7 и резиновой втулкой; входит на 6,2 мм перед плечом молотка',
+                      'pin3x22', 'сталь', 'штырь запора удара Ø3×22 с головкой Ø7 и резиновой втулкой; входит на 6,2 мм перед плечом молотка',
                       mov='hammerlock'))
-    gx0, gx1 = 9.0, g['x_in'] + g['L'] - 1.5 - 0.5               # 0.5 mm short of the head when the pin is in
+    gx0, gx1 = 9.0, g['x_in'] + g['L'] - 1.5 - 0.5 - g['spr']    # 0.5 + spr mm short of the head when the pin is in
+    parts.append(spring('hammer lock spring', 'uframe', (gx1 + 0.1 + dx, y, z), (x1 - g['head'][1] - 0.1 + dx, y, z), 2.2, 'spring_c_4_4x14',
+                        'пружина сжатия 4,4×0,3 мм на штыре запора между направляющей и головкой: выводит штырь, 0,25 Н (ред. 0.16e)',
+                        'hammerlock', a='hammer lock guide', b='hammer lock pin', st=st, wire=0.3))
     ax = g['x_in'] + g['travel'] + g['L'] + 1.2
     az = z - 1.0 - LOCK_LEVER_R
     # guide on a bar from the post's back plate (y 70..71, x -8..8), under the cocking lever's hub (y >= 71)
@@ -3482,12 +3617,17 @@ def mark_stops(st):
     parts.append(Part('stop bellcrank pin', 'sectors', 'buy', zcyl(bx, by, 97, 106.2, 1.5, 12), COL['steel'], 'rod3x20', 'сталь'))
     # carrier: slides along -Y on a rod; carries the finger slider
     car = box(152, 164, -292, -267, 101.5, 104.5) - box(154, 162, -287.5, -284.5, 100, 106) - box(157.5, 165, -284, -271, 100, 106)
-    car = car + box(164, 171.5, -270, -264, 97, 104.5) + box(167.5, 171.5, -292, -264, 97, 104.5)
+    # rev. 0.16e (springs): the bore's boss ends at y -286 (was -292) and the rod goes on to -265.5: a compression spring
+    # on the rod from its clip to the boss holds the carrier on the bellcrank's roller
+    car = car + box(164, 171.5, -270, -264, 97, 104.5) + box(167.5, 171.5, -286, -264, 97, 104.5)
     car = car - cyl((169.5, -300, 99), (169.5, -260, 99), 1.6, 12)
     parts.append(Part('stop carrier', 'sectors', 'print', car.translate((0, -d, 0)), COL['sector'], 'stop_carrier', 'PETG',
                       note='каретка щупа: ход до 9 мм по Y, пружина к ролику', mov='stopcar'))
-    parts.append(Part('stop carrier rod', 'sectors', 'buy', cyl((169.5, -307.8, 99), (169.5, -280, 99), 1.5, 12), COL['steel'], 'rod3x30', 'сталь',
-                      'направляющая каретки щупа'))
+    parts.append(Part('stop carrier rod', 'sectors', 'buy', cyl((169.5, -307.8, 99), (169.5, -265.5, 99), 1.5, 12), COL['steel'], 'rod3x42', 'сталь',
+                      'направляющая каретки щупа (ред. 0.16e: 42 мм, была 30)'))
+    parts.append(spring('stop carrier spring', 'sectors', (169.5, -302.2, 99), (169.5, -286.1 - d, 99), 2.1, 'spring_c_4_2x18',
+                        'пружина сжатия 4,2×0,3 мм на направляющей: от шплинта к бобышке каретки, держит её на ролике, 0,3 Н (ред. 0.16e)',
+                        'stopcar', a='stop carrier rod clip 0', b='stop carrier', st=st, wire=0.3))
     parts.append(Part('stop carrier rod bracket', 'sectors', 'print',
                       box(167.5, 173, -308, -303, 92, 104) - cyl((169.5, -309, 99), (169.5, -302, 99), 1.55, 12), (110, 112, 120), 'stop_rod_br', 'PETG'))
     # finger slider: B plane by default, the N lever moves it 5 mm to the C plane

@@ -123,8 +123,15 @@ def _deform_data():
 _DEFORM = _deform_data()
 
 
+_BY = {q.name: q for q in ps}
+
+
 def motion(p):
     n, m = p.name, p.mov
+    if n in PT.SPRING_ENDS:                          # rev. 0.16e: a spring between two parts that move apart
+        a_, b_, p0, p1 = PT.SPRING_ENDS[n]
+        if a_ in _BY and b_ in _BY:
+            return dict(t='spr', a0=p0, b0=p1, ma=motion(_BY[a_]), mb=motion(_BY[b_]))
     if n == 'row detent wedge spring':               # rev. 0.16a: stretched between the wedge's tail and the lug
         return _DEFORM[n]
     # rev. 0.9c: the rebuilt escapement and the service keys' rockers

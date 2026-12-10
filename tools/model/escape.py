@@ -137,6 +137,13 @@ def MIR(m):
     return m.mirror((1, 0, 0))
 
 
+def spr_(out, name, group, p0, p1, r, bom, note, mov, a, b, st, wire=0.3):
+    """rev. 0.16e (springs): parts.spring in the design frame (mirrored into the machine like the rest)"""
+    import parts as PT
+    q0, q1 = np.array(p0, float) * (-1, 1, 1), np.array(p1, float) * (-1, 1, 1)
+    out.append(PT.spring(name, group, q0, q1, r, bom, note, mov, a=a, b=b, st=st, wire=wire))
+
+
 def parts(st, Part, COL, cached):
     x, y = ESC
     zr = P.CAR_RAIL_LO[1]
@@ -171,13 +178,19 @@ def parts(st, Part, COL, cached):
     lift = max(lift, REL_LIFT * st.car_release)     # rev. 0.11: the carriage release wire draws the dog out
     def dog():
         dg = extrude(tip_shape(TH_D, r_out=23.5, w_cw=1.6, w_ccw=2.0), Z_W[0] + 0.5, Z_W[1] - 0.5)
-        return dg + box(x - 2.0, x + 2.0, y + 23.0, y + 27.6, Z_W[0] + 0.5, Z_W[1] - 0.5)
+        dg = dg + box(x - 2.0, x + 2.0, y + 23.0, y + 27.6, Z_W[0] + 0.5, Z_W[1] - 0.5)
+        # rev. 0.16e (springs): a bore in the tail from its back face: the release wire's end sits at its bottom and the
+        # dog's spring (compression, round the wire) from there to the sheath's stop -- 7 mm, 4 at the release
+        return dg - cyl((x, y + 24.0, 71.0), (x, y + 27.7, 71.0), 1.6, 16)
     add('escapement dog', 'print', cached('escD', dog).translate((0, lift, 0)), COL['esc'], 'esc_dog', 'PETG',
         'держащая собачка: ползун в направляющей за колесом, пружина 0,3 Н', 'escdog')
     # rev. 0.11: carriage release: a Bowden wire on the dog's tail, its sheath on a tab of the back post; the key that
     # pulls it is on the front frame (parts.carriage_release)
-    add('dog release wire end', 'buy', cyl((x, y + 27.6, 71.0), (x, y + 29.6, 71.0), 1.0, 12).translate((0, lift, 0)), COL['steel'],
-        'cable_end', 'сталь', 'наконечник троса освобождения каретки на хвосте собачки', 'escdog')
+    add('dog release wire end', 'buy', cyl((x, y + 24.0, 71.0), (x, y + 26.0, 71.0), 1.0, 12).translate((0, lift, 0)), COL['steel'],
+        'cable_end', 'сталь', 'наконечник троса освобождения каретки в гнезде хвоста собачки (ред. 0.16e)', 'escdog')
+    spr_(out, 'escapement dog spring', 'esc', (x, y + 26.0 + lift, 71.0), (x, y + 33.0, 71.0), 1.5, 'spring_c_3x7',
+         'пружина сжатия 3×0,3 мм, 7 мм, на тросе освобождения между собачкой и упором оболочки, 0,3 Н (ред. 0.16e)', 'escdog',
+         'escapement dog', 'dog release sheath stop', st)
     tab = box(x - 3.0, x + 12.0, y + 33.0, y + 35.0, 67.0, 75.0) - cyl((x, y + 32.0, 71.0), (x, y + 36.0, 71.0), 0.8, 12)
     add('dog release sheath stop', 'print', tab, (110, 112, 120), 'release_stop', 'PETG',
         'упор оболочки троса освобождения на задней стойке кронштейна спуска')
@@ -211,7 +224,7 @@ def parts(st, Part, COL, cached):
         m = h + sec(2.5, 19.0, -40.0, -3.0, *Z_B) + sec(2.5, 27.5, 8.0, 18.0, *Z_B)
         r, a = STUD['back']; c = P2(r, a)
         m = m + zcyl(c[0], c[1], STUD_Z['back'], Z_B[0] + 0.5, 0.9, 12) + geo.Manifold.sphere(1.6, 24).translate((c[0], c[1], STUD_Z['back']))
-        m = m + zcyl(pv[0], pv[1], Z_B[1], Z_LO[1] - 0.5, 1.0, 12)
+        m = m + zcyl(pv[0], pv[1], Z_B[1], Z_LO[1] + 2.7, 1.0, 12)      # rev. 0.16e: 3.2 mm longer, for the pawl's spring
         return m - zcyl(x, y, Z_B[0] - 1, Z_B[1] + 1, 2.05, 16)
     add('back lever B', 'print', rotz(cached('escB', barm), -beta, x, y), COL['esc'], 'esc_back_lever', 'PETG',
         'рычаг B под колесом: собачка в нижнем этаже, шаровой палец R 10 мм', 'backB')
@@ -238,6 +251,12 @@ def parts(st, Part, COL, cached):
     if beta < B_DROP:
         bp = rotz(bp, pawl_lift_angle(), pv[0], pv[1])      # held out by the guard: the tip clears the tooth tips
     add('back pawl', 'print', rotz(bp, -beta, x, y), COL['esc'], 'esc_back_pawl', 'PETG', 'собачка B на пальце рычага, пружина 0,2 Н', 'backB')
+    # rev. 0.16e (springs): the pawl's spring -- a torsion coil on B's pin over the pawl, one leg on the pawl's tail, the
+    # other on the pin's flat (it turns with B)
+    pvw = rotz(zcyl(pv[0], pv[1], 0, 1, 0.1, 6), -beta, x, y).bounding_box()
+    pc_ = ((pvw[0] + pvw[3]) / 2, (pvw[1] + pvw[4]) / 2)
+    spr_(out, 'back pawl spring', 'esc', (pc_[0], pc_[1], Z_LO[1] - 0.4), (pc_[0], pc_[1], Z_LO[1] + 2.6), 1.8, 'spring_t_3_6',
+         'пружина кручения 3,6×0,3 мм на пальце рычага B над собачкой, 0,2 Н (ред. 0.16e)', 'backB', None, None, st)
     def guard():
         gc, gd = guard_face()
         return zcyl(gc[0], gc[1], Z_LO[0] + 0.5, Z_LO[1] - 0.5, 0.8, 16) + zcyl(gc[0], gc[1], 54.0, Z_LO[0] + 0.5, 0.8, 16)
@@ -256,6 +275,10 @@ def parts(st, Part, COL, cached):
         return h + a - slot
     add('memory lever M', 'print', rotz(cached('escM', marm), m_ang, x, y), COL['esc'], 'esc_memory', 'PETG',
         'рычаг памяти M: помнит ширину последней литеры (6w°)', 'escM')
+    # rev. 0.16e (springs): M's return spring -- a torsion coil over M's hub round the wheel's hub (0.4 mm off it), under
+    # the pinion; legs on M and on the bracket's back post
+    spr_(out, 'memory lever M return spring', 'esc', (x, y, Z_M[1] + 0.2), (x, y, Z_M[1] + 5.0), 7.0, 'spring_t_14',
+         'пружина кручения 14×0,6 мм над ступицей M, ножки на M и на задней стойке, 0,9 Н·(26 мм) (ред. 0.16e)', 'escM', None, None, st, wire=0.6)
     wz = 0.0 if coupled else 4.6
     add('memory coupling wedge', 'print', rotz(cached('escMW', mwedge), m_ang, x, y).translate((0, 0, wz)), COL['esc'], 'esc_wedge', 'PETG',
         'клин сцепления M с колесом (люфт 1,2°) в пазу M', 'escM')
@@ -267,6 +290,11 @@ def parts(st, Part, COL, cached):
         hp = hp.translate((-0.9 * math.cos(math.radians(3.0)), -0.9 * math.sin(math.radians(3.0)), 0))
     add('memory holding pawl', 'print', rotz(hp, m_ang, x, y), COL['esc'], 'esc_mpawl', 'PETG',
         'собачка удержания M в неподвижном храповом секторе', 'escM')
+    # rev. 0.16e (springs): the holding pawl's spring -- a wire spring on M's arm, its leg down onto the pawl's hub from
+    # the inner side (it presses the pawl out into the sector's notches)
+    lg = P2(24.3, 3.9)
+    add('memory holding pawl spring', 'buy', rotz(zcyl(lg[0], lg[1], Z_MH[0] + 0.3, Z_M[0] + 0.5, 0.35, 10), m_ang, x, y), COL['steel'],
+        'wire_spring_0_7', 'сталь', 'проволочная пружина 0,7 мм на рычаге M, ножка на ступице собачки удержания, 0,1 Н (ред. 0.16e)', 'escM')
     def msector():
         from shapely.ops import unary_union
         s_ = sec(28.3, 31.0, TH_M - 3.0, TH_M + 17 * PITCH + 8.0, *Z_MH)
@@ -321,6 +349,13 @@ def parts(st, Part, COL, cached):
         lk = lk - cyl(tuple(A), (A[0], ym, A[2]), 1.5, 16)                        # the rocker's neck goes along Y
         out.append(Part(f'{key} link', 'esc', 'buy', lk, COL['steel'], 'ball_link', 'сталь',
                         'тяга 1,5 мм с шаровыми наконечниками' + (' и пружиной' + ('' if key == 'back' else ', упорная втулка')), mov=f'rock{key}'))
+        # rev. 0.16e (springs): the link's spring -- a compression coil round the rod at its middle, between the rod's two
+        # halves (a sleeve on one, a collar on the other); it gives when the stop takes the rest of the stroke
+        Lk = float(np.linalg.norm(Bp - A)); cm_ = A + u_ * (Lk / 2)
+        import parts as PT
+        out.append(PT.spring(f'{key} link spring', 'esc', tuple(cm_ - u_ * 5.0), tuple(cm_ + u_ * 5.0), 1.6, 'spring_c_3_2x10',
+                             'пружина сжатия 3,2×0,3 мм в середине тяги, между её половинами (гильза и буртик) (ред. 0.16e)',
+                             f'rock{key}', wire=0.3))
     rb = box(110.0, 144.0, 33.3, 36.3, 0.0, 54.0) - box(108.0, 124.0, 32.0, 38.0, 38.0, 48.8)   # window for the backspace link
     for k_ in ('bksp', 'back'):
         rb = rb - cyl((ROCK['xa'][k_], 33.0, ROCK['z']), (ROCK['xa'][k_], 37.0, ROCK['z']), 1.55, 12)
