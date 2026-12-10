@@ -206,6 +206,13 @@ def fast_order(steps):
         how = 'bend' if kind == 'T-nut' else 'bench' if kind == 'insert' else 'path'
         st = dict(t='part', i=i, how=how, d=(d / (np.linalg.norm(d) or 1)).round(6).tolist(),
                   node=grp[b if b is not None else i], fastener=True, reach=float(e.get('L', 10)) + 2.0, own=[e['a'], e['b']])
+        if e['type'] == 'corner' and kind == 'screw':
+            # rev. 0.16d: which profile this screw goes into (its T-nut lies there), and its bracket and T-nut
+            sc_ = e['screws'][int(nm.split('/')[1]) - 1]
+            q_ = np.asarray(sc_.get('q', sc_['p']), float)
+            host = next((h for h in (a, b) if h is not None and (PM[h][0].min(0) - 0.5 <= q_).all() and (q_ <= PM[h][0].max(0) + 0.5).all()), None)
+            base_ = nm.split()[2].split('/')[0]
+            st['corner'] = dict(host=host, bracket=_ix.get(f"bracket {e['size']} {base_}"), tnut=_ix.get('T-nut ' + nm[6:]))
         if how == 'bench':
             st['flex'] = 'резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят'
         if kind == 'T-nut':
@@ -226,6 +233,34 @@ def _hits(st, present):
     if st.get('reach'):
         h = [x for x in h if x[0] <= st['reach'] and not (x[0] < 0.5 and names[x[1]] in st.get('own', ()))]
     return h
+
+
+def bench_corner(out, k, st):
+    """rev. 0.16d: put the corner's bracket, this screw and its T-nut into the step of the profile the screw goes into
+    (a unit put together at the bench); False if that profile is not before the screw or the bracket is already in"""
+    c = st['corner']
+    h, br, tn = c['host'], c['bracket'], c['tnut']
+    kh = next((q for q in range(k) if h in members(out[q])), None)
+    if kh is None or br is None:
+        return False
+    kb = next((q for q in range(len(out)) if out[q]['t'] == 'part' and out[q]['i'] == br), None)
+    if kb is None or kb < kh:
+        return False
+    take = [q for q in range(len(out)) if out[q]['t'] == 'part' and out[q]['i'] in (br, tn, st['i'])]
+    moved_ = [out[q] for q in take]
+    for q in sorted(take, reverse=True):
+        out.pop(q)
+    kh = next(q for q in range(len(out)) if h in members(out[q]))
+    rank_ = {tn: 0, br: 1, st['i']: 2}
+    moved_.sort(key=lambda x: rank_.get(x['i'], 3))
+    host_st = out[kh]
+    if host_st['t'] == 'sub':
+        host_st = dict(host_st, parts=sorted(set(host_st['parts']) | {x['i'] for x in moved_}), steps=host_st['steps'] + moved_)
+    else:
+        host_st = dict(t='sub', parts=sorted({h} | {x['i'] for x in moved_}), d=host_st.get('d', [0, 0, -1]), steps=[host_st] + moved_,
+                       node=host_st.get('node'))
+    out[kh] = host_st
+    return True
 
 
 def fast_repair(out):
@@ -251,6 +286,15 @@ def fast_repair(out):
                         for q in range(k):
                             present |= set(members(out[q]))
                         continue
+                elif st.get('fastener') and st.get('corner') and st['corner']['host'] is not None and \
+                        bench_corner(out, k, st):
+                    # rev. 0.16d: an angle bracket's screw into a profile whose leg a part put in before blocks (the
+                    # key comb's posts beside the front corners): the bracket and this screw go onto that profile at
+                    # the bench, and the profile comes in with them
+                    moved = True
+                    present = set()
+                    k = 0
+                    continue
                 elif st.get('fastener'):
                     # put in before the part in its way, if its own parts are in by then
                     j = h[0][1]
