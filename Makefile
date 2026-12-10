@@ -1,7 +1,7 @@
 FONT=fonts/AlcarinTengwar-Regular.otf
 PY=python3 -I
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.16c
+VERSION=0.16d
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything

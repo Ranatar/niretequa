@@ -129,7 +129,7 @@ def main(out):
         'ratchet_ls': ['line space ratchet', 'line space pawl', 'feed roller'],
         'esc_click': ['escapement dog', 'escapement wheel and pinion'],
         'wind_click': ['winding crank', 'winding gear'],
-        'lever_stop': ['return lever', 'return lever bracket'],
+        'lever_stop': ['return lever', 'line space guide'],
         'shift': ['tier carriage -1', 'shuttle'],
     }
     pm = {}

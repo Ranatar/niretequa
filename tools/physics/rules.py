@@ -134,7 +134,7 @@ def rule(pa, pb):
     if both == {'cam rod guide', 'cycle bearing block 171'}:
         return dict(type='rigid', fastener='screw M3', status='described', doc=R16B,
                     note='направляющая толкателей кулачков на подшипнике цикла (ред. 0.16b)')
-    if both in ({'cam rod guide cap', 'cam rod guide'}, {'lift push rod bush cap', 'lift output guide'}):
+    if both == {'cam rod guide cap', 'cam rod guide'}:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
                     note='крышка паза направляющей на винтах М2 (ред. 0.16b)')
     if both == {'pm-u bracket', 'frame back'}:
@@ -149,13 +149,28 @@ def rule(pa, pb):
     if both == {'lift bellcrank axle', 'lift bellcrank bracket'}:
         return dict(type='rigid', fastener='press', status='described', doc=R16B,
                     note='ось угловой качалки подъёма в кронштейне с натягом (ред. 0.16b)')
+    if both == {'tape slider MGN7C', 'tape clamp'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc='main.tex §«Крепёж» (ред. 0.16d)',
+                    note='плита на каретке ленты: два винта М2 с потайной головкой в резьбовые отверстия каретки (ред. 0.16d)')
+    if 'rotate tape tensioner' in both and both & {'tape slider MGN7C', 'tape clamp'}:
+        return dict(type='contact_only', fastener='', status='described', doc='main.tex §«Крепёж» (ред. 0.16d)',
+                    note='натяжитель — наконечник обратной ветви на пружине к плите каретки (ред. 0.16d)')
+    if both == {'selector comb keeper l2', 'selector comb'}:
+        return dict(type='rigid', fastener='seat', status='described', doc='main.tex §«Крепёж» (ред. 0.16d)',
+                    note='замок l2 охватывает передний край гребёнки (лапка снизу, губа сверху), вперёд его держит балка (ред. 0.16d)')
+    if both == {'selector comb keeper l2', 'beam -20'}:
+        return dict(type='contact_only', fastener='', status='described', doc='main.tex §«Крепёж» (ред. 0.16d)',
+                    note='балка в 0,1 мм перед замком l2: упор, если стержень давит язычок вперёд (ред. 0.16d)')
+    if both == {'cycle trip lever', 'cycle trip link'}:
+        return dict(type='rigid', fastener='hook', status='described', doc='main.tex §«Крепёж» (ред. 0.16d)',
+                    note='конец тяги спуска загнут вниз в гнездо блока рычага, рычаг шире (ред. 0.16d; был винт М2 без места)')
     if any(n.startswith('selector comb keeper') for n in both) and 'selector comb' in both:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R16B,
                     note='замок отверстия гребёнки тяг выбора: лапка под гребёнкой, винт М2 снизу (ред. 0.16b)')
     if both in ({'memory sleeve B', 'memory sector B'}, {'memory sleeve R', 'memory trip hub R'}):
         return dict(type='rigid', fastener='key', status='described', doc=R16B,
                     note='ступица на торце трубки: шпонка в пазу торца, вдоль оси держат соседняя ступица и накладка на щёке (ред. 0.16b)')
-    if both in ({'lift push rod', 'lift push rod pin'}, {'lift collar', 'lift collar pin -1'}, {'lift collar', 'lift collar pin +1'},
+    if both in ({'lift push rod', 'lift push rod pin'}, {'lift push rod', 'lift push rod cross pin'}, {'lift collar', 'lift collar pin -1'}, {'lift collar', 'lift collar pin +1'},
                 {'line space rack', 'line space rack pin'}):
         return dict(type='rigid', fastener='press', status='described', doc=R16B,
                     note='штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)')
@@ -220,12 +235,12 @@ def rule(pa, pb):
     if both == {'N wire eyelet', 'stop selector lever'}:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R15, note='ушко троса N на верхней планке рычага N, винт М2 (ред. 0.15)')
     # --- rev. 0.14 (edge audit): parts that met by one edge now lie on a face and are screwed
+    if 'paper deflector' in both and any(n.startswith('carriage end plate') for n in both):
+        return dict(type='rigid', fastener='seat', status='described', doc='main.tex §«Крепёж» (ред. 0.16d)',
+                    note='концы отклонителя бумаги в пазах щёчек стенок каретки: его держат стенки (ред. 0.16d)')
     if both == {'W latch rack', 'escapement rod Y'}:
         return dict(type='rigid', fastener='screw M2', status='described', doc=R14,
                     note='храповая планка лежит на площадке тяги Y, ушко на винте М2 (ред. 0.14)')
-    if both == {'cycle trip lever', 'cycle trip link'}:
-        return dict(type='rigid', fastener='screw M2', status='described', doc=R14,
-                    note='лапка тяги спуска на блоке рычага, винт М2 (ред. 0.14)')
     # --- the frame and its posts, brackets, cheeks: 2020 profiles
     fixed = pa['mov'] == 'fixed' and pb['mov'] == 'fixed'
     if fixed:

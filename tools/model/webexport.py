@@ -70,7 +70,7 @@ def wtree_motion(n):
 
 
 ESC_PARTS = {'escapement rod Y': 'rodY', 'escapement bellcrank': 'bc', 'escapement rod X': 'rodX', 'escapement stop': 'stop',
-             'W wire clamp': 'rodY', 'W latch rack': 'rodY'}     # rev. 0.10: the W wire's clamp and the latch strip ride rod Y
+             'W latch rack': 'rodY'}     # rev. 0.10: the W wire's clamp and the latch strip ride rod Y (rev. 0.16d: one part)
 
 
 ESC2 = {'escdog': 'dog', 'backB': 'B', 'backK': 'K', 'escM': 'M', 'rockbksp': 'rock', 'rockback': 'rock', 'pmu': 'fixed'}
@@ -213,6 +213,9 @@ def motion(p):
     if m.startswith('follow'):
         if n in ESC_PARTS:
             return dict(t='escl', s=ESC_PARTS[n])
+        import fasteners as FA_                     # rev. 0.16d: a fastener rides the part on its head's side
+        if FA_.HOST.get(n) in ESC_PARTS:
+            return dict(t='escl', s=ESC_PARTS[FA_.HOST[n]])
         return dict(t='follow', b=m[6:])
     if n == 'escapement stop':
         return dict(t='escl', s='stop')

@@ -19,11 +19,28 @@ MASS = {x['name']: x for x in json.load(open(os.path.join(U.GEN, 'mass.json')))[
 WIRE_G = 0.5e-3          # inner wire of a Bowden cable, ~0.5 g over its run (assumption)
 
 
+def rack_fasteners():
+    """rev. 0.16d: the screw and nut that hold W's ratchet strip (with the wire's clamp, printed with it since 0.16d) on
+    rod Y's flat ride with it: found by their centres near the screw's axis (data/fasteners.json numbers them anew)"""
+    F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'fasteners.json'), encoding='utf-8'))
+    out = []
+    for e in F['fasteners']:
+        if {e.get('a'), e.get('b')} == {'W latch rack', 'escapement rod Y'}:
+            p, d = np.array(e['p'], float), np.array(e['d'], float)
+            for n, x in MASS.items():
+                if n.split()[0] in ('screw', 'nut') and n not in out:
+                    c = np.array(x['c']) / U.MM
+                    t = (c - p) @ d
+                    if -3.0 < t < e['L'] + 1.0 and np.linalg.norm(c - p - t * d) < 0.5:
+                        out.append(n)
+    return out
+
+
 def chain(ch):
     g = lambda n: MASS[n]['m']
     if ch == 'W':
-        parts = ['feeler W', 'W wire clamp', 'escapement rod Y', 'W latch rack', 'escapement bellcrank', 'escapement rod X',
-                 'escapement stop', 'escapement stop finger', 'escapement tape']
+        parts = ['feeler W', 'escapement rod Y', 'W latch rack', 'escapement bellcrank', 'escapement rod X',
+                 'escapement stop', 'escapement stop finger', 'escapement tape'] + rack_fasteners()
     elif ch == 'H':                      # rev. 0.15: slide H and the sleeve of sector H in the H block
         parts = ['feeler H', 'H slide H', 'H sleeve']
     else:

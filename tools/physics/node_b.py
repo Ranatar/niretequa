@@ -77,11 +77,11 @@ def chain_masses():
     def mg(names):
         return sum(MASS[n]['m'] for n in names if n in MASS)
     rot_own = mg(['cam rod rotate', 'return rod rotate', 'return rocker rotate', 'rotate tape tensioner', 'rotate drive bellcrank', 'rotate drive link', 'rotate drive bail', 'rotate amplifier',
-                  'rotate fulcrum slide', 'tape slider MGN7H', 'tape clamp'] + [f'rotate bit slider r{k}' for k in (1, 2, 4, 8)] +
+                  'rotate fulcrum slide', 'tape slider MGN7C', 'tape clamp'] + [f'rotate bit slider r{k}' for k in (1, 2, 4, 8)] +
                  [f'rotate latch pin r{k}' for k in (1, 2, 4, 8)] + [f'rotate summing lever {k}' for k in (1, 2, 3)] +
                  [f'rotate node slider {k}' for k in (1, 2, 3)])
     lift_own = mg(['cam rod lift', 'return rod lift', 'return rocker lift', 'lift collar keeper', 'lift drive bellcrank', 'lift drive bail', 'lift amplifier', 'lift fulcrum slide', 'lift output slider',
-                   'lift output pin', 'lift bellcrank', 'lift push rod', 'lift fork', 'lift collar'] + [f'lift bit slider l{k}' for k in (1, 2, 4)] +
+                   'lift output pin', 'lift bellcrank', 'lift push rod', 'lift push rod cross pin', 'lift fork', 'lift collar'] + [f'lift bit slider l{k}' for k in (1, 2, 4)] +
                   [f'lift latch pin l{k}' for k in (1, 2, 4)] + [f'lift summing lever {k}' for k in (1, 2)] + ['lift node slider 2'])
     return I_rot, m_lift, rot_own, lift_own
 

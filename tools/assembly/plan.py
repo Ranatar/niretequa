@@ -76,6 +76,16 @@ for a, b in F['touch'] + F['overlap']:
     if (a in _tnut and b in fasten) or (b in _tnut and a in fasten):
         continue                  # rev. 0.16b: a T-nut goes into its slot before its screw (it touches the screw's thread)
     touch[a].add(b); touch[b].add(a)
+# rev. 0.16d: a T-nut lies loose in its profile's slot (more than TOUCH off its walls), so it did not count as touching
+# it and could be put in before the profile: a frame side put together at the bench then slid into place along the nut
+# already in its slot. It touches the profile it lies in (the one whose box holds its centre)
+_prof = [j for j in range(N) if re.match(r'^(frame |beam (?!post))', names[j])]
+_pbox = {j: (PM[j][0].min(0), PM[j][0].max(0)) for j in _prof}
+for i in _tnut:
+    c_ = PM[i][0].mean(0)
+    for j in _prof:
+        if (c_ >= _pbox[j][0]).all() and (c_ <= _pbox[j][1]).all():
+            touch[i].add(j); touch[j].add(i)
 # rev. 0.16b: a part stands only on what bears it (seats.py). A fit or a shaft in its bore hold both ways; a seat holds
 # up the part above it, and the part below it only where the two are fastened; two parts side by side hold each other
 # (a bracket on a wall: the screws the document names are mostly not built) unless they move on each other there
@@ -174,6 +184,14 @@ def fast_order(steps):
                 k = ka
             if kind == 'T-nut' and ka > kb >= 0:
                 k = ka - 1                         # into the slot just before the part it holds
+            if kind == 'T-nut' and e['type'] == 'corner':
+                # rev. 0.16d: an angle bracket's two T-nuts lie one in each profile: each goes in right after the profile
+                # it lies in (the rule above put the nut in a's own slot before a, and a frame side put together at the
+                # bench was then slid into place along it)
+                q_ = np.asarray(e['screws'][int(nm.split('/')[1]) - 1].get('q', e['screws'][int(nm.split('/')[1]) - 1]['p']), float)
+                host = next((h for h in (a, b) if h is not None and (PM[h][0].min(0) - 0.5 <= q_).all() and (q_ <= PM[h][0].max(0) + 0.5).all()), None)
+                if host is not None and at.get(host, -1) >= 0:
+                    k = at[host]
             order = 0
         elif kind == 'bracket':
             k, order = max(ka, kb), 1
@@ -437,6 +455,13 @@ def phase1(S, depth, log):
                     turned = (j, t); break
             if turned:
                 break
+        if not turned and not sizes:
+            # rev. 0.16d: no smaller set leaves (a rocker on its post): a turn of any one part is tried before calling
+            # the rest captive (the cluster list above is empty here, so no turn was tried)
+            for j in sorted(pres - {base} - set(flex), key=lambda j: (len([e for e in touch[j] if e in pres]), -zc[j])):
+                t = try_turn(j, pres)
+                if t:
+                    turned = (j, t); break
         if turned:
             j, t = turned
             ops.append(('part', j, ('turn', t))); pres.discard(j)

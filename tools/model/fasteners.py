@@ -49,10 +49,45 @@ MANUAL = {
     ('return lever', 'return lever grip'): [dict(type='insert', size='M3', p=[-75.0, -110.0, 302.8], d=[0.0, 0.0, -1.0], L=8,
                                                 q=[-75.0, -110.0, 299.0], li=4.0, tA=3.2, tB=4.0, csk=False, ears=[],
                                                 a='return lever grip', b='return lever')],
+    # rev. 0.16d: keepers r4 and l4 of the selector comb: the plan's thread-forming M2 x 6 from below poked 1 mm out of the
+    # comb's top and took a column over it -- a column of the comb itself, in the way of rod r4's (l4's) collar when the rod
+    # comes in from the front (the order of assembly could not put the rod in). An M2 x 5 ends flush with the comb's top
+    ('selector comb keeper r4', 'selector comb'): [dict(type='pt', size='M2', p=[55.79236502061124, -4.002841069051019, 82.0], d=[0.0, 0.0, 1.0],
+                                                        L=5, tA=2.0, csk=False, a='selector comb keeper r4', b='selector comb',
+                                                        ears=[['selector comb keeper r4', ['col', [55.79236502061124, -4.002841069051019, 82.0], [55.79236502061124, -4.002841069051019, 83.98], 2.0]]])],
+    ('selector comb keeper l4', 'selector comb'): [dict(type='pt', size='M2', p=[-124.09829275770653, -5.521845357321438, 82.0], d=[0.0, 0.0, 1.0],
+                                                        L=5, tA=2.0, csk=False, a='selector comb keeper l4', b='selector comb',
+                                                        ears=[['selector comb keeper l4', ['col', [-124.09829275770653, -5.521845357321438, 82.0], [-124.09829275770653, -5.521845357321438, 83.98], 2.0]]])],
+    # rev. 0.16d: keeper r2 likewise (its nut on the comb's top was under the MGN12H carriage's way, 45.4 mm long)
+    ('selector comb keeper r2', 'selector comb'): [dict(type='pt', size='M2', p=[81.56185236704991, -4.422090653454022, 82.0], d=[0.0, 0.0, 1.0],
+                                                        L=5, tA=2.0, csk=False, a='selector comb keeper r2', b='selector comb',
+                                                        ears=[['selector comb keeper r2', ['col', [81.56185236704991, -4.422090653454022, 82.0], [81.56185236704991, -4.422090653454022, 83.98], 2.0]]])],
+    # rev. 0.16d: the plate on the tape's carriage MGN7C: two countersunk M2 x 4 in the carriage's -X holes (M2 x 2.5 deep;
+    # the +X ones lie under the drive bail's way); the plate's top is 0.3 mm under the detent wheel at the far end
+    ('tape slider MGN7C', 'tape clamp'): [dict(type='tap', size='M2', p=[34.5, y_, 119.0], d=[0.0, 0.0, -1.0], L=4, tA=2.0, tB=6.5,
+                                               csk=True, ears=[], a='tape clamp', b='tape slider MGN7C') for y_ in (-18.0, -10.0)],
+    # rev. 0.16d: the rotate bellcrank's post on its foot (toward -Y): two M2 x 8 from above into the plate's thread
+    # (the plan keeps 3 mm off moving parts; bit slider r8's lane is 0.1 mm beside the heads, the bellcrank 0.6 mm,
+    # neither comes nearer: the slider runs along Y, the bellcrank turns about X)
+    ('U-frame base', 'rotate drive bellcrank post'): [dict(type='tap', size='M2', p=[129.0, y_, 112.0], d=[0.0, 0.0, -1.0], L=8, tA=3.0,
+                                                           tB=6.0, csk=False, ears=[], a='rotate drive bellcrank post', b='U-frame base')
+                                                      for y_ in (-21.4, -26.2)],
+    # rev. 0.16d: the lift bellcrank's bracket under the plate: an M3 x 8 from below through its flange into the plate's
+    # thread, 1.9 mm beside the bellcrank's plane (it turns about X); an M2, so that it goes in from below past beam -20
+    # (0.3 mm) and the bracket's lug (0.5 mm)
+    ('U-frame base', 'lift bellcrank bracket'): [dict(type='tap', size='M2', p=[-128.0, -32.2, 100.0], d=[0.0, 0.0, 1.0], L=8, tA=3.0,
+                                                      tB=6.0, csk=False, ears=[], a='lift bellcrank bracket', b='U-frame base')],
+    # rev. 0.16d: the ratchet strip of W (with the wire's clamp) on the flat of rod Y: behind the flat the output roller
+    # runs over its whole height, so the plan finds no nut's place; left of it the flat has an ear (parts.escape_link):
+    # an M2 x 6 from the front through the strip's lug and the ear, the nut behind the ear (over the round rod)
+    ('W latch rack', 'escapement rod Y'): [dict(type='nut', size='M2', p=[-177.0, -330.2, 62.85], d=[0.0, 1.0, 0.0], L=6,
+                                                 q=[-177.0, -327.2, 62.85], tA=1.5, tB=1.5, csk=False, ears=[],
+                                                 a='W latch rack', b='escapement rod Y')],
 }
 CK_VERSION = '1'          # change it when the plan's rules change: the checkpoint is not used then
 WHY = []
 BLK = []
+HOST = {}
 ONLY = [x for x in os.environ.get('TPM_FAST_ONLY', '').split(',') if x]
 
 
@@ -94,6 +129,52 @@ def screw_mesh(p, d, size, L, csk=False, core=1.0):
     else:
         head = cyl(tuple(p - S['k'] * d), tuple(p), S['dk'] / 2, 24)
     return shank + head
+
+
+RIGID_REMODELED = {frozenset(x) for x in (('pulley and detent wheel', 'shaft'), ('pulley and detent wheel', 'guide rod'),
+                                            ('carriage end plate -1', 'paper guide cheek -1'), ('carriage end plate +1', 'paper guide cheek +1'),
+                                            ('paper guide', 'paper guide cheek -1'), ('paper guide', 'paper guide cheek +1'),
+                                            ('U-frame base', 'rotate guide plate'))}
+
+# rev. 0.16d: the screws' drives, so that a screw reads as a screw: M2, M3 and the self-tapping 2.2 a straight slot (DIN 84,
+# DIN 963), across the head's edge, seen from the side too; M5 a hex socket (ISO 4762, ISO 10642); the set screws a hex
+# socket (ISO 4026). Only the part's own shape: the cut in the parts it sits in keeps the plain head (Part.cut)
+SLOT = {'M2': (0.5, 0.6, 0.45), 'M3': (0.8, 0.85, 0.6), 'ST2.2': (0.6, 0.5, 0.5)}      # width, depth (cheese, countersunk)
+HEXS = {('M5', False): (4.0, 2.5), ('M5', True): (3.0, 2.0), ('M2', 'grub'): (0.9, 0.9), ('M3', 'grub'): (1.5, 1.4),
+        ('M5', 'grub'): (2.5, 2.0)}
+
+
+def drive_recess(p, d, size, csk=False, grub=False):
+    """the drive cut into a screw's head (or a set screw's end): p the head's bearing point (a set screw's outer end), d
+    along the shank"""
+    import geo
+    S = SIZE[size]
+    d, e1, e2 = _frame(d)
+    p = np.asarray(p, float)
+    top = p if (csk or grub) else p - S['k'] * d
+    if grub or size == 'M5':
+        sx, t = HEXS[(size, 'grub' if grub else bool(csk))]
+        R = sx / math.sqrt(3)
+        ring = [top - 0.05 * d + R * (math.cos(a) * e1 + math.sin(a) * e2) for a in np.radians(np.arange(0, 360, 60))]
+        return geo.Manifold.hull_points([tuple(q) for q in ring + [q + (t + 0.05) * d for q in ring]])
+    w, tc, tk = SLOT[size]
+    t = tk if csk else tc
+    hl = S['dk'] / 2 + 0.3
+    pts = [top + sa * hl * e1 + sb * w / 2 * e2 + z * d for sa in (-1, 1) for sb in (-1, 1) for z in (-0.05, t)]
+    return geo.Manifold.hull_points([tuple(q) for q in pts])
+
+
+def recess_of(entry, nm):
+    """the drive of fastener part nm (a screw or a set screw of entry), or None"""
+    kind = nm.split()[0]
+    if kind not in ('screw', 'grub'):
+        return None
+    e = entry
+    if entry['type'] == 'corner':
+        e = dict(entry['screws'][int(nm.split('/')[1]) - 1]); e['size'] = 'M5'; e['type'] = 'tap'
+    size = 'ST2.2' if e['type'] == 'self' else e['size']
+    csk = e['type'] in ('csk', 'self') or e.get('csk', False)
+    return drive_recess(e['p'], e['d'], size, csk=csk, grub=(kind == 'grub'))
 
 
 def tube_mesh(p, d, r_out, r_in, L):
@@ -322,6 +403,7 @@ def apply(parts, st=None):
                 cnt[suffix] = cnt.get(suffix, 0) + 1
                 nm = f'{suffix} {e["size"]} {i + 1:04d}' + (f'/{cnt[suffix]}' if seen[suffix] > 1 else '')
                 names.append(nm)
+                HOST[nm] = e['a']               # rev. 0.16d: the part on the head's side (the page moves it with that part)
                 _PARTS.append((i, nm, suffix, bom, mesh, note))
             near = {e['a'], e['b']} | set(e.get('through', []))      # rev. 0.16c: parts the screw only passes through
             near |= {p.name for p in parts if p.kind == 'inlay' and p.name.startswith((e['a'] + ' ', e['b'] + ' '))}
@@ -329,7 +411,7 @@ def apply(parts, st=None):
                 if r_.startswith('rail MGN12 '):        # the carriages run over the heads sunk in the rail
                     near |= {p.name for p in parts if p.name.startswith('MGN12H block ' + r_.split()[2] + ' ')}
                 if r_.startswith('tape rail MGN7'):
-                    near |= {'tape slider MGN7H'}
+                    near |= {'tape slider MGN7C'}
             for nm in names:
                 checks.EXTRA[nm] = near | set(names) - {nm}
     # the poses of the hosts in this state
@@ -383,8 +465,11 @@ def apply(parts, st=None):
                 continue
         col = (181, 152, 82) if suffix == 'insert' else (150, 150, 160) if suffix == 'bracket' else PT.COL['steel']
         mat = 'латунь' if suffix == 'insert' else 'алюминий' if suffix == 'bracket' else 'сталь'
-        out.append(PT.Part(nm, host.group, 'buy', _moved(mesh, Rt), col, bom, mat,
-                           note=f'{note}: {e["a"]} — {e["b"]} (ред. 0.16b, fasteners.py)', mov=host.mov))
+        rc_ = recess_of(e, nm)
+        shown = mesh if rc_ is None else mesh - rc_
+        out.append(PT.Part(nm, host.group, 'buy', _moved(shown, Rt), col, bom, mat,
+                           note=f'{note}: {e["a"]} — {e["b"]} (ред. 0.16b, fasteners.py)', mov=host.mov,
+                           cut=None if rc_ is None else _moved(mesh, Rt)))
     return out
 
 
@@ -393,6 +478,7 @@ PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'gr
 
 # ------------------------------------------------------------------ the plan
 def plan():
+    FORCED = set()                                  # rev. 0.16d: joints planned again because their fastener was dropped
     os.environ['TPM_NO_FASTENERS'] = '1'
     sys.path.insert(0, HERE)
     import trimesh
@@ -499,6 +585,72 @@ def plan():
                 if (e_ ^ m).volume() > 1e-3:
                     return False
         return True
+
+    def free_rest(m, skip):
+        """rev. 0.16d: no other part in m at rest (nor a fastener or a boss placed): what the order of assembly sees
+        when a part goes in along its way"""
+        b = np.array(m.bounding_box())
+        for q in ps:
+            if q.name in skip:
+                continue
+            qb = bbs[q.name]
+            if (qb[:3] < b[3:]).all() and (qb[3:] > b[:3]).all() and (q.mesh ^ m).volume() > 1e-3:
+                BLK.append(q.name); return False
+        for t in taken:
+            if (t ^ m).volume() > 1e-3:
+                BLK.append('fastener'); return False
+        return all((e_ ^ m).volume() <= 1e-3 for n_, ms_ in EARS.items() if n_ not in skip for e_ in ms_)
+
+    def nut_way_free(q, d, size, L, skip):
+        """rev. 0.16d: a nut goes onto its screw along the screw's axis from beyond its seat (as tools/assembly/plan.py
+        puts it in: L + 2 mm): that way must be free at rest, or the nut cannot be put on (a nut of 0.16c under the
+        eye of rod Y)"""
+        S = SIZE[size]
+        q = np.asarray(q, float); d = np.asarray(d, float)
+        way = cyl(tuple(q + (S['m'] + 0.05) * d), tuple(q + (S['m'] + L + 2.0) * d), S['s'] / math.sqrt(3), 24)
+        return free_rest(way, skip)
+
+    def grub_way_free(outer, u, size, L, holder, rod):
+        """rev. 0.16d: a set screw goes in along its axis from beyond the hub's face (tools/assembly/plan.py: L + 2 mm):
+        from where its hole leaves the holder (the farthest exit over the hole's section: a cam's face is curved) on,
+        nothing may stand, the holder neither (the pulley's rim over its hub: the key's way of 6 mm did not reach it)"""
+        S = SIZE[size]
+        outer = np.asarray(outer, float); u = np.asarray(u, float)
+        _, e1, e2 = _frame(u)
+        r = S['d'] / 2
+        far = 0.0
+        for k in range(12):
+            a_ = 2 * math.pi * k / 12
+            for rr in (0.0, 0.95 * r):
+                o = outer - 1.0 * u + rr * (math.cos(a_) * e1 + math.sin(a_) * e2)
+                far = max(far, ray_len(holder, o, u) - 1.0)
+        s_ = outer + (max(far, 0.0) + 0.3) * u
+        # the holder's face more than 3 mm past the hole's axis point (a cam's curved face is under 2): material of the
+        # holder grown over the hole (the pulley's wheel at its hub) -- no way in
+        ok_ = far <= 3.0 and free_rest(cyl(tuple(s_), tuple(s_ + (L + 2.0) * u), r + 0.1, 16), {rod})
+        if os.environ.get('TPM_FAST_DEBUG'):
+            print('      grub way: far', round(far, 2), 'from', np.round(s_, 2).tolist(), 'free', ok_, BLK[-1:] if not ok_ else '', flush=True)
+        return ok_
+
+    def _fkey(e):
+        return (e['type'], e['a'], e['b'], tuple(round(float(x), 2) for x in e['p']))
+
+    def assembly_refused():
+        """rev. 0.16d: the fasteners the order of assembly could not put in along their way (gen/assembly/verify.json,
+        numbered as data/fasteners.json was when it ran): their keys (type, parts, head's point)"""
+        try:
+            V = json.load(open(os.path.join(HERE, '..', '..', 'gen', 'assembly', 'verify.json'), encoding='utf-8'))
+            F0 = json.load(open(DATA, encoding='utf-8'))['fasteners']
+        except (OSError, ValueError, KeyError):
+            return set()
+        out_ = set()
+        for f_ in V.get('bad', []):
+            nm_ = (f_.get('part') if isinstance(f_, dict) else str(f_)).split(':')[0]
+            if nm_.split()[0] in ('nut', 'grub') and len(nm_.split()) > 2:
+                i_ = int(nm_.split()[2].split('/')[0]) - 1
+                if 0 <= i_ < len(F0):
+                    out_.add(_fkey(F0[i_]))
+        return out_
 
     def inlays(n):
         return {q.name for q in ps if q.kind == 'inlay' and q.name.startswith(n + ' ')}
@@ -737,6 +889,8 @@ def plan():
                 if not free(room, by[b].mov, {b}):
                     WHY.append('nutroom'); continue
                 L = std_len(tA + tB + S['m'] + 0.8)
+                if not nut_way_free(q, d, size, L, {a, b}):
+                    WHY.append('nutway'); continue
                 e2 = ears + ([[b, earB]] if earB is not None else [])
                 return dict(type='nut', size=size, p=h.tolist(), d=d.tolist(), L=L, q=q.tolist(), tA=round(tA, 2), tB=round(tB, 2), ears=e2, csk=csk)
         return None
@@ -927,6 +1081,13 @@ def plan():
                 L = max([x for x in [2, 3, 4, 5, 6, 8, 10, 12, 16, 20] if x <= wall - 0.3] or [0])
                 if L < 2:
                     WHY.append('g-short'); continue
+                # rev. 0.16d: the screw's own way in, the holder beyond its face too, for the screw as long as it is (0.16d's
+                # first plan checked a nominal 12 mm and put a 20 mm screw under the pulley's rim); where the longest
+                # screw the wall takes has no way in, a shorter one sits deeper in the same hole (not under 4 mm)
+                Ls = [x for x in [L, 8, 6, 5, 4] if x <= L]
+                L = next((x for x in Ls if grub_way_free(outer, u, gs, float(x), holder, rod)), 0)
+                if not L:
+                    WHY.append('g-way'); continue
                 g = dict(type='grub', size=gs, p=(s0 + L * u).tolist(), d=(-u).tolist(), L=L, a=holder, b=rod,
                          ears=[[holder, ear]] if ear is not None else [])
                 if printed:
@@ -1160,6 +1321,9 @@ def plan():
             # entries of the checkpoint that a moving part reaches (states added to the sweep since): planned again
             bad = []
             ME = []
+            REFUSED = assembly_refused()      # rev. 0.16d: the order of assembly is the judge of a nut's or set screw's way
+            if os.environ.get('TPM_FAST_DEBUG'):
+                print('  checkpoint: refused by the order of assembly:', sorted(k_[1:3] for k_ in REFUSED), flush=True)
             for g in res:
                 if g['type'] in ('csk', 'self') or 'rail MGN' in g['a'] or 'rail MGN' in g['b']:
                     continue                    # under the plywood; in a rail under its carriages (checks.EXTRA)
@@ -1170,6 +1334,26 @@ def plan():
                     bad.append(g); continue
                 if mv != 'fixed' and host in by and any(not carried_free(m, host, {g['a'], g['b']}) for m in ms):
                     bad.append(g); continue
+                if g['type'] == 'grub' and g['a'] in by and g['b'] in by and _fkey(g) in REFUSED:
+                    u_ = -np.asarray(g['d'], float)
+                    s0_ = np.asarray(g['p'], float) - g['L'] * u_
+                    outer_ = s0_ + ray_len(g['a'], s0_ + 0.02 * u_, u_) * u_
+                    if os.environ.get('TPM_FAST_DEBUG'):
+                        print('    grub way of', g['a'], '| outer', np.round(outer_, 2).tolist(), flush=True)
+                    if not grub_way_free(outer_, u_, g['size'], g['L'], g['a'], g['b']):
+                        print(f'  checkpoint: the set screw of {g["a"]} | {g["b"]} cannot be put in (its way), planned again', flush=True)
+                        bad.append(g); continue
+                if g['type'] == 'nut' and g['a'] in by and g['b'] in by and _fkey(g) in REFUSED:
+                    if not ME:
+                        ME.extend([[y[2] for y in parts_of(x, 0)] for x in res])
+                    gi = next(i_ for i_, x in enumerate(res) if x is g)
+                    t_save = list(taken)
+                    taken[:] = [m_ for i_, ms_ in enumerate(ME) if i_ != gi for m_ in ms_]
+                    ok_way = nut_way_free(g['q'], g['d'], g['size'], g['L'], {g['a'], g['b']})
+                    taken[:] = t_save
+                    if not ok_way:
+                        print(f'  checkpoint: the nut of {g["a"]} | {g["b"]} cannot be put on (its way), planned again', flush=True)
+                        bad.append(g); continue
                 if g['type'] in ('insert', 'tap', 'nut', 'pt', 'clamp') and g['a'] in by and g['b'] in by:
                     if not ME:
                         ME.extend([[y[2] for y in parts_of(x, 0)] for x in res])
@@ -1202,6 +1386,9 @@ def plan():
                 res[:] = keep
                 ck_extra['plates'] = [pl for pl in ck_extra['plates'] if pl['name'] not in gone_pl]
                 DONE -= drop_keys
+                # rev. 0.16d: their joints are planned again whatever the registry calls them now (a set screw kept from
+                # an older plan on a joint the registry calls flex: dropped, it was never put back)
+                FORCED.update(frozenset((g['a'], g['b'])) for g in bad)
                 taken.clear(); EARS.clear()
                 for g in res:
                     for m in [x[2] for x in parts_of(g, 0)]:
@@ -1275,6 +1462,15 @@ def plan():
 
     todo = []
     for j in joints:
+        if j['a'] not in by or j['b'] not in by:
+            continue                                # rev. 0.16d: a part printed with another now (parts.build)
+        if frozenset((j['a'], j['b'])) in FORCED and (j['type'] != 'rigid' or j['status'] not in ('described', 'missing')):
+            j = dict(j, type='rigid', status='described', fastener=j.get('fastener') or '')
+        if frozenset((j['a'], j['b'])) in RIGID_REMODELED and j['type'] == 'flex':
+            # rev. 0.16d: a seat the registry calls flex only because the model rebuilds one of the parts from state to
+            # state (the tape on the pulley, the sheet by the paper guide): from a plan made anew these lost their
+            # fasteners (a plan from nothing gave 384 places for 414)
+            j = dict(j, type='rigid', status='described', fastener=j.get('fastener') or '')
         if 'font ring' in (j['a'], j['b']) and any(x.startswith('type block ') for x in (j['a'], j['b'])):
             # rev. 0.16c: the block's adjusting screw (M2 from below through the ring's rim) is the block's fastener;
             # the registry calls the pair flex (the blocks are set by it), the plan must not skip it
@@ -1286,7 +1482,7 @@ def plan():
         if (j.get('note') or '').startswith(CASE_SEAM):
             continue
         f = j.get('fastener') or ''
-        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue'):
+        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue', 'hook'):
             continue
         if j['a'] not in by or j['b'] not in by:
             continue
@@ -1370,8 +1566,8 @@ def plan():
             Lr = rb[3 + ax] - rb[ax]
             for t in np.arange(rb[ax] + (Lr - 15.0 * int(Lr // 15)) / 2 + 7.5, rb[3 + ax] - 7.4, 15.0):
                 p = (rb[:3] + rb[3:]) / 2; p[ax] = t; p[2] = rb[2]
-                h = p.copy(); h[2] = rb[5] - 1.6
                 S = SIZE['M2']
+                h = p.copy(); h[2] = rb[5] - S['k'] - 0.2       # rev. 0.16d: the head under the rail's top (it stood 0.4 mm over it, in the carriage)
                 if is_metal(base) and ray_len(base, p + np.array([0, 0, -0.05]), np.array([0, 0, -1.0])) >= 3.0:
                     got.append(dict(type='tap', size='M2', p=h.tolist(), d=[0.0, 0.0, -1.0], L=6, tA=round(h[2] - p[2], 2), a=rail, b=base, ears=[]))
         elif RAILS_RE in a or RAILS_RE in b:

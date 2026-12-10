@@ -10,6 +10,7 @@ import trimesh
 import meshes as MS
 
 FILL_BIG = 0.5
+CATALOG_KG = {'MGN12H': 0.054, 'MGN7C': 0.010}     # rev. 0.16d: HIWIN MG series catalogue (blocks with end caps and balls)
 BIG_CM3 = 20.0                 # printed parts above 20 cm3 of solid volume count as large (walls are a small share)
 
 
@@ -51,6 +52,10 @@ def props(S, f_big=FILL_BIG, f_small=1.0):
             m = 7850.0 * mj['b'] * mj['t'] * mj['L'] * 1e-9
             tm.density = m / max(vol, 1e-12)
             how = 'strip 32x0.8, L motor.json'
+        elif (p['bom'] or '') in CATALOG_KG:   # rev. 0.16d: a carriage of a linear guide is not solid steel (catalogue mass)
+            m = CATALOG_KG[p['bom']]
+            tm.density = m / max(vol, 1e-12)
+            how = f'catalogue {m * 1e3:.0f} g'
         elif is_profile(p):
             L = float((S.hi[i] - S.lo[i]).max() * U.MM)
             m = U.PROFILE_2020_KG_M * L

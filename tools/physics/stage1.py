@@ -19,7 +19,7 @@ import meshes as MS
 import contactgeo as CG
 
 FLEX_NAMES = {'rotate tape', 'escapement tape', 'ribbon', 'paper', 'bksp link', 'back link', 'mainspring'}
-LINEAR = ('MGN12H', 'MGN7H', 'LM8UU')
+LINEAR = ('MGN12H', 'MGN7C', 'LM8UU')
 
 
 # rev. 0.14 stage 2b: the governor brake's flat springs (0.1 x 2 mm steel, ~2.4 N/mm) carry their 0.3 g weights with

@@ -42,9 +42,9 @@ def build():
                   note='между рычагом взвода и молотком; на шептале — T_release, на листе — T_sheet'))
     out.append(sp('hammer rod return spring', 'hammer cocking rod', 'U-frame arm and hammer post', 'compression', preload=h['rod_return_N'],
                   source='ред. 0.14: толкатель взвода идёт за спадом кулачка (175..330°)', status='decided'))
-    out.append(sp('hammer sear spring', 'hammer sear', 'hammer sear bracket', 'torsion/flat', preload=0.3,
+    out.append(sp('hammer sear spring', 'hammer sear', 'U-frame arm and hammer post', 'torsion/flat', preload=0.3,
                   source='ред. 0.14: шептало падает перед зубом втулки', status='decided'))
-    out.append(sp('rotate tape tensioner spring', 'rotate tape tensioner', 'tape slider MGN7H', 'compression', preload=P.TAPE_PRELOAD_N,
+    out.append(sp('rotate tape tensioner spring', 'rotate tape tensioner', 'tape clamp', 'extension', preload=P.TAPE_PRELOAD_N,
                   source='ред. 0.14: замкнутая лента поворота; ступень 2б: params.TAPE_PRELOAD_N (ветви не провисают на настоящем законе вала)', status='decided', part='rotate tape tensioner'))
     # rev. 0.14 stage 2b: the governor's brake (gramophone type) -- its leaf springs set the speed with the plate's screw
     for i in (1, 2, 3):

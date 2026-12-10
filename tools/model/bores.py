@@ -25,7 +25,7 @@ def _decide(a, b, v):
     """-> (host, guest, scope) or (None, None, reason)."""
     if 'ref' in (a.kind, b.kind):                 # the sheet on the roller: only in the pictures, the sheet gives way
         return (a, b, 'view') if a.kind == 'ref' else (b, a, 'view')
-    if {a.name, b.name} == {'rotate amplifier', 'tape slider MGN7H'}:   # the output pin in the M2 hole of the carriage's top
+    if {a.name, b.name} == {'rotate amplifier', 'tape clamp'}:   # the output pin in the plate on the carriage (rev. 0.16d)
         return (b, a, 'view') if a.name == 'rotate amplifier' else (a, b, 'view')
     fa, fb = bool(FAST.match(a.name)), bool(FAST.match(b.name))
     if fa != fb:
@@ -93,7 +93,7 @@ def _grub_dir(name):
         return None
 
 
-def _grub_hole(name, m, host=None, inward=1.5, cap=12.0):
+def _grub_hole(name, m, host=None, inward=1.5, cap=40.0):   # rev. 0.16d: cap 40 (12 stopped the pulley's screw in the wheel)
     """rev. 0.16c: the hole of a set screw: its own shape is sunk under the hub's face and only touches the shaft, so cut
     by itself it leaves a closed cavity, and where the hub's face is curved (a cam) a cap over it. The hole runs inward
     mm past its inner end (into the shaft's bore) and outward to where it leaves the host's material (rays over its
@@ -156,7 +156,8 @@ def apply(parts, cuts, scope):
         n0 = bodies(m0)
         m = m0
         for g in gs:
-            gm = _grub_hole(g, by[g].mesh, m0) if g.startswith('grub ') and not FAST.match(h) else by[g].mesh
+            g0 = by[g].cut if getattr(by[g], 'cut', None) is not None else by[g].mesh      # rev. 0.16d: a screw's head without its drive
+            gm = _grub_hole(g, g0, m0) if g.startswith('grub ') and not FAST.match(h) else g0
             m2 = m - gm
             if m2.is_empty() or bodies(m2) > n0:
                 split.append((h, g))
