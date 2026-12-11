@@ -4,7 +4,8 @@ every part present in both by its exact bounding box. Parts the page animates an
 motor train) and the sheet and ribbon pressed at the blow (not modelled on the page) show up as small differences.
 
 Usage: python3 tools/web/compare_model.py PAGE_HTML [THREE_MIN_JS ORBIT_CONTROLS_JS]
-Needs playwright with chromium; three.js r128 is taken from the given files (the CDN is not reachable offline)."""
+Needs playwright with chromium (TPM_CHROME -- another Chrome/Chromium to run); three.js r128 is taken from the given files
+(the CDN is not reachable offline)."""
 import asyncio, json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'model'))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
@@ -89,7 +90,8 @@ JS = '''(s) => {
 async def compare(url, ref, three, orbit):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+        kw = dict(executable_path=os.environ['TPM_CHROME']) if os.environ.get('TPM_CHROME') else {}   # rev. 0.16f
+        b = await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], **kw)
         pg = await b.new_page()
         async def route(r):
             u = r.request.url

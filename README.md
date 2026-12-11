@@ -24,9 +24,10 @@
 | `tools/case/` | надпись (`inscription.py`) и герб (`device.py`) корпуса |
 | `tools/model/` | компоновочная модель на python/manifold3d: детали (`parts.py`), спуск (`escape.py`), литерные блоки (`typeblocks.py`), чтение кода (`reader.py`), высота техты (`heights.py`, `heightblock.py`), корпус (`case.py`), проверки (`checks.py`, `scenarios.py`, `contacts.py`, `strike.py`), сборка (`build.py`), наборы шрифтов (`fontset.py`), таблицы документа (`tables.py`, `readtab.py`, `fonttab.py`, `freqtab.py`), выгрузка для страницы (`webexport.py`) |
 | `tools/physics/` | физические проверки: снимок положений (`snapshot.py`), соединения (`candidates.py`, `classify.py`, `rules.py`), массы и пружины (`mass.py`, `springs.py`), ступень 1 (`stage1.py`, `stage1_run.py`, `contactgeo.py`), узлы ступени 2 (`node_*.py`), сводка (`stage2_tab.py`), ступень 2б (`shaft.py`, `stage2b*.py`), черта (`bar_timing.py`) |
-| `tools/web/` | исходники страницы (`page.html`, `viewer.js`, `transcribe.js`, `viewer.css`, `build_page.py`) и сверка страницы с моделью (`compare_model.py`) |
+| `tools/web/` | исходники страницы (`page.html`, `viewer.js`, `transcribe.js`, `viewer.css`, `build_page.py`), сверка страницы с моделью (`compare_model.py`), проверки страниц в браузере без экрана (`headless.py`, `pagecheck.py`, `printcheck.py`), закон цикла из данных страницы (`cyclelaw.mjs`), винтовые линии пружин (`helixcheck.py`) |
+| `tools/inspect/` | осмотр модели при правке (с 0.16f): снимок деталей (`snapshot.py`, `snap.py`), разрез плоскостью (`section.py`), что лежит в объёме (`box.py`), соседи (`near.py`), пересечения в покое (`overlap.py`) и по наборам состояний (`sweep.py`) |
 | `tools/docs/` | `tex2html.py` — веб-версия документа; `pages.py` — сайт на GitHub Pages |
-| `tools/assembly/` | порядок сборки (с 0.16b): пути деталей из готовой машинки (`facts.py`, `geom.py`, `meshes.py`), что на чём держится — посадка, прилегание пятном или лишь рабочее касание по линии или точке (`seats.py`), порядок (`plan.py`), его независимая проверка (`verify.py`), данные страницы (`webdata.py`); исходники страницы — `tools/web/assembly.html`, `tools/web/assembly.js` |
+| `tools/assembly/` | порядок сборки (с 0.16b): пути деталей из готовой машинки (`facts.py`, `geom.py`, `meshes.py`), что на чём держится — посадка, прилегание пятном или лишь рабочее касание по линии или точке (`seats.py`), порядок (`plan.py`), его независимая проверка (`verify.py`), данные страницы (`webdata.py`), на каком шаге ставится деталь (`stepof.py`); исходники страницы — `tools/web/assembly.html`, `tools/web/assembly.js` |
 | `gen/shuttle/` | оценки и сводка челнока (`analysis.json`, `analysis_fdm.json`, `stats.json`) |
 | `gen/fdm/` | моделирование печати литер (`fdmsim*.json`, `fdm_panel*.png`); `gen/fdm/stamps/` — пробные штампы (STL, PNG, `stamps.json`) |
 | `gen/model/` | модель: `model.json`, отчёты проверок и расчётов (`contacts`, `strike`, `height`, `read`, `links`, `whiffle`, `motor`, `freq`, `visibility`, `ringswap`, `bores`, `printable`, `assembly`, `stock_parts` — `.json`), `tpm2_assembly.glb` (вся машинка glTF) |
@@ -75,6 +76,20 @@ make web-plain
 python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS ORBIT_CONTROLS_JS
 ```
 
+Осмотр модели при правке (`tools/inspect/`, с 0.16f) — чтобы новая или сдвинутая деталь проверялась за минуты, до полной сборки:
+
+```
+python3 -I tools/inspect/snapshot.py                       # снимок деталей в покое -> gen/inspect/parts.pkl (~10 с; без крепежа)
+python3 -I tools/inspect/section.py z 65 -235 -190 25 75 1  # текстовый разрез плоскостью z = 65 (буква на деталь, легенда)
+python3 -I tools/inspect/box.py '[-215,40,74,-205,50,82]'   # что заходит в объём и насколько
+python3 -I tools/inspect/near.py 2 "carriage motor pulley"  # соседи в пределах 2 мм
+python3 -I tools/inspect/overlap.py "carriage motor arbor clip"
+python3 -I tools/inspect/sweep.py "carriage motor" [--set machine|feel|all] [--raw]   # пересечения в 33/41 состояниях
+python3 -I tools/assembly/stepof.py "feeler W"              # шаг сборки детали, способ и направление
+```
+
+Проверки страниц (playwright; three.js r128 — папка пакета npm в `TPM_THREE`, по умолчанию `/tmp/threejs/node_modules/three`; свой Chrome — `TPM_CHROME`): `python3 tools/web/pagecheck.py СТРАНИЦА OUT.png [КНОПКА ...]` — снимок и ошибки страницы; `python3 tools/web/printcheck.py [СТРАНИЦА] [ФРАЗА]` — набирает фразу кнопкой «Печать» и сверяет лист с превью (знаки и места до 0,01 мм; около 10 с на знак без видеокарты); `node tools/web/cyclelaw.mjs` — время удара и подачи по клеткам; `python3 -I tools/web/helixcheck.py` — винтовые линии пружин против их размеров.
+
 ## Состояние на 0.16f
 
 - двигатель каретки — узел модели (`parts.carriage_motor`): спиральная пружина 13×0,2×1470 мм в барабане Ø31 на неподвижной оси у левой нижней стойки каретки, улитка R 9,5→5 мм на барабане (тяга 7 Н по всей строке при моменте пружины 66,5→35 Н·мм, напряжение ≤ 770 МПа), шнур через ролик к ушку под левой стенкой каретки, храповик натяга (собачка — гибкий язычок кронштейна), стопорные кольца на оси барабана и ролика; инерция барабана, улитки и трети ленты, приведённая к радиусу 5 мм, добавлена к массе каретки в узле D (`node_d.motor_reflected`); заводная пружина по-прежнему вращает только цикловый вал;
@@ -82,7 +97,9 @@ python3 tools/web/compare_model.py gen/web-plain/tpm2-model.html THREE_MIN_JS OR
 - возврат упора U: вторая лента с верха барабана U к длинной пружине растяжения на стойке на заднем профиле (`escape.py`, RET_TAPE_X, RET_POST_X);
 - все записи реестра пружин — детали модели; страница модели: шнур каретки тянется с ней (`cxs`), лента и пружина упора U — с тягой W (`xs`);
 - физика: двигатель добавил каретке 54 г приведённой массы — нужная тяга 5,5 Н из 7, худший случай разброса −13,6 мс (было −9,5), не успевает встать 24 точки из 500 (было 20); наименьший момент на валу 38,2 мН·м при 39,4 у пружины на нижней точке (запас 3 % вместо 7 %);
-- результаты проверок — в абзаце «Что нового в редакции 0.16f» документа.
+- результаты проверок — в абзаце «Что нового в редакции 0.16f» документа;
+- страница модели печатала по кадру, который перескочил удар (с 0.16b подача каретки идёт через 28 мс после удара): на медленном кадре литеры съезжали и знаки уходили в сторону; теперь удар берёт состояние машины в момент удара (`viewer.js`), проверка — `tools/web/printcheck.py`;
+- осмотр модели — `tools/inspect/`, проверки страниц — `tools/web/pagecheck.py`, `printcheck.py`, `cyclelaw.mjs`, `helixcheck.py`, шаг сборки детали — `tools/assembly/stepof.py`.
 
 ## Состояние на 0.16e
 
