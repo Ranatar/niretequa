@@ -1543,8 +1543,10 @@ async function loadModel() {
       carT = adv0 ? Math.max(st.car - it.w * U, st.margR) : st.car,
       inFeed = !!(L.feed && adv0);
     if (SND) SND.cycle(L, slow);
-    await tween(L.T, (t) => {
-      const tm = t * L.T;
+    // rev. 0.16f, fix: the machine's state at time tm of the cycle, as a function: the blow takes the sheet, the carriage,
+    // the sheet's let-down and the feelers at the moment of the blow, not at the frame that passes it (on a slow
+    // machine or a heavy page one frame may be 30-100 ms, and the feed starts only 28 ms after the blow)
+    const stateAt = (tm) => {
       st.phi = L.phi(tm);
       if (inFeed && tm >= L.feed[1]) {
         // rev. 0.16b: the feed inside the cycle (stage 2b), after the blow: the spring takes the carriage to U's finger
@@ -1577,18 +1579,35 @@ async function loadModel() {
           if (st.phi > C.CYCLE.read[0]) st.mem = { b: it.b, c: it.c, w: it.w, h: it.h || 0 };
         } else if (st.frames.H >= C.HB.DS * v.H - 1e-6 && v.H > 0) st.mem.h = Math.max(st.mem.h || 0, v.H); // the ratchet keeps k_bar
       }
-      if (!printed && st.phi >= C.CYCLE.strike) {
+    };
+    // the time of shaft angle a in this cycle (the law is monotone in time)
+    const timeOf = (a) => {
+      let lo = 0,
+        hi = L.T;
+      for (let j = 0; j < 40; j++) {
+        const m = (lo + hi) / 2;
+        if (L.phi(m) < a) lo = m;
+        else hi = m;
+      }
+      return hi;
+    };
+    await tween(L.T, (t) => {
+      const tm = t * L.T;
+      if (!printed && L.phi(tm) >= C.CYCLE.strike) {
         printed = true;
         // rev. 0.9.2: the sheet gets what the shuttle presents under the hammer at this moment, found from the
         // shuttle's own turn and lift (block = pos, shuttle row = row + 1) -- not the item of the key pressed
-        // (taken at the moment of the blow, not at this frame: a slow frame may jump past it)
+        // (taken at the moment of the blow, not at this frame: a slow frame may jump past it). rev. 0.16f, fix: so are
+        // the carriage, the slide and the sheet's let-down -- the state is set to the blow's moment first
         const aS = C.CYCLE.strike + 8,
           oS = camLift('out', aS);
+        stateAt(timeOf(aS));
         const under = underHammer(HOMEP + (k.c - HOMEP) * oS, C.REST_ROW + (rowT - C.REST_ROW) * oS);
         if (under && camLift('ribbon', aS) > 0.99) strike(under);
         if (!under || under.glyph !== it.glyph || (under.mark || null) !== (it.mark || null))
           console.warn('ТПМ-2: под молотком не та литера', JSON.stringify({ key: it.glyph, under: under && under.glyph }));
       }
+      stateAt(tm);
     });
     st.phi = 0;
     st.feel = { W: 0, B: 0, C: 0, H: 0 };
