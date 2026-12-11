@@ -1568,6 +1568,15 @@ async function loadModel() {
       case 'hpawl': return rX((st.hReset || 0) * C.HB.PAWL_UP * deg, m.p[0], m.p[1]);
       case 'hcar': return T(0, -hCarrier(), 0);
       case 'hfin': return T(-hGate(), -hCarrier(), 0);
+      case 'cxs': {          // rev. 0.16f: stretched along X between a fixed x0 and x1, which rides the carriage
+        const k = (m.x1 + st.car - C.CAR0 - m.x0) / (m.x1 - m.x0);
+        return new M().set(k, 0, 0, m.x0 - k * m.x0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+      }
+      case 'xs': {           // rev. 0.16f: stretched along X between a fixed x0 and x1, which moves d mm per unit of W
+        const sW = Math.max(st.frames.W || 0, st.frames.Wr || 0),
+          k = (m.x1 + m.d * sW - m.x0) / (m.x1 - m.x0);
+        return new M().set(k, 0, 0, m.x0 - k * m.x0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+      }
       case 'hdrvS': {        // rev. 0.16e: the shift drive spring in the O wire: its back end on the carriage's anchor,
         // its front end where the wire is (the pull past the carrier stretches it)
         const c = hCarrier(), yb = m.yb - c, yf = m.yb - m.L - c - Math.max(0, hPull() - c), k = (yb - yf) / m.L;
