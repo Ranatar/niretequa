@@ -24,7 +24,7 @@ FEELER_L = 22.0
 HEAD_Y = (13.0, 34.5)          # head block, radii along the strike ray (inside the tab tips at 36.5)
 HEAD_X = 3.4
 HEAD_Z = (Z_READ - 6.0, Z_READ + 6.5)
-STEM_XY = (12.0, P.AXIS_Y + 22.0)                     # vertical stem inside the ring, right of the strike ray
+STEM_XY = (21.0, P.AXIS_Y + 22.0)                     # vertical stem inside the ring, right of the strike ray (rev. 0.16f: 21, was 12 -- the feelers' springs)
 STEM_R = 3.5
 ARM_Z = (325.0, 331.0)                                # over the ring top at the highest lift (321.7)
 POST_X = (72.0, 78.0)
@@ -117,6 +117,34 @@ def comb_print_bed(m):
 
 
 # ---------------------------------------------------------------------------------------------- the head
+# rev. 0.16f (springs): each feeler is pushed out by two compression springs, one either side of it, on guide rods
+# along the strike ray, pressing a cross-piece (yoke) on the feeler's tail: the push is on the feeler's line and it
+# does not cant in its slots. Room: at the highest lift the shuttle's hub (R 12 round the shaft) and the guide rod's
+# boss (R 26..38 behind, as the shuttle turns) come up to z 234.8, into the head's band; the springs lie at x +-15.5,
+# outside the hub, from 14 mm behind the axis (inside the boss's reach) to the yokes. The head is a roof (with a
+# hole for the shaft, which rises through it) carrying the front block with the slots, the back stops and the front
+# hangers of the rods; the stem moves out to x 21 (the right springs run where it stood). Their force: P.read_f
+# (READ_F_SPRING on the average over the stroke, READ_F_RATIO times more at rest than at its end).
+SPR_X = 15.5                   # guide rods and springs, either side of the feeler
+YOKE_X = 16.7
+SPR_RODS_R = 0.5
+STOP_Y = P.AXIS_Y - 14.0       # the back stops' front face
+SPR_SPEC = {'W': (0.19, 122), 'B': (0.17, 118), 'C': (0.17, 113), 'H': (0.17, 113)}   # wire, active coils (mean dia. 1.9); solid <= 23.2 mm
+
+
+def yoke_y(t):
+    """the yoke's back face, t mm out"""
+    return P.AXIS_Y + P.READ_R0 - FEELER_L + t
+
+
+def back_stop_y():
+    return STOP_Y
+
+
+def front_hanger_y():
+    return yoke_y(P.READ_TRAVEL) + 2.0 + 0.3
+
+
 def feeler_mesh(ch, t):
     """Feeler ch with its tip t mm beyond rest (rest tip at READ_R0 on the strike ray)."""
     zc = Z_READ + P.READ_DZ[ch]
@@ -125,29 +153,60 @@ def feeler_mesh(ch, t):
     m = box(-w / 2, w / 2, y1 - FEELER_L, y1, zc - h / 2, zc + h / 2)
     # tail lug: the retract bar hooks it, the wire of the channel is clamped in it
     m = m + box(-2.2, w / 2, y1 - FEELER_L, y1 - FEELER_L + 2.0, zc - h / 2, zc + h / 2 + 0.7)   # rev. 0.15: +0.7 (W's lug met the roof)
-    return m
+    # rev. 0.16f: the yoke for the springs, on the guide rods
+    yk = box(-YOKE_X, YOKE_X, y1 - FEELER_L, y1 - FEELER_L + 2.0, zc - h / 2, zc + h / 2)
+    for sx in (-1, 1):
+        yk = yk - cyl((sx * SPR_X, y1 - FEELER_L - 1, zc), (sx * SPR_X, y1 - FEELER_L + 3, zc), SPR_RODS_R + 0.1, 12)
+    return m + yk
 
 
 def head_mesh():
     y0, y1 = P.AXIS_Y + HEAD_Y[0], P.AXIS_Y + HEAD_Y[1]
-    hb = box(-HEAD_X, HEAD_X, y0, y1, *HEAD_Z)
-    # bridge to the stem, over the block
-    hb = hb + box(-HEAD_X, STEM_XY[0] + 2.0, STEM_XY[1] - 3.0, STEM_XY[1] + 3.0, HEAD_Z[1] - 3.0, HEAD_Z[1])
-    # slots for the feelers (0.1 mm clearance) and the room for their tails, springs and the retract bar
+    yf = front_hanger_y()
+    z0, z1 = HEAD_Z[0], HEAD_Z[1] + 1.4                     # rev. 0.16f: the roof 1.4 mm higher (over the yokes)
+    zr = z1 - 1.6                                           # the roof's underside
+    hb = box(-HEAD_X, HEAD_X, yf, y1, z0, z1)                                   # front block
+    hb = hb + box(-YOKE_X, YOKE_X, STOP_Y - 2.5, yf + 1.0, zr, z1)              # roof
+    hb = hb + box(0.0, STEM_XY[0] + 2.0, STEM_XY[1] - 3.0, STEM_XY[1] + 3.0, zr, z1)   # bridge to the stem
+    for sx in (-1, 1):
+        lo, hi = sorted((sx * (SPR_X - 1.2), sx * YOKE_X))
+        hb = hb + box(lo, hi, yf, yf + 1.0, z0, z1)                              # front hanger of the rods
+        # (the back stops are pieces of their own, screwed under the roof: the feelers, yokes and all, go in from behind)
+    hb = hb - zcyl(0.0, P.AXIS_Y, zr - 1, z1 + 1, 5.0, 32)                     # the shaft rises through the roof
+    # slots for the feelers (0.1 mm clearance), the rods' holes, the retract bar's lane and its slot in the roof
     w, h = FEELER
     for ch in CH:
         zc = Z_READ + P.READ_DZ[ch]
         hb = hb - box(-w / 2 - 0.1, w / 2 + 0.1, y0 - 1, y1 + 1, zc - h / 2 - 0.1, zc + h / 2 + 0.1)
-        hb = hb - box(-w / 2 - 0.1, w / 2 + 0.1, y0 - 1.0, y0 + 16.5, zc - h / 2 - 0.1, zc + h / 2 + 1.2)   # the tail lug's lane
-    hb = hb - box(-HEAD_X + 1.0, -0.8, y0 - 1.0, y0 + 18.5, HEAD_Z[0] + 1.0, HEAD_Z[1] - 1.0)   # retract bar lane
+        for sx in (-1, 1):
+            hb = hb - cyl((sx * SPR_X, STOP_Y - 3.0, zc), (sx * SPR_X, yf + 1.5, zc), SPR_RODS_R - 0.02, 12)
+    hb = hb - box(-HEAD_X + 1.1, -1.1, y0 - 1.0, y0 + 18.5, z0 + 1.0, z1 + 1.0)   # retract bar lane (through the roof; 0.1 mm each side)
     return hb
+
+
+def back_stop_mesh(sx):
+    """rev. 0.16f: the back stop of the rods on side sx, under the roof (screwed up into it); with it in the head the
+    feelers would be captive between their slots and it (the yokes are wider than the slots)."""
+    z0, zr = HEAD_Z[0], HEAD_Z[1] + 1.4 - 1.6
+    lo, hi = sorted((sx * (SPR_X - 1.2), sx * YOKE_X))
+    m = box(lo, hi, STOP_Y - 2.5, STOP_Y, z0, zr)
+    for ch in CH:
+        zc = Z_READ + P.READ_DZ[ch]
+        m = m - cyl((sx * SPR_X, STOP_Y - 3.0, zc), (sx * SPR_X, STOP_Y + 0.5, zc), SPR_RODS_R - 0.02, 12)
+    return m
+
+
+def spring_rod(ch, sx):
+    zc = Z_READ + P.READ_DZ[ch]
+    return cyl((sx * SPR_X, back_stop_y() - 2.5, zc), (sx * SPR_X, front_hanger_y() + 1.0, zc), SPR_RODS_R, 12)
 
 
 def retract_bar_mesh(t):
     """The bar that pulls all three feelers back by their tail lugs. At home it holds the lugs; while the feelers read,
     the cam lets it go out by the full stroke, so no feeler is held by it (t = bar travel)."""
     yl = P.AXIS_Y + P.READ_R0 - FEELER_L + 2.0          # front face of the lugs at rest
-    return box(-HEAD_X + 1.2, -1.2, yl, yl + 1.5, HEAD_Z[0] + 1.3, HEAD_Z[1] - 1.3).translate((0, t, 0))
+    # rev. 0.16f: its top rides in the slot through the head's roof (the head's middle is open now: the yokes run there)
+    return box(-HEAD_X + 1.2, -1.2, yl, yl + 1.5, HEAD_Z[0] + 1.3, HEAD_Z[1] + 1.4 + 0.5).translate((0, t, 0))
 
 
 # rev. 0.16: the arm sits on the post's cap on a pin (along Z, at the post's axis) and a dowel, and a knurled nut holds
@@ -211,10 +270,29 @@ def reader_parts(st, Part, COL):
                               'pin2x5', 'сталь', 'штифт 2×5 мм (гребёнка на кольце)', mov='shuttle'))
     parts.append(Part('reading head', 'reader', 'print', TH(_cached('head', head_mesh)), (120, 140, 190), 'read_head', 'PETG',
                       note='головка чтения: четыре паза щупов, пружины, тяга отвода', mov='uframe'))
+    for sx in (-1, 1):       # rev. 0.16f
+        parts.append(Part(f'reading head back stop {sx:+d}', 'reader', 'print', TH(_cached(f'bstop{sx}', lambda sx=sx: back_stop_mesh(sx))),
+                          (120, 140, 190), 'read_head_stop', 'PETG',
+                          note='задний упор прутков пружин щупов под крышей головки; ставится после щупов (ред. 0.16f)', mov='uframe'))
     t = travels(st)
     for ch in CH:
         parts.append(Part(f'feeler {ch}', 'reader', 'buy', TH(feeler_mesh(ch, t[ch])), COL['steel'], 'feeler_strip', 'сталь',
-                          'щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)', mov=f'feel{ch}'))
+                          'щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); '
+                          'на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)', mov=f'feel{ch}'))
+    import parts as PT                                   # rev. 0.16f: two springs per feeler on their rods
+    for ch in CH:
+        zc = Z_READ + P.READ_DZ[ch]
+        d_, n_ = SPR_SPEC[ch]
+        for sx in (-1, 1):
+            sd = '-1' if sx < 0 else '+1'
+            parts.append(Part(f'feeler guide rod {ch} {sd}', 'reader', 'buy', TH(spring_rod(ch, sx)), COL['steel'], 'rod1x46', 'сталь',
+                              'направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)', mov='uframe'))
+            p0 = PT.T_pt(TH, (sx * SPR_X, back_stop_y() + 0.05, zc))
+            p1 = PT.T_pt(TH, (sx * SPR_X, yoke_y(t[ch]) - 0.05, zc))
+            parts.append(PT.spring(f'feeler spring {ch} {sd}', 'reader', p0, p1, 0.95 + d_ / 2, f'spring_c_2_1x{d_:.2f}_{n_}',
+                                   f'пружина сжатия Ø{1.9 + d_:.1f}×{d_:.2f} мм, {n_} витков, на прутке сбоку щупа {ch}: от задней упорки на поперечину щупа; '
+                                   f'вдвоём {P.read_f(ch, 0.0):.2f} Н в покое, {P.read_f(ch, P.READ_TRAVEL):.2f} Н в конце хода (ред. 0.16f)',
+                                   f'feel{ch}', a='reading head', b=f'feeler {ch}', st=st, wire=d_))
     parts.append(Part('reading retract bar', 'reader', 'buy', TH(retract_bar_mesh(P.READ_TRAVEL if max(t.values()) > 0 else 0.0)), COL['steel'], 'strip_retract', 'сталь',
                       'тяга отвода щупов (полоса 1,5 мм)', mov='feelbar'))
     parts.append(Part('reading stem and arm', 'reader', 'print', TH(_cached('stem', stem_mesh)), (120, 140, 190), 'read_stem', 'PETG',

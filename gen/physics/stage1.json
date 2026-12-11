@@ -15,11 +15,11 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 1933
+  "parts": 1971
  },
  "readings": {
   "design": {
-   "nbodies": 336,
+   "nbodies": 340,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -46,6 +46,14 @@
     "lift slider return spring l1",
     "lift slider return spring l2",
     "lift slider return spring l4",
+    "feeler spring W -1",
+    "feeler spring W +1",
+    "feeler spring B -1",
+    "feeler spring B +1",
+    "feeler spring C -1",
+    "feeler spring C +1",
+    "feeler spring H -1",
+    "feeler spring H +1",
     "H carrier spring",
     "shift rocker spring",
     "stop carrier spring",
@@ -115,6 +123,7 @@
     "latch pin spring l1",
     "latch pin spring l2",
     "latch pin spring l4",
+    "escapement stop return spring",
     "memory pawl spring B",
     "sector return spring B",
     "memory pawl spring C",
@@ -131,6 +140,7 @@
     "back link spring",
     "memory lever M return spring",
     "memory holding pawl spring",
+    "carriage drive spring",
     "W latch pawl",
     "pm-u eccentric",
     "carriage release key spring",
@@ -1388,34 +1398,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 272,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -2090,7 +2072,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 277,
@@ -4326,34 +4308,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 272,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -5058,7 +5012,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 277,
@@ -6487,13 +6441,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -7346,34 +7293,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 272,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -8071,7 +7990,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 277,
@@ -9593,13 +9512,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -10331,13 +10243,6 @@
         "hammer"
        ],
        "mass_g": 4.55
-      },
-      {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
       },
       {
        "body": 286,
@@ -11082,34 +10987,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 272,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 273,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 293,
        "parts": [
         "escapement dog",
@@ -11609,7 +11486,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 293,
@@ -12336,13 +12213,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 276,
-       "parts": [
-        "reading retract bar"
-       ],
-       "mass_g": 0.12
-      },
-      {
        "body": 283,
        "parts": [
         "read lock axle",
@@ -12431,13 +12301,22 @@
         "ribbon vibrator"
        ],
        "mass_g": 5.16
+      },
+      {
+       "body": 336,
+       "parts": [
+        "carriage motor arbor",
+        "carriage motor arbor clip",
+        "carriage motor ratchet"
+       ],
+       "mass_g": 8.34
       }
      ]
     }
    }
   },
   "declared": {
-   "nbodies": 337,
+   "nbodies": 341,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -12464,6 +12343,14 @@
     "lift slider return spring l1",
     "lift slider return spring l2",
     "lift slider return spring l4",
+    "feeler spring W -1",
+    "feeler spring W +1",
+    "feeler spring B -1",
+    "feeler spring B +1",
+    "feeler spring C -1",
+    "feeler spring C +1",
+    "feeler spring H -1",
+    "feeler spring H +1",
     "H carrier spring",
     "shift rocker spring",
     "stop carrier spring",
@@ -12533,6 +12420,7 @@
     "latch pin spring l1",
     "latch pin spring l2",
     "latch pin spring l4",
+    "escapement stop return spring",
     "memory pawl spring B",
     "sector return spring B",
     "memory pawl spring C",
@@ -12549,6 +12437,7 @@
     "back link spring",
     "memory lever M return spring",
     "memory holding pawl spring",
+    "carriage drive spring",
     "W latch pawl",
     "pm-u eccentric",
     "carriage release key spring",
@@ -13813,34 +13702,6 @@
        "mass_g": 0.21
       },
       {
-       "body": 273,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 276,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -14522,7 +14383,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 278,
@@ -16765,34 +16626,6 @@
        "mass_g": 0.21
       },
       {
-       "body": 273,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 276,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -17474,7 +17307,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 278,
@@ -18858,13 +18691,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -19724,34 +19550,6 @@
        "mass_g": 0.21
       },
       {
-       "body": 273,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 276,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -20426,7 +20224,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 278,
@@ -21848,13 +21646,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -22586,13 +22377,6 @@
         "hammer"
        ],
        "mass_g": 4.55
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
       },
       {
        "body": 287,
@@ -23344,34 +23128,6 @@
        "mass_g": 0.21
       },
       {
-       "body": 273,
-       "parts": [
-        "feeler W"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 274,
-       "parts": [
-        "feeler B"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 275,
-       "parts": [
-        "feeler C"
-       ],
-       "mass_g": 0.51
-      },
-      {
-       "body": 276,
-       "parts": [
-        "feeler H"
-       ],
-       "mass_g": 0.51
-      },
-      {
        "body": 294,
        "parts": [
         "escapement dog",
@@ -23878,7 +23634,7 @@
        "parts": [
         "reading retract bar"
        ],
-       "mass_g": 0.12
+       "mass_g": 0.15
       },
       {
        "body": 294,
@@ -24445,13 +24201,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 277,
-       "parts": [
-        "reading retract bar"
-       ],
-       "mass_g": 0.12
-      },
-      {
        "body": 284,
        "parts": [
         "read lock axle",
@@ -24540,13 +24289,22 @@
         "ribbon vibrator"
        ],
        "mass_g": 5.16
+      },
+      {
+       "body": 337,
+       "parts": [
+        "carriage motor arbor",
+        "carriage motor arbor clip",
+        "carriage motor ratchet"
+       ],
+       "mass_g": 8.34
       }
      ]
     }
    }
   },
   "model": {
-   "nbodies": 432,
+   "nbodies": 438,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -24573,6 +24331,14 @@
     "lift slider return spring l1",
     "lift slider return spring l2",
     "lift slider return spring l4",
+    "feeler spring W -1",
+    "feeler spring W +1",
+    "feeler spring B -1",
+    "feeler spring B +1",
+    "feeler spring C -1",
+    "feeler spring C +1",
+    "feeler spring H -1",
+    "feeler spring H +1",
     "H carrier spring",
     "shift rocker spring",
     "stop carrier spring",
@@ -24642,6 +24408,7 @@
     "latch pin spring l1",
     "latch pin spring l2",
     "latch pin spring l4",
+    "escapement stop return spring",
     "memory pawl spring B",
     "sector return spring B",
     "memory pawl spring C",
@@ -24658,6 +24425,7 @@
     "back link spring",
     "memory lever M return spring",
     "memory holding pawl spring",
+    "carriage drive spring",
     "W latch pawl",
     "pm-u eccentric",
     "carriage release key spring",
@@ -30373,6 +30141,65 @@
    "twists": [],
    "fixed": false,
    "extra": 0
+  },
+  {
+   "body": 336,
+   "parts": [
+    "carriage motor arbor",
+    "carriage motor arbor clip",
+    "carriage motor ratchet"
+   ],
+   "nparts": 3,
+   "mov": [
+    "fixed"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": true,
+   "extra": 0
+  },
+  {
+   "body": 337,
+   "parts": [
+    "carriage motor barrel",
+    "carriage motor snail"
+   ],
+   "nparts": 2,
+   "mov": [
+    "fixed"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": true,
+   "extra": 0
+  },
+  {
+   "body": 338,
+   "parts": [
+    "carriage motor pulley spacer"
+   ],
+   "nparts": 1,
+   "mov": [
+    "fixed"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": true,
+   "extra": 0
+  },
+  {
+   "body": 339,
+   "parts": [
+    "carriage motor pulley"
+   ],
+   "nparts": 1,
+   "mov": [
+    "fixed"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": true,
+   "extra": 0
   }
  ],
  "fastener_loads": [
@@ -32204,6 +32031,17 @@
   },
   {
    "part": "frame back",
+   "to": "escapement stop return post",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "mass_g": 250.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 500.0,
+   "margin": null
+  },
+  {
+   "part": "frame back",
    "to": "case standoff back -200",
    "fastener": "screw M5 + T-nut",
    "status": "modeled",
@@ -32401,6 +32239,17 @@
    "margin": null
   },
   {
+   "part": "frame back",
+   "to": "T-nut M5 0414",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 250.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
    "part": "escapement bracket",
    "to": "margin abutment",
    "fastener": "press",
@@ -32523,7 +32372,7 @@
   },
   {
    "part": "escapement bracket",
-   "to": "screw M3 0419",
+   "to": "screw M3 0413",
    "fastener": "screwM3x8",
    "status": "modeled",
    "mass_g": 24.8,
@@ -32534,7 +32383,7 @@
   },
   {
    "part": "escapement bracket",
-   "to": "insert M3 0419",
+   "to": "insert M3 0413",
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 24.8,
@@ -32985,6 +32834,17 @@
   },
   {
    "part": "carriage post lo -1",
+   "to": "carriage motor bracket",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "mass_g": 41.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 500.0,
+   "margin": null
+  },
+  {
+   "part": "carriage post lo -1",
    "to": "bracket M5 0006",
    "fastener": "corner2020",
    "status": "modeled",
@@ -32997,6 +32857,17 @@
   {
    "part": "carriage post lo -1",
    "to": "T-nut M5 0006/1",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 41.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "carriage post lo -1",
+   "to": "T-nut M5 0415",
    "fastener": "tnutM5_2020",
    "status": "modeled",
    "mass_g": 41.0,
@@ -35438,7 +35309,7 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M2 0414",
+   "to": "screw M2 0417",
    "fastener": "screwM2x8",
    "status": "modeled",
    "mass_g": 798.7,
@@ -35449,7 +35320,7 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M2 0415",
+   "to": "screw M2 0418",
    "fastener": "screwM2x8",
    "status": "modeled",
    "mass_g": 798.7,
@@ -35460,7 +35331,7 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M2 0416",
+   "to": "screw M2 0419",
    "fastener": "screwM2x8",
    "status": "modeled",
    "mass_g": 798.7,
@@ -35515,7 +35386,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "screw M2 0413",
+   "to": "screw M2 0416",
    "fastener": "screwM2x25",
    "status": "modeled",
    "mass_g": 22.0,
@@ -35526,7 +35397,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "nut M2 0413",
+   "to": "nut M2 0416",
    "fastener": "nutM2",
    "status": "modeled",
    "mass_g": 22.0,
@@ -36552,7 +36423,7 @@
    "to": "carriage bushing -1 92",
    "fastener": "press",
    "status": "described",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -36563,7 +36434,7 @@
    "to": "carriage bushing -1 262",
    "fastener": "press",
    "status": "described",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -36574,7 +36445,7 @@
    "to": "paper tube",
    "fastener": "seat",
    "status": "described",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36585,7 +36456,7 @@
    "to": "carriage rack",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -36596,7 +36467,7 @@
    "to": "line space guide",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36607,7 +36478,7 @@
    "to": "paper deflector",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -36618,7 +36489,7 @@
    "to": "paper rest arm -1",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -36629,7 +36500,7 @@
    "to": "shift cable bracket",
    "fastener": "screw M3 + nut",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36640,7 +36511,7 @@
    "to": "screw M3 0178",
    "fastener": "screwM3x14",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36651,7 +36522,7 @@
    "to": "screw M3 0179",
    "fastener": "screwPTM3x10",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36662,7 +36533,7 @@
    "to": "screw M3 0184",
    "fastener": "screwM3x12",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36673,7 +36544,7 @@
    "to": "screw M3 0208",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36684,7 +36555,7 @@
    "to": "insert M3 0208",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 90.0,
+   "mass_g": 90.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44428,6 +44299,6 @@
    "shaft"
   ]
  },
- "n_missing": 259,
- "time_s": 283.5
+ "n_missing": 261,
+ "time_s": 443.0
 }

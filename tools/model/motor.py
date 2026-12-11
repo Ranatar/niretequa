@@ -100,8 +100,10 @@ def read_work(item):
     back = take = 0.0
     for ch, vv in zip(P.READ_CH, v):
         t = (P.READ_C0 + P.READ_K * vv) * 1e-3
-        back += (P.READ_F_SPRING[ch] - P.READ_F_LOAD[ch]) * t * ETA
-        take += P.READ_F_SPRING[ch] * t / ETA
+        tm = t * 1e3                                 # rev. 0.16f: the springs' force falls along the stroke (P.read_f)
+        f_mean = (P.read_f(ch, 0.0) + P.read_f(ch, tm)) / 2
+        back += (f_mean - P.READ_F_LOAD[ch]) * t * ETA
+        take += f_mean * t / ETA
     return back, take
 
 

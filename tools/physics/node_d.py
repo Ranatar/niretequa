@@ -33,6 +33,21 @@ DOG_M = MASS['escapement dog']['m']; DOG_F = 0.3; DOG_TRAVEL = 2.5e-3      # tee
 TOOTH_W = 5e-3                         # finger in one tier of the wheel (5 mm)
 
 
+CM_R_MIN = 5.0e-3                      # rev. 0.16f: the snail's smallest radius (parts.CM_R): the end of a line
+
+
+def motor_reflected():
+    """rev. 0.16f: the carriage motor's barrel and snail turn with the carriage (the cord on the snail): their moment of
+    inertia about the arbor, and a third of the spring's (its turns go from still at the arbor to the barrel's speed at
+    the wall, about in proportion to their place along the strip), seen at the cord -- at the snail's
+    smallest radius, where it is largest (the end of a line), kg"""
+    J = 0.0
+    for n, f in (('carriage motor barrel', 1.0), ('carriage motor snail', 1.0), ('carriage drive spring', 1.0 / 3.0)):
+        if n in MASS:
+            J += f * np.array(MASS[n]['I'])[2, 2]
+    return J / CM_R_MIN ** 2
+
+
 def masses(f_print=None, roller='solid'):
     """Carriage mass (kg) by its parts; f_print rescales printed parts; roller 'solid' (model) or 'tube' (hollow steel
     tube 14 x 1 with a 2 mm rubber skin)."""
@@ -47,6 +62,7 @@ def masses(f_print=None, roller='solid'):
             L = 0.23; mi = 7850 * math.pi * (0.005 ** 2 - 0.004 ** 2) * L + 1200 * math.pi * (0.007 ** 2 - 0.005 ** 2) * L
         m += mi
     m += MASS['paper']['m']
+    m += motor_reflected()
     Iw = np.array(MASS['escapement wheel and pinion']['I'])[2, 2]
     return m, Iw / R_P ** 2
 

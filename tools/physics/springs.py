@@ -80,11 +80,18 @@ def build():
                           note='возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (сжатия в языке направляющей плиты)' if t == 'rotate' else
                           'возврат ползуна разряда; жёсткость не задана; ред. 0.16e: деталь в модели (растяжения к стойке на полосе плиты)'))
     for ch in P.READ_CH:
-        out.append(sp(f'feeler spring {ch}', f'feeler {ch}', 'reading head', 'compression (long)', k=0.0, preload=P.READ_F_SPRING[ch],
-                      source='params.READ_F_SPRING («long, nearly constant over the stroke»)', status='described',
-                      note=f'нагрузка щупа {P.READ_F_LOAD[ch]} Н (params.READ_F_LOAD)'))
-    out.append(sp('escapement stop return spring', 'escapement stop', 'escapement bracket', 'extension', preload=LJ['escape']['spring_N'],
-                  source='links.json escape.spring_N (0,2 Н с ред. 0.10)', status='described', note='возврат упора U в ноль'))
+        # rev. 0.16f: two compression springs per feeler (reader.py), on rods either side of it, on its yoke
+        for sd in ('-1', '+1'):
+            out.append(sp(f'feeler spring {ch} {sd}', f'feeler {ch}', 'reading head', 'compression',
+                          k=round((P.read_f(ch, 0.0) - P.read_f(ch, P.READ_TRAVEL)) / 2 / P.READ_TRAVEL, 4), preload=round(P.read_f(ch, 0.0) / 2, 3),
+                          travel=P.READ_TRAVEL, source='params.READ_F_SPRING (в конце хода), READ_F_RATIO (в покое), ред. 0.16f', status='described',
+                          part=f'feeler spring {ch} {sd}',
+                          note=f'одна из двух пружин щупа {ch} (сбоку от него, на прутке, на поперечину хвоста); вдвоём {P.read_f(ch, 0.0):.2f} Н в покое, {P.read_f(ch, P.READ_TRAVEL):.2f} Н в конце хода; '
+                               f'нагрузка щупа {P.READ_F_LOAD[ch]} Н (params.READ_F_LOAD); ред. 0.16f: деталь в модели (была «длинная, почти постоянная» без места)'))
+    out.append(sp('escapement stop return spring', 'escapement stop return tape', 'escapement stop return post', 'extension', k=0.004, preload=0.17,
+                  travel=16.0, source='links.json escape.spring_N (0,2 Н с ред. 0.10); ред. 0.16f: 0,17 Н + 0,004 Н/мм (в среднем 0,2)', status='described',
+                  part='escapement stop return spring',
+                  note='возврат упора U в ноль; ред. 0.16f: деталь в модели — вторая лента с верха барабана U к длинной пружине на стойке на заднем профиле'))
     for m in ('B', 'C'):
         out.append(sp(f'memory pawl spring {m}', f'memory pawl {m}', 'sector bracket', 'torsion', preload=LJ['sectors']['ratchet']['pawl_spring_N'],
                       source='links.json sectors.ratchet.pawl_spring_N; note детали', status='described', part=f'memory pawl spring {m}',
@@ -128,9 +135,11 @@ def build():
                   part='memory holding pawl spring', note='ред. 0.16e: деталь в модели: проволочная ножка на рычаге M'))
     out.append(sp('stop carrier spring', 'stop carrier', 'stop carrier rod clip 0', 'compression', source='note stop carrier: «пружина к ролику»', status='missing',
                   part='stop carrier spring', note='ред. 0.16e: деталь в модели: сжатия на направляющей от шплинта к бобышке каретки (была растяжения)'))
-    out.append(sp('carriage drive spring', 'carriage rack', 'frame back', 'спиральная (двигатель каретки)', preload=P.CAR_SPRING_N,
+    out.append(sp('carriage drive spring', 'carriage motor barrel', 'carriage motor arbor', 'спиральная в барабане, с улиткой (двигатель каретки)', preload=P.CAR_SPRING_N,
                   source='ред. 0.14: params.CAR_SPRING_N (узел D: подача с 200°; ступень 2б: 7 Н — успокоение на пальце U до собачки Д на настоящем законе вала)', status='decided',
-                  note='постоянная сила (ленточная пружина), 4 Н по всей строке'))
+                  part='carriage drive spring',
+                  note='ред. 0.16f: деталь в модели — лента 13×0,2×1470 мм в барабане Ø31 на левой стойке каретки; улитка R 9,5→5 мм выравнивает тягу шнура до 7 Н по всей строке '
+                       '(момент пружины 66,5→35 Н·мм); натяг — храповиком на оси; инерция барабана в узле D (на радиусе 5 мм)'))
     # rev. 0.16e: these two are not separate springs: the pawl and the lever are printed flexures
     out.append(sp('W latch pawl spring', 'W latch pawl', 'W wire bracket', 'flat (гибкая собачка)', source='contacts: собачка на храповой планке W', status='missing',
                   part='W latch pawl', note='ред. 0.16e: отдельной пружины нет — собачка гибкая: её верхнее плечо 3×2 мм PETG прижато к храповой планке'))

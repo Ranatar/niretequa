@@ -18,7 +18,8 @@ from scipy.optimize import linprog
 import meshes as MS
 import contactgeo as CG
 
-FLEX_NAMES = {'rotate tape', 'escapement tape', 'ribbon', 'paper', 'bksp link', 'back link', 'mainspring'}
+FLEX_NAMES = {'rotate tape', 'escapement tape', 'ribbon', 'paper', 'bksp link', 'back link', 'mainspring',
+              'escapement stop return tape', 'carriage motor cord', 'carriage motor cord A'}     # rev. 0.16f: a tape and the cord
 LINEAR = ('MGN12H', 'MGN7C', 'LM8UU')
 
 

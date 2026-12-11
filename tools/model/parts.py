@@ -2304,6 +2304,74 @@ PINCH_POST_Y = 12.0                   # the spring's boss on the end plate's out
 PINCH_POST_DZ = 8.5                   # rev. 0.16: the boss under the roller's axis: the spring passes under its shaft (rev. 0.16e: 8.5, was 8 -- the line space pawl's spring passes over it)
 
 
+# rev. 0.16f: the carriage motor. A spiral spring in a barrel turns a snail (a drum whose groove runs from R 9.5 down to
+# R 5): the cord comes off it round a pulley and along X to the lug under the left end plate. The spring is weakest
+# at the end of a line, where the cord is on the small radius: the pull is the same 7 N (params.CAR_SPRING_N) along
+# the whole line (the snail's groove is cut to the spring's own curve on the bench). The spring: strip 13 x 0.2 mm,
+# 1.47 m, 4.7 turns of preload at the end of a line, 4.2 turns more at its start; 770 MPa at most -- a long life.
+# The preload is set by turning the arbor (a ratchet and a click under the bracket). Under the carriage's path at its
+# left end, the carriage passes over it (the snail's top 4 mm under the end plate at the end of a line).
+CM_C = (-211.0, 46.0)            # the barrel's axis
+CM_R = (5.0, 9.5)                # the snail's radii (end of line, start of line)
+CM_CORD_Y, CM_CORD_Z = 72.95, 76.5     # the cord off the pulley's top (5 + 0.4 + 0.05 from its axis)
+CM_PULLEY = (-219.5, 67.5, 5.0)  # x, y, radius (the cord leaves its top along X)
+CM_Z = dict(bracket=(53.0, 57.0), barrel=(57.5, 73.0), snail=(73.2, 80.0), ratchet=(49.0, 52.8))
+
+
+def carriage_motor(st):
+    parts = []
+    cx, cy = CM_C
+    z0, z1 = CM_Z['bracket']
+    px, py, pr = CM_PULLEY
+    br = box(-229.9, -194.0, 28.0, 75.0, z0, z1) + box(-229.9, -227.0, 48.0, 68.0, 30.0, z0)     # plate and the web on the post
+    br = br + zcyl(cx, cy, z1, z1 + 0.4, 6.0, 32)                                                  # the barrel's seat
+    br = br - zcyl(cx, cy, z0 - 1, z1 + 1, 3.05, 24) - zcyl(px, py, z0 - 1, z1 + 1, 1.45, 16)
+    # the click: a springy tongue of the bracket hanging down beside the ratchet, its tip on a tooth (printed with it)
+    br = br + box(cx + 8.05, cx + 9.25, cy - 14.0, cy + 1.0, CM_Z['ratchet'][0], z0)
+    parts.append(Part('carriage motor bracket', 'frame', 'print', br, (110, 112, 120), 'car_motor_bracket', 'PETG',
+                      'кронштейн двигателя каретки на левой нижней стойке каретки: ось барабана, ось ролика; гибкий язычок — собачка храповика натяга (ред. 0.16f)'))
+    parts.append(Part('carriage motor arbor', 'frame', 'buy', zcyl(cx, cy, CM_Z['ratchet'][0] - 1.0, CM_Z['snail'][1] + 1.2, 3.0, 24),
+                      COL['steel'], 'rod6x33', 'сталь', 'ось барабана двигателя каретки; на ней внутренний конец пружины (ред. 0.16f)'))
+    # axially: the ratchet under the bracket stops it going up, an E-clip on the snail's top going down (barrel and snail
+    # sit on the bracket's seat)
+    s1_ = CM_Z['snail'][1]
+    parts.append(Part('carriage motor arbor clip', 'frame', 'buy', zcyl(cx, cy, s1_ + 0.05, s1_ + 0.75, 5.5, 32) - zcyl(cx, cy, s1_, s1_ + 1, 2.5, 24),
+                      COL['steel'], 'eclip5', 'сталь', 'стопорное кольцо DIN 6799 на оси барабана над улиткой (ред. 0.16f)'))
+    rt = geo.ratchet_profile(24, 6.5, 8.0, cx, cy).extrude(CM_Z['ratchet'][1] - CM_Z['ratchet'][0]).translate((0, 0, CM_Z['ratchet'][0]))
+    parts.append(Part('carriage motor ratchet', 'frame', 'print', rt - zcyl(cx, cy, 40, 60, 3.0, 24), (110, 112, 120), 'car_motor_ratchet', 'PETG',
+                      'храповик натяга на оси под кронштейном (на шлице оси), 24 зуба (ред. 0.16f)'))
+    b0, b1 = CM_Z['barrel']
+    bar_ = geo.tube(cx, cy, b0, b1, 15.5, 14.0, 64) + (zcyl(cx, cy, b0, b0 + 1.2, 15.5, 64) - zcyl(cx, cy, b0 - 1, b0 + 2, 3.2, 24))
+    parts.append(Part('carriage motor barrel', 'frame', 'print', bar_, (110, 112, 120), 'car_motor_barrel', 'PETG',
+                      'барабан пружины двигателя каретки Ø31, вращается на оси (ред. 0.16f)'))
+    # the spring drawn as the strip's own volume (13 x 0.2 x 1470 mm) wound on the arbor: 30 g, as the masses take it
+    parts.append(Part('carriage drive spring', 'frame', 'buy', geo.tube(cx, cy, b0 + 1.6, b1 - 0.4, 10.0, 3.2, 64), COL['steel'], 'flat_spring_13x0_2x1470',
+                      'сталь', 'спиральная пружина двигателя каретки: лента 13×0,2 мм, 1,47 м, в барабане; внутренний конец на оси, наружный на стенке барабана (ред. 0.16f)'))
+    s0, s1 = CM_Z['snail']
+    sn = geo.Manifold.cylinder(s1 - s0 - 1.2, CM_R[1], CM_R[0], 48).translate((cx, cy, s0 + 0.6))
+    sn = sn + zcyl(cx, cy, s0, s0 + 0.6, 15.5, 64) + zcyl(cx, cy, s1 - 0.6, s1, CM_R[1] + 1.0, 48) + zcyl(cx, cy, s0, s1, CM_R[0], 32)
+    sn = sn - zcyl(cx, cy, s0 - 1, s1 + 1, 3.1, 24)
+    parts.append(Part('carriage motor snail', 'frame', 'print', sn, (110, 112, 120), 'car_motor_snail', 'PETG',
+                      'улитка: крышка барабана с конусом R 9,5→5 мм и винтовой канавкой под шнур (4,2 оборота) (ред. 0.16f)'))
+    parts.append(Part('carriage motor pulley pin', 'frame', 'buy', zcyl(px, py, z0, CM_CORD_Z + 3.0, 1.5, 16), COL['steel'], 'pin3x26', 'сталь',
+                      'ось ролика шнура (ред. 0.16f)'))
+    # the pulley between a spacer on the bracket and an E-clip on the pin's top
+    parts.append(Part('carriage motor pulley spacer', 'frame', 'buy', zcyl(px, py, z1, CM_CORD_Z - 2.05, 3.0, 24) - zcyl(px, py, z0, CM_CORD_Z, 1.55, 16),
+                      COL['steel'], 'tube6x3x17_5', 'сталь', 'дистанционная втулка ролика на кронштейне (ред. 0.16f)'))
+    parts.append(Part('carriage motor pulley clip', 'frame', 'buy', zcyl(px, py, CM_CORD_Z + 2.05, CM_CORD_Z + 2.55, 3.0, 24) - zcyl(px, py, 70, 90, 1.15, 16),
+                      COL['steel'], 'eclip2_3', 'сталь', 'стопорное кольцо DIN 6799 на оси ролика (ред. 0.16f)'))
+    parts.append(Part('carriage motor pulley', 'frame', 'buy', zcyl(px, py, CM_CORD_Z - 2.0, CM_CORD_Z + 2.0, pr, 32) - zcyl(px, py, 60, 90, 1.55, 16),
+                      COL['buy'], 'pulley10x4_bearing', 'сталь', 'ролик шнура Ø10 на подшипнике (ред. 0.16f)'))
+    rm = (CM_R[0] + CM_R[1]) / 2
+    a_ = cyl((cx - rm - 0.55, cy, CM_CORD_Z), (px - pr - 0.5, py - 1.5, CM_CORD_Z), 0.4, 8)    # touching the snail and the pulley
+    parts.append(Part('carriage motor cord A', 'frame', 'buy', a_, (230, 230, 220), 'cord_dyneema_0_8', 'СВМПЭ',
+                      'шнур от улитки к ролику (нарисован на среднем радиусе улитки) (ред. 0.16f)'))
+    xl = st.car - P.CAR_HALF - 3.0                                      # the lug's -X face
+    parts.append(Part('carriage motor cord', 'frame', 'buy', cyl((px, CM_CORD_Y, CM_CORD_Z), (xl - 0.1, CM_CORD_Y, CM_CORD_Z), 0.4, 8),
+                      (230, 230, 220), 'cord_dyneema_0_8', 'СВМПЭ', 'шнур двигателя каретки от ролика к ушку под левой стенкой каретки (ред. 0.16f)', mov='cmcord'))
+    return parts
+
+
 def carriage(st):
     parts = []; xc = st.car
     yl, zl = P.CAR_RAIL_LO; yh, zh = P.CAR_RAIL_HI
@@ -2319,8 +2387,12 @@ def carriage(st):
         xo = x + 3 * sx                                            # outer face
         m = m + cyl((xo - 0.01 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), (xo + 3.5 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), 1.5, 16)
         m = m - cyl((x - 4, ry_, rz_), (x + 4, ry_, rz_), 3.05, 20)     # rev. 0.16: the roller's shaft runs through (knobs outside)
+        if sx < 0:      # rev. 0.16f: the lug of the carriage motor's cord under the left end plate (the cord pulls toward -X)
+            m = m + (box(x - 3, x + 3, CM_CORD_Y - 2.0, CM_CORD_Y + 2.0, CM_CORD_Z - 2.5, 84.5) -
+                     cyl((x - 4, CM_CORD_Y, CM_CORD_Z), (x + 4, CM_CORD_Y, CM_CORD_Z), 0.6, 12))
         parts.append(Part(f'carriage end plate {sx:+d}', 'carriage', 'print', m, COL['carriage'], 'car_end', 'PETG',
-                          mov='carriage', note='торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14)'))
+                          mov='carriage', note='торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14)' +
+                          ('; снизу ушко шнура двигателя каретки (ред. 0.16f)' if sx < 0 else '')))
         for (yy, zz) in ((yl, zl), (yh, zh)):
             bb = cyl((x - 15 * sx - 3 * sx, yy, zz), (x - 3 * sx, yy, zz), 7, 24) - cyl((x - 20 * sx, yy, zz), (x, yy, zz), 4.05, 24)
             parts.append(Part(f'carriage bushing {sx:+d} {zz:.0f}', 'carriage', 'buy', bb, COL['buy'], 'LM8UU', 'сталь',
@@ -3481,7 +3553,7 @@ def copy_part(p):
 def build(st):
     out = []
     for fn in (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle, reading, carriage,
-               escapement, carriage_release, ribbon, drive, height):
+               escapement, carriage_release, ribbon, drive, height, carriage_motor):
         out += _memo_call(fn, st)
     import supports as SUP
     out += SUP.parts(st, Part, COL)                 # rev. 0.14: base plate, comb bridge, E-clips (physics checks)

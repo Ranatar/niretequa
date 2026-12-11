@@ -392,6 +392,23 @@
 },
 {
 "a": "frame back",
+"b": "escapement stop return post",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-132.0,
+130.0,
+20.0
+],
+"pb": [
+-132.0,
+130.0,
+20.0
+]
+},
+{
+"a": "frame back",
 "b": "base plate",
 "gap": 0.0,
 "overlap": 0.0,
@@ -711,6 +728,23 @@
 215.0,
 123.1,
 1.9
+]
+},
+{
+"a": "frame back",
+"b": "T-nut M5 0414",
+"gap": 0.11,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-132.174,
+116.9,
+18.21
+],
+"pb": [
+-132.174,
+116.9,
+18.1
 ]
 },
 {
@@ -3316,6 +3350,23 @@
 },
 {
 "a": "carriage post lo -1",
+"b": "carriage motor bracket",
+"gap": 0.1,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-230.0,
+48.0,
+53.0
+],
+"pb": [
+-229.9,
+48.0,
+53.0
+]
+},
+{
+"a": "carriage post lo -1",
 "b": "bracket M5 0006",
 "gap": 0.0,
 "overlap": 0.0,
@@ -3346,6 +3397,23 @@
 -243.1,
 66.1,
 26.812
+]
+},
+{
+"a": "carriage post lo -1",
+"b": "T-nut M5 0415",
+"gap": 0.11,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-231.79,
+54.479,
+38.191
+],
+"pb": [
+-231.9,
+54.479,
+38.191
 ]
 },
 {
@@ -20146,7 +20214,7 @@
 },
 {
 "a": "pusher guide",
-"b": "screw M2 0413",
+"b": "screw M2 0416",
 "gap": 0.0,
 "overlap": 45.922,
 "allow": false,
@@ -20163,7 +20231,7 @@
 },
 {
 "a": "pusher guide",
-"b": "nut M2 0413",
+"b": "nut M2 0416",
 "gap": 0.0,
 "overlap": 0.0,
 "allow": false,
@@ -22594,7 +22662,7 @@
 },
 {
 "a": "U-frame base",
-"b": "screw M2 0414",
+"b": "screw M2 0417",
 "gap": 0.0,
 "overlap": 15.307,
 "allow": false,
@@ -22611,7 +22679,7 @@
 },
 {
 "a": "U-frame base",
-"b": "screw M2 0415",
+"b": "screw M2 0418",
 "gap": 0.0,
 "overlap": 15.307,
 "allow": false,
@@ -22628,7 +22696,7 @@
 },
 {
 "a": "U-frame base",
-"b": "screw M2 0416",
+"b": "screw M2 0419",
 "gap": 0.0,
 "overlap": 15.307,
 "allow": false,
@@ -23274,7 +23342,7 @@
 },
 {
 "a": "tape slider MGN7C",
-"b": "screw M2 0417",
+"b": "screw M2 0420",
 "gap": 0.0,
 "overlap": 6.123,
 "allow": false,
@@ -23291,7 +23359,7 @@
 },
 {
 "a": "tape slider MGN7C",
-"b": "screw M2 0418",
+"b": "screw M2 0421",
 "gap": 0.0,
 "overlap": 6.123,
 "allow": false,
@@ -23359,7 +23427,7 @@
 },
 {
 "a": "tape clamp",
-"b": "screw M2 0417",
+"b": "screw M2 0420",
 "gap": 0.0,
 "overlap": 8.687,
 "allow": false,
@@ -23376,7 +23444,7 @@
 },
 {
 "a": "tape clamp",
-"b": "screw M2 0418",
+"b": "screw M2 0421",
 "gap": 0.0,
 "overlap": 8.687,
 "allow": false,
@@ -24379,7 +24447,7 @@
 },
 {
 "a": "rotate drive bellcrank post",
-"b": "screw M2 0414",
+"b": "screw M2 0417",
 "gap": 0.0,
 "overlap": 9.184,
 "allow": false,
@@ -24396,7 +24464,7 @@
 },
 {
 "a": "rotate drive bellcrank post",
-"b": "screw M2 0415",
+"b": "screw M2 0418",
 "gap": 0.0,
 "overlap": 9.184,
 "allow": false,
@@ -25365,7 +25433,7 @@
 },
 {
 "a": "lift bellcrank bracket",
-"b": "screw M2 0416",
+"b": "screw M2 0419",
 "gap": 0.0,
 "overlap": 9.184,
 "allow": false,
@@ -28034,18 +28102,52 @@
 },
 {
 "a": "reading head",
+"b": "reading head back stop -1",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-16.7,
+-74.6,
+240.258
+],
+"pb": [
+-16.7,
+-74.6,
+240.258
+]
+},
+{
+"a": "reading head",
+"b": "reading head back stop +1",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+16.7,
+-77.1,
+240.258
+],
+"pb": [
+16.7,
+-77.1,
+240.258
+]
+},
+{
+"a": "reading head",
 "b": "feeler W",
 "gap": 0.1,
 "overlap": 0.0,
 "allow": true,
 "pa": [
-0.8,
--31.1,
+-0.329,
+-31.3,
 236.958
 ],
 "pb": [
-0.8,
--31.1,
+-0.329,
+-31.3,
 237.058
 ]
 },
@@ -28056,13 +28158,13 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
-0.9,
--47.1,
+-0.9,
+-26.1,
 234.458
 ],
 "pb": [
-0.8,
--47.1,
+-0.8,
+-26.1,
 234.458
 ]
 },
@@ -28074,12 +28176,12 @@
 "allow": true,
 "pa": [
 -0.8,
--31.1,
+-26.389,
 233.558
 ],
 "pb": [
 -0.8,
--31.1,
+-26.389,
 233.458
 ]
 },
@@ -28090,47 +28192,183 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--0.8,
--45.1,
+-0.329,
+-31.3,
 229.158
 ],
 "pb": [
--0.8,
--45.1,
+-0.329,
+-31.3,
 229.258
 ]
 },
 {
 "a": "reading head",
+"b": "feeler guide rod W -1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+-15.5,
+-31.3,
+237.358
+],
+"pb": [
+-15.5,
+-31.3,
+237.358
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod W +1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+15.5,
+-31.3,
+237.358
+],
+"pb": [
+15.5,
+-31.3,
+237.358
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod B -1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+-16.003,
+-31.3,
+235.02
+],
+"pb": [
+-15.934,
+-31.3,
+235.013
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod B +1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+15.702,
+-30.3,
+234.703
+],
+"pb": [
+15.5,
+-30.3,
+234.758
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod C -1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+-15.5,
+-31.3,
+232.158
+],
+"pb": [
+-15.5,
+-31.3,
+232.158
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod C +1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+15.5,
+-31.3,
+232.158
+],
+"pb": [
+15.5,
+-31.3,
+232.158
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod H -1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+-15.5,
+-30.3,
+227.958
+],
+"pb": [
+-15.5,
+-30.3,
+229.558
+]
+},
+{
+"a": "reading head",
+"b": "feeler guide rod H +1",
+"gap": 0.0,
+"overlap": 0.059,
+"allow": true,
+"pa": [
+15.5,
+-30.3,
+227.958
+],
+"pb": [
+15.5,
+-30.3,
+229.558
+]
+},
+{
+"a": "reading head",
 "b": "reading retract bar",
-"gap": 0.2,
+"gap": 0.1,
 "overlap": 0.0,
 "allow": true,
 "pa": [
--2.4,
+-2.3,
 -43.6,
-229.258
+240.258
 ],
 "pb": [
 -2.2,
 -43.6,
-229.258
+240.258
 ]
 },
 {
 "a": "reading head",
 "b": "reading stem and arm",
 "gap": 0.0,
-"overlap": 34.168,
+"overlap": 18.223,
 "allow": true,
 "pa": [
-3.4,
--41.6,
-237.458
+20.964,
+-37.539,
+241.858
 ],
 "pb": [
-10.661,
--41.834,
+23.165,
+-39.85,
 237.458
 ]
 },
@@ -28138,17 +28376,357 @@
 "a": "reading head",
 "b": "print point indicator",
 "gap": 0.0,
-"overlap": 0.22,
+"overlap": 0.892,
 "allow": true,
 "pa": [
 0.0,
 -26.1,
-240.458
+241.858
 ],
 "pb": [
 0.0,
 -27.1,
 240.0
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler guide rod W -1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+-15.084,
+-77.1,
+237.591
+],
+"pb": [
+-15.084,
+-77.1,
+237.591
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler spring W -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-16.465,
+-74.6,
+237.782
+],
+"pb": [
+-16.465,
+-74.55,
+237.782
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler guide rod B -1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+-15.979,
+-77.075,
+235.255
+],
+"pb": [
+-15.933,
+-77.1,
+235.008
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler spring B -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-15.065,
+-74.6,
+234.327
+],
+"pb": [
+-15.065,
+-74.55,
+234.327
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler guide rod C -1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+-15.256,
+-77.1,
+232.223
+],
+"pb": [
+-15.256,
+-77.1,
+232.223
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler spring C -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-15.863,
+-74.6,
+231.695
+],
+"pb": [
+-15.863,
+-74.55,
+231.695
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler guide rod H -1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+-15.979,
+-77.075,
+230.055
+],
+"pb": [
+-15.933,
+-77.1,
+229.808
+]
+},
+{
+"a": "reading head back stop -1",
+"b": "feeler spring H -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-16.168,
+-74.6,
+229.544
+],
+"pb": [
+-16.168,
+-74.55,
+229.544
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler guide rod W +1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+15.916,
+-77.1,
+237.591
+],
+"pb": [
+15.916,
+-77.1,
+237.591
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler spring W +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+14.535,
+-74.6,
+237.782
+],
+"pb": [
+14.535,
+-74.55,
+237.782
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler guide rod B +1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+15.021,
+-77.075,
+235.255
+],
+"pb": [
+15.067,
+-77.1,
+235.008
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler spring B +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+15.93,
+-74.6,
+234.494
+],
+"pb": [
+15.93,
+-74.55,
+234.494
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler guide rod C +1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+15.744,
+-77.1,
+232.223
+],
+"pb": [
+15.744,
+-77.1,
+232.223
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler spring C +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+15.98,
+-74.6,
+231.758
+],
+"pb": [
+15.98,
+-74.55,
+231.758
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler guide rod H +1",
+"gap": 0.0,
+"overlap": 0.147,
+"allow": true,
+"pa": [
+15.021,
+-77.075,
+230.055
+],
+"pb": [
+15.067,
+-77.1,
+229.808
+]
+},
+{
+"a": "reading head back stop +1",
+"b": "feeler spring H +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+15.142,
+-74.6,
+229.094
+],
+"pb": [
+15.142,
+-74.55,
+229.094
+]
+},
+{
+"a": "feeler W",
+"b": "feeler guide rod W -1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-15.775,
+-46.933,
+237.331
+],
+"pb": [
+-15.75,
+-46.933,
+237.425
+]
+},
+{
+"a": "feeler W",
+"b": "feeler spring W -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-16.465,
+-47.1,
+238.258
+],
+"pb": [
+-16.465,
+-47.15,
+238.258
+]
+},
+{
+"a": "feeler W",
+"b": "feeler guide rod W +1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+15.225,
+-46.933,
+237.331
+],
+"pb": [
+15.25,
+-46.933,
+237.425
+]
+},
+{
+"a": "feeler W",
+"b": "feeler spring W +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+16.181,
+-47.1,
+237.08
+],
+"pb": [
+16.181,
+-47.15,
+237.08
 ]
 },
 {
@@ -28158,14 +28736,82 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--1.2,
+-2.2,
 -45.1,
-238.201
+238.658
 ],
 "pb": [
--1.2,
+-2.2,
 -45.1,
-238.201
+238.658
+]
+},
+{
+"a": "feeler B",
+"b": "feeler guide rod B -1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-15.525,
+-45.267,
+234.664
+],
+"pb": [
+-15.5,
+-45.267,
+234.758
+]
+},
+{
+"a": "feeler B",
+"b": "feeler spring B -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-16.456,
+-47.1,
+235.654
+],
+"pb": [
+-16.456,
+-47.15,
+235.654
+]
+},
+{
+"a": "feeler B",
+"b": "feeler guide rod B +1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+15.475,
+-45.267,
+234.664
+],
+"pb": [
+15.5,
+-45.267,
+234.758
+]
+},
+{
+"a": "feeler B",
+"b": "feeler spring B +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+16.165,
+-47.1,
+234.481
+],
+"pb": [
+16.165,
+-47.15,
+234.481
 ]
 },
 {
@@ -28175,14 +28821,82 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--1.2,
+-2.2,
 -45.1,
-236.258
+236.058
 ],
 "pb": [
--1.2,
+-2.2,
 -45.1,
-236.258
+236.058
+]
+},
+{
+"a": "feeler C",
+"b": "feeler guide rod C -1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-15.475,
+-45.267,
+233.251
+],
+"pb": [
+-15.5,
+-45.267,
+233.158
+]
+},
+{
+"a": "feeler C",
+"b": "feeler spring C -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-16.456,
+-47.1,
+233.054
+],
+"pb": [
+-16.456,
+-47.15,
+233.054
+]
+},
+{
+"a": "feeler C",
+"b": "feeler guide rod C +1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+15.525,
+-45.267,
+233.251
+],
+"pb": [
+15.5,
+-45.267,
+233.158
+]
+},
+{
+"a": "feeler C",
+"b": "feeler spring C +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+16.165,
+-47.1,
+231.881
+],
+"pb": [
+16.165,
+-47.15,
+231.881
 ]
 },
 {
@@ -28192,14 +28906,82 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--1.2,
+-2.2,
 -45.1,
-233.001
+233.458
 ],
 "pb": [
--1.2,
+-2.2,
 -45.1,
-233.001
+233.458
+]
+},
+{
+"a": "feeler H",
+"b": "feeler guide rod H -1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-15.525,
+-45.267,
+229.464
+],
+"pb": [
+-15.5,
+-45.267,
+229.558
+]
+},
+{
+"a": "feeler H",
+"b": "feeler spring H -1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-16.456,
+-47.1,
+230.454
+],
+"pb": [
+-16.456,
+-47.15,
+230.454
+]
+},
+{
+"a": "feeler H",
+"b": "feeler guide rod H +1",
+"gap": 0.0966,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+15.475,
+-45.267,
+229.464
+],
+"pb": [
+15.5,
+-45.267,
+229.558
+]
+},
+{
+"a": "feeler H",
+"b": "feeler spring H +1",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+16.165,
+-47.1,
+229.281
+],
+"pb": [
+16.165,
+-47.15,
+229.281
 ]
 },
 {
@@ -28211,12 +28993,12 @@
 "pa": [
 -2.2,
 -45.1,
-229.258
+230.858
 ],
 "pb": [
 -2.2,
 -45.1,
-229.258
+230.858
 ]
 },
 {
@@ -28260,13 +29042,13 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
-71.429,
--41.275,
+71.386,
+-41.219,
 331.0
 ],
 "pb": [
-71.429,
--41.275,
+71.386,
+-41.219,
 331.0
 ]
 },
@@ -28278,12 +29060,12 @@
 "allow": true,
 "pa": [
 64.5,
--38.522,
+-37.748,
 325.0
 ],
 "pb": [
 64.5,
--38.522,
+-37.748,
 325.0
 ]
 },
@@ -28835,7 +29617,7 @@
 "a": "carriage end plate -1",
 "b": "carriage bushing -1 92",
 "gap": 0.0,
-"overlap": -0.0,
+"overlap": 0.0,
 "allow": true,
 "pa": [
 -27.0,
@@ -28974,12 +29756,12 @@
 "overlap": 0.0,
 "allow": false,
 "pa": [
--33.0,
-30.0,
+-29.56,
+22.0,
 341.0
 ],
 "pb": [
--33.0,
+-29.56,
 22.0,
 341.0
 ]
@@ -29076,14 +29858,14 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--33.0,
+-27.0,
 8.786,
-331.471
+326.529
 ],
 "pb": [
--33.0,
+-27.0,
 8.763,
-331.427
+326.573
 ]
 },
 {
@@ -29101,6 +29883,23 @@
 -27.0,
 26.181,
 299.543
+]
+},
+{
+"a": "carriage end plate -1",
+"b": "carriage motor cord",
+"gap": 0.2055,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-33.0,
+73.36,
+76.91
+],
+"pb": [
+-33.1,
+73.233,
+76.783
 ]
 },
 {
@@ -29145,13 +29944,13 @@
 "allow": false,
 "pa": [
 -33.0,
-28.343,
-301.111
+28.309,
+305.934
 ],
 "pb": [
--33.0,
-28.429,
-301.263
+-36.0,
+28.309,
+305.934
 ]
 },
 {
@@ -29161,14 +29960,14 @@
 "overlap": 41.33,
 "allow": false,
 "pa": [
--27.0,
-18.288,
-336.96
+-33.0,
+20.811,
+333.649
 ],
 "pb": [
 -33.0,
-18.394,
-336.654
+20.811,
+333.649
 ]
 },
 {
@@ -31060,7 +31859,7 @@
 },
 {
 "a": "escapement bracket",
-"b": "screw M3 0419",
+"b": "screw M3 0413",
 "gap": 0.0,
 "overlap": 30.86,
 "allow": false,
@@ -31077,7 +31876,7 @@
 },
 {
 "a": "escapement bracket",
-"b": "insert M3 0419",
+"b": "insert M3 0413",
 "gap": 0.0,
 "overlap": 27.675,
 "allow": false,
@@ -31192,6 +31991,74 @@
 0.653,
 106.423,
 76.75
+]
+},
+{
+"a": "escapement stop",
+"b": "escapement stop return tape",
+"gap": 0.0029,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+0.0,
+125.596,
+78.25
+],
+"pb": [
+0.0,
+125.599,
+78.25
+]
+},
+{
+"a": "escapement stop return tape",
+"b": "escapement stop return spring",
+"gap": 0.1,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-34.0,
+125.599,
+78.2
+],
+"pb": [
+-34.1,
+125.599,
+78.2
+]
+},
+{
+"a": "escapement stop return spring",
+"b": "escapement stop return post",
+"gap": 0.1,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-125.9,
+124.999,
+76.899
+],
+"pb": [
+-126.0,
+124.999,
+76.899
+]
+},
+{
+"a": "escapement stop return post",
+"b": "screw M5 0414",
+"gap": 0.0,
+"overlap": 181.147,
+"allow": false,
+"pa": [
+-130.378,
+117.981,
+20.02
+],
+"pb": [
+-130.378,
+117.981,
+15.52
 ]
 },
 {
@@ -33831,7 +34698,7 @@
 },
 {
 "a": "cam rod guide",
-"b": "screw M2 0420",
+"b": "screw M2 0422",
 "gap": 0.0,
 "overlap": 18.35,
 "allow": false,
@@ -33848,7 +34715,7 @@
 },
 {
 "a": "cam rod guide",
-"b": "insert M2 0420",
+"b": "insert M2 0422",
 "gap": 0.0,
 "overlap": 0.0,
 "allow": false,
@@ -33865,7 +34732,7 @@
 },
 {
 "a": "cam rod guide",
-"b": "screw M3 0421",
+"b": "screw M3 0423",
 "gap": 0.0,
 "overlap": 24.109,
 "allow": false,
@@ -33882,7 +34749,7 @@
 },
 {
 "a": "cam rod guide",
-"b": "insert M3 0421",
+"b": "insert M3 0423",
 "gap": 0.02,
 "overlap": 0.0,
 "allow": false,
@@ -33899,7 +34766,7 @@
 },
 {
 "a": "cam rod guide cap",
-"b": "screw M2 0420",
+"b": "screw M2 0422",
 "gap": 0.0,
 "overlap": 12.227,
 "allow": false,
@@ -33916,7 +34783,7 @@
 },
 {
 "a": "cam rod guide cap",
-"b": "insert M2 0420",
+"b": "insert M2 0422",
 "gap": 0.0,
 "overlap": 19.516,
 "allow": false,
@@ -34086,7 +34953,7 @@
 },
 {
 "a": "cycle bearing block 171",
-"b": "screw M3 0421",
+"b": "screw M3 0423",
 "gap": 0.0,
 "overlap": 30.844,
 "allow": false,
@@ -34103,7 +34970,7 @@
 },
 {
 "a": "cycle bearing block 171",
-"b": "insert M3 0421",
+"b": "insert M3 0423",
 "gap": 0.0,
 "overlap": 27.641,
 "allow": false,
@@ -35085,6 +35952,346 @@
 173.0,
 -312.219,
 112.765
+]
+},
+{
+"a": "carriage motor bracket",
+"b": "carriage motor arbor",
+"gap": 0.0496,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-213.644,
+44.481,
+53.036
+],
+"pb": [
+-213.598,
+44.5,
+53.036
+]
+},
+{
+"a": "carriage motor bracket",
+"b": "carriage motor ratchet",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-202.95,
+45.992,
+49.0
+],
+"pb": [
+-203.0,
+45.992,
+49.0
+]
+},
+{
+"a": "carriage motor bracket",
+"b": "carriage motor barrel",
+"gap": 0.1,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-214.531,
+41.174,
+57.4
+],
+"pb": [
+-214.531,
+41.174,
+57.5
+]
+},
+{
+"a": "carriage motor bracket",
+"b": "carriage motor pulley pin",
+"gap": 0.0,
+"overlap": 1.806,
+"allow": true,
+"pa": [
+-218.912,
+66.182,
+53.0
+],
+"pb": [
+-218.912,
+66.182,
+53.0
+]
+},
+{
+"a": "carriage motor bracket",
+"b": "carriage motor pulley spacer",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-218.908,
+66.065,
+57.0
+],
+"pb": [
+-218.908,
+66.065,
+57.0
+]
+},
+{
+"a": "carriage motor bracket",
+"b": "screw M5 0415",
+"gap": 0.0,
+"overlap": 55.489,
+"allow": false,
+"pa": [
+-227.0,
+48.0,
+40.691
+],
+"pb": [
+-227.0,
+58.0,
+40.691
+]
+},
+{
+"a": "carriage motor arbor",
+"b": "carriage motor arbor clip",
+"gap": 0.0,
+"overlap": 5.979,
+"allow": true,
+"pa": [
+-208.099,
+45.248,
+80.139
+],
+"pb": [
+-207.944,
+41.427,
+80.05
+]
+},
+{
+"a": "carriage motor arbor",
+"b": "carriage motor ratchet",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-208.102,
+45.224,
+49.0
+],
+"pb": [
+-208.102,
+45.224,
+49.0
+]
+},
+{
+"a": "carriage motor arbor",
+"b": "carriage motor barrel",
+"gap": 0.1983,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-208.102,
+45.224,
+58.663
+],
+"pb": [
+-207.906,
+45.198,
+58.663
+]
+},
+{
+"a": "carriage motor arbor",
+"b": "carriage drive spring",
+"gap": 0.1965,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-208.402,
+44.5,
+59.1
+],
+"pb": [
+-208.233,
+44.399,
+59.1
+]
+},
+{
+"a": "carriage motor arbor",
+"b": "carriage motor snail",
+"gap": 0.0991,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-208.402,
+44.5,
+79.89
+],
+"pb": [
+-208.31,
+44.462,
+79.89
+]
+},
+{
+"a": "carriage motor arbor clip",
+"b": "carriage motor snail",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-211.0,
+40.5,
+80.05
+],
+"pb": [
+-211.0,
+40.5,
+80.0
+]
+},
+{
+"a": "carriage motor barrel",
+"b": "carriage motor snail",
+"gap": 0.2,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-224.67,
+38.693,
+73.0
+],
+"pb": [
+-224.67,
+38.693,
+73.2
+]
+},
+{
+"a": "carriage motor snail",
+"b": "carriage motor cord A",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-218.472,
+46.291,
+76.3
+],
+"pb": [
+-218.462,
+46.105,
+76.314
+]
+},
+{
+"a": "carriage motor pulley pin",
+"b": "carriage motor pulley spacer",
+"gap": 0.049,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-218.114,
+66.926,
+74.169
+],
+"pb": [
+-218.066,
+66.916,
+74.169
+]
+},
+{
+"a": "carriage motor pulley pin",
+"b": "carriage motor pulley clip",
+"gap": 0.0,
+"overlap": 1.42,
+"allow": true,
+"pa": [
+-219.521,
+68.996,
+78.544
+],
+"pb": [
+-219.826,
+69.065,
+78.55
+]
+},
+{
+"a": "carriage motor pulley pin",
+"b": "carriage motor pulley",
+"gap": 0.049,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-218.114,
+66.926,
+78.5
+],
+"pb": [
+-218.066,
+66.916,
+78.5
+]
+},
+{
+"a": "carriage motor pulley spacer",
+"b": "carriage motor pulley",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-217.379,
+65.379,
+74.45
+],
+"pb": [
+-217.379,
+65.379,
+74.5
+]
+},
+{
+"a": "carriage motor pulley clip",
+"b": "carriage motor pulley",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-220.093,
+66.068,
+78.55
+],
+"pb": [
+-220.093,
+66.068,
+78.5
+]
+},
+{
+"a": "carriage motor pulley",
+"b": "carriage motor cord",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-219.5,
+72.5,
+76.5
+],
+"pb": [
+-219.5,
+72.55,
+76.5
 ]
 },
 {
@@ -37877,7 +39084,7 @@
 },
 {
 "a": "zero stop M bridge",
-"b": "screw M3 0419",
+"b": "screw M3 0413",
 "gap": 0.0,
 "overlap": 24.109,
 "allow": false,
@@ -37894,7 +39101,7 @@
 },
 {
 "a": "zero stop M bridge",
-"b": "insert M3 0419",
+"b": "insert M3 0413",
 "gap": 0.02,
 "overlap": 0.0,
 "allow": false,
@@ -37928,7 +39135,7 @@
 },
 {
 "a": "pusher guide hanger -1",
-"b": "screw M2 0413",
+"b": "screw M2 0416",
 "gap": 0.0,
 "overlap": 9.184,
 "allow": false,
@@ -61727,25 +62934,8 @@
 ]
 },
 {
-"a": "screw M2 0413",
-"b": "nut M2 0413",
-"gap": 0.0,
-"overlap": 0.0,
-"allow": false,
-"pa": [
--101.917,
-27.608,
-52.4
-],
-"pb": [
--101.917,
-27.608,
-52.4
-]
-},
-{
-"a": "screw M3 0419",
-"b": "insert M3 0419",
+"a": "screw M3 0413",
+"b": "insert M3 0413",
 "gap": 0.0,
 "overlap": -0.0,
 "allow": false,
@@ -61761,8 +62951,59 @@
 ]
 },
 {
-"a": "screw M2 0420",
-"b": "insert M2 0420",
+"a": "screw M5 0414",
+"b": "T-nut M5 0414",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-129.943,
+117.69,
+18.1
+],
+"pb": [
+-129.943,
+117.69,
+18.1
+]
+},
+{
+"a": "screw M5 0415",
+"b": "T-nut M5 0415",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-234.2,
+55.69,
+42.234
+],
+"pb": [
+-234.2,
+55.69,
+42.234
+]
+},
+{
+"a": "screw M2 0416",
+"b": "nut M2 0416",
+"gap": 0.0,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-101.917,
+27.608,
+52.4
+],
+"pb": [
+-101.917,
+27.608,
+52.4
+]
+},
+{
+"a": "screw M2 0422",
+"b": "insert M2 0422",
 "gap": 0.0,
 "overlap": 0.0,
 "allow": false,
@@ -61778,8 +63019,8 @@
 ]
 },
 {
-"a": "screw M3 0421",
-"b": "insert M3 0421",
+"a": "screw M3 0423",
+"b": "insert M3 0423",
 "gap": 0.0,
 "overlap": 0.0,
 "allow": false,
@@ -62157,17 +63398,17 @@
 {
 "a": "feeler H",
 "b": "code comb 10",
-"gap": 25.3598,
+"gap": 13.8236,
 "overlap": 0.0,
 "allow": true,
 "pa": [
-0.8,
--35.085,
+16.7,
+-45.1,
 229.258
 ],
 "pb": [
-26.101,
--35.085,
+26.75,
+-35.768,
 227.528
 ],
 "audit": "щуп H на зубце k_bar"
@@ -62175,17 +63416,17 @@
 {
 "a": "feeler W",
 "b": "code comb 10",
-"gap": 27.0361,
+"gap": 16.7009,
 "overlap": 0.0,
 "allow": true,
 "pa": [
-0.8,
--35.085,
+16.7,
+-45.1,
 237.058
 ],
 "pb": [
-26.101,
--35.085,
+26.75,
+-35.768,
 227.528
 ],
 "audit": "щуп W на нулевом зубце"
@@ -62193,17 +63434,17 @@
 {
 "a": "feeler B",
 "b": "code comb 10",
-"gap": 26.2327,
+"gap": 15.3663,
 "overlap": 0.0,
 "allow": true,
 "pa": [
-0.8,
--35.085,
+16.7,
+-45.1,
 234.458
 ],
 "pb": [
-26.101,
--35.085,
+26.75,
+-35.768,
 227.528
 ],
 "audit": "щуп B на нулевом зубце"

@@ -1,4 +1,5 @@
-"""Stage 2, node F (spec §5.2): the feelers. Each feeler is pushed out by its spring (params.READ_F_SPRING) against its
+"""Stage 2, node F (spec §5.2): the feelers. Each feeler is pushed out by its springs (params.read_f: READ_F_SPRING at
+the mean over the full stroke, at rest READ_F_RATIO times their force at its end -- rev. 0.16f) against its
 load (READ_F_LOAD) and drags its receiver through the wire (W: rod Y, the bellcrank, rod X, the stop U; B and C: the
 slide and the memory sleeve); the retract bar (read cam 'read', ramps READ_RAMP) lets it go over 118..140 deg and takes
 it back from 150 deg. The feeler follows the bar while its spring can accelerate the chain faster than the bar
@@ -45,7 +46,9 @@ def chain(ch):
         parts = ['feeler H', 'H slide H', 'H sleeve']
     else:
         parts = [f'feeler {ch}', f'read slide {ch}', f'memory sleeve {ch}']
-    return sum(g(n) for n in parts) + WIRE_G, parts
+    # rev. 0.16f: the feeler's two springs: a third of each spring's mass moves with it (its yoke is in the feeler's mass)
+    spr = [n for n in MASS if n.startswith(f'feeler spring {ch} ') and not n.startswith('feeler guide rod')]
+    return sum(g(n) for n in parts) + sum(g(n) for n in spr) / 3.0 + WIRE_G, parts + spr
 
 
 def bar(phi):
@@ -59,7 +62,9 @@ def run(ch, v_code, trace, F_spring=None, F_load=None, e=None):
     e = P.READ_TIP_E if e is None else e            # rev. 0.14 stage 2b: elastomer tip on the feeler (bare steel 0.5)
     Fs = P.READ_F_SPRING[ch] if F_spring is None else F_spring
     Fl = P.READ_F_LOAD[ch] if F_load is None else F_load
-    a = (Fs - Fl) / m
+    r_ = P.READ_F_RATIO[ch]                         # rev. 0.16f: the springs push harder near rest (P.read_f)
+    acc = lambda x: (Fs * 2.0 / (1.0 + r_) * (r_ - (r_ - 1.0) * min(x * 1e3, P.READ_TRAVEL) / P.READ_TRAVEL) - Fl) / m   # Fs: the mean
+    a = acc(0.0)
     x_tab = (P.READ_C0 + P.READ_K * v_code) * U.MM
     t, phi = trace
     i0 = np.searchsorted(phi, P.CYCLE['read'][0] - P.READ_RAMP[0] - 1)
@@ -67,6 +72,7 @@ def run(ch, v_code, trace, F_spring=None, F_load=None, e=None):
     for k in range(i0, len(t) - 1):
         dt = t[k + 1] - t[k]
         b = bar(phi[k + 1])
+        a = acc(x)
         xf = x + v * dt + 0.5 * a * dt * dt
         vf = v + a * dt
         if xf > b:                       # held back by the bar (it recedes slower than the feeler could go)

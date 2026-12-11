@@ -742,6 +742,36 @@
    ]
   },
   {
+   "file": "cord_dyneema_0_8__carriage_motor_cord.stl",
+   "bom": "cord_dyneema_0_8",
+   "qty": 1,
+   "names": [
+    "carriage motor cord"
+   ],
+   "mat": "СВМПЭ",
+   "note": "шнур двигателя каретки от ролика к ушку под левой стенкой каретки (ред. 0.16f)",
+   "dims": [
+    186.4,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "file": "cord_dyneema_0_8__carriage_motor_cord_A.stl",
+   "bom": "cord_dyneema_0_8",
+   "qty": 1,
+   "names": [
+    "carriage motor cord A"
+   ],
+   "mat": "СВМПЭ",
+   "note": "шнур от улитки к ролику (нарисован на среднем радиусе улитки) (ред. 0.16f)",
+   "dims": [
+    6.9,
+    20.2,
+    0.8
+   ]
+  },
+  {
    "file": "disc31x3__governor_flywheel.stl",
    "bom": "disc31x3",
    "qty": 1,
@@ -768,6 +798,21 @@
    "dims": [
     5.0,
     5.0,
+    0.5
+   ]
+  },
+  {
+   "file": "eclip2_3__carriage_motor_pulley_clip.stl",
+   "bom": "eclip2_3",
+   "qty": 1,
+   "names": [
+    "carriage motor pulley clip"
+   ],
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 на оси ролика (ред. 0.16f)",
+   "dims": [
+    6.0,
+    6.0,
     0.5
    ]
   },
@@ -803,6 +848,21 @@
    ]
   },
   {
+   "file": "eclip5__carriage_motor_arbor_clip.stl",
+   "bom": "eclip5",
+   "qty": 1,
+   "names": [
+    "carriage motor arbor clip"
+   ],
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 на оси барабана над улиткой (ред. 0.16f)",
+   "dims": [
+    11.0,
+    11.0,
+    0.7
+   ]
+  },
+  {
    "file": "ext_spring_2_4__pinch_spring_-1_x2.stl",
    "bom": "ext_spring_2_4",
    "qty": 2,
@@ -829,9 +889,9 @@
     "feeler H"
    ],
    "mat": "сталь",
-   "note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)",
+   "note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
    "dims": [
-    3.0,
+    33.4,
     22.0,
     2.3
    ]
@@ -849,6 +909,21 @@
     0.6,
     13.0,
     13.0
+   ]
+  },
+  {
+   "file": "flat_spring_13x0_2x1470__carriage_drive_spring.stl",
+   "bom": "flat_spring_13x0_2x1470",
+   "qty": 1,
+   "names": [
+    "carriage drive spring"
+   ],
+   "mat": "сталь",
+   "note": "спиральная пружина двигателя каретки: лента 13×0,2 мм, 1,47 м, в барабане; внутренний конец на оси, наружный на стенке барабана (ред. 0.16f)",
+   "dims": [
+    20.0,
+    20.0,
+    13.5
    ]
   },
   {
@@ -1599,6 +1674,21 @@
    ]
   },
   {
+   "file": "pin3x26__carriage_motor_pulley_pin.stl",
+   "bom": "pin3x26",
+   "qty": 1,
+   "names": [
+    "carriage motor pulley pin"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика шнура (ред. 0.16f)",
+   "dims": [
+    3.0,
+    3.0,
+    26.5
+   ]
+  },
+  {
    "file": "pin3x8__font_ring_dowels.stl",
    "bom": "pin3x8",
    "qty": 1,
@@ -1766,6 +1856,21 @@
    ]
   },
   {
+   "file": "pulley10x4_bearing__carriage_motor_pulley.stl",
+   "bom": "pulley10x4_bearing",
+   "qty": 1,
+   "names": [
+    "carriage motor pulley"
+   ],
+   "mat": "сталь",
+   "note": "ролик шнура Ø10 на подшипнике (ред. 0.16f)",
+   "dims": [
+    10.0,
+    10.0,
+    4.0
+   ]
+  },
+  {
    "file": "rod10x100__barrel_arbor.stl",
    "bom": "rod10x100",
    "qty": 1,
@@ -1778,6 +1883,28 @@
     92.0,
     10.0,
     10.0
+   ]
+  },
+  {
+   "file": "rod1x46__feeler_guide_rod_W_-1_x8.stl",
+   "bom": "rod1x46",
+   "qty": 8,
+   "names": [
+    "feeler guide rod W -1",
+    "feeler guide rod W +1",
+    "feeler guide rod B -1",
+    "feeler guide rod B +1",
+    "feeler guide rod C -1",
+    "feeler guide rod C +1",
+    "feeler guide rod H -1",
+    "feeler guide rod H +1"
+   ],
+   "mat": "сталь",
+   "note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+   "dims": [
+    1.0,
+    46.8,
+    1.0
    ]
   },
   {
@@ -2558,6 +2685,21 @@
    ]
   },
   {
+   "file": "rod6x33__carriage_motor_arbor.stl",
+   "bom": "rod6x33",
+   "qty": 1,
+   "names": [
+    "carriage motor arbor"
+   ],
+   "mat": "сталь",
+   "note": "ось барабана двигателя каретки; на ней внутренний конец пружины (ред. 0.16f)",
+   "dims": [
+    6.0,
+    6.0,
+    33.2
+   ]
+  },
+  {
    "file": "rod6x40__winding_pinion_axle.stl",
    "bom": "rod6x40",
    "qty": 1,
@@ -2692,6 +2834,56 @@
     32.0,
     32.0,
     14.0
+   ]
+  },
+  {
+   "file": "spring_c_2_1x0.17_113__feeler_spring_C_-1_x4.stl",
+   "bom": "spring_c_2_1x0.17_113",
+   "qty": 4,
+   "names": [
+    "feeler spring C -1",
+    "feeler spring C +1",
+    "feeler spring H -1",
+    "feeler spring H +1"
+   ],
+   "mat": "сталь",
+   "note": "пружина сжатия Ø2.1×0.17 мм, 113 витков, на прутке сбоку щупа C: от задней упорки на поперечину щупа; вдвоём 0.92 Н в покое, 0.64 Н в конце хода (ред. 0.16f)",
+   "dims": [
+    2.1,
+    27.4,
+    2.1
+   ]
+  },
+  {
+   "file": "spring_c_2_1x0.17_118__feeler_spring_B_-1_x2.stl",
+   "bom": "spring_c_2_1x0.17_118",
+   "qty": 2,
+   "names": [
+    "feeler spring B -1",
+    "feeler spring B +1"
+   ],
+   "mat": "сталь",
+   "note": "пружина сжатия Ø2.1×0.17 мм, 118 витков, на прутке сбоку щупа B: от задней упорки на поперечину щупа; вдвоём 0.89 Н в покое, 0.61 Н в конце хода (ред. 0.16f)",
+   "dims": [
+    2.1,
+    27.4,
+    2.1
+   ]
+  },
+  {
+   "file": "spring_c_2_1x0.19_122__feeler_spring_W_-1_x2.stl",
+   "bom": "spring_c_2_1x0.19_122",
+   "qty": 2,
+   "names": [
+    "feeler spring W -1",
+    "feeler spring W +1"
+   ],
+   "mat": "сталь",
+   "note": "пружина сжатия Ø2.1×0.19 мм, 122 витков, на прутке сбоку щупа W: от задней упорки на поперечину щупа; вдвоём 1.21 Н в покое, 0.79 Н в конце хода (ред. 0.16f)",
+   "dims": [
+    2.1,
+    27.4,
+    2.1
    ]
   },
   {
@@ -2857,6 +3049,21 @@
     4.8,
     4.8,
     12.0
+   ]
+  },
+  {
+   "file": "spring_e_1_7x0_15__escapement_stop_return_spring.stl",
+   "bom": "spring_e_1_7x0_15",
+   "qty": 1,
+   "names": [
+    "escapement stop return spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина растяжения 1,7×0,15 мм, 305 витков: от ленты возврата упора U к стойке на заднем профиле; 0,17 Н + 0,004 Н/мм (ред. 0.16f)",
+   "dims": [
+    91.8,
+    1.7,
+    1.7
    ]
   },
   {
@@ -3414,7 +3621,22 @@
    "dims": [
     1.0,
     1.5,
-    9.9
+    13.1
+   ]
+  },
+  {
+   "file": "tape__escapement_stop_return_tape.stl",
+   "bom": "tape",
+   "qty": 1,
+   "names": [
+    "escapement stop return tape"
+   ],
+   "mat": "сталь",
+   "note": "вторая лента 0,1 мм на барабане U: от его верха к пружине возврата (ред. 0.16f)",
+   "dims": [
+    34.0,
+    0.1,
+    1.5
    ]
   },
   {
@@ -3475,6 +3697,21 @@
     3.2,
     9.0,
     9.0
+   ]
+  },
+  {
+   "file": "tube6x3x17_5__carriage_motor_pulley_spacer.stl",
+   "bom": "tube6x3x17_5",
+   "qty": 1,
+   "names": [
+    "carriage motor pulley spacer"
+   ],
+   "mat": "сталь",
+   "note": "дистанционная втулка ролика на кронштейне (ред. 0.16f)",
+   "dims": [
+    6.0,
+    6.0,
+    17.5
    ]
   },
   {
@@ -3623,7 +3860,7 @@
     "insert M2 0390",
     "insert M2 0391",
     "insert M2 0399",
-    "insert M2 0420"
+    "insert M2 0422"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M2 под установочный винт: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
@@ -3879,8 +4116,8 @@
     "insert M3 0367",
     "insert M3 0371",
     "insert M3 0406",
-    "insert M3 0419",
-    "insert M3 0421"
+    "insert M3 0413",
+    "insert M3 0423"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M3: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
@@ -3899,7 +4136,7 @@
     "nut M2 0389",
     "nut M2 0400",
     "nut M2 0405",
-    "nut M2 0413"
+    "nut M2 0416"
    ],
    "mat": "сталь",
    "note": "гайка M2: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -3929,11 +4166,11 @@
    ]
   },
   {
-   "file": "screwM2x10__screw_M2_0420.stl",
+   "file": "screwM2x10__screw_M2_0422.stl",
    "bom": "screwM2x10",
    "qty": 1,
    "names": [
-    "screw M2 0420"
+    "screw M2 0422"
    ],
    "mat": "сталь",
    "note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
@@ -3994,7 +4231,7 @@
    "qty": 2,
    "names": [
     "screw M2 0389",
-    "screw M2 0413"
+    "screw M2 0416"
    ],
    "mat": "сталь",
    "note": "винт M2×25 с цилиндрической головкой: pusher guide hanger +1 — pusher guide (ред. 0.16b, fasteners.py)",
@@ -4005,12 +4242,12 @@
    ]
   },
   {
-   "file": "screwM2x4csk__screw_M2_0417_x2.stl",
+   "file": "screwM2x4csk__screw_M2_0420_x2.stl",
    "bom": "screwM2x4csk",
    "qty": 2,
    "names": [
-    "screw M2 0417",
-    "screw M2 0418"
+    "screw M2 0420",
+    "screw M2 0421"
    ],
    "mat": "сталь",
    "note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
@@ -4071,9 +4308,9 @@
     "screw M2 0201",
     "screw M2 0202",
     "screw M2 0390",
-    "screw M2 0414",
-    "screw M2 0415",
-    "screw M2 0416"
+    "screw M2 0417",
+    "screw M2 0418",
+    "screw M2 0419"
    ],
    "mat": "сталь",
    "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -4362,8 +4599,8 @@
     "screw M3 0398",
     "screw M3 0403",
     "screw M3 0404",
-    "screw M3 0419",
-    "screw M3 0421"
+    "screw M3 0413",
+    "screw M3 0423"
    ],
    "mat": "сталь",
    "note": "винт M3×8 с цилиндрической головкой: W wire bracket — W latch pawl (ред. 0.16b, fasteners.py)",
@@ -4462,6 +4699,21 @@
    ]
   },
   {
+   "file": "screwM5x10__screw_M5_0414.stl",
+   "bom": "screwM5x10",
+   "qty": 1,
+   "names": [
+    "screw M5 0414"
+   ],
+   "mat": "сталь",
+   "note": "винт M5×10 с цилиндрической головкой: escapement stop return post — frame back (ред. 0.16b, fasteners.py)",
+   "dims": [
+    8.5,
+    8.5,
+    15.0
+   ]
+  },
+  {
    "file": "screwM5x14__screw_M5_0032.stl",
    "bom": "screwM5x14",
    "qty": 1,
@@ -4528,9 +4780,9 @@
    ]
   },
   {
-   "file": "screwM5x8__screw_M5_0001_2_x32.stl",
+   "file": "screwM5x8__screw_M5_0001_2_x33.stl",
    "bom": "screwM5x8",
-   "qty": 32,
+   "qty": 33,
    "names": [
     "screw M5 0001/2",
     "screw M5 0002/2",
@@ -4563,7 +4815,8 @@
     "screw M5 0068",
     "screw M5 0069",
     "screw M5 0070",
-    "screw M5 0384/2"
+    "screw M5 0384/2",
+    "screw M5 0415"
    ],
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
@@ -4898,9 +5151,9 @@
    ]
   },
   {
-   "file": "tnutM5_2020__T-nut_M5_0001_1_x74.stl",
+   "file": "tnutM5_2020__T-nut_M5_0001_1_x76.stl",
    "bom": "tnutM5_2020",
-   "qty": 74,
+   "qty": 76,
    "names": [
     "T-nut M5 0001/1",
     "T-nut M5 0001/2",
@@ -4975,7 +5228,9 @@
     "T-nut M5 0137",
     "T-nut M5 0138",
     "T-nut M5 0384/1",
-    "T-nut M5 0384/2"
+    "T-nut M5 0384/2",
+    "T-nut M5 0414",
+    "T-nut M5 0415"
    ],
    "mat": "сталь",
    "note": "Т-гайка M5 для паза 6 профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",

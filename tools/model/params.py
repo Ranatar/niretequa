@@ -66,6 +66,18 @@ TAB_H = 2.2                      # tab height (z); rev. 0.15: 2.2 (was 2.6) for 
 READ_DZ = {'W': 3.9, 'B': 1.3, 'C': -1.3, 'H': -3.9}   # tab rows of a cell, mm above the centre of the row (rev. 0.15: four, 2.6 apart)
 READ_CH = ('W', 'B', 'C', 'H')   # rev. 0.15: H -- the height of the tehta over this letter (heights.py)
 READ_F_SPRING = {'W': 1.00, 'B': 0.75, 'C': 0.78, 'H': 0.78}  # rev. 0.14 stage 2b (were 0.82 / 0.62 / 0.66): on the shaft's real law, with the speed-capping governor
+# rev. 0.16f: the feeler springs are two compression springs either side of each feeler (reader.py); READ_F_SPRING is
+# their force on the average over the full stroke (so the work along it is the old constant spring's: the same speed
+# at the far tab, the same pull on the read cam); at rest READ_F_RATIO times their force at the full stroke (read_f)
+READ_F_RATIO = {'W': 1.52, 'B': 1.45, 'C': 1.45, 'H': 1.45}    # 27.5 mm of room behind the yoke at rest: W's pair is the stiffest
+
+
+def read_f(ch, x_mm):
+    """the springs' push on feeler ch, x_mm out of rest (N)"""
+    r = READ_F_RATIO[ch]
+    return READ_F_SPRING[ch] * 2.0 / (1.0 + r) * (r - (r - 1.0) * min(max(x_mm, 0.0), READ_TRAVEL) / READ_TRAVEL)
+
+
 READ_TIP_E = 0.15             # rev. 0.14 stage 2b: elastomer tip on each feeler (restitution on its tab; bare steel 0.5)
 _OLD_READ_F_SPRING = {'W': 0.82, 'B': 0.62, 'C': 0.66}  # N, feeler springs (long, nearly constant over the stroke); rev. 0.14: node F with the carbon rods and the flywheel (a light cycle 0.27 s)
                                                  # (physics checks, node F): 0.6/0.45/0.45 N did not bring the feelers

@@ -35,6 +35,34 @@ def rule(pa, pb):
     if 'barrel arbor' in both and any(n.startswith('motor cheek') for n in both):
         return dict(type='revolute', fastener=None, status='described', doc=R16F,
                     note='заводной вал вращается в щеке, когда машинку заводят; назад его держит собачка храповика (ред. 0.16b)')
+    # rev. 0.16f: the carriage motor (parts.carriage_motor): the barrel and its snail turn on the arbor as the carriage
+    # moves; the arbor turns only to set the preload (the ratchet on its spline, the click on the bracket holds it)
+    CMR = 'main.tex §«Что нового в редакции 0.16f», двигатель каретки'
+    if 'carriage motor barrel' in both and ({'carriage motor arbor', 'carriage motor bracket'} & both):
+        return dict(type='revolute', fastener=None, status='described', doc=CMR,
+                    note='барабан вращается на оси и опирается торцом на поясок кронштейна (ред. 0.16f)')
+    if both == {'carriage motor arbor', 'carriage motor snail'}:
+        return dict(type='revolute', fastener=None, status='described', doc=CMR, note='улитка — крышка барабана, вращается с ним на оси (ред. 0.16f)')
+    if both == {'carriage motor barrel', 'carriage motor snail'}:
+        return dict(type='rigid', fastener='snap', status='described', doc=CMR, note='улитка защёлкнута на барабан как крышка (ред. 0.16f)')
+    if both == {'carriage motor arbor', 'carriage motor bracket'}:
+        return dict(type='revolute', fastener=None, status='described', doc=CMR,
+                    note='ось поворачивают ключом, чтобы поставить натяг; держит её храповик, собачка — гибкий язычок кронштейна (ред. 0.16f)')
+    if both == {'carriage motor arbor', 'carriage motor ratchet'}:
+        return dict(type='rigid', fastener='spline', status='described', doc=CMR, note='храповик на шлице оси (ред. 0.16f)')
+    if both == {'carriage motor bracket', 'carriage motor ratchet'}:
+        return dict(type='revolute', fastener=None, status='described', doc=CMR,
+                    note='храповик поворачивается с осью под кронштейном; гибкий язычок кронштейна — его собачка (ред. 0.16f)')
+    if both in ({'carriage motor arbor clip', 'carriage motor snail'}, {'carriage motor pulley clip', 'carriage motor pulley'},
+                {'carriage motor pulley spacer', 'carriage motor pulley'}, {'carriage motor pulley spacer', 'carriage motor bracket'}):
+        return dict(type='contact_only', fastener=None, status='described', doc=CMR,
+                    note='осевой упор: торец о торец, вращению не мешает (ред. 0.16f)')
+    if both == {'carriage motor pulley spacer', 'carriage motor pulley pin'}:
+        return dict(type='revolute', fastener=None, status='described', doc=CMR, note='втулка свободно надета на ось ролика (ред. 0.16f)')
+    if both == {'carriage motor pulley pin', 'carriage motor pulley'}:
+        return dict(type='revolute', fastener=None, status='described', doc=CMR, note='ролик на подшипнике вращается на оси (ред. 0.16f)')
+    if any(n.startswith('carriage motor cord') for n in both):
+        return dict(type='flex', fastener=None, status='described', doc=CMR, note='шнур на улитке и ролике (ред. 0.16f)')
     if both == {'winding gear', 'winding pinion'}:
         return dict(type='gear', fastener=None, status='described', doc=R16F, note='пара завода в зацеплении (ред. 0.16b)')
     if both == {'line space pawl', 'line space pawl pin'}:

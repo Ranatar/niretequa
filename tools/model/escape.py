@@ -137,6 +137,10 @@ def MIR(m):
     return m.mirror((1, 0, 0))
 
 
+RET_TAPE_X = -34.0                    # rev. 0.16f: the free end of U's return tape at rest (machine X)
+RET_POST_X = -126.0                   # its spring's post on the frame's back member (machine X of the post's face)
+
+
 def spr_(out, name, group, p0, p1, r, bom, note, mov, a, b, st, wire=0.3):
     """rev. 0.16e (springs): parts.spring in the design frame (mirrored into the machine like the rest)"""
     import parts as PT
@@ -216,6 +220,25 @@ def parts(st, Part, COL, cached):
         geo.sector_xy(x, y, R_DRUM, R_DRUM + 0.1, 90.0 - a_anchor, 180.0, Z_UD[0] + 0.25, Z_UD[1] - 0.25)
     add('escapement tape', 'buy', tp.translate((-s_w - st.pm_u, 0, 0)) ^ box(-60, 60, 0, 200, 0, 200) if False else tp, (60, 60, 70),
         'tape', 'сталь', 'лента 0,1 мм от тяги X к барабану U', 'followW', design=False)
+    # rev. 0.16f (springs): U's return -- a second tape on the drum, from its top toward -X, to a long extension spring
+    # whose post stands on the frame's back member (round the shaft every layer is taken: B, K, the wheel, M). The
+    # drum turns CW as the W link pulls: the second tape winds on (its anchor 20 deg clockwise of the top at rest, 30 deg
+    # short of the first tape's anchor, and both turn together), the spring stretches by 1 mm per unit. 0.17 N at rest, 0.004 N/mm:
+    # 0.23 N at the widest -- the load on the W feeler stays 0.2 N on average (READ_F_LOAD)
+    xe = RET_TAPE_X + s_w + st.pm_u                         # the second tape's free end (machine X)
+    # (its free run only: the turns on the drum, 20..116 deg, are not drawn -- on the page it stretches as a straight strip)
+    tp2 = box(xe, 0.0, y + R_DRUM, y + R_DRUM + 0.1, Z_UD[0] + 0.25, Z_UD[1] - 0.25)
+    add('escapement stop return tape', 'buy', tp2, (60, 60, 70), 'tape', 'сталь',
+        'вторая лента 0,1 мм на барабане U: от его верха к пружине возврата (ред. 0.16f)', 'followW', design=False)
+    zs_ = (Z_UD[0] + Z_UD[1]) / 2
+    import parts as PT
+    out.append(PT.spring('escapement stop return spring', 'esc', (RET_POST_X + 0.1, y + R_DRUM, zs_), (xe - 0.1, y + R_DRUM, zs_), 0.85,
+                         'spring_e_1_7x0_15', 'пружина растяжения 1,7×0,15 мм, 305 витков: от ленты возврата упора U к стойке на заднем профиле; 0,17 Н + 0,004 Н/мм (ред. 0.16f)',
+                         'followW', wire=0.15))
+    post = box(RET_POST_X - 6.0, RET_POST_X, y + R_DRUM - 4.5, y + R_DRUM + 4.5, 20.0, Z_UD[1] + 1.5) - \
+        box(RET_POST_X - 6.5, RET_POST_X + 0.5, y + R_DRUM - 0.6, y + R_DRUM + 0.6, zs_ - 0.6, zs_ + 0.6)
+    add('escapement stop return post', 'print', post, (110, 112, 120), 'esc_ret_post', 'PETG',
+        'стойка пружины возврата упора U на заднем профиле рамы (ред. 0.16f)', design=False)
     # ---- B (under the wheel), its pawl and guard
     beta = b_angle(st)
     pv = P2(25.0, 13.0)

@@ -7527,7 +7527,27 @@
 "mat": "PETG",
 "note": "головка чтения: четыре паза щупов, пружины, тяга отвода",
 "mov": "uframe",
-"nv": 90
+"nv": 346
+},
+{
+"name": "reading head back stop -1",
+"group": "reader",
+"kind": "print",
+"bom": "read_head_stop",
+"mat": "PETG",
+"note": "задний упор прутков пружин щупов под крышей головки; ставится после щупов (ред. 0.16f)",
+"mov": "uframe",
+"nv": 104
+},
+{
+"name": "reading head back stop +1",
+"group": "reader",
+"kind": "print",
+"bom": "read_head_stop",
+"mat": "PETG",
+"note": "задний упор прутков пружин щупов под крышей головки; ставится после щупов (ред. 0.16f)",
+"mov": "uframe",
+"nv": 104
 },
 {
 "name": "feeler W",
@@ -7535,9 +7555,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
 "mov": "feelW",
-"nv": 16
+"nv": 73
 },
 {
 "name": "feeler B",
@@ -7545,9 +7565,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
 "mov": "feelB",
-"nv": 16
+"nv": 73
 },
 {
 "name": "feeler C",
@@ -7555,9 +7575,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
 "mov": "feelC",
-"nv": 16
+"nv": 73
 },
 {
 "name": "feeler H",
@@ -7565,9 +7585,169 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
 "mov": "feelH",
-"nv": 16
+"nv": 73
+},
+{
+"name": "feeler guide rod W -1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring W -1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.19_122",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.19 мм, 122 витков, на прутке сбоку щупа W: от задней упорки на поперечину щупа; вдвоём 1.21 Н в покое, 0.79 Н в конце хода (ред. 0.16f)",
+"mov": "feelW",
+"nv": 56
+},
+{
+"name": "feeler guide rod W +1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring W +1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.19_122",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.19 мм, 122 витков, на прутке сбоку щупа W: от задней упорки на поперечину щупа; вдвоём 1.21 Н в покое, 0.79 Н в конце хода (ред. 0.16f)",
+"mov": "feelW",
+"nv": 56
+},
+{
+"name": "feeler guide rod B -1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring B -1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.17_118",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.17 мм, 118 витков, на прутке сбоку щупа B: от задней упорки на поперечину щупа; вдвоём 0.89 Н в покое, 0.61 Н в конце хода (ред. 0.16f)",
+"mov": "feelB",
+"nv": 56
+},
+{
+"name": "feeler guide rod B +1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring B +1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.17_118",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.17 мм, 118 витков, на прутке сбоку щупа B: от задней упорки на поперечину щупа; вдвоём 0.89 Н в покое, 0.61 Н в конце хода (ред. 0.16f)",
+"mov": "feelB",
+"nv": 56
+},
+{
+"name": "feeler guide rod C -1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring C -1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.17_113",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.17 мм, 113 витков, на прутке сбоку щупа C: от задней упорки на поперечину щупа; вдвоём 0.92 Н в покое, 0.64 Н в конце хода (ред. 0.16f)",
+"mov": "feelC",
+"nv": 56
+},
+{
+"name": "feeler guide rod C +1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring C +1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.17_113",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.17 мм, 113 витков, на прутке сбоку щупа C: от задней упорки на поперечину щупа; вдвоём 0.92 Н в покое, 0.64 Н в конце хода (ред. 0.16f)",
+"mov": "feelC",
+"nv": 56
+},
+{
+"name": "feeler guide rod H -1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring H -1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.17_113",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.17 мм, 113 витков, на прутке сбоку щупа H: от задней упорки на поперечину щупа; вдвоём 0.92 Н в покое, 0.64 Н в конце хода (ред. 0.16f)",
+"mov": "feelH",
+"nv": 56
+},
+{
+"name": "feeler guide rod H +1",
+"group": "reader",
+"kind": "buy",
+"bom": "rod1x46",
+"mat": "сталь",
+"note": "направляющий пруток Ø1 пружины щупа: в задней упорке и поперечине головки (ред. 0.16f)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "feeler spring H +1",
+"group": "reader",
+"kind": "buy",
+"bom": "spring_c_2_1x0.17_113",
+"mat": "сталь",
+"note": "пружина сжатия Ø2.1×0.17 мм, 113 витков, на прутке сбоку щупа H: от задней упорки на поперечину щупа; вдвоём 0.92 Н в покое, 0.64 Н в конце хода (ред. 0.16f)",
+"mov": "feelH",
+"nv": 56
 },
 {
 "name": "reading retract bar",
@@ -7825,9 +8005,9 @@
 "kind": "print",
 "bom": "car_end",
 "mat": "PETG",
-"note": "торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14); щиток собачки перевода строки печатается вместе с деталью (ред. 0.16d); щёчка отклонителя бумаги печатается вместе с деталью (ред. 0.16d)",
+"note": "торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14); снизу ушко шнура двигателя каретки (ред. 0.16f); щиток собачки перевода строки печатается вместе с деталью (ред. 0.16d); щёчка отклонителя бумаги печатается вместе с деталью (ред. 0.16d)",
 "mov": "carriage",
-"nv": 382
+"nv": 418
 },
 {
 "name": "carriage bushing -1 92",
@@ -8328,6 +8508,36 @@
 "note": "лента 0,1 мм от тяги X к барабану U",
 "mov": "followW",
 "nv": 280
+},
+{
+"name": "escapement stop return tape",
+"group": "esc",
+"kind": "buy",
+"bom": "tape",
+"mat": "сталь",
+"note": "вторая лента 0,1 мм на барабане U: от его верха к пружине возврата (ред. 0.16f)",
+"mov": "followW",
+"nv": 8
+},
+{
+"name": "escapement stop return spring",
+"group": "esc",
+"kind": "buy",
+"bom": "spring_e_1_7x0_15",
+"mat": "сталь",
+"note": "пружина растяжения 1,7×0,15 мм, 305 витков: от ленты возврата упора U к стойке на заднем профиле; 0,17 Н + 0,004 Н/мм (ред. 0.16f)",
+"mov": "followW",
+"nv": 56
+},
+{
+"name": "escapement stop return post",
+"group": "esc",
+"kind": "print",
+"bom": "esc_ret_post",
+"mat": "PETG",
+"note": "стойка пружины возврата упора U на заднем профиле рамы (ред. 0.16f)",
+"mov": "fixed",
+"nv": 66
 },
 {
 "name": "back lever B",
@@ -9618,6 +9828,136 @@
 "note": "хомут на оси собачек: упор оболочки троса сброса над ушком",
 "mov": "fixed",
 "nv": 79
+},
+{
+"name": "carriage motor bracket",
+"group": "frame",
+"kind": "print",
+"bom": "car_motor_bracket",
+"mat": "PETG",
+"note": "кронштейн двигателя каретки на левой нижней стойке каретки: ось барабана, ось ролика; гибкий язычок — собачка храповика натяга (ред. 0.16f)",
+"mov": "fixed",
+"nv": 169
+},
+{
+"name": "carriage motor arbor",
+"group": "frame",
+"kind": "buy",
+"bom": "rod6x33",
+"mat": "сталь",
+"note": "ось барабана двигателя каретки; на ней внутренний конец пружины (ред. 0.16f)",
+"mov": "fixed",
+"nv": 48
+},
+{
+"name": "carriage motor arbor clip",
+"group": "frame",
+"kind": "buy",
+"bom": "eclip5",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси барабана над улиткой (ред. 0.16f)",
+"mov": "fixed",
+"nv": 112
+},
+{
+"name": "carriage motor ratchet",
+"group": "frame",
+"kind": "print",
+"bom": "car_motor_ratchet",
+"mat": "PETG",
+"note": "храповик натяга на оси под кронштейном (на шлице оси), 24 зуба (ред. 0.16f)",
+"mov": "fixed",
+"nv": 144
+},
+{
+"name": "carriage motor barrel",
+"group": "frame",
+"kind": "print",
+"bom": "car_motor_barrel",
+"mat": "PETG",
+"note": "барабан пружины двигателя каретки Ø31, вращается на оси (ред. 0.16f)",
+"mov": "fixed",
+"nv": 366
+},
+{
+"name": "carriage drive spring",
+"group": "frame",
+"kind": "buy",
+"bom": "flat_spring_13x0_2x1470",
+"mat": "сталь",
+"note": "спиральная пружина двигателя каретки: лента 13×0,2 мм, 1,47 м, в барабане; внутренний конец на оси, наружный на стенке барабана (ред. 0.16f)",
+"mov": "fixed",
+"nv": 256
+},
+{
+"name": "carriage motor snail",
+"group": "frame",
+"kind": "print",
+"bom": "car_motor_snail",
+"mat": "PETG",
+"note": "улитка: крышка барабана с конусом R 9,5→5 мм и винтовой канавкой под шнур (4,2 оборота) (ред. 0.16f)",
+"mov": "fixed",
+"nv": 453
+},
+{
+"name": "carriage motor pulley pin",
+"group": "frame",
+"kind": "buy",
+"bom": "pin3x26",
+"mat": "сталь",
+"note": "ось ролика шнура (ред. 0.16f)",
+"mov": "fixed",
+"nv": 32
+},
+{
+"name": "carriage motor pulley spacer",
+"group": "frame",
+"kind": "buy",
+"bom": "tube6x3x17_5",
+"mat": "сталь",
+"note": "дистанционная втулка ролика на кронштейне (ред. 0.16f)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "carriage motor pulley clip",
+"group": "frame",
+"kind": "buy",
+"bom": "eclip2_3",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси ролика (ред. 0.16f)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "carriage motor pulley",
+"group": "frame",
+"kind": "buy",
+"bom": "pulley10x4_bearing",
+"mat": "сталь",
+"note": "ролик шнура Ø10 на подшипнике (ред. 0.16f)",
+"mov": "fixed",
+"nv": 96
+},
+{
+"name": "carriage motor cord A",
+"group": "frame",
+"kind": "buy",
+"bom": "cord_dyneema_0_8",
+"mat": "СВМПЭ",
+"note": "шнур от улитки к ролику (нарисован на среднем радиусе улитки) (ред. 0.16f)",
+"mov": "fixed",
+"nv": 16
+},
+{
+"name": "carriage motor cord",
+"group": "frame",
+"kind": "buy",
+"bom": "cord_dyneema_0_8",
+"mat": "СВМПЭ",
+"note": "шнур двигателя каретки от ролика к ушку под левой стенкой каретки (ред. 0.16f)",
+"mov": "cmcord",
+"nv": 16
 },
 {
 "name": "base plate",
@@ -19200,77 +19540,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0413",
-"group": "select",
-"kind": "buy",
-"bom": "screwM2x25",
-"mat": "сталь",
-"note": "винт M2×25 с цилиндрической головкой: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "nut M2 0413",
-"group": "select",
-"kind": "buy",
-"bom": "nutM2",
-"mat": "сталь",
-"note": "гайка M2: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 44
-},
-{
-"name": "screw M2 0414",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M2 0415",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M2 0416",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: lift bellcrank bracket — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M2 0417",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x4csk",
-"mat": "сталь",
-"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
-"mov": "tape",
-"nv": 132
-},
-{
-"name": "screw M2 0418",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x4csk",
-"mat": "сталь",
-"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
-"mov": "tape",
-"nv": 132
-},
-{
-"name": "screw M3 0419",
+"name": "screw M3 0413",
 "group": "esc",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19280,7 +19550,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0419",
+"name": "insert M3 0413",
 "group": "esc",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19290,7 +19560,117 @@
 "nv": 80
 },
 {
+"name": "screw M5 0414",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: escapement stop return post — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0414",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: escapement stop return post — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0415",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8",
+"mat": "сталь",
+"note": "винт M5×8 с цилиндрической головкой: carriage motor bracket — carriage post lo -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0415",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: carriage motor bracket — carriage post lo -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M2 0416",
+"group": "select",
+"kind": "buy",
+"bom": "screwM2x25",
+"mat": "сталь",
+"note": "винт M2×25 с цилиндрической головкой: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "nut M2 0416",
+"group": "select",
+"kind": "buy",
+"bom": "nutM2",
+"mat": "сталь",
+"note": "гайка M2: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 44
+},
+{
+"name": "screw M2 0417",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x8",
+"mat": "сталь",
+"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M2 0418",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x8",
+"mat": "сталь",
+"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M2 0419",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x8",
+"mat": "сталь",
+"note": "винт M2×8 с цилиндрической головкой: lift bellcrank bracket — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
 "name": "screw M2 0420",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x4csk",
+"mat": "сталь",
+"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
+"mov": "tape",
+"nv": 132
+},
+{
+"name": "screw M2 0421",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x4csk",
+"mat": "сталь",
+"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
+"mov": "tape",
+"nv": 132
+},
+{
+"name": "screw M2 0422",
 "group": "drive",
 "kind": "buy",
 "bom": "screwM2x10",
@@ -19300,7 +19680,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0420",
+"name": "insert M2 0422",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -19310,7 +19690,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0421",
+"name": "screw M3 0423",
 "group": "drive",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19320,7 +19700,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0421",
+"name": "insert M3 0423",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM3x5",

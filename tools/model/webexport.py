@@ -190,6 +190,11 @@ def motion(p):
         return dict(t='hslide', s='H')
     if m == 'hpawl':
         return dict(t='hpawl', p=list(HB.PAX))
+    if m == 'cmcord':                                 # rev. 0.16f: the carriage motor's cord, from its pulley to the carriage
+        return dict(t='cxs', x0=PT.CM_PULLEY[0], x1=P.CAR_X_START - P.CAR_HALF - 3.0)
+    if n in ('escapement stop return tape', 'escapement stop return spring'):     # rev. 0.16f: stretched along X, 1 mm per unit of W
+        import escape as E_
+        return dict(t='xs', x0=0.0 if n.endswith('tape') else E_.RET_POST_X, x1=E_.RET_TAPE_X, d=1.0)
     if n == 'shift drive spring':                    # rev. 0.16e: in the O wire before its anchor: moves with the carrier, stretched by the pull past it
         return dict(t='hdrvS', yb=HB.CAR_Y[1] - 4.0 - 0.1, L=8.9)
     if m in ('hcar', 'hfin'):
@@ -329,7 +334,7 @@ TRAIN = {
 # space they take); a tube drawn plain could not be told from a rod. The coils are schematic: no more than 14, the
 # pitch at least 2.2 wires (a close-wound spring would be a tube again), the wire as it is
 import re as _re
-_SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring)')
+_SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring|carriage drive spring)')
 
 
 def _helix(V):

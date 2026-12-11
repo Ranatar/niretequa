@@ -120,6 +120,86 @@
   "bodies": 1
  },
  {
+  "num": "0107",
+  "file": "0107_car_motor_barrel__carriage_motor_barrel.stl",
+  "bom": "car_motor_barrel",
+  "qty": 1,
+  "dims": [
+   31.0,
+   31.0,
+   15.5
+  ],
+  "fits": true,
+  "vol": 2851.0,
+  "mass": 3.6,
+  "first": "carriage motor barrel",
+  "names": [
+   "carriage motor barrel"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0108",
+  "file": "0108_car_motor_bracket__carriage_motor_bracket.stl",
+  "bom": "car_motor_bracket",
+  "qty": 1,
+  "dims": [
+   35.9,
+   47.0,
+   27.4
+  ],
+  "fits": true,
+  "vol": 7990.0,
+  "mass": 10.1,
+  "first": "carriage motor bracket",
+  "names": [
+   "carriage motor bracket"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0110",
+  "file": "0110_car_motor_ratchet__carriage_motor_ratchet.stl",
+  "bom": "car_motor_ratchet",
+  "qty": 1,
+  "dims": [
+   15.9,
+   15.9,
+   3.8
+  ],
+  "fits": true,
+  "vol": 508.0,
+  "mass": 0.6,
+  "first": "carriage motor ratchet",
+  "names": [
+   "carriage motor ratchet"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0111",
+  "file": "0111_car_motor_snail__carriage_motor_snail.stl",
+  "bom": "car_motor_snail",
+  "qty": 1,
+  "dims": [
+   31.0,
+   31.0,
+   6.8
+  ],
+  "fits": true,
+  "vol": 1408.0,
+  "mass": 1.8,
+  "first": "carriage motor snail",
+  "names": [
+   "carriage motor snail"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
   "num": "0201",
   "file": "0201_cycle_bearing__cycle_bearing_block_-153.stl",
   "bom": "cycle_bearing",
@@ -3973,13 +4053,13 @@
   "bom": "read_stem",
   "qty": 1,
   "dims": [
-   91.3,
-   92.5,
+   90.3,
+   90.7,
    10.0
   ],
   "fits": true,
-  "vol": 4201.0,
-  "mass": 5.3,
+  "vol": 3893.0,
+  "mass": 4.9,
   "first": "reading stem and arm",
   "names": [
    "reading stem and arm"
@@ -3993,18 +4073,39 @@
   "bom": "read_head",
   "qty": 1,
   "dims": [
-   17.4,
-   21.5,
-   12.5
+   39.7,
+   51.0,
+   13.9
   ],
   "fits": true,
-  "vol": 1343.0,
-  "mass": 1.7,
+  "vol": 2835.0,
+  "mass": 3.6,
   "first": "reading head",
   "names": [
    "reading head"
   ],
-  "number_on": "top",
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0807",
+  "file": "0807_read_head_stop__reading_head_back_stop_-1_x2.stl",
+  "bom": "read_head_stop",
+  "qty": 2,
+  "dims": [
+   10.5,
+   10.5,
+   2.4
+  ],
+  "fits": true,
+  "vol": 66.0,
+  "mass": 0.1,
+  "first": "reading head back stop -1",
+  "names": [
+   "reading head back stop -1",
+   "reading head back stop +1"
+  ],
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -4385,6 +4486,26 @@
    "dog release sheath stop"
   ],
   "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0921",
+  "file": "0921_esc_ret_post__escapement_stop_return_post.stl",
+  "bom": "esc_ret_post",
+  "qty": 1,
+  "dims": [
+   51.2,
+   50.8,
+   10.1
+  ],
+  "fits": true,
+  "vol": 3426.0,
+  "mass": 4.4,
+  "first": "escapement stop return post",
+  "names": [
+   "escapement stop return post"
+  ],
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -6665,13 +6786,13 @@
   "bom": "car_end",
   "qty": 1,
   "dims": [
-   191.5,
-   190.0,
+   198.6,
+   197.1,
    116.0
   ],
   "fits": true,
-  "vol": 141352.0,
-  "mass": 179.5,
+  "vol": 141585.0,
+  "mass": 179.8,
   "first": "carriage end plate -1",
   "names": [
    "carriage end plate -1"

@@ -22,12 +22,24 @@
   "bail W spring +1",
   "bail W spring -1",
   "bksp link spring",
+  "carriage drive spring",
+  "carriage motor cord",
   "carriage release key spring",
   "cycle stop latch spring",
   "detent pawl spring",
   "escapement dog spring",
   "escapement rod X",
+  "escapement stop return spring",
+  "escapement stop return tape",
   "escapement tape",
+  "feeler spring B +1",
+  "feeler spring B -1",
+  "feeler spring C +1",
+  "feeler spring C -1",
+  "feeler spring H +1",
+  "feeler spring H -1",
+  "feeler spring W +1",
+  "feeler spring W -1",
   "font ring",
   "hammer lock spring",
   "hammer rod return spring",
@@ -439,6 +451,22 @@
   },
   {
    "a": "frame back",
+   "b": "escapement stop return post",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
+   "note": "деталь на профиле 2020: винт М5 с Т-гайкой не построен",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "source": "doc",
+   "basis": "крепёж построен: 1 × screw M5 + T-nut (fasteners.py)",
+   "built": true
+  },
+  {
+   "a": "frame back",
    "b": "base plate",
    "gap": 0.0,
    "overlap": 0.0,
@@ -715,6 +743,21 @@
   {
    "a": "frame back",
    "b": "T-nut M5 0129",
+   "gap": 0.11,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: Т-гайка M5 для паза 6 профиля 2020"
+  },
+  {
+   "a": "frame back",
+   "b": "T-nut M5 0414",
    "gap": 0.11,
    "overlap": 0.0,
    "allow": false,
@@ -3099,6 +3142,22 @@
   },
   {
    "a": "carriage post lo -1",
+   "b": "carriage motor bracket",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
+   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "source": "doc",
+   "basis": "крепёж построен: 1 × screw M5 + T-nut (fasteners.py)",
+   "built": true
+  },
+  {
+   "a": "carriage post lo -1",
    "b": "bracket M5 0006",
    "gap": 0.0,
    "overlap": 0.0,
@@ -3115,6 +3174,21 @@
   {
    "a": "carriage post lo -1",
    "b": "T-nut M5 0006/1",
+   "gap": 0.11,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: Т-гайка M5 для паза 6 профиля 2020"
+  },
+  {
+   "a": "carriage post lo -1",
+   "b": "T-nut M5 0415",
    "gap": 0.11,
    "overlap": 0.0,
    "allow": false,
@@ -3184,15 +3258,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000003763842
+     170.00000002858366
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -2.6241561523445475e-10,
-     3.508133598643887e-11
+     -2.796313915165067e-10,
+     2.8488957400210407e-11
     ]
    },
    "fastener": null,
@@ -3380,15 +3454,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000003763842
+     170.00000002858366
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -2.6241561523445475e-10,
-     3.508133598643887e-11
+     -2.796313915165067e-10,
+     2.8488957400210407e-11
     ]
    },
    "fastener": null,
@@ -22647,7 +22721,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "screw M2 0413",
+   "b": "screw M2 0416",
    "gap": 0.0,
    "overlap": 45.922,
    "allow": false,
@@ -22662,7 +22736,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "nut M2 0413",
+   "b": "nut M2 0416",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -25051,7 +25125,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M2 0414",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 15.307,
    "allow": false,
@@ -25066,7 +25140,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M2 0415",
+   "b": "screw M2 0418",
    "gap": 0.0,
    "overlap": 15.307,
    "allow": false,
@@ -25081,7 +25155,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M2 0416",
+   "b": "screw M2 0419",
    "gap": 0.0,
    "overlap": 15.307,
    "allow": false,
@@ -25721,7 +25795,7 @@
   },
   {
    "a": "tape slider MGN7C",
-   "b": "screw M2 0417",
+   "b": "screw M2 0420",
    "gap": 0.0,
    "overlap": 6.123,
    "allow": false,
@@ -25736,7 +25810,7 @@
   },
   {
    "a": "tape slider MGN7C",
-   "b": "screw M2 0418",
+   "b": "screw M2 0421",
    "gap": 0.0,
    "overlap": 6.123,
    "allow": false,
@@ -25790,7 +25864,7 @@
   },
   {
    "a": "tape clamp",
-   "b": "screw M2 0417",
+   "b": "screw M2 0420",
    "gap": 0.0,
    "overlap": 8.687,
    "allow": false,
@@ -25805,7 +25879,7 @@
   },
   {
    "a": "tape clamp",
-   "b": "screw M2 0418",
+   "b": "screw M2 0421",
    "gap": 0.0,
    "overlap": 8.687,
    "allow": false,
@@ -26666,7 +26740,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0414",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -26681,7 +26755,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0415",
+   "b": "screw M2 0418",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -27631,7 +27705,7 @@
   },
   {
    "a": "lift bellcrank bracket",
-   "b": "screw M2 0416",
+   "b": "screw M2 0419",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -30120,6 +30194,38 @@
   },
   {
    "a": "reading head",
+   "b": "reading head back stop -1",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "—",
+   "note": "детали одного движения (uframe) касаются; чем скреплены — нет",
+   "range": {},
+   "type": "rigid",
+   "fastener": "via",
+   "status": "modeled",
+   "source": "manual:rule",
+   "basis": "детали — одно тело через другие скреплённые стыки; своего крепежа стыку не нужно (fasteners.py)",
+   "built": true
+  },
+  {
+   "a": "reading head",
+   "b": "reading head back stop +1",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "—",
+   "note": "детали одного движения (uframe) касаются; чем скреплены — нет",
+   "range": {},
+   "type": "rigid",
+   "fastener": "via",
+   "status": "modeled",
+   "source": "manual:rule",
+   "basis": "детали — одно тело через другие скреплённые стыки; своего крепежа стыку не нужно (fasteners.py)",
+   "built": true
+  },
+  {
+   "a": "reading head",
    "b": "feeler W",
    "gap": 0.1,
    "overlap": 0.0,
@@ -30128,16 +30234,16 @@
    "note": "",
    "range": {
     "travel": [
-     -8.287161803905794e-08,
-     13.000000000000004
+     -3.4897171552101197e-09,
+     12.999999999998254
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -3.09381408874007e-09,
-     0.9999999999999998,
-     1.6911716523374711e-09
+     -1.2824505381631927e-10,
+     1.0000000000000004,
+     2.089012823369034e-09
     ]
    },
    "fastener": null,
@@ -30154,16 +30260,16 @@
    "note": "",
    "range": {
     "travel": [
-     -8.246320648339507e-08,
-     9.000000000000004
+     -3.492744089010559e-09,
+     8.999999999998174
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.741499163650166e-09,
-     1.0000000000000004,
-     2.509376087414224e-09
+     -2.701928231907665e-10,
+     1.0,
+     2.903280432238259e-09
     ]
    },
    "fastener": null,
@@ -30180,16 +30286,16 @@
    "note": "",
    "range": {
     "travel": [
-     -8.205424628564844e-08,
-     9.000000000000007
+     -3.4957781050437093e-09,
+     8.999999999998224
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.550551652060162e-09,
+     -2.606489357039545e-10,
      1.0,
-     2.4173787385928338e-09
+     2.7968403833106556e-09
     ]
    },
    "fastener": null,
@@ -30206,16 +30312,16 @@
    "note": "",
    "range": {
     "travel": [
-     -6.000000000000006,
-     8.164554991224286e-08
+     -3.4989332163920705e-09,
+     5.999999999998238
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.2546145867719486e-08,
-     -0.9999999999999999,
-     -2.1956843374235887e-09
+     -2.2757488784609127e-09,
+     1.0,
+     2.0326613236697024e-09
     ]
    },
    "fastener": null,
@@ -30224,24 +30330,144 @@
   },
   {
    "a": "reading head",
+   "b": "feeler guide rod W -1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod W -1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod W +1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod W +1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod B -1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod B -1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod B +1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod B +1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod C -1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod C -1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod C +1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod C +1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod H -1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod H -1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
+   "b": "feeler guide rod H +1",
+   "gap": 0.0,
+   "overlap": 0.059,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod H +1 в отверстии с натягом (пересечение 0.059 мм³)"
+  },
+  {
+   "a": "reading head",
    "b": "reading retract bar",
-   "gap": 0.2,
+   "gap": 0.1,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
     "travel": [
-     -4.1818415442088406e-08,
-     13.499998092651367
+     -3.7432106359820036e-09,
+     13.499998092894367
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.4200496255273609e-09,
+     -1.160766623596473e-09,
      1.0,
-     -2.764228925548677e-11
+     9.21301681153485e-13
     ]
    },
    "fastener": null,
@@ -30252,7 +30478,7 @@
    "a": "reading head",
    "b": "reading stem and arm",
    "gap": 0.0,
-   "overlap": 34.168,
+   "overlap": 18.223,
    "allow": true,
    "doc": "",
    "note": "",
@@ -30261,13 +30487,13 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "пересечение 34.168 мм³ (запрессовка или вклейка по замыслу)"
+   "basis": "пересечение 18.223 мм³ (запрессовка или вклейка по замыслу)"
   },
   {
    "a": "reading head",
    "b": "print point indicator",
    "gap": 0.0,
-   "overlap": 0.22,
+   "overlap": 0.892,
    "allow": true,
    "doc": "",
    "note": "",
@@ -30276,7 +30502,309 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "пересечение 0.22 мм³ (запрессовка или вклейка по замыслу)"
+   "basis": "пересечение 0.892 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler guide rod W -1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod W -1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler spring W -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler guide rod B -1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod B -1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler spring B -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler guide rod C -1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod C -1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler spring C -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler guide rod H -1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod H -1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop -1",
+   "b": "feeler spring H -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler guide rod W +1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod W +1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler spring W +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler guide rod B +1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod B +1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler spring B +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler guide rod C +1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod C +1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler spring C +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler guide rod H +1",
+   "gap": 0.0,
+   "overlap": 0.147,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "feeler guide rod H +1 в отверстии с натягом (пересечение 0.147 мм³)"
+  },
+  {
+   "a": "reading head back stop +1",
+   "b": "feeler spring H +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "feeler W",
+   "b": "feeler guide rod W -1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -5.114841951549902e-10,
+     12.999999999998249
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -5.8122149528981506e-11,
+     -1.0,
+     -1.8349237104169452e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler W",
+   "b": "feeler spring W -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "feeler W",
+   "b": "feeler guide rod W +1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -5.114842352055928e-10,
+     12.999999999998252
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -2.962524012665914e-10,
+     -1.0000000000000002,
+     -1.8349237104010915e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler W",
+   "b": "feeler spring W +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler W",
@@ -30288,22 +30816,100 @@
    "note": "",
    "range": {
     "travel": [
-     -13.434342524478604,
-     1.1735381626405543e-07
+     -8.735413672595837e-10,
+     13.43434262421644
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.72993888803538e-09,
-     -0.9999999999999998,
-     6.539559056185832e-09
+     -8.041245823754233e-10,
+     1.0,
+     -6.565888717914179e-09
     ]
    },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
    "audit": "тяга отвода на лапке W"
+  },
+  {
+   "a": "feeler B",
+   "b": "feeler guide rod B -1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -5.053877381134738e-10,
+     8.999999999998174
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -6.639314772060537e-11,
+     -0.9999999999999997,
+     -2.6076938081788088e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler B",
+   "b": "feeler spring B -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "feeler B",
+   "b": "feeler guide rod B +1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -5.053522182406186e-10,
+     8.999999999998172
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -4.888704970265491e-10,
+     -0.9999999999999994,
+     -2.607892770364638e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler B",
+   "b": "feeler spring B +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler B",
@@ -30315,22 +30921,100 @@
    "note": "",
    "range": {
     "travel": [
-     -13.434342528145885,
-     1.1609856625753666e-07
+     -8.627979828060362e-10,
+     13.434342630310894
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.307140663183776e-09,
-     -1.0000000000000004,
-     6.008496925200757e-09
+     -7.39484805517321e-10,
+     0.9999999999999999,
+     -5.996497094016712e-09
     ]
    },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
    "audit": "—"
+  },
+  {
+   "a": "feeler C",
+   "b": "feeler guide rod C -1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.992202273328472e-10,
+     8.999999999998222
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -6.554022931738301e-11,
+     -0.9999999999999997,
+     -2.512217722498596e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler C",
+   "b": "feeler spring C -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "feeler C",
+   "b": "feeler guide rod C +1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.992202374746491e-10,
+     8.999999999998222
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -4.715567427572456e-10,
+     -0.9999999999999996,
+     -2.5122177224715735e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler C",
+   "b": "feeler spring C +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler C",
@@ -30342,22 +31026,100 @@
    "note": "",
    "range": {
     "travel": [
-     -13.434342531810795,
-     1.1484318617103083e-07
+     -8.521611556955327e-10,
+     13.434342636394893
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.36078548161262e-09,
-     -1.0000000000000002,
-     6.074604214698446e-09
+     -7.462344938022889e-10,
+     0.9999999999999999,
+     -6.062465394084983e-09
     ]
    },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
    "audit": "—"
+  },
+  {
+   "a": "feeler H",
+   "b": "feeler guide rod H -1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.930882416510955e-10,
+     5.999999999998237
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -2.043681505221797e-10,
+     -0.9999999999999999,
+     -2.0181473495413764e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler H",
+   "b": "feeler spring H -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "feeler H",
+   "b": "feeler guide rod H +1",
+   "gap": 0.0966,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "travel": [
+     -4.930877850506361e-10,
+     5.999999999998238
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -3.204520991963792e-09,
+     -1.0,
+     -2.0181473493424494e-09
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "feeler H",
+   "b": "feeler spring H +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler H",
@@ -30369,16 +31131,16 @@
    "note": "",
    "range": {
     "travel": [
-     -13.4343425354769,
-     1.1358788063058253e-07
+     -8.415173022232888e-10,
+     13.434342642473354
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.3428950630738494e-10,
-     -1.0,
-     3.3567058420115343e-09
+     -5.185449193643396e-10,
+     1.0000000000000002,
+     -3.280726540289927e-09
     ]
    },
    "fastener": null,
@@ -31060,7 +31822,7 @@
    "a": "carriage end plate -1",
    "b": "carriage bushing -1 92",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
    "note": "LM8UU запрессован в торцевую стенку (ред. 0.14)",
@@ -31233,7 +31995,7 @@
    "note": "",
    "range": {
     "travel": [
-     -170.00000003763842,
+     -170.00000002858363,
      0.0
     ]
    },
@@ -31241,8 +32003,8 @@
    "axis": {
     "d": [
      -1.0,
-     -5.330581103729212e-10,
-     5.307435022508006e-12
+     -5.675678790278937e-10,
+     -1.524690805955288e-12
     ]
    },
    "fastener": null,
@@ -31271,7 +32033,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 170.00000003763842
+    "trans": 170.00000002858363
    },
    "type": "contact_only",
    "fastener": null,
@@ -31326,6 +32088,19 @@
    "source": "doc",
    "basis": "крепёж построен: 1 × screw M3 + nut (fasteners.py)",
    "built": true
+  },
+  {
+   "a": "carriage end plate -1",
+   "b": "carriage motor cord",
+   "gap": 0.2055,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "carriage end plate -1",
@@ -33231,7 +34006,7 @@
   },
   {
    "a": "escapement bracket",
-   "b": "screw M3 0419",
+   "b": "screw M3 0413",
    "gap": 0.0,
    "overlap": 30.86,
    "allow": false,
@@ -33246,7 +34021,7 @@
   },
   {
    "a": "escapement bracket",
-   "b": "insert M3 0419",
+   "b": "insert M3 0413",
    "gap": 0.0,
    "overlap": 27.675,
    "allow": false,
@@ -33351,6 +34126,60 @@
    "source": "auto:pose",
    "status": "modeled",
    "fastener": null
+  },
+  {
+   "a": "escapement stop",
+   "b": "escapement stop return tape",
+   "gap": 0.0029,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "escapement stop return tape",
+   "b": "escapement stop return spring",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "escapement stop return spring",
+   "b": "escapement stop return post",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "escapement stop return post",
+   "b": "screw M5 0414",
+   "gap": 0.0,
+   "overlap": 181.147,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×10 с цилиндрической головкой"
   },
   {
    "a": "back lever B",
@@ -36181,7 +37010,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "screw M2 0420",
+   "b": "screw M2 0422",
    "gap": 0.0,
    "overlap": 18.35,
    "allow": false,
@@ -36196,7 +37025,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "insert M2 0420",
+   "b": "insert M2 0422",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -36211,7 +37040,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "screw M3 0421",
+   "b": "screw M3 0423",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -36226,7 +37055,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "insert M3 0421",
+   "b": "insert M3 0423",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -36241,7 +37070,7 @@
   },
   {
    "a": "cam rod guide cap",
-   "b": "screw M2 0420",
+   "b": "screw M2 0422",
    "gap": 0.0,
    "overlap": 12.227,
    "allow": false,
@@ -36256,7 +37085,7 @@
   },
   {
    "a": "cam rod guide cap",
-   "b": "insert M2 0420",
+   "b": "insert M2 0422",
    "gap": 0.0,
    "overlap": 19.516,
    "allow": false,
@@ -36409,7 +37238,7 @@
   },
   {
    "a": "cycle bearing block 171",
-   "b": "screw M3 0421",
+   "b": "screw M3 0423",
    "gap": 0.0,
    "overlap": 30.844,
    "allow": false,
@@ -36424,7 +37253,7 @@
   },
   {
    "a": "cycle bearing block 171",
-   "b": "insert M3 0421",
+   "b": "insert M3 0423",
    "gap": 0.0,
    "overlap": 27.641,
    "allow": false,
@@ -37449,6 +38278,309 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "carriage motor arbor",
+   "gap": 0.0496,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "ось поворачивают ключом, чтобы поставить натяг; держит её храповик, собачка — гибкий язычок кронштейна (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "carriage motor ratchet",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "храповик поворачивается с осью под кронштейном; гибкий язычок кронштейна — его собачка (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "carriage motor barrel",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "барабан вращается на оси и опирается торцом на поясок кронштейна (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "carriage motor pulley pin",
+   "gap": 0.0,
+   "overlap": 1.806,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "carriage motor pulley pin в отверстии с натягом (пересечение 1.806 мм³)"
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "carriage motor pulley spacer",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "осевой упор: торец о торец, вращению не мешает (ред. 0.16f)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "screw M5 0415",
+   "gap": 0.0,
+   "overlap": 55.489,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×8 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage motor arbor",
+   "b": "carriage motor arbor clip",
+   "gap": 0.0,
+   "overlap": 5.979,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "carriage motor arbor в отверстии с натягом (пересечение 5.979 мм³)"
+  },
+  {
+   "a": "carriage motor arbor",
+   "b": "carriage motor ratchet",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "храповик на шлице оси (ред. 0.16f)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "spline",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage motor arbor",
+   "b": "carriage motor barrel",
+   "gap": 0.1983,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "барабан вращается на оси и опирается торцом на поясок кронштейна (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage motor arbor",
+   "b": "carriage drive spring",
+   "gap": 0.1965,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "carriage motor arbor",
+   "b": "carriage motor snail",
+   "gap": 0.0991,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "улитка — крышка барабана, вращается с ним на оси (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage motor arbor clip",
+   "b": "carriage motor snail",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "осевой упор: торец о торец, вращению не мешает (ред. 0.16f)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»",
+   "cover_deg": 172.7
+  },
+  {
+   "a": "carriage motor barrel",
+   "b": "carriage motor snail",
+   "gap": 0.2,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "улитка защёлкнута на барабан как крышка (ред. 0.16f)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "snap",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "carriage motor snail",
+   "b": "carriage motor cord A",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "шнур на улитке и ролике (ред. 0.16f)",
+   "range": {},
+   "type": "flex",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "carriage motor pulley pin",
+   "b": "carriage motor pulley spacer",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "втулка свободно надета на ось ролика (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage motor pulley pin",
+   "b": "carriage motor pulley clip",
+   "gap": 0.0,
+   "overlap": 1.42,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "carriage motor pulley pin в отверстии с натягом (пересечение 1.42 мм³)"
+  },
+  {
+   "a": "carriage motor pulley pin",
+   "b": "carriage motor pulley",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "ролик на подшипнике вращается на оси (ред. 0.16f)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "carriage motor pulley spacer",
+   "b": "carriage motor pulley",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "осевой упор: торец о торец, вращению не мешает (ред. 0.16f)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "carriage motor pulley clip",
+   "b": "carriage motor pulley",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16f», двигатель каретки",
+   "note": "осевой упор: торец о торец, вращению не мешает (ред. 0.16f)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "carriage motor pulley",
+   "b": "carriage motor cord",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "base plate",
@@ -39922,7 +41054,7 @@
   },
   {
    "a": "zero stop M bridge",
-   "b": "screw M3 0419",
+   "b": "screw M3 0413",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -39937,7 +41069,7 @@
   },
   {
    "a": "zero stop M bridge",
-   "b": "insert M3 0419",
+   "b": "insert M3 0413",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -39967,7 +41099,7 @@
   },
   {
    "a": "pusher guide hanger -1",
-   "b": "screw M2 0413",
+   "b": "screw M2 0416",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -61000,23 +62132,8 @@
    "basis": "крепёж в модели: винт M2×12 с цилиндрической головкой"
   },
   {
-   "a": "screw M2 0413",
-   "b": "nut M2 0413",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM2x25",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M2×25 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M3 0419",
-   "b": "insert M3 0419",
+   "a": "screw M3 0413",
+   "b": "insert M3 0413",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": false,
@@ -61030,8 +62147,53 @@
    "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
-   "a": "screw M2 0420",
-   "b": "insert M2 0420",
+   "a": "screw M5 0414",
+   "b": "T-nut M5 0414",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×10 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M5 0415",
+   "b": "T-nut M5 0415",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M2 0416",
+   "b": "nut M2 0416",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM2x25",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M2×25 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M2 0422",
+   "b": "insert M2 0422",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -61045,8 +62207,8 @@
    "basis": "крепёж в модели: винт M2×10 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0421",
-   "b": "insert M3 0421",
+   "a": "screw M3 0423",
+   "b": "insert M3 0423",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -61230,8 +62392,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510954749631,
-    "spread": 400.0567093795643
+    "ang": 48.00510932201716,
+    "spread": 313.83882632038956
    },
    "type": "cam",
    "fastener": null,
@@ -61248,8 +62410,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510954749634,
-    "spread": 400.0597031567043
+    "ang": 48.00510932201716,
+    "spread": 303.4249688369577
    },
    "type": "cam",
    "fastener": null,
@@ -61266,8 +62428,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510954749631,
-    "spread": 399.9572049271712
+    "ang": 48.00510932201714,
+    "spread": 313.64303336363866
    },
    "type": "cam",
    "fastener": null,
@@ -61311,8 +62473,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510954749631,
-    "spread": 399.3973340248865
+    "ang": 48.00510932201714,
+    "spread": 302.8573831394289
    },
    "type": "cam",
    "fastener": null,
@@ -61329,8 +62491,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.005111078256945,
-    "spread": 1432.4541101574405
+    "ang": 48.00511085277777,
+    "spread": 88.88808448821099
    },
    "type": "cam",
    "fastener": null,
@@ -61347,8 +62509,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510931164923,
-    "spread": 327.8556762963595
+    "ang": 48.005109319264406,
+    "spread": 100.16411928394179
    },
    "type": "cam",
    "fastener": null,
@@ -61365,8 +62527,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.005109311649214,
-    "spread": 261.85681891298185
+    "ang": 48.005109319264434,
+    "spread": 86.43458895282696
    },
    "type": "cam",
    "fastener": null,
@@ -61383,8 +62545,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510931164923,
-    "spread": 328.26775315598746
+    "ang": 48.005109319264434,
+    "spread": 117.90485921697629
    },
    "type": "cam",
    "fastener": null,
@@ -61401,8 +62563,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510931164923,
-    "spread": 295.2407327458475
+    "ang": 48.00510931926448,
+    "spread": 49.90348548731792
    },
    "type": "cam",
    "fastener": null,
@@ -61413,14 +62575,14 @@
   {
    "a": "feeler H",
    "b": "code comb 10",
-   "gap": 25.3598,
+   "gap": 13.8236,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.005112030865114,
-    "spread": 533.7261351842129
+    "ang": 48.00511203848051,
+    "spread": 58.74551594203639
    },
    "type": "cam",
    "fastener": null,
@@ -61431,14 +62593,14 @@
   {
    "a": "feeler W",
    "b": "code comb 10",
-   "gap": 27.0361,
+   "gap": 16.7009,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.005112030865114,
-    "spread": 532.2011389795294
+    "ang": 48.00511203848046,
+    "spread": 71.68470780725556
    },
    "type": "cam",
    "fastener": null,
@@ -61449,14 +62611,14 @@
   {
    "a": "feeler B",
    "b": "code comb 10",
-   "gap": 26.2327,
+   "gap": 15.3663,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.005112030865114,
-    "spread": 532.5388761416945
+    "ang": 48.0051120384805,
+    "spread": 129.27220053939865
    },
    "type": "cam",
    "fastener": null,
