@@ -42,6 +42,12 @@ RAILS_RE = 'rail MGN12'
 import re
 ROD = re.compile(r'(axle|shaft|\bpin\b|\brod\b|\baxis\b|arbor|spindle)')
 MANUAL = {
+    # rev. 0.16g: the carriage motor's bracket on its post: two M5 into T-nuts in the post's slot, one above the other on
+    # the bracket's web (the plan found room for one; with one the bracket is held from turning by friction alone)
+    ('carriage motor bracket', 'carriage post lo -1'): [
+        dict(type='tnut', size='M5', p=[-227.0, 58.0, zz], d=[-1.0, 0.0, 0.0], L=8, q=[-230.0, 58.0, zz], ax=[0.0, 0.0, 1.0],
+             side=[0.0, 1.0, 0.0], tA=3.0, csk=False, ears=[], a='carriage motor bracket', b='carriage post lo -1')
+        for zz in (47.0, 36.0)],
     # rev. 0.16c: the return lever's grip, as the registry says it: the arm's end (Д16Т 2 mm, 6 mm wide) lies in the
     # grip's slot; an M3 x 8 from the grip's top in a counterbore (the head inside the grip), through the arm, into an
     # M3 x 4 insert in the grip's lower half (pressed in from below, a floor of 1 mm). The plan cannot find it: the head

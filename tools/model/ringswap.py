@@ -44,8 +44,35 @@ def hits(M, others):
     return out
 
 
-def is_unit(n):
+def _own_fasteners():
+    """rev. 0.16g: the fasteners that hold the ring's own parts together (the type blocks' M2 setting screws in the
+    ring's rim): they leave with the ring. Before, the check left them in the machine and found the ring's way
+    'blocked' by its own screws (from 0.16b, when the fasteners came into the model, to 0.16f)."""
+    import fasteners as FA
+    F = FA.load() or {}
+    own = set()
+    for i, e in enumerate(F.get('fasteners', [])):
+        if _unit_part(e['a']) and _unit_part(e['b']):
+            own.add(f'{i + 1:04d}')
+    return own
+
+
+def _unit_part(n):
     return n.startswith(UNIT) and not n.startswith(('font ring dowels', 'font ring screws', 'font ring inserts'))
+
+
+_OWN = None
+
+
+def is_unit(n):
+    global _OWN
+    if _unit_part(n):
+        return True
+    if n.split()[0] in ('screw', 'insert', 'nut', 'T-nut', 'grub', 'washer'):
+        if _OWN is None:
+            _OWN = _own_fasteners()
+        return n.split()[-1].split('/')[0] in _OWN
+    return False
 
 
 def run():

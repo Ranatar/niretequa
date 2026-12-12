@@ -3153,7 +3153,7 @@
    "fastener": "screw M5 + T-nut",
    "status": "modeled",
    "source": "doc",
-   "basis": "крепёж построен: 1 × screw M5 + T-nut (fasteners.py)",
+   "basis": "крепёж построен: 2 × screw M5 + T-nut (fasteners.py)",
    "built": true
   },
   {
@@ -3189,6 +3189,21 @@
   {
    "a": "carriage post lo -1",
    "b": "T-nut M5 0415",
+   "gap": 0.11,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: Т-гайка M5 для паза 6 профиля 2020"
+  },
+  {
+   "a": "carriage post lo -1",
+   "b": "T-nut M5 0416",
    "gap": 0.11,
    "overlap": 0.0,
    "allow": false,
@@ -22721,7 +22736,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "screw M2 0416",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 45.922,
    "allow": false,
@@ -22736,7 +22751,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "nut M2 0416",
+   "b": "nut M2 0417",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -25125,21 +25140,6 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M2 0417",
-   "gap": 0.0,
-   "overlap": 15.307,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM2x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
-  },
-  {
-   "a": "U-frame base",
    "b": "screw M2 0418",
    "gap": 0.0,
    "overlap": 15.307,
@@ -25156,6 +25156,21 @@
   {
    "a": "U-frame base",
    "b": "screw M2 0419",
+   "gap": 0.0,
+   "overlap": 15.307,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM2x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
+  },
+  {
+   "a": "U-frame base",
+   "b": "screw M2 0420",
    "gap": 0.0,
    "overlap": 15.307,
    "allow": false,
@@ -25795,7 +25810,7 @@
   },
   {
    "a": "tape slider MGN7C",
-   "b": "screw M2 0420",
+   "b": "screw M2 0421",
    "gap": 0.0,
    "overlap": 6.123,
    "allow": false,
@@ -25810,7 +25825,7 @@
   },
   {
    "a": "tape slider MGN7C",
-   "b": "screw M2 0421",
+   "b": "screw M2 0422",
    "gap": 0.0,
    "overlap": 6.123,
    "allow": false,
@@ -25864,7 +25879,7 @@
   },
   {
    "a": "tape clamp",
-   "b": "screw M2 0420",
+   "b": "screw M2 0421",
    "gap": 0.0,
    "overlap": 8.687,
    "allow": false,
@@ -25879,7 +25894,7 @@
   },
   {
    "a": "tape clamp",
-   "b": "screw M2 0421",
+   "b": "screw M2 0422",
    "gap": 0.0,
    "overlap": 8.687,
    "allow": false,
@@ -26740,7 +26755,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0417",
+   "b": "screw M2 0418",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -26755,7 +26770,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0418",
+   "b": "screw M2 0419",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -27705,7 +27720,7 @@
   },
   {
    "a": "lift bellcrank bracket",
-   "b": "screw M2 0419",
+   "b": "screw M2 0420",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -37010,7 +37025,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "screw M2 0422",
+   "b": "screw M2 0423",
    "gap": 0.0,
    "overlap": 18.35,
    "allow": false,
@@ -37025,7 +37040,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "insert M2 0422",
+   "b": "insert M2 0423",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -37040,7 +37055,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "screw M3 0423",
+   "b": "screw M3 0424",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -37055,7 +37070,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "insert M3 0423",
+   "b": "insert M3 0424",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -37070,7 +37085,7 @@
   },
   {
    "a": "cam rod guide cap",
-   "b": "screw M2 0422",
+   "b": "screw M2 0423",
    "gap": 0.0,
    "overlap": 12.227,
    "allow": false,
@@ -37085,7 +37100,7 @@
   },
   {
    "a": "cam rod guide cap",
-   "b": "insert M2 0422",
+   "b": "insert M2 0423",
    "gap": 0.0,
    "overlap": 19.516,
    "allow": false,
@@ -37238,7 +37253,7 @@
   },
   {
    "a": "cycle bearing block 171",
-   "b": "screw M3 0423",
+   "b": "screw M3 0424",
    "gap": 0.0,
    "overlap": 30.844,
    "allow": false,
@@ -37253,7 +37268,7 @@
   },
   {
    "a": "cycle bearing block 171",
-   "b": "insert M3 0423",
+   "b": "insert M3 0424",
    "gap": 0.0,
    "overlap": 27.641,
    "allow": false,
@@ -38358,6 +38373,21 @@
   {
    "a": "carriage motor bracket",
    "b": "screw M5 0415",
+   "gap": 0.0,
+   "overlap": 55.489,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×8 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage motor bracket",
+   "b": "screw M5 0416",
    "gap": 0.0,
    "overlap": 55.489,
    "allow": false,
@@ -41099,7 +41129,7 @@
   },
   {
    "a": "pusher guide hanger -1",
-   "b": "screw M2 0416",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -62177,8 +62207,23 @@
    "basis": "крепёж в модели: винт M5×8 с цилиндрической головкой"
   },
   {
-   "a": "screw M2 0416",
-   "b": "nut M2 0416",
+   "a": "screw M5 0416",
+   "b": "T-nut M5 0416",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M2 0417",
+   "b": "nut M2 0417",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -62192,8 +62237,8 @@
    "basis": "крепёж в модели: винт M2×25 с цилиндрической головкой"
   },
   {
-   "a": "screw M2 0422",
-   "b": "insert M2 0422",
+   "a": "screw M2 0423",
+   "b": "insert M2 0423",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -62207,8 +62252,8 @@
    "basis": "крепёж в модели: винт M2×10 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0423",
-   "b": "insert M3 0423",
+   "a": "screw M3 0424",
+   "b": "insert M3 0424",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,

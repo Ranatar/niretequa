@@ -213,7 +213,7 @@ def parts(st, Part, COL, cached):
             box(x + 21.2, x + 22.4, y - 1.2, y + 1.2, Z_UP[0] + 0.3, Z_UA[1])
     rout = 0.0 if st.u_in else 3.0
     add('escapement stop finger', 'print', rotz(cached('escUF', ufinger).translate((rout, 0, 0)), th_u, x, y), COL['esc'],
-        'esc_finger', 'PETG', 'палец U: ползун в пазу рычага; в покое выведен из зубьев на 3 мм, входит перед спуском; на рабочей грани накладка из полиуретана 1 мм (ред. 0.14)', 'followW')
+        'esc_finger', 'PETG', 'палец U: ползун в пазу рычага; в покое выведен из зубьев на 3 мм, входит перед спуском; на рабочей грани накладка 1 мм из малоупругого полиуретана, упругость по отскоку не более 6 % (ред. 0.14; ред. 0.16g — малоупругий)', 'followW')
     # tape (machine frame): from rod X's end along the drum's bottom, wrapped CCW to its anchor; the drum turns CW
     a_anchor = 40.0 - PITCH * (s_w + st.pm_u)
     tp = box(-6.0, 0.0, y - R_DRUM - 0.1, y - R_DRUM, Z_UD[0] + 0.25, Z_UD[1] - 0.25) + \

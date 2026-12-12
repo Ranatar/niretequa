@@ -136,10 +136,10 @@ def build():
     out.append(sp('stop carrier spring', 'stop carrier', 'stop carrier rod clip 0', 'compression', source='note stop carrier: «пружина к ролику»', status='missing',
                   part='stop carrier spring', note='ред. 0.16e: деталь в модели: сжатия на направляющей от шплинта к бобышке каретки (была растяжения)'))
     out.append(sp('carriage drive spring', 'carriage motor barrel', 'carriage motor arbor', 'спиральная в барабане, с улиткой (двигатель каретки)', preload=P.CAR_SPRING_N,
-                  source='ред. 0.14: params.CAR_SPRING_N (узел D: подача с 200°; ступень 2б: 7 Н — успокоение на пальце U до собачки Д на настоящем законе вала)', status='decided',
+                  source='ред. 0.14: params.CAR_SPRING_N (узел D: подача с 200°; ступень 2б: 7 Н — успокоение на пальце U до собачки Д на настоящем законе вала); ред. 0.16g: 8 Н — с инерцией двигателя', status='decided',
                   part='carriage drive spring',
-                  note='ред. 0.16f: деталь в модели — лента 13×0,2×1470 мм в барабане Ø31 на левой стойке каретки; улитка R 9,5→5 мм выравнивает тягу шнура до 7 Н по всей строке '
-                       '(момент пружины 66,5→35 Н·мм); натяг — храповиком на оси; инерция барабана в узле D (на радиусе 5 мм)'))
+                  note='ред. 0.16f: деталь в модели — лента 13×0,2×1470 мм в барабане Ø31 на левой стойке каретки; улитка R 9,5→5 мм выравнивает тягу шнура до 8 Н по всей строке '
+                       '(ред. 0.16g; момент пружины 76→40 Н·мм, натяг 5,4 оборота в конце строки); натяг — храповиком на оси; инерция барабана в узле D (на радиусе 5 мм)'))
     # rev. 0.16e: these two are not separate springs: the pawl and the lever are printed flexures
     out.append(sp('W latch pawl spring', 'W latch pawl', 'W wire bracket', 'flat (гибкая собачка)', source='contacts: собачка на храповой планке W', status='missing',
                   part='W latch pawl', note='ред. 0.16e: отдельной пружины нет — собачка гибкая: её верхнее плечо 3×2 мм PETG прижато к храповой планке'))

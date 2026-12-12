@@ -15,7 +15,7 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 1971
+  "parts": 1973
  },
  "readings": {
   "design": {
@@ -32877,6 +32877,17 @@
    "margin": null
   },
   {
+   "part": "carriage post lo -1",
+   "to": "T-nut M5 0416",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 41.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
    "part": "carriage post hi -1",
    "to": "carriage rod hi",
    "fastener": "screw M3",
@@ -35309,17 +35320,6 @@
   },
   {
    "part": "U-frame base",
-   "to": "screw M2 0417",
-   "fastener": "screwM2x8",
-   "status": "modeled",
-   "mass_g": 798.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "U-frame base",
    "to": "screw M2 0418",
    "fastener": "screwM2x8",
    "status": "modeled",
@@ -35332,6 +35332,17 @@
   {
    "part": "U-frame base",
    "to": "screw M2 0419",
+   "fastener": "screwM2x8",
+   "status": "modeled",
+   "mass_g": 798.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "U-frame base",
+   "to": "screw M2 0420",
    "fastener": "screwM2x8",
    "status": "modeled",
    "mass_g": 798.7,
@@ -35386,7 +35397,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "screw M2 0416",
+   "to": "screw M2 0417",
    "fastener": "screwM2x25",
    "status": "modeled",
    "mass_g": 22.0,
@@ -35397,7 +35408,7 @@
   },
   {
    "part": "pusher guide",
-   "to": "nut M2 0416",
+   "to": "nut M2 0417",
    "fastener": "nutM2",
    "status": "modeled",
    "mass_g": 22.0,
@@ -44300,5 +44311,5 @@
   ]
  },
  "n_missing": 261,
- "time_s": 443.0
+ "time_s": 259.6
 }

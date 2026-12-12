@@ -2306,9 +2306,10 @@ PINCH_POST_DZ = 8.5                   # rev. 0.16: the boss under the roller's a
 
 # rev. 0.16f: the carriage motor. A spiral spring in a barrel turns a snail (a drum whose groove runs from R 9.5 down to
 # R 5): the cord comes off it round a pulley and along X to the lug under the left end plate. The spring is weakest
-# at the end of a line, where the cord is on the small radius: the pull is the same 7 N (params.CAR_SPRING_N) along
+# at the end of a line, where the cord is on the small radius: the pull is the same 8 N (params.CAR_SPRING_N; 7 N in 0.16f) along
 # the whole line (the snail's groove is cut to the spring's own curve on the bench). The spring: strip 13 x 0.2 mm,
-# 1.47 m, 4.7 turns of preload at the end of a line, 4.2 turns more at its start; 770 MPa at most -- a long life.
+# 1.47 m, 5.4 turns of preload at the end of a line (rev. 0.16g: 8 N; 4.7 turns for 7 N), 4.2 turns more at its start,
+# 9.6 of the 15.5 the strip can take between arbor and wall; 880 MPa at most (770 at 7 N) -- a long life for one turn a line.
 # The preload is set by turning the arbor (a ratchet and a click under the bracket). Under the carriage's path at its
 # left end, the carriage passes over it (the snail's top 4 mm under the end plate at the end of a line).
 CM_C = (-211.0, 46.0)            # the barrel's axis

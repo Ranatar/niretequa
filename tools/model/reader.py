@@ -129,7 +129,8 @@ SPR_X = 15.5                   # guide rods and springs, either side of the feel
 YOKE_X = 16.7
 SPR_RODS_R = 0.5
 STOP_Y = P.AXIS_Y - 14.0       # the back stops' front face
-SPR_SPEC = {'W': (0.19, 122), 'B': (0.17, 118), 'C': (0.17, 113), 'H': (0.17, 113)}   # wire, active coils (mean dia. 1.9); solid <= 23.2 mm
+SPR_SPEC = {'W': (0.18, 104), 'B': (0.16, 107), 'C': (0.17, 119), 'H': (0.17, 113)}   # wire, active coils (mean dia. 1.9); solid <= 23.2 mm
+# (rev. 0.16g: lighter W, B, C -- params.READ_F_SPRING; the rate goes as d^4 / n, the lengths and so READ_F_RATIO stay)
 
 
 def yoke_y(t):

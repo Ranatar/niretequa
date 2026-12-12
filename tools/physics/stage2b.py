@@ -534,7 +534,7 @@ def _lhs_job(arg):
     if tr.stall is not None:
         row['stall_deg'] = tr.stall
         return row
-    nk = dict(C=dict(e=0.1 + 0.6 * x[6], t_c=(0.1 + 0.4 * x[7]) * 1e-3), D=dict(k=10 ** (math.log10(0.15e6) + x[8] * math.log10(4)), e=0.1 + 0.25 * x[9]))
+    nk = dict(C=dict(e=0.1 + 0.6 * x[6], t_c=(0.1 + 0.4 * x[7]) * 1e-3), D=dict(k=10 ** (math.log10(0.15e6) + x[8] * math.log10(4)), e=P.CAR_STOP_E[0] + (P.CAR_STOP_E[1] - P.CAR_STOP_E[0]) * x[9]))   # rev. 0.16g: the pad's spread
     res = run_law(ch, tr, nk)
     row.update(T=tr.T, crit=res['crit'], blow=res['C'].get('impact_deg'), D_margin_ms=res['D'].get('margin_ms'),
                feel=res['F'].get('arrive_max_deg'), follow=res['follow']['min_margin_N'], E_stop_mJ=res['E']['E_stop_mJ'],

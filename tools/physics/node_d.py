@@ -222,7 +222,7 @@ def main():
     rng = np.random.default_rng(2); lh = []
     for _ in range(200):
         u = rng.random(6)
-        mu = 0.002 + 0.008 * u[0]; k = 10 ** (math.log10(0.15e6) + u[1] * math.log10(4)); e = 0.1 + 0.25 * u[2]; dr = 0.05 + 0.25 * u[3]   # pad: e <= 0.35
+        mu = 0.002 + 0.008 * u[0]; k = 10 ** (math.log10(0.15e6) + u[1] * math.log10(4)); e = P.CAR_STOP_E[0] + (P.CAR_STOP_E[1] - P.CAR_STOP_E[0]) * u[2]; dr = 0.05 + 0.25 * u[3]   # pad (rev. 0.16g: params.CAR_STOP_E)
         mm, mmw = masses(0.35 + 0.65 * u[4]); w = 4 + int(u[5] * 14)
         dd = DEG_T['light'] + (DEG_T['worst'] - DEG_T['light']) * rng.random()
         r = feed(P.CAR_SPRING_N, w, mm, mmw, mu=mu, k=k, e=e, drag=dr, deg_t=dd)

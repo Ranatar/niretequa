@@ -65,7 +65,10 @@ TAB_W = 3.0                      # tab width along the ring (the feeler is 1.6 m
 TAB_H = 2.2                      # tab height (z); rev. 0.15: 2.2 (was 2.6) for the fourth tab H
 READ_DZ = {'W': 3.9, 'B': 1.3, 'C': -1.3, 'H': -3.9}   # tab rows of a cell, mm above the centre of the row (rev. 0.15: four, 2.6 apart)
 READ_CH = ('W', 'B', 'C', 'H')   # rev. 0.15: H -- the height of the tehta over this letter (heights.py)
-READ_F_SPRING = {'W': 1.00, 'B': 0.75, 'C': 0.78, 'H': 0.78}  # rev. 0.14 stage 2b (were 0.82 / 0.62 / 0.66): on the shaft's real law, with the speed-capping governor
+READ_F_SPRING = {'W': 0.95, 'B': 0.65, 'C': 0.74, 'H': 0.78}  # rev. 0.16g (were 1.00 / 0.75 / 0.78 from rev. 0.14 stage 2b): the pairs of 0.16f push hardest
+# at rest, where the read cam ends their retraction -- the least torque on the shaft rose 4 %, the margin to the spring's
+# low point shrank to 3 %; lighter, it is 11 % (35.0 of 39.4 mN m), node F still has 12-14 % over its need for W and C
+# (0.83 / 0.64 N), the feelers arrive by 143.6 deg at worst in the spread of stage 2b (145 needed)
 # rev. 0.16f: the feeler springs are two compression springs either side of each feeler (reader.py); READ_F_SPRING is
 # their force on the average over the full stroke (so the work along it is the old constant spring's: the same speed
 # at the far tab, the same pull on the read cam); at rest READ_F_RATIO times their force at the full stroke (read_f)
@@ -161,7 +164,12 @@ if __name__ == '__main__':
 
 # rev. 0.14 (physics checks): carriage drive spring (constant-force spring motor), N -- sized by node D for the feed
 # window 200..325 deg at the governor's free speed; key return springs on the stems, N (node A)
-CAR_SPRING_N = 7.0            # rev. 0.14 stage 2b (was 4.0): the carriage settles on U before D on the real law;            # rev. 0.14 (node D): constant-force carriage motor; settled on U (elastomer pad) by 315 deg
+CAR_SPRING_N = 8.0            # rev. 0.16g (was 7.0): with the carriage motor's inertia (0.16f) the widest letters did not
+# settle on U before D in the spread of stage 2b (24 of 351); 8 N and the pad's rebound held to CAR_STOP_E settle them all
+# (the motor's preload 0.7 turn more); rev. 0.14 stage 2b (was 4.0): the carriage settles on U before D on the real law;            # rev. 0.14 (node D): constant-force carriage motor; settled on U (elastomer pad) by 315 deg
+CAR_STOP_E = (0.10, 0.25)     # rev. 0.16g: the restitution of U's finger pad on the carriage's tooth, the spread (stage 2b,
+# node D): a low-rebound polyurethane (rebound resilience <= 6 %, e = sqrt of it); was 0.10..0.35 -- an ordinary PU, whose
+# rebounds above 0.25 kept the widest letters from settling before D
 KEY_RETURN_N = 0.2            # rev. 0.14 (node A): return spring on each key stem (0.09 N was short)
 # rev. 0.14b: the return spring is under the lever (a stem has no room for it), on a bar at y = KRS_Y; one spring for all
 # keys: KRS_PRE at rest gives KEY_RETURN_N at the key of the longest lever (spaces), more on the shorter ones
