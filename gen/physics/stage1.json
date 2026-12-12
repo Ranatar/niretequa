@@ -30,6 +30,7 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "hammer rod return spring",
     "rotate tape tensioner spring",
     "selector bar return spring r1",
     "selector bar return spring r2",
@@ -39,6 +40,13 @@
     "selector bar return spring l2",
     "selector bar return spring l4",
     "row detent wedge spring",
+    "latch pin spring r1",
+    "latch pin spring r2",
+    "latch pin spring r4",
+    "latch pin spring r8",
+    "latch pin spring l1",
+    "latch pin spring l2",
+    "latch pin spring l4",
     "rotate slider return spring r1",
     "rotate slider return spring r2",
     "rotate slider return spring r4",
@@ -56,7 +64,11 @@
     "feeler spring H +1",
     "H carrier spring",
     "shift rocker spring",
+    "return lever spring",
+    "escapement dog spring",
     "stop carrier spring",
+    "read lock spring",
+    "hammer lock spring",
     "key return spring k00",
     "key return spring k01",
     "key return spring k02",
@@ -105,24 +117,17 @@
     "key return spring space6",
     "pinch spring -1",
     "pinch spring +1",
-    "ribbon vibrator spring"
+    "ribbon vibrator spring",
+    "detent pawl spring"
    ],
    "springs_not_applied": [
     "slide return spring",
     "hammer spring",
-    "hammer rod return spring",
     "hammer sear spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
-    "latch pin spring r1",
-    "latch pin spring r2",
-    "latch pin spring r4",
-    "latch pin spring r8",
-    "latch pin spring l1",
-    "latch pin spring l2",
-    "latch pin spring l4",
     "escapement stop return spring",
     "memory pawl spring B",
     "sector return spring B",
@@ -132,9 +137,7 @@
     "sector return spring H",
     "shift drive spring",
     "shift detent spring",
-    "return lever spring",
     "line space pawl spring",
-    "escapement dog spring",
     "back pawl spring",
     "bksp link spring",
     "back link spring",
@@ -144,10 +147,7 @@
     "W latch pawl",
     "pm-u eccentric",
     "carriage release key spring",
-    "read lock spring",
-    "hammer lock spring",
-    "cycle stop latch spring",
-    "detent pawl spring"
+    "cycle stop latch spring"
    ],
    "not_connected": [],
    "attitudes": {
@@ -157,41 +157,7 @@
       0,
       -1
      ],
-     "unheld": [
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.028,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -610,6 +576,14 @@
        "mass_g": 0.6
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -691,26 +665,7 @@
       -0.08715574274765817,
       -0.9961946980917455
      ],
-     "unheld": [
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.026,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -1419,6 +1374,14 @@
        "mass_g": 0.6
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -1527,24 +1490,6 @@
         0.0,
         0.0,
         -0.022
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.031,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -2089,6 +2034,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -2197,24 +2150,6 @@
         0.0,
         0.0,
         -0.035
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.033,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -2736,13 +2671,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -2755,13 +2683,6 @@
         "read slide C"
        ],
        "mass_g": 1.57
-      },
-      {
-       "body": 281,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -2786,6 +2707,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 291,
@@ -2908,26 +2837,7 @@
       0,
       -0.9961946980917455
      ],
-     "unheld": [
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.024,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -3491,6 +3401,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 291,
@@ -4329,6 +4247,14 @@
        "mass_g": 0.6
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -4456,39 +4382,6 @@
          ],
          0.05,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.035,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -5029,6 +4922,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -5156,39 +5057,6 @@
          ],
          0.05,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.044,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -5706,13 +5574,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -5725,13 +5586,6 @@
         "read slide C"
        ],
        "mass_g": 1.57
-      },
-      {
-       "body": 281,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -5756,6 +5610,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 291,
@@ -5878,41 +5740,7 @@
       0,
       -0.9659258262890683
      ],
-     "unheld": [
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.029,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -6476,6 +6304,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 291,
@@ -7307,6 +7143,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -7434,39 +7278,6 @@
          ],
          0.05,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.039,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -8007,6 +7818,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -8134,39 +7953,6 @@
          ],
          0.65,
          "read rocker axle"
-        ]
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.058,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
         ]
        ]
       }
@@ -8698,13 +8484,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
        "body": 277,
        "parts": [
         "read slide B"
@@ -8717,13 +8496,6 @@
         "read slide C"
        ],
        "mass_g": 1.57
-      },
-      {
-       "body": 281,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
       },
       {
        "body": 286,
@@ -8748,6 +8520,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 291,
@@ -8942,39 +8722,6 @@
          "read rocker axle"
         ]
        ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.04,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
       }
      ],
      "friction_only": [
@@ -9542,6 +9289,14 @@
        "mass_g": 0.05
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 291,
        "parts": [
         "return lever",
@@ -9683,24 +9438,6 @@
        ],
        "slack_M": [
         -0.389,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.007,
-        -0.062,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
         0.0,
         0.0
        ]
@@ -9899,20 +9636,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
-       "body": 281,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
-      },
-      {
        "body": 286,
        "parts": [
         "pinch roller -1",
@@ -9935,6 +9658,22 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
+       "body": 293,
+       "parts": [
+        "escapement dog",
+        "dog release wire end"
+       ],
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -10013,24 +9752,6 @@
         -0.604,
         0.0,
         -0.121
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        -0.013,
-        -0.044,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -10259,6 +9980,22 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
+       "body": 293,
+       "parts": [
+        "escapement dog",
+        "dog release wire end"
+       ],
+       "mass_g": 0.27
       },
       {
        "body": 295,
@@ -10972,6 +10709,14 @@
        "mass_g": 1.19
       },
       {
+       "body": 244,
+       "parts": [
+        "detent pawl",
+        "row detent link"
+       ],
+       "mass_g": 8.42
+      },
+      {
        "body": 246,
        "parts": [
         "hammer trip link",
@@ -10985,6 +10730,14 @@
         "hammer"
        ],
        "mass_g": 4.55
+      },
+      {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 293,
@@ -11048,24 +10801,6 @@
         -0.712,
         0.0,
         -0.045
-       ]
-      },
-      {
-       "body": 290,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        -0.001,
-        -0.03,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -11489,6 +11224,14 @@
        "mass_g": 0.15
       },
       {
+       "body": 290,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 293,
        "parts": [
         "escapement dog",
@@ -11535,230 +11278,6 @@
       1
      ],
      "unheld": [
-      {
-       "body": 210,
-       "parts": [
-        "rotate latch pin r1"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "rotate drive bail"
-        ]
-       ]
-      },
-      {
-       "body": 212,
-       "parts": [
-        "rotate latch pin r2"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "rotate drive bail"
-        ]
-       ]
-      },
-      {
-       "body": 214,
-       "parts": [
-        "rotate latch pin r4"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "rotate drive bail"
-        ]
-       ]
-      },
-      {
-       "body": 216,
-       "parts": [
-        "rotate latch pin r8"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "rotate drive bail"
-        ]
-       ]
-      },
-      {
-       "body": 228,
-       "parts": [
-        "lift latch pin l1"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "lift drive bail"
-        ]
-       ]
-      },
-      {
-       "body": 230,
-       "parts": [
-        "lift latch pin l2"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "lift drive bail"
-        ]
-       ]
-      },
-      {
-       "body": 232,
-       "parts": [
-        "lift latch pin l4"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 1.1,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          -0.0,
-          1.0
-         ],
-         1.1,
-         "lift drive bail"
-        ]
-       ]
-      },
       {
        "body": 280,
        "parts": [
@@ -12327,6 +11846,7 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "hammer rod return spring",
     "rotate tape tensioner spring",
     "selector bar return spring r1",
     "selector bar return spring r2",
@@ -12336,6 +11856,13 @@
     "selector bar return spring l2",
     "selector bar return spring l4",
     "row detent wedge spring",
+    "latch pin spring r1",
+    "latch pin spring r2",
+    "latch pin spring r4",
+    "latch pin spring r8",
+    "latch pin spring l1",
+    "latch pin spring l2",
+    "latch pin spring l4",
     "rotate slider return spring r1",
     "rotate slider return spring r2",
     "rotate slider return spring r4",
@@ -12353,7 +11880,11 @@
     "feeler spring H +1",
     "H carrier spring",
     "shift rocker spring",
+    "return lever spring",
+    "escapement dog spring",
     "stop carrier spring",
+    "read lock spring",
+    "hammer lock spring",
     "key return spring k00",
     "key return spring k01",
     "key return spring k02",
@@ -12402,24 +11933,17 @@
     "key return spring space6",
     "pinch spring -1",
     "pinch spring +1",
-    "ribbon vibrator spring"
+    "ribbon vibrator spring",
+    "detent pawl spring"
    ],
    "springs_not_applied": [
     "slide return spring",
     "hammer spring",
-    "hammer rod return spring",
     "hammer sear spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
-    "latch pin spring r1",
-    "latch pin spring r2",
-    "latch pin spring r4",
-    "latch pin spring r8",
-    "latch pin spring l1",
-    "latch pin spring l2",
-    "latch pin spring l4",
     "escapement stop return spring",
     "memory pawl spring B",
     "sector return spring B",
@@ -12429,9 +11953,7 @@
     "sector return spring H",
     "shift drive spring",
     "shift detent spring",
-    "return lever spring",
     "line space pawl spring",
-    "escapement dog spring",
     "back pawl spring",
     "bksp link spring",
     "back link spring",
@@ -12441,10 +11963,7 @@
     "W latch pawl",
     "pm-u eccentric",
     "carriage release key spring",
-    "read lock spring",
-    "hammer lock spring",
-    "cycle stop latch spring",
-    "detent pawl spring"
+    "cycle stop latch spring"
    ],
    "not_connected": [],
    "attitudes": {
@@ -12454,41 +11973,7 @@
       0,
       -1
      ],
-     "unheld": [
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.028,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ],
-       "verdict": "оседает",
-       "total_mm": 0.05,
-       "total_deg": 0.0,
-       "path": [
-        [
-         "сдвиг",
-         [
-          -0.0,
-          1.0,
-          -0.0
-         ],
-         0.05,
-         "return lever"
-        ]
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -12907,6 +12392,14 @@
        "mass_g": 0.6
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -12988,26 +12481,7 @@
       -0.08715574274765817,
       -0.9961946980917455
      ],
-     "unheld": [
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.026,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -13723,6 +13197,14 @@
        "mass_g": 0.6
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -13831,24 +13313,6 @@
         0.0,
         0.0,
         -0.022
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.031,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -14400,6 +13864,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -14508,24 +13980,6 @@
         0.0,
         0.0,
         -0.035
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.033,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -15047,13 +14501,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -15066,13 +14513,6 @@
         "read slide C"
        ],
        "mass_g": 1.57
-      },
-      {
-       "body": 282,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -15097,6 +14537,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 292,
@@ -15219,26 +14667,7 @@
       0,
       -0.9961946980917455
      ],
-     "unheld": [
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.024,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -15802,6 +15231,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 292,
@@ -16647,6 +16084,14 @@
        "mass_g": 0.6
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -16760,24 +16205,6 @@
         -0.019,
         0.0,
         -0.009
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.035,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -17324,6 +16751,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -17432,24 +16867,6 @@
         0.0,
         0.0,
         -0.065
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.044,
-        0.0
        ],
        "slack_M": [
         0.0,
@@ -17971,13 +17388,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -17990,13 +17400,6 @@
         "read slide C"
        ],
        "mass_g": 1.57
-      },
-      {
-       "body": 282,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -18021,6 +17424,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 292,
@@ -18143,26 +17554,7 @@
       0,
       -0.9659258262890683
      ],
-     "unheld": [
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.029,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      }
-     ],
+     "unheld": [],
      "friction_only": [
       {
        "body": 99,
@@ -18726,6 +18118,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 292,
@@ -19564,6 +18964,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -19677,24 +19085,6 @@
         -0.159,
         0.0,
         -0.018
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.039,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -20241,6 +19631,14 @@
        "mass_g": 1.57
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 292,
        "parts": [
         "return lever",
@@ -20352,24 +19750,6 @@
        ],
        "slack_M": [
         -0.036,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.058,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
         0.0,
         0.0
        ]
@@ -20902,13 +20282,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
        "body": 278,
        "parts": [
         "read slide B"
@@ -20921,13 +20294,6 @@
         "read slide C"
        ],
        "mass_g": 1.57
-      },
-      {
-       "body": 282,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
       },
       {
        "body": 287,
@@ -20952,6 +20318,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 292,
@@ -21090,24 +20464,6 @@
         -0.15,
         0.0,
         -0.049
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.0,
-        -0.04,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -21674,6 +21030,14 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 292,
@@ -21820,24 +21184,6 @@
         0.0,
         0.0
        ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        0.007,
-        -0.062,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
       }
      ],
      "friction_only": [
@@ -22033,20 +21379,6 @@
        "mass_g": 4.55
       },
       {
-       "body": 258,
-       "parts": [
-        "hammer lock pin"
-       ],
-       "mass_g": 1.56
-      },
-      {
-       "body": 282,
-       "parts": [
-        "read lock pin"
-       ],
-       "mass_g": 1.34
-      },
-      {
        "body": 287,
        "parts": [
         "pinch roller -1",
@@ -22069,6 +21401,22 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
+       "body": 294,
+       "parts": [
+        "escapement dog",
+        "dog release wire end"
+       ],
+       "mass_g": 0.27
       },
       {
        "body": 296,
@@ -22147,24 +21495,6 @@
         -0.604,
         0.0,
         -0.121
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        -0.013,
-        -0.044,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -22393,6 +21723,22 @@
         "line space pawl"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
+       "body": 294,
+       "parts": [
+        "escapement dog",
+        "dog release wire end"
+       ],
+       "mass_g": 0.27
       },
       {
        "body": 296,
@@ -23106,6 +22452,14 @@
        "mass_g": 1.19
       },
       {
+       "body": 244,
+       "parts": [
+        "detent pawl",
+        "row detent link"
+       ],
+       "mass_g": 8.42
+      },
+      {
        "body": 246,
        "parts": [
         "hammer trip link",
@@ -23126,6 +22480,14 @@
         "hammer lock axle"
        ],
        "mass_g": 0.21
+      },
+      {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
       },
       {
        "body": 294,
@@ -23189,24 +22551,6 @@
         -0.712,
         0.0,
         -0.045
-       ]
-      },
-      {
-       "body": 291,
-       "parts": [
-        "line space rack",
-        "line space rack pin"
-       ],
-       "mass_g": 2.2,
-       "slack_F": [
-        -0.001,
-        -0.03,
-        0.0
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
        ]
       }
      ],
@@ -23637,6 +22981,14 @@
        "mass_g": 0.15
       },
       {
+       "body": 291,
+       "parts": [
+        "line space rack",
+        "line space rack pin"
+       ],
+       "mass_g": 2.2
+      },
+      {
        "body": 294,
        "parts": [
         "escapement dog",
@@ -23683,125 +23035,6 @@
       1
      ],
      "unheld": [
-      {
-       "body": 210,
-       "parts": [
-        "rotate latch pin r1"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 212,
-       "parts": [
-        "rotate latch pin r2"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 214,
-       "parts": [
-        "rotate latch pin r4"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 216,
-       "parts": [
-        "rotate latch pin r8"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 228,
-       "parts": [
-        "lift latch pin l1"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 230,
-       "parts": [
-        "lift latch pin l2"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
-      {
-       "body": 232,
-       "parts": [
-        "lift latch pin l4"
-       ],
-       "mass_g": 0.91,
-       "slack_F": [
-        0.0,
-        0.0,
-        -1.071
-       ],
-       "slack_M": [
-        0.0,
-        0.0,
-        0.0
-       ]
-      },
       {
        "body": 281,
        "parts": [
@@ -24315,6 +23548,7 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "hammer rod return spring",
     "rotate tape tensioner spring",
     "selector bar return spring r1",
     "selector bar return spring r2",
@@ -24324,6 +23558,13 @@
     "selector bar return spring l2",
     "selector bar return spring l4",
     "row detent wedge spring",
+    "latch pin spring r1",
+    "latch pin spring r2",
+    "latch pin spring r4",
+    "latch pin spring r8",
+    "latch pin spring l1",
+    "latch pin spring l2",
+    "latch pin spring l4",
     "rotate slider return spring r1",
     "rotate slider return spring r2",
     "rotate slider return spring r4",
@@ -24341,7 +23582,11 @@
     "feeler spring H +1",
     "H carrier spring",
     "shift rocker spring",
+    "return lever spring",
+    "escapement dog spring",
     "stop carrier spring",
+    "read lock spring",
+    "hammer lock spring",
     "key return spring k00",
     "key return spring k01",
     "key return spring k02",
@@ -24390,24 +23635,17 @@
     "key return spring space6",
     "pinch spring -1",
     "pinch spring +1",
-    "ribbon vibrator spring"
+    "ribbon vibrator spring",
+    "detent pawl spring"
    ],
    "springs_not_applied": [
     "slide return spring",
     "hammer spring",
-    "hammer rod return spring",
     "hammer sear spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
-    "latch pin spring r1",
-    "latch pin spring r2",
-    "latch pin spring r4",
-    "latch pin spring r8",
-    "latch pin spring l1",
-    "latch pin spring l2",
-    "latch pin spring l4",
     "escapement stop return spring",
     "memory pawl spring B",
     "sector return spring B",
@@ -24417,9 +23655,7 @@
     "sector return spring H",
     "shift drive spring",
     "shift detent spring",
-    "return lever spring",
     "line space pawl spring",
-    "escapement dog spring",
     "back pawl spring",
     "bksp link spring",
     "back link spring",
@@ -24429,10 +23665,7 @@
     "W latch pawl",
     "pm-u eccentric",
     "carriage release key spring",
-    "read lock spring",
-    "hammer lock spring",
-    "cycle stop latch spring",
-    "detent pawl spring"
+    "cycle stop latch spring"
    ],
    "not_connected": [],
    "unheld_work": 4
@@ -44311,5 +43544,5 @@
   ]
  },
  "n_missing": 261,
- "time_s": 259.6
+ "time_s": 319.2
 }

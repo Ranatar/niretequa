@@ -372,6 +372,34 @@ def statics(D, gdir, zero_mu=False, mu_scale=1.0):
 SPRING_PARTS = {'compression': None, 'extension': None}
 
 
+def _ray_end(S, D, nm, i, c0, u, pairs):
+    """rev. 0.16g: the body met by the spring's end along u: rays from the coil's middle (its axis and four lines at
+    0.85 of its radius, past a pin through the coil) to the first non-flexible neighbour (of the spring's contact pairs) hit within 0.6 mm of the coil's
+    end. Returns (body, point) or None."""
+    import trimesh
+    V = S.V[i]
+    half = float(np.ptp(V @ u)) / 2
+    w = np.cross(u, [1.0, 0.0, 0.0] if abs(u[0]) < 0.9 else [0.0, 1.0, 0.0]); w /= np.linalg.norm(w)
+    v = np.cross(u, w)
+    rad = float(np.max(np.linalg.norm((V - c0) - np.outer((V - c0) @ u, u), axis=1)))
+    origins = [c0 + o for o in (0 * w, 0.85 * rad * w, -0.85 * rad * w, 0.85 * rad * v, -0.85 * rad * v)]   # the wire's ring: past a pin through the coil
+    best = None
+    for pr in pairs:
+        if nm not in (pr['a'], pr['b']):
+            continue
+        o = pr['b'] if pr['a'] == nm else pr['a']
+        if is_flex(o) or o not in S.idx:
+            continue
+        j = S.idx[o]
+        tm = trimesh.Trimesh(S.V[j], S.F[j], process=False)
+        locs, ri, _ = tm.ray.intersects_location(np.array(origins), np.tile(u, (len(origins), 1)), multiple_hits=False)
+        for x in locs:
+            t = float((x - c0) @ u)
+            if abs(t - half) < 0.6 and (best is None or t < best[0]):
+                best = (t, int(D['body'][j]), x)
+    return None if best is None else (best[1], best[2])
+
+
 def spring_loads(D, springs, scale=1.0):
     """External wrenches of the springs that exist as parts (frame springs, slide return, O rod A): the preload along the
     spring's axis between the two bodies it touches at its two ends (compression pushes them apart, extension pulls)."""
@@ -406,6 +434,16 @@ def spring_loads(D, springs, scale=1.0):
                       and po.min() < float(c0 @ d) < po.max())         # the guide rod through the coil (rev. 0.14: it passes the middle)
             if abs(t) > 0.35 * np.ptp(V @ d) and not inside:
                 ends.setdefault(side, []).append((b, x))
+        if 1 not in ends or -1 not in ends:
+            # rev. 0.16g: a pair's nearest points say little when the neighbour runs along the coil (a guide's lips under
+            # the whole spring): its nearest point may be at the wrong end, and the wall at the other end is never seen
+            # (the line space rack's spring was skipped so, and the rack 'settled' 0.05 mm against the spring onto the
+            # lever). The end that is missing is found by rays from the coil's middle along its axis.
+            for side in (1, -1):
+                if side not in ends:
+                    hit = _ray_end(S, D, nm, i, c0, side * d, pairs)
+                    if hit is not None:
+                        ends[side] = [hit]
         if 1 not in ends or -1 not in ends:
             skipped.append(nm); continue
         F = sp_['preload'] * scale
