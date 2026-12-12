@@ -108,8 +108,10 @@
       }
     }
     for (const b of root.querySelectorAll('.lang-toggle')) {
-      b.textContent = lang === 'ru' ? 'English' : 'Русский';
+      // rev. 0.16g: an EN/RU switch in the panel's corner -- the active language lit, a click goes to the other
+      b.dataset.lang = lang;
       b.title = lang === 'ru' ? 'English version of the page' : 'Русская версия страницы';
+      b.setAttribute('aria-label', lang === 'ru' ? 'Язык страницы: русский; переключить на английский' : 'Page language: English; switch to Russian');
     }
     for (const a of root.querySelectorAll('a[data-keep-lang]')) {
       const u = a.getAttribute('href').split('#')[0];
@@ -145,7 +147,12 @@
   // the page is shown once its static text is in the chosen language (the page hides it until then)
   function ready() {
     translate(document);
-    for (const b of document.querySelectorAll('.lang-toggle')) b.addEventListener('click', () => setLang(lang === 'ru' ? 'en' : 'ru'));
+    for (const b of document.querySelectorAll('.lang-toggle'))
+      // rev. 0.16g: a click on EN or RU picks that language, elsewhere on the switch (or from the keyboard) -- the other
+      b.addEventListener('click', (e) => {
+        const s = e.target.closest && e.target.closest('span[lang]');
+        setLang(s ? s.getAttribute('lang') : lang === 'ru' ? 'en' : 'ru');
+      });
     document.documentElement.classList.remove('i18n-wait');
   }
   window.addEventListener('storage', (e) => {

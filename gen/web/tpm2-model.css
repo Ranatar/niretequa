@@ -437,6 +437,41 @@ button[aria-pressed='true'] {
 html.i18n-wait body {
   visibility: hidden;
 }
+/* rev. 0.16g: the language switch EN/RU in the panel's top right corner, beside the title */
+aside > header {
+  position: relative;
+}
+aside > header h1 {
+  padding-right: 64px;
+}
 .lang-toggle {
-  font: inherit;
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  display: inline-flex;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  font: 600 11px/1 var(--font-display);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  overflow: hidden;
+}
+.lang-toggle span {
+  padding: 4px 6px;
+  color: var(--muted);
+}
+.lang-toggle[data-lang='en'] span[lang='en'],
+.lang-toggle[data-lang='ru'] span[lang='ru'],
+html:not([lang='en']) .lang-toggle:not([data-lang]) span[lang='ru'] {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.lang-toggle:hover span {
+  color: var(--ink);
+}
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
