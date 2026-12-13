@@ -380,6 +380,10 @@ def levers(st):
     xl0, xl1 = lever_x(-1) - 3, lever_x(44) + 3
     dl = LOCK_SHIFT * st.lock
     lb = box(xl0 - 4, xl1 + 4, LOCK_Y - 3.0, LOCK_Y + 3.0, *LOCK_Z)
+    # rev. 0.16h: the left end into its guide's slot (it stopped 1 mm short of both guides and lay on nothing: stage 1
+    # found it held by friction alone); 7.4 mm in, 1.55 + 0.05 short of the guide's far side when the comb is shifted.
+    # (The right end needs none: the lock link, the same piece, lies in the right guide's notch.)
+    lb = lb + box(-(xl1 + 7.4), xl0 - 4 + 0.01, LOCK_Y - 3.0, LOCK_Y + 3.0, *LOCK_Z)
     lb = lb - union([box(lever_x(n) - 1.7, lever_x(n) + 1.7, LOCK_Y - 4, LOCK_Y + 4, LOCK_Z[0] - 1, LOCK_Z[1] + 1)
                      for n in range(-1, 45)])
     # rev. 0.16b: those slots go across the comb's whole width (a pressed lever goes 12 mm down here, its neck through
@@ -2747,6 +2751,14 @@ def return_lever(st):
                       note='кронштейн оси рычага: выносит ось на 31 мм влево от рейки, к направляющей двумя винтами М3 (ред. 0.16b)', mov='carriage'))
     parts.append(Part('return lever pivot', 'carriage', 'buy', zcyl(xA, yA, zg0 - 1.6, zl1 + 0.6, 1.5, 16), COL['steel'], 'pin3x15', 'сталь',
                       'ось рычага 3 мм, вертикальная, с канавками под стопорные кольца', mov='carriage'))
+    # rev. 0.16h (axial stops): the grooves were there, the clips and the spacer were not -- the lever (with its grip,
+    # 9 g) lay on the rack's pin 0.5 mm down and could slide up off the pin: a spacer on the bracket under the lever, an
+    # E-clip over it, one under the bracket for the pin itself
+    parts.append(Part('return lever spacer', 'carriage', 'buy', zcyl(xA, yA, zg1 + 0.05, zl0 - 0.05, 3.0, 20) - zcyl(xA, yA, zg1 - 1, zl0 + 1, 1.55, 16),
+                      COL['steel'], 'tube6x3_1x1_4', 'сталь', 'дистанционная втулка на оси рычага возврата, между кронштейном и рычагом (ред. 0.16h)', mov='carriage'))
+    for nm_, z0_, z1_ in (('return lever clip', zl1 + 0.05, zl1 + 0.45), ('return lever pivot clip', zg0 - 0.45, zg0 - 0.05)):
+        parts.append(Part(nm_, 'carriage', 'buy', zcyl(xA, yA, z0_, z1_, 3.0, 20) - zcyl(xA, yA, z0_ - 1, z1_ + 1, 1.15, 16),
+                          COL['steel'], 'eclip2_3', 'сталь', 'стопорное кольцо DIN 6799 на оси рычага возврата (ред. 0.16h)', mov='carriage'))
     # the return spring: a compression spring behind the rack, against the guide's back wall; it holds the rack's pin on
     # the slot's front end and takes the rack and the lever back
     zcs = zb + 1.375

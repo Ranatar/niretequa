@@ -1,6 +1,6 @@
 {
  "numbers": {
-  "parts": 1981,
+  "parts": 1986,
   "unique_print": 407,
   "rest_interferences": 0,
   "contacts": 113,
@@ -545,7 +545,7 @@
    "mat": "сталь",
    "note": "запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла; зубья на ножках к хребту под ней, фрезерована из одного бруска (ред. 0.16b)",
    "qty": 1,
-   "vol": 2323.5149999999917,
+   "vol": 2364.314999999995,
    "names": [
     "lock bail"
    ]
@@ -3806,9 +3806,36 @@
    "mat": "сталь",
    "note": "ось рычага 3 мм, вертикальная, с канавками под стопорные кольца",
    "qty": 1,
-   "vol": 59.928225508373274,
+   "vol": 57.65661665385429,
    "names": [
     "return lever pivot"
+   ]
+  },
+  {
+   "id": "tube6x3_1x1_4",
+   "kind": "buy",
+   "group": "carriage",
+   "mat": "сталь",
+   "note": "дистанционная втулка на оси рычага возврата, между кронштейном и рычагом (ред. 0.16h)",
+   "qty": 1,
+   "vol": 28.638895493163005,
+   "names": [
+    "return lever spacer"
+   ]
+  },
+  {
+   "id": "eclip2_3",
+   "kind": "buy",
+   "group": "carriage",
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 на оси рычага возврата (ред. 0.16h)",
+   "qty": 4,
+   "vol": 45.05694179802786,
+   "names": [
+    "return lever clip",
+    "return lever pivot clip",
+    "carriage motor pulley clip",
+    "stop carrier rod clip 0"
    ]
   },
   {
@@ -3954,6 +3981,30 @@
    "vol": 883.1053845468285,
    "names": [
     "escapement stop"
+   ]
+  },
+  {
+   "id": "shim12x18x0_4",
+   "kind": "buy",
+   "group": "esc",
+   "mat": "сталь",
+   "note": "шайба на ступице колеса спуска (ред. 0.16h)",
+   "qty": 1,
+   "vol": 55.03757742410394,
+   "names": [
+    "escapement shim wheel-U"
+   ]
+  },
+  {
+   "id": "shim12x18x0_2",
+   "kind": "buy",
+   "group": "esc",
+   "mat": "сталь",
+   "note": "шайба на ступице колеса спуска (ред. 0.16h)",
+   "qty": 1,
+   "vol": 27.518788712052004,
+   "names": [
+    "escapement shim U-M"
    ]
   },
   {
@@ -5277,19 +5328,6 @@
    "vol": 359.4225587027149,
    "names": [
     "carriage motor pulley spacer"
-   ]
-  },
-  {
-   "id": "eclip2_3",
-   "kind": "buy",
-   "group": "frame",
-   "mat": "сталь",
-   "note": "стопорное кольцо DIN 6799 на оси ролика (ред. 0.16f)",
-   "qty": 2,
-   "vol": 26.046750774571066,
-   "names": [
-    "carriage motor pulley clip",
-    "stop carrier rod clip 0"
    ]
   },
   {

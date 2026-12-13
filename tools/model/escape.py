@@ -207,6 +207,10 @@ def parts(st, Part, COL, cached):
         return (d + arm) - zcyl(x, y, Z_UD[0] - 1, Z_UA[1] + 1, 6.1, 32)
     add('escapement stop', 'print', rotz(cached('escU', ustop), th_u, x, y), COL['esc'], 'esc_stop', 'PETG',
         'переставной упор U: барабан R 9,55 мм под ленту от тяги W (6° на единицу), рычаг с пазом под палец', 'followW')
+    # rev. 0.16h (axial stops): U's drum turned on the wheel's hub with 0.5 mm under it and 0.3 over its arm: shims
+    for nm_, z0_, z1_ in (('escapement shim wheel-U', Z_W[1] + 0.05, Z_UD[0] - 0.05), ('escapement shim U-M', Z_UA[1] + 0.05, Z_M[0] - 0.05)):
+        add(nm_, 'buy', zcyl(x, y, z0_, z1_, 9.0, 48) - zcyl(x, y, z0_ - 1, z1_ + 1, 6.1, 32), COL['steel'], 'shim12x18x%s' % ('0_4' if 'wheel' in nm_ else '0_2'), 'сталь',
+            'шайба на ступице колеса спуска (ред. 0.16h)')
     def ufinger():
         f = extrude(tip_shape(0.0, r_out=21.6, w_cw=1.2, w_ccw=2.2), Z_UP[0] + 0.3, Z_UD[0] - 0.2)
         return f + box(x + 21.2, x + 28.8, y - 1.2, y + 1.2, *Z_UA) + \

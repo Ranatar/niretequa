@@ -2477,7 +2477,7 @@
 "mat": "сталь",
 "note": "запорная гребёнка 2 мм: прорези под рычаги, сдвиг на полшага на время цикла; зубья на ножках к хребту под ней, фрезерована из одного бруска (ред. 0.16b)",
 "mov": "lock",
-"nv": 763
+"nv": 769
 },
 {
 "name": "lock bail guide -1",
@@ -8390,6 +8390,36 @@
 "nv": 32
 },
 {
+"name": "return lever spacer",
+"group": "carriage",
+"kind": "buy",
+"bom": "tube6x3_1x1_4",
+"mat": "сталь",
+"note": "дистанционная втулка на оси рычага возврата, между кронштейном и рычагом (ред. 0.16h)",
+"mov": "carriage",
+"nv": 72
+},
+{
+"name": "return lever clip",
+"group": "carriage",
+"kind": "buy",
+"bom": "eclip2_3",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси рычага возврата (ред. 0.16h)",
+"mov": "carriage",
+"nv": 72
+},
+{
+"name": "return lever pivot clip",
+"group": "carriage",
+"kind": "buy",
+"bom": "eclip2_3",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси рычага возврата (ред. 0.16h)",
+"mov": "carriage",
+"nv": 72
+},
+{
 "name": "return lever spring",
 "group": "carriage",
 "kind": "buy",
@@ -8528,6 +8558,26 @@
 "note": "переставной упор U: барабан R 9,55 мм под ленту от тяги W (6° на единицу), рычаг с пазом под палец",
 "mov": "followW",
 "nv": 308
+},
+{
+"name": "escapement shim wheel-U",
+"group": "esc",
+"kind": "buy",
+"bom": "shim12x18x0_4",
+"mat": "сталь",
+"note": "шайба на ступице колеса спуска (ред. 0.16h)",
+"mov": "fixed",
+"nv": 160
+},
+{
+"name": "escapement shim U-M",
+"group": "esc",
+"kind": "buy",
+"bom": "shim12x18x0_2",
+"mat": "сталь",
+"note": "шайба на ступице колеса спуска (ред. 0.16h)",
+"mov": "fixed",
+"nv": 160
 },
 {
 "name": "escapement stop finger",

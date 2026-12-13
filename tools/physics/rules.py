@@ -25,8 +25,10 @@ def rule(pa, pb):
     both = {a, b}
     # --- rev. 0.16h: the axial stops -- spacer tubes and shim washers are loose on their shaft or pin: they turn on it and
     # bear on their neighbours end to end
-    AX = ('escapement shaft spacer', 'escapement shim K-B', 'escapement shim B-wheel', 'hammer sear spacer', 'line space pinion spacer')
-    CLIPS = {'back pawl clip': 'back lever B', 'hammer sear clip': 'hammer sear pin', 'line space pawl clip': 'line space pawl pin'}
+    AX = ('escapement shaft spacer', 'escapement shim K-B', 'escapement shim B-wheel', 'hammer sear spacer', 'line space pinion spacer',
+          'escapement shim wheel-U', 'escapement shim U-M', 'return lever spacer')
+    CLIPS = {'back pawl clip': 'back lever B', 'hammer sear clip': 'hammer sear pin', 'line space pawl clip': 'line space pawl pin',
+             'return lever clip': 'return lever pivot', 'return lever pivot clip': 'return lever pivot'}
     cl_ = [n for n in both if n in CLIPS]
     if cl_ and (both - {cl_[0]}) != {CLIPS[cl_[0]]}:
         return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
@@ -41,7 +43,7 @@ def rule(pa, pb):
     if ax_:
         o = (both - {ax_[0]}) or {ax_[0]}
         o = next(iter(o))
-        if o in ('escapement shaft', 'hammer sear pin', 'feed roller shaft end'):
+        if o in ('escapement shaft', 'hammer sear pin', 'feed roller shaft end', 'escapement wheel and pinion', 'return lever pivot'):
             return dict(type='cylindrical', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
                         note='втулка или шайба свободно на оси (ред. 0.16h)')
         return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
