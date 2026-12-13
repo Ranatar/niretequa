@@ -372,6 +372,64 @@ def statics(D, gdir, zero_mu=False, mu_scale=1.0):
 SPRING_PARTS = {'compression': None, 'extension': None}
 
 
+def _coil_axis(V):
+    """the axis of a coil: of the three principal directions, the one the other two are alike about (a short fat coil's
+    axis is its least spread, a long thin one's its greatest)"""
+    c0 = V.mean(0)
+    _, sv, Vt = np.linalg.svd(V - c0, full_matrices=False)
+    best, bi = None, 0
+    for k in range(3):
+        o = [sv[j] for j in range(3) if j != k]
+        r = abs(o[0] - o[1]) / max(o[0], o[1], 1e-9)
+        if best is None or r < best:
+            best, bi = r, k
+    return c0, Vt[bi]
+
+
+def _rot_about(V, c, n, ang):
+    n = n / np.linalg.norm(n)
+    K = np.array([[0, -n[2], n[1]], [n[2], 0, -n[0]], [-n[1], n[0], 0]])
+    R = np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
+    return (V - c) @ R.T + c
+
+
+def _torsion_load(D, sp_, w, scale):
+    """rev. 0.16g: a torsion (or flat torsion) spring as a torque about its coil's axis, on its part 'a' and back on 'b':
+    the preload is the force with which it presses 'a' on the part sp_['presses'] (their nearest points give the arm),
+    the sense is the one in which a small turn of 'a' goes into that part. False if this cannot be found."""
+    from manifold3d import Manifold, Mesh
+    S = D['S']
+    a, b, stop = sp_['a'], sp_['b'], sp_['presses']
+    if any(x not in S.idx for x in (a, b, stop)):
+        return False
+    c, n = _coil_axis(S.V[S.idx[sp_['part']]])
+    ia, ist = S.idx[a], S.idx[stop]
+    ba, bb, bs = (int(D['body'][S.idx[x]]) for x in (a, b, stop))
+    if ba == bs:
+        return False
+    _, pa, _ = MS.distance(S, ia, ist)
+    r = pa - c
+    arm = float(np.linalg.norm(r - (r @ n) * n))
+    if arm < 0.5:
+        return False
+    Mst = MS.manifold(S, ist)
+    lo, hi = S.lo[ia], S.hi[ia]
+    def into(sgn):
+        Vr = _rot_about(S.V[ia], c, n, sgn * math.radians(1.0))
+        m = Manifold(Mesh(vert_properties=Vr.astype(np.float32), tri_verts=S.F[ia].astype(np.uint32)))
+        return (m ^ Mst).volume()
+    vp, vm = into(1), into(-1)
+    if max(vp, vm) < 1e-6 or abs(vp - vm) < 1e-6:
+        return False
+    sgn = 1 if vp > vm else -1
+    tau = sgn * sp_['preload'] * scale * arm * U.MM * n          # N m about n through c
+    xm = c * U.MM
+    for body, t in ((ba, tau), (bb, -tau)):
+        # a pure couple: the same moment about any point
+        w[6 * body:6 * body + 3] += t
+    return True
+
+
 def _ray_end(S, D, nm, i, c0, u, pairs):
     """rev. 0.16g: the body met by the spring's end along u: rays from the coil's middle (its axis and four lines at
     0.85 of its radius, past a pin through the coil) to the first non-flexible neighbour (of the spring's contact pairs) hit within 0.6 mm of the coil's
@@ -409,6 +467,12 @@ def spring_loads(D, springs, scale=1.0):
     pairs = D['pairs']
     for sp_ in springs:
         nm = sp_.get('part')
+        if nm and nm in S.idx and sp_.get('presses') and sp_.get('preload') and nm not in used:      # rev. 0.16g
+            if _torsion_load(D, sp_, w, scale):
+                used.append(nm)
+            else:
+                skipped.append(nm)
+            continue
         if not nm or nm not in S.idx or sp_['kind'] not in ('compression', 'extension') or not sp_.get('preload'):
             if nm:
                 skipped.append(nm)

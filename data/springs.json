@@ -165,7 +165,8 @@
    "part": "hammer spring",
    "source": "links.json hammer (T0 15 Н·мм, k; энергия полёта 20 мДж) — ред. 0.14",
    "status": "modeled",
-   "note": "между рычагом взвода и молотком; на шептале — T_release, на листе — T_sheet"
+   "note": "между рычагом взвода и молотком; на шептале — T_release, на листе — T_sheet",
+   "presses": "hammer sear"
   },
   {
    "name": "hammer rod return spring",
@@ -195,7 +196,8 @@
    "part": "hammer sear spring",
    "source": "ред. 0.14: шептало падает перед зубом втулки",
    "status": "decided",
-   "note": "ред. 0.16e: деталь в модели: кручения на оси шептала"
+   "note": "ред. 0.16e: деталь в модели: кручения на оси шептала",
+   "presses": "hammer collar"
   },
   {
    "name": "rotate tape tensioner spring",
@@ -750,7 +752,8 @@
    "part": "memory pawl spring B",
    "source": "links.json sectors.ratchet.pawl_spring_N; note детали",
    "status": "described",
-   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки",
+   "presses": "memory sector B"
   },
   {
    "name": "sector return spring B",
@@ -765,7 +768,8 @@
    "part": "sector return spring B",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 8.9 мм / 33°, m_эфф 9.0 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора · число расчётное, уточнить на стенде"
+   "note": "числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора · число расчётное, уточнить на стенде",
+   "presses": "memory pawl B"
   },
   {
    "name": "memory pawl spring C",
@@ -780,7 +784,8 @@
    "part": "memory pawl spring C",
    "source": "links.json sectors.ratchet.pawl_spring_N; note детали",
    "status": "described",
-   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки",
+   "presses": "memory sleeve C"
   },
   {
    "name": "sector return spring C",
@@ -795,7 +800,8 @@
    "part": "sector return spring C",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 9.4 мм / 33°, m_эфф 8.9 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора · число расчётное, уточнить на стенде"
+   "note": "числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора · число расчётное, уточнить на стенде",
+   "presses": "memory pawl C"
   },
   {
    "name": "memory pawl spring H",
@@ -810,7 +816,8 @@
    "part": "memory pawl spring H",
    "source": "как у B и C (heightblock.py)",
    "status": "described",
-   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки",
+   "presses": "H sleeve"
   },
   {
    "name": "sector return spring H",
@@ -825,7 +832,8 @@
    "part": "sector return spring H",
    "source": "heightblock.py: «пружина к нулю 0,15 Н·мм»",
    "status": "described",
-   "note": "меньше нагрузки щупа H (0,3 Н) на ролике 16 мм; ред. 0.16e: деталь в модели"
+   "note": "меньше нагрузки щупа H (0,3 Н) на ролике 16 мм; ред. 0.16e: деталь в модели",
+   "presses": "H pawl"
   },
   {
    "name": "H carrier spring",
@@ -915,7 +923,8 @@
    "part": "line space pawl spring",
    "source": "parts.py return_lever: собачка храповика перевода строки (ред. 0.16)",
    "status": "described",
-   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки"
+   "note": "ред. 0.16e: деталь в модели: кручения на оси собачки",
+   "presses": "carriage end plate -1"
   },
   {
    "name": "escapement dog spring",
@@ -945,7 +954,8 @@
    "part": "back pawl spring",
    "source": "note детали back pawl (0,2 Н)",
    "status": "described",
-   "note": "ред. 0.16e: деталь в модели: кручения на пальце рычага B"
+   "note": "ред. 0.16e: деталь в модели: кручения на пальце рычага B",
+   "presses": "back pawl guard"
   },
   {
    "name": "bksp link spring",
@@ -990,7 +1000,8 @@
    "part": "memory lever M return spring",
    "source": "узел H (ред. 0.14): возврат за 15 мс, ход 6.2 мм / 102°, m_эфф 7.9 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "подбор по стенду Э2; ред. 0.16e: деталь в модели: кручения над ступицей M · число расчётное, уточнить на стенде"
+   "note": "подбор по стенду Э2; ред. 0.16e: деталь в модели: кручения над ступицей M · число расчётное, уточнить на стенде",
+   "presses": "memory zero stop"
   },
   {
    "name": "memory holding pawl spring",
@@ -1005,7 +1016,8 @@
    "part": "memory holding pawl spring",
    "source": "узел H (ред. 0.14): собачка: держится на упоре против толчков 3 g",
    "status": "calculated",
-   "note": "ред. 0.16e: деталь в модели: проволочная ножка на рычаге M · число расчётное, уточнить на стенде"
+   "note": "ред. 0.16e: деталь в модели: проволочная ножка на рычаге M · число расчётное, уточнить на стенде",
+   "presses": "memory ratchet sector"
   },
   {
    "name": "stop carrier spring",
@@ -1080,7 +1092,8 @@
    "part": "carriage release key spring",
    "source": "узел H (ред. 0.14): возврат за 50 мс, ход 2.4 мм / 12°, m_эфф 3.4 г; натяг = 1,5 × расчётного минимума",
    "status": "calculated",
-   "note": "возврат — пружиной собачки Д (0,3 Н) через трос; ред. 0.16e: деталь в модели: кручения на оси снаружи щеки держит клавишу при слабом тросе · число расчётное, уточнить на стенде"
+   "note": "возврат — пружиной собачки Д (0,3 Н) через трос; ред. 0.16e: деталь в модели: кручения на оси снаружи щеки держит клавишу при слабом тросе · число расчётное, уточнить на стенде",
+   "presses": null
   },
   {
    "name": "read lock spring",

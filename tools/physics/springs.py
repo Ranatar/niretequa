@@ -174,6 +174,23 @@ def build():
     return out
 
 
+# rev. 0.16g: what each torsion or flat spring presses its part 'a' against at rest -- the stage-1 check applies its
+# preload there as the contact force, a torque about the coil's axis (stage1.torsion_loads). Springs not listed (the
+# flexible pawls that are their own spring, the springs inside links, the spirals, the governor's leaves at no preload)
+# are not applied; the carriage release key's spring has nothing to press against in the model (see the document).
+PRESSES = {
+    'hammer spring': 'hammer sear',
+    'hammer sear spring': 'hammer collar',
+    'memory pawl spring B': 'memory sector B', 'memory pawl spring C': 'memory sleeve C', 'memory pawl spring H': 'H sleeve',
+    'sector return spring B': 'memory pawl B', 'sector return spring C': 'memory pawl C', 'sector return spring H': 'H pawl',
+    'line space pawl spring': 'carriage end plate -1',
+    'back pawl spring': 'back pawl guard',
+    'memory lever M return spring': 'memory zero stop',
+    'memory holding pawl spring': 'memory ratchet sector',
+    'carriage release key spring': None,
+}
+
+
 def main():
     path = os.path.join(U.DATA, 'springs.json')
     old = {}
@@ -192,6 +209,9 @@ def main():
                 tail = 'число расчётное, уточнить на стенде'        # rev. 0.16e: node H's mark on the note; the note itself is this list's
                 if tail in (o.get('note') or '') and tail not in (s['note'] or ''):
                     s['note'] = (s['note'] + ' · ' if s['note'] else '') + tail
+    for s in out:
+        if s.get('part') in PRESSES:
+            s['presses'] = PRESSES[s['part']]
     json.dump(dict(version=1, model_revision='0.14', springs=out), open(path, 'w'), ensure_ascii=False, indent=1)
     from collections import Counter
     print(len(out), Counter(s['status'] for s in out))
