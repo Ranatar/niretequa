@@ -22787,13 +22787,30 @@
 "allow": true,
 "pa": [
 13.6,
-74.861,
-221.615
+74.86,
+221.616
 ],
 "pb": [
-13.618,
-74.707,
-221.48
+13.617,
+74.703,
+221.479
+]
+},
+{
+"a": "U-frame arm and hammer post",
+"b": "hammer sear spacer",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+13.6,
+74.522,
+221.771
+],
+"pb": [
+13.65,
+74.522,
+221.771
 ]
 },
 {
@@ -25739,6 +25756,40 @@
 },
 {
 "a": "hammer sear",
+"b": "hammer sear spacer",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+15.6,
+74.241,
+220.074
+],
+"pb": [
+15.55,
+74.241,
+220.074
+]
+},
+{
+"a": "hammer sear",
+"b": "hammer sear clip",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+17.6,
+74.241,
+220.074
+],
+"pb": [
+17.65,
+74.241,
+220.074
+]
+},
+{
+"a": "hammer sear",
 "b": "hammer sear spring",
 "gap": 0.1,
 "overlap": 0.0,
@@ -25769,6 +25820,57 @@
 15.6,
 78.939,
 215.546
+]
+},
+{
+"a": "hammer sear pin",
+"b": "hammer sear spacer",
+"gap": 0.0483,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+13.65,
+75.65,
+221.465
+],
+"pb": [
+13.65,
+75.663,
+221.511
+]
+},
+{
+"a": "hammer sear pin",
+"b": "hammer sear clip",
+"gap": 0.0,
+"overlap": 0.525,
+"allow": true,
+"pa": [
+17.637,
+76.123,
+220.699
+],
+"pb": [
+17.65,
+76.172,
+220.862
+]
+},
+{
+"a": "hammer sear spacer",
+"b": "hammer sear spring",
+"gap": 0.0023,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+13.7,
+74.195,
+219.644
+],
+"pb": [
+13.7,
+74.194,
+219.642
 ]
 },
 {
@@ -29752,17 +29854,17 @@
 {
 "a": "carriage end plate -1",
 "b": "line space pawl",
-"gap": 0.0432,
+"gap": 0.0,
 "overlap": 0.0,
 "allow": false,
 "pa": [
--37.302,
+-38.56,
 11.247,
-338.606
+338.653
 ],
 "pb": [
--37.302,
-11.246,
+-38.5,
+11.245,
 338.563
 ]
 },
@@ -30839,6 +30941,23 @@
 },
 {
 "a": "roller knob -1",
+"b": "line space pinion spacer",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-52.0,
+3.103,
+326.75
+],
+"pb": [
+-51.95,
+3.103,
+326.75
+]
+},
+{
+"a": "roller knob -1",
 "b": "feed roller shaft end",
 "gap": 0.0,
 "overlap": 305.928,
@@ -30873,6 +30992,23 @@
 },
 {
 "a": "line space pinion",
+"b": "line space pinion spacer",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-49.0,
+8.839,
+326.509
+],
+"pb": [
+-49.05,
+8.839,
+326.509
+]
+},
+{
+"a": "line space pinion",
 "b": "line space ratchet",
 "gap": 0.0,
 "overlap": -0.0,
@@ -30886,6 +31022,23 @@
 -38.5,
 3.881,
 324.613
+]
+},
+{
+"a": "line space pinion",
+"b": "line space pawl",
+"gap": 0.03,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-39.0,
+10.269,
+336.009
+],
+"pb": [
+-38.97,
+10.269,
+336.009
 ]
 },
 {
@@ -30940,6 +31093,23 @@
 ]
 },
 {
+"a": "line space pinion spacer",
+"b": "feed roller shaft end",
+"gap": 0.0494,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+-51.95,
+8.786,
+331.471
+],
+"pb": [
+-51.95,
+8.763,
+331.427
+]
+},
+{
 "a": "line space ratchet",
 "b": "line space pawl",
 "gap": 0.0211,
@@ -30980,20 +31150,20 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--38.437,
-10.363,
+-36.577,
+9.452,
 336.335
 ],
 "pb": [
--38.437,
-10.348,
+-36.577,
+9.466,
 336.381
 ]
 },
 {
 "a": "line space pawl",
-"b": "line space pawl spring",
-"gap": 0.1,
+"b": "line space pawl clip",
+"gap": 0.05,
 "overlap": 0.0,
 "allow": false,
 "pa": [
@@ -31002,9 +31172,26 @@
 336.74
 ],
 "pb": [
--36.4,
+-36.45,
 9.146,
 336.74
+]
+},
+{
+"a": "line space pawl pin",
+"b": "line space pawl clip",
+"gap": 0.0,
+"overlap": 0.238,
+"allow": true,
+"pa": [
+-36.364,
+10.028,
+336.277
+],
+"pb": [
+-36.45,
+8.988,
+336.068
 ]
 },
 {
@@ -31014,14 +31201,31 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--36.4,
-10.62,
+-36.0,
+9.194,
 336.756
 ],
 "pb": [
--36.4,
-10.643,
+-36.0,
+9.171,
 336.749
+]
+},
+{
+"a": "line space pawl clip",
+"b": "line space pawl spring",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-36.05,
+9.303,
+336.498
+],
+"pb": [
+-36.0,
+9.303,
+336.498
 ]
 },
 {
@@ -31553,6 +31757,23 @@
 },
 {
 "a": "escapement wheel and pinion",
+"b": "escapement shim B-wheel",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-2.105,
+115.171,
+66.0
+],
+"pb": [
+-2.105,
+115.171,
+65.95
+]
+},
+{
+"a": "escapement wheel and pinion",
 "b": "back pawl",
 "gap": 0.0994,
 "overlap": 0.0,
@@ -31655,6 +31876,57 @@
 },
 {
 "a": "escapement shaft",
+"b": "escapement shaft spacer",
+"gap": 0.049,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+0.0,
+118.05,
+54.068
+],
+"pb": [
+-0.01,
+118.098,
+54.068
+]
+},
+{
+"a": "escapement shaft",
+"b": "escapement shim K-B",
+"gap": 0.049,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+0.0,
+118.05,
+62.454
+],
+"pb": [
+-0.01,
+118.098,
+62.454
+]
+},
+{
+"a": "escapement shaft",
+"b": "escapement shim B-wheel",
+"gap": 0.049,
+"overlap": 0.0,
+"allow": true,
+"pa": [
+0.0,
+118.05,
+65.946
+],
+"pb": [
+0.01,
+118.098,
+65.946
+]
+},
+{
+"a": "escapement shaft",
 "b": "backspace arm K",
 "gap": 0.049,
 "overlap": 0.0,
@@ -31702,6 +31974,23 @@
 -5.974,
 149.853,
 75.0
+]
+},
+{
+"a": "escapement bracket",
+"b": "escapement shaft spacer",
+"gap": 0.0,
+"overlap": -0.0,
+"allow": true,
+"pa": [
+-4.857,
+114.921,
+54.0
+],
+"pb": [
+-4.857,
+114.921,
+54.0
 ]
 },
 {
@@ -32080,6 +32369,40 @@
 },
 {
 "a": "back lever B",
+"b": "escapement shim K-B",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-3.536,
+116.641,
+62.8
+],
+"pb": [
+-3.536,
+116.641,
+62.75
+]
+},
+{
+"a": "back lever B",
+"b": "escapement shim B-wheel",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-3.056,
+114.492,
+65.6
+],
+"pb": [
+-3.056,
+114.492,
+65.65
+]
+},
+{
+"a": "back lever B",
 "b": "backspace arm K",
 "gap": 0.0232,
 "overlap": 0.0,
@@ -32104,12 +32427,29 @@
 "pa": [
 -24.359,
 120.674,
-69.426
+69.198
 ],
 "pb": [
 -24.362,
 120.652,
-69.426
+69.198
+]
+},
+{
+"a": "back lever B",
+"b": "back pawl clip",
+"gap": 0.0,
+"overlap": 0.525,
+"allow": true,
+"pa": [
+-23.724,
+122.404,
+70.948
+],
+"pb": [
+-23.682,
+122.401,
+70.95
 ]
 },
 {
@@ -32127,6 +32467,40 @@
 -10.762,
 113.196,
 55.354
+]
+},
+{
+"a": "escapement shaft spacer",
+"b": "backspace arm K",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-0.785,
+114.156,
+59.55
+],
+"pb": [
+-0.785,
+114.156,
+59.6
+]
+},
+{
+"a": "escapement shim K-B",
+"b": "backspace arm K",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-3.497,
+112.483,
+62.45
+],
+"pb": [
+-3.497,
+112.483,
+62.4
 ]
 },
 {
@@ -32148,19 +32522,19 @@
 },
 {
 "a": "back pawl",
-"b": "back pawl spring",
-"gap": 0.1,
+"b": "back pawl clip",
+"gap": 0.05,
 "overlap": 0.0,
 "allow": false,
 "pa": [
--22.696,
-120.985,
+-24.941,
+120.391,
 70.5
 ],
 "pb": [
--22.696,
-120.985,
-70.6
+-24.941,
+120.391,
+70.55
 ]
 },
 {
@@ -32178,6 +32552,23 @@
 -25.136,
 126.495,
 66.5
+]
+},
+{
+"a": "back pawl clip",
+"b": "back pawl spring",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-24.359,
+120.174,
+70.95
+],
+"pb": [
+-24.359,
+120.174,
+71.0
 ]
 },
 {
@@ -32573,6 +32964,23 @@
 },
 {
 "a": "carriage release bracket",
+"b": "carriage release key",
+"gap": 0.05,
+"overlap": 0.0,
+"allow": false,
+"pa": [
+-218.5,
+-396.4,
+40.0
+],
+"pb": [
+-218.5,
+-396.4,
+39.95
+]
+},
+{
+"a": "carriage release bracket",
 "b": "carriage release axle",
 "gap": 0.0483,
 "overlap": 0.0,
@@ -32612,13 +33020,13 @@
 "overlap": 0.0,
 "allow": true,
 "pa": [
--221.5,
--384.953,
-36.012
+-221.95,
+-387.047,
+35.988
 ],
 "pb": [
--221.5,
--385.0,
+-221.95,
+-387.0,
 36.0
 ]
 },

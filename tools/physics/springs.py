@@ -177,17 +177,17 @@ def build():
 # rev. 0.16g: what each torsion or flat spring presses its part 'a' against at rest -- the stage-1 check applies its
 # preload there as the contact force, a torque about the coil's axis (stage1.torsion_loads). Springs not listed (the
 # flexible pawls that are their own spring, the springs inside links, the spirals, the governor's leaves at no preload)
-# are not applied; the carriage release key's spring has nothing to press against in the model (see the document).
+# are not applied.
 PRESSES = {
     'hammer spring': 'hammer sear',
     'hammer sear spring': 'hammer collar',
     'memory pawl spring B': 'memory sector B', 'memory pawl spring C': 'memory sleeve C', 'memory pawl spring H': 'H sleeve',
     'sector return spring B': 'memory pawl B', 'sector return spring C': 'memory pawl C', 'sector return spring H': 'H pawl',
-    'line space pawl spring': 'carriage end plate -1',
+    'line space pawl spring': 'carriage end plate -1',   # its shield is printed with the plate (0.16d)
     'back pawl spring': 'back pawl guard',
     'memory lever M return spring': 'memory zero stop',
     'memory holding pawl spring': 'memory ratchet sector',
-    'carriage release key spring': None,
+    'carriage release key spring': 'carriage release bracket',   # rev. 0.16h: on the rest lug under the sheath stop
 }
 
 

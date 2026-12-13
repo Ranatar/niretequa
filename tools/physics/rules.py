@@ -23,6 +23,29 @@ def rule(pa, pb):
     ga, gb = pa['group'], pb['group']
     ba, bb = _bom(pa), _bom(pb)
     both = {a, b}
+    # --- rev. 0.16h: the axial stops -- spacer tubes and shim washers are loose on their shaft or pin: they turn on it and
+    # bear on their neighbours end to end
+    AX = ('escapement shaft spacer', 'escapement shim K-B', 'escapement shim B-wheel', 'hammer sear spacer', 'line space pinion spacer')
+    CLIPS = {'back pawl clip': 'back lever B', 'hammer sear clip': 'hammer sear pin', 'line space pawl clip': 'line space pawl pin'}
+    cl_ = [n for n in both if n in CLIPS]
+    if cl_ and (both - {cl_[0]}) != {CLIPS[cl_[0]]}:
+        return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
+                    note='стопорное кольцо держит деталь вдоль оси, торец о торец (ред. 0.16h)')
+    if both == {'line space pinion', 'line space pawl'}:
+        return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
+                    note='ступица собачки упирается в шестерню торцом: собачка поворачивается на своей оси (ред. 0.16h)')
+    if both == {'carriage end plate -1', 'line space pawl'}:
+        return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
+                    note='собачка у стенки каретки: касание, не опора (ред. 0.16h)')
+    ax_ = [n for n in both if n in AX]
+    if ax_:
+        o = (both - {ax_[0]}) or {ax_[0]}
+        o = next(iter(o))
+        if o in ('escapement shaft', 'hammer sear pin', 'feed roller shaft end'):
+            return dict(type='cylindrical', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
+                        note='втулка или шайба свободно на оси (ред. 0.16h)')
+        return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
+                    note='осевой упор: торец о торец (ред. 0.16h)')
     # --- rev. 0.16b: joints that are not screwed by nature (fasteners.py builds the screws of all the others)
     if 'bowden_end' in (ba, bb) or 'cable_end' in (ba, bb):
         return dict(type='rigid', fastener='seat', status='described', doc=R16F,

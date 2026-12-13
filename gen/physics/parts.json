@@ -6765,9 +6765,29 @@
 "kind": "buy",
 "bom": "pin2x6",
 "mat": "сталь",
-"note": "ось шептала (ред. 0.14)",
+"note": "ось шептала (ред. 0.14; 0.16h: на 0,4 мм длиннее — под кольцо)",
 "mov": "uframe",
 "nv": 24
+},
+{
+"name": "hammer sear spacer",
+"group": "uframe",
+"kind": "buy",
+"bom": "tube2_7x2_1x1_9",
+"mat": "сталь",
+"note": "дистанционная втулка внутри пружины шептала (ред. 0.16h)",
+"mov": "uframe",
+"nv": 56
+},
+{
+"name": "hammer sear clip",
+"group": "uframe",
+"kind": "buy",
+"bom": "eclip1_5",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси шептала (ред. 0.16h)",
+"mov": "uframe",
+"nv": 56
 },
 {
 "name": "hammer sear spring",
@@ -8007,7 +8027,7 @@
 "mat": "PETG",
 "note": "торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14); снизу ушко шнура двигателя каретки (ред. 0.16f); щиток собачки перевода строки печатается вместе с деталью (ред. 0.16d); щёчка отклонителя бумаги печатается вместе с деталью (ред. 0.16d)",
 "mov": "carriage",
-"nv": 418
+"nv": 414
 },
 {
 "name": "carriage bushing -1 92",
@@ -8250,6 +8270,16 @@
 "nv": 304
 },
 {
+"name": "line space pinion spacer",
+"group": "carriage",
+"kind": "buy",
+"bom": "tube9x6_1x2_9",
+"mat": "сталь",
+"note": "дистанционная втулка на валу валика между ручкой и шестернёй перевода строки (ред. 0.16h)",
+"mov": "roller",
+"nv": 88
+},
+{
 "name": "line space ratchet",
 "group": "carriage",
 "kind": "print",
@@ -8267,7 +8297,7 @@
 "mat": "PETG",
 "note": "собачка на шестерне; пружинка прижимает её к храповику, хвост лежит под щитком (ред. 0.16)",
 "mov": "lspin",
-"nv": 71
+"nv": 88
 },
 {
 "name": "line space pawl pin",
@@ -8278,6 +8308,16 @@
 "note": "ось собачки 1,5 мм, запрессована в шестерню",
 "mov": "lspin",
 "nv": 20
+},
+{
+"name": "line space pawl clip",
+"group": "carriage",
+"kind": "buy",
+"bom": "eclip1_2",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси собачки перевода строки (ред. 0.16h)",
+"mov": "lspin",
+"nv": 52
 },
 {
 "name": "line space pawl spring",
@@ -8550,6 +8590,36 @@
 "nv": 416
 },
 {
+"name": "escapement shaft spacer",
+"group": "esc",
+"kind": "buy",
+"bom": "tube10x4_1x5_55",
+"mat": "сталь",
+"note": "дистанционная втулка на оси спуска: со средней плиты под рычаг K (ред. 0.16h)",
+"mov": "fixed",
+"nv": 96
+},
+{
+"name": "escapement shim K-B",
+"group": "esc",
+"kind": "buy",
+"bom": "shim4x10x0_3",
+"mat": "сталь",
+"note": "шайба 0,3 мм на оси спуска (ред. 0.16h)",
+"mov": "fixed",
+"nv": 96
+},
+{
+"name": "escapement shim B-wheel",
+"group": "esc",
+"kind": "buy",
+"bom": "shim4x11x0_3",
+"mat": "сталь",
+"note": "шайба 0,3 мм на оси спуска (ред. 0.16h)",
+"mov": "fixed",
+"nv": 96
+},
+{
 "name": "backspace arm K",
 "group": "esc",
 "kind": "print",
@@ -8567,7 +8637,17 @@
 "mat": "PETG",
 "note": "собачка B на пальце рычага, пружина 0,2 Н",
 "mov": "backB",
-"nv": 143
+"nv": 156
+},
+{
+"name": "back pawl clip",
+"group": "esc",
+"kind": "buy",
+"bom": "eclip1_5",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на пальце рычага B над собачкой (ред. 0.16h)",
+"mov": "backB",
+"nv": 56
 },
 {
 "name": "back pawl spring",
@@ -8787,7 +8867,7 @@
 "mat": "PETG",
 "note": "клавиша освобождения каретки: рычажок 14/14 мм, нажим 3 мм выводит собачку спуска",
 "mov": "release",
-"nv": 92
+"nv": 106
 },
 {
 "name": "carriage release axle",

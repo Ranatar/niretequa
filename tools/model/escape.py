@@ -247,7 +247,7 @@ def parts(st, Part, COL, cached):
         m = h + sec(2.5, 19.0, -40.0, -3.0, *Z_B) + sec(2.5, 27.5, 8.0, 18.0, *Z_B)
         r, a = STUD['back']; c = P2(r, a)
         m = m + zcyl(c[0], c[1], STUD_Z['back'], Z_B[0] + 0.5, 0.9, 12) + geo.Manifold.sphere(1.6, 24).translate((c[0], c[1], STUD_Z['back']))
-        m = m + zcyl(pv[0], pv[1], Z_B[1], Z_LO[1] + 2.7, 1.0, 12)      # rev. 0.16e: 3.2 mm longer, for the pawl's spring
+        m = m + zcyl(pv[0], pv[1], Z_B[1], Z_LO[1] + 3.1, 1.0, 12)      # rev. 0.16e: 3.2 mm longer, for the pawl's spring; 0.16h: 0.4 more, for its clip
         return m - zcyl(x, y, Z_B[0] - 1, Z_B[1] + 1, 2.05, 16)
     add('back lever B', 'print', rotz(cached('escB', barm), -beta, x, y), COL['esc'], 'esc_back_lever', 'PETG',
         'рычаг B под колесом: собачка в нижнем этаже, шаровой палец R 10 мм', 'backB')
@@ -261,6 +261,14 @@ def parts(st, Part, COL, cached):
         r, a = STUD['bksp']; c = P2(r, a)
         m = m + zcyl(c[0], c[1], STUD_Z['bksp'], Z_K[0] + 0.5, 0.9, 12) + geo.Manifold.sphere(1.6, 24).translate((c[0], c[1], STUD_Z['bksp']))
         return m - zcyl(x, y, Z_K[0] - 1, Z_K[1] + 1, 2.05, 16)
+    # rev. 0.16h (axial stops): K and B turned on the shaft with 0.4 mm over and under them, and nothing but friction kept
+    # them from sliding down it (stage 1); a spacer tube from the middle plate (its hole is 4 mm in radius: the tube is
+    # 10 mm across) under K, and shim washers 0.3 mm between K and B and between B and the wheel
+    add('escapement shaft spacer', 'buy', zcyl(x, y, 54.0, Z_K[0] - 0.05, 5.0, 32) - zcyl(x, y, 53, Z_K[0], 2.05, 16), COL['steel'],
+        'tube10x4_1x5_55', 'сталь', 'дистанционная втулка на оси спуска: со средней плиты под рычаг K (ред. 0.16h)')
+    for nm_, z0_, z1_, r_ in (('escapement shim K-B', Z_K[1] + 0.05, Z_B[0] - 0.05, 5.0), ('escapement shim B-wheel', Z_B[1] + 0.05, Z_W[0] - 0.05, 5.5)):
+        add(nm_, 'buy', zcyl(x, y, z0_, z1_, r_, 32) - zcyl(x, y, z0_ - 1, z1_ + 1, 2.05, 16), COL['steel'], 'shim4x%dx0_3' % int(2 * r_), 'сталь',
+            'шайба 0,3 мм на оси спуска (ред. 0.16h)')
     kb = BKSP_DEG * st.pressed.get(46, 0.0)
     add('backspace arm K', 'print', rotz(cached('escK', karm), -kb, x, y), COL['esc'], 'esc_bksp_arm', 'PETG',
         'рычаг забоя K на оси спуска: толкает B на 12,6°; шаровой палец R 19 мм', 'backK')
@@ -269,7 +277,8 @@ def parts(st, Part, COL, cached):
         t = extrude(tip_shape(TH_B + B_CATCH, play=1.4, r_out=22.5, w_cw=1.0, w_ccw=2.0), *zz)
         body = geo.Manifold.batch_hull([zcyl(pv[0], pv[1], *zz, 2.2, 16), zcyl(*P2(21.6, TH_B + B_CATCH + 0.5), *zz, 1.0, 12)])
         tail = geo.Manifold.batch_hull([zcyl(pv[0], pv[1], *zz, 2.2, 16), zcyl(*P2(27.5, 21.0), *zz, 1.2, 12)])
-        return (t + body + tail) - zcyl(pv[0], pv[1], Z_LO[0], Z_LO[1], 1.05, 12)
+        boss = zcyl(pv[0], pv[1], Z_B[1] + 0.05, zz[0] + 0.1, 2.2, 16)       # rev. 0.16h: down to B -- it slid 0.9 mm down the pin
+        return (t + body + tail + boss) - zcyl(pv[0], pv[1], Z_B[1], Z_LO[1], 1.05, 12)
     bp = cached('escBP', bpawl)
     if beta < B_DROP:
         bp = rotz(bp, pawl_lift_angle(), pv[0], pv[1])      # held out by the guard: the tip clears the tooth tips
@@ -278,7 +287,10 @@ def parts(st, Part, COL, cached):
     # other on the pin's flat (it turns with B)
     pvw = rotz(zcyl(pv[0], pv[1], 0, 1, 0.1, 6), -beta, x, y).bounding_box()
     pc_ = ((pvw[0] + pvw[3]) / 2, (pvw[1] + pvw[4]) / 2)
-    spr_(out, 'back pawl spring', 'esc', (pc_[0], pc_[1], Z_LO[1] - 0.4), (pc_[0], pc_[1], Z_LO[1] + 2.6), 1.8, 'spring_t_3_6',
+    # rev. 0.16h: an E-clip on the pin over the pawl (up, nothing held it but friction), the spring over the clip
+    add('back pawl clip', 'buy', rotz(zcyl(pv[0], pv[1], Z_LO[1] - 0.45, Z_LO[1] - 0.05, 2.0, 16) - zcyl(pv[0], pv[1], Z_LO[1] - 1, Z_LO[1] + 1, 0.75, 12), -beta, x, y),
+        COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо DIN 6799 на пальце рычага B над собачкой (ред. 0.16h)', 'backB')
+    spr_(out, 'back pawl spring', 'esc', (pc_[0], pc_[1], Z_LO[1] + 0.0), (pc_[0], pc_[1], Z_LO[1] + 3.0), 1.8, 'spring_t_3_6',
          'пружина кручения 3,6×0,3 мм на пальце рычага B над собачкой, 0,2 Н (ред. 0.16e)', 'backB', None, None, st)
     def guard():
         gc, gd = guard_face()

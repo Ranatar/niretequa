@@ -3273,15 +3273,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000002858366
+     170.00000004244507
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -2.796313915165067e-10,
-     2.8488957400210407e-11
+     -2.8775448431894734e-10,
+     2.028177047214605e-11
     ]
    },
    "fastener": null,
@@ -3469,15 +3469,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000002858366
+     170.00000004244507
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -2.796313915165067e-10,
-     2.8488957400210407e-11
+     -2.8775448431894734e-10,
+     2.028177047214605e-11
     ]
    },
    "fastener": null,
@@ -25252,6 +25252,21 @@
   },
   {
    "a": "U-frame arm and hammer post",
+   "b": "hammer sear spacer",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "осевой упор: торец о торец (ред. 0.16h)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "U-frame arm and hammer post",
    "b": "hammer sear spring",
    "gap": 0.1,
    "overlap": 0.0,
@@ -27996,7 +28011,41 @@
    "note": "",
    "range": {
     "ang": 20.715494356783108,
-    "spread": 5616.117058855641
+    "spread": 5616.117058839599
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "hammer sear",
+   "b": "hammer sear spacer",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 20.715494356783108,
+    "spread": 5616.117058714988
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "hammer sear",
+   "b": "hammer sear clip",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 20.715494356783108,
+    "spread": 5616.117061611801
    },
    "type": "contact_only",
    "fastener": null,
@@ -28032,6 +28081,50 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "hammer sear pin",
+   "b": "hammer sear spacer",
+   "gap": 0.0483,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "втулка или шайба свободно на оси (ред. 0.16h)",
+   "range": {},
+   "type": "cylindrical",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "hammer sear pin",
+   "b": "hammer sear clip",
+   "gap": 0.0,
+   "overlap": 0.525,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "hammer sear pin в отверстии с натягом (пересечение 0.525 мм³)"
+  },
+  {
+   "a": "hammer sear spacer",
+   "b": "hammer sear spring",
+   "gap": 0.0023,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "lift fork",
@@ -31938,20 +32031,36 @@
   {
    "a": "carriage end plate -1",
    "b": "line space pawl",
-   "gap": 0.0432,
+   "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 113.76925655262222,
-    "spread": 34196.384334051
+    "ang": [
+     -113.769254850111,
+     113.769254850111
+    ],
+    "axis_spread": 2.4720652595114013e-05
    },
-   "type": "cam",
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -3.6580124577714786e-06,
+     7.000000506744723,
+     329.0000015068526
+    ],
+    "d": [
+     -0.9999999999999925,
+     1.2207167986487036e-07,
+     -1.3715848812814543e-08
+    ]
+   },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "хвост собачки под щитком"
+   "audit": "хвост собачки под щитком",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "carriage end plate -1",
@@ -32010,7 +32119,7 @@
    "note": "",
    "range": {
     "travel": [
-     -170.00000002858363,
+     -170.00000004244507,
      0.0
     ]
    },
@@ -32018,8 +32127,8 @@
    "axis": {
     "d": [
      -1.0,
-     -5.675678790278937e-10,
-     -1.524690805955288e-12
+     -6.220298811401611e-10,
+     -7.184224306054158e-11
     ]
    },
    "fastener": null,
@@ -32048,7 +32157,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 170.00000002858363
+    "trans": 170.00000004244507
    },
    "type": "contact_only",
    "fastener": null,
@@ -33010,6 +33119,39 @@
   },
   {
    "a": "roller knob -1",
+   "b": "line space pinion spacer",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.76922940728059,
+     110.76922940728059
+    ],
+    "axis_spread": 9.04519619631351e-08
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -1.2962599569618817e-07,
+     7.00000001074784,
+     328.99999996334594
+    ],
+    "d": [
+     1.0,
+     1.3446853708855905e-11,
+     3.937138836915285e-10
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "roller knob -1",
    "b": "feed roller shaft end",
    "gap": 0.0,
    "overlap": 305.928,
@@ -33037,6 +33179,39 @@
    "status": "modeled",
    "source": "auto:geom",
    "basis": "feed roller shaft right в отверстии с натягом (пересечение 305.928 мм³)"
+  },
+  {
+   "a": "line space pinion",
+   "b": "line space pinion spacer",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -113.76923738676115,
+     113.76923738676115
+    ],
+    "axis_spread": 4.449505136727286e-08
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     5.43019593493834e-08,
+     6.999999971139687,
+     329.0000000260334
+    ],
+    "d": [
+     1.0,
+     -6.00598174416905e-10,
+     -1.522728636376793e-10
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "line space pinion",
@@ -33070,6 +33245,21 @@
    "status": "modeled",
    "source": "auto:pose",
    "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "line space pinion",
+   "b": "line space pawl",
+   "gap": 0.03,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "ступица собачки упирается в шестерню торцом: собачка поворачивается на своей оси (ред. 0.16h)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
   },
   {
    "a": "line space pinion",
@@ -33138,6 +33328,39 @@
    "axial": "retained (геометрия: упоры у торцов)"
   },
   {
+   "a": "line space pinion spacer",
+   "b": "feed roller shaft end",
+   "gap": 0.0494,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -110.76921599380894,
+     110.76921599380894
+    ],
+    "axis_spread": 3.1569151038560393e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     6.999999999999998,
+     329.0
+    ],
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
    "a": "line space ratchet",
    "b": "line space pawl",
    "gap": 0.0211,
@@ -33147,7 +33370,7 @@
    "note": "",
    "range": {
     "ang": 21.656445569215098,
-    "spread": 1361237.7620244012
+    "spread": 498363.81042343157
    },
    "type": "contact_only",
    "fastener": null,
@@ -33188,10 +33411,40 @@
   },
   {
    "a": "line space pawl",
-   "b": "line space pawl spring",
-   "gap": 0.1,
+   "b": "line space pawl clip",
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "стопорное кольцо держит деталь вдоль оси, торец о торец (ред. 0.16h)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "line space pawl pin",
+   "b": "line space pawl clip",
+   "gap": 0.0,
+   "overlap": 0.238,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "line space pawl pin в отверстии с натягом (пересечение 0.238 мм³)"
+  },
+  {
+   "a": "line space pawl pin",
+   "b": "line space pawl spring",
+   "gap": 0.0238,
+   "overlap": 0.0,
+   "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
    "type": "flex",
@@ -33200,11 +33453,11 @@
    "fastener": null
   },
   {
-   "a": "line space pawl pin",
+   "a": "line space pawl clip",
    "b": "line space pawl spring",
-   "gap": 0.0238,
+   "gap": 0.05,
    "overlap": 0.0,
-   "allow": true,
+   "allow": false,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
    "type": "flex",
@@ -33699,6 +33952,23 @@
   },
   {
    "a": "escapement wheel and pinion",
+   "b": "escapement shim B-wheel",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 166.35307673310058,
+    "spread": 14961.525425907259
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "escapement wheel and pinion",
    "b": "back pawl",
    "gap": 0.0994,
    "overlap": 0.0,
@@ -33707,7 +33977,7 @@
    "note": "",
    "range": {
     "ang": 166.35307673310058,
-    "spread": 8977.83703511207
+    "spread": 16478.650088598246
    },
    "type": "cam",
    "fastener": null,
@@ -33802,13 +34072,61 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 108.59999882553606,
-    "spread": 10866.667839042857
+    "ang": 108.59999882262083,
+    "spread": 7748.740111553482
    },
    "type": "contact_only",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "escapement shaft",
+   "b": "escapement shaft spacer",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "втулка или шайба свободно на оси (ред. 0.16h)",
+   "range": {},
+   "type": "cylindrical",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "escapement shaft",
+   "b": "escapement shim K-B",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "втулка или шайба свободно на оси (ред. 0.16h)",
+   "range": {},
+   "type": "cylindrical",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "escapement shaft",
+   "b": "escapement shim B-wheel",
+   "gap": 0.049,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "втулка или шайба свободно на оси (ред. 0.16h)",
+   "range": {},
+   "type": "cylindrical",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
   },
   {
    "a": "escapement shaft",
@@ -33867,6 +34185,22 @@
    "status": "modeled",
    "source": "auto:geom",
    "basis": "пересечение 48.0 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "escapement bracket",
+   "b": "escapement shaft spacer",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "осевой упор: торец о торец (ред. 0.16h)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 121.9
   },
   {
    "a": "escapement bracket",
@@ -34198,6 +34532,40 @@
   },
   {
    "a": "back lever B",
+   "b": "escapement shim K-B",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 108.59999882262085,
+    "spread": 7052.918816259235
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "back lever B",
+   "b": "escapement shim B-wheel",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 108.59999882262085,
+    "spread": 7052.918816259235
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "back lever B",
    "b": "backspace arm K",
    "gap": 0.0232,
    "overlap": 0.0,
@@ -34205,8 +34573,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 108.59999882553608,
-    "spread": 6172.6268833216
+    "ang": 108.59999882262085,
+    "spread": 6251.863868936707
    },
    "type": "cam",
    "fastener": null,
@@ -34223,13 +34591,28 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 22.228296944712156,
-    "spread": 380.60753322212776
+    "ang": 22.22829586851319,
+    "spread": 574.1589864107243
    },
    "type": "contact_only",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "back lever B",
+   "b": "back pawl clip",
+   "gap": 0.0,
+   "overlap": 0.525,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.525 мм³ (запрессовка или вклейка по замыслу)"
   },
   {
    "a": "back lever B",
@@ -34243,6 +34626,40 @@
    "source": "auto:pose",
    "status": "modeled",
    "fastener": null
+  },
+  {
+   "a": "escapement shaft spacer",
+   "b": "backspace arm K",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 12.599999538868397,
+    "spread": 45.27795012972992
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "escapement shim K-B",
+   "b": "backspace arm K",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 12.599999538868397,
+    "spread": 45.27795012972992
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
   },
   {
    "a": "backspace arm K",
@@ -34262,16 +34679,20 @@
   },
   {
    "a": "back pawl",
-   "b": "back pawl spring",
-   "gap": 0.1,
+   "b": "back pawl clip",
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
-   "type": "flex",
-   "source": "auto:pose",
+   "note": "",
+   "range": {
+    "ang": 22.22832812236246,
+    "spread": 421.96141005956895
+   },
+   "type": "contact_only",
+   "fastener": null,
    "status": "modeled",
-   "fastener": null
+   "source": "auto:pose"
   },
   {
    "a": "back pawl",
@@ -34282,14 +34703,27 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 130.8282922111196,
-    "spread": 20899.96182217578
+    "ang": 130.8282912494603,
+    "spread": 18849.97683767438
    },
    "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
    "audit": "собачка B на щитке"
+  },
+  {
+   "a": "back pawl clip",
+   "b": "back pawl spring",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "back pawl guard",
@@ -34732,6 +35166,23 @@
   },
   {
    "a": "carriage release bracket",
+   "b": "carriage release key",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 12.373628107838977,
+    "spread": 3174.177331190039
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "carriage release bracket",
    "b": "carriage release axle",
    "gap": 0.0483,
    "overlap": 0.0,
@@ -34770,29 +35221,13 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": [
-     -12.37362603933508,
-     12.37362603933508
-    ],
-    "axis_spread": 1.2143300643122311e-05
+    "ang": 12.373628107839096,
+    "spread": 3922.060619231445
    },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     2.4755668662932815e-13,
-     -386.0000005944335,
-     36.00000108806955
-    ],
-    "d": [
-     -1.0,
-     -6.835180508185739e-16,
-     -4.522578028016532e-16
-    ]
-   },
+   "type": "contact_only",
    "fastener": null,
    "status": "modeled",
-   "source": "auto:pose",
-   "axial": "free: carriage release key"
+   "source": "auto:pose"
   },
   {
    "a": "ribbon spool -1",

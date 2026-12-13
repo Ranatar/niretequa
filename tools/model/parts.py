@@ -1779,8 +1779,16 @@ def uframe(st):
     sear = rotx(cached('sear', sear_mesh), math.degrees(b), *piv)
     parts.append(Part('hammer sear', 'uframe', 'print', T(sear), COL['pin'], 'hammer_sear', 'PETG',
                       note='шептало: держит зуб втулки молотка; пружина 0,3 Н (ред. 0.14)', mov='cock'))
-    parts.append(Part('hammer sear pin', 'uframe', 'buy', T(cyl((13.0, piv[0], piv[1]), (HX[1] + 0.8, piv[0], piv[1]), 1.0, 12)), COL['steel'],
-                      'pin2x6', 'сталь', 'ось шептала (ред. 0.14)', mov='uframe'))
+    parts.append(Part('hammer sear pin', 'uframe', 'buy', T(cyl((13.0, piv[0], piv[1]), (HX[1] + 1.2, piv[0], piv[1]), 1.0, 12)), COL['steel'],
+                      'pin2x6', 'сталь', 'ось шептала (ред. 0.14; 0.16h: на 0,4 мм длиннее — под кольцо)', mov='uframe'))
+    # rev. 0.16h (axial stops): the sear slid 2.25 mm along its pin into its spring one way and freely off the pin the
+    # other: a spacer tube inside the spring (bracket to sear) and an E-clip past the sear
+    parts.append(Part('hammer sear spacer', 'uframe', 'buy', T(cyl((13.65, piv[0], piv[1]), (HX[0] - 0.05, piv[0], piv[1]), 1.35, 16) -
+                                                                cyl((13.0, piv[0], piv[1]), (HX[0] + 1, piv[0], piv[1]), 1.05, 12)),
+                      COL['steel'], 'tube2_7x2_1x1_9', 'сталь', 'дистанционная втулка внутри пружины шептала (ред. 0.16h)', mov='uframe'))
+    parts.append(Part('hammer sear clip', 'uframe', 'buy', T(cyl((HX[1] + 0.05, piv[0], piv[1]), (HX[1] + 0.45, piv[0], piv[1]), 1.9, 16) -
+                                                              cyl((HX[1], piv[0], piv[1]), (HX[1] + 1, piv[0], piv[1]), 0.75, 12)),
+                      COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо DIN 6799 на оси шептала (ред. 0.16h)', mov='uframe'))
     # rev. 0.16e (springs): the sear's spring -- a torsion coil on its pin between the bracket and the sear, one leg on
     # the sear, the other on the bracket
     parts.append(spring('hammer sear spring', 'uframe', T_pt(T, (13.7, piv[0], piv[1])), T_pt(T, (15.5, piv[0], piv[1])), 1.7,
@@ -2551,6 +2559,7 @@ RL_BEND_Y = -30.0                      # rev. 0.16b: the arm bends down in front
 RL_GRIP = (-105.0, 300.0)              # rev. 0.16b: the arm's end (y, z): the grip toward the typist
 LS_X = (-137.0, -127.0)                # pinion and rack along X (x - xc)
 LS_RAT_X = (-126.5, -124.5)            # the ratchet and the pawl's plane
+PAWL_HUB_IN = 0.47                     # rev. 0.16h: the line space pawl's hub reaches this far toward the pinion
 LS_PIN_Y = RL_A[1]                     # rev. 0.16b: the rack's pin at rest, on the lever's line
 LS_RACK_Y = (-19.0, 20.0)              # rev. 0.16b: the rack at rest (over the pinion, it goes back for a line)
 LS_SPRING_SOLID = 6.0                  # rev. 0.16b: room for the return spring squeezed at full stroke
@@ -2623,6 +2632,9 @@ def return_lever(st):
     pin = pin - cyl((x0 - 1, ry, rz), (x1 + 1, ry, rz), 3.1, 20)
     parts.append(Part('line space pinion', 'carriage', 'print', rotx(pin, a_pin, ry, rz), COL['carriage'], 'ls_pinion', 'PETG',
                       note='шестерня перевода строки m1 z18, свободно на валу валика; на ней собачка храповика (ред. 0.16)', mov='lspin'))
+    # rev. 0.16h (axial stops): the pinion could slide 3 mm along the shaft toward the knob -- a spacer tube between them
+    parts.append(Part('line space pinion spacer', 'carriage', 'buy', cyl((x0 - 2.95, ry, rz), (x0 - 0.05, ry, rz), 4.5, 24) - cyl((x0 - 4, ry, rz), (x0 + 1, ry, rz), 3.05, 20),
+                      COL['steel'], 'tube9x6_1x2_9', 'сталь', 'дистанционная втулка на валу валика между ручкой и шестернёй перевода строки (ред. 0.16h)', mov='roller'))
     # ratchet on the shaft (39 saw teeth, the steep face toward the feed), turned with the roller
     rat_pts = []
     for k in range(HB.LS_RATCHET):
@@ -2646,18 +2658,23 @@ def return_lever(st):
     xr0, xr1 = xc + LS_RAT_X[0], xc + LS_RAT_X[1]
     pw = geo.Manifold.batch_hull([cyl((xr0, *N_), (xr1, *N_), 0.6, 10), cyl((xr0, *P_), (xr1, *P_), 1.6, 16)]) + \
         geo.Manifold.batch_hull([cyl((xr0, *P_), (xr1, *P_), 1.6, 16), cyl((xr0, *T_), (xr1, *T_), 0.9, 10)])
+    pw = pw + cyl((xr0 - PAWL_HUB_IN, *P_), (xr0 + 0.1, *P_), 1.6, 16)   # rev. 0.16h: the hub out to the pinion (0.52 mm of play)
     pw = pw - cyl((xr0 - 1, *P_), (xr1 + 1, *P_), 0.8, 10)
-    pp = cyl((x1 - 1.5, *P_), (xr1 + 1.3, *P_), 0.75, 10)          # rev. 0.16e: 1 mm longer -- the pawl's spring sits on it
+    pp = cyl((x1 - 1.5, *P_), (xr1 + 1.7, *P_), 0.75, 10)          # rev. 0.16e: 1 mm longer -- the pawl's spring sits on it; 0.16h: 0.4 more, the clip
     parts.append(Part('line space pawl', 'carriage', 'print', rotx(pw, a_pin, ry, rz), COL['pin'], 'ls_pawl', 'PETG',
                       note='собачка на шестерне; пружинка прижимает её к храповику, хвост лежит под щитком (ред. 0.16)', mov='lspin'))
     parts.append(Part('line space pawl pin', 'carriage', 'buy', rotx(pp, a_pin, ry, rz), COL['steel'], 'pin1_5x5', 'сталь',
                       'ось собачки 1,5 мм, запрессована в шестерню', mov='lspin'))
+    # rev. 0.16h: an E-clip on the pin beside the pawl (it slid 1.75 mm along the pin into its spring)
+    parts.append(Part('line space pawl clip', 'carriage', 'buy', rotx(cyl((xr1 + 0.05, *P_), (xr1 + 0.45, *P_), 1.3, 16) - cyl((xr1, *P_), (xr1 + 1, *P_), 0.6, 10), a_pin, ry, rz),
+                      COL['steel'], 'eclip1_2', 'сталь', 'стопорное кольцо DIN 6799 на оси собачки перевода строки (ред. 0.16h)', mov='lspin'))
     # rev. 0.16e (springs): a torsion coil on the pin's free end beside the pawl, one leg on the pawl, the other on the pinion's pin
-    parts.append(spring('line space pawl spring', 'carriage', T_pt(lambda m_: rotx(m_, a_pin, ry, rz), (xr1 + 0.1, *P_)),
-                        T_pt(lambda m_: rotx(m_, a_pin, ry, rz), (xr1 + 1.1, *P_)), 1.05, 'spring_t_2_1',
+    parts.append(spring('line space pawl spring', 'carriage', T_pt(lambda m_: rotx(m_, a_pin, ry, rz), (xr1 + 0.5, *P_)),
+                        T_pt(lambda m_: rotx(m_, a_pin, ry, rz), (xr1 + 1.5, *P_)), 1.05, 'spring_t_2_1',
                         'пружина кручения 2,1×0,25 мм на оси собачки перевода строки, ножка на собачке, 0,2 Н (ред. 0.16e)',
                         'lspin', wire=0.25))
-    tr = 0.98
+    tr = 0.935                                  # rev. 0.16h (was 0.98): the tail lies on the shield at rest (0.02 mm) -- at 0.98 the spring
+    # put the nose on the ratchet first (0.75 deg against 1.5): the shield did not hold the pawl off the teeth
     sh = box(xc - 126.7, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, T_[1] + tr, P.ROLLER[1] + 12.0) + \
         box(xc - 123.0, xc - 121.0, T_[0] - 2.0, T_[0] + 3.0, P.ROLLER[1] + 6.0, P.ROLLER[1] + 12.0)
     parts.append(Part('line space shield', 'carriage', 'print', sh, COL['carriage'], 'ls_shield', 'PETG',
@@ -2823,13 +2840,18 @@ def carriage_release(st):
     parts = [Part('carriage release bracket', 'frame', 'print', br, (110, 112, 120), 'release_bracket', 'PETG',
                   note='кронштейн клавиши освобождения каретки на передней раме, с упором оболочки троса')]
     x0, x1 = g['x']
-    lev = cyl((x0, y, z), (x1, y, z), 3.0, 20)
+    lev = cyl((x0 - 0.45, y, z), (x1 + 0.45, y, z), 3.0, 20)   # rev. 0.16h: the hub out to the cheeks (0.52 mm of play each side)
     lev = lev + box(x0, x1, y - g['L'] - 4.0, y, z - 1.5, z + 1.5)                    # the key arm, forward
     # rev. 0.16b (order of assembly): the pad no wider than the hub (it was 1 mm wider each side): the key goes in from
     # behind between the cheeks, under the sheath stop; the wider pad could not pass the cheeks, and the bar over the
     # arm stopped it from above, so the key could not be put into its bracket at all
     lev = lev + box(x0, x1, y - g['L'] - 12.0, y - g['L'] - 4.0, z - 1.5, z + 2.5)   # the pad
     lev = lev + box(-216.5, -213.5, y - 1.5, y + 1.5, z, z + g['h'] + 1.5)             # the upright arm (wire)
+    # rev. 0.16h: the key's rest -- a finger up from the arm under the sheath stop bar: its spring holds it up on the bar
+    # (before, the key touched nothing but its axle at rest, and the spring had nothing to hold it against). On the key,
+    # not on the bracket: the key still slides in from behind under the bar (a lug on the bar stopped its pad), so the
+    # bracket can be screwed down first -- one of its screws is under the key's hub
+    lev = lev + box(-220.5, -218.5, ys, ys + 2.0, z + 1.4, z + 3.95)
     lev = lev - cyl((x0 - 1, y, z), (x1 + 1, y, z), 1.05, 12)
     parts.append(Part('carriage release key', 'frame', 'print', geo.rotx(lev, phi, y, z), (200, 60, 60), 'release_key', 'PETG',
                       note='клавиша освобождения каретки: рычажок 14/14 мм, нажим 3 мм выводит собачку спуска', mov='release'))
