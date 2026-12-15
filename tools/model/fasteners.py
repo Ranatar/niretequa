@@ -1488,7 +1488,7 @@ def plan():
         if (j.get('note') or '').startswith(CASE_SEAM):
             continue
         f = j.get('fastener') or ''
-        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue', 'hook'):
+        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue', 'hook', 'rivet', 'pin'):
             continue
         if j['a'] not in by or j['b'] not in by:
             continue
@@ -1705,6 +1705,14 @@ def plan():
             hit = CASE_TM.ray.intersects_any(np.repeat([q], len(dirs), 0), np.array(dirs))
             return int(hit.sum())
 
+        def seen(q):
+            """rev. 0.16i: q is in sight from outside -- a ray up, or up and forward, leaves the case (the keyboard's well
+            is open above: 14 rays mostly meet the case there too, and the plate of the deck and the right tower's wall
+            was set on the deck, in sight)"""
+            enclosed(q)
+            dirs = np.array([(0.0, 0.0, 1.0), (0.0, -0.7071, 0.7071), (0.5, -0.5, 0.7071), (-0.5, -0.5, 0.7071)])
+            return not bool(CASE_TM.ray.intersects_any(np.repeat([q], len(dirs), 0), dirs).all())
+
         def plate_part(name, mesh):
             q = PT.Part(name, 'case', 'print', mesh, (70, 80, 110), 'case_seam_plate', 'PETG')
             by[name] = q
@@ -1750,9 +1758,13 @@ def plan():
                 c_ = P_.mean(0)
                 t2 = thick_axis(P2, c_ - 0.8 * nAB if P2 == A else c_ + 0.8 * nAB)
                 th_ = t2[1] if t2 else 4.0
-                s_in = enclosed(c_ + (th_ + 6.0) * w_ - 3.0 * nAB * (1 if P2 == A else -1))
-                s_out = enclosed(c_ - (th_ + 6.0) * w_ - 3.0 * nAB * (1 if P2 == A else -1))
-                if s_out > s_in:
+                q_in = c_ + (th_ + 6.0) * w_ - 3.0 * nAB * (1 if P2 == A else -1)
+                q_out = c_ - (th_ + 6.0) * w_ - 3.0 * nAB * (1 if P2 == A else -1)
+                s_in, s_out = enclosed(q_in), enclosed(q_out)
+                if os.environ.get('TPM_FAST_DEBUG'):
+                    print('    side', P2, q_in.round(1), q_out.round(1), s_in, s_out, seen(q_in), seen(q_out), flush=True)
+                v_in, v_out = seen(q_in), seen(q_out)
+                if (v_in and not v_out) or (v_in == v_out and s_out > s_in):      # rev. 0.16i: out of sight first
                     w_[k_] = -w_[k_]
             kn = int(np.argmax(np.abs(nAB)))
             ks = [k for k in range(3) if k not in (ka, kn)]

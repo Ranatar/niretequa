@@ -1725,9 +1725,18 @@ def uframe(st):
     pawl = CrossSection([geo._ccw(pts)]).extrude(5.0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yA - 2.5], [0, 1, 0, 0]], float))
     # rev. 0.9c: the pawl's nose is a wedge that fits the wheel's V notches (tip 0.15 mm off the rim at rest)
     pawl = pawl + CrossSection([geo._ccw([(DET_TIP, yA), (xw, yA - DET_WEDGE[1]), (xw, yA + DET_WEDGE[1])])]).extrude(zl[0] - 0.5 - zd0).translate((0, 0, zd0))
-    pawl = pawl + box(78, 84, yA - 6, yA + 6, Z_B0, zd0 + 0.01)
+    # rev. 0.16i: the slider's foot has ledges 1.5 mm high on both sides: the gibs of its guide lie over them (the
+    # spring pulled the pawl against the link's tongue, whose 1:1 incline lifted it off the base: it stayed down by
+    # friction only, and nothing but the tongue set its rest -- now the guide's back bar is the rest stop)
+    pawl = pawl + box(78, 84, yA - 4.0, yA + 4.0, Z_B0, zd0 + 0.01) + box(78, 84, yA - 6, yA + 6, Z_B0, Z_B0 + 1.5)
     parts.append(Part('detent pawl', 'uframe', 'print', T(pawl.translate((-3.0 * eng, 0, 0))), COL['pin'], 'detent_pawl', 'PETG',
                       note='клин из стали 3 мм в печатном ползуне; наклон 2:1 под язык тяги', mov='detent'))
+    gd = box(73.0, 84.0, yA - 9.0, yA - 4.2, Z_B0 + 1.6, Z_B0 + 3.0) + box(73.0, 84.0, yA - 9.0, yA - 6.2, Z_B0, Z_B0 + 1.6) + \
+        box(73.0, 84.0, yA + 4.2, yA + 9.0, Z_B0 + 1.6, Z_B0 + 3.0) + box(73.0, 84.0, yA + 6.2, yA + 9.0, Z_B0, Z_B0 + 1.6) + \
+        box(84.0, 86.5, yA - 9.0, yA + 9.0, Z_B0, Z_B0 + 2.3)
+    parts.append(Part('detent pawl guide', 'uframe', 'print', T(gd), (110, 112, 120), 'detent_guide', 'PETG',
+                      note='направляющая ползуна фиксатора на основании П-рамы: две планки над его закраинами и задняя '
+                      'перемычка — упор покоя (ред. 0.16i)', mov='uframe'))
     # rev. 0.16e (springs): the return spring -- an extension spring from the slider's back face to a post in the U-frame's base
     parts.append(Part('detent pawl peg', 'uframe', 'buy', T(zcyl(96.0, yA, Z_B0 - 6.0, Z_B0 + 8.0, 1.5, 16)), COL['steel'], 'pin3x14',
                       'сталь', 'штырь пружины фиксатора, запрессован в основание П-рамы (ред. 0.16e)', mov='uframe'))
@@ -1745,6 +1754,13 @@ def uframe(st):
         box(xt - 2, xt + 2, 0.2, CAM_Y + 3, *zl) + box(xt - 2, CAM_X['detent'] + 4 + P.SLIDE_MAX, CAM_Y - 3, CAM_Y + 3, *zl)
     parts.append(Part('detent link', 'uframe', 'print', T(link.translate((0, 0, DET_RISE * eng))), COL['pin'], 'detent_link', 'PETG',
                       note='тяга фиксаторов: кулачок поднимает её на 3 мм', mov='detent'))
+    # rev. 0.16i: the link stood on its cam rod and the pawl's incline and nothing held it in X or Y (the incline's
+    # push on the pawl had no reaction): a channel on the U-frame's base round its tongue -- a back wall behind the
+    # tongue's back face (it takes the wedge's push) and two cheeks at its sides; they end under the link's cross bar
+    lg = box(xtr + 0.2, xtr + 3.2, yA - 5.0, yA + 5.0, Z_B0, zl[0] - 0.5) + \
+        box(95.0, xtr + 0.2, yA - 5.0, yA - 2.7, Z_B0, zl[0] - 0.5) + box(95.0, xtr + 0.2, yA + 2.7, yA + 5.0, Z_B0, zl[0] - 0.5)
+    parts.append(Part('detent link guide', 'uframe', 'print', T(lg), (110, 112, 120), 'detent_link_guide', 'PETG',
+                      note='направляющая языка тяги фиксаторов на основании П-рамы: стенка за языком и две щеки (ред. 0.16i)', mov='uframe'))
     # hammer trip link to the post
     # rev. 0.8: hammer cocking; rev. 0.14: the lever winds the spring against the sear and throws the hammer free
     zc_ = CAM_LIFT['hammer'] * st.cock
@@ -1823,6 +1839,8 @@ def uframe(st):
     poly = [at(rw, 0.0), at(rw + 6.0, -6.0 * math.tan(math.radians(30))), at(rw + 6.0, -1.2), at(rw + 20.0, -1.2),
             at(rw + 20.0, 1.2), at(rw + 6.0, 1.2), at(rw + 6.0, 6.0 * math.tan(math.radians(30)))]
     wedge = CrossSection([geo._ccw(poly)]).extrude(yw1 - yw0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yw0], [0, 1, 0, 0]], float))
+    hx_, hz_ = at(rw + 18.0, 0.0)
+    wedge = wedge - cyl((hx_, yw0 - 1, hz_), (hx_, yw1 + 1, hz_), 0.75, 12)        # rev. 0.16i: the roller's axle
     parts.append(Part('row detent wedge', 'uframe', 'cut', T(wedge), COL['pin'], 'row_wedge', 'сталь',
                       note='клин фиксатора ряда, 60°, ход 5 мм', mov='detent'))
     xg, zg = xp_ + 76 * ux, zp_ + 76 * uz
@@ -1862,10 +1880,16 @@ def uframe(st):
     mx, mz = row_incline_normal()
     rr_ = 63.4 + 18.0
     cx0, cz0 = xp_ + rr_ * ux_, zp_ + rr_ * uz_               # roller centre at rest (wedge out)
-    roller = cyl((cx0 - 5.0 * st.detent * ux_, yw1, cz0 - 5.0 * st.detent * uz_),
-                 (cx0 - 5.0 * st.detent * ux_, yw1 + 3.5, cz0 - 5.0 * st.detent * uz_), 2.0, 16)
-    parts.append(Part('row detent roller', 'uframe', 'buy', T(roller), COL['steel'], 'pin4x4', 'сталь',
-                      'ролик на клине ряда', mov='detent'))
+    rcx, rcz = cx0 - 5.0 * st.detent * ux_, cz0 - 5.0 * st.detent * uz_
+    roller = cyl((rcx, yw1, rcz), (rcx, yw1 + 3.5, rcz), 2.0, 16) - cyl((rcx, yw1 - 1, rcz), (rcx, yw1 + 4.5, rcz), 0.8, 12)
+    parts.append(Part('row detent roller', 'uframe', 'buy', T(roller), COL['steel'], 'roller4x3_5', 'сталь',
+                      'ролик на клине ряда: втулка Ø4 на оси Ø1,5 (ред. 0.16i)', mov='detent'))
+    # rev. 0.16i: the roller lay against the wedge's face with nothing through it (it could slide off along Y): an axle
+    # 1.5 mm riveted in the wedge's tail, a head over the roller's outer end
+    # (drawn with its set head only: it goes in from +Y through the roller, its tail is peened behind the wedge)
+    ax_ = cyl((rcx, yw0 - 0.3, rcz), (rcx, yw1 + 3.55, rcz), 0.75, 12) + cyl((rcx, yw1 + 3.55, rcz), (rcx, yw1 + 4.0, rcz), 1.5, 12)
+    parts.append(Part('row detent roller axle', 'uframe', 'buy', T(ax_), COL['steel'], 'rivet1_5x8', 'сталь',
+                      'ось ролика: заклёпка Ø1,5 в хвосте клина, головка держит ролик (ред. 0.16i)', mov='detent'))
     p0x, p0z = cx0 - 2.0 * mx, cz0 - 2.0 * mz
     tx, tz = -mz, mx
     plate = [(p0x + 6 * tx, p0z + 6 * tz), (p0x - 6 * tx, p0z - 6 * tz), (p0x - 6 * tx - 4 * mx, p0z - 6 * tz - 4 * mz),
@@ -2109,8 +2133,10 @@ def hammer(st, dx):
     h = hammer_now(st, dx)
     return [Part('hammer', 'hammer', 'print', h, COL['hammer'], 'hammer', 'PETG',
                  note='боёк с накладкой из резины 1 мм', mov='hammer'),
-            Part('hammer axle', 'hammer', 'buy', cyl((-6 + dx, yp, zp), (18.5 + dx, yp, zp), 2.0, 16), COL['steel'],
-                 'rod4x25', 'сталь', 'ось 4 мм, запрессована в молоток (ред. 0.14)', mov='uframe'),
+            # rev. 0.16i: the axle is pressed into the hammer and turns with it in the post (it stood still in the model,
+            # and the registry took the hammer for a part touching its axle, held on it by friction)
+            Part('hammer axle', 'hammer', 'buy', rotx(cyl((-6 + dx, yp, zp), (18.5 + dx, yp, zp), 2.0, 16), -18.0 * (1 - st.hammer), yp, zp), COL['steel'],
+                 'rod4x25', 'сталь', 'ось 4 мм, запрессована в молоток, вращается в стойке (ред. 0.14)', mov='hammer'),
             Part('hammer collar', 'hammer', 'print', rotx(cached('ham_collar', collar_h_mesh), -HAM_SWING * (1 - st.hammer), yp, zp).translate((dx, 0, 0)),
                  COL['hammer'], 'hammer_collar', 'PETG', note='втулка молотка на оси: зуб под шептало, упор под губу рычага (ред. 0.14)',
                  mov='hammer')]
@@ -2894,6 +2920,9 @@ VIB_X = 34.0          # vibrator fingers, mm either side of the hammer axis (out
 Z_RIB = P.ZP - P.RIBBON_DROP     # ribbon centre at rest
 
 
+VIB_GX, VIB_SLEEVE, VIB_PIN_TOP = 15.0, 12.0, 129.8      # rev. 0.16i: the vibrator's guide: pins at +-15 mm, sleeves 12 mm under the bar
+
+
 def ribbon_lift(st):
     return st.ribbon if st.ribbon is not None else cam_lift('ribbon', st.cycle % 360.0) if st.cycle else st.detent
 
@@ -2931,9 +2960,28 @@ def ribbon(st):
     zc0 = RIB_LINK_Z[1]
     stem = union([box(x - 2.5, x + 2.5, -6.0, -3.0, zc0, Z_RIB - 8.5) for x in (xl, xr)])          # 5 x 3 mm
     stem = stem + box(xl - 2.5, xr + 2.5, -6.0, RIB_LINK_Y[1], zc0, zc0 + 2.5)
+    # rev. 0.16i: the vibrator stood on the end of its link and hung on its spring, and nothing guided it (it tipped
+    # about Y and slid along X by friction only; the comment above has always said 'on a vertical slide'). Now two
+    # sleeves under the cross bar slide on two steel pins pressed into the U-frame's base, and the link is riveted to
+    # the bar (it was free along X and Y on its cam rod too)
+    yg_ = 0.5 * (-6.0 + RIB_LINK_Y[1])
+    for gx in (dx - VIB_GX, dx + VIB_GX):
+        stem = stem + cyl((gx, yg_, zc0 - VIB_SLEEVE), (gx, yg_, zc0 + 0.01), 2.8, 20)
+        stem = stem - cyl((gx, yg_, zc0 - VIB_SLEEVE - 1), (gx, yg_, zc0 + 3.5), 1.6, 16)
+    xrv = xr + 0.25
+    stem = stem - cyl((xrv, -1.35, zc0 - 1), (xrv, -1.35, zc0 + 3.5), 0.65, 12)
     lk = box(xr - 2.0, CAM_X['ribbon'] + 4 + P.SLIDE_MAX + dx, *RIB_LINK_Y, *RIB_LINK_Z)
+    lk = lk - cyl((xrv, -1.35, RIB_LINK_Z[0] - 1), (xrv, -1.35, RIB_LINK_Z[1] + 1), 0.65, 12)
     parts.append(Part('ribbon link', 'ribbon', 'cut', lk.translate((0, 0, lz)), COL['steel'], 'strip3x3', 'сталь',
-                      'тяга вибратора: кулачок ленты поднимает её на 10 мм', mov='ribbon'))
+                      'тяга вибратора: кулачок ленты поднимает её на 10 мм; приклёпана к перекладине вибратора (ред. 0.16i)', mov='ribbon'))
+    # (drawn with its set head only: it goes up through the link before the vibrator comes down over it, its tail is
+    # peened over the cross bar)
+    rv = cyl((xrv, -1.35, RIB_LINK_Z[0] - 0.4), (xrv, -1.35, zc0 + 2.5), 0.6, 12) + cyl((xrv, -1.35, RIB_LINK_Z[0] - 0.4), (xrv, -1.35, RIB_LINK_Z[0]), 1.1, 12)
+    parts.append(Part('ribbon link rivet', 'ribbon', 'buy', rv.translate((0, 0, lz)), COL['steel'], 'rivet1_2x6', 'сталь',
+                      'заклёпка Ø1,2: тяга к перекладине вибратора (ред. 0.16i)', mov='ribbon'))
+    for i_, gx in enumerate((dx - VIB_GX, dx + VIB_GX)):
+        parts.append(Part(f'ribbon vibrator guide pin {2 * i_ - 1:+d}', 'ribbon', 'buy', zcyl(gx, yg_, P.UF_Z, VIB_PIN_TOP, 1.5, 16), COL['steel'],
+                          'rod3x27', 'сталь', 'направляющий штырь вибратора, запрессован в основание П-рамы (ред. 0.16i)', mov='uframe'))
     vib = (union(fing) + stem).translate((0, 0, lz))
     parts.append(Part('ribbon vibrator', 'ribbon', 'print', vib, (90, 92, 100), 'vibrator', 'PETG',
                       'вибратор ленты: печатная вилка, стойки 5×3 мм, пальцы 4 мм, губы 2 и 1,2 мм; ход 10 мм (ред. 0.16b, была жесть)', mov='ribbon',
@@ -3763,6 +3811,32 @@ def mark_stops(st):
     return parts
 
 
+# rev. 0.16i: rod A is one link on two pins with a spring cartridge in the middle (see o_link)
+OA_SPR = (-270.0, -253.0)        # the spring between the rear half's end and the seat of the front half, at rest
+OA_CH = (-290.0, -249.0)         # the channel of the front half
+OA_RIV = -282.0                  # the rivet in the rear half (rides in the web's slot)
+OA_TRAVEL = 10.6                 # the slot: the spring's compression (6.35 mm in work, 9.7 if the unit stuck at zero)
+
+
+def oA_pose(st):
+    """rod A between the arm's pin (rear) and the rocker's lower pin (front): the tilt t (rad, about X, rotx sense) and
+    the cartridge's stretch s (mm, < 0 compressed); hr, hf -- the pins' rise"""
+    ys, zs = SECT_SHAFT
+    ry, rz = OROCK
+    za, zl = zs - LK.O_ARM, rz - LK.ROCKER[0]
+    s_o = st.frames.get('O', 0.0)
+    dO = math.radians(LK.follower_angle(min(s_o, LK.O_CLAMP)) - LK.THETA0)
+    q = st.slide() * LK.ROCKER[0] / LK.ROCKER[1]
+    psi = math.asin(min(1.0, q / LK.ROCKER[0]))
+    p, hr = LK.O_ARM * math.sin(dO), LK.O_ARM * (1 - math.cos(dO))
+    hf = LK.ROCKER[0] * (1 - math.cos(psi))
+    Ly, Lz = ry - ys, zl - za
+    Dy, Dz = (ry + q) - (ys + p), (zl + hf) - (za + hr)
+    s = math.sqrt(Dy * Dy + Dz * Dz - Lz * Lz) - Ly
+    t = math.atan2(Dz, Dy) - math.atan2(Lz, Ly + s)
+    return dict(t=t, s=s, hr=hr, hf=hf, p=p, q=q)
+
+
 def o_link(st):
     """O frame -> slide: left follower (on the W follower axis), rod A with a spring section, rocker behind the keys,
     rod B, bellcrank, post on the slide."""
@@ -3794,24 +3868,50 @@ def o_link(st):
     ry, rz = OROCK
     d_max = math.radians(LK.follower_angle(LK.O_CLAMP) - LK.THETA0)
     za = zs - LK.O_ARM
-    # (the arm leans by up to d_max: its foot, 2 mm under the rod's middle, comes 2 sin d_max forward)
-    rodA = box(x - 1.5, x + 1.5, ys + 1.8 + 2.0 * math.sin(d_max) + 0.3, -262, za - 2, za + 2) + box(*XT, ys - 2.5, ys + 6.0, za - 2.5, za + LK.O_ARM * (1 - math.cos(d_max)) + 2.5)
-    rodA = rodA - slot_x(ys, za, za, za + LK.O_ARM * (1 - math.cos(d_max)))
-    parts.append(Part('O rod A rear', 'sectors', 'buy', rodA.translate((0, p, 0)),
-                      COL['steel'], 'strip3x4', 'сталь', 'тяга A, задняя часть: накладка с пазом под палец повторителя', mov='orodA'))
-    parts.append(Part('O rod A spring', 'sectors', 'buy', cyl((x, -262 + p, zs - LK.O_ARM), (x, -252 + q, zs - LK.O_ARM), 2.2, 12),
-                      COL['steel'], 'spring_oA', 'сталь', 'пружина сжатия: поджатие 1,5 Н, до 2,3 Н', mov='orodS'))
-    psi = math.degrees(math.asin(min(1.0, q / LK.ROCKER[0])))
     zl, zu = rz - LK.ROCKER[0], rz + LK.ROCKER[1]
     psi_max = math.asin(min(1.0, P.SLIDE_MAX / LK.ROCKER[1]))
+    # rev. 0.16i: the two halves of rod A slid in a vertical slot on each pin and nothing held them up (they hung on
+    # the pins by friction). Now rod A is one link with a spring cartridge: the front half ends behind in a channel
+    # (a web on -X, flanges over and under, lips on the +X corners) in which the rear half slides; the compression
+    # spring sits in the channel between the rear half's end and the seat; a rivet in the rear half rides in a slot of
+    # the web and keeps the preload. Both tabs have round holes: the link hangs on the arm's pin and on the rocker's
+    # lower pin and tilts a little as they rise (the arm's pin rises up to 5.8 mm, the rocker's 1.2 mm)
+    pose = oA_pose(st)
+    t_deg, hr, hf = math.degrees(pose['t']), pose['hr'], pose['hf']
+    # (the arm leans by up to d_max: its foot, 2 mm under the rod's middle, comes 2 sin d_max forward)
+    rodA = box(x - 1.5, x + 1.5, ys + 1.8 + 2.0 * math.sin(d_max) + 0.3, OA_SPR[0], za - 2, za + 2) + \
+        box(*XT, ys - 2.5, ys + 6.0, za - 2.5, za + 2.5)
+    rodA = rodA - cyl((XT[0] - 1, ys, za), (XT[1] + 1, ys, za), 1.3, 16) - cyl((x - 2, OA_RIV, za), (x + 2, OA_RIV, za), 0.9, 12)
+    parts.append(Part('O rod A rear', 'sectors', 'buy', rotx(rodA, t_deg, ys, za).translate((0, p, hr)),
+                      COL['steel'], 'strip3x4', 'сталь', 'тяга A, задняя часть: накладка с отверстием на палец повторителя, '
+                      'передний конец ходит в швеллере передней части, заклёпка — в пазу стенки (ред. 0.16i)', mov='orodA'))
+    parts.append(Part('O rod A pin', 'sectors', 'buy', rotx(cyl((x - 2.85, OA_RIV, za), (x + 1.5, OA_RIV, za), 0.9, 12), t_deg, ys, za).translate((0, p, hr)),
+                      COL['steel'], 'pin1_8x4_5', 'сталь', 'штифт Ø1,8 в задней половине тяги A: ходит в пазу стенки швеллера, держит поджатие пружины; '
+                      'запрессовывается сквозь паз, когда задняя половина в швеллере (ред. 0.16i)', mov='orodA'))
+    e0 = (ys + p + math.cos(pose['t']) * (OA_SPR[0] - ys), za + hr + math.sin(pose['t']) * (OA_SPR[0] - ys))
+    e1 = (ry + q + math.cos(pose['t']) * (OA_SPR[1] - ry) - math.sin(pose['t']) * (za - zl),
+          zl + hf + math.sin(pose['t']) * (OA_SPR[1] - ry) + math.cos(pose['t']) * (za - zl))
+    parts.append(Part('O rod A spring', 'sectors', 'buy', cyl((x, e0[0], e0[1]), (x, e1[0], e1[1]), 1.95, 12),
+                      COL['steel'], 'spring_oA', 'сталь', 'пружина сжатия в швеллере тяги A: Ø3,9, проволока 0,3, 14 рабочих витков, свободная 29,5 мм, '
+                      'в гнезде 17 мм; поджатие 1,5 Н, в работе до 2,3 Н (ред. 0.16i)', mov='orodS'))
+    psi = math.degrees(math.asin(min(1.0, q / LK.ROCKER[0])))
     # rod A front: along Y at z = za up to the rocker's arm, the tab down to the lower pin (zl)
     # (the arm at the rod's height lags the pin: (za - zl) / ROCKER[0] of q behind it)
     lag = P.SLIDE_MAX * LK.ROCKER[0] / LK.ROCKER[1] * (za + 2 - zl) / LK.ROCKER[0]
-    rodAf = box(x - 1.5, x + 1.5, -252, ry - 1.5 - 0.3 - lag, za - 2, za + 2) + \
+    c0, c1 = OA_CH
+    rodAf = box(x - 1.5, x + 1.5, OA_SPR[1], ry - 1.5 - 0.8 - lag, za - 2, za + 2) + \
         box(*XT, ry - 4.0 - lag, ry + 2.5, zl - 2.5, za + 2)
-    rodAf = rodAf - slot_x(ry, zl, zl, zl + LK.ROCKER[0] * (1 - math.cos(psi_max)))
-    parts.append(Part('O rod A front', 'sectors', 'buy', rodAf.translate((0, q, 0)),
-                      COL['steel'], 'strip3x4', 'сталь', 'тяга A, передняя часть: накладка на нижний палец качалки', mov='orodAf'))
+    rodAf = rodAf - cyl((XT[0] - 1, ry, zl), (XT[1] + 1, ry, zl), 1.3, 16)
+    # (the channel is bent from steel sheet 0.8 mm: on -X the shift key's lever comes down 0.1 mm past it)
+    ch = box(x - 2.9, x + 1.5, OA_SPR[1] - 0.01, c1, za - 3.1, za + 3.1) + \
+        box(x - 2.9, x - 2.1, c0, c1, za - 3.1, za + 3.1) + \
+        box(x - 2.9, x + 2.1, c0, c1, za + 2.1, za + 2.9) + box(x - 2.9, x + 2.1, c0, c1, za - 2.9, za - 2.1) + \
+        box(x + 1.6, x + 2.1, c0, OA_SPR[1], za + 1.6, za + 2.9) + box(x + 1.6, x + 2.1, c0, OA_SPR[1], za - 2.9, za - 1.6)
+    ch = ch - geo.Manifold.batch_hull([cyl((x - 4, yy, za), (x - 1.9, yy, za), 1.0, 12) for yy in (OA_RIV, OA_RIV + OA_TRAVEL)])
+    rodAf = rodAf + ch
+    parts.append(Part('O rod A front', 'sectors', 'buy', rotx(rodAf, t_deg, ry, zl).translate((0, q, hf)),
+                      COL['steel'], 'strip3x4', 'сталь', 'тяга A, передняя часть: накладка с отверстием на нижний палец качалки, '
+                      'сзади швеллер с гнездом пружины (ред. 0.16i)', mov='orodAf'))
     rk = cyl((x - 1.5, ry, rz), (-119.2, ry, rz), 3.5, 16) + box(x - 1.5, x + 1.5, ry - 1.5, ry + 1.5, zl, zu) + \
         cyl((x - 1.5, ry, zl), (PIN_X1, ry, zl), 1.2, 12) + cyl((x - 1.5, ry, zu), (PIN_X1, ry, zu), 1.2, 12)
     rk = rk - cyl((x - 5, ry, rz), (x + 5, ry, rz), 1.55, 12)

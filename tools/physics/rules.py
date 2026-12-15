@@ -33,6 +33,46 @@ def rule(pa, pb):
     if cl_ and (both - {cl_[0]}) != {CLIPS[cl_[0]]}:
         return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
                     note='стопорное кольцо держит деталь вдоль оси, торец о торец (ред. 0.16h)')
+    # --- rev. 0.16i: parts that were held by friction only (see main.tex, 'What is new in 0.16i')
+    R16I = 'main.tex §«Что нового в редакции 0.16i»'
+    if both == {'hammer', 'hammer axle'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R16I, note='ось запрессована в молоток и вращается в стойке (ред. 0.16i: была «касание»)')
+    if both == {'U-frame arm and hammer post', 'hammer axle'}:
+        import params as P_
+        return dict(type='revolute', fastener=None, status='described', doc=R16I, override=True,
+                    axis=dict(p=[0.0, float(P_.HAMMER_PIVOT[0]), float(P_.HAMMER_PIVOT[1])], d=[1.0, 0.0, 0.0]),
+                    note='ось молотка вращается в отверстиях стойки (ред. 0.16i: в модели ось теперь поворачивается вместе с молотком)')
+    if both == {'hammer axle', 'hammer collar'}:
+        return dict(type='rigid', fastener='pin', status='described', doc=R16I, note='втулка молотка на оси на поперечном штифте (ред. 0.16i: была «шарнир»)')
+    if both == {'O rod A pin', 'O rod A rear'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R16I, note='штифт запрессован в заднюю половину тяги A сквозь паз швеллера (ред. 0.16i)')
+    if both == {'O rod A pin', 'O rod A front'}:
+        return dict(type='prismatic', fastener=None, status='described', doc=R16I, note='штифт задней половины ходит в пазу стенки швеллера (ред. 0.16i)')
+    if both == {'O rod A rear', 'O rod A front'}:
+        return dict(type='prismatic', fastener=None, status='described', doc=R16I,
+                    note='задняя половина тяги A ходит в швеллере передней, заклёпка в пазу стенки держит поджатие пружины (ред. 0.16i)')
+    if both == {'escapement stop finger', 'escapement stop finger cap'}:
+        return dict(type='rigid', fastener='pin', status='described', doc=R16I, note='стальная накладка на ползуне пальца U на штифте (ред. 0.16i)')
+    if 'escapement stop finger cap pin' in both and both & {'escapement stop finger', 'escapement stop finger cap'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R16I, note='штифт запрессован сквозь накладку в ползун (ред. 0.16i)')
+    if 'ribbon link rivet' in both and both & {'ribbon link', 'ribbon vibrator'}:
+        return dict(type='rigid', fastener='rivet', status='described', doc=R16I, note='заклёпка Ø1,2: тяга к перекладине вибратора (ред. 0.16i)')
+    if both == {'ribbon link', 'ribbon vibrator'}:
+        return dict(type='rigid', fastener='rivet', status='described', doc=R16I, note='тяга приклёпана к перекладине вибратора (ред. 0.16i)')
+    if any(n.startswith('ribbon vibrator guide pin') for n in both):
+        if 'U-frame base' in both:
+            return dict(type='rigid', fastener='press', status='described', doc=R16I, note='штырь запрессован в основание П-рамы (ред. 0.16i)')
+        if 'ribbon vibrator' in both:
+            return dict(type='cylindrical', fastener=None, status='described', doc=R16I, note='втулка перекладины вибратора ходит по штырю (ред. 0.16i)')
+    if 'row detent roller axle' in both:
+        if 'row detent wedge' in both:
+            return dict(type='rigid', fastener='rivet', status='described', doc=R16I, note='ось ролика заклёпана в хвосте клина (ред. 0.16i)')
+        if 'row detent roller' in both:
+            return dict(type='revolute', fastener=None, status='described', doc=R16I, note='ролик на оси, головка держит его вдоль оси (ред. 0.16i)')
+    if both == {'detent pawl', 'detent pawl guide'}:
+        return dict(type='prismatic', fastener=None, status='described', doc=R16I, note='ползун фиксатора под планками направляющей; перемычка — упор покоя (ред. 0.16i)')
+    if both == {'detent link', 'detent link guide'}:
+        return dict(type='prismatic', fastener=None, status='described', doc=R16I, note='язык тяги фиксаторов в канале направляющей (ред. 0.16i)')
     if both == {'line space pinion', 'line space pawl'}:
         return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Что нового в редакции 0.16h»',
                     note='ступица собачки упирается в шестерню торцом: собачка поворачивается на своей оси (ред. 0.16h)')
@@ -121,15 +161,12 @@ def rule(pa, pb):
     if 'H bracket' in both and 'H slide H guides' in both:
         return dict(type='rigid', fastener='press', status='described', doc=R16F, note='прутки направляющих запрессованы в кронштейн (ред. 0.16b)')
     if 'row detent wedge' in both and 'row detent roller' in both:
-        return dict(type='revolute', fastener=None, status='described', doc=R16F, note='ролик катится на своей оси в щеках клина (ред. 0.16b)')
+        return dict(type='contact_only', fastener=None, status='described', doc=R16F, note='торец ролика о клин; ролик на своей оси (ред. 0.16i)')
     if 'bksp rocker' in both and 'bksp link' in both:
         return dict(type='revolute', fastener=None, status='described', doc=R16F, note='шаровой наконечник тяги на пальце качалки (ред. 0.16b)')
     if both == {'hammer trip link', 'hammer cocking rod'}:
         return dict(type='rigid', fastener='thread M3', status='described', doc=R16F,
                     note='толкатель взвода ввёрнут в тягу: резьба М3 на нижнем конце прутка 3 мм, контргайка (ред. 0.16b)')
-    if both == {'ribbon link', 'ribbon vibrator'}:
-        return dict(type='contact_only', fastener=None, status='described', doc=R16F,
-                    note='толкает снизу: деталь стоит на конце тяги, прижата пружиной или весом (ред. 0.16b)')
     # --- rev. 0.14: the base plate and the supports added after stage 1 (tools/model/supports.py)
     if 'base plate' in both:
         o = b if a == 'base plate' else a

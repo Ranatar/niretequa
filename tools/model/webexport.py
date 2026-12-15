@@ -150,7 +150,7 @@ def motion(p):
     if 'tail pin' in n and m.startswith('key'):
         kn = int(m[3:]); k = keys[kn]
         return dict(t='lever', n=kn, L=P.LEVER_PIVOT_Y - k['y'])
-    if n in ('escapement stop', 'escapement stop finger'):
+    if n in ('escapement stop', 'escapement stop finger', 'escapement stop finger cap', 'escapement stop finger cap pin'):
         return dict(t='esc2', s='U' if n == 'escapement stop' else 'Uf')
     if n == 'escapement tape':
         return dict(t='fixed')
@@ -163,7 +163,7 @@ def motion(p):
     if m in ('stopbc', 'stopcar', 'stopfin', 'nsel', 'orodA', 'orodAf', 'orock', 'orodB', 'obc'):
         return dict(t='stops', s=m)
     if m == 'orodS':
-        return dict(t='stops', s=m, y0=-262.0, L=10.0)
+        return dict(t='stops', s=m)
     # rev. 0.10: the reading from the shuttle
     if m.startswith('feel') and m != 'feelbar':
         return dict(t='feel', ch=m[4:])
@@ -246,7 +246,7 @@ def motion(p):
         return dict(t='retrocker', k=k, p=[PT.RET[k]['xp'], PT.RET[k]['zp']])
     if n.startswith('return rod '):
         return dict(t='retrod', k=n.split()[2])
-    if n in ('row detent wedge', 'row detent roller'):     # rev. 0.9.3: the roller rides on the wedge
+    if n in ('row detent wedge', 'row detent roller', 'row detent roller axle'):     # rev. 0.9.3: the roller rides on the wedge
         return dict(t='unit', s='rowwedge')
     if n == 'rotate tape return':                           # rev. 0.14: the return run is drawn in place
         return dict(t='unit', s='unit')
@@ -541,7 +541,9 @@ C.update(
                  DZ=[round(PT.ret_pin_z(k, float(a)) - PT.ret_pin_z(k, 0.0), 4) for a in range(361)]) for k in PT.RET},
     ROWDET=dict(dir=PT.ROWDET_DIR, stroke=5.0), LOCK_SHIFT=PT.LOCK_SHIFT, SEL_RISE=PT.SEL_RISE,
     STOPS=dict(SBC=list(PT.SBC), BC_R=LK.BC_R, NSEL=list(PT.NSEL), N_IN=LK.N_IN, N_OUT=LK.N_OUT, N_SHIFT=LK.N_SHIFT, OBC=list(PT.OBC),
-               O_BC_R=LK.O_BC_R, OROCK=list(PT.OROCK), ROCKER=list(LK.ROCKER), O_ARM=LK.O_ARM, O_CLAMP=LK.O_CLAMP))
+               O_BC_R=LK.O_BC_R, OROCK=list(PT.OROCK), ROCKER=list(LK.ROCKER), O_ARM=LK.O_ARM, O_CLAMP=LK.O_CLAMP,
+               OA=dict(PR=[PT.SECT_SHAFT[0], PT.SECT_SHAFT[1] - LK.O_ARM], PF=[PT.OROCK[0], PT.OROCK[1] - LK.ROCKER[0]],
+                       Y0=PT.OA_SPR[0], L=PT.OA_SPR[1] - PT.OA_SPR[0])))
 # demo phrases as key strokes (key n, tier)
 where = {}
 for r, rw in enumerate(D.ROWS):

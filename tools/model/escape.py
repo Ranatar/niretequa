@@ -47,6 +47,7 @@ Z_M = (81.2, 84.0)                 # M over U; its wedge reaches down into the u
 Z_MH = (78.7, 80.9)                # M's holding pawl and the fixed sector (at U's arm level, away from its sweep)
 Z_UD = (76.5, 78.5)                # U drum over the wheel (tape)
 Z_UA = (78.7, 80.9)                # U arm; its finger reaches down into the upper tier
+UF_CAP = 1.0                       # rev. 0.16i: the steel cap of U's finger (lies on the ledges of the arm's groove)
 R_DRUM = 9.549                     # 6 deg per mm of the W link (1 unit = 1 mm)
 STUD = {'bksp': (19.0, -60.0), 'back': (10.0, -11.0)}   # (r, deg, design frame) of the ball studs at rest: back on B,
                                                         # backspace on its own arm K that pushes B
@@ -203,7 +204,13 @@ def parts(st, Part, COL, cached):
     th_u = TH_U0 + PITCH * (4 + s_w + st.pm_u)
     def ustop():
         d = zcyl(x, y, *Z_UD, R_DRUM, 64) + zcyl(x, y, Z_UD[1], Z_UA[1], 9.0, 48)
-        arm = box(x + 4.0, x + 34.0, y - 2.5, y + 2.5, *Z_UA) - box(x + 21.0, x + 32.5, y - 1.25, y + 1.25, Z_UA[0] - 1, Z_UA[1] + 1)
+        # rev. 0.16i: the finger hung in the slot by friction (free in Z, 0.3 mm to M over it). Now a groove 3.8 mm wide
+        # and 1 mm deep runs along the slot's top; a steel cap on the finger's block (put on from above once the finger
+        # is in the slot from below, a pin pressed through it into the block) lies on the groove's ledges along its whole
+        # length. The arm is wider by the slot (6.4 mm): the walls by the slot are 1.95 mm (were 1.25), by the groove 1.3
+        arm = box(x + 4.0, x + 34.0, y - 2.5, y + 2.5, *Z_UA) + box(x + 19.0, x + 34.0, y - 3.2, y + 3.2, *Z_UA)
+        arm = arm - box(x + 21.0, x + 32.5, y - 1.25, y + 1.25, Z_UA[0] - 1, Z_UA[1] + 1) - \
+            box(x + 21.0, x + 32.5, y - 1.9, y + 1.9, Z_UA[1] - UF_CAP, Z_UA[1] + 1)
         return (d + arm) - zcyl(x, y, Z_UD[0] - 1, Z_UA[1] + 1, 6.1, 32)
     add('escapement stop', 'print', rotz(cached('escU', ustop), th_u, x, y), COL['esc'], 'esc_stop', 'PETG',
         'переставной упор U: барабан R 9,55 мм под ленту от тяги W (6° на единицу), рычаг с пазом под палец', 'followW')
@@ -213,11 +220,17 @@ def parts(st, Part, COL, cached):
             'шайба на ступице колеса спуска (ред. 0.16h)')
     def ufinger():
         f = extrude(tip_shape(0.0, r_out=21.6, w_cw=1.2, w_ccw=2.2), Z_UP[0] + 0.3, Z_UD[0] - 0.2)
-        return f + box(x + 21.2, x + 28.8, y - 1.2, y + 1.2, *Z_UA) + \
-            box(x + 21.2, x + 22.4, y - 1.2, y + 1.2, Z_UP[0] + 0.3, Z_UA[1])
+        f = f + box(x + 21.2, x + 28.8, y - 1.2, y + 1.2, Z_UA[0], Z_UA[1] - UF_CAP) + \
+            box(x + 21.2, x + 22.4, y - 1.2, y + 1.2, Z_UP[0] + 0.3, Z_UA[1] - UF_CAP)
+        return f - zcyl(x + 25.0, y, Z_UA[1] - UF_CAP - 1.0, Z_UA[1], 0.5, 12)
     rout = 0.0 if st.u_in else 3.0
     add('escapement stop finger', 'print', rotz(cached('escUF', ufinger).translate((rout, 0, 0)), th_u, x, y), COL['esc'],
         'esc_finger', 'PETG', 'палец U: ползун в пазу рычага; в покое выведен из зубьев на 3 мм, входит перед спуском; на рабочей грани накладка 1 мм из малоупругого полиуретана, упругость по отскоку не более 6 % (ред. 0.14; ред. 0.16g — малоупругий)', 'followW')
+    cap = box(x + 21.2, x + 28.8, y - 1.85, y + 1.85, Z_UA[1] - UF_CAP, Z_UA[1]) - zcyl(x + 25.0, y, Z_UA[1] - 2, Z_UA[1] + 1, 0.5, 12)
+    add('escapement stop finger cap', 'cut', rotz(cap.translate((rout, 0, 0)), th_u, x, y), COL['steel'], 'esc_finger_cap', 'сталь',
+        'накладка пальца U из стали 1 мм: лежит на уступах канавки рычага, держит палец (ред. 0.16i)', 'followW')
+    add('escapement stop finger cap pin', 'buy', rotz(zcyl(x + 25.0, y, Z_UA[1] - UF_CAP - 1.0, Z_UA[1] - 0.02, 0.5, 12).translate((rout, 0, 0)), th_u, x, y),
+        COL['steel'], 'pin1x2', 'сталь', 'штифт Ø1×2: накладка к ползуну пальца, запрессован сверху до клина M (ред. 0.16i)', 'followW')
     # tape (machine frame): from rod X's end along the drum's bottom, wrapped CCW to its anchor; the drum turns CW
     a_anchor = 40.0 - PITCH * (s_w + st.pm_u)
     tp = box(-6.0, 0.0, y - R_DRUM - 0.1, y - R_DRUM, Z_UD[0] + 0.25, Z_UD[1] - 0.25) + \

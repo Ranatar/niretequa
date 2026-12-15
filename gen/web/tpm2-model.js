@@ -1290,11 +1290,20 @@ async function loadModel() {
       case 'stopcar': return T(0, -d, 0);
       case 'stopfin': return T(-nsh, -d, 0);
       case 'nsel': return rY(-Math.asin(nsh / S.N_OUT), S.NSEL[0], S.NSEL[2]);
-      case 'orodA': return T(0, p, 0);
-      case 'orodAf': return T(0, q, 0);
-      case 'orodS': {        // the spring between the two halves of rod A stretches or shortens
-        const k = (m.L + q - p) / m.L, y0 = m.y0;
-        return new M().set(1, 0, 0, 0, 0, k, 0, y0 + p - k * y0, 0, 0, 1, 0, 0, 0, 0, 1);
+      case 'orodA':
+      case 'orodAf':
+      case 'orodS': {
+        // rev. 0.16i: rod A is one link on two pins (mirror of parts.oA_pose): it rises with the pins and tilts; the
+        // spring cartridge in the middle takes the difference of their travel
+        const A = S.OA, ys = A.PR[0], za = A.PR[1], ry = A.PF[0], zl = A.PF[1];
+        const hr = S.O_ARM * (1 - Math.cos(dO * deg)), hf = S.ROCKER[0] * (1 - Math.cos(Math.asin(Math.min(1, q / S.ROCKER[0]))));
+        const Ly = ry - ys, Lz = zl - za, Dy = Ly + q - p, Dz = Lz + hf - hr;
+        const sx = Math.sqrt(Dy * Dy + Dz * Dz - Lz * Lz) - Ly, t = Math.atan2(Dz, Dy) - Math.atan2(Lz, Ly + sx);
+        if (m.s === 'orodAf') return new M().multiplyMatrices(T(0, q, hf), rX(t, ry, zl));
+        const R = new M().multiplyMatrices(T(0, p, hr), rX(t, ys, za));
+        if (m.s === 'orodA') return R;
+        const k = (A.L + sx) / A.L, y0 = A.Y0;
+        return R.multiply(new M().set(1, 0, 0, 0, 0, k, 0, y0 - k * y0, 0, 0, 1, 0, 0, 0, 0, 1));
       }
       case 'orock': return rX(Math.asin(Math.min(1, q / S.ROCKER[0])), S.OROCK[0], S.OROCK[1]);
       case 'orodB': return T(0, -d, 0);

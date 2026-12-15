@@ -253,6 +253,9 @@ def main():
             k = 'cam' if (a, b) in audit else 'contact_only'
             rec.update(type=k, fastener=None, status='modeled', source='auto:pose')
         shaft_override(S, pa, pb, rec)
+        r_ = RL.rule(pa, pb)                    # rev. 0.16i: a rule that names the joint whatever the motion shows
+        if r_ and r_.get('override'):
+            rec.update({k: v for k, v in r_.items() if k != 'override'}, source='doc')
         if (a, b) in audit:
             rec['audit'] = audit[(a, b)]
         joints.append(rec)
