@@ -3,6 +3,9 @@ Usage: python3 -I webexport.py OUT_JSON"""
 import sys, os, json, math, base64
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("веб / модель")
 import numpy as np
 from fontTools.pens.svgPathPen import SVGPathPen
 import params as P
@@ -12,6 +15,7 @@ import geo
 import links as LK
 import typeblocks as TB, heightblock as HB, heights as HT
 
+progress.note("Построение деталей и их движений для веб-модели")
 st = PT.State()
 ps = PT.build(st)
 # rev. 0.15: the holes of the parts that sit in others (build.py -> gen/model/bores.json): without them the page shows
@@ -20,6 +24,7 @@ import bores as BO, dataclasses
 _bj = os.path.join(paths.MODEL, 'bores.json')
 _MOTOR_JSON = os.path.join(paths.MODEL, 'motor.json')   # (`paths` below is the glyphs' outlines)
 if os.path.exists(_bj):
+    progress.note("Подготовка посадочных отверстий для отображения")
     _vm, _ = BO.apply(ps, json.load(open(_bj))['cuts'], 'view')
     ps = [dataclasses.replace(p, mesh=_vm[p.name]) if p.name in _vm else p for p in ps]
 keys = {k['n']: k for k in PT.key_list()}
@@ -389,7 +394,7 @@ def _helix(V):
 out_parts, geoms, blob, seen = [], [], bytearray(), {}
 import case as CASE_
 n_helix = 0
-for p in ps:
+for p in progress.track("Экспорт геометрии", ps, describe=lambda p: p.name):
     V, F = geo.to_arrays(p.mesh)
     hel = None
     if p.kind == 'buy' and 'spring' in p.name and not _SPRING_SKIP.match(p.name) and (p.name not in _DEFORM or _DEFORM[p.name]['t'] == 'unit'):
@@ -427,6 +432,7 @@ for p in ps:
     if p.name in _DEFORM and _DEFORM[p.name]['t'] != 'unit':
         rec['d'] = _DEFORM[p.name]
     out_parts.append(rec)
+progress.note(f"Запись геометрии · форм {len(geoms)}, {len(blob) / 1e6:.1f} МБ · подготовка раскладки и контуров")
 open(os.path.splitext(sys.argv[1])[0] + '.bin', 'wb').write(bytes(blob))
 
 # glyph outlines (font units, y up)

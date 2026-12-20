@@ -11,6 +11,7 @@ from the geometry (contactgeo.py). Usage: python3 -I tools/physics/stage1.py [mo
 import sys, os, json, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
 import units as U
 import numpy as np
 import scipy.sparse as sp
@@ -106,10 +107,12 @@ def joint_rows(j, S):
     return rows
 
 
-def build_contacts(S, J, body, pairs, Tposes=None, key=None, skip_flex=True):
+def build_contacts(S, J, body, pairs, Tposes=None, key=None, skip_flex=True, progress=None):
     """Contact points between parts of different bodies: list of dict(i, j, ba, bb, X (m), N, side, mu)."""
     out = []
     jt = {(j['a'], j['b']): j for j in J['joints']}
+    if progress:
+        pairs = progress.track("Пары для расчёта пятен", pairs, describe=lambda p: f"{p['a']} / {p['b']}")
     for pr in pairs:
         a, b = pr['a'], pr['b']
         if is_flex(a) or is_flex(b):
@@ -283,12 +286,14 @@ def describe_twist(v, c):
 def all_patches(S, J, pairs, cache):
     """Contact patches of every candidate pair (cached on disk; independent of the reading of the registry)."""
     import pickle
+    progress = Console("физика / пятна контакта")
     if os.path.exists(cache):
+        progress.note(f"Чтение кэша {cache}")
         return pickle.load(open(cache, 'rb'))
     body = np.arange(len(S.names))         # every part its own body: all pairs
     J2 = dict(J, joints=[j for j in J['joints']])
     t0 = time.time()
-    out = build_contacts(S, J2, body, pairs)
+    out = build_contacts(S, J2, body, pairs, progress=progress)
     pickle.dump(out, open(cache, 'wb'))
     print('patches', len(out), sum(len(c['X']) for c in out), 'points', round(time.time() - t0, 1), 's', flush=True)
     return out

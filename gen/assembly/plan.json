@@ -1804,7 +1804,7 @@
 },
 {
 "t": "part",
-"i": 932,
+"i": 930,
 "how": "path",
 "d": [
 1.0,
@@ -1815,12 +1815,12 @@
 },
 {
 "t": "part",
-"i": 930,
+"i": 929,
 "how": "path",
 "d": [
-1.0,
 0.0,
-0.0
+0.0,
+1.0
 ],
 "node": "drive"
 },
@@ -3590,6 +3590,17 @@
 },
 {
 "t": "part",
+"i": 928,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
 "i": 1303,
 "how": "bend",
 "d": [
@@ -3607,19 +3618,6 @@
 "flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
 },
 {
-"t": "sub",
-"parts": [
-928,
-929,
-976
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
 "t": "part",
 "i": 976,
 "how": "path",
@@ -3627,28 +3625,6 @@
 -0.0,
 -1.0,
 -0.0
-]
-},
-{
-"t": "part",
-"i": 929,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 928,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-]
-}
 ],
 "node": "drive"
 },
@@ -3738,17 +3714,6 @@
 "base plate",
 "lay shaft bearing"
 ]
-},
-{
-"t": "part",
-"i": 927,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "drive"
 },
 {
 "t": "sub",
@@ -11443,274 +11408,6 @@
 "node": "reader"
 },
 {
-"t": "sub",
-"parts": [
-0,
-896,
-897,
-898,
-899,
-1270
-],
-"d": [
--1.0,
--0.0,
--0.0
-],
-"steps": [
-{
-"t": "part",
-"i": 0,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-]
-},
-{
-"t": "part",
-"i": 899,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина"
-},
-{
-"t": "part",
-"i": 896,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 1270,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 16.0,
-"own": [
-"carriage release bracket",
-"frame front"
-]
-},
-{
-"t": "part",
-"i": 897,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-]
-},
-{
-"t": "part",
-"i": 898,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-]
-}
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 1199,
-"how": "bend",
-"d": [
--0.0,
-1.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"frame side +1",
-"frame front"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1271,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 16.0,
-"own": [
-"carriage release bracket",
-"frame front"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1273,
-"how": "bend",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate",
-"frame front"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1275,
-"how": "bend",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate",
-"frame front"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1277,
-"how": "bend",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate",
-"frame front"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1930,
-"how": "bend",
-"d": [
--0.0,
-1.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"frame side -1",
-"frame front"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1272,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate",
-"frame front"
-]
-},
-{
-"t": "part",
-"i": 1274,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate",
-"frame front"
-]
-},
-{
-"t": "part",
-"i": 1276,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate",
-"frame front"
-]
-},
-{
-"t": "part",
-"i": 1929,
-"how": "path",
-"d": [
--0.0,
-1.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"frame side -1",
-"frame front"
-],
-"corner": {
-"host": 0,
-"bracket": 1926,
-"tnut": 1930
-}
-},
-{
 "t": "part",
 "i": 886,
 "how": "path",
@@ -13829,6 +13526,28 @@
 },
 {
 "t": "part",
+"i": 927,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 926,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive"
+},
+{
+"t": "part",
 "i": 920,
 "how": "path",
 "d": [
@@ -13847,9 +13566,7 @@
 0.0,
 0.0
 ],
-"node": "drive",
-"loose": true,
-"held_by": "int1 shaft"
+"node": "drive"
 },
 {
 "t": "part",
@@ -13990,6 +13707,285 @@
 },
 {
 "t": "part",
+"i": 917,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "sub",
+"parts": [
+0,
+896,
+897,
+898,
+899,
+1270
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
+"t": "part",
+"i": 0,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 899,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина"
+},
+{
+"t": "part",
+"i": 896,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 1270,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 16.0,
+"own": [
+"carriage release bracket",
+"frame front"
+]
+},
+{
+"t": "part",
+"i": 897,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 898,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
+],
+"node": "frame"
+},
+{
+"t": "part",
+"i": 1199,
+"how": "bend",
+"d": [
+-0.0,
+1.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"frame side +1",
+"frame front"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1271,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 16.0,
+"own": [
+"carriage release bracket",
+"frame front"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1273,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate",
+"frame front"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1275,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate",
+"frame front"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1277,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate",
+"frame front"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1930,
+"how": "bend",
+"d": [
+-0.0,
+1.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"frame side -1",
+"frame front"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1272,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate",
+"frame front"
+]
+},
+{
+"t": "part",
+"i": 1274,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate",
+"frame front"
+]
+},
+{
+"t": "part",
+"i": 1276,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate",
+"frame front"
+]
+},
+{
+"t": "part",
+"i": 1929,
+"how": "path",
+"d": [
+-0.0,
+1.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"frame side -1",
+"frame front"
+],
+"corner": {
+"host": 0,
+"bracket": 1926,
+"tnut": 1930
+}
+},
+{
+"t": "part",
 "i": 528,
 "how": "path",
 "d": [
@@ -13998,78 +13994,6 @@
 0.0
 ],
 "node": "sectors"
-},
-{
-"t": "sub",
-"parts": [
-923,
-925
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 925,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 923,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-]
-}
-],
-"node": "drive",
-"loose": true,
-"held_by": "int1 shaft"
-},
-{
-"t": "part",
-"i": 921,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 926,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true,
-"held_by": "int2 shaft"
-},
-{
-"t": "part",
-"i": 924,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
 },
 {
 "t": "part",
@@ -14151,6 +14075,65 @@
 "W wire bracket",
 "W follower bracket"
 ]
+},
+{
+"t": "sub",
+"parts": [
+923,
+925
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 925,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 923,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+}
+],
+"node": "drive",
+"loose": true,
+"held_by": "int2 shaft"
+},
+{
+"t": "part",
+"i": 924,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 921,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
 },
 {
 "t": "part",
@@ -15145,6 +15128,19 @@
 "flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
 },
 {
+"t": "part",
+"i": 932,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "governor arbor"
+},
+{
 "t": "sub",
 "parts": [
 3,
@@ -15900,6 +15896,18 @@
 },
 {
 "t": "part",
+"i": 941,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "drive"
+},
+{
+"t": "part",
 "i": 938,
 "how": "path",
 "d": [
@@ -15907,33 +15915,6 @@
 0.0,
 1.0
 ],
-"node": "drive",
-"loose": true,
-"held_by": "governor leaf spring 3"
-},
-{
-"t": "part",
-"i": 944,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true,
-"held_by": "governor leaf spring 3"
-},
-{
-"t": "part",
-"i": 943,
-"how": "bend",
-"d": [
-0.000672,
-0.488439,
-0.872598
-],
-"flex": "пружина",
 "node": "drive"
 },
 {
@@ -15975,12 +15956,25 @@
 },
 {
 "t": "part",
-"i": 941,
-"how": "flex",
+"i": 944,
+"how": "path",
 "d": [
 0.0,
 0.0,
 1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "governor leaf spring 3"
+},
+{
+"t": "part",
+"i": 943,
+"how": "bend",
+"d": [
+0.000672,
+0.488439,
+0.872598
 ],
 "flex": "пружина",
 "node": "drive"
@@ -21936,19 +21930,6 @@
 },
 {
 "t": "part",
-"i": 917,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive",
-"loose": true,
-"held_by": "winding crank"
-},
-{
-"t": "part",
 "i": 1046,
 "how": "path",
 "d": [
@@ -22445,17 +22426,6 @@
 0.0
 ],
 "node": "case"
-},
-{
-"t": "part",
-"i": 919,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
 },
 {
 "t": "part",
@@ -28614,6 +28584,17 @@
 },
 {
 "t": "part",
+"i": 919,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
 "i": 1130,
 "how": "path",
 "d": [
@@ -28713,7 +28694,6 @@
 "на верстаке: 3 шагов — на space comb",
 "на верстаке: bail R bar B — на tier carriage +1",
 "на верстаке: 5 шагов — на lever space6",
-"на верстаке: 2 шагов — на lay shaft bearing",
 "на верстаке: 3 шагов — на beam -20",
 "на верстаке: cam rod ribbon — на cam rod guide",
 "на верстаке: cam rod hammer — на cam rod ribbon",
@@ -28722,5 +28702,5 @@
 "на верстаке: 10 шагов — на carriage post lo -1",
 "на верстаке: 4 шагов — на frame front"
 ],
-"time": 1345
+"time": 1094
 }

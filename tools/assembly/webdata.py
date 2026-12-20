@@ -7,11 +7,16 @@ parts' shapes from tpm2-model-data.js, the same file the model's page uses: ever
 import sys, os, json, re
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tpm_progress import Console
+
+progress = Console("веб / сборка")
 import meshes  # noqa: E402
 
 web, plan_path, verify_path, src = sys.argv[1:5]
 gen = os.path.dirname(os.path.abspath(web))
+progress.note(f"Загрузка плана {plan_path} и геометрии из {web}")
 meta, PM = meshes.load(web)
 parts = meta['parts']
 names = [p['n'] for p in parts]
@@ -214,6 +219,7 @@ for n, k in enumerate(keys):
         lines.append(f'{dump(k)}: {dump(data[k])}{sep}')
 lines += ['};', '']
 open(os.path.join(web, 'tpm2-assembly-data.js'), 'w', encoding='utf-8').write('\n'.join(lines).replace('</', '<\\/'))
+progress.note(f'Подготовлено операций {len(ops)} · запись страницы в {web}')
 for a, b in (('assembly.html', 'tpm2-assembly.html'), ('assembly.js', 'tpm2-assembly.js')):
     open(os.path.join(web, b), 'w', encoding='utf-8').write(open(os.path.join(src, a), encoding='utf-8').read())
 # numbers for the document (docs/src/gen/asm_num.tex)

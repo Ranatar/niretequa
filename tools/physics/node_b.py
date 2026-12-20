@@ -19,6 +19,9 @@ Usage: python3 -I tools/physics/node_b.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / B")
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -221,6 +224,7 @@ def shuttle_flight(tr, dz):
 
 
 def main():
+    progress.note("Привод челнока · сверка модели цикла и расчёт усилий")
     MO = motor_module()
     I_rot, m_lift, rot_own, lift_own = chain_masses()
     tau = MJ['tau_C']; cg = getattr(MO, 'C_FAN', (tau - MO.TAU_FRIC) / MO.W_FREE ** 2)    # stage 2b: the fan as built
@@ -232,7 +236,10 @@ def main():
         t_mo = MO.simulate(tau, cg, th, dz)[0]
         tr = cycle(tau, cg, th, dz, I_rot, m_lift)
         val.append(dict(target=lab, pos=pos, row=row, t_motor=t_mo, t_here=float(tr[-1, 0]), diff_pct=100 * (tr[-1, 0] / t_mo - 1)))
+        progress.note(f"Сверка цикла · {lab} · {tr[-1, 0] * 1000:.1f} мс · "
+                      f"расхождение с motor.py {val[-1]['diff_pct']:+.2f}%")
     res['validation'] = val
+    progress.note("Расчёт рабочих усилий роликов, замыкателя и ленты")
     # --- full: the cocking torque from node C, the read work, the worst and the light characters
     nc = json.load(open(os.path.join(U.GEN, 'node_c.json')))
     ham = np.array(nc['cam_cocking']['curve'])

@@ -23,6 +23,10 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402
 
+from tpm_progress import Console
+
+progress = Console("документ / HTML")
+
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 BUILD = os.path.join(SRC, 'build')
 OUT_DIR = os.path.dirname(OUT)
@@ -208,6 +212,7 @@ def take_drawings(s):
 
 def render(figs):
     """All drawings in one XeLaTeX run (a page each), then SVG per page; returns size and depth of each (pt)."""
+    progress.note(f"XeLaTeX · подготовка {len(figs)} чертежей · журнал build/fig/figs.log")
     os.makedirs(FIG_BUILD, exist_ok=True)
     if os.path.isdir(FIG):
         shutil.rmtree(FIG)
@@ -219,16 +224,19 @@ def render(figs):
                    '\\the\\wd0}\\usebox0\\end{preview}' % (f['tgem'], f['code']))
     doc.append('\\end{document}')
     open(os.path.join(FIG_BUILD, 'figs.tex'), 'w', encoding='utf-8').write('\n'.join(doc) + '\n')
-    r = subprocess.run(['xelatex', '-interaction=nonstopmode', '-output-directory=build/fig', 'build/fig/figs.tex'],
-                       cwd=SRC, capture_output=True, text=True)
+    r = subprocess.run(
+        ['xelatex', '-interaction=nonstopmode', '-halt-on-error', '-file-line-error',
+         '-output-directory=build/fig', 'build/fig/figs.tex'], cwd=SRC)
+    if r.returncode:
+        sys.exit(f'XeLaTeX: код {r.returncode} · {os.path.join(FIG_BUILD, "figs.log")}')
     log = open(os.path.join(FIG_BUILD, 'figs.log'), encoding='utf-8', errors='replace').read()
-    errs = [ln for ln in log.split('\n') if ln.startswith('!')]
-    if errs or not os.path.exists(os.path.join(FIG_BUILD, 'figs.pdf')):
-        sys.exit('figures: ' + '; '.join(errs[:5]) + r.stdout[-500:])
+    if not os.path.exists(os.path.join(FIG_BUILD, 'figs.pdf')):
+        sys.exit(f'XeLaTeX не записал {os.path.join(FIG_BUILD, "figs.pdf")}')
     # height, depth and width of each drawing (pt), from \\typeout
     snip = [tuple(float(x) for x in m.groups()) for m in re.finditer(r'FIGDIM (-?[\d.]+)pt ?(-?[\d.]+)pt ?(-?[\d.]+)pt', log)]
     assert len(snip) == len(figs), (len(snip), len(figs))
-    for k in range(len(figs)):
+    for k in progress.track("Конвертация чертежей в SVG", range(len(figs)),
+                            describe=lambda k: f"fig-{k:03d}.svg", every=10):
         subprocess.run(['pdftocairo', '-svg', '-f', str(k + 1), '-l', str(k + 1), os.path.join(FIG_BUILD, 'figs.pdf'),
                         os.path.join(FIG, f'fig-{k:03d}.svg')], check=True)
         h, d, w = snip[k]
@@ -261,6 +269,7 @@ def number_figures(s):
 
 
 def main():
+    progress.note(f"Чтение LaTeX и ссылок из main.aux · {OUT}")
     L = labels()
     pre = strip_comments(open(os.path.join(SRC, 'preamble.tex'), encoding='utf-8').read())
     tex = strip_comments(open(os.path.join(SRC, 'main.tex'), encoding='utf-8').read())
@@ -301,8 +310,11 @@ def main():
         if '<table' not in r.stdout:
             print('table not read:', m.group(0)[:120].replace('\n', ' '))
         tables.append(r.stdout)
+        if len(tables) % 10 == 0:
+            progress.note(f"Pandoc · таблиц обработано {len(tables)}")
         return '\n\nRAWTABLE%03dX\n\n' % (len(tables) - 1)
     body = re.sub(r'\\begin\{(longtable|tabularx|tabular)\}.*?\\end\{\1\}', table, body, flags=re.S)
+    progress.note(f"Pandoc · таблиц обработано {len(tables)} · сборка HTML документа")
     src = prelude + '\\begin{document}\n' + body + '\n\\end{document}\n'
     src = re.sub(r'\\begin\{titlepage\}|\\end\{titlepage\}', '', src)
     os.makedirs(BUILD, exist_ok=True)

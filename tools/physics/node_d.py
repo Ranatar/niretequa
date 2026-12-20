@@ -15,6 +15,9 @@ FEED0 = None
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / D")
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -181,6 +184,7 @@ def f_min(w, m, mw, deg_t, end=None, **kw):
 
 
 def main():
+    progress.note("Каретка · сверка хода, расчёт минимальной силы и отскока")
     res = {}
     m, mw = masses()
     res['mass'] = dict(carriage_kg=m, wheel_reflected_kg=mw, total=m + mw,
@@ -202,7 +206,7 @@ def main():
     res['F_required_avg'] = max(r['Fmin_avg'] for r in tab)
     # behaviour at the required force (light cycle) for every width, nominal contact
     rows = []
-    for w in range(4, 18):
+    for w in progress.track("Ширины знака", range(4, 18), describe=lambda w: f"{w} зубьев"):
         r = feed(Freq, w, m, mw, deg_t=DEG_T['light'])
         rows.append({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})
     res['at_required'] = rows
@@ -220,7 +224,7 @@ def main():
     res['slices'] = sl
     # Latin hypercube at the required force
     rng = np.random.default_rng(2); lh = []
-    for _ in range(200):
+    for _ in progress.track("Выборка параметров подачи", range(200), describe=lambda _: "", every=25):
         u = rng.random(6)
         mu = 0.002 + 0.008 * u[0]; k = 10 ** (math.log10(0.15e6) + u[1] * math.log10(4)); e = P.CAR_STOP_E[0] + (P.CAR_STOP_E[1] - P.CAR_STOP_E[0]) * u[2]; dr = 0.05 + 0.25 * u[3]   # pad (rev. 0.16g: params.CAR_STOP_E)
         mm, mmw = masses(0.35 + 0.65 * u[4]); w = 4 + int(u[5] * 14)

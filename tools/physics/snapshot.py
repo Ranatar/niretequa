@@ -7,6 +7,9 @@ Usage: python3 -I tools/physics/snapshot.py [--quick]"""
 import sys, os, json, time, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / снимок")
 import units as U
 import numpy as np
 from scipy.spatial import cKDTree
@@ -142,6 +145,7 @@ def main():
     quick = '--quick' in sys.argv
     os.makedirs(U.GEN, exist_ok=True)
     t0 = time.time()
+    progress.note("Построение геометрии в покое")
     rest = PT.build(PT.State())
     print('rest built', round(time.time() - t0, 1), 's', len(rest), flush=True)
     names = [p.name for p in rest]
@@ -156,7 +160,7 @@ def main():
             for i, p in enumerate(rest)]
     json.dump(meta, open(os.path.join(U.GEN, 'parts.json'), 'w'), ensure_ascii=False, indent=0)
     states = state_list(quick)
-    print('states', len(states), flush=True)
+    progress.note(f"Сопоставление геометрии · положений {len(states)}, деталей в покое {len(rest)}")
     N = len(rest)
     poses = np.zeros((len(states), N, 4, 4))
     resid = np.full((len(states), N), np.nan)
@@ -185,8 +189,8 @@ def main():
             poses[s, i] = T44(R, t); resid[s, i] = r; method[s, i] = 2
         method[s, ~seen] = -1
         smeta.append(dict(tag=tag, scen=scen, state=state_dict(st)))
-        if s % 25 == 0:
-            print(s, tag, round(time.time() - t0, 1), 's', flush=True)
+        progress.count("Положения", s + 1, len(states), f"{scen} · {tag} · отсутствует деталей {(~seen).sum()}", every=25)
+    progress.note("Запись матриц положений в poses.npz и меток в states.json")
     np.savez_compressed(os.path.join(U.GEN, 'poses.npz'), poses=poses, resid=resid, method=method)
     json.dump(smeta, open(os.path.join(U.GEN, 'states.json'), 'w'), ensure_ascii=False, indent=0, default=float)
     print('done', round(time.time() - t0, 1), 's')

@@ -23,6 +23,9 @@ import sys, os, json, math
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402
+from tpm_progress import Console
+
+progress = Console("веб / звук")
 import params as P  # noqa: E402
 
 GEN = os.path.dirname(paths.MODEL)
@@ -99,6 +102,7 @@ def hertz_tau(m, v, R, ma, mb):
 
 
 def main(out):
+    progress.note(f"Звук машинки · чтение модели и результатов физики · {out}")
     parts = {p['name']: p for p in J(PHY, 'parts.json')}
     mass = {p['name']: p for p in J(PHY, 'mass.json')['parts']}
     B = J(PHY, 'stage2b.json')
@@ -132,6 +136,7 @@ def main(out):
         'lever_stop': ['return lever', 'line space guide'],
         'shift': ['tier carriage -1', 'shuttle'],
     }
+    progress.note("Расчёт колебаний деталей и корпуса")
     pm = {}
     for k, names in SRC.items():
         for n in names:
@@ -200,7 +205,8 @@ def main(out):
     winds = B['winds']
     WIND = ['M_need', 'mid', 'M_max']
     cyc = {}
-    for e in B['grid']:
+    for e in progress.track("События звука по сетке циклов", B['grid'],
+                            describe=lambda e: f"{e['key']} · {e['wind']}"):
         if e['wind'] not in WIND:
             continue
         bd = e['bands']

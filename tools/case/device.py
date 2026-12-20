@@ -24,19 +24,27 @@ with tempfile.TemporaryDirectory() as td:
     png = os.path.join(td, 'd.png')
     subprocess.run(['rsvg-convert', '-w', str(int(VB[2] * PX)), '-h', str(int(VB[3] * PX)), '-o', png, SRC], check=True)
     img = cv2.imread(png, cv2.IMREAD_UNCHANGED)          # BGRA
-rgb = img[:, :, 2::-1].astype(float); a = img[:, :, 3]
+a = img[:, :, 3]
 H, W = a.shape
 lab = np.full((H, W), -1, np.int32)
-m = a > 127
-d = ((rgb[m][:, None, :] - P[None]) ** 2).sum(-1)
-lab[m] = d.argmin(1)
-# majority filter: anti-aliased edges pick odd colours; every pixel takes the commonest label of its 5x5 neighbourhood
+# Work in row strips so the pixel-by-palette distances stay small.
+for first in range(0, H, 32):
+    pixels = img[first:first + 32]
+    opaque = pixels[:, :, 3] > 127
+    rgb = pixels[:, :, 2::-1][opaque].astype(float)
+    d = ((rgb[:, None, :] - P[None]) ** 2).sum(-1)
+    lab[first:first + 32][opaque] = d.argmin(1)
+# Majority filter. In a tie, keep the lowest label, as argmax did.
 K = len(pal)
 for _ in range(2):
-    cnt = np.zeros((K + 1, H, W), np.float32)
+    best = np.full((H, W), -1, np.float32)
+    filtered = np.empty_like(lab)
     for k in range(-1, K):
-        cnt[k + 1] = cv2.boxFilter((lab == k).astype(np.float32), -1, (5, 5), normalize=False)
-    lab = cnt.argmax(0).astype(np.int32) - 1
+        count = cv2.boxFilter((lab == k).astype(np.float32), -1, (5, 5), normalize=False)
+        wins = count > best
+        np.copyto(best, count, where=wins)
+        np.copyto(filtered, k, where=wins)
+    lab = filtered
 lum = lambda c: (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255.0
 regions = []
 for k, c in enumerate(pal):

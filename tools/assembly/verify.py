@@ -10,7 +10,11 @@ comes in exactly once."""
 import sys, os, json, math
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tpm_progress import Console
+
+progress = Console("сборка / проверка")
 import meshes, geom  # noqa: E402
 
 web, facts_path, plan_path = sys.argv[1:4]
@@ -60,6 +64,8 @@ def run(steps, present, seen):
                 res['bad'].append(f"{names[st['i']]}: дважды")
             seen.add(st['i'])
             check_part(st, present)
+            progress.count('Проверено деталей', len(seen), N - len(F['skip']),
+                           f"{names[st['i']]} · ошибок {len(res['bad'])}")
             present.add(st['i'])
         else:
             C = set(st['parts'])
@@ -72,6 +78,7 @@ def run(steps, present, seen):
             present |= C
 
 
+progress.note(f"Начинаю независимую проверку · верхнеуровневых шагов {len(plan['steps'])}")
 seen = set()
 run(plan['steps'], set(), seen)
 missing = [names[i] for i in range(N) if i not in seen and i not in F['skip']]

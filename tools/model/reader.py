@@ -320,7 +320,7 @@ def _cached(name, fn):
 
 
 # ---------------------------------------------------------------------------------------------- audit
-def audit():
+def audit(progress=None):
     """For every advancing item: put its cell on the strike ray, send each feeler out along the ray and find where it
     first meets the comb (ray cast against the comb mesh); the travel must equal READ_C0 + READ_K v, and every other
     comb and tab must stay clear of the feeler path."""
@@ -353,6 +353,11 @@ def audit():
                 out['t'].append(round(float(t_read), 3))
                 out['ok'] = out['ok'] and ok
             res.append(out)
+            if progress and not out['ok']:
+                progress.note(f"  Чтение · {out['label']} · позиция {m}, ряд {r + 1} · код {out['v']}, ход щупов {out['t']} мм")
+        if progress:
+            progress.count("Позиции проверки чтения", m + 1, P.NPOS,
+                           f"литер проверено {len(res)}", every=1)
     return res
 
 

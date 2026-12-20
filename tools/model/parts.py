@@ -2481,10 +2481,15 @@ def carriage(st):
     rack_y = 110.0
     teeth = []
     pitch = math.pi * 1.0106
+    # rev. 0.16j: the basic rack of the 20 deg involute (straight flanks at 20 deg, tooth 0.45 of the pitch at the pitch
+    # line, rack_y): the flanks were at 10 deg and would not have run with the pinion's involute; the teeth keep their
+    # places (centres at x + pitch / 4), so the pinion's phase stays
+    mr_, t20_ = 1.0106, math.tan(math.radians(20.0))
     for i in range(int(230 / pitch)):
-        x = xc - 115 + i * pitch
-        teeth.append(geo.CrossSection([geo._ccw([(x, rack_y - 1.25), (x + pitch * 0.5, rack_y - 1.25),
-                                                 (x + pitch * 0.38, rack_y + 1.0), (x + pitch * 0.12, rack_y + 1.0)])]))
+        x = xc - 115 + i * pitch + pitch * 0.25
+        hw = 0.225 * pitch
+        teeth.append(geo.CrossSection([geo._ccw([(x - hw - 1.25 * mr_ * t20_, rack_y - 1.25 * mr_), (x + hw + 1.25 * mr_ * t20_, rack_y - 1.25 * mr_),
+                                                 (x + hw - mr_ * t20_, rack_y + mr_), (x - hw + mr_ * t20_, rack_y + mr_)])]))
     rack = box(xc - 115, xc + 115, rack_y - 7, rack_y - 1.2, P.CAR_RAIL_LO[1] - 2, P.CAR_RAIL_LO[1] + 4)
     rack = rack + CrossSection.batch_boolean(teeth, OpType.Add).extrude(6).translate((0, 0, P.CAR_RAIL_LO[1] - 2))
     rack = rack + box(xc - P.CAR_HALF - 3, xc - 115, P.CAR_RAIL_HI[0] + 6, rack_y - 1.2, P.CAR_RAIL_LO[1] - 2, P.CAR_RAIL_LO[1] + 4)
@@ -3288,13 +3293,24 @@ def drive(st):
     parts.append(Part('int2 pinion', 'drive', 'buy', gear_x(ZG['pin'], 1.0, y2, z2, gx - 17, 8, mesh_phase(ZG['int1'], 0.0, (y1, z1), ZG['pin'], (y2, z2))), COL['steel'], 'pinion12_m1_steel', 'сталь',
                       'шестерня 12 зубьев m 1, ширина 8 мм, сталь, покупная (ред. 0.14)'))
     # bevel int2 -> lay shaft, lay shaft along Y, bevel lay -> cycle shaft
+    # rev. 0.16j: real straight bevel gears, m 1, on pitch cones with the apex where the shafts cross (they were blank
+    # frustums off their cones, 3 mm apart and without teeth): 24 on int2 (pitch angle 63.4 deg), 12 on the lay shaft
+    # (26.6 deg); 20 and 20 at 45 deg from the lay shaft to the cycle shaft
     rb, rp = ZG['bevel'] / 2, ZG['bevpin'] / 2
-    parts.append(Part('bevel gear 24', 'drive', 'print', bevel((X_LAY - rp - 6, y2, z2), (1, 0, 0), rb, rb - 6, 6), (150, 120, 90), 'bevel24', 'PETG'))
-    parts.append(Part('bevel pinion 12', 'drive', 'print', bevel((X_LAY, y2 + rb + 6, z2), (0, -1, 0), rp, rp - 3, 6), (150, 120, 90), 'bevel12', 'PETG'))
+    dg = math.degrees(math.atan2(ZG['bevel'], ZG['bevpin']))
+    apx1 = (X_LAY, y2, z2)
+    parts.append(Part('bevel gear 24', 'drive', 'print', geo.bevel_gear(ZG['bevel'], 1.0, apx1, (-1, 0, 0), (0, 1, 0), dg, 4.5, 3.0, 6.0, 5.0),
+                      (150, 120, 90), 'bevel24', 'PETG', note='коническая z 24, m 1, угол конуса 63,4° (ред. 0.16j)'))
+    parts.append(Part('bevel pinion 12', 'drive', 'print', geo.bevel_gear(ZG['bevpin'], 1.0, apx1, (0, 1, 0), (-1, 0, 0), 90.0 - dg, 4.5, 3.0, 4.0, 3.0,
+                                                                             math.pi / ZG['bevpin']),
+                      (150, 120, 90), 'bevel12', 'PETG', note='коническая z 12, m 1, угол конуса 26,6° (ред. 0.16j)'))
     parts.append(Part('lay shaft', 'drive', 'buy', cyl((X_LAY, y2 + rb - 2, z2), (X_LAY, CYC[0] - 8, z2), 2.0, 16), COL['steel'], 'rod4x200', 'сталь',
                       'пруток 4 мм, около 200 мм'))
-    parts.append(Part('bevel lay 1:1', 'drive', 'print', bevel((X_LAY, CYC[0] - 10 - 6, z2), (0, 1, 0), 10, 6, 6), (150, 120, 90), 'bevel20', 'PETG'))
-    parts.append(Part('bevel cycle 1:1', 'drive', 'print', bevel((X_LAY - 10 - 6, CYC[0], z2), (1, 0, 0), 10, 6, 6), (150, 120, 90), 'bevel20', 'PETG'))
+    apx2 = (X_LAY, CYC[0], z2)
+    parts.append(Part('bevel lay 1:1', 'drive', 'print', geo.bevel_gear(20, 1.0, apx2, (0, -1, 0), (-1, 0, 0), 45.0, 4.5, 3.0, 5.0, 3.0),
+                      (150, 120, 90), 'bevel20', 'PETG', note='коническая z 20, m 1, 45° (ред. 0.16j)'))
+    parts.append(Part('bevel cycle 1:1', 'drive', 'print', geo.bevel_gear(20, 1.0, apx2, (-1, 0, 0), (0, -1, 0), 45.0, 4.5, 3.0, 5.0, 3.0, math.pi / 20),
+                      (150, 120, 90), 'bevel20', 'PETG', note='коническая z 20, m 1, 45° (ред. 0.16j)'))
     # governor on the cycle shaft 4:1, with a small flywheel
     yC, zC = CYC
     gxg = 184.0

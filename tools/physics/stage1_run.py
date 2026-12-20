@@ -4,6 +4,9 @@ Usage: python3 -I tools/physics/stage1_run.py"""
 import sys, os, json, math, time, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / 1")
 import units as U
 import numpy as np
 from scipy.optimize import linprog
@@ -69,7 +72,8 @@ def mobility(D):
 
 def attitudes(D, wsp, settle_set=SETTLE_ATT):
     res = {}
-    for name, g in S1.ATTITUDES:
+    for i, (name, g) in enumerate(S1.ATTITUDES, 1):
+        progress.note(f"{D['mode']} · положение {i}/{len(S1.ATTITUDES)} · {name}")
         wg = S1.gravity_wrench(D['m'], D['c'], D['nb'], g, D['flex']) + wsp
         r = S1.local_hold(D, g, wsp)
         r0 = S1.local_hold(D, g, wsp, zero_mu=True)
@@ -85,7 +89,7 @@ def attitudes(D, wsp, settle_set=SETTLE_ATT):
             items.append(it)
         res[name] = dict(g=list(g), unheld=items, friction_only=[dict(body=b, parts=S1.body_names(D, b)[:4], mass_g=round(D['m'][b] * 1e3, 2))
                                                                    for b in fric])
-        print(D['mode'], name, 'unheld', len(bad), 'friction-only', len(fric), flush=True)
+        progress.note(f"  Без опор {len(bad)} · только трение {len(fric)}")
     return res
 
 
@@ -340,12 +344,15 @@ def main():
                             strike_failed=base['strike_failed'], parts=base['parts']), readings={})
     shared = {}
     for mode in ('design', 'declared', 'model'):
+        progress.note(f"Режим {mode} · подготовка тел и пятен контакта")
         D = S1.setup(mode, **shared)
         shared = dict(S=D['S'], J=D['J'], pairs=D['pairs'], P=D['P'], M=D['M'])
         wsp, used, skipped = S1.spring_loads(D, springs)
+        progress.note(f"Режим {mode} · тел {D['nb']}, пружин приложено {len(used)}, пропущено {len(skipped)}")
         rd = dict(nbodies=D['nb'], springs_applied=used, springs_not_applied=skipped,
                   not_connected=[dict(body=b, parts=S1.body_names(D, b)[:5]) for b in S1.connectivity(D)])
         if mode == 'model':
+            progress.note("Модель · проверка удержания в рабочем положении")
             r = S1.local_hold(D, (0, 0, -1), wsp)
             rd['unheld_work'] = sum(1 for v in r.values() if not v['ok'])
         else:
@@ -353,7 +360,9 @@ def main():
         st['readings'][mode] = rd
         if mode == 'design':
             Dd = D
+    progress.note("Анализ подвижности и лишних степеней свободы")
     st['mobility'] = mobility(Dd)
+    progress.note("Нагрузки на крепёж, возврат под действием веса и опоры по кромке")
     st['fastener_loads'] = fastener_loads(Dd, Dd['J'])
     st['gravity_work'] = gravity_work(Dd, st['readings']['design']['attitudes'], springs)
     st['edge_joints'] = edge_joints(Dd)
@@ -377,6 +386,7 @@ def main():
     os.makedirs(U.GEN, exist_ok=True)
     with open(os.path.join(U.GEN, 'stage1_missing.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['kind', 'a', 'b', 'status', 'what', 'doc', 'note']); w.writeheader(); w.writerows(miss)
+    progress.note(f"Ведомость крепежа · строк {len(miss)} · построение иллюстраций")
     # pictures: bodies that fall in the working attitude, and fixed bodies with a free motion
     k = 0
     for u in st['readings']['design']['attitudes']['рабочее']['unheld']:

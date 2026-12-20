@@ -11,6 +11,9 @@ Usage: python3 -I tools/physics/node_f.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / F")
 import units as U
 import numpy as np
 import params as P
@@ -88,6 +91,7 @@ def run(ch, v_code, trace, F_spring=None, F_load=None, e=None):
 
 
 def main():
+    progress.note("Щупы · чтение кодов, отскок и требуемое усилие пружин")
     import reader as RD
     res = {}
     MO = NB.motor_module()
@@ -112,6 +116,7 @@ def main():
     # the spring a channel would need to sit on its farthest tab by 145 deg at the governor's free speed
     need = {}
     for ch, vmax in (('W', 12), ('B', 8), ('C', 9)):
+        progress.note(f"Щуп {ch} · проверка по диапазону кодов до {vmax}")
         lo_, hi_ = P.READ_F_LOAD[ch], 50.0
         for _ in range(40):
             mid = 0.5 * (lo_ + hi_)

@@ -98,25 +98,39 @@ def escape_states():
     return out
 
 
-def run(verbose=True):
+def run(verbose=True, progress=None):
+    def states(label, values, describe=str):
+        return progress.track(label, values, describe=describe) if progress else values
+
+    def finished(label, rows):
+        if progress:
+            progress.note(f'{label} · найдено пересечений {len(rows)}')
+            for tag, a, b, volume in rows[:3]:
+                progress.note(f'  {tag} · {a} / {b} · пересечение {volume:.3f} мм³')
+
     report = {}
     out = []
-    for row in [P.REST_ROW, -0.5, 0, 1, 2, 3, 3.5, 4, 5, 6, 7]:
-        for pos in list(np.arange(0, 10.01, 0.5)):
-            st = PT.State(pos=float(pos), row=row)
-            for r in check_moving(st, ['shuttle', 'drum', 'tape', 'lift', 'collar', 'ribbon', 'wtree']):
-                out.append((f'pos {pos:.1f} row {row}',) + r)
+    shuttle = [(pos, row) for row in (P.REST_ROW, -0.5, 0, 1, 2, 3, 3.5, 4, 5, 6, 7)
+               for pos in np.arange(0, 10.01, 0.5)]
+    for pos, row in states("Ход и поворот челнока", shuttle,
+                           lambda pair: f"позиция {pair[0]:g}, ряд {pair[1]:g}"):
+        st = PT.State(pos=float(pos), row=row)
+        for r in check_moving(st, ['shuttle', 'drum', 'tape', 'lift', 'collar', 'ribbon', 'wtree']):
+            out.append((f'pos {pos:.1f} row {row}',) + r)
     report['shuttle'] = out
+    finished("Ход и поворот челнока", out)
     out = []
-    for su in (0, 9, 17):
-        for pos in (0, 5, 10):
-            for row, hm in ((P.REST_ROW, 0.0), (0, 0.0), (7, 0.0), (0, 1.0), (7, 1.0)):
-                st = PT.State(pos=pos, slide_u=su, row=row, hammer=hm)
-                for r in check_moving(st, ['uframe', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'hammer', 'detent', 'ribbon', 'wtree']):
-                    out.append((f'slide {su}u pos {pos} row {row} hammer {hm}',) + r)
+    slides = [(su, pos, row, hm) for su in (0, 9, 17) for pos in (0, 5, 10)
+              for row, hm in ((P.REST_ROW, 0.0), (0, 0.0), (7, 0.0), (0, 1.0), (7, 1.0))]
+    for su, pos, row, hm in states("Ход ползуна и крайние положения челнока", slides,
+                                   lambda case: f"ход {case[0]}, позиция {case[1]}, ряд {case[2]}, молоток {case[3]:g}"):
+        st = PT.State(pos=pos, slide_u=su, row=row, hammer=hm)
+        for r in check_moving(st, ['uframe', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'hammer', 'detent', 'ribbon', 'wtree']):
+            out.append((f'slide {su}u pos {pos} row {row} hammer {hm}',) + r)
     report['slide'] = out
+    finished("Ход ползуна и крайние положения челнока", out)
     out = []
-    for car in np.linspace(P.CAR_X_START, P.CAR_X_END, 9):
+    for car in states("Движение каретки и рычага возврата", np.linspace(P.CAR_X_START, P.CAR_X_END, 9)):
         for hm in (0.0, 1.0):
             st = PT.State(car=float(car), hammer=hm, slide_u=17 if hm == 0 else 0)
             for r in check_moving(st, ['carriage', 'esc', 'hammer', 'roller', 'rocker', 'ls', 'retlever']):
@@ -127,8 +141,9 @@ def run(verbose=True):
             for r in check_moving(PT.State(car=float(car), ret_lever=rl), ['roller', 'ls', 'retlever']):
                 out.append((f'return lever {rl} car {car:.0f}',) + r)
     report['carriage'] = out
+    finished("Движение каретки и рычага возврата", out)
     out = []
-    for k in PT.key_list():
+    for k in states("Нажатия клавиш", PT.key_list(), lambda k: k['id']):
         for tier in (0, 1):
             fr = key_frames(k, tier)
             for lk in (0.0, 1.0):
@@ -138,35 +153,39 @@ def run(verbose=True):
                                            'obc', 'stop', 'uframe']):
                     out.append((f"key {k['id']} tier {tier} lock {lk}",) + r)
     report['keys'] = out
+    finished("Нажатия клавиш", out)
     # rev. 0.8b: dead marks against the memory steps: every remembered value, partway and at the step, with the other
     # sector at several values (the finger must pass it)
     out = []
     MOV = ['uframe', 'stop', 'nsel', 'followO', 'orod', 'orock', 'obc', 'spring', 'bail', 'follow', 'shuttle', 'drum', 'tape', 'lift',
            'collar', 'hammer', 'detent', 'ribbon', 'wtree']
-    for nm, N in (('B', 0.0), ('C', 16.0)):
+    marks = [(nm, N, k, f, ko) for nm, N in (('B', 0.0), ('C', 16.0))
+             for k in range(10 if nm == 'C' else 9) for f in (0.0, 0.4, 1.0)
+             for ko in (0.0, 9.0 if nm == 'B' else 8.0)]
+    for nm, N, k, f, ko in states("Набор мёртвых знаков", marks,
+                                  lambda case: f"сектор {case[0]}, деление {case[2]}, доля хода {case[3]:g}"):
         other = 'C' if nm == 'B' else 'B'
-        for k in range(10 if nm == 'C' else 9):
-            for f in (0.0, 0.4, 1.0):
-                for ko in (0.0, 9.0 if other == 'C' else 8.0):
-                    st = PT.State(slide_u=(P.MARK_REF_U + k) * f, frames={'O': 16.0 * max(f, 0.1), 'N': N * max(f, 0.1)},
-                                  mem={nm: float(k), other: ko})
-                    for r in check_moving(st, MOV):
-                        out.append((f'mark {nm}={k} at {f:.1f} other {ko:.0f}',) + r)
+        st = PT.State(slide_u=(P.MARK_REF_U + k) * f, frames={'O': 16.0 * max(f, 0.1), 'N': N * max(f, 0.1)},
+                      mem={nm: float(k), other: ko})
+        for r in check_moving(st, MOV):
+            out.append((f'mark {nm}={k} at {f:.1f} other {ko:.0f}',) + r)
     report['marks'] = out
+    finished("Набор мёртвых знаков", out)
     out = []
-    for a in range(0, 360, 10):
+    for a in states("Рабочий цикл", range(0, 360, 10)):
         for pos_t, row_t in ((0, 0), (10, 7), (0, 7), (10, 0)):
             st = cycle_state(float(a), pos_t, row_t)
             for r in check_moving(st, ['cycle', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'detent', 'hammer', 'ribbon', 'wtree', 'bit', 'cock', 'lock',
                                        'feel', 'slide', 'readrocker', 'followB', 'followC', 'followW']):
                 out.append((f'cycle {a} target {pos_t}/{row_t}',) + r)
     report['cycle'] = out
+    finished("Рабочий цикл", out)
     # rev. 0.11: idle cycles: a dead mark (the unit retracted; rev. 0.16: it reads its zero tabs) and a space (since 0.11 its own pushers: the
     # shuttle stays at position 5 and drops to row 1 (bits r1 + r4, rev. 0.11); both locks in, the hammer held, the lip on its tail)
     out = []
     MOVI = ['cycle', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'detent', 'hammer', 'ribbon', 'wtree', 'bit', 'cock', 'lock',
             'feel', 'slide', 'readrocker', 'readlock', 'hammerlock', 'uframe', 'followB', 'followC', 'followW']
-    for a in range(0, 360, 10):
+    for a in states("Холостые циклы", range(0, 360, 10)):
         for lab, pos_t, row_t, kw in (('mark a', 6, 0, dict(slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0})),
                                       ('mark y', 10, 0, dict(slide_u=float(P.MARK_REF_U + 9), frames={'O': 16.0, 'N': 16.0})),
                                       ('space', 5, 0, dict(lock_read=1.0, lock_hammer=1.0, frames={'W': 2.0, 'R': 16.0}))):
@@ -174,10 +193,11 @@ def run(verbose=True):
             for r in check_moving(st, MOVI):
                 out.append((f'idle {lab} cycle {a}',) + r)
     report['idle'] = out
+    finished("Холостые циклы", out)
     # rev. 0.10: every advancing item read at its cell: the feelers halfway and on their tabs, the receivers with them
     import reader as RD
     out = []
-    for m in range(P.NPOS):
+    for m in states("Чтение кодов литер", range(P.NPOS)):
         for r_ in range(P.NROWS):
             v = RD.cell_code(m, r_)
             if v is None:
@@ -189,6 +209,7 @@ def run(verbose=True):
                 for r in check_moving(st, ['feel', 'slide', 'followB', 'followC', 'followW', 'followH', 'hslide']):
                     out.append((f'read {m}/{r_ + 1} at {f}',) + r)
     report['read'] = out
+    finished("Чтение кодов литер", out)
     # rev. 0.15: the height of the tehta -- sector H at every value with an above mark struck (the sheet let down), a mark
     # below (the finger on the zero stop), the bar's cycle reading k_bar (rev. 0.16), the reading of H, the reset, and the
     # rocker on the roller with the sheet down along the whole line
@@ -197,7 +218,7 @@ def run(verbose=True):
     MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rocker', 'rockS', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
             'spring', 'follow']
     k310 = next(k for k in PT.key_list() if k['id'] == 'k310')
-    for kh in (0, 2, 4, 6, 8, 10):
+    for kh in states("Выбор высоты техты", (0, 2, 4, 6, 8, 10)):
         for f in (0.3, 1.0):
             st = PT.State(slide_u=(P.MARK_REF_U + 4) * f, frames={'O': 16.0 * f}, mem={'H': float(kh), 'B': 4.0})
             for r in check_moving(st, MOVH):
@@ -226,11 +247,13 @@ def run(verbose=True):
         for r in check_moving(st, MOVH + ['carriage', 'esc']):
             out.append((f'sheet down 10 car {car:.0f}',) + r)
     report['height'] = out
+    finished("Выбор высоты техты", out)
     out = []
-    for st, tag in escape_states():
+    for st, tag in states("Работа механизма спуска", escape_states(), lambda row: row[1]):
         for r in check_moving(st, ['esc', 'follow', 'backB', 'rock', 'key46', 'key47', 'pmu', 'escdog', 'escM', 'carriage', 'paper', 'release']):
             out.append((tag,) + r)
     report['escape'] = out
+    finished("Работа механизма спуска", out)
     if verbose:
         for k, v in report.items():
             print(k, len(v))

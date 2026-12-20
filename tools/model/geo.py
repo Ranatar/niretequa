@@ -105,20 +105,91 @@ def union(parts):
     return Manifold.batch_boolean(parts, __import__('manifold3d').OpType.Add)
 
 
-def gear_profile(z, m, cx=0, cy=0, add=1.0, ded=1.25, pts_per_tooth=10, phase=0.0):
-    """Simple involute-ish spur gear outline (good enough for layout and printing sketches)."""
+def _tooth_polar(z, m, add=1.0, ded=1.25, n=10, alpha=20.0, thick=0.45):
+    """the outline of one tooth (centred on angle 0) and the root after it, as (r, angle); z may be fractional (the
+    virtual number of teeth of a bevel gear)"""
     rp = m * z / 2; ra = rp + add * m; rf = max(0.5, rp - ded * m)
+    al = math.radians(alpha)
+    rb = rp * math.cos(al)
+    inv = lambda a: math.tan(a) - a
+    half = thick * math.pi / z + inv(al)          # half the tooth's angle at the base circle (from the tooth's axis)
+    r0 = max(rb, rf)
+    rs = [r0 + (ra - r0) * k / n for k in range(n + 1)]
+    ang = lambda r: half - inv(math.acos(min(1.0, rb / r)))
+    seq = []
+    if rf < r0:
+        seq.append((rf, -ang(r0)))
+    seq += [(r, -ang(r)) for r in rs] + [(r, ang(r)) for r in reversed(rs)]
+    if rf < r0:
+        seq.append((rf, ang(r0)))
+    a_end, a_next = ang(r0), 2 * math.pi / z - ang(r0)
+    seq += [(rf, a_end + (a_next - a_end) * j / 3) for j in (1, 2)]
+    return seq
+
+
+def gear_profile(z, m, cx=0, cy=0, add=1.0, ded=1.25, pts_per_tooth=10, phase=0.0, alpha=20.0, thick=0.45):
+    """Involute spur gear outline, pressure angle alpha (rev. 0.16j: a true involute; before, the flanks were straight
+    lines through three radii, and the printed wheels would not have run with the bought steel pinions). The tooth is
+    'thick' of the circular pitch thick at the pitch circle (0.45: backlash 0.1 of the pitch between two such wheels
+    on their centre distance, as before); below the base circle the flank goes radially down to the root circle."""
+    one = _tooth_polar(z, m, add, ded, max(4, pts_per_tooth), alpha, thick)
     out = []
     for k in range(z):
         a0 = 2 * math.pi * k / z + phase
-        tw = math.pi / z
-        # rev. 0.15: 0.45 instead of 0.5 of the half pitch at the pitch circle -- backlash 0.1 of the pitch, so two wheels
-        # set at their centre distance do not run through each other
-        seq = [(rf, a0 - 0.62 * tw), (rp, a0 - 0.45 * tw), (ra, a0 - 0.26 * tw), (ra, a0 + 0.26 * tw),
-               (rp, a0 + 0.45 * tw), (rf, a0 + 0.62 * tw)]
-        for r, a in seq:
-            out.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        out += [(cx + r * math.cos(a0 + a), cy + r * math.sin(a0 + a)) for r, a in one]
     return CrossSection([out])
+
+
+def bevel_gear(z, m, apex, axis, toward, pitch_angle, face, back=3.0, hub_r=0.0, hub_len=0.0, phase=0.0, alpha=20.0, thick=0.45):
+    """rev. 0.16j: a straight bevel gear. apex -- the point where the two shafts cross (the pitch cones' apex), axis --
+    from the apex toward the gear's body, toward -- the direction (across the axis) where it meets its mate: a tooth is
+    centred there when phase = 0 (the mate takes phase = pi / z_mate to put a gap there). The teeth are the involute
+    profile of the big end, drawn on the plane across the axis and scaled toward the apex (Tredgold's approximation is
+    not needed at these sizes); behind the big end -- a back disc to the root circle and a hub."""
+    from manifold3d import Manifold
+    apex = np.asarray(apex, float); a = np.asarray(axis, float); a /= np.linalg.norm(a)
+    u = np.asarray(toward, float); u = u - a * (u @ a); u /= np.linalg.norm(u)
+    v = np.cross(u, a)                                   # x -> u, y -> v, z -> -a: right-handed
+    R = m * z / 2
+    d = math.radians(pitch_angle)
+    L = R / math.sin(d)                                  # cone distance at the big end
+    dz_big = R / math.tan(d)                             # axial distance of the big end from the apex
+    s = (L - face) / L
+    hz = face * math.cos(d)                              # axial length of the teeth
+    # Tredgold: the big end's teeth are those of the virtual spur gear on the back cone (zv = z / cos d teeth, radius
+    # R / cos d), unrolled onto it. Every flank is a cone through the apex, so the outline is carried along the lines
+    # from the apex onto the plane of the big end's pitch circle (a central projection), extruded toward the apex with
+    # the scale that keeps it on those lines, and cut by the back and front cones (a body of revolution)
+    zv = z / math.cos(d)
+    Rv = R / math.cos(d)
+    pts = []
+    for k in range(z):
+        a0 = 2 * math.pi * k / z + phase
+        for r, av in _tooth_polar(zv, m, alpha=alpha, thick=thick):
+            h = r - Rv
+            rho = (R + h * math.cos(d)) * dz_big / (dz_big - h * math.sin(d))     # the back cone: out and toward the apex
+            a_ = a0 + av * zv / z
+            pts.append((rho * math.cos(a_), rho * math.sin(a_)))
+    e = 1.5 * m * math.sin(d) + 0.5                       # the roots stand out past the big end's plane
+    k0 = (dz_big + e) / dz_big
+    s_end = max(0.05, (L - face) / L - 0.2)
+    span = e + dz_big * (1 - s_end)
+    cone = CrossSection([pts]).scale((k0, k0)).extrude(span, 0, 0.0, (s_end / k0, s_end / k0)).translate((0, 0, -e))
+    rmax = R / s_end + 3 * m
+    sd, cd = math.sin(d), math.cos(d)
+    def zl(rr, LL):                                      # local z of the cone r sin d + t cos d = LL at radius rr
+        return dz_big - (LL - rr * sd) / cd
+    shell = CrossSection([_ccw([(0.0, zl(0, L)), (rmax, zl(rmax, L)), (rmax, zl(rmax, L - face)), (0.0, zl(0, L - face))])]).revolve(96)
+    teeth = cone ^ shell
+    rf = max(0.5, R - 1.25 * m)
+    body = teeth + Manifold.cylinder(back, rf, rf, 64).translate((0, 0, -back))
+    if hub_r > 0 and hub_len > 0:
+        body = body + Manifold.cylinder(hub_len, hub_r, hub_r, 48).translate((0, 0, -back - hub_len))
+    # local z = 0 is the big end; local +z goes toward the apex: world = apex + a * (dz_big - z) + u * x + v * y
+    M = np.array([[u[0], v[0], -a[0], apex[0] + a[0] * dz_big],
+                  [u[1], v[1], -a[1], apex[1] + a[1] * dz_big],
+                  [u[2], v[2], -a[2], apex[2] + a[2] * dz_big]], float)
+    return body.transform(M)
 
 
 def _ccw(pts):

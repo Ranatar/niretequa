@@ -17,7 +17,11 @@ import numpy as np
 import trimesh
 from multiprocessing import Pool
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tpm_progress import Console, collect
+
+progress = Console("сборка / опоры")
 import meshes  # noqa: E402
 
 SEAT = 0.8          # mm: the narrower extent of a conforming patch that bears (or a strip twice as long, all conforming)
@@ -28,6 +32,7 @@ UP = 0.5             # the patch's normal this far up: the lower part holds the 
 SAMPLES = 1500
 
 web, facts_path, out = sys.argv[1:4]
+progress.note(f'Проверка кэша {out}')
 h = hashlib.md5()
 for f in (facts_path, os.path.abspath(__file__)):
     h.update(open(f, 'rb').read())
@@ -35,7 +40,7 @@ key = h.hexdigest()
 if os.path.exists(out):
     try:
         if json.load(open(out, encoding='utf-8')).get('key') == key:
-            print('seats: up to date')
+            progress.note("Кэш опор актуален")
             sys.exit(0)
     except ValueError:
         pass
@@ -175,17 +180,23 @@ def kind(job):
 fits = {frozenset(p) for p in F['overlap']}
 touch = {frozenset(p) for p in F['touch']}
 jobs, keys = [], []
+progress.note(f"Отбор пар для расчёта опор · соседних пар {len(F['near'])}")
 for a, b in F['near']:
     if frozenset((a, b)) in fits or fi[a] < 0 or fi[b] < 0:
         continue
     jobs.append((fi[a], fi[b], TOL_TOUCH if frozenset((a, b)) in touch else TOL_NEAR))
     keys.append([a, b])
 jobs_n = int(os.environ.get('TPM_JOBS', 1))     # trimesh's proximity is heavy on memory: one at a time by default
+progress.note(f'Классификация опор · пар {len(jobs)}, процессов {jobs_n}')
+def pair_name(job):
+    return f"{names[job[0]]} / {names[job[1]]}"
+
+
 if jobs_n > 1:
     with Pool(jobs_n, maxtasksperchild=50) as pool:
-        kinds = pool.map(kind, jobs, chunksize=8)
+        kinds = collect(pool, kind, jobs, progress, "Проверка опор", chunksize=8, describe=pair_name)
 else:
-    kinds = [kind(j) for j in jobs]
+    kinds = [kind(j) for j in progress.track('Проверка опор', jobs, describe=pair_name)]
 res = [[a, b, 'fit', 'both'] for a, b in F['overlap']] + [k + list(t) for k, t in zip(keys, kinds)]
 json.dump(dict(key=key, pairs=res), open(out, 'w', encoding='utf-8'), separators=(',', ':'))
 from collections import Counter  # noqa: E402

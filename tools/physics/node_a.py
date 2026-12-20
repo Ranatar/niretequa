@@ -9,6 +9,9 @@ Usage: python3 -I tools/physics/node_a.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / A")
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -142,10 +145,12 @@ def key_ret_k(ch, O_spring):
 
 
 def main():
+    progress.note("Клавиши · нажатие, возврат и отскок от упоров")
     res = {}
     cases = (('буква k24', 'k24', ('R',), False), ('буква k10', 'k10', ('R',), False), ('мёртвый k38', 'k38', ('O', 'N'), True),
              ('пробел 6u', 'space6', ('R', 'W'), False))
     for lab, kid, frs, osp in cases:
+        progress.note(f"Клавиша · {lab} · {kid}")
         ch = key_chain(kid, frs)
         rows = []
         for F in (1.0, 2.0, 3.0):

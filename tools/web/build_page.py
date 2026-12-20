@@ -10,15 +10,19 @@ vertex coordinates in steps of Q from the part's corner and triangle indices as 
 import sys, os, json, zlib, base64
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tpm_progress import Console
+
+progress = Console("веб / страница модели")
 src, web, out = sys.argv[1:4]
 single = '--single' in sys.argv
 plain = '--plain' in sys.argv
+progress.note(f"Загрузка {src} · вывод {out}")
 meta = json.load(open(src, encoding='utf-8'))
 blob = open(os.path.splitext(src)[0] + '.bin', 'rb').read()
 # rev. 0.11: font sets (tools/model/fontset.py -> gen/fonts/<id>/web.json): listed in C.FONTS; each set other than
 # Alcarin goes into its own tpm2-font-<id>.js, loaded by the page when chosen (inlined with --single)
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+import paths
 from fontsets import FONTSETS
 fdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(src))), 'fonts')
 fonts_meta, font_files = [], {}
@@ -32,6 +36,7 @@ for f in FONTSETS:
     if f['id'] != 'alcarin':
         font_files[fn] = (W, open(os.path.join(fdir, f['id'], 'web.bin'), 'rb').read())
 meta['C']['FONTS'] = fonts_meta
+progress.note(f"Деталей {len(meta['parts'])}, уникальных форм {len(meta['geoms'])}, наборов шрифтов {len(fonts_meta)}")
 # rev. 0.16b: the numbers the page's text quotes, from the model and the checks (gen/web/page-numbers.json, rebuilt with
 # the page); the page puts them into its elements marked data-num="key" (and data-num-title="... {key} ...")
 def page_numbers():
@@ -114,6 +119,7 @@ def transport(meta, blob):
     return table, bytes(out)
 
 
+progress.note("Кодирование и сжатие геометрии модели")
 meta['geoms'], packed = transport(meta, blob)
 z = base64.b64encode(zlib.compress(packed, 9)).decode()
 
@@ -155,7 +161,8 @@ else:
 data_js = '\n'.join(lines).replace('</', '<\\/')
 
 font_js = {}
-for fn, (W, fb) in font_files.items():
+for fn, (W, fb) in progress.track("Упаковка наборов шрифтов", list(font_files.items()),
+                                  describe=lambda item: item[1][0]['name'], every=1):
     W['geoms'], fpk = transport(W, fb)
     fz = base64.b64encode(zlib.compress(fpk, 9)).decode()
     ch = [fz[i:i + 100] for i in range(0, len(fz), 100)]
@@ -164,6 +171,7 @@ for fn, (W, fb) in font_files.items():
                              f'window.TPM2_FONTS[{dump(W["id"])}] = {{"meta": {dump(W)},', '"geom": [']
                             + ['"' + c + '"' + (',' if i < len(ch) - 1 else '') for i, c in enumerate(ch)] + [']};', '']).replace('</', '<\\/')
 
+progress.note("Запись HTML, CSS, JS и геометрии")
 rd = lambda n: open(os.path.join(web, n), encoding='utf-8').read()
 page, css, js = rd('page.html'), rd('viewer.css'), rd('transcribe.js') + '\n' + rd('sound.js') + '\n' + rd('viewer.js')
 links = {'<link href="tpm2-model.css" rel="stylesheet"/>': ('<style>\n' + css + '</style>', 'tpm2-model.css', css),

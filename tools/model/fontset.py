@@ -12,6 +12,9 @@ Everything else of the machine is the same for all sets; Alcarin's set is the on
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("шрифты")
 import numpy as np
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
@@ -26,9 +29,11 @@ out_root = sys.argv[1]
 fid = D.FONT_ID
 out = os.path.join(out_root, fid)
 os.makedirs(os.path.join(out, 'stl'), exist_ok=True)
+progress.note(f"Набор {fid} · {D.FONTSET['name']} · вывод в {out}")
 Q = 0.02
 
 # ---------------------------------------------------------------- codes of the cells and the machine's limits
+progress.note("Раскладка, коды ячеек и высоты техт")
 H_, K_BAR, MDY, HREP = TB.heights()          # rev. 0.15: the tehta's height of every letter and k_bar of the set
 L = D.shuttle_layout()
 cells, bad = [], []
@@ -49,6 +54,7 @@ for r in range(P.NROWS):
 # ink after thickening against the hammer window (the face is Alcarin's for every set)
 hx0, hx1, hz0, hz1 = PT.hammer_face()
 base = P.ZP - 0.18 * P.EM
+progress.note("Проверка окна молотка")
 ext = TB.extents()
 win = []
 for k, (x0, x1, z0, z1) in ext.items():
@@ -57,13 +63,14 @@ for k, (x0, x1, z0, z1) in ext.items():
     win.append(o)
 
 # reading: every advancing cell, nine rays per feeler (reader.audit)
-aud = RD.audit()
+progress.note("Проверка чтения кодовых гребёнок щупами")
+aud = RD.audit(progress=progress)
 n_bad_read = sum(1 for a in aud if not a['ok'])
 mass, inertia = RD.mass_inertia()
 # the blow for every cell, as for Alcarin (strike.py): the chain hammer - sheet - ribbon - type closes, the ink is the
 # cell's own glyph inside the window, nothing else near the face
 import strike as SK
-sres = SK.run()
+sres = SK.run(progress=progress)
 n_bad_strike = sum(1 for r in sres if not r['ok'])
 
 # blocks: mass (PETG, solid) and inertia about the shuttle axis
@@ -93,15 +100,17 @@ json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, 
 
 # the sheet of the axes (every tengwa with its tehta and dot below where the machine puts them)
 import subprocess
+progress.note('Подготовка листа осей глифов')
 subprocess.run([sys.executable, '-I', os.path.join(paths.TOOLS, 'font', 'fontaxes.py'),
-                os.path.join(D.ROOT, D.FONTSET['file']), os.path.join(out, 'axes.png')], check=True, capture_output=True)
+                os.path.join(D.ROOT, D.FONTSET['file']), os.path.join(out, 'axes.png')], check=True)
 
 # ---------------------------------------------------------------- STL on the bed
-for m in range(P.NPOS):
+for m in progress.track("Экспорт блоков и гребёнок в STL", range(P.NPOS), every=1):
     for nm, mesh in ((f'type_block_{m}', TB.block_print_bed(m)), (f'code_comb_{m}', RD.comb_print_bed(m))):
         V, F = geo.to_arrays(mesh)
         trimesh.Trimesh(V, F, process=False).export(os.path.join(out, 'stl', nm + '.stl'))
 
+progress.note("Подготовка геометрии и контуров глифов для страницы")
 # ---------------------------------------------------------------- page data
 ps = [p for p in PT.build(PT.State()) if p.name.startswith('type block ') or p.name.startswith('code comb ')]
 parts_, geoms, blob = [], [], bytearray()

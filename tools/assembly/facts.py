@@ -8,16 +8,21 @@ through its lever, a cam on its shaft without a bore, an inlay in its pocket): t
 Pairs closer than NEAR count as resting on each other (the order keeps what is built standing on the base plate).
 The result does not depend on the order chosen later; it is kept with the md5 of the model files and of this code,
 and computed again only when they change."""
-import sys, os, json, hashlib, time
+import sys, os, json, hashlib
 import numpy as np
 from multiprocessing import Pool
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tpm_progress import Console, collect
+
+progress = Console("сборка / пути")
 import meshes, geom  # noqa: E402
 
 TOUCH = 0.15
 NEAR = 0.6         # closer than this: one rests on the other (the case's standoffs keep 0.2 mm off the frame)
 web, out = sys.argv[1:3]
+progress.note(f"Проверка кэша {out}")
 here = os.path.dirname(os.path.abspath(__file__))
 h = hashlib.md5()
 for f in [os.path.join(web, 'model.json'), os.path.join(web, 'model.bin')] + \
@@ -27,11 +32,12 @@ key = h.hexdigest()
 if os.path.exists(out):
     try:
         if json.load(open(out, encoding='utf-8')).get('key') == key:
-            print('facts: up to date')
+            progress.note("Кэш путей актуален")
             sys.exit(0)
     except ValueError:
         pass
 
+progress.note(f"Загрузка геометрии из {web}")
 meta, P = meshes.load(web)
 names = [p['n'] for p in meta['parts']]
 G = geom.Parts(P)
@@ -39,7 +45,8 @@ N = G.n
 skip = {i for i, p in enumerate(meta['parts']) if p['k'] == 'ref' and p['n'] == 'paper'}  # the sheet is not a part
 
 overlap, touch, near = [], [], []
-for i in range(N):
+for i in progress.track("Поиск касаний и пересечений", range(N),
+                        describe=lambda i: f"{names[i]} · касаний {len(touch)}, пересечений {len(overlap)}"):
     ov = np.all((G.lo[i] <= G.hi + NEAR) & (G.hi[i] >= G.lo - NEAR), axis=1)
     for j in np.nonzero(ov)[0]:
         j = int(j)
@@ -83,10 +90,17 @@ def work(i):
     return res
 
 
-t0 = time.time()
-with Pool(int(os.environ.get('TPM_JOBS', os.cpu_count() or 1))) as pool:
-    paths = pool.map(work, range(N), chunksize=4)
-print(f'facts: {N} parts, {sum(len(p) for p in paths)} paths, {time.time() - t0:.0f} s')
+jobs = int(os.environ.get('TPM_JOBS', os.cpu_count() or 1))
+progress.note(f"Поиск путей снятия · деталей {N - len(skip)}, процессов {jobs}")
+part_ids = sorted(set(range(N)) - skip)
+with Pool(jobs) as pool:
+    calculated = collect(pool, work, part_ids, progress, "Пути снятия", chunksize=4,
+                         describe=lambda i: names[i])
+paths = [[] for _ in range(N)]
+for i, result in zip(part_ids, calculated):
+    paths[i] = result
+progress.note(f"Найдено направлений {sum(len(p) for p in paths)} · запись {out}")
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 json.dump(dict(key=key, names=names, skip=sorted(skip), overlap=overlap, touch=touch, near=near, paths=paths),
           open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+progress.note(f'Готово · {out}')

@@ -17,6 +17,9 @@ Usage: python3 -I tools/physics/node_c.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / C")
 import units as U
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -245,6 +248,7 @@ def lhs(n, k, rng):
 
 
 def main():
+    progress.note("Молоток · сверка полёта и удара на разных скоростях цикла")
     os.makedirs(U.GEN, exist_ok=True)
     res = {}
     # --- validation with links.py's assumptions: energy 20 mJ over the swing (no gravity, no friction, lever still)
@@ -280,6 +284,7 @@ def main():
                 speed=('light', 'avg', 'worst'))
     sl = {}
     for k_, vals in grid.items():
+        progress.note(f"Чувствительность удара · {k_} · вариантов {len(vals)}")
         rows = []
         for v in vals:
             kw = dict(nom); deg = DEG_T['avg']
@@ -295,7 +300,7 @@ def main():
     rng = np.random.default_rng(1)
     X = lhs(200, 7, rng)
     lh = []
-    for x in X:
+    for x in progress.track("Выборка распределения параметров удара", X, describe=lambda _: "", every=25):
         f = 0.8 + 0.2 * x[0]; mu = 0.15 + 0.2 * x[1]; tc = (0.1 + 0.4 * x[2]) * 1e-3; e = 0.1 + 0.6 * x[3]; el = 0.1 + 0.5 * x[4]
         deg = DEG_T['light'] + (DEG_T['worst'] - DEG_T['light']) * x[5]
         T0 = T0_ * (0.7 + 0.6 * x[6])                       # spring preload +-30 %

@@ -3,6 +3,10 @@ Usage: python3 -I build.py OUT_DIR GEN_DIR"""
 import sys, os, json, math, hashlib, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("модель")
+progress.note("Загрузка данных и модулей модели")
 import numpy as np
 import trimesh
 from manifold3d import Manifold
@@ -17,26 +21,29 @@ for _f in os.listdir(os.path.join(out, 'stl')):          # no stale files from a
     os.remove(os.path.join(out, 'stl', _f))
 os.makedirs(os.path.join(out, 'renders'), exist_ok=True)
 t0 = time.time()
+progress.note(f"Построение деталей в покое · вывод в {out}")
 REST = PT.State()
 parts = PT.build(REST)
-print('parts', len(parts))
+progress.note(f"Построено деталей {len(parts)}")
 _empty = [p.name for p in parts if p.mesh.is_empty() or p.mesh.volume() < 1e-6]
 assert not _empty, f'empty parts: {_empty}'
 
 # ------------------------------------------------------------------ checks
+progress.note("Проверка пересечений в покое")
 rest_int = checks.interferences(parts)
-scen = scenarios.run(verbose=False)
+progress.note(f"Пересечений в покое {len(rest_int)}")
+scen = scenarios.run(verbose=False, progress=progress)
 nstates = {'shuttle': 11 * 21, 'slide': 3 * 3 * 5, 'carriage': 18, 'keys': 2 * 2 * len(PT.key_list()), 'cycle': 36 * 4, 'marks': (9 + 10) * 3 * 2,
            'escape': len(scenarios.escape_states()),
            'read': 2 * sum(1 for m in range(P.NPOS) for r in range(P.NROWS) if __import__('reader').cell_code(m, r) is not None),
            'idle': 36 * 3, 'height': 3 * 3 + 2 * 3 + 1 + 5}
 # rev. 0.9c: contact audit of the driving pairs
-cont = contacts.run()
+cont = contacts.run(progress=progress)
 json.dump(cont, open(os.path.join(out, 'contacts.json'), 'w'), ensure_ascii=False, indent=1)
 open(paths.tex('tab_contacts.tex'), 'w').write(contacts.tex(cont))
 print('contacts', len(cont), 'failed', sum(1 for r in cont if not r['ok']))
 # rev. 0.9.2: the blow for every item: chain closed, the ink is the item's own glyph, nothing foreign near the face
-strk = strike.run()
+strk = strike.run(progress=progress)
 json.dump(strk, open(os.path.join(out, 'strike.json'), 'w'), ensure_ascii=False, indent=1)
 strike.tex(strk, paths.tex('tab_strike.tex'))
 print('strike', len(strk), 'failed', sum(1 for r in strk if not r['ok']))
@@ -44,6 +51,7 @@ os.makedirs(os.path.join(out, 'renders'), exist_ok=True)
 strike.figure(os.path.join(out, 'renders', 'strike.png'))
 # rev. 0.15: the height of the tehta -- values of the font, the audit of the H block, the comparison figure
 import heightreport as HR
+progress.note("Проверка высоты техт и подготовка рисунка")
 _hrows, _hbars, _hk, _hrep = HR.table()
 _haud = __import__('heightblock').audit()
 json.dump(dict(letters=_hrows, bars=_hbars, k_bar=_hk, report=_hrep, audit=_haud), open(os.path.join(out, 'height.json'), 'w'),
@@ -54,6 +62,7 @@ print('rest interferences', len(rest_int), {k: len(v) for k, v in scen.items()},
 
 # ------------------------------------------------------------------ rev. 0.15: holes for the parts that sit in others
 import bores, dataclasses
+progress.note("Расчёт посадочных отверстий для печатных деталей и вида сборки")
 _cuts, _left = bores.plan(parts)
 _stl_m, _split_s = bores.apply(parts, _cuts, 'stl')
 _view_m, _split_v = bores.apply(parts, _cuts, 'view')
@@ -135,7 +144,9 @@ import numbering
 _grp = {p.name: p.group for p in stl_parts}
 _key = {sig: numbering.key(u['bom'], u['names'], u['piece'] if u['npcs'] > 1 else 0) for sig, u in uniq.items()}
 _num = numbering.assign(sorted(((_key[sig], u['names']) for sig, u in uniq.items()), key=lambda kn: kn[0]), _grp)
-for i, (sig, u) in enumerate(sorted(uniq.items(), key=lambda kv: _num[_key[kv[0]]])):
+numbered_shapes = sorted(uniq.items(), key=lambda kv: _num[_key[kv[0]]])
+for i, (sig, u) in enumerate(progress.track("Нумерация и экспорт STL", numbered_shapes,
+                                           describe=lambda row: row[1]['names'][0])):
     num_ = _num[_key[sig]]
     m = u['mesh']
     rear = None
@@ -250,6 +261,7 @@ FAST_NAME = __import__('re').compile(r'^(screw|grub|insert|nut|T-nut|washer|brac
 
 
 def _export_kind(kind, sub, pick=lambda p: True):
+    progress.note(f'Экспорт STL · {kind} → {sub}')
     d = os.path.join(out, sub)
     os.makedirs(d, exist_ok=True)
     for _f in os.listdir(d):
@@ -303,7 +315,8 @@ shutil.rmtree(os.path.join(out, 'stl', 'device'), ignore_errors=True)
 # rev. 0.9c: assembly sheets and the table of part numbers
 import assembly
 FONT_B = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fonts', 'PT_Sans-Web-Bold.ttf')
-asm = assembly.sheets(view_parts, fit_rows, os.path.join(out, 'renders'), FONT_B)
+progress.note("Подготовка сборочных листов и таблицы номеров")
+asm = assembly.sheets(view_parts, fit_rows, os.path.join(out, 'renders'), FONT_B, progress=progress)
 json.dump(asm, open(os.path.join(out, 'assembly.json'), 'w'), ensure_ascii=False, indent=1)
 grp_of = {p.name: p.group for p in parts}
 TT = lambda t: t.replace('_', '\\_').replace('&', '\\&').replace('#', '\\#')
@@ -317,6 +330,7 @@ print('stl written', round(time.time() - t0))
 
 # ------------------------------------------------------------------ GLB of the assembly
 parts = view_parts          # rev. 0.15: from here on (the assembly, the pictures at rest) with the holes cut
+progress.note("Экспорт сборочной модели GLB")
 scene = trimesh.Scene()
 for p in parts:
     V, F = geo.to_arrays(p.mesh)
@@ -355,8 +369,10 @@ def save(img, name, crop=False):
         import PIL.ImageOps
         img = PIL.ImageOps.expand(img.crop(PIL.ImageOps.invert(img.convert('L')).getbbox()), 24, 'white')
     img.save(os.path.join(out, 'renders', name + '.png'))
+    progress.note(f'Сохранён рендер {name}.png')
 
 
+progress.note("Рендеры модели, разрезов и узлов")
 views = {}
 img, _ = render.render(objs(parts), ((-560, -760, 640), (0, -140, 120)), W=2000, H=1500); save(img, 'iso_front')
 img, _ = render.render(objs(parts), ((640, 680, 600), (0, -80, 130)), W=2000, H=1500); save(img, 'iso_back')
@@ -493,3 +509,4 @@ num['fast'] = dict(entries=len(_F.get('fasteners', [])), parts=len(_fp),
 json.dump(dict(numbers=num, bom=list(bom.values()), rest=rest_int, scen=scen), open(os.path.join(out, 'model.json'), 'w'),
           ensure_ascii=False, indent=1)
 print(json.dumps(num, ensure_ascii=False, indent=1))
+progress.note(f"Готово · отчёт {os.path.join(out, 'model.json')}")

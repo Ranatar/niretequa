@@ -73,7 +73,7 @@ def sheet(parts, number_of, font_path, title, out_png, W=2000, H=1500):
     return sorted({m[1] for m in meta if m[1] is not None})
 
 
-def sheets(parts, fit_rows, out_dir, font_path):
+def sheets(parts, fit_rows, out_dir, font_path, progress=None):
     os.makedirs(out_dir, exist_ok=True)
     number_of = {}
     for r in fit_rows:
@@ -85,6 +85,8 @@ def sheets(parts, fit_rows, out_dir, font_path):
         if not gp:
             continue
         fn = os.path.join(out_dir, f'asm_{g}.png')
+        if progress:
+            progress.note(f"Сборочный лист · {title} · деталей {len(gp)}")
         nums = sheet(gp, number_of, font_path, title, fn)
         res.append(dict(group=g, title=title, file=os.path.basename(fn), numbers=nums,
                         buy=sorted({p.bom for p in gp if p.kind != 'print' and p.bom})))

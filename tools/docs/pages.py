@@ -19,6 +19,9 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402
 
+from tpm_progress import Console
+
+progress = Console("веб / сайт")
 SITE = os.path.abspath(sys.argv[1])
 DOC = os.path.join(SITE, 'doc')
 MODEL_FILES = ('tpm2-model.html', 'tpm2-model.js', 'tpm2-model.css', 'tpm2-model-data.js', 'model.json', 'model.bin',
@@ -32,6 +35,7 @@ def copy(src, dst):
 
 
 def main():
+    progress.note(f"Копирование страницы модели и порядка сборки · {SITE}")
     # the model's page
     for f in MODEL_FILES:
         if os.path.exists(os.path.join(paths.WEB, f)):
@@ -40,6 +44,7 @@ def main():
     if os.path.isdir(os.path.join(SITE, 'fonts')):
         shutil.rmtree(os.path.join(SITE, 'fonts'))
     shutil.copytree(os.path.join(paths.WEB, 'fonts'), os.path.join(SITE, 'fonts'))
+    progress.note("Подготовка документа, ссылок и ресурсов сайта")
     # the document
     htmls = sorted(glob.glob(os.path.join(paths.DOCS, 'tpm2-design-*.html')))
     assert htmls, 'no docs/tpm2-design-*.html: make doc'
@@ -62,7 +67,7 @@ def main():
     left = sorted(set(re.findall(r'(?:src|href)="(\.\./[^"]+|html/[^"]*)"', h)))
     assert not left, left
     open(os.path.join(DOC, 'index.html'), 'w', encoding='utf-8').write(h)
-    for rel in imgs:
+    for rel in progress.track("Копирование иллюстраций", sorted(imgs), every=50):
         copy(os.path.join(paths.GEN, rel), os.path.join(DOC, 'img', rel))
     html_assets = os.path.join(paths.DOCS, 'html')
     shutil.copytree(os.path.join(html_assets, 'fig'), os.path.join(DOC, 'fig'))

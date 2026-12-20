@@ -1,7 +1,7 @@
 FONT=fonts/AlcarinTengwar-Regular.otf
-PY=python3 -I
+PY=python3 -I -u
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.16i
+VERSION=0.16j
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -121,9 +121,13 @@ TEX_IN=$(T)/tab_stage1.tex $(T)/tab_stage2.tex $(T)/tab_stage2b.tex $(T)/bar_tim
 # rev. 0.16b: LaTeX runs in docs/src and keeps its own files in docs/src/build (three runs: a fresh build settles the
 # contents and the references on the third); the PDF goes to docs/
 $(DOC).pdf: docs/src/main.tex docs/src/preamble.tex $(TEX_IN)
-	mkdir -p docs/src/build && cd docs/src && for i in 1 2; do xelatex -interaction=nonstopmode -output-directory=build main.tex >/dev/null; done; \
-	  xelatex -interaction=nonstopmode -output-directory=build main.tex | grep -E "^!|Output written" || true
+	@mkdir -p docs/src/build && cd docs/src && rm -f build/main.pdf && \
+	  for i in 1 2 3; do \
+	    printf '[PDF] XeLaTeX · проход %s/3 · журнал docs/src/build/main.log\n' "$$i"; \
+	    xelatex -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build main.tex || exit $$?; \
+	  done
 	cp docs/src/build/main.pdf $@
+	@printf '[PDF] Готово · %s\n' '$@'
 # the same text as a web page with the pictures beside it (docs/html/): the figures drawn by LaTeX become SVG
 $(DOC).html: $(DOC).pdf tools/docs/tex2html.py
 	$(PY) tools/docs/tex2html.py docs/src $@

@@ -17,6 +17,11 @@ Usage: python3 -I tools/physics/stage2b.py [--quick]"""
 import sys, os, json, math, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console, collect
+
+progress = Console("физика / 2б")
+if __name__ == "__main__":
+    progress.note("Загрузка модели вала и результатов расчётов узлов")
 import units as U
 import numpy as np
 import params as P
@@ -35,17 +40,19 @@ JOBS = max(1, int(os.environ.get('TPM_JOBS') or os.cpu_count() or 1))
 _G = {}
 
 
-def _pmap(fn, items):
-    items = list(items)
-    if JOBS <= 1 or len(items) < 2:
-        return [fn(x) for x in items]
+def _pmap(fn, items, label, describe):
     import multiprocessing as mp
+
     try:
         ctx = mp.get_context('fork')
     except ValueError:                      # no fork (Windows): one process
-        return [fn(x) for x in items]
-    with ctx.Pool(min(JOBS, len(items))) as pool:
-        return pool.map(fn, items, chunksize=1)
+        ctx = None
+    workers = min(JOBS, len(items)) if ctx else 1
+    progress.note(f'{label} · заданий {len(items)}, процессов {max(workers, 1)}')
+    if workers < 2:
+        return [fn(x) for x in progress.track(label, items, describe=describe)]
+    with ctx.Pool(workers) as pool:
+        return collect(pool, fn, items, progress, label, describe=describe)
 
 
 def _tau_job(ch):
@@ -245,6 +252,7 @@ def main():
     if QUICK:
         chs = [c for c in chs if c['key'] in ('E007', 'SP')] + [c for c in chs if (c['pos'], c['row']) in ((5, 0), (4, 5))][:2]
     # --- validation (§5б.8)
+    progress.note(f"Сверка закона вала и сходимости · знаков {len(chs)} · " + ("быстрый прогон" if QUICK else "полный прогон"))
     v = S.validate()
     out['validation'] = dict(max_same_step_pct=max(abs(r['d_same_pct']) for r in v), rows=v,
                              crawl=[r for r in v if abs(r['d_01_pct']) > 1.0])
@@ -277,7 +285,7 @@ def main():
     out['convergence'] = conv
     print('validation done', round(time.time() - t_start))
     # --- the least torque per character (stall threshold)
-    tm = dict(zip([ch['key'] for ch in chs], _pmap(_tau_job, chs)))
+    tm = dict(zip([ch['key'] for ch in chs], _pmap(_tau_job, chs, "Порог момента", lambda ch: f"знак {ch['key']}")))
     worst_tau = max(x for x in tm.values() if x is not None)
     out['tau_min'] = dict(by_char=tm, worst=worst_tau, worst_char=max(tm, key=lambda k: tm[k] or 0), M_worst=M_of(worst_tau),
                           M_need=S.MJ['M_need'], ratio_to_tauC=worst_tau / S.MJ['tau_C'])
@@ -285,39 +293,53 @@ def main():
     winds['M_min'] = M_of(worst_tau * 1.05)          # the least wind at which every character turns, + 5 %
     out['winds']['M_min'] = winds['M_min']; out['tau']['M_min'] = tau_of(winds['M_min'])
     order = ['M_need', 'M_avg', 'M_min', 'mid', 'M_max']
-    print('tau_min done', round(time.time() - t_start), 'worst', worst_tau)
+    progress.note(f"Наибольший порог · {worst_tau:.4f} Н·м · знак {out['tau_min']['worst_char']}")
     # --- the nominal grid
     rows = []
     TR = np.full((len(chs), len(order), 3, len(PHI)), np.nan)
     _G.update(chs=chs, winds=winds, order=order)
-    for i, (rs, tr_i) in enumerate(_pmap(_grid_job, range(len(chs)))):
+    progress.note(f"Основная сетка · {len(order)} уровней завода на знак · {', '.join(order)}")
+    grid = _pmap(_grid_job, range(len(chs)), "Основная сетка", lambda i: f"знак {chs[i]['key']}")
+    for i, (rs, tr_i) in enumerate(grid):
         rows += rs
         TR[i] = tr_i
-    print('grid', len(chs), round(time.time() - t_start))
+    progress.note(f"Сетка рассчитана · {len(rows)} строк · сжатие траекторий в shaft_traces.npz")
     np.savez_compressed(os.path.join(GEN, 'shaft_traces.npz'), phi=PHI, traces=TR.astype(np.float32), keys=np.array([c['key'] for c in chs]), winds=np.array(order),
                         note='traces[char, wind, (t s, w rad/s, wdot rad/s2), phi 0..360 step 0.1 deg]; NaN where the shaft stops')
     out['grid'] = rows
     out['summary'] = summarize(rows, order, chs)
+    for wind, summary in out['summary'].items():
+        progress.note(f"  {wind} · остановок {summary['stalled']}/{summary['n']} · "
+                      f"вне окна удара {len(summary.get('fail_1_blow_in_windows', []))} · "
+                      f"каретка не уложилась {len(summary.get('fail_3_carriage_settled', []))}")
     print('grid done', round(time.time() - t_start))
     # --- U, D, W: how much the upper estimate moves the margins (§5б.11 p. 6)
+    progress.note("Чувствительность к нагрузкам U, D и W")
     out['udw'] = udw_sensitivity(chs, winds)
     # --- start with speed (§5б.10 p. 6) and the trip of the next key
+    progress.note("Пуск с ненулевой скоростью и срабатывание следующей клавиши")
     out['start'] = start_case(chs, winds)
     # --- the margin stop
+    progress.note("Удар об ограничитель поля и оценка рамы")
     out['margin_stop'] = margin_stop(chs, winds)
     # --- the frame on paper
     out['frame'] = frame_estimate(rows, out['margin_stop'])
     # --- variants for the stall (§5б.10 p. 4)
+    progress.note("Варианты для устранения остановки вала")
     out['variants'] = variants(chs, worst_tau)
     print('variants done', round(time.time() - t_start))
     # --- the Latin hypercube
     out['lhs'] = lhs(chs, winds, n=60 if QUICK else 500)
-    print('lhs done', round(time.time() - t_start))
+    progress.note(f"Выборка · остановок {out['lhs']['stalled']}/{out['lhs']['n']} · "
+                  f"вне окна удара {out['lhs']['fail_1_blow_in_windows']} · "
+                  f"каретка не уложилась {out['lhs']['fail_3_carriage_settled']}")
     out['time_s'] = time.time() - t_start
     json.dump(out, open(os.path.join(GEN, 'stage2b.json'), 'w'), ensure_ascii=False, indent=1, default=lambda x: float(x) if isinstance(x, (np.floating, np.integer)) else bool(x) if isinstance(x, np.bool_) else str(x))
+    progress.note("Построение графиков и таблицы ступени 2б")
     plots(rows, order, chs, TR, out)
     table(out)
     print_summary(out)
+    progress.note('Готово · stage2b.json, графики и таблица')
 
 
 def summarize(rows, order, chs):
@@ -461,11 +483,13 @@ def variants(chs, worst_tau):
     import parts as PT
     pick = [c for c in chs if c['key'] in ('E007', 'SP')] + [c for c in chs if (c['pos'], c['row']) in ((5, 0), (0, 0), (10, 7))][:3]
     out = []
+    progress.note("  Вариант · текущая конструкция")
     base = {c['key']: tau_min(c) for c in pick}
     out.append(dict(name='как есть', tau_min=max(v for v in base.values() if v), by=base))
     # rod spring lighter: 2.5 -> 1.0 N (the following of the fall must keep >= 0.3 N: checked on the law below)
     save = S.LJ['hammer']['rod_return_N']
     for F in (1.5, 1.0):
+        progress.note(f"  Вариант · пружина толкателя {F:g} Н")
         S.LJ['hammer']['rod_return_N'] = F; S._TAB.clear()
         by = {c['key']: tau_min(c) for c in pick}
         trs = [S.trace(c, M_of(max(v for v in by.values() if v) * 1.05)) for c in pick]
@@ -475,6 +499,7 @@ def variants(chs, worst_tau):
         out.append(dict(name=f'пружина толкателя взвода {F} Н (было 2,5)', tau_min=max(v for v in by.values() if v), by=by, follow_min_N=fol))
     S.LJ['hammer']['rod_return_N'] = save; S._TAB.clear()
     # the ribbon's spring and weight not on the cocking's hump: the ribbon's ramp later (40 deg instead of 80)
+    progress.note("  Вариант · подъём ленты за 40°")
     rp = PT.RAMP['ribbon']
     PT.RAMP['ribbon'] = 40.0; S._TAB.clear()
     by = {c['key']: tau_min(c) for c in pick}
@@ -482,11 +507,13 @@ def variants(chs, worst_tau):
                     note='угол давления кулачка ленты растёт: проверить (ред. 0.9c держала его ниже 45° на 80°)'))
     PT.RAMP['ribbon'] = rp; S._TAB.clear()
     # both
+    progress.note("  Вариант · пружина 1 Н и подъём ленты за 40°")
     S.LJ['hammer']['rod_return_N'] = 1.0; PT.RAMP['ribbon'] = 40.0; S._TAB.clear()
     by = {c['key']: tau_min(c) for c in pick}
     out.append(dict(name='пружина толкателя 1 Н и подъём ленты за 40°', tau_min=max(v for v in by.values() if v), by=by))
     S.LJ['hammer']['rod_return_N'] = save; PT.RAMP['ribbon'] = rp; S._TAB.clear()
     # no U/D/W estimate (lower bound of what the real parts can save)
+    progress.note("  Вариант · без оценки U, D и W")
     by = {c['key']: tau_min(c, udw='none') for c in pick}
     out.append(dict(name='без оценки U, Д, W (нижняя граница)', tau_min=max(v for v in by.values() if v), by=by))
     # the cost of raising tau_C: the spring works from M_max down to M_need' (linear torque over the turns, an assumption)
@@ -504,7 +531,8 @@ def lhs(chs, winds, n=500):
     u = (rng.permuted(np.tile(np.arange(n), (10, 1)), axis=1).T + rng.random((n, 10))) / n
     picks = [int(np.searchsorted(np.cumsum(W), rng.random())) for _ in u]     # the same draws, in the same order
     _G.update(chs=chs)
-    rows = _pmap(_lhs_job, list(zip(picks, u)))
+    rows = _pmap(_lhs_job, list(zip(picks, u)), "Латинский гиперкуб",
+                 lambda item: f"знак {chs[item[0]]['key']}")
     ok = [r for r in rows if 'stall_deg' not in r]
     agg = dict(n=n, stalled=len(rows) - len(ok), stall_M_max=max((r['M'] for r in rows if 'stall_deg' in r), default=None),
                M_all_turn=min((r['M'] for r in ok), default=None))

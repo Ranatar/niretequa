@@ -159,10 +159,12 @@ def groups():
     return out
 
 
-def run():
+def run(progress=None):
     rows = []
     cache = {}
     for grp, title, states, pairs in groups():
+        if progress:
+            progress.note(f"Рабочие контакты · {title} · положений {len(states)}, пар {len(pairs)}")
         per = {(a, b): [] for a, b, _ in pairs}
         for tag, st in states:
             key = (grp, tag)
@@ -175,6 +177,8 @@ def run():
             r = per[(a, b)]
             gmax = max(x[1] for x in r); gmin = min(x[1] for x in r); omax = max(x[2] for x in r)
             ok = gmax <= GAP and omax <= OVL
+            if progress and not ok:
+                progress.note(f"  {a} / {b} · зазор до {gmax:.3f} мм, пересечение до {omax:.3f} мм³")
             rows.append(dict(group=grp, title=title, a=a, b=b, note=note, n=len(r), gap_min=round(gmin, 3), gap_max=round(gmax, 3),
                              ovl_max=round(omax, 3), ok=bool(ok), worst=max(r, key=lambda x: (x[1], x[2]))[0]))
     return rows

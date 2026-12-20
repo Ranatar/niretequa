@@ -52,7 +52,7 @@ def shell(r0, r1, z0, z1):
     return geo.zcyl(0, P.AXIS_Y, z0, z1, r1, 1440) - geo.zcyl(0, P.AXIS_Y, z0 - 1, z1 + 1, r0, 1440)
 
 
-def run():
+def run(progress=None):
     L = D.shuttle_layout()
     x0, x1, hz0, hz1 = PT.hammer_face()
     win = geo.box(x0, x1, -20, 5, hz0, hz1)
@@ -60,6 +60,8 @@ def run():
     ink_shell = shell(P.R_FACE - 0.08, P.R_FACE + 0.05, hz0 - 3, hz1 + 3)
     near_shell = shell(P.R_FACE - CLEAR, P.R_FACE + 0.05, hz0 - 3, hz1 + 3)
     out = []
+    if progress:
+        progress.note(f"Проверка удара по литерам · рядов {ROWS_N}")
     for srow in range(1, ROWS_N + 1):
         for m in range(P.NPOS):
             k = L[srow - 1][m]
@@ -93,6 +95,14 @@ def run():
             out.append(r)
             if VERBOSE:
                 print(r, flush=True)
+            elif progress and not r['ok']:
+                progress.note(f"  Удар · {r['label']} · ряд {srow}, позиция {m} · "
+                              f"зазоры {d_hp:.3f}/{d_pr:.3f}/{d_rt:.3f} мм, "
+                              f"пропуск {miss:.3f}, лишнее {extra:.3f}, за окном {outside:.3f} мм², "
+                              f"чужая литера {foreign:.3f} мм³")
+        if progress:
+            progress.count("Ряды проверки удара", srow, ROWS_N,
+                           f"литер проверено {len(out)}", every=1)
     return out
 
 

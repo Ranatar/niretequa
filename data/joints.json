@@ -32339,7 +32339,7 @@
    "a": "carriage end plate -1",
    "b": "carriage rack",
    "gap": 0.0,
-   "overlap": 172.8,
+   "overlap": 173.853,
    "allow": true,
    "doc": "",
    "note": "",
@@ -32348,7 +32348,7 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "пересечение 172.8 мм³ (запрессовка или вклейка по замыслу)"
+   "basis": "пересечение 173.853 мм³ (запрессовка или вклейка по замыслу)"
   },
   {
    "a": "carriage end plate -1",
@@ -33264,7 +33264,7 @@
    "a": "carriage rack",
    "b": "margin stop L",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "main.tex §«Рычаг возврата», упоры полей",
    "note": "упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)",
@@ -33279,7 +33279,7 @@
    "a": "carriage rack",
    "b": "margin stop R",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "main.tex §«Рычаг возврата», упоры полей",
    "note": "упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)",
@@ -33294,13 +33294,13 @@
    "a": "carriage rack",
    "b": "escapement wheel and pinion",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307672851133,
-    "spread": 272111.0088542351
+    "ang": 166.35307680006957,
+    "spread": 23814.824520142225
    },
    "type": "contact_only",
    "fastener": null,
@@ -33512,22 +33512,22 @@
    "note": "",
    "range": {
     "ang": [
-     -113.76923738676115,
-     113.76923738676115
+     -113.76922675766953,
+     113.76922675766953
     ],
-    "axis_spread": 4.449505136727286e-08
+    "axis_spread": 2.324194269212481e-08
    },
    "type": "revolute",
    "axis": {
     "p": [
-     5.43019593493834e-08,
-     6.999999971139687,
-     329.0000000260334
+     -2.306432108072645e-08,
+     6.999999991930224,
+     328.99999999976046
     ],
     "d": [
      1.0,
-     -6.00598174416905e-10,
-     -1.522728636376793e-10
+     -1.2625831725349101e-10,
+     7.279066656686763e-11
     ]
    },
    "fastener": null,
@@ -33548,19 +33548,19 @@
      -21.656445569215098,
      21.656445569215098
     ],
-    "axis_spread": 1.4642049087639804e-05
+    "axis_spread": 1.4155545478859082e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     7.191261979558044e-07,
-     7.000009618097011,
-     329.0000004784944
+     7.63412893210696e-08,
+     7.000009958043634,
+     329.0000004784945
     ],
     "d": [
      1.0,
-     -2.9375239640957367e-09,
-     -2.1232933379450104e-09
+     -4.0633566702142395e-10,
+     -2.2339494300579735e-10
     ]
    },
    "fastener": null,
@@ -33587,7 +33587,7 @@
    "a": "line space pinion",
    "b": "line space pawl pin",
    "gap": 0.0,
-   "overlap": 0.013,
+   "overlap": 0.027,
    "allow": true,
    "doc": "",
    "note": "",
@@ -33596,19 +33596,19 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "line space pawl pin в отверстии с натягом (пересечение 0.013 мм³)"
+   "basis": "line space pawl pin в отверстии с натягом (пересечение 0.027 мм³)"
   },
   {
    "a": "line space pinion",
    "b": "line space rack",
-   "gap": 0.0522,
+   "gap": 0.2214,
    "overlap": 0.0,
    "allow": false,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 113.76923702744567,
-    "spread": 5.080998888969096
+    "ang": 113.76922639835405,
+    "spread": 5.080998390230384
    },
    "type": "cam",
    "fastener": null,
@@ -33629,19 +33629,19 @@
      -21.656462318349167,
      21.656462318349167
     ],
-    "axis_spread": 2.1357298735646034e-06
+    "axis_spread": 1.8391460361601763e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
-     7.191215930244977e-07,
-     6.9999999999999805,
+     7.634090759531546e-08,
+     6.999999976158224,
      329.0
     ],
     "d": [
      1.0,
-     -2.9374539769861298e-09,
-     -2.123280897220653e-09
+     -4.0632221855107183e-10,
+     -2.2339407922631597e-10
     ]
    },
    "fastener": null,
@@ -34339,8 +34339,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 14961.525425907259
+    "ang": 166.353076803402,
+    "spread": 342.6393550558399
    },
    "type": "contact_only",
    "fastener": null,
@@ -34356,8 +34356,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307725889302,
-    "spread": 50797.17326082979
+    "ang": 166.3530773291944,
+    "spread": 3605.715327176857
    },
    "type": "cam",
    "fastener": null,
@@ -34374,8 +34374,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 14126.40923600028
+    "ang": 166.353076803402,
+    "spread": 3505.1205891666455
    },
    "type": "contact_only",
    "fastener": null,
@@ -34391,8 +34391,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 14961.525425907259
+    "ang": 166.353076803402,
+    "spread": 342.6393550558399
    },
    "type": "contact_only",
    "fastener": null,
@@ -34408,8 +34408,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 14961.525425907259
+    "ang": 166.353076803402,
+    "spread": 342.6393550558399
    },
    "type": "contact_only",
    "fastener": null,
@@ -34425,8 +34425,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 14961.525425907259
+    "ang": 166.353076803402,
+    "spread": 342.6393550558399
    },
    "type": "contact_only",
    "fastener": null,
@@ -34442,8 +34442,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 16478.650088598246
+    "ang": 166.353076803402,
+    "spread": 14632.58183848894
    },
    "type": "cam",
    "fastener": null,
@@ -34460,8 +34460,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 15047.949120949395
+    "ang": 166.353076803402,
+    "spread": 364.2850039802209
    },
    "type": "contact_only",
    "fastener": null,
@@ -34490,8 +34490,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 15168.969195921945
+    "ang": 166.353076803402,
+    "spread": 355.5460910768471
    },
    "type": "cam",
    "fastener": null,
@@ -36182,22 +36182,22 @@
    "note": "ось с пересечением 760.928 мм³ — посадка с натягом при подвижном соединении?",
    "range": {
     "ang": [
-     -6.56249981337567,
-     6.56249981337567
+     -6.562499975113886,
+     6.562499975113886
     ],
-    "axis_spread": 3.807633791353773e-05
+    "axis_spread": 4.224281450986053e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -2.8727435162595364e-11,
-     -264.9999998854782,
-     65.0000029969612
+     3.661105729456442e-12,
+     -265.0000013644607,
+     64.99999682989827
     ],
     "d": [
      -1.0,
-     1.0207008104708637e-13,
-     -2.582866990086695e-14
+     -1.000762386456373e-14,
+     1.5524391499301477e-14
     ]
    },
    "fastener": null,
@@ -36240,18 +36240,32 @@
   {
    "a": "winding gear",
    "b": "winding pinion",
-   "gap": 0.0869,
+   "gap": 0.2228,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "пара завода в зацеплении (ред. 0.16b)",
+   "doc": "",
+   "note": "",
    "range": {},
-   "type": "gear",
+   "type": "revolute",
    "fastener": null,
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "winding pinion в отверстии winding gear с зазором 0.2228 мм (охват 279°); вращение модель не показывает",
+   "cover_deg": 279.4,
+   "axis": {
+    "p": [
+     257.0,
+     -264.9999995435405,
+     118.9999999347915
+    ],
+    "d": [
+     0.0,
+     -3.266150516711974e-08,
+     0.9999999999999997
+    ]
+   },
+   "rod": "winding pinion",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "winding pinion",
@@ -36316,14 +36330,14 @@
   {
    "a": "barrel gear",
    "b": "int1 pinion",
-   "gap": 0.0406,
+   "gap": 0.2126,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 50.312499579400615,
-    "spread": 1.822987407998621
+    "ang": 50.31249882459355,
+    "spread": 1.8229883848445103
    },
    "type": "contact_only",
    "fastener": null,
@@ -36429,14 +36443,14 @@
   {
    "a": "int1 gear",
    "b": "int2 pinion",
-   "gap": 0.0169,
+   "gap": 0.1482,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 178.7500044003173,
-    "spread": 8.536680151795906
+    "ang": 178.75000013431136,
+    "spread": 8.53668084265965
    },
    "type": "contact_only",
    "fastener": null,
@@ -36462,7 +36476,7 @@
    "a": "int2 shaft",
    "b": "bevel gear 24",
    "gap": 0.0,
-   "overlap": 73.475,
+   "overlap": 97.967,
    "allow": true,
    "doc": "",
    "note": "",
@@ -36471,7 +36485,7 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "int2 shaft в отверстии с натягом (пересечение 73.475 мм³)"
+   "basis": "int2 shaft в отверстии с натягом (пересечение 97.967 мм³)"
   },
   {
    "a": "int2 shaft",
@@ -36504,13 +36518,29 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "axial": "free: int2 shaft"
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "bevel gear 24",
+   "b": "bevel pinion 12",
+   "gap": 0.0,
+   "overlap": 0.014,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 179.99999914622634
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
   },
   {
    "a": "bevel pinion 12",
    "b": "lay shaft",
    "gap": 0.0,
-   "overlap": 73.475,
+   "overlap": 97.967,
    "allow": true,
    "doc": "",
    "note": "",
@@ -36519,7 +36549,7 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "lay shaft в отверстии с натягом (пересечение 73.475 мм³)"
+   "basis": "lay shaft в отверстии с натягом (пересечение 97.967 мм³)"
   },
   {
    "a": "lay shaft",
@@ -36567,13 +36597,29 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "axial": "free: lay shaft"
+   "axial": "retained (геометрия: упоры у торцов)"
+  },
+  {
+   "a": "bevel lay 1:1",
+   "b": "bevel cycle 1:1",
+   "gap": 0.0,
+   "overlap": 0.001,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 179.99999879258172
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
   },
   {
    "a": "bevel cycle 1:1",
    "b": "cycle shaft",
    "gap": 0.0,
-   "overlap": 298.16,
+   "overlap": 299.584,
    "allow": true,
    "doc": "",
    "note": "",
@@ -36582,19 +36628,19 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "cycle shaft в отверстии с натягом (пересечение 298.16 мм³)"
+   "basis": "cycle shaft в отверстии с натягом (пересечение 299.584 мм³)"
   },
   {
    "a": "governor gear",
    "b": "governor pinion",
-   "gap": 0.0,
-   "overlap": 0.006,
+   "gap": 0.1505,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
     "ang": 180.0,
-    "spread": 139.94110007480785
+    "spread": 139.94114450688681
    },
    "type": "contact_only",
    "fastener": null,
@@ -63677,8 +63723,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 166.35307673310058,
-    "spread": 61473.58762647819
+    "ang": 166.3530768034021,
+    "spread": 60562.24908118831
    },
    "type": "cam",
    "fastener": null,

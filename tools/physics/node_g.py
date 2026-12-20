@@ -5,6 +5,9 @@ Usage: python3 -I tools/physics/node_g.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / G")
 import units as U
 import params as P
 
@@ -21,6 +24,7 @@ def t_return(h, mu=0.25, tilt=0.0, slope=1.0):
 
 
 def main():
+    progress.note("Возврат под действием веса · расчёт на горизонтали и с наклоном")
     rows = []
     seen = set()
     for g in S1['gravity_work']:

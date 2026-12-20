@@ -7,6 +7,9 @@ Usage: python3 -I tools/physics/node_e.py"""
 import sys, os, json, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
+from tpm_progress import Console
+
+progress = Console("физика / E")
 import units as U
 import numpy as np
 import params as P
@@ -24,6 +27,7 @@ def I_axis(n, axis_pt, d):
 
 
 def main():
+    progress.note("Двигатель и регулятор · инерция вала, скорости, удар в конце цикла")
     res = {}
     import parts as PT
     cyc_axis = np.array([0.0, PT.CYC[0], PT.CYC[1]]) * U.MM

@@ -21,10 +21,15 @@ there come first, the flexible ones and the fasteners last."""
 import sys, os, json, re, math, hashlib, time
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tpm_progress import Console
+
+progress = Console("сборка / план")
 import meshes, geom  # noqa: E402
 
 web, facts_path, out = sys.argv[1:4]
+progress.note(f'Чтение геометрии, путей и опор · {facts_path}')
 F = json.load(open(facts_path, encoding='utf-8'))
 meta, PM = meshes.load(web)
 parts = meta['parts']
@@ -476,6 +481,11 @@ for i in range(N):
 BENCH_OF = {j: g for g in BENCH for j in g}
 
 
+def record(log, message):
+    log.append(message)
+    progress.note(message)
+
+
 def phase1(S, depth, log):
     """take S apart greedily (any part that can leave; else a turn; else the smallest set along one axis; else captive);
     returns ops in the order of taking apart"""
@@ -483,6 +493,8 @@ def phase1(S, depth, log):
     base = BASE if BASE in pres else None          # the base plate stays to the end: the machine is built on it
     benches = [g for g in BENCH if g <= pres and g != pres] if depth == 0 else []
     while pres:
+        if depth == 0:
+            progress.count("Разборка", len(S) - len(pres), len(S), f"осталось {len(pres)}")
         done_b = False
         for g in benches:                          # a bench unit leaves whole, along one axis
             if not g <= pres:
@@ -536,11 +548,11 @@ def phase1(S, depth, log):
         if turned:
             j, t = turned
             ops.append(('part', j, ('turn', t))); pres.discard(j)
-            log.append(f"{'  ' * depth}поворот: {names[j]} на {t['deg']}°")
+            record(log, f"{'  ' * depth}поворот: {names[j]} на {t['deg']}°")
             continue
         if sizes:
             nc, n_, i, k, C = sizes[0]
-            log.append(f"{'  ' * depth}подузел ({len(C)}): " + ', '.join(sorted(names[j] for j in C)))
+            record(log, f"{'  ' * depth}подузел ({len(C)}): " + ', '.join(sorted(names[j] for j in C)))
             ops.append(('sub', sorted(C), k, phase1(C, depth + 1, log))); pres -= C
             continue
         # captive: no part and no smaller set leaves
@@ -553,7 +565,7 @@ def phase1(S, depth, log):
             key = (len(stop), penalty(d))
             if best is None or key < best[0]:
                 best = (key, k, stop)
-        log.append(f"{'  ' * depth}НЕ СОБИРАЕТСЯ: {names[i]} — мешают {', '.join(names[j] for j in best[2])}")
+        record(log, f"{'  ' * depth}НЕ СОБИРАЕТСЯ: {names[i]} — мешают {', '.join(names[j] for j in best[2])}")
         ops.append(('part', i, ('captive', best[1], best[2]))); pres.discard(i)
     return ops
 
@@ -684,8 +696,8 @@ def phase2(units, log):
             for u in left[:6]:
                 U = units[u]
                 fl = [names[j] for j in U.touch if j in present and j in flex] if not U.flex and U.sub is None else []
-                log.append(f"  {names[U.m[0]]}: flex {fl}; " + ' | '.join(str(sorted(names[j] for j in (bl & present))[:4]) for p_, bl, st in U.ways))
-            log.append('не разбирается: ' + '; '.join(', '.join(names[j] for j in units[u].m) for u in left[:20]))
+                record(log, f"  {names[U.m[0]]}: flex {fl}; " + ' | '.join(str(sorted(names[j] for j in (bl & present))[:4]) for p_, bl, st in U.ways))
+            record(log, 'не разбирается: ' + '; '.join(', '.join(names[j] for j in units[u].m) for u in left[:20]))
         return order if not left else None
 
     placed_units, placed = set(), set()
@@ -693,6 +705,7 @@ def phase2(units, log):
     assert cert is not None, 'the machine cannot be taken apart: ' + '\n'.join(log[-7:])
     seq, cur = [], None
     while len(placed_units) < len(units):
+        progress.count("Построение порядка", len(placed_units), len(units), f"поставлено деталей {len(placed)}")
         cands = []
         for u, U in enumerate(units):
             if u in placed_units or (not placed_units and BASE not in U.m):
@@ -963,6 +976,8 @@ def settle(steps, log):
     for it in range(8000):
         when = grounding(steps)
         now = score(when)
+        progress.count("Поиск опор · итерация (из допустимых)", it + 1, 8000,
+                       f"шагов с временным удержанием {now[0]}")
         done = False
         for k in range(len(steps) - 1, -1, -1):
             g = when[k]
@@ -1030,9 +1045,9 @@ def settle(steps, log):
                 wn = grounding(new)
                 if score(wn) < now:
                     if how == 'group':
-                        log.append(f"на верстаке: {len(H)} шагов — на {names[members(gs)[0]]}")
+                        record(log, f"на верстаке: {len(H)} шагов — на {names[members(gs)[0]]}")
                     if how == 'bench':
-                        log.append(f"на верстаке: {', '.join(names[j] for j in sorted(M))} — на {names[members(gs)[0]]}")
+                        record(log, f"на верстаке: {', '.join(names[j] for j in sorted(M))} — на {names[members(gs)[0]]}")
                     steps = new
                     done = True
                     break
@@ -1095,35 +1110,41 @@ def main():
     t0 = time.time()
     S = [i for i in range(N) if i not in skip and i not in ribbon]
     log = []
+    progress.note(f"Поиск порядка разборки · деталей {len(S)}")
     ops = phase1(S, 0, log)
     units = make_units(list(reversed(ops)))
     print(f'plan: phase 1 {time.time() - t0:.0f} s, {len(units)} units')
     print(f'plan: held by nothing but touch ({len(UNHELD)}):', ', '.join(names[i] for i in UNHELD))
     cache = os.environ.get('PLAN_CACHE')                  # the order before settling, kept for trying settle alone
     if cache and os.path.exists(cache):
+        progress.note(f'Чтение порядка из кэша {cache}')
         steps, log = json.load(open(cache, encoding='utf-8'))
     else:
+        progress.note(f"Построение порядка сборки · единиц {len(units)}")
         steps = phase2(units, log)
         if cache:
             json.dump([steps, log], open(cache, 'w', encoding='utf-8'))
     n0 = sum(1 for st in steps if st.get('loose'))
     sc = (cache + '.settled') if cache else None
     if sc and os.path.exists(sc):
+        progress.note(f'Чтение порядка с опорами из кэша {sc}')
         steps, log = json.load(open(sc, encoding='utf-8'))
     else:
+        progress.note(f"Поиск опор · шагов с временным удержанием {n0}")
         steps = settle(steps, log)
         if sc:
             json.dump([steps, log], open(sc, 'w', encoding='utf-8'))
     print(f"plan: held in the air {n0} -> {sum(1 for st in steps if st.get('loose'))}")
+    progress.note("Уточнение порядка установки крепежа")
     steps = fast_order(steps)
+    progress.note("Перепроверка и поправка шагов внутри подузлов")
     steps = sub_repair(steps)
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
     json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),
               ensure_ascii=False, indent=0)
     print(f'plan: {len(steps)} steps, {time.time() - t0:.0f} s')
-    for l in log:
-        print(' ', l)
+    progress.note(f'Готово · {out}')
 
 
 main()
