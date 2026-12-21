@@ -209,10 +209,10 @@ def _build():
     from parts import Part
     out = []
 
-    def add(name, mesh, bom, color=BODY, kind='print', note='', printable=None):
+    def add(name, mesh, bom, color=BODY, kind='print', note='', printable=None, mat=None):
         if mesh is None or mesh.is_empty():
             return
-        mat = 'PETG серебристый' if color == SILVER else ('PETG' if kind == 'print' else '')
+        mat = mat or ('PETG серебристый' if color == SILVER else ('PETG' if kind == 'print' else ''))
         out.append(Part(name, 'case', kind, mesh, color, bom, mat, note, printable=printable))
 
     # ---------------------------------------------------------------- walls: panels with niches, plinth, cornice
@@ -335,9 +335,51 @@ def _build():
     for i, (a, b) in enumerate(((-XI - 1, 0.0), (0.0, XI + 1))):          # rev. 0.16b: two pieces of 261 x 32 mm (were three)
         cell = sbox(a, -1000, b, YT)
         _deck_piece(add, f'case keyboard strip {i + 1}', kd.intersection(cell), orn.intersection(cell), top, 'case_kbd_strip')
+    # ---------------------------------------------------------------- fascia with the inscription
+    ins, J = inscription_geom(1.55)
+    b = ins.bounds
+    vz = (ZK + ZT - TD) / 2 - (b[1] + b[3]) / 2
+    ins = affinity.translate(ins, 0.0, vz)
+    fface = plane((0, YFA, 0), (1, 0, 0), (0, 0, 1))
+    pan = sbox(-XT, ZK, XT, ZT - TD)
+    bi = ins.bounds
+    forn = unary_union([ins, sbox(-XT, bi[3] + 5.0, XT, bi[3] + 6.2), sbox(-XT, bi[1] - 6.2, XT, bi[1] - 5.0),
+                       star(bi[0] - 11.0, (bi[1] + bi[3]) / 2, 6.5, 2.0, 8), star(bi[2] + 11.0, (bi[1] + bi[3]) / 2, 6.5, 2.0, 8)])
+    cut = _gap_cut(ins, 0.0)
+    FAS = []
+    for i, (a, b_) in enumerate(((-XT - 1, cut), (cut, XT + 1))):
+        cell = sbox(a, -10, b_, 1000)
+        FAS.append((on_plane(pan.intersection(cell), fface, -T, 0.0), on_plane(forn.intersection(cell), fface, 0.0, H_IN)))
+    _CACHE['inscription'] = dict(text=J['text'], translation=J['translation'], width=round(bi[2] - bi[0], 1),
+                                 height=round(bi[3] - bi[1], 1), scale=1.55)
+
+    # rev. 0.17: the deck and the fascia above its back edge are one print (an L of 139 x 133 x 62 mm, printed deck up,
+    # the fascia standing): the fascia is held on the top band by its angles, and the deck hangs on it -- before, the
+    # deck lay loose between the strip, the fascia and the towers, and no screw found room under its 3 mm (the deck is
+    # in sight from above, and under it the caps go down through their holes). In front the deck lies on four rests on
+    # the comb bridge (case_deck_rest below).
+    assert abs(xs - cut) < 1e-6, (xs, cut)
     for i, (a, b) in enumerate(((-XT - 1, xs), (xs, XT + 1))):
         cell = sbox(a, YT, b, 1000)
-        _deck_piece(add, f'case keyboard deck {i + 1}', kd.intersection(cell), orn.intersection(cell), top, 'case_kbd_deck')
+        nm = f'case keyboard deck {i + 1}'
+        g = polys_only(kd.intersection(cell))
+        body = on_plane(g, top, -TD, 0.0) + FAS[i][0]
+        inl = on_plane(orn.intersection(cell).intersection(g), top, 0.0, H_IN)
+        both_inl = FAS[i][1] if inl is None else inl + FAS[i][1]
+        add(nm, body, 'case_kbd_deck', printable=_face_up(top, body, both_inl, ([nm + ' inlay'] if inl is not None else []) + [nm + ' fascia inlay']),
+            note='дека клавиатуры и лицо за клавишами одной деталью (ред. 0.17); на лице надпись «' + J['text'] + '»')
+        if inl is not None:
+            add(nm + ' inlay', inl, None, SILVER, 'inlay')
+        add(nm + ' fascia inlay', FAS[i][1], None, SILVER, 'inlay')
+    # rev. 0.17: rests under the deck's front band, on the comb bridge (steel bar 6 x 6 at y -373..-367, z 56..62):
+    # each a block with jaws on both faces of the bar and a steel pin 3 x 8 pressed into it and into a hole drilled in
+    # the bar's top; the block's top carries the deck's front band and the strip's back edge
+    for x in (-120.0, -55.0, 55.0, 120.0):
+        blk = geo.box(x - 5, x + 5, -375.0, -362.0, 54.0, 75.0) - geo.box(x - 6, x + 6, -373.0, -367.0, 53.0, 62.0)
+        add(f'case deck rest {x:+.0f}', blk, 'case_deck_rest', printable=_lay(blk, 'z'),
+            note='опора передней кромки деки на брусе гребёнки: щёки с обеих сторон бруса, штифт 3×8 в его верх (ред. 0.17)')
+        add(f'case deck rest {x:+.0f} pin', geo.cyl((x, -370.0, 58.0), (x, -370.0, 66.0), 1.5, 16), 'pin3x8', (170, 170, 175), kind='buy', mat='сталь',
+            note='штифт 3×8 ГОСТ 3128: в натяг в опору и в отверстие Ø3 в бруске гребёнки (ред. 0.17)')
 
     # ---------------------------------------------------------------- towers: fronts with great stars, inner walls
     for sx in (-1, 1):
@@ -352,27 +394,6 @@ def _build():
         add(f'case tower front {sx:+d} inlay', inl, None, SILVER, 'inlay')
         wi = geo.box(min(sx * XT, sx * (XT + 3.0)), max(sx * XT, sx * (XT + 3.0)), YT + T, YFA + T, ZK, ZT - TD)
         add(f'case tower wall {sx:+d}', wi, 'case_tower_wall', printable=_lay(wi, 'x'))
-
-    # ---------------------------------------------------------------- fascia with the inscription
-    ins, J = inscription_geom(1.55)
-    b = ins.bounds
-    vz = (ZK + ZT - TD) / 2 - (b[1] + b[3]) / 2
-    ins = affinity.translate(ins, 0.0, vz)
-    fface = plane((0, YFA, 0), (1, 0, 0), (0, 0, 1))
-    pan = sbox(-XT, ZK, XT, ZT - TD)
-    bi = ins.bounds
-    orn = unary_union([ins, sbox(-XT, bi[3] + 5.0, XT, bi[3] + 6.2), sbox(-XT, bi[1] - 6.2, XT, bi[1] - 5.0),
-                       star(bi[0] - 11.0, (bi[1] + bi[3]) / 2, 6.5, 2.0, 8), star(bi[2] + 11.0, (bi[1] + bi[3]) / 2, 6.5, 2.0, 8)])
-    cut = _gap_cut(ins, 0.0)
-    for i, (a, b_) in enumerate(((-XT - 1, cut), (cut, XT + 1))):
-        cell = sbox(a, -10, b_, 1000)
-        body = on_plane(pan.intersection(cell), fface, -T, 0.0)
-        inl = on_plane(orn.intersection(cell), fface, 0.0, H_IN)
-        add(f'case fascia {i + 1}', body, 'case_fascia', printable=_face_up(fface, body, inl, [f'case fascia {i + 1} inlay']),
-            note='лицо за клавишами: надпись «' + J['text'] + '»')
-        add(f'case fascia {i + 1} inlay', inl, None, SILVER, 'inlay')
-    _CACHE['inscription'] = dict(text=J['text'], translation=J['translation'], width=round(bi[2] - bi[0], 1),
-                                 height=round(bi[3] - bi[1], 1), scale=1.55)
 
     # ---------------------------------------------------------------- top deck
     tdeck = sbox(-XI, YT, XI, YB0)

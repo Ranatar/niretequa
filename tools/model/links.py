@@ -370,6 +370,9 @@ def back():
         need_deg = E.BKSP_DEG if key == 'bksp' else E.B_CATCH + 16 * E.PITCH + E.M_PLAY
         avail = float(np.linalg.norm(S0 - A1) - np.linalg.norm(S0 - A0))
         need = float(np.linalg.norm(S0 - A0) - np.linalg.norm(E.stud_world(key, need_deg) - A0))
+        if key == 'back':                  # rev. 0.17: the link's lost motion (the switches are done meanwhile)
+            import escsw as SW
+            need += SW.LOST
         out[key] = dict(avail=avail, need=need, deg=need_deg, crank=E.STUD[key][0], rock_in=abs(E.ROCK['xpin'][key] - E.ROCK['xa'][key]),
                         rock_out=E.ROCK['r_out'][key], rock_deg=math.degrees(E.rocker_phi(key, 1.0)))
     return dict(deg_per_u=360 / ESC_TEETH, max_deg=16 * 360 / ESC_TEETH, crank=out['back']['crank'], crank0=E.STUD['back'][1],
@@ -377,9 +380,9 @@ def back():
                 pull_bksp_need=out['bksp']['need'], rock=dict(input=out['back']['rock_in'], bksp=out['bksp']['rock_out'],
                 back=out['back']['rock_out']), detail=out, b_catch=E.B_CATCH, b_drop=E.B_DROP, m_play=E.M_PLAY,
                 bksp_deg=E.BKSP_DEG, m_ratchet_teeth=18,
-                note='M едет с колесом на клине сцепления при спуске; держится храповой собачкой в неподвижном секторе; '
-                     'для «назад на литеру» клин снова сцепляет M с колесом, собачка отпущена, и колесо уходит назад, '
-                     'пока M не упрётся в свой ноль')
+                note='M едет с колесом на клине сцепления при спуске; держится храповой собачкой в секторе; '
+                     'для «назад на литеру» клин снова сцепляет M с колесом, сектор поднят с собачки, и колесо уходит назад, '
+                     'пока M не упрётся в свой ноль (ред. 0.17: клин и сектор включают тросы; тяга B выбирает 4 мм холостого хода)')
 
 
 def all_links():

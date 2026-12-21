@@ -94,7 +94,7 @@ TAPE_PER_POS = PULLEY_R * STEP   # tape travel per shuttle position, mm
 # cycle and spring motor
 CYCLE_T = 0.40                   # s per character on average (2.5 characters per second)
 CYCLE = dict(out=(10, 120), detent=(120, 185), ribbon=(155, 175), strike=158, back=(200, 310), feed=(200, 340),
-             read=(140, 150), wlatch=345, dog=325, u_in=(190, 350))   # degrees of the cycle shaft
+             read=(140, 150), wlatch=345, dog=325, u_in=(190, 350), m_reset=(95, 150))   # degrees of the cycle shaft
 # rev. 0.10: 'read' -- the feelers are out: the cam lets them go over 118..140 and takes them back over 150..197, before the
 # shuttle moves back at 200 (a long return keeps the cam's torque low);
 # 'wlatch' -- the latch that holds frame W from the reading to the feed lets it go
@@ -102,6 +102,8 @@ CYCLE = dict(out=(10, 120), detent=(120, 185), ribbon=(155, 175), strike=158, ba
 # then needs about 1 N instead of 27 and the carriage meets U's finger with 1/20 of the energy; the holding dog D stays
 # out until 'dog' (325 deg), when the carriage has settled on the finger (rebounds die out), and drops in before U
 # is drawn out at 350; 'u_in': U's finger is in the teeth from 190 deg (after the reading, before the feed)
+# rev. 0.17: 'm_reset': M's holding pawl is let go (95..150 deg; its cam rises from 60), M goes back on its zero stop;
+# its wedge then goes in with U's finger (cam rise 155..190), and the holding dog is drawn out 200..325 by its own cam
 
 # keyboard and levers
 KEY_ROW_Y = [-250.0 - 19 * r for r in range(4)]
@@ -148,7 +150,8 @@ PAPER_W = 216.0
 LINE_LEN = 170.0
 CAR_RAIL_LO = (58.0, 92.0)       # (y, z) of the lower rod
 CAR_RAIL_HI = (98.0, ZP + 28.0)
-TUBE = (38.0, ZP - 52.0, 15.0)   # (y, z, r)
+TUBE = (37.0, ZP - 84.5, 15.0)   # (y, z, r); rev. 0.17: under the guide's lower end (was at ZP - 52, 30 mm over it, its slot facing nothing)
+TUBE_SLOT = 214.0                # rev. 0.17: the slot's direction (deg from +Y toward +Z about the tube's axis): the guide's lower end
 CAR_X_START, CAR_X_END = 88.0, -82.0
 CAR_HALF = 118.0
 ROLLER = (7.0, ZP + 95.0, 7.0)   # rear feed roller (y, z, r); pinch rollers in front

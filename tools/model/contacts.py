@@ -134,10 +134,14 @@ def groups():
                  ('bksp rocker', 'bksp link', 'шаровой шарнир'), ('back rocker', 'back link', '—'),
                  ('backspace arm K', 'bksp link', '—'), ('back lever B', 'back link', '—'), ('backspace arm K', 'back lever B', 'K → палец B'),
                  ('memory holding pawl', 'memory ratchet sector', 'собачка M в секторе')]))
-    out.append(('escape', 'палец U введён', es[1:], [('escapement stop finger', 'escapement wheel and pinion', 'палец U у зуба')]))
-    out.append(('escape', 'M в нуле', es[:1], [('memory lever M', 'memory zero stop', 'M на упоре нуля'), ('back pawl', 'back pawl guard', 'собачка B на щитке')]))
+    out.append(('escape', 'палец U введён', es[1:], [('escapement stop finger', 'escapement wheel and pinion', 'палец U у зуба'),
+                ('M coupling fork', 'M coupling sleeve', 'вилка подняла втулку (ред. 0.17)'), ('M coupling lever', 'M coupling sleeve', 'рычажок на буртике втулки'),
+                ('memory coupling wedge', 'M coupling lever', 'конец рычажка в гнезде клина'), ('memory coupling wedge', 'escapement wheel and pinion', 'клин M в зубьях')]))
+    out.append(('escape', 'M в нуле', es[:1], [('memory lever M', 'memory zero stop', 'M на упоре нуля'), ('back pawl', 'back pawl guard', 'собачка B на щитке'),
+                ('M coupling lever', 'M coupling sleeve', 'рычажок клина на буртике втулки (ред. 0.17)'), ('M coupling sleeve', 'memory lever M', 'втулка на ступице M'),
+                ('M sector stem', 'escapement bracket', 'головка стержня сектора на верхней плите')]))
     bk = PT.State(car=back(E.BKSP_DEG - E.B_CATCH), pressed={46: 1.0})
-    bl = PT.State(car=back(6 * 8 + E.M_PLAY), pressed={47: 1.0}, esc_mem=8)
+    bl = PT.State(car=back(E.b_angle(PT.State(pressed={47: 1.0}, esc_mem=8)) - E.B_CATCH), pressed={47: 1.0}, esc_mem=8)
     out.append(('escape', 'забой и «назад на литеру»', [('забой', bk), ('назад, w = 8', bl)],
                 [('back pawl', 'escapement wheel and pinion', 'собачка B ведёт колесо'), ('bksp tail pin', 'bksp rocker', '—'),
                  ('back tail pin', 'back rocker', '—')]))

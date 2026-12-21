@@ -10,6 +10,8 @@ kind,a,b,status,what,doc,note
 крепёж стыка,cap back,stem back,described,press,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)","колпачок на штоке: шток входит в гнездо колпачка на 4 мм (у колпачков на перемычке — на 3 мм), посадка с натягом, без клея (ред. 0.16b)"
 крепёж стыка,lever pivot rod,lever pivot clip -1,described,E-clip,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",стопорное кольцо DIN 6799 в канавке
 крепёж стыка,lever pivot rod,lever pivot clip +1,described,E-clip,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",стопорное кольцо DIN 6799 в канавке
+крепёж стыка,W latch wire post,base plate,missing,screw M3 + insert,tools/model/feet.py (ред. 0.16b),деталь на основании без своего винта: места под вставку и лапку нет (feet.py)
+крепёж стыка,margin lock wire post,base plate,missing,screw M3 + insert,tools/model/feet.py (ред. 0.16b),деталь на основании без своего винта: места под вставку и лапку нет (feet.py)
 крепёж стыка,cycle trip lever,cycle trip link,described,hook,main.tex §«Крепёж» (ред. 0.16d),"конец тяги спуска загнут вниз в гнездо блока рычага, рычаг шире (ред. 0.16d; был винт М2 без места)"
 крепёж стыка,cycle trip lever,cycle trip post,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
 крепёж стыка,pivot bracket -148,lever pivot clip -1,described,E-clip,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",стопорное кольцо DIN 6799 в канавке
@@ -27,6 +29,7 @@ kind,a,b,status,what,doc,note
 крепёж стыка,memory pawl shaft,memory pawl lifter,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
 крепёж стыка,memory pawl shaft,reset wire clip,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
 крепёж стыка,W follower axis,O wire clip,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,W wire bracket,W latch axle,described,press,"main.tex §«Спуск», «Включатели спуска» (ред. 0.17)",ось / стержень запрессован в отверстие (ред. 0.17)
 крепёж стыка,stop carrier rod bracket,stop carrier rod clip 0,described,E-clip,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",стопорное кольцо DIN 6799 в канавке
 крепёж стыка,O rod A rear,O rod A pin,described,press,main.tex §«Что нового в редакции 0.16i»,штифт запрессован в заднюю половину тяги A сквозь паз швеллера (ред. 0.16i)
 крепёж стыка,selector bar l1,selector rod l1,described,press,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",гнутый стержень выбора запрессован в отверстие планки (ред. 0.14)
@@ -92,17 +95,32 @@ kind,a,b,status,what,doc,note
 крепёж стыка,carriage rack,margin stop R,described,snap,"main.tex §«Рычаг возврата», упоры полей","упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)"
 крепёж стыка,margin strip,margin stop L,described,snap,"main.tex §«Рычаг возврата», упоры полей","упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)"
 крепёж стыка,margin strip,margin stop R,described,snap,"main.tex §«Рычаг возврата», упоры полей","упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)"
+крепёж стыка,margin lock bellcrank,margin lock wire end,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
+крепёж стыка,margin lock wire end,escapement bracket,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
+крепёж стыка,bell lever,bell finger,missing,?,—,детали одного движения (bell) касаются; чем скреплены — нет
+крепёж стыка,bell lever,bell finger pin,missing,?,—,детали одного движения (bell) касаются; чем скреплены — нет
+крепёж стыка,bell bracket,bell axle,described,press,"main.tex §«Спуск», «Включатели спуска» (ред. 0.17)",ось / стержень запрессован в отверстие (ред. 0.17)
 крепёж стыка,line space ratchet,feed roller shaft end,described,screw M3,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)","сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)"
 крепёж стыка,line space rack,line space rack pin,described,press,"main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)","штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)"
 крепёж стыка,line space guide,return lever pivot,described,screw M3,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)","сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)"
-крепёж стыка,escapement dog,dog release wire end,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
 крепёж стыка,escapement stop finger,escapement stop finger cap,described,pin,main.tex §«Что нового в редакции 0.16i»,стальная накладка на ползуне пальца U на штифте (ред. 0.16i)
 крепёж стыка,escapement stop finger,escapement stop finger cap pin,described,press,main.tex §«Что нового в редакции 0.16i»,штифт запрессован сквозь накладку в ползун (ред. 0.16i)
 крепёж стыка,escapement stop finger cap,escapement stop finger cap pin,described,press,main.tex §«Что нового в редакции 0.16i»,штифт запрессован сквозь накладку в ползун (ред. 0.16i)
+крепёж стыка,finger guard rod 1,G sheath stop,described,press,"main.tex §«Спуск», «Включатели спуска» (ред. 0.17)",втулка-упор оболочки запрессована в плиту или колодку (ред. 0.17)
+крепёж стыка,memory lever M,memory holding pawl,missing,?,—,детали одного движения (escM) касаются; чем скреплены — нет
+крепёж стыка,cam escR,cycle shaft,described,setscrew M3,main.tex §«Цикловой вал» (ред. 0.14),
+крепёж стыка,esc follower bracket,esc follower axle,described,press,"main.tex §«Спуск», «Включатели спуска» (ред. 0.17)",ось / стержень запрессован в отверстие (ред. 0.17)
+крепёж стыка,esc follower bracket,base plate,missing,screw M3 + insert,tools/model/feet.py (ред. 0.16b),деталь на основании без своего винта: места под вставку и лапку нет (feet.py)
 крепёж стыка,carriage release bracket,carriage release axle,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
 крепёж стыка,ribbon link,ribbon link rivet,described,rivet,main.tex §«Что нового в редакции 0.16i»,"заклёпка Ø1,2: тяга к перекладине вибратора (ред. 0.16i)"
 крепёж стыка,ribbon link,ribbon vibrator,described,rivet,main.tex §«Что нового в редакции 0.16i»,тяга приклёпана к перекладине вибратора (ред. 0.16i)
 крепёж стыка,ribbon link rivet,ribbon vibrator,described,rivet,main.tex §«Что нового в редакции 0.16i»,"заклёпка Ø1,2: тяга к перекладине вибратора (ред. 0.16i)"
+крепёж стыка,barrel arbor,winding ratchet,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,winding gear,winding ratchet,described,pin,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)",храповик завода на двух штифтах в колесе завода (ред. 0.17)
+крепёж стыка,winding gear,winding click,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,winding ratchet,winding click,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,winding ratchet,winding ratchet pin -1,described,press,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)",штифт 2×6 в натяг: в храповик завода и в колесо завода (ред. 0.17)
+крепёж стыка,winding ratchet,winding ratchet pin +1,described,press,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)",штифт 2×6 в натяг: в храповик завода и в колесо завода (ред. 0.17)
 крепёж стыка,governor arbor,governor fixed collar,described,solder,main.tex §«Крепёж» (ред. 0.16b),неподвижная муфта напаяна на ось (ред. 0.16b)
 крепёж стыка,governor arbor,governor flywheel,described,press,main.tex §«Крепёж» (ред. 0.16b),маховик напрессован на ось (ред. 0.16b)
 крепёж стыка,governor brake plate,governor brake pad,described,glue,main.tex §«Без клея»,войлочное кольцо наклеено на тормозную шайбу — единственный клей в машинке (ред. 0.16b)
@@ -116,6 +134,10 @@ kind,a,b,status,what,doc,note
 крепёж стыка,shift cable bracket,shift cable end,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
 крепёж стыка,carriage motor arbor,carriage motor ratchet,described,spline,"main.tex §«Что нового в редакции 0.16f», двигатель каретки",храповик на шлице оси (ред. 0.16f)
 крепёж стыка,carriage motor barrel,carriage motor snail,described,snap,"main.tex §«Что нового в редакции 0.16f», двигатель каретки",улитка защёлкнута на барабан как крышка (ред. 0.16f)
+крепёж стыка,comb bridge,case deck rest -120,described,pin,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)","опора деки охватывает брус щёками спереди и сзади, вдоль бруса её держит штифт (ред. 0.17)"
+крепёж стыка,comb bridge,case deck rest -55,described,pin,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)","опора деки охватывает брус щёками спереди и сзади, вдоль бруса её держит штифт (ред. 0.17)"
+крепёж стыка,comb bridge,case deck rest +55,described,pin,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)","опора деки охватывает брус щёками спереди и сзади, вдоль бруса её держит штифт (ред. 0.17)"
+крепёж стыка,comb bridge,case deck rest +120,described,pin,"main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)","опора деки охватывает брус щёками спереди и сзади, вдоль бруса её держит штифт (ред. 0.17)"
 крепёж стыка,case front wall 1,case front wall 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case front wall 1,case front wall 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case front wall 1,case left wall 3,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
@@ -194,51 +216,32 @@ kind,a,b,status,what,doc,note
 крепёж стыка,case bay hood,case top back +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard strip 1,case keyboard strip 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard strip 1,case keyboard strip 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard strip 1,case keyboard deck 1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard strip 1,case keyboard deck 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard strip 1,case tower front -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard strip 1 inlay,case keyboard strip 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard strip 1 inlay,case keyboard strip 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard strip 2,case keyboard deck 1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard strip 2,case keyboard deck 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard strip 2,case tower front +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard deck 1,case keyboard deck 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard deck 1,case keyboard deck 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 1,case tower front -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 1,case tower wall -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 1,case fascia 1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 1,case fascia 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 1,case keyboard deck 2 fascia inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 1,case top band -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard deck 1 inlay,case keyboard deck 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case keyboard deck 1 inlay,case keyboard deck 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 1 inlay,case fascia 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 2,case tower front +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 2,case tower wall +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 2,case fascia 1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 2,case fascia 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case keyboard deck 2 inlay,case fascia 1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 1 fascia inlay,case keyboard deck 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 1 fascia inlay,case keyboard deck 2 fascia inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 1 fascia inlay,case tower wall -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 2,case top band +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case keyboard deck 2 fascia inlay,case tower wall +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower front -1,case tower wall -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower front -1,case top tower -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower front -1 inlay,case top tower -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case tower wall -1,case fascia 1 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower wall -1,case top tower -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower wall -1,case top tower -1 ledge,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower wall -1,case top band -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower front +1,case tower wall +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower front +1,case top tower +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower front +1 inlay,case top tower +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case tower wall +1,case fascia 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower wall +1,case top tower +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case tower wall +1,case top band +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1,case fascia 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1,case fascia 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1,case top tower -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1,case top band -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1,case top band +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1 inlay,case fascia 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 1 inlay,case fascia 2 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 2,case top tower +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 2,case top band -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
-крепёж стыка,case fascia 2,case top band +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top tower -1,case top band -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top tower -1,case top side -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top tower -1,case device relief,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена

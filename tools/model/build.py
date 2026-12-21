@@ -465,9 +465,9 @@ for name, st in (('view_before', PT.State(row=P.HOME_ROW, ribbon=1.0, car=P.CAR_
 img, _ = render.render(objs(parts, case=True), ((-560, -760, 640), (0, -140, 120)), W=2000, H=1500); save(img, 'case_iso_front')
 img, _ = render.render(objs(parts, case=True), ((640, 680, 600), (0, -80, 130)), W=2000, H=1500); save(img, 'case_iso_back')
 img, _ = render.render(objs(parts, case=True), ((0.0, -720.0, 460.0), (0, -150, 140)), W=2000, H=1400, persp=30); save(img, 'case_typist')
-_cp = [p for p in parts if p.group == 'case' and (p.name.startswith(('case fascia', 'case keyboard deck', 'case tower', 'case top tower', 'case device', 'case star grille'))
+_cp = [p for p in parts if p.group == 'case' and (p.name.startswith(('case keyboard deck', 'case tower', 'case top tower', 'case device', 'case star grille'))
                                                     or p.name.startswith('cap ') or p.name.startswith('stem '))]
-img, _ = render.render(objs([p for p in parts if p.group == 'case' and p.name.startswith('case fascia')], case=True),
+img, _ = render.render(objs([p for p in parts if p.group == 'case' and p.name.startswith('case keyboard deck')], case=True),   # rev. 0.17: the fascia is the deck's
                        ((0, -420, 160), (0, -236, 107)), W=2400, H=700, light=(-0.2, -0.8, 0.5)); save(img, 'case_fascia', crop=True)
 img, _ = render.render(objs([p for p in parts if p.name == 'case device relief'], case=True), ((-201, -300.5, 600), (-201, -300.5, 140), (0, 1, 0)),
                        W=1400, H=1400, light=(-0.3, 0.3, 0.9)); save(img, 'case_device', crop=True)

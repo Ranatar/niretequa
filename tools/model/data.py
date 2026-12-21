@@ -27,7 +27,13 @@ if FONT_ID == 'alcarin':
     CACHE = os.path.join(ROOT, 'gen', 'model_cache')
 else:
     import fontprof
-    _R, CODES = fontprof.fit(FONT)
+    if FONTSET.get('legacy'):       # rev. 0.17: a font in a layout of its own, read by the workshop's reviewed map
+        import legacy_map
+        _MAP = next(x for x in json.load(open(os.path.join(ROOT, 'data', 'legacy-glyph-maps.json'), encoding='utf-8'))['sources']
+                    if x['id'] == FONT_ID)
+        _R, CODES = legacy_map.fit(FONT, _MAP)
+    else:
+        _R, CODES = fontprof.fit(FONT)
     if CODES is None:
         raise SystemExit(f'{FONT_ID}: {_R["why"]}')
     _F = None
@@ -45,6 +51,8 @@ def glyph_fp(*more):
     t = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
     files = [os.path.join(t, 'font', f) for f in ('thicken.py', 'glyphgeom.py', 'glyphvar.py', 'fontprof.py')] + \
         [os.path.abspath(__file__), FONT, os.path.join(ROOT, 'data', 'codes.json')] + list(more)
+    if FONTSET.get('legacy'):       # rev. 0.17
+        files += [os.path.join(t, 'font', 'legacy_map.py'), os.path.join(ROOT, 'data', 'legacy-glyph-maps.json')]
     return fcache.fingerprint(files, extra=FONT_ID)
 
 

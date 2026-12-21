@@ -54,6 +54,8 @@ class State:
     case: bool = True            # rev. 0.12: the Noldorin case (tools/model/case.py), fixed, built once
     ret_lever: float = 0.0       # rev. 0.16: return lever, 0..1 of its rack's stroke (then it pushes the carriage)
     head_swing: float = 0.0      # rev. 0.16: the reading head lifted and swung out (0..1) for a change of the font ring
+    dog_out: float = 0.0         # rev. 0.17: the cycle's cam draws the holding dog out (feed, 200..325 deg), 0..1
+    m_reset: float = 0.0         # rev. 0.17: the cycle's cam lets M's holding pawl go (M back to zero, 100..150 deg), 0..1
 
     def th(self):
         if self.theta is not None:
@@ -230,6 +232,7 @@ LOCK_Y = -200.0                     # rev. 0.8: lock comb under the levers
 LOCK_Z = (40.5, 42.5)               # comb plane: under the tabs of the levers at rest, over the tab of a pressed lever
 LOCK_TAB = (LOCK_Z[1] + 0.5, P.LEVER_Z0)      # tab under each lever (full width)
 LOCK_NECK = (P.LEVER_Z0, P.LEVER_Z0 + 6.5)    # neck above the tab: only the right 1 mm of the lever is left
+WL_WIRE = dict(x=150.0, z=26.5, stop=160.0)     # rev. 0.17: the W latch's wire on the lock link
 LOCK_SHIFT = 1.55                   # the comb shifts 1.55 mm along X while the cycle runs: teeth under the tabs, the neck in a slot
 RACE_Y, FIN_H = -180.0, 5.0         # ball race
 # selector bars along X above the lever tails: lift bits l1, l2 (rows), l4 (shift); rotate bits r1..r8 (column)
@@ -378,7 +381,7 @@ def levers(st):
     # rev. 0.8 interlocks: the lock bail slides 6 mm under the tabs while the cycle runs (the pressed lever cannot rise,
     # the others cannot go down); the ball race lets one fin in at a time; R or O at 15.5 mm trips the cycle.
     xl0, xl1 = lever_x(-1) - 3, lever_x(44) + 3
-    dl = LOCK_SHIFT * st.lock
+    dl = LOCK_SHIFT * lock_eff(st)               # rev. 0.17: the right margin locks the keys too
     lb = box(xl0 - 4, xl1 + 4, LOCK_Y - 3.0, LOCK_Y + 3.0, *LOCK_Z)
     # rev. 0.16h: the left end into its guide's slot (it stopped 1 mm short of both guides and lay on nothing: stage 1
     # found it held by friction alone); 7.4 mm in, 1.55 + 0.05 short of the guide's far side when the comb is shifted.
@@ -414,6 +417,23 @@ def levers(st):
         box(xr - 1.0, xr + 1.5, LOCK_Y - 2.5, LOCK_Y + 0.5, zl[0], LOCK_Z[1]) + \
         box(xr - 1.0, xr + 1.5, LOCK_Y - 2.5, CAM_Y - 35.0, *zl) + box(xr - 1.0, 175.0, CAM_Y - 38.0, CAM_Y - 35.0, *zl) + \
         box(172.0, 175.0, CAM_Y - 38.0, CAM_Y - 35.0, zl[0], 32.0) + box(172.0, 175.0, CAM_Y - 38.0, CAM_Y - 21.0, 29.5, 32.0)
+    # rev. 0.17: a tab bent up on the run along X holds the W latch's wire: its sheath stop is 10 mm to the right, so the
+    # wire is tight while the bail is back (at rest: the pawl held up) and slack while the cycle runs (the pawl drops in)
+    # rev. 0.17: the margin lock's wire pulls the link the same way from a second tab (MLOCK)
+    for wt, nm_, txt in ((WL_WIRE, 'W latch', 'собачки тяги Y'), (MLOCK['wire'], 'margin lock', 'запора на правом поле')):
+        wt = dict(wt, z=WL_WIRE['z'])
+        ll = ll + box(wt['x'], wt['x'] + 0.8, CAM_Y - 38.0, CAM_Y - 35.0, zl[1], wt['z'] + 1.5)
+        yw = CAM_Y - 36.5
+        parts.append(Part(f'{nm_} wire anchor', 'levers', 'buy', (cyl((wt['x'] - 2.0, yw, wt['z']), (wt['x'], yw, wt['z']), 1.0, 12) +
+                          cyl((wt['x'], yw, wt['z']), (wt['stop'] - 0.3 - LOCK_SHIFT, yw, wt['z']), 0.3, 8)).translate((dl, 0, 0)), COL['steel'],
+                          'cable_end', 'сталь', f'наконечник троса {txt} за отогнутым ушком запорной тяги (ред. 0.17)', mov='lock'))
+        pst = box(wt['stop'] + 0.5, wt['stop'] + 3.5, CAM_Y - 34.5, CAM_Y - 31.0, 0.0, wt['z'] + 2.5) + \
+            box(wt['stop'] + 0.5, wt['stop'] + 3.5, yw - 2.2, CAM_Y - 34.5, wt['z'] - 1.9, wt['z'] + 2.5)
+        parts.append(Part(f'{nm_} wire post', 'levers', 'print', pst, (110, 112, 120), 'wl_wire_post', 'PETG',
+                          note=f'стойка упора оболочки троса {txt} на основании, за запорной тягой, ушком над ней (ред. 0.17)'))
+        parts.append(Part(f'{nm_} cam sheath stop', 'levers', 'buy', cyl((wt['stop'], yw, wt['z']), (wt['stop'] + 7.0, yw, wt['z']), 1.6, 20) -
+                          cyl((wt['stop'] - 1.0, yw, wt['z']), (wt['stop'] + 8.0, yw, wt['z']), 0.55, 12), COL['steel'], 'sheath_ferrule', 'сталь',
+                          f'упор оболочки троса {txt} у запорной тяги (ред. 0.17)'))
     parts.append(Part('lock link', 'levers', 'cut', ll.translate((dl, 0, 0)), COL['steel'], 'strip3x2_5', 'сталь', mov='lock'))
     # cycle trip: a rocker under the R and O beams (just behind zone A); either frame at 15.5 mm trips the cycle latch
     yt = P.ZONE_A[1] - 1.0
@@ -844,6 +864,57 @@ def esc_w(st):
 ESC_FOL_X = (-178.0, -132.0)
 
 
+WL_TOOTH = 0.6                    # rev. 0.17: the W latch strip's teeth
+WL = dict(piv_dy=7.7, piv_z=71.5, tail=8.0, stop_dy=15.0, lift_deg=11.0, x=(ESC_ROD_X - 1.0, ESC_ROD_X + 3.0))
+
+
+def w_latch(st, yh, zs):
+    """rev. 0.17: the W latch's pawl -- a lever on an axle along X over the strip (until 0.17 a fixed block): its tooth
+    falls into the strip's teeth under a torsion spring; while the machine is at rest a wire from the lock link holds
+    it up (the link stands 1.55 mm to the left then, the wire's sheath stop is to its right), so rod Y is free; when the
+    cycle shifts the lock bail (5 deg), the wire goes slack and the pawl holds rod Y from the reading on; at 345 deg the
+    bail comes back and lifts it. 1.55 mm of wire on an 8 mm tail turns it 11 deg: the tooth lifts 1.2 mm."""
+    parts = []
+    yt, zt = yh + 1.5, zs + 20.0                       # the tooth's tip: in the gap behind an upright face
+    yp, zp = yh + 1.5 + WL['piv_dy'], WL['piv_z']
+    WL['piv'] = (yp, zp)
+    up = WL['lift_deg'] * (1.0 - lock_eff(st))
+    x0, x1 = WL['x']
+    tooth = geo.shapely_to_cs(__import__('shapely.geometry', fromlist=['Polygon']).Polygon(
+        [(yt - 0.35, zt - WL_TOOTH + 0.1), (yt - 0.35, zt + 0.6), (yt + 0.8, zt + 0.6), (yt + 0.8, zt + 0.1 - WL_TOOTH + 0.6 * 1.15)])).extrude(x1 - x0)
+    tooth = tooth.transform(np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    arm = geo.Manifold.batch_hull([cyl((x0, yp, zp), (x1, yp, zp), 2.2, 16), cyl((x0, yt + 0.2, zt + 1.3), (x1, yt + 0.2, zt + 1.3), 0.8, 12)])
+    tail = box(x0, x1, yp - 1.2, yp + 1.2, zp, zp + WL['tail'] + 1.2)
+    pw = tooth + arm + tail - cyl((x0 - 1, yp, zp), (x1 + 1, yp, zp), 1.05, 12) - \
+        cyl((x0 - 1, yp, zp + WL['tail']), (x1 + 1, yp, zp + WL['tail']), 0.6, 12)
+    parts.append(Part('W latch pawl', 'sectors', 'print', rotx(pw, up, yp, zp), COL['esc'], 'w_latch_pawl', 'PETG',
+                      note='собачка тяги Y на оси над храповой планкой: держит считанную ширину до подачи; в покое её держит '
+                           'поднятой трос от запорной гребёнки (ред. 0.17)', mov='wlatch'))
+    # the post: from the W wire bracket's front up beside the strip, the axle in it, the sheath stop behind on its top
+    xp0, xp1 = x1 + 1.5, x1 + 4.5
+    post = box(xp0, xp1, yh - 7.0, yh - 1.0, zs + 8.0, zp + 3.0) + box(xp0, xp1, yh - 7.0, yp + WL['stop_dy'] + 2.0, zp + 1.0, zp + 3.0) + \
+        box(xp0, xp1, yp + WL['stop_dy'], yp + WL['stop_dy'] + 2.0, zp + 3.0, zp + WL['tail'] + 3.0) + \
+        box(x0 - 0.5, xp1, yp + WL['stop_dy'], yp + WL['stop_dy'] + 2.0, zp + WL['tail'] - 2.0, zp + WL['tail'] + 3.0)
+    post = post - cyl((xp0 - 1, yp, zp), (xp1 + 1, yp, zp), 1.05, 12)
+    WL['post'] = post                                  # printed with the W wire bracket (escape_link)
+    parts.append(Part('W latch axle', 'sectors', 'buy', cyl((x0 - 0.3, yp, zp), (xp1 + 0.3, yp, zp), 1.0, 12), COL['steel'], 'rod2x9',
+                      'сталь', 'ось собачки тяги Y (ред. 0.17)'))
+    parts.append(spring('W latch spring', 'sectors', (x1 + 0.05, yp, zp), (xp0 - 0.05, yp, zp), 1.6, 'spring_t_3_2',
+                        'пружина кручения 3,2×0,3 мм на оси собачки тяги Y: опускает её на планку, 0,1 Н на зубе (ред. 0.17)', 'wlatch',
+                        a='W wire bracket', b='W latch pawl', st=st, wire=0.3))
+    th = math.radians(up)
+    hy, hz = yp - WL['tail'] * math.sin(th), zp + WL['tail'] * math.cos(th)
+    xw = (x0 + x1) / 2
+    parts.append(Part('W latch wire end', 'sectors', 'buy', cyl((xw - 2.4, hy, hz), (xw + 2.4, hy, hz), 0.6, 12).translate((0, 0, 0)) +
+                      cyl((xw, hy, hz), (xw, yp + WL['stop_dy'] - 0.2, zp + WL['tail']), 0.3, 8), COL['steel'], 'cable_end', 'сталь',
+                      'наконечник троса собачки тяги Y в хвосте собачки (ред. 0.17)', mov='wlatch'))
+    fe = cyl((xw, yp + WL['stop_dy'] - 0.3, zp + WL['tail']), (xw, yp + WL['stop_dy'] + 6.0, zp + WL['tail']), 1.6, 20) - \
+        cyl((xw, yp + WL['stop_dy'] - 1.0, zp + WL['tail']), (xw, yp + WL['stop_dy'] + 7.0, zp + WL['tail']), 0.55, 12)
+    parts.append(Part('W latch sheath stop', 'sectors', 'buy', fe, COL['steel'], 'sheath_ferrule', 'сталь',
+                      'упор оболочки троса собачки тяги Y на стойке собачки (ред. 0.17)'))
+    return parts
+
+
 def escape_link(st):
     """W frame -> stop of the escapement: left follower (sine lever 1:1), rod along Y, bellcrank, rod along X, stop arm.
     rev. 0.10: the W wire of the reading head pulls rod Y forward too (frames['Wr']); the frame stays for the spaces."""
@@ -905,14 +976,26 @@ def escape_link(st):
     # rev. 0.14: the strip lies on the flat's top and a lug goes down its front face (M2 screw); it met the flat by one edge
     # rev. 0.16d: the lug reaches over the flat's ear, the M2 goes through it and the ear into a nut behind; the wire's
     # clamp is the lug's lower half
-    rack = box(ESC_ROD_X - 1.0, ESC_ROD_X + 3.0, yf - 1.5 - 14.0, yf, zs + 18.0, zs + 20.0) + \
+    # rev. 0.17: the strip reaches 1 mm in front of the pawl at rest (it reached it only past w = 13) and has teeth: 1 mm
+    # pitch, 0.6 deep, the upright face toward +Y (the rod cannot go back), the slope lets it go on forward
+    y_r0 = yh - 1.0
+    rack = box(ESC_ROD_X - 1.0, ESC_ROD_X + 3.0, y_r0, yf, zs + 18.0, zs + 20.0) + \
         box(ESC_ROD_X - 4.5, ESC_ROD_X + 3.0, yf - 3.0, yf - 1.5, zs + 13.7, zs + 18.0) + clamp
+    from shapely.geometry import Polygon as _Pg
+    teeth = [_Pg([(y_k, zs + 20.01), (y_k, zs + 20.0 - WL_TOOTH), (y_k + 1.0, zs + 20.01)])
+             for y_k in np.arange(y_r0 + 1.0, yf - 4.0, 1.0)]
+    from shapely.ops import unary_union as _uu
+    tg = geo.shapely_to_cs(_uu(teeth)).extrude(6.0)        # (y, z) profile, extruded along +x from the strip's left face
+    tg = tg.transform(np.array([[0, 0, 1, ESC_ROD_X - 1.5], [1, 0, 0, 0], [0, 1, 0, 0]], float))
+    rack = rack - tg
     parts.append(Part('W latch rack', 'sectors', 'print', rack.translate((0, -s, 0)), COL['esc'], 'w_latch_rack', 'PETG',
                       note='храповая планка на площадке тяги Y, шаг 1 мм, с зажимом троса W (трос зажат винтом нуля М2 в латунной '
                            'вставке зажима); ушко на винте М2 сквозь ухо площадки, гайка за ним (ред. 0.16d)', mov='followW'))
-    pawl = box(ESC_ROD_X - 1.0, ESC_ROD_X + 8.0, yh, yh + 3.0, zs + 20.0, zs + 22.0) + box(ESC_ROD_X + 6.0, ESC_ROD_X + 8.0, yh - 2.0, yh + 3.0, zs + 5.0, zs + 22.0)
-    parts.append(Part('W latch pawl', 'sectors', 'print', pawl, COL['esc'], 'w_latch_pawl', 'PETG',
-                      note='собачка тяги Y: держит считанную ширину до подачи'))
+    parts += w_latch(st, yh, zs)
+    for i_, q_ in enumerate(parts):                     # rev. 0.17: the pawl's post is printed with the W wire bracket
+        if q_.name == 'W wire bracket':
+            q_.mesh = q_.mesh + WL['post']
+            q_.note = q_.note + '; с ним одной деталью — стойка собачки тяги Y с осью и упором оболочки (ред. 0.17)'
     # +-u: the bellcrank's pivot sits on an eccentric (e = 1 mm along X) turned by a small lever with three notches;
     # it moves rod X, so U's rest and every advance change by one unit
     pm = st.pm_u
@@ -2332,8 +2415,11 @@ def keeper_mesh():
 # --------------------------------------------------------------------------------------- carriage
 def end_plate_profile():
     yl, zl = P.CAR_RAIL_LO; yh, zh = P.CAR_RAIL_HI
+    # rev. 0.17: a seat for the paper tube's end under the guide (the tube moved down there)
+    ty, tz, tr = P.TUBE
     return [(30, zl - 8), (yh + 12, zl - 8), (yh + 12, zh + 12), (30, P.ROLLER[1] + 12), (-6, P.ROLLER[1] + 12),
-            (-6, P.ROLLER[1] - 8), (0, P.ROLLER[1] - 12), (0, P.ZP - 77), (30, P.ZP - 87)]
+            (-6, P.ROLLER[1] - 8), (0, P.ROLLER[1] - 12), (0, P.ZP - 77), (ty - tr - 2.5, P.ZP - 77), (ty - tr - 2.5, tz - 4.0),
+            (ty - 6.0, tz - tr - 1.8), (30, tz - tr - 1.8)]
 
 
 PINCH_Y, PINCH_R = -3.6, 1.0           # rev. 0.14: pinch rollers' shaft (y of its axis, radius)
@@ -2411,6 +2497,13 @@ def carriage_motor(st):
     return parts
 
 
+def guide_low():
+    """rev. 0.17: the paper guide's lower end -- on the tube's outer face, at its slot"""
+    ty, tz, tr = P.TUBE
+    a = math.radians(P.TUBE_SLOT)
+    return ty + (tr + 0.9) * math.cos(a), tz + (tr + 0.9) * math.sin(a)
+
+
 def carriage(st):
     parts = []; xc = st.car
     yl, zl = P.CAR_RAIL_LO; yh, zh = P.CAR_RAIL_HI
@@ -2439,10 +2532,16 @@ def carriage(st):
     ty, tz, tr = P.TUBE
     tube = cyl((xc - P.CAR_HALF + 3, ty, tz), (xc + P.CAR_HALF - 3, ty, tz), tr, 48) - \
         cyl((xc - P.CAR_HALF + 2, ty, tz), (xc + P.CAR_HALF - 2, ty, tz), tr - 1.5, 48)
-    tube = tube - box(xc - 110, xc + 110, ty - 15, ty - 3, tz + 8, tz + 20)     # paper slot (front top)
+    # rev. 0.17: the slot faces the guide's lower end (the sheet's tail goes from the guide into the tube)
+    gy, gz = guide_low()
+    a_ = math.radians(P.TUBE_SLOT)
+    slot = geo.Manifold.batch_hull([cyl((xc - 110, ty, tz), (xc + 110, ty, tz), 0.1, 8),
+                                    cyl((xc - 110, ty + 20 * math.cos(a_ - 0.12), tz + 20 * math.sin(a_ - 0.12)), (xc + 110, ty + 20 * math.cos(a_ - 0.12), tz + 20 * math.sin(a_ - 0.12)), 0.1, 8),
+                                    cyl((xc - 110, ty + 20 * math.cos(a_ + 0.12), tz + 20 * math.sin(a_ + 0.12)), (xc + 110, ty + 20 * math.cos(a_ + 0.12), tz + 20 * math.sin(a_ + 0.12)), 0.1, 8)])
+    tube = tube - (slot - cyl((xc - 120, ty, tz), (xc + 120, ty, tz), tr - 2.0, 32))
     parts.append(Part('paper tube', 'carriage', 'cut', tube, COL['carriage'], 'pipe32x230', 'ПВХ',
-                      'труба 30 мм (ПВХ или печать), 230 мм, с прорезью', mov='carriage'))
-    guide = geo.Manifold.batch_hull([cyl((xc - 110, 24, 135), (xc + 110, 24, 135), 0.8, 8),
+                      'труба 30 мм (ПВХ или печать), 230 мм, с прорезью к нижнему концу направляющей; в ней свёрнут хвост листа (ред. 0.17)', mov='carriage'))
+    guide = geo.Manifold.batch_hull([cyl((xc - 110, gy, gz), (xc + 110, gy, gz), 0.8, 8),
                                      cyl((xc - 110, 1.0, 150), (xc + 110, 1.0, 150), 0.8, 8)])
     # rev. 0.16a: printed (the drawn strip is 1.6 mm thick; as tin 0.5 mm it was counted at 77 g of steel in the masses)
     parts.append(Part('paper guide', 'carriage', 'print', guide, COL['carriage'], 'paper_guide', 'PETG',
@@ -2450,7 +2549,7 @@ def carriage(st):
     # rev. 0.14 (physics checks, stage 1): the guide and the rest hung in the air; cheeks on the end plates carry them
     xe0, xe1 = xc - P.CAR_HALF + 3, xc + P.CAR_HALF - 3          # inner faces of the end plates
     for sx, (u0, u1) in ((-1, (xe0, xc - 110)), (1, (xc + 110, xe1))):
-        ch = geo.Manifold.batch_hull([cyl((u0, 24, 135), (u1, 24, 135), 1.6, 12), cyl((u0, 1.0, 150), (u1, 1.0, 150), 1.6, 12)])
+        ch = geo.Manifold.batch_hull([cyl((u0, gy, gz), (u1, gy, gz), 1.6, 12), cyl((u0, 1.0, 150), (u1, 1.0, 150), 1.6, 12)])
         ch = ch + box(u0, u1, 6.0, 24.0, 146.0, 158.0)      # the end plate is a frame: the cheek reaches its rim (z > 155)
         parts.append(Part(f'paper guide cheek {sx:+d}', 'carriage', 'print', ch, COL['carriage'], 'guide_cheek', 'PETG',
                           note='щёчка направляющей бумаги на торцевой стенке, винт М3 (ред. 0.14)', mov='carriage'))
@@ -2504,6 +2603,16 @@ def carriage(st):
     # and the line feed turn the roller and the sheet runs along it (before 0.16a the whole strip was let down).
     pts = paper_path(xc)
     pap = box(xc - 108, xc + 108, 0.0, 0.1, 150, rz)
+    # rev. 0.17: below the print line the sheet runs down the guide into the tube's slot and lies coiled in the tube
+    tail = [(0.05, 150.0), (1.0 + 0.9, 150.0 - 0.6)] + [(guide_low()[0] + 0.9 * math.cos(math.radians(P.TUBE_SLOT + 90)) * 0, guide_low()[1] + 0.9)]
+    ty_, tz_, tr_ = P.TUBE
+    for k in range(0, 31):                         # one and a half turns, from 12.5 mm down to 9.5
+        a_ = math.radians(P.TUBE_SLOT + 180.0 + 18.0 * k)
+        r_ = 12.5 - 3.0 * k / 30
+        tail.append((ty_ + r_ * math.cos(a_ - math.pi), tz_ + r_ * math.sin(a_ - math.pi)))
+    for a, b in zip(tail[:-1], tail[1:]):
+        pap = pap + geo.Manifold.batch_hull([box(xc - 108, xc + 108, a[0] - 0.05, a[0] + 0.05, a[1] - 0.05, a[1] + 0.05),
+                                             box(xc - 108, xc + 108, b[0] - 0.05, b[0] + 0.05, b[1] - 0.05, b[1] + 0.05)])
     for a, b in zip(pts[:-1], pts[1:]):
         pap = pap + geo.Manifold.batch_hull([box(xc - 108, xc + 108, a[0] - 0.05, a[0] + 0.05, a[1] - 0.05, a[1] + 0.05),
                                              box(xc - 108, xc + 108, b[0] - 0.05, b[0] + 0.05, b[1] - 0.05, b[1] + 0.05)])
@@ -2834,11 +2943,163 @@ def margins(st, rack_y):
         x1 = x0 + MARGIN_W
         m = box(x0, x1, ys0 - 1.0, ys1 + 1.0, zs, zs + 3.5)                     # over the strip
         m = m + box(x0, x1, ys0 - 1.0, ys0, zt, zs + 0.01) + box(x0, x1, ys1, ys1 + 1.0, zt, zs + 0.01)   # cheeks
+        if side == 'R':                            # rev. 0.17: the bell's dog behind the strip (a ramp, a step)
+            d0, d1, d2 = BELL['dog']; y0_, y1_ = BELL['dog_y']
+            from shapely.geometry import Polygon as _Pg
+            # (raised over the escapement bracket's top plate, which the stop passes at the line's end)
+            dz0, dz1 = BELL['dog_z']
+            dg = geo.shapely_to_cs(_Pg([(x0 + d0, ys1 + 0.9), (x0 + d0, y0_), (x0 + d1, y1_), (x0 + d2, y1_), (x0 + d2, ys1 + 0.9)]))
+            m = m + dg.extrude(dz1 - dz0).translate((0, 0, dz0)) + box(x0 + d0, x0 + d2, ys1, ys1 + 1.0, zs, dz1)
         parts.append(Part(f'margin stop {side}', 'carriage', 'print', m, (200, 60, 60), 'margin_stop', 'PETG',
-                          note='упор поля: скоба на планке полей, язычок в пазу, шаг 6u', mov='carriage'))
+                          note='упор поля: скоба на планке полей, язычок в пазу, шаг 6u' +
+                               ('; сзади — кулачок звонка: скос и уступ (ред. 0.17)' if side == 'R' else ''), mov='carriage'))
     ab = box(MARGIN_AB[0], MARGIN_AB[1], ys0, 112.0, zs + 0.5, zs + 7.0)
+    # rev. 0.17: the right margin's key lock -- a pin in a bore of the abutment stands 2 mm out of its right face; the
+    # right stop pushes it in over the last 2 mm, the pin turns a bellcrank behind the abutment, the bellcrank pulls a
+    # wire to the lock link: the lock bail shifts as in a cycle and no key goes down (backspace, back-a-letter and the
+    # shift are outside the comb). Free the carriage (return, release) and the bellcrank's spring lets the bail go.
+    ML = MLOCK
+    ab = ab - mlock_cut()
     parts.append(Part('margin abutment', 'esc', 'print', ab, (110, 112, 120), 'margin_ab', 'PETG',
-                      note='упор полей на кронштейне спуска, между упорами левого и правого поля; на обеих гранях накладки из полиуретана 1 мм (ред. 0.14, ступень 2б)'))
+                      note='упор полей на кронштейне спуска, между упорами левого и правого поля; на обеих гранях накладки из полиуретана 1 мм (ред. 0.14, ступень 2б); '
+                           'в нём штырь запора клавиш на правом поле (ред. 0.17)'))
+    parts += margin_lock_parts(st)
+    parts += bell_parts(st)
+    return parts
+
+
+# rev. 0.17: the right margin's key lock (margins())
+MLOCK = dict(y=107.0, z=103.2, out=2.0, pin_x=18.6, foot_x=(17.4, 18.5), leg_y=(108.3, 109.3), piv=(20.8, 115.5), r_out=8.0,
+             stop=(11.0, 15.0), lz=(102.3, 104.0), wire=dict(x=128.0, stop=137.0))
+
+
+def margin_lock(st):
+    """0..1: how far the right stop has pushed the abutment's pin in (it touches the pin 2 mm before the abutment)"""
+    x0 = st.car + margin_rel(st, 'R')
+    return min(1.0, max(0.0, (MARGIN_AB[1] + MLOCK['out'] - x0) / MLOCK['out']))
+
+
+def lock_eff(st):
+    """rev. 0.17: the lock bail's shift -- the cycle's, or the right margin's"""
+    return max(st.lock, margin_lock(st))
+
+
+def mlock_cut():
+    """the abutment's bore for the pin and the slot for the bellcrank's leg and foot"""
+    ML = MLOCK
+    z0, z1 = ML['lz'][0] - 0.2, ML['lz'][1] + 0.2
+    return cyl((ML['pin_x'] - 0.5, ML['y'], ML['z']), (MARGIN_AB[1] + 1.0, ML['y'], ML['z']), 1.05, 12) + \
+        box(ML['foot_x'][0] - 0.6, ML['piv'][0] + 1.3, ML['leg_y'][0] - 0.3, 113.0, z0, z1) + \
+        box(ML['foot_x'][0] - 0.6, ML['foot_x'][1] + 0.3, ML['y'] - 1.4, 113.0, z0, z1)
+
+
+def margin_lock_parts(st):
+    parts = []
+    ML = MLOCK
+    f = margin_lock(st)
+    xe = MARGIN_AB[1] + ML['out'] * (1.0 - f)            # the pin's right end
+    pin = cyl((ML['pin_x'] - ML['out'] * f, ML['y'], ML['z']), (xe, ML['y'], ML['z']), 1.0, 12)
+    parts.append(Part('margin lock pin', 'esc', 'buy', pin, COL['steel'], 'pin2x5_5', 'сталь',
+                      'штырь запора клавиш в упоре полей: выступает на 2 мм из правой грани, его вдвигает упор правого поля (ред. 0.17)', mov='mlock'))
+    px, py = ML['piv']
+    zl0, zl1 = ML['lz']
+    ang = -math.degrees(ML['out'] * f / (py - ML['y']))
+    bc = zcyl(px, py, zl0, zl1, 2.2, 16) + box(px - 0.6, px + 0.6, ML['leg_y'][0], py, zl0, zl1) + \
+        box(ML['foot_x'][0], px + 0.6, ML['leg_y'][0], ML['leg_y'][1], zl0, zl1) + \
+        box(ML['foot_x'][0], ML['foot_x'][1], ML['y'] - 1.1, ML['leg_y'][1], zl0, zl1) + \
+        box(px - 0.6, px + 0.6, py, py + ML['r_out'] + 1.2, zl0, zl1) + zcyl(px, py + ML['r_out'], zl0, zl1, 1.4, 16)   # an eye round the wire's hole
+    bc = bc - zcyl(px, py, zl0 - 1, zl1 + 1, 1.05, 12) - zcyl(px, py + ML['r_out'], zl0 - 1, zl1 + 1, 0.6, 12) - \
+        box(px - 2.0, px, py + ML['r_out'] - 0.38, py + ML['r_out'] + 0.38, zl0 - 1, zl1 + 1)      # the wire's slot out of the eye
+    parts.append(Part('margin lock bellcrank', 'esc', 'print', rotz(bc, ang, px, py), (200, 120, 60), 'mlock_bellcrank', 'PETG',
+                      note='угловой рычажок запора на правом поле за упором полей на верхней плите кронштейна спуска: штырь толкает его '
+                           'ножку, выходное плечо тянет трос к запорной тяге (ред. 0.17)', mov='mlock'))
+    parts.append(Part('margin lock axle', 'esc', 'buy', zcyl(px, py, PLATE_TOP_Z[0] + 1.0, zl1 + 0.6, 1.0, 12), COL['steel'], 'rod2x6', 'сталь',
+                      'ось рычажка запора: в натяг в верхнюю плиту кронштейна спуска, сверху кольцо (ред. 0.17)'))
+    th = math.radians(ang)
+    ox, oy = px - ML['r_out'] * math.sin(th), py + ML['r_out'] * math.cos(th)
+    zw = (zl0 + zl1) / 2
+    sx0, sx1 = ML['stop']
+    parts.append(Part('margin lock wire end', 'esc', 'buy', zcyl(ox, oy, zl0 - 0.3, zl1 + 0.3, 0.55, 12) +
+                      cyl((ox, oy, zw), (sx1 + 0.3, py + ML['r_out'], zw), 0.3, 8), COL['steel'], 'cable_end', 'сталь',
+                      'наконечник троса запора на правом поле в выходном плече рычажка (ред. 0.17)', mov='mlock'))
+    blk = box(sx0, sx1, py + ML['r_out'] - 2.0, py + ML['r_out'] + 2.0, PLATE_TOP_Z[1], zl1 + 2.0)
+    parts.append(Part('margin lock block', 'esc', 'print', blk, (110, 112, 120), 'mlock_block', 'PETG',
+                      note='колодка упора оболочки троса запора на верхней плите кронштейна спуска (ред. 0.17)'))
+    parts.append(Part('margin lock sheath stop', 'esc', 'buy', cyl((sx0 - 4.0, py + ML['r_out'], zw), (sx1 + 0.05, py + ML['r_out'], zw), 1.6, 20) -
+                      cyl((sx0 - 5.0, py + ML['r_out'], zw), (sx1 + 1.0, py + ML['r_out'], zw), 0.55, 12), COL['steel'], 'sheath_ferrule', 'сталь',
+                      'упор оболочки троса запора на правом поле (ред. 0.17)'))
+    parts.append(spring('margin lock spring', 'esc', (px, py, zl1 + 0.1), (px, py, zl1 + 2.1), 1.8, 'spring_t_3_6',
+                        'пружина кручения 3,6×0,3 мм на оси рычажка: выдвигает штырь, когда упор уходит (ред. 0.17)', 'mlock',
+                        a='escapement bracket', b='margin lock bellcrank', st=st))
+    return parts
+
+
+# rev. 0.17: the bell before the line's end. A dog on the right margin stop (behind the margin strip, y 109..113.6) with
+# a ramp in front and a step behind; a lever on a vertical axle behind the rack: its finger hangs into the dog's lane,
+# the ramp pushes it 3 mm back (the lever turns 31 deg, its hammer 4.9 mm off the bell), at the step the finger drops
+# and the spring throws the hammer onto the bell -- 78 units (some eight letters) before the stop meets the abutment.
+# On the carriage's return the step meets the finger from the other side: the finger folds on its pin.
+BELL = dict(A=(70.0, 118.0), H=(64.5, 110.6), tip_y=109.1, head=(79.0, 116.6), cup=(79.0, 123.7, 5.0), z=(102.5, 105.3),
+            arm_z=(106.0, 107.5), dog=(1.0, 6.0, 9.0), dog_y=(109.0, 112.2), dog_z=(102.2, 105.5), cup_z=(108.0, 116.0))
+PLATE_TOP_Z = (98.0, 102.0)          # the escapement bracket's top plate
+
+
+def bell_cock(st):
+    """the finger's push (mm along +Y) by the dog under it, in state st"""
+    B = BELL
+    x0 = st.car + margin_rel(st, 'R')
+    u = B['H'][0] - x0                   # where the finger's line is along the dog (from the stop's left end)
+    d0, d1, d2 = B['dog']
+    if u < d0 or u > d2:
+        return 0.0
+    yd = B['dog_y'][0] + (B['dog_y'][1] - B['dog_y'][0]) * min(1.0, (u - d0) / (d1 - d0))
+    return max(0.0, yd - B['tip_y'])
+
+
+def bell_parts(st):
+    parts = []
+    B = BELL
+    ax, ay = B['A']; hx, hy = B['H']
+    c = bell_cock(st)
+    ang = -math.degrees(c / (ax - hx))                # CW: the finger goes back (+Y), the hammer away from the bell
+    z0, z1 = B['arm_z']
+    lev = zcyl(ax, ay, z0, z1, 2.4, 16) + geo.Manifold.batch_hull([zcyl(ax, ay, z0, z1, 1.2, 12), zcyl(hx, hy, z0, z1, 1.2, 12)]) + \
+        geo.Manifold.batch_hull([zcyl(ax, ay, z0, z1, 1.2, 12), zcyl(B['head'][0] - 1.0, B['head'][1], z0, z1, 1.0, 12)])
+    lev = lev - zcyl(ax, ay, z0 - 1, z1 + 1, 1.05, 12) - zcyl(hx, hy, z0 - 1, z1 + 1, 0.55, 12)
+    head = zcyl(B['head'][0], B['head'][1], z0, B['cup_z'][0] + 1.5, 1.0, 12) + \
+        geo.Manifold.sphere(1.6, 16).translate((B['head'][0], B['head'][1] + 0.0, B['cup_z'][0] + 1.5))
+    parts.append(Part('bell lever', 'esc', 'print', rotz(lev, ang, ax, ay), (200, 120, 60), 'bell_lever', 'PETG',
+                      note='рычаг звонка на вертикальной оси за рейкой: палец в дорожке упора правого поля, молоточек у чашки (ред. 0.17)', mov='bell'))
+    parts.append(Part('bell hammer', 'esc', 'buy', rotz(head, ang, ax, ay), COL['steel'], 'bell_hammer', 'сталь',
+                      'молоточек звонка: стальная проволока 2 мм с шариком 3,2 мм, в натяг в рычаг (ред. 0.17)', mov='bell'))
+    # the finger on its pin at the lever's end: a strip hanging into the dog's lane; it stands on a lug of the lever when
+    # pushed back, folds (+X) when the step meets it from the left
+    fz0, fz1 = B['z']
+    fing = box(hx - 0.6, hx + 0.6, B['tip_y'], hy, fz0, z0 - 0.15) + zcyl(hx, hy, fz0, z0 - 0.15, 1.2, 12)
+    fing = fing - zcyl(hx, hy, fz0 - 1, z0, 0.55, 12)
+    parts.append(Part('bell finger', 'esc', 'print', rotz(fing, ang, ax, ay), (200, 120, 60), 'bell_finger', 'PETG',
+                      note='палец рычага звонка на штифте: от упора правого поля, идущего влево, отходит назад вместе с рычагом; '
+                           'при возврате каретки складывается (ред. 0.17)', mov='bell'))
+    parts.append(Part('bell finger pin', 'esc', 'buy', rotz(zcyl(hx, hy, fz0 + 0.3, z1 + 0.3, 0.5, 12), ang, ax, ay), COL['steel'], 'pin1x5',
+                      'сталь', 'штифт пальца звонка (ред. 0.17)', mov='bell'))
+    # the cup on a stud, the lever's axle on a post: both from a bracket on the frame's back member
+    cx, cy, cr = B['cup']
+    k0, k1 = B['cup_z']
+    cup = zcyl(cx, cy, k0, k1, cr, 32) - zcyl(cx, cy, k0 - 1.0, k1 - 0.8, cr - 0.6, 32)
+    parts.append(Part('bell cup', 'esc', 'buy', cup, (200, 190, 120), 'bell_cup_10', 'латунь',
+                      'чашка звонка Ø10, латунь, на шпильке М2 (ред. 0.17)'))
+    br = box(ax - 3.0, cx + 3.0, ay + 2.5, cy + 3.0, 20.0, 24.0) + zcyl(ax, ay + 4.5, 24.0, z0 - 0.2, 2.5, 16) + \
+        box(ax - 2.5, ax + 2.5, ay - 0.5, ay + 4.5, z0 - 3.0, z0 - 0.2) + zcyl(cx, cy, 24.0, k1 + 0.0, 1.8, 16) - zcyl(cx, cy, k1 - 1.0, k1 + 1.0, 1.8, 16)
+    br = br - zcyl(ax, ay, z0 - 4.0, z0, 1.05, 12)
+    parts.append(Part('bell bracket', 'esc', 'print', br, (110, 112, 120), 'bell_bracket', 'PETG',
+                      note='кронштейн звонка на заднем профиле рамы: стойка оси рычага и стойка чашки (ред. 0.17)'))
+    parts.append(Part('bell axle', 'esc', 'buy', zcyl(ax, ay, z0 - 3.0, z1 + 0.6, 1.0, 12), COL['steel'], 'rod2x9', 'сталь',
+                      'ось рычага звонка (ред. 0.17)'))
+    parts.append(Part('bell stud', 'esc', 'buy', zcyl(cx, cy, k1 - 1.5, k1 + 1.2, 1.0, 12), COL['steel'], 'screw_m2_stud', 'сталь',
+                      'шпилька чашки звонка (ред. 0.17)'))
+    parts.append(spring('bell spring', 'esc', (ax, ay, z1 + 0.1), (ax, ay, z1 + 2.2), 1.8, 'spring_t_3_6',
+                        'пружина кручения 3,6×0,3 мм на оси рычага звонка: бросает молоточек на чашку, 0,3 Н на пальце (ред. 0.17)', 'bell',
+                        a='bell bracket', b='bell lever', st=st))
     return parts
 
 
@@ -3035,7 +3296,7 @@ def ham_lever_deg(cock):
 
 
 CAM_PROFILE = {'lift': 'out', 'rotate': 'out', 'detent': 'detent', 'hammer': 'cock', 'rowdet': 'detent', 'ribbon': 'ribbon',
-               'read': 'read'}
+               'read': 'read', 'escG': 'escG', 'escD': 'escD', 'escR': 'escR'}
 # top of each push rod (with its finger) at rest: just under the arm or link it lifts
 CAM_TOP = {'rotate': Z_B0 + 0.3, 'lift': Z_B0 + 0.3, 'detent': P.Z_DETENT[1] + 4.0, 'hammer': P.Z_DETENT[1] + 0.5, 'ribbon': P.Z_DETENT[1] + 0.8,
            'rowdet': Z_B0 + 0.1}
@@ -3043,6 +3304,12 @@ CAM_LIFT = {'lift': 12.0, 'rotate': 12.0, 'detent': DET_RISE, 'hammer': 6.0, 'ro
 
 
 RAMP = {'detent': 35.0, 'ribbon': 80.0}
+# rev. 0.17: the escapement's switch cams (escsw.py): (rise from, risen at, fall from, fallen at), deg of the cycle shaft.
+# escG: U's finger guard and M's wedge arc -- in by P.CYCLE['u_in'][0], out from u_in[1]; escD: the holding dog out from
+# 'feed' to 'dog'; escR: M's holding pawl let go (M back on its zero stop) before the wedge goes in
+ESC_CAMS = {'escG': (P.CYCLE['u_in'][0] - 35.0, P.CYCLE['u_in'][0], P.CYCLE['u_in'][1], P.CYCLE['u_in'][1] + 8.0),
+            'escD': (P.CYCLE['feed'][0] - 35.0, P.CYCLE['feed'][0], P.CYCLE['dog'], P.CYCLE['dog'] + 7.0),
+            'escR': (P.CYCLE['m_reset'][0] - 35.0, P.CYCLE['m_reset'][0], P.CYCLE['m_reset'][1], P.CYCLE['m_reset'][1] + 6.0)}
 
 
 def cam_lift(kind, a):
@@ -3063,6 +3330,12 @@ def cam_lift(kind, a):
         if a < d0: return cyc((a - d0 + rp) / rp)
         if a > d1: return 1.0 - cyc((a - d1) / rp)
         return 1.0
+    if kind in ESC_CAMS:        # rev. 0.17: the escapement's switches -- rise over 35 deg, hold, a short fall (the follower
+        r0, r1, f0, f1 = ESC_CAMS[kind]          # is pulled back onto the cam by the switch's springs)
+        if a < r0 or a > f1: return 0.0
+        if a < r1: return cyc((a - r0) / (r1 - r0))
+        if a <= f0: return 1.0
+        return 1.0 - cyc((a - f0) / (f1 - f0))
     if kind == 'read':          # rev. 0.10: high at rest (feelers held in); low while the feelers read
         r0, r1 = c['read']; g0, g1 = P.READ_RAMP
         if a < r0 - g0 or a > r1 + g1: return 1.0
@@ -3241,6 +3514,49 @@ def ret_rocker_parts(kind, st):
                     COL['steel'], 'pin3x12', 'сталь', 'ось коромысла (ред. 0.14)'))
     return out
 
+WCLICK_X = (251.0, 254.0)        # rev. 0.17: the winding ratchet (against the winding gear's face) and its click
+WCLICK_N, WCLICK_R = 20, (17.0, 21.0)
+WCLICK_FACE = -101.0             # deg: a steep face of the ratchet (the click's nose sits just past it)
+
+
+def winding_click(yb, zb):
+    out = []
+    x0, x1 = WCLICK_X
+    to_x = lambda cs, w: cs.extrude(w).transform(np.array([[0, 0, 1, x0], [1, 0, 0, yb], [0, 1, 0, zb]], float))
+    # ratchet_profile: tooth k rises from the root at a0 to the tip at a1, the steep face at a1 (radial)
+    ph = math.radians(WCLICK_FACE) - 2 * math.pi / WCLICK_N
+    rt = geo.ratchet_profile(WCLICK_N, WCLICK_R[0], WCLICK_R[1]).rotate(math.degrees(ph))
+    rt = to_x(rt, x1 - x0) - cyl((x0 - 1, yb, zb), (x1 + 1, yb, zb), 5.05, 32)
+    for sg in (-1, 1):
+        rt = rt - cyl((x0 - 1, yb + sg * 11.0, zb), (x1 + 1, yb + sg * 11.0, zb), 1.0, 12)
+    out.append(Part('winding ratchet', 'drive', 'cut', rt, COL['steel'], 'ratchet20_3mm', 'сталь',
+                    'храповик завода: 20 зубьев, Ø42, сталь 3 мм, на оси барабана, двумя штифтами к колесу завода (ред. 0.17)'))
+    # the nose: a circle r 1.2 touching the steep face on its root side; the click pushes along the tangent
+    th = math.radians(WCLICK_FACE) + math.asin(1.25 / 19.0)
+    tip = (19.0 * math.cos(th), 19.0 * math.sin(th))
+    t_ = (-math.sin(th), math.cos(th))
+    piv = (tip[0] + 20.0 * t_[0], tip[1] + 20.0 * t_[1])
+    # the nose sits by the steep face; a neck goes from it straight out beside the face past the tips (it clears the next
+    # tooth's slope), the arm from there to the pivot keeps clear of the tips (until 0.17 rev. it was the hull of the nose
+    # and the pivot minus the tips' circle -- the nose was cut off)
+    ro = WCLICK_R[1] + 1.8
+    A_ = (ro * math.cos(th), ro * math.sin(th))
+    cs = geo.CrossSection.hull(geo.CrossSection.circle(3.5, 32).translate(piv) + geo.CrossSection.circle(1.0, 24).translate(A_))
+    cs = cs - geo.CrossSection.circle(2.05, 24).translate(piv) - geo.CrossSection.circle(WCLICK_R[1] + 0.3, 96)
+    cs = cs + geo.CrossSection.hull(geo.CrossSection.circle(1.2, 24).translate(tip) + geo.CrossSection.circle(1.0, 24).translate(A_))
+    out.append(Part('winding click', 'drive', 'cut', to_x(cs, x1 - x0 - 0.2), COL['steel'], 'click_3mm', 'сталь',
+                    'собачка храповика завода, сталь 3 мм (ред. 0.17)'))
+    py, pz = yb + piv[0], zb + piv[1]
+    out.append(Part('winding click pin', 'drive', 'buy', cyl((226.5, py, pz), (x1 - 0.2, py, pz), 2.0, 16), COL['steel'], 'rod4x27',
+                    'сталь', 'ось собачки 4 мм, запрессована в щёку двигателя; вдоль оси собачку держат пружина и торец колеса завода (ред. 0.17)'))
+    out.append(spring('winding click spring', 'drive', (x0 - 3.2, py, pz), (x0 - 0.05, py, pz), 3.4,
+                      'spring_t_6_8', 'пружина кручения 6,8×0,6 мм на оси собачки, ножки на собачке и щёке, 2 Н·мм (ред. 0.17)', 'fixed',
+                      a='winding click', b='motor cheek 228'))
+    for sg in (-1, 1):
+        out.append(Part(f'winding ratchet pin {sg:+d}', 'drive', 'buy', cyl((x0 - 0.3, yb + sg * 11.0, zb), (x1 + 3.0, yb + sg * 11.0, zb), 1.0, 12),
+                        COL['steel'], 'pin2x6', 'сталь', 'штифт храповика в колесо завода (ред. 0.17)'))
+    return out
+
 
 def drive(st):
     parts = []
@@ -3267,6 +3583,14 @@ def drive(st):
     yw, zw = yb, zb + 1.5 * (54 + 18) / 2
     parts.append(Part('winding pinion', 'drive', 'buy', gear_x(18, 1.5, yw, zw, xc, 6, mesh_phase(54, 0.0, (yb, zb), 18, (yw, zw))), COL['steel'], 'pinion18_m15_steel', 'сталь',
                       'шестерня 18 зубьев m 1,5, ширина 6 мм, сталь, покупная (ред. 0.14)'))
+    # rev. 0.17: the winding click (the crank's note had 'a ratchet and a click on the barrel's arbor', and none was built:
+    # let go of the crank, the spring ran back through the gears). A steel ratchet (20 teeth, 3 mm) on the arbor, pinned
+    # to the winding gear's inner face (the gear is fixed on the arbor); a steel click on a 4 mm pin pressed into the motor cheek, a
+    # torsion spring on the pin holds its nose in the teeth. The arbor winds turning back about +X (clockwise seen from
+    # the right), the click stops it turning forward; at 6.8 N m (the spring wound full) the steep face takes 360 N at
+    # R 19: 3 mm steel, 120 MPa in the click's neck
+    for q in winding_click(yb, zb):
+        parts.append(q)
     # rev. 0.15: the pinion and the crank had no axle (they hung on the gear's teeth); a 6 mm stub pressed into the motor
     # cheek carries them
     parts.append(Part('winding pinion axle', 'drive', 'buy', cyl((226.5, yw, zw), (xc + 20.5, yw, zw), 3.0, 24), COL['steel'],
@@ -3649,10 +3973,16 @@ def copy_part(p):
     return copy.copy(p)
 
 
+def esc_cams(st):
+    """rev. 0.17: the escapement switches' cams and their followers on the cycle shaft (escsw.py)"""
+    import escsw
+    return escsw.cam_parts(st, Part, COL)
+
+
 def build(st):
     out = []
     for fn in (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle, reading, carriage,
-               escapement, carriage_release, ribbon, drive, height, carriage_motor):
+               escapement, esc_cams, carriage_release, ribbon, drive, height, carriage_motor):
         out += _memo_call(fn, st)
     import supports as SUP
     out += SUP.parts(st, Part, COL)                 # rev. 0.14: base plate, comb bridge, E-clips (physics checks)

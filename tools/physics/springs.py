@@ -129,8 +129,9 @@ def build():
                   part='bksp link spring', note='«остаток забирает пружина в тяге»; числа нет; подбор по стенду Э2; ред. 0.16e: деталь в модели'))
     out.append(sp('back link spring', 'back link', 'back lever B', 'compression (в тяге)', source='note back link; main.tex', status='missing',
                   part='back link spring', note='подбор по стенду Э2; ред. 0.16e: деталь в модели'))
-    out.append(sp('memory lever M return spring', 'memory lever M', 'escapement bracket', 'torsion', source='main.tex §«Спуск»: «пружина M возвращает его на упор нуля»',
-                  status='missing', part='memory lever M return spring', note='подбор по стенду Э2; ред. 0.16e: деталь в модели: кручения над ступицей M'))
+    out.append(sp('memory lever M return spring', 'M return cord', 'M return spring post', 'extension (шнур на ступице M)', k=0.0024, preload=0.12, travel=16.7,
+                  source='ред. 0.17: escsw.MCORD — 0,12 Н в нуле, 0,16 Н при w = 17 на радиусе 9,4 мм (1,1–1,5 Н·мм)', status='decided',
+                  part='memory lever M return spring', note='ред. 0.17: растяжения на стойке средней плиты, шнур в канавке ступицы M (была кручения над ступицей: там теперь втулка клина)'))
     out.append(sp('memory holding pawl spring', 'memory holding pawl', 'memory lever M', 'flat', source='main.tex: собачка M в храповом секторе', status='missing',
                   part='memory holding pawl spring', note='ред. 0.16e: деталь в модели: проволочная ножка на рычаге M'))
     out.append(sp('stop carrier spring', 'stop carrier', 'stop carrier rod clip 0', 'compression', source='note stop carrier: «пружина к ролику»', status='missing',
@@ -171,6 +172,33 @@ def build():
                   part='cycle stop latch spring', note='ред. 0.16e: деталь в модели: кручения на оси защёлки'))
     out.append(sp('detent pawl return', 'detent pawl', 'detent pawl peg', 'extension', source='фиксатор позиции: клин уводит тяга; обратно?', status='missing',
                   part='detent pawl spring', note='ред. 0.16e: деталь в модели: растяжения от ползуна к штырю на основании П-рамы'))
+    # rev. 0.17: springs of the parts built in 0.17
+    out.append(sp('winding click spring', 'winding click', 'motor cheek 228', 'torsion', preload=2.0, unit='N*mm',
+                  source='ред. 0.17: собачка храповика завода', status='decided', part='winding click spring',
+                  note='держит нос собачки в зубьях храповика'))
+    # rev. 0.17: the escapement's switches (tools/model/escsw.py)
+    for i in (1, 2):
+        out.append(sp(f'finger guard spring {i}', 'finger guard', 'escapement bracket', 'compression', preload=0.3,
+                      source='ред. 0.17: щиток пальца U', status='decided', part=f'finger guard spring {i}',
+                      note='держит щиток вверху: его фаска выводит палец U против пружины пальца (0,15 Н)'))
+    out.append(sp('W latch spring', 'W latch pawl', 'W wire bracket', 'torsion', preload=0.1,
+                  source='ред. 0.17: собачка тяги Y', status='decided', part='W latch spring', note='опускает собачку на храповую планку'))
+    out.append(sp('margin lock spring', 'margin lock bellcrank', 'escapement bracket', 'torsion', preload=0.2,
+                  source='ред. 0.17: запор на правом поле', status='decided', part='margin lock spring', note='выдвигает штырь из упора полей'))
+    out.append(sp('bell spring', 'bell lever', 'bell bracket', 'torsion', preload=0.3,
+                  source='ред. 0.17: звонок', status='decided', part='bell spring', note='бросает молоточек на чашку'))
+    out.append(sp('M coupling fork spring', 'M coupling fork', 'escapement bracket', 'compression', preload=0.4,
+                  source='ред. 0.17: вилка втулки клина M', status='decided', part='M coupling fork spring',
+                  note='прижимает вилку вниз; тросы A и Ab поднимают её на 1,1 мм'))
+    out.append(sp('M sector spring', 'memory ratchet sector', 'escapement bracket', 'compression', preload=0.3,
+                  source='ред. 0.17: подъёмный храповой сектор M', status='decided', part='M sector spring',
+                  note='прижимает сектор головкой стержня к верхней плите; тросы R и Rb поднимают его на 1,6 мм'))
+    out.append(sp('M coupling lever spring', 'M coupling lever', 'memory lever M', 'flat', preload=0.15,
+                  source='ред. 0.17: рычажок клина M', status='decided', part='M coupling lever spring',
+                  note='давит внутреннее плечо рычажка на буртик втулки: клин выведен'))
+    out.append(sp('escapement stop finger spring', 'escapement stop finger pin', 'escapement stop', 'flat', preload=0.15,
+                  source='ред. 0.17: палец U', status='decided', part='escapement stop finger spring',
+                  note='проволочная, вводит палец U в зубья, когда щиток опущен'))
     return out
 
 
@@ -186,8 +214,11 @@ PRESSES = {
     'line space pawl spring': 'carriage end plate -1',   # its shield is printed with the plate (0.16d)
     'back pawl spring': 'back pawl guard',
     'memory lever M return spring': 'memory zero stop',
+    'M coupling lever spring': 'M coupling sleeve',              # rev. 0.17: the lever's inner end on the sleeve's flange
     'memory holding pawl spring': 'memory ratchet sector',
     'carriage release key spring': 'carriage release bracket',   # rev. 0.16h: on the rest lug under the sheath stop
+    'winding click spring': 'winding ratchet',                   # rev. 0.17
+    'escapement stop finger spring': 'escapement stop finger pin',
 }
 
 

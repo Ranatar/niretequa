@@ -220,6 +220,21 @@
    ]
   },
   {
+   "file": "click_3mm__winding_click.stl",
+   "bom": "click_3mm",
+   "qty": 1,
+   "names": [
+    "winding click"
+   ],
+   "mat": "сталь",
+   "note": "собачка храповика завода, сталь 3 мм (ред. 0.17)",
+   "dims": [
+    2.8,
+    24.8,
+    7.2
+   ]
+  },
+  {
    "file": "comb_plate__lock_bail.stl",
    "bom": "comb_plate",
    "qty": 1,
@@ -257,7 +272,7 @@
     "paper tube"
    ],
    "mat": "ПВХ",
-   "note": "труба 30 мм (ПВХ или печать), 230 мм, с прорезью",
+   "note": "труба 30 мм (ПВХ или печать), 230 мм, с прорезью к нижнему концу направляющей; в ней свёрнут хвост листа (ред. 0.17)",
    "dims": [
     230.0,
     30.0,
@@ -277,6 +292,21 @@
     500.0,
     525.0,
     4.0
+   ]
+  },
+  {
+   "file": "ratchet20_3mm__winding_ratchet.stl",
+   "bom": "ratchet20_3mm",
+   "qty": 1,
+   "names": [
+    "winding ratchet"
+   ],
+   "mat": "сталь",
+   "note": "храповик завода: 20 зубьев, Ø42, сталь 3 мм, на оси барабана, двумя штифтами к колесу завода (ред. 0.17)",
+   "dims": [
+    3.0,
+    41.7,
+    41.7
    ]
   },
   {
@@ -616,6 +646,36 @@
    ]
   },
   {
+   "file": "bell_cup_10__bell_cup.stl",
+   "bom": "bell_cup_10",
+   "qty": 1,
+   "names": [
+    "bell cup"
+   ],
+   "mat": "латунь",
+   "note": "чашка звонка Ø10, латунь, на шпильке М2 (ред. 0.17)",
+   "dims": [
+    10.0,
+    10.0,
+    8.0
+   ]
+  },
+  {
+   "file": "bell_hammer__bell_hammer.stl",
+   "bom": "bell_hammer",
+   "qty": 1,
+   "names": [
+    "bell hammer"
+   ],
+   "mat": "сталь",
+   "note": "молоточек звонка: стальная проволока 2 мм с шариком 3,2 мм, в натяг в рычаг (ред. 0.17)",
+   "dims": [
+    3.2,
+    3.2,
+    5.1
+   ]
+  },
+  {
    "file": "bowden_end__H_cable_end_O_x2.stl",
    "bom": "bowden_end",
    "qty": 2,
@@ -682,18 +742,216 @@
    ]
   },
   {
-   "file": "cable_end__dog_release_wire_end.stl",
+   "file": "cable_end__A_wire_anchor.stl",
    "bom": "cable_end",
    "qty": 1,
    "names": [
-    "dog release wire end"
+    "A wire anchor"
    ],
    "mat": "сталь",
-   "note": "наконечник троса освобождения каретки в гнезде хвоста собачки (ред. 0.16e)",
+   "note": "наконечник троса A в плече коромысла кулачка (ред. 0.17)",
+   "dims": [
+    1.2,
+    12.1,
+    1.2
+   ]
+  },
+  {
+   "file": "cable_end__A_wire_end_x2.stl",
+   "bom": "cable_end",
+   "qty": 2,
+   "names": [
+    "A wire end",
+    "Ab wire end"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса A под ушком: вилка втулки M (кулачок escG) (ред. 0.17)",
    "dims": [
     2.0,
     2.0,
+    13.5
+   ]
+  },
+  {
+   "file": "cable_end__Ab_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "Ab wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса Ab за нижним плечом качалки включателей (ред. 0.17)",
+   "dims": [
+    7.5,
+    2.0,
     2.0
+   ]
+  },
+  {
+   "file": "cable_end__D_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "D wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса D в плече коромысла кулачка (ред. 0.17)",
+   "dims": [
+    1.2,
+    11.0,
+    1.2
+   ]
+  },
+  {
+   "file": "cable_end__G_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "G wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса G в плече коромысла кулачка (ред. 0.17)",
+   "dims": [
+    1.2,
+    10.4,
+    1.2
+   ]
+  },
+  {
+   "file": "cable_end__G_wire_end.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "G wire end"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса G с концом троса: щиток пальца U (кулачок escG) (ред. 0.17)",
+   "dims": [
+    2.0,
+    2.0,
+    22.3
+   ]
+  },
+  {
+   "file": "cable_end__R_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "R wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса R в плече коромысла кулачка (ред. 0.17)",
+   "dims": [
+    1.2,
+    11.9,
+    1.2
+   ]
+  },
+  {
+   "file": "cable_end__R_wire_end_x2.stl",
+   "bom": "cable_end",
+   "qty": 2,
+   "names": [
+    "R wire end",
+    "Rb wire end"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса R под ушком: сектор M (кулачок escR) (ред. 0.17)",
+   "dims": [
+    2.0,
+    2.0,
+    19.8
+   ]
+  },
+  {
+   "file": "cable_end__Rb_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "Rb wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса Rb за нижним плечом качалки включателей (ред. 0.17)",
+   "dims": [
+    7.1,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "cable_end__W_latch_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "W latch wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса собачки тяги Y за отогнутым ушком запорной тяги (ред. 0.17)",
+   "dims": [
+    10.1,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "cable_end__W_latch_wire_end.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "W latch wire end"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса собачки тяги Y в хвосте собачки (ред. 0.17)",
+   "dims": [
+    4.8,
+    16.9,
+    1.2
+   ]
+  },
+  {
+   "file": "cable_end__dog_release_wire_end_x2.stl",
+   "bom": "cable_end",
+   "qty": 2,
+   "names": [
+    "dog release wire end",
+    "dog cycle wire end"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса освобождения каретки в гнезде хвоста собачки (ред. 0.17)",
+   "dims": [
+    2.0,
+    6.1,
+    2.0
+   ]
+  },
+  {
+   "file": "cable_end__margin_lock_wire_anchor.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "margin lock wire anchor"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса запора на правом поле за отогнутым ушком запорной тяги (ред. 0.17)",
+   "dims": [
+    9.1,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "cable_end__margin_lock_wire_end.stl",
+   "bom": "cable_end",
+   "qty": 1,
+   "names": [
+    "margin lock wire end"
+   ],
+   "mat": "сталь",
+   "note": "наконечник троса запора на правом поле в выходном плече рычажка (ред. 0.17)",
+   "dims": [
+    6.1,
+    1.1,
+    2.3
    ]
   },
   {
@@ -754,6 +1012,21 @@
     2.6,
     23.9,
     2.6
+   ]
+  },
+  {
+   "file": "cord_0_5__M_return_cord.stl",
+   "bom": "cord_0_5",
+   "qty": 1,
+   "names": [
+    "M return cord"
+   ],
+   "mat": "полиэфир",
+   "note": "шнур возврата M 0,5 мм: в канавке ступицы M (закреплён в ней узлом), от неё к пружине (ред. 0.17)",
+   "dims": [
+    17.7,
+    19.8,
+    0.5
    ]
   },
   {
@@ -1332,6 +1605,21 @@
    ]
   },
   {
+   "file": "pin1_5x5_5__escapement_stop_finger_pin.stl",
+   "bom": "pin1_5x5_5",
+   "qty": 1,
+   "names": [
+    "escapement stop finger pin"
+   ],
+   "mat": "сталь",
+   "note": "штифт Ø1,5 в ползуне пальца U, вниз под рычаг: по нему щиток выводит палец (ред. 0.17)",
+   "dims": [
+    1.5,
+    1.5,
+    5.4
+   ]
+  },
+  {
    "file": "pin1_8x4_5__O_rod_A_pin.stl",
    "bom": "pin1_8x4_5",
    "qty": 1,
@@ -1359,6 +1647,36 @@
     1.0,
     1.0,
     2.0
+   ]
+  },
+  {
+   "file": "pin1x4__M_coupling_lever_pin.stl",
+   "bom": "pin1x4",
+   "qty": 1,
+   "names": [
+    "M coupling lever pin"
+   ],
+   "mat": "сталь",
+   "note": "ось рычажка клина Ø1×4, запрессована в щёки M (ред. 0.17)",
+   "dims": [
+    4.0,
+    2.9,
+    1.0
+   ]
+  },
+  {
+   "file": "pin1x5__bell_finger_pin.stl",
+   "bom": "pin1x5",
+   "qty": 1,
+   "names": [
+    "bell finger pin"
+   ],
+   "mat": "сталь",
+   "note": "штифт пальца звонка (ред. 0.17)",
+   "dims": [
+    1.0,
+    1.0,
+    5.0
    ]
   },
   {
@@ -1562,6 +1880,21 @@
    ]
   },
   {
+   "file": "pin2x5_5__margin_lock_pin.stl",
+   "bom": "pin2x5_5",
+   "qty": 1,
+   "names": [
+    "margin lock pin"
+   ],
+   "mat": "сталь",
+   "note": "штырь запора клавиш в упоре полей: выступает на 2 мм из правой грани, его вдвигает упор правого поля (ред. 0.17)",
+   "dims": [
+    5.5,
+    2.0,
+    2.0
+   ]
+  },
+  {
    "file": "pin2x6__hammer_sear_pin.stl",
    "bom": "pin2x6",
    "qty": 1,
@@ -1572,6 +1905,22 @@
    "note": "ось шептала (ред. 0.14; 0.16h: на 0,4 мм длиннее — под кольцо)",
    "dims": [
     5.8,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "pin2x6__winding_ratchet_pin_-1_x2.stl",
+   "bom": "pin2x6",
+   "qty": 2,
+   "names": [
+    "winding ratchet pin -1",
+    "winding ratchet pin +1"
+   ],
+   "mat": "сталь",
+   "note": "штифт храповика в колесо завода (ред. 0.17)",
+   "dims": [
+    6.3,
     2.0,
     2.0
    ]
@@ -1792,6 +2141,24 @@
     3.0,
     3.0,
     26.5
+   ]
+  },
+  {
+   "file": "pin3x8__case_deck_rest_-120_pin_x4.stl",
+   "bom": "pin3x8",
+   "qty": 4,
+   "names": [
+    "case deck rest -120 pin",
+    "case deck rest -55 pin",
+    "case deck rest +55 pin",
+    "case deck rest +120 pin"
+   ],
+   "mat": "сталь",
+   "note": "штифт 3×8 ГОСТ 3128: в натяг в опору и в отверстие Ø3 в бруске гребёнки (ред. 0.17)",
+   "dims": [
+    3.0,
+    3.0,
+    8.0
    ]
   },
   {
@@ -2074,6 +2441,21 @@
    ]
   },
   {
+   "file": "rod2x12__back_switch_axle.stl",
+   "bom": "rod2x12",
+   "qty": 1,
+   "names": [
+    "back switch axle"
+   ],
+   "mat": "сталь",
+   "note": "ось качалки включателей «назад на литеру»: запрессована в стенку качалок (ред. 0.17)",
+   "dims": [
+    2.0,
+    11.3,
+    2.0
+   ]
+  },
+  {
    "file": "rod2x22__carriage_release_axle.stl",
    "bom": "rod2x22",
    "qty": 1,
@@ -2132,6 +2514,82 @@
     2.0,
     9.6,
     24.0
+   ]
+  },
+  {
+   "file": "rod2x28_head__finger_guard_rod_1_x2.stl",
+   "bom": "rod2x28_head",
+   "qty": 2,
+   "names": [
+    "finger guard rod 1",
+    "finger guard rod 2"
+   ],
+   "mat": "сталь",
+   "note": "стержень щитка Ø2 с головкой Ø3,5: вставляется сверху сквозь отверстие верхней плиты, запрессован в среднюю плиту, щиток скользит по нему, головка — его верхний упор (ред. 0.17)",
+   "dims": [
+    3.5,
+    3.5,
+    28.0
+   ]
+  },
+  {
+   "file": "rod2x40__esc_follower_axle.stl",
+   "bom": "rod2x40",
+   "qty": 1,
+   "names": [
+    "esc follower axle"
+   ],
+   "mat": "сталь",
+   "note": "ось коромысел кулачков спуска (ред. 0.17)",
+   "dims": [
+    40.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "rod2x6__margin_lock_axle.stl",
+   "bom": "rod2x6",
+   "qty": 1,
+   "names": [
+    "margin lock axle"
+   ],
+   "mat": "сталь",
+   "note": "ось рычажка запора: в натяг в верхнюю плиту кронштейна спуска, сверху кольцо (ред. 0.17)",
+   "dims": [
+    2.0,
+    2.0,
+    5.6
+   ]
+  },
+  {
+   "file": "rod2x9__W_latch_axle.stl",
+   "bom": "rod2x9",
+   "qty": 1,
+   "names": [
+    "W latch axle"
+   ],
+   "mat": "сталь",
+   "note": "ось собачки тяги Y (ред. 0.17)",
+   "dims": [
+    9.1,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "rod2x9__bell_axle.stl",
+   "bom": "rod2x9",
+   "qty": 1,
+   "names": [
+    "bell axle"
+   ],
+   "mat": "сталь",
+   "note": "ось рычага звонка (ред. 0.17)",
+   "dims": [
+    2.0,
+    2.0,
+    5.1
    ]
   },
   {
@@ -2222,6 +2680,21 @@
     3.0,
     16.0,
     3.0
+   ]
+  },
+  {
+   "file": "rod3x21__M_coupling_fork_rod.stl",
+   "bom": "rod3x21",
+   "qty": 1,
+   "names": [
+    "M coupling fork rod"
+   ],
+   "mat": "сталь",
+   "note": "стержень вилки Ø3: вставляется сверху сквозь верхнюю плиту кронштейна, запрессован в неё (ред. 0.17)",
+   "dims": [
+    3.0,
+    3.0,
+    21.7
    ]
   },
   {
@@ -2623,6 +3096,21 @@
    ]
   },
   {
+   "file": "rod4x27__winding_click_pin.stl",
+   "bom": "rod4x27",
+   "qty": 1,
+   "names": [
+    "winding click pin"
+   ],
+   "mat": "сталь",
+   "note": "ось собачки 4 мм, запрессована в щёку двигателя; вдоль оси собачку держат пружина и торец колеса завода (ред. 0.17)",
+   "dims": [
+    27.3,
+    4.0,
+    4.0
+   ]
+  },
+  {
    "file": "rod4x315__lever_pivot_rod.stl",
    "bom": "rod4x315",
    "qty": 1,
@@ -2958,6 +3446,36 @@
    ]
   },
   {
+   "file": "screw_m2_stud__bell_stud.stl",
+   "bom": "screw_m2_stud",
+   "qty": 1,
+   "names": [
+    "bell stud"
+   ],
+   "mat": "сталь",
+   "note": "шпилька чашки звонка (ред. 0.17)",
+   "dims": [
+    2.0,
+    2.0,
+    2.7
+   ]
+  },
+  {
+   "file": "sector_stem__M_sector_stem.stl",
+   "bom": "sector_stem",
+   "qty": 1,
+   "names": [
+    "M sector stem"
+   ],
+   "mat": "сталь",
+   "note": "стержень сектора M: квадрат 2,8 мм с головкой, вставляется сверху сквозь окно верхней плиты, запрессован в гнездо сектора (ред. 0.17)",
+   "dims": [
+    4.4,
+    4.4,
+    22.3
+   ]
+  },
+  {
    "file": "shaft8x160__shaft.stl",
    "bom": "shaft8x160",
    "qty": 1,
@@ -2970,6 +3488,91 @@
     8.0,
     8.0,
     160.2
+   ]
+  },
+  {
+   "file": "sheath_ferrule__G_cam_sheath_stop_x4.stl",
+   "bom": "sheath_ferrule",
+   "qty": 4,
+   "names": [
+    "G cam sheath stop",
+    "A cam sheath stop",
+    "D cam sheath stop",
+    "R cam sheath stop"
+   ],
+   "mat": "сталь",
+   "note": "упор оболочки троса G у кулачка: втулка в колодке стойки коромысел (ред. 0.17)",
+   "dims": [
+    3.2,
+    7.5,
+    3.2
+   ]
+  },
+  {
+   "file": "sheath_ferrule__G_sheath_stop_x7.stl",
+   "bom": "sheath_ferrule",
+   "qty": 7,
+   "names": [
+    "G sheath stop",
+    "A sheath stop",
+    "Ab sheath stop",
+    "R sheath stop",
+    "Rb sheath stop",
+    "Ab key sheath stop",
+    "Rb key sheath stop"
+   ],
+   "mat": "сталь",
+   "note": "упор оболочки троса G: втулка, запрессованная снизу сквозь среднюю плиту кронштейна спуска (ред. 0.17)",
+   "dims": [
+    3.2,
+    3.2,
+    6.0
+   ]
+  },
+  {
+   "file": "sheath_ferrule__W_latch_cam_sheath_stop_x2.stl",
+   "bom": "sheath_ferrule",
+   "qty": 2,
+   "names": [
+    "W latch cam sheath stop",
+    "margin lock cam sheath stop"
+   ],
+   "mat": "сталь",
+   "note": "упор оболочки троса собачки тяги Y у запорной тяги (ред. 0.17)",
+   "dims": [
+    7.0,
+    3.2,
+    3.2
+   ]
+  },
+  {
+   "file": "sheath_ferrule__W_latch_sheath_stop.stl",
+   "bom": "sheath_ferrule",
+   "qty": 1,
+   "names": [
+    "W latch sheath stop"
+   ],
+   "mat": "сталь",
+   "note": "упор оболочки троса собачки тяги Y на стойке собачки (ред. 0.17)",
+   "dims": [
+    3.2,
+    6.3,
+    3.2
+   ]
+  },
+  {
+   "file": "sheath_ferrule__margin_lock_sheath_stop.stl",
+   "bom": "sheath_ferrule",
+   "qty": 1,
+   "names": [
+    "margin lock sheath stop"
+   ],
+   "mat": "сталь",
+   "note": "упор оболочки троса запора на правом поле (ред. 0.17)",
+   "dims": [
+    8.1,
+    3.2,
+    3.2
    ]
   },
   {
@@ -3185,6 +3788,22 @@
    ]
   },
   {
+   "file": "spring_c_3_4x20__finger_guard_spring_1_x2.stl",
+   "bom": "spring_c_3_4x20",
+   "qty": 2,
+   "names": [
+    "finger guard spring 1",
+    "finger guard spring 2"
+   ],
+   "mat": "сталь",
+   "note": "пружина сжатия 3,4×0,3 мм на стержне щитка: от средней плиты под щиток, 0,3 Н (ред. 0.17)",
+   "dims": [
+    3.4,
+    3.4,
+    20.1
+   ]
+  },
+  {
    "file": "spring_c_3_5x17__rotate_slider_return_spring_r1_x4.stl",
    "bom": "spring_c_3_5x17",
    "qty": 4,
@@ -3210,10 +3829,10 @@
     "escapement dog spring"
    ],
    "mat": "сталь",
-   "note": "пружина сжатия 3×0,3 мм, 7 мм, на тросе освобождения между собачкой и упором оболочки, 0,3 Н (ред. 0.16e)",
+   "note": "пружина сжатия 3×0,3 мм, 7 мм, на тросе освобождения между собачкой и упором оболочек, 0,3 Н (ред. 0.16e)",
    "dims": [
     3.0,
-    7.0,
+    5.9,
     3.0
    ]
   },
@@ -3278,6 +3897,36 @@
    ]
   },
   {
+   "file": "spring_c_4_8x17__M_sector_spring.stl",
+   "bom": "spring_c_4_8x17",
+   "qty": 1,
+   "names": [
+    "M sector spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина сжатия 4,8×0,4 мм на стержне сектора: от верхней плиты на сектор, 0,3 Н (ред. 0.17)",
+   "dims": [
+    4.8,
+    4.8,
+    14.4
+   ]
+  },
+  {
+   "file": "spring_c_5_2x9__M_coupling_fork_spring.stl",
+   "bom": "spring_c_5_2x9",
+   "qty": 1,
+   "names": [
+    "M coupling fork spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина сжатия 5,2×0,4 мм на стержне вилки: от верхней плиты на вилку, 0,4 Н (ред. 0.17)",
+   "dims": [
+    5.2,
+    5.2,
+    8.7
+   ]
+  },
+  {
    "file": "spring_e_1_7x0_15__escapement_stop_return_spring.stl",
    "bom": "spring_e_1_7x0_15",
    "qty": 1,
@@ -3290,6 +3939,21 @@
     91.8,
     1.7,
     1.7
+   ]
+  },
+  {
+   "file": "spring_e_2_4x0_2__memory_lever_M_return_spring.stl",
+   "bom": "spring_e_2_4x0_2",
+   "qty": 1,
+   "names": [
+    "memory lever M return spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина растяжения 2,4×0,2 мм: от стойки на средней плите к шнуру на ступице M; 0,12 Н в нуле, 0,16 Н при w = 17 (1,1–1,5 Н·мм) (ред. 0.17: была пружиной кручения над ступицей M, там теперь втулка)",
+   "dims": [
+    10.9,
+    12.2,
+    2.4
    ]
   },
   {
@@ -3512,21 +4176,6 @@
    ]
   },
   {
-   "file": "spring_t_14__memory_lever_M_return_spring.stl",
-   "bom": "spring_t_14",
-   "qty": 1,
-   "names": [
-    "memory lever M return spring"
-   ],
-   "mat": "сталь",
-   "note": "пружина кручения 14×0,6 мм над ступицей M, ножки на M и на задней стойке, 0,9 Н·(26 мм) (ред. 0.16e)",
-   "dims": [
-    14.0,
-    14.0,
-    4.8
-   ]
-  },
-  {
    "file": "spring_t_2_1__line_space_pawl_spring.stl",
    "bom": "spring_t_2_1",
    "qty": 1,
@@ -3539,6 +4188,21 @@
     1.0,
     2.1,
     2.1
+   ]
+  },
+  {
+   "file": "spring_t_3_2__W_latch_spring.stl",
+   "bom": "spring_t_3_2",
+   "qty": 1,
+   "names": [
+    "W latch spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина кручения 3,2×0,3 мм на оси собачки тяги Y: опускает её на планку, 0,1 Н на зубе (ред. 0.17)",
+   "dims": [
+    1.4,
+    3.2,
+    3.2
    ]
   },
   {
@@ -3602,6 +4266,36 @@
    ]
   },
   {
+   "file": "spring_t_3_6__bell_spring.stl",
+   "bom": "spring_t_3_6",
+   "qty": 1,
+   "names": [
+    "bell spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина кручения 3,6×0,3 мм на оси рычага звонка: бросает молоточек на чашку, 0,3 Н на пальце (ред. 0.17)",
+   "dims": [
+    3.6,
+    3.6,
+    2.1
+   ]
+  },
+  {
+   "file": "spring_t_3_6__margin_lock_spring.stl",
+   "bom": "spring_t_3_6",
+   "qty": 1,
+   "names": [
+    "margin lock spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина кручения 3,6×0,3 мм на оси рычажка: выдвигает штырь, когда упор уходит (ред. 0.17)",
+   "dims": [
+    3.6,
+    3.6,
+    2.0
+   ]
+  },
+  {
    "file": "spring_t_5__memory_pawl_spring_B.stl",
    "bom": "spring_t_5",
    "qty": 1,
@@ -3659,6 +4353,21 @@
     2.6,
     5.4,
     5.4
+   ]
+  },
+  {
+   "file": "spring_t_6_8__winding_click_spring.stl",
+   "bom": "spring_t_6_8",
+   "qty": 1,
+   "names": [
+    "winding click spring"
+   ],
+   "mat": "сталь",
+   "note": "пружина кручения 6,8×0,6 мм на оси собачки, ножки на собачке и щёке, 2 Н·мм (ред. 0.17)",
+   "dims": [
+    3.1,
+    6.8,
+    6.8
    ]
   },
   {
@@ -4001,6 +4710,36 @@
    ]
   },
   {
+   "file": "wire_spring_0_4__M_coupling_lever_spring.stl",
+   "bom": "wire_spring_0_4",
+   "qty": 1,
+   "names": [
+    "M coupling lever spring"
+   ],
+   "mat": "сталь",
+   "note": "проволочная пружина 0,4 мм: заделана в щёку M, ножкой давит внутреннее плечо рычажка вниз — клин выведен (ред. 0.17)",
+   "dims": [
+    2.4,
+    1.8,
+    1.3
+   ]
+  },
+  {
+   "file": "wire_spring_0_6__escapement_stop_finger_spring.stl",
+   "bom": "wire_spring_0_6",
+   "qty": 1,
+   "names": [
+    "escapement stop finger spring"
+   ],
+   "mat": "сталь",
+   "note": "проволочная пружина 0,6 мм: заделана в конец рычага U, ножкой давит штифт пальца к колесу, 0,15 Н (ред. 0.17)",
+   "dims": [
+    2.7,
+    0.8,
+    3.0
+   ]
+  },
+  {
    "file": "wire_spring_0_7__memory_holding_pawl_spring.stl",
    "bom": "wire_spring_0_7",
    "qty": 1,
@@ -4037,7 +4776,7 @@
     "bracket M5 0013",
     "bracket M5 0014",
     "bracket M5 0015",
-    "bracket M5 0382"
+    "bracket M5 0370"
    ],
    "mat": "алюминий",
    "note": "уголок 20×20 для профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
@@ -4055,7 +4794,7 @@
     "grub M2 0037",
     "grub M2 0038",
     "grub M2 0039",
-    "grub M2 0140"
+    "grub M2 0139"
    ],
    "mat": "сталь",
    "note": "установочный винт M2×5 с плоским концом: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
@@ -4066,12 +4805,12 @@
    ]
   },
   {
-   "file": "grubM3x12__grub_M3_0052_x2.stl",
+   "file": "grubM3x12__grub_M3_0051_x2.stl",
    "bom": "grubM3x12",
    "qty": 2,
    "names": [
-    "grub M3 0052",
-    "grub M3 0053"
+    "grub M3 0051",
+    "grub M3 0052"
    ],
    "mat": "сталь",
    "note": "установочный винт M3×12 с плоским концом: cam lift — cycle shaft (ред. 0.16b, fasteners.py)",
@@ -4082,12 +4821,12 @@
    ]
   },
   {
-   "file": "grubM3x20__grub_M3_0219_x2.stl",
+   "file": "grubM3x20__grub_M3_0215_x2.stl",
    "bom": "grubM3x20",
    "qty": 2,
    "names": [
-    "grub M3 0219",
-    "grub M3 0404"
+    "grub M3 0215",
+    "grub M3 0392"
    ],
    "mat": "сталь",
    "note": "установочный винт M3×20 с плоским концом: pulley and detent wheel — guide rod (ред. 0.16b, fasteners.py)",
@@ -4098,11 +4837,11 @@
    ]
   },
   {
-   "file": "grubM3x4__grub_M3_0054.stl",
+   "file": "grubM3x4__grub_M3_0053.stl",
    "bom": "grubM3x4",
    "qty": 1,
    "names": [
-    "grub M3 0054"
+    "grub M3 0053"
    ],
    "mat": "сталь",
    "note": "установочный винт M3×4 с плоским концом: cam rotate return — cycle shaft (ред. 0.16b, fasteners.py)",
@@ -4113,11 +4852,13 @@
    ]
   },
   {
-   "file": "grubM3x8__grub_M3_0055.stl",
+   "file": "grubM3x8__grub_M3_0054_x3.stl",
    "bom": "grubM3x8",
-   "qty": 1,
+   "qty": 3,
    "names": [
-    "grub M3 0055"
+    "grub M3 0054",
+    "grub M3 0407",
+    "grub M3 0408"
    ],
    "mat": "сталь",
    "note": "установочный винт M3×8 с плоским концом: cam lift return — cycle shaft (ред. 0.16b, fasteners.py)",
@@ -4135,18 +4876,18 @@
     "insert M2 0037",
     "insert M2 0038",
     "insert M2 0039",
-    "insert M2 0045",
+    "insert M2 0044",
+    "insert M2 0046",
     "insert M2 0047",
-    "insert M2 0048",
-    "insert M2 0140",
-    "insert M2 0195",
-    "insert M2 0196",
+    "insert M2 0139",
+    "insert M2 0192",
+    "insert M2 0193",
+    "insert M2 0373",
+    "insert M2 0374",
+    "insert M2 0376",
+    "insert M2 0377",
     "insert M2 0385",
-    "insert M2 0386",
-    "insert M2 0388",
-    "insert M2 0389",
-    "insert M2 0397",
-    "insert M2 0423"
+    "insert M2 0430"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M2 под установочный винт: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
@@ -4157,23 +4898,23 @@
    ]
   },
   {
-   "file": "insertM3x3__insert_M3_0144_x13.stl",
+   "file": "insertM3x3__insert_M3_0143_x13.stl",
    "bom": "insertM3x3",
    "qty": 13,
    "names": [
+    "insert M3 0143",
     "insert M3 0144",
     "insert M3 0145",
     "insert M3 0146",
     "insert M3 0147",
     "insert M3 0148",
     "insert M3 0149",
-    "insert M3 0150",
+    "insert M3 0208",
+    "insert M3 0209",
+    "insert M3 0210",
+    "insert M3 0211",
     "insert M3 0212",
-    "insert M3 0213",
-    "insert M3 0214",
-    "insert M3 0215",
-    "insert M3 0216",
-    "insert M3 0217"
+    "insert M3 0213"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M3: case standoff front 0 — case front wall 2 (ред. 0.16b, fasteners.py)",
@@ -4184,10 +4925,11 @@
    ]
   },
   {
-   "file": "insertM3x4__insert_M3_0078_x50.stl",
+   "file": "insertM3x4__insert_M3_0077_x50.stl",
    "bom": "insertM3x4",
    "qty": 50,
    "names": [
+    "insert M3 0077",
     "insert M3 0078",
     "insert M3 0079",
     "insert M3 0080",
@@ -4230,14 +4972,13 @@
     "insert M3 0117",
     "insert M3 0118",
     "insert M3 0119",
-    "insert M3 0120",
+    "insert M3 0122",
     "insert M3 0123",
     "insert M3 0124",
     "insert M3 0125",
-    "insert M3 0126",
-    "insert M3 0393",
-    "insert M3 0394",
-    "insert M3 0396"
+    "insert M3 0381",
+    "insert M3 0382",
+    "insert M3 0384"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M3: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
@@ -4248,9 +4989,9 @@
    ]
   },
   {
-   "file": "insertM3x5__insert_M3_0034_x150.stl",
+   "file": "insertM3x5__insert_M3_0034_x154.stl",
    "bom": "insertM3x5",
-   "qty": 150,
+   "qty": 154,
    "names": [
     "insert M3 0034",
     "insert M3 0035",
@@ -4258,16 +4999,17 @@
     "insert M3 0040",
     "insert M3 0041",
     "insert M3 0042",
-    "insert M3 0043",
-    "insert M3 0051",
-    "insert M3 0056",
-    "insert M3 0151",
-    "insert M3 0152",
-    "insert M3 0183",
+    "insert M3 0050",
+    "insert M3 0055",
+    "insert M3 0150",
+    "insert M3 0181",
+    "insert M3 0197",
     "insert M3 0200",
-    "insert M3 0203",
-    "insert M3 0208",
-    "insert M3 0209",
+    "insert M3 0205",
+    "insert M3 0215",
+    "insert M3 0216",
+    "insert M3 0217",
+    "insert M3 0218",
     "insert M3 0219",
     "insert M3 0220",
     "insert M3 0221",
@@ -4353,6 +5095,7 @@
     "insert M3 0301",
     "insert M3 0302",
     "insert M3 0303",
+    "insert M3 0304",
     "insert M3 0305",
     "insert M3 0306",
     "insert M3 0307",
@@ -4363,6 +5106,7 @@
     "insert M3 0312",
     "insert M3 0313",
     "insert M3 0314",
+    "insert M3 0315",
     "insert M3 0316",
     "insert M3 0317",
     "insert M3 0318",
@@ -4377,31 +5121,32 @@
     "insert M3 0327",
     "insert M3 0328",
     "insert M3 0329",
-    "insert M3 0330",
-    "insert M3 0331",
     "insert M3 0332",
     "insert M3 0333",
-    "insert M3 0334",
-    "insert M3 0335",
     "insert M3 0336",
     "insert M3 0337",
-    "insert M3 0338",
-    "insert M3 0339",
-    "insert M3 0340",
     "insert M3 0341",
-    "insert M3 0344",
-    "insert M3 0345",
-    "insert M3 0348",
+    "insert M3 0342",
     "insert M3 0349",
+    "insert M3 0352",
     "insert M3 0353",
-    "insert M3 0354",
-    "insert M3 0361",
-    "insert M3 0364",
-    "insert M3 0365",
-    "insert M3 0369",
-    "insert M3 0404",
+    "insert M3 0357",
+    "insert M3 0392",
+    "insert M3 0399",
+    "insert M3 0406",
+    "insert M3 0407",
+    "insert M3 0408",
+    "insert M3 0410",
     "insert M3 0411",
-    "insert M3 0424"
+    "insert M3 0414",
+    "insert M3 0415",
+    "insert M3 0416",
+    "insert M3 0417",
+    "insert M3 0420",
+    "insert M3 0421",
+    "insert M3 0422",
+    "insert M3 0423",
+    "insert M3 0431"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M3: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
@@ -4412,16 +5157,16 @@
    ]
   },
   {
-   "file": "nutM2__nut_M2_0046_x6.stl",
+   "file": "nutM2__nut_M2_0045_x6.stl",
    "bom": "nutM2",
    "qty": 6,
    "names": [
-    "nut M2 0046",
-    "nut M2 0387",
-    "nut M2 0398",
+    "nut M2 0045",
+    "nut M2 0375",
+    "nut M2 0386",
+    "nut M2 0391",
     "nut M2 0403",
-    "nut M2 0415",
-    "nut M2 0417"
+    "nut M2 0424"
    ],
    "mat": "сталь",
    "note": "гайка M2: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -4432,15 +5177,15 @@
    ]
   },
   {
-   "file": "nutM3__nut_M3_0178_x5.stl",
+   "file": "nutM3__nut_M3_0176_x5.stl",
    "bom": "nutM3",
    "qty": 5,
    "names": [
+    "nut M3 0176",
     "nut M3 0178",
     "nut M3 0180",
     "nut M3 0182",
-    "nut M3 0184",
-    "nut M3 0207"
+    "nut M3 0204"
    ],
    "mat": "сталь",
    "note": "гайка M3: carriage end plate -1 — paper guide cheek -1 (ред. 0.16b, fasteners.py)",
@@ -4451,11 +5196,11 @@
    ]
   },
   {
-   "file": "screwM2x10__screw_M2_0423.stl",
+   "file": "screwM2x10__screw_M2_0430.stl",
    "bom": "screwM2x10",
    "qty": 1,
    "names": [
-    "screw M2 0423"
+    "screw M2 0430"
    ],
    "mat": "сталь",
    "note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
@@ -4466,12 +5211,12 @@
    ]
   },
   {
-   "file": "screwM2x12__screw_M2_0403_x2.stl",
+   "file": "screwM2x12__screw_M2_0391_x2.stl",
    "bom": "screwM2x12",
    "qty": 2,
    "names": [
-    "screw M2 0403",
-    "screw M2 0415"
+    "screw M2 0391",
+    "screw M2 0403"
    ],
    "mat": "сталь",
    "note": "винт M2×12 с цилиндрической головкой: U-frame base — lift drive bellcrank post (ред. 0.16b, fasteners.py)",
@@ -4482,11 +5227,11 @@
    ]
   },
   {
-   "file": "screwM2x14__screw_M2_0204.stl",
+   "file": "screwM2x14__screw_M2_0201.stl",
    "bom": "screwM2x14",
    "qty": 1,
    "names": [
-    "screw M2 0204"
+    "screw M2 0201"
    ],
    "mat": "сталь",
    "note": "винт M2×14 с цилиндрической головкой: stop feeler — U-frame base (ред. 0.16b, fasteners.py)",
@@ -4497,11 +5242,11 @@
    ]
   },
   {
-   "file": "screwM2x18__screw_M2_0389.stl",
+   "file": "screwM2x18__screw_M2_0377.stl",
    "bom": "screwM2x18",
    "qty": 1,
    "names": [
-    "screw M2 0389"
+    "screw M2 0377"
    ],
    "mat": "сталь",
    "note": "винт M2×18 с цилиндрической головкой: paper rest arm -1 — paper rest (ред. 0.16b, fasteners.py)",
@@ -4512,12 +5257,12 @@
    ]
   },
   {
-   "file": "screwM2x25__screw_M2_0387_x2.stl",
+   "file": "screwM2x25__screw_M2_0375_x2.stl",
    "bom": "screwM2x25",
    "qty": 2,
    "names": [
-    "screw M2 0387",
-    "screw M2 0417"
+    "screw M2 0375",
+    "screw M2 0424"
    ],
    "mat": "сталь",
    "note": "винт M2×25 с цилиндрической головкой: pusher guide hanger +1 — pusher guide (ред. 0.16b, fasteners.py)",
@@ -4528,12 +5273,12 @@
    ]
   },
   {
-   "file": "screwM2x4csk__screw_M2_0421_x2.stl",
+   "file": "screwM2x4csk__screw_M2_0428_x2.stl",
    "bom": "screwM2x4csk",
    "qty": 2,
    "names": [
-    "screw M2 0421",
-    "screw M2 0422"
+    "screw M2 0428",
+    "screw M2 0429"
    ],
    "mat": "сталь",
    "note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
@@ -4544,12 +5289,12 @@
    ]
   },
   {
-   "file": "screwM2x5__screw_M2_0047_x2.stl",
+   "file": "screwM2x5__screw_M2_0046_x2.stl",
    "bom": "screwM2x5",
    "qty": 2,
    "names": [
-    "screw M2 0047",
-    "screw M2 0048"
+    "screw M2 0046",
+    "screw M2 0047"
    ],
    "mat": "сталь",
    "note": "винт M2×5 с цилиндрической головкой: selector comb splice — selector comb (ред. 0.16b, fasteners.py)",
@@ -4560,22 +5305,22 @@
    ]
   },
   {
-   "file": "screwM2x6__screw_M2_0045_x12.stl",
+   "file": "screwM2x6__screw_M2_0044_x12.stl",
    "bom": "screwM2x6",
    "qty": 12,
    "names": [
-    "screw M2 0045",
-    "screw M2 0195",
-    "screw M2 0196",
+    "screw M2 0044",
+    "screw M2 0192",
+    "screw M2 0193",
+    "screw M2 0373",
+    "screw M2 0374",
     "screw M2 0385",
     "screw M2 0386",
+    "screw M2 0394",
+    "screw M2 0395",
+    "screw M2 0396",
     "screw M2 0397",
-    "screw M2 0398",
-    "screw M2 0406",
-    "screw M2 0407",
-    "screw M2 0408",
-    "screw M2 0409",
-    "screw M2 0410"
+    "screw M2 0398"
    ],
    "mat": "сталь",
    "note": "винт M2×6 с цилиндрической головкой: selector comb — selector comb keeper r1 (ред. 0.16b, fasteners.py)",
@@ -4586,17 +5331,17 @@
    ]
   },
   {
-   "file": "screwM2x8__screw_M2_0046_x7.stl",
+   "file": "screwM2x8__screw_M2_0045_x7.stl",
    "bom": "screwM2x8",
    "qty": 7,
    "names": [
-    "screw M2 0046",
-    "screw M2 0201",
-    "screw M2 0202",
-    "screw M2 0388",
-    "screw M2 0418",
-    "screw M2 0419",
-    "screw M2 0420"
+    "screw M2 0045",
+    "screw M2 0198",
+    "screw M2 0199",
+    "screw M2 0376",
+    "screw M2 0425",
+    "screw M2 0426",
+    "screw M2 0427"
    ],
    "mat": "сталь",
    "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -4607,10 +5352,12 @@
    ]
   },
   {
-   "file": "screwM3x10__screw_M3_0153_x28.stl",
+   "file": "screwM3x10__screw_M3_0151_x27.stl",
    "bom": "screwM3x10",
-   "qty": 28,
+   "qty": 27,
    "names": [
+    "screw M3 0151",
+    "screw M3 0152",
     "screw M3 0153",
     "screw M3 0154",
     "screw M3 0155",
@@ -4633,12 +5380,9 @@
     "screw M3 0172",
     "screw M3 0173",
     "screw M3 0174",
-    "screw M3 0175",
-    "screw M3 0176",
-    "screw M3 0183",
-    "screw M3 0207",
-    "screw M3 0208",
-    "screw M3 0209"
+    "screw M3 0181",
+    "screw M3 0204",
+    "screw M3 0205"
    ],
    "mat": "сталь",
    "note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
@@ -4649,12 +5393,12 @@
    ]
   },
   {
-   "file": "screwM3x12__screw_M3_0050_x2.stl",
+   "file": "screwM3x12__screw_M3_0049_x2.stl",
    "bom": "screwM3x12",
    "qty": 2,
    "names": [
-    "screw M3 0050",
-    "screw M3 0184"
+    "screw M3 0049",
+    "screw M3 0182"
    ],
    "mat": "сталь",
    "note": "винт M3×12 с цилиндрической головкой: U-frame arm and hammer post — U-frame base (ред. 0.16b, fasteners.py)",
@@ -4665,11 +5409,11 @@
    ]
   },
   {
-   "file": "screwM3x12csk__screw_M3_0182.stl",
+   "file": "screwM3x12csk__screw_M3_0180.stl",
    "bom": "screwM3x12csk",
    "qty": 1,
    "names": [
-    "screw M3 0182"
+    "screw M3 0180"
    ],
    "mat": "сталь",
    "note": "винт M3×12 потайной: U-frame base — lift output guide (ред. 0.16b, fasteners.py)",
@@ -4680,12 +5424,12 @@
    ]
   },
   {
-   "file": "screwM3x14__screw_M3_0178_x2.stl",
+   "file": "screwM3x14__screw_M3_0176_x2.stl",
    "bom": "screwM3x14",
    "qty": 2,
    "names": [
-    "screw M3 0178",
-    "screw M3 0180"
+    "screw M3 0176",
+    "screw M3 0178"
    ],
    "mat": "сталь",
    "note": "винт M3×14 с цилиндрической головкой: carriage end plate -1 — paper guide cheek -1 (ред. 0.16b, fasteners.py)",
@@ -4701,20 +5445,20 @@
    "qty": 15,
    "names": [
     "screw M3 0034",
+    "screw M3 0143",
     "screw M3 0144",
     "screw M3 0145",
     "screw M3 0146",
     "screw M3 0147",
     "screw M3 0148",
     "screw M3 0149",
-    "screw M3 0150",
-    "screw M3 0206",
+    "screw M3 0203",
+    "screw M3 0208",
+    "screw M3 0209",
+    "screw M3 0210",
+    "screw M3 0211",
     "screw M3 0212",
-    "screw M3 0213",
-    "screw M3 0214",
-    "screw M3 0215",
-    "screw M3 0216",
-    "screw M3 0217"
+    "screw M3 0213"
    ],
    "mat": "сталь",
    "note": "винт M3×6 с цилиндрической головкой: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
@@ -4725,31 +5469,33 @@
    ]
   },
   {
-   "file": "screwM3x8__screw_M3_0040_x156.stl",
+   "file": "screwM3x8__screw_M3_0040_x158.stl",
    "bom": "screwM3x8",
-   "qty": 156,
+   "qty": 158,
    "names": [
     "screw M3 0040",
     "screw M3 0041",
     "screw M3 0042",
-    "screw M3 0043",
-    "screw M3 0051",
+    "screw M3 0050",
+    "screw M3 0055",
     "screw M3 0056",
     "screw M3 0057",
-    "screw M3 0058",
+    "screw M3 0071",
     "screw M3 0072",
     "screw M3 0073",
     "screw M3 0074",
     "screw M3 0075",
     "screw M3 0076",
-    "screw M3 0077",
+    "screw M3 0140",
     "screw M3 0141",
     "screw M3 0142",
-    "screw M3 0143",
-    "screw M3 0151",
-    "screw M3 0152",
-    "screw M3 0210",
-    "screw M3 0211",
+    "screw M3 0150",
+    "screw M3 0206",
+    "screw M3 0207",
+    "screw M3 0216",
+    "screw M3 0217",
+    "screw M3 0218",
+    "screw M3 0219",
     "screw M3 0220",
     "screw M3 0221",
     "screw M3 0222",
@@ -4834,6 +5580,7 @@
     "screw M3 0301",
     "screw M3 0302",
     "screw M3 0303",
+    "screw M3 0304",
     "screw M3 0305",
     "screw M3 0306",
     "screw M3 0307",
@@ -4844,6 +5591,7 @@
     "screw M3 0312",
     "screw M3 0313",
     "screw M3 0314",
+    "screw M3 0315",
     "screw M3 0316",
     "screw M3 0317",
     "screw M3 0318",
@@ -4858,49 +5606,48 @@
     "screw M3 0327",
     "screw M3 0328",
     "screw M3 0329",
-    "screw M3 0330",
-    "screw M3 0331",
     "screw M3 0332",
     "screw M3 0333",
-    "screw M3 0334",
-    "screw M3 0335",
     "screw M3 0336",
     "screw M3 0337",
-    "screw M3 0338",
-    "screw M3 0339",
-    "screw M3 0340",
     "screw M3 0341",
-    "screw M3 0344",
-    "screw M3 0345",
-    "screw M3 0348",
+    "screw M3 0342",
     "screw M3 0349",
+    "screw M3 0352",
     "screw M3 0353",
-    "screw M3 0354",
-    "screw M3 0361",
-    "screw M3 0364",
-    "screw M3 0365",
-    "screw M3 0369",
-    "screw M3 0396",
-    "screw M3 0401",
-    "screw M3 0402",
+    "screw M3 0357",
+    "screw M3 0384",
+    "screw M3 0389",
+    "screw M3 0390",
+    "screw M3 0399",
+    "screw M3 0410",
     "screw M3 0411",
-    "screw M3 0424"
+    "screw M3 0414",
+    "screw M3 0415",
+    "screw M3 0416",
+    "screw M3 0417",
+    "screw M3 0420",
+    "screw M3 0421",
+    "screw M3 0422",
+    "screw M3 0423",
+    "screw M3 0431"
    ],
    "mat": "сталь",
-   "note": "винт M3×8 с цилиндрической головкой: W wire bracket — W latch pawl (ред. 0.16b, fasteners.py)",
+   "note": "винт M3×8 с цилиндрической головкой: selector comb — selector post -1 (ред. 0.16b, fasteners.py)",
    "dims": [
-    11.0,
     5.5,
-    5.5
+    5.5,
+    11.0
    ]
   },
   {
-   "file": "screwM3x8csk__screw_M3_0035_x53.stl",
+   "file": "screwM3x8csk__screw_M3_0035_x54.stl",
    "bom": "screwM3x8csk",
-   "qty": 53,
+   "qty": 54,
    "names": [
     "screw M3 0035",
     "screw M3 0036",
+    "screw M3 0077",
     "screw M3 0078",
     "screw M3 0079",
     "screw M3 0080",
@@ -4943,15 +5690,15 @@
     "screw M3 0117",
     "screw M3 0118",
     "screw M3 0119",
-    "screw M3 0120",
+    "screw M3 0122",
     "screw M3 0123",
     "screw M3 0124",
     "screw M3 0125",
-    "screw M3 0126",
+    "screw M3 0197",
     "screw M3 0200",
-    "screw M3 0203",
-    "screw M3 0393",
-    "screw M3 0394"
+    "screw M3 0381",
+    "screw M3 0382",
+    "screw M3 0406"
    ],
    "mat": "сталь",
    "note": "винт M3×8 потайной: space comb — key comb tab 0 (ред. 0.16b, fasteners.py)",
@@ -4962,9 +5709,9 @@
    ]
   },
   {
-   "file": "screwM5x10__screw_M5_0020_x7.stl",
+   "file": "screwM5x10__screw_M5_0020_x8.stl",
    "bom": "screwM5x10",
-   "qty": 7,
+   "qty": 8,
    "names": [
     "screw M5 0020",
     "screw M5 0026",
@@ -4972,7 +5719,8 @@
     "screw M5 0028",
     "screw M5 0029",
     "screw M5 0030",
-    "screw M5 0031"
+    "screw M5 0031",
+    "screw M5 0405"
    ],
    "mat": "сталь",
    "note": "винт M5×10 с цилиндрической головкой: pm-u bracket — frame back (ред. 0.16b, fasteners.py)",
@@ -4983,11 +5731,11 @@
    ]
   },
   {
-   "file": "screwM5x10__screw_M5_0412.stl",
+   "file": "screwM5x10__screw_M5_0400.stl",
    "bom": "screwM5x10",
    "qty": 1,
    "names": [
-    "screw M5 0412"
+    "screw M5 0400"
    ],
    "mat": "сталь",
    "note": "винт M5×10 с цилиндрической головкой: escapement stop return post — frame back (ред. 0.16b, fasteners.py)",
@@ -5028,12 +5776,12 @@
    ]
   },
   {
-   "file": "screwM5x35csk__screw_M5_0383_x2.stl",
+   "file": "screwM5x35csk__screw_M5_0371_x2.stl",
    "bom": "screwM5x35csk",
    "qty": 2,
    "names": [
-    "screw M5 0383",
-    "screw M5 0384"
+    "screw M5 0371",
+    "screw M5 0372"
    ],
    "mat": "сталь",
    "note": "винт M5×35 потайной: frame side -1 — carriage post hi -1 (ред. 0.16b, fasteners.py)",
@@ -5053,7 +5801,7 @@
     "screw M5 0003/1",
     "screw M5 0007/2",
     "screw M5 0011/2",
-    "screw M5 0382/1"
+    "screw M5 0370/1"
    ],
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
@@ -5088,7 +5836,8 @@
     "screw M5 0023",
     "screw M5 0024",
     "screw M5 0025",
-    "screw M5 0059",
+    "screw M5 0058",
+    "screw M5 0060",
     "screw M5 0061",
     "screw M5 0062",
     "screw M5 0063",
@@ -5098,10 +5847,9 @@
     "screw M5 0067",
     "screw M5 0068",
     "screw M5 0069",
-    "screw M5 0070",
-    "screw M5 0382/2",
-    "screw M5 0413",
-    "screw M5 0414"
+    "screw M5 0370/2",
+    "screw M5 0401",
+    "screw M5 0402"
    ],
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
@@ -5136,11 +5884,11 @@
    ]
   },
   {
-   "file": "screwM5x8__screw_M5_0060.stl",
+   "file": "screwM5x8__screw_M5_0059.stl",
    "bom": "screwM5x8",
    "qty": 1,
    "names": [
-    "screw M5 0060"
+    "screw M5 0059"
    ],
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: case standoff front 0 — frame front (ред. 0.16b, fasteners.py)",
@@ -5151,11 +5899,11 @@
    ]
   },
   {
-   "file": "screwM5x8__screw_M5_0071.stl",
+   "file": "screwM5x8__screw_M5_0070.stl",
    "bom": "screwM5x8",
    "qty": 1,
    "names": [
-    "screw M5 0071"
+    "screw M5 0070"
    ],
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: case standoff side +1 20 — frame side +1 (ред. 0.16b, fasteners.py)",
@@ -5173,6 +5921,7 @@
     "screw M5 0017",
     "screw M5 0018",
     "screw M5 0019",
+    "screw M5 0126",
     "screw M5 0127",
     "screw M5 0128",
     "screw M5 0129",
@@ -5183,8 +5932,7 @@
     "screw M5 0134",
     "screw M5 0135",
     "screw M5 0136",
-    "screw M5 0137",
-    "screw M5 0138"
+    "screw M5 0137"
    ],
    "mat": "сталь",
    "note": "винт M5×8 потайной: base plate — frame front (ред. 0.16b, fasteners.py)",
@@ -5195,14 +5943,14 @@
    ]
   },
   {
-   "file": "screwPTM2x10__screw_M2_0376_x4.stl",
+   "file": "screwPTM2x10__screw_M2_0364_x4.stl",
    "bom": "screwPTM2x10",
    "qty": 4,
    "names": [
-    "screw M2 0376",
-    "screw M2 0377",
-    "screw M2 0378",
-    "screw M2 0392"
+    "screw M2 0364",
+    "screw M2 0365",
+    "screw M2 0366",
+    "screw M2 0380"
    ],
    "mat": "сталь",
    "note": "винт для пластика M2×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case lip 2 — case lip 5 (ред. 0.16b, fasteners.py)",
@@ -5213,12 +5961,12 @@
    ]
   },
   {
-   "file": "screwPTM2x18__screw_M2_0390_x2.stl",
+   "file": "screwPTM2x18__screw_M2_0378_x2.stl",
    "bom": "screwPTM2x18",
    "qty": 2,
    "names": [
-    "screw M2 0390",
-    "screw M2 0391"
+    "screw M2 0378",
+    "screw M2 0379"
    ],
    "mat": "сталь",
    "note": "винт для пластика M2×18 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper rest arm +1 — paper rest (ред. 0.16b, fasteners.py)",
@@ -5229,13 +5977,13 @@
    ]
   },
   {
-   "file": "screwPTM2x5__screw_M2_0399_x3.stl",
+   "file": "screwPTM2x5__screw_M2_0387_x3.stl",
    "bom": "screwPTM2x5",
    "qty": 3,
    "names": [
-    "screw M2 0399",
-    "screw M2 0400",
-    "screw M2 0405"
+    "screw M2 0387",
+    "screw M2 0388",
+    "screw M2 0393"
    ],
    "mat": "сталь",
    "note": "винт для пластика M2×5 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper l4 — selector comb (ред. 0.16b, fasteners.py)",
@@ -5246,24 +5994,26 @@
    ]
   },
   {
-   "file": "screwPTM2x6__screw_M2_0044_x14.stl",
+   "file": "screwPTM2x6__screw_M2_0043_x16.stl",
    "bom": "screwPTM2x6",
-   "qty": 14,
+   "qty": 16,
    "names": [
-    "screw M2 0044",
+    "screw M2 0043",
+    "screw M2 0183",
+    "screw M2 0184",
+    "screw M2 0185",
     "screw M2 0186",
     "screw M2 0187",
     "screw M2 0188",
     "screw M2 0189",
     "screw M2 0190",
     "screw M2 0191",
-    "screw M2 0192",
-    "screw M2 0193",
-    "screw M2 0194",
-    "screw M2 0218",
-    "screw M2 0304",
-    "screw M2 0315",
-    "screw M2 0395"
+    "screw M2 0214",
+    "screw M2 0383",
+    "screw M2 0412",
+    "screw M2 0413",
+    "screw M2 0418",
+    "screw M2 0419"
    ],
    "mat": "сталь",
    "note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper l1 — selector comb (ред. 0.16b, fasteners.py)",
@@ -5274,15 +6024,29 @@
    ]
   },
   {
-   "file": "screwPTM3x10__screw_M3_0033_x5.stl",
+   "file": "screwPTM2x8__screw_M2_0409.stl",
+   "bom": "screwPTM2x8",
+   "qty": 1,
+   "names": [
+    "screw M2 0409"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M2×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper guide cheek -1 — paper guide (ред. 0.16b, fasteners.py)",
+   "dims": [
+    10.0,
+    3.8,
+    3.8
+   ]
+  },
+  {
+   "file": "screwPTM3x10__screw_M3_0033_x4.stl",
    "bom": "screwPTM3x10",
-   "qty": 5,
+   "qty": 4,
    "names": [
     "screw M3 0033",
-    "screw M3 0179",
-    "screw M3 0185",
-    "screw M3 0198",
-    "screw M3 0199"
+    "screw M3 0177",
+    "screw M3 0195",
+    "screw M3 0196"
    ],
    "mat": "сталь",
    "note": "винт для пластика M3×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): key comb tab -1 — key comb (ред. 0.16b, fasteners.py)",
@@ -5293,14 +6057,14 @@
    ]
   },
   {
-   "file": "screwPTM3x12__screw_M3_0177_x4.stl",
+   "file": "screwPTM3x12__screw_M3_0175_x4.stl",
    "bom": "screwPTM3x12",
    "qty": 4,
    "names": [
-    "screw M3 0177",
-    "screw M3 0181",
-    "screw M3 0205",
-    "screw M3 0416"
+    "screw M3 0175",
+    "screw M3 0179",
+    "screw M3 0202",
+    "screw M3 0404"
    ],
    "mat": "сталь",
    "note": "винт для пластика M3×12 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): U-frame base — reading post (ред. 0.16b, fasteners.py)",
@@ -5311,12 +6075,12 @@
    ]
   },
   {
-   "file": "screwPTM3x20__screw_M3_0139_x2.stl",
+   "file": "screwPTM3x20__screw_M3_0138_x2.stl",
    "bom": "screwPTM3x20",
    "qty": 2,
    "names": [
-    "screw M3 0139",
-    "screw M3 0197"
+    "screw M3 0138",
+    "screw M3 0194"
    ],
    "mat": "сталь",
    "note": "винт для пластика M3×20 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): ribbon spool +1 — ribbon post +1 (ред. 0.16b, fasteners.py)",
@@ -5327,36 +6091,36 @@
    ]
   },
   {
-   "file": "screwPTM3x8__screw_M3_0342_x26.stl",
+   "file": "screwPTM3x8__screw_M3_0330_x26.stl",
    "bom": "screwPTM3x8",
    "qty": 26,
    "names": [
-    "screw M3 0342",
+    "screw M3 0330",
+    "screw M3 0331",
+    "screw M3 0334",
+    "screw M3 0335",
+    "screw M3 0338",
+    "screw M3 0339",
+    "screw M3 0340",
     "screw M3 0343",
+    "screw M3 0344",
+    "screw M3 0345",
     "screw M3 0346",
     "screw M3 0347",
+    "screw M3 0348",
     "screw M3 0350",
     "screw M3 0351",
-    "screw M3 0352",
+    "screw M3 0354",
     "screw M3 0355",
     "screw M3 0356",
-    "screw M3 0357",
     "screw M3 0358",
     "screw M3 0359",
     "screw M3 0360",
+    "screw M3 0361",
     "screw M3 0362",
     "screw M3 0363",
-    "screw M3 0366",
     "screw M3 0367",
-    "screw M3 0368",
-    "screw M3 0370",
-    "screw M3 0371",
-    "screw M3 0372",
-    "screw M3 0373",
-    "screw M3 0374",
-    "screw M3 0375",
-    "screw M3 0379",
-    "screw M3 0380"
+    "screw M3 0368"
    ],
    "mat": "сталь",
    "note": "винт для пластика M3×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case lip 1 — case top band -1 (ред. 0.16b, fasteners.py)",
@@ -5367,12 +6131,12 @@
    ]
   },
   {
-   "file": "screwPTM3x8csk__screw_M3_0049_x2.stl",
+   "file": "screwPTM3x8csk__screw_M3_0048_x2.stl",
    "bom": "screwPTM3x8csk",
    "qty": 2,
    "names": [
-    "screw M3 0049",
-    "screw M3 0381"
+    "screw M3 0048",
+    "screw M3 0369"
    ],
    "mat": "сталь",
    "note": "винт для пластика M3×8 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): pusher guide hanger -1 — selector comb (ред. 0.16b, fasteners.py)",
@@ -5383,12 +6147,12 @@
    ]
   },
   {
-   "file": "screwST2.2x8csk__screw_2.2_0121_x2.stl",
+   "file": "screwST2.2x8csk__screw_2.2_0120_x2.stl",
    "bom": "screwST2.2x8csk",
    "qty": 2,
    "names": [
-    "screw 2.2 0121",
-    "screw 2.2 0122"
+    "screw 2.2 0120",
+    "screw 2.2 0121"
    ],
    "mat": "сталь",
    "note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
@@ -5399,10 +6163,12 @@
    ]
   },
   {
-   "file": "tnutM3_2020__T-nut_M3_0153_x24.stl",
+   "file": "tnutM3_2020__T-nut_M3_0151_x24.stl",
    "bom": "tnutM3_2020",
    "qty": 24,
    "names": [
+    "T-nut M3 0151",
+    "T-nut M3 0152",
     "T-nut M3 0153",
     "T-nut M3 0154",
     "T-nut M3 0155",
@@ -5424,9 +6190,7 @@
     "T-nut M3 0171",
     "T-nut M3 0172",
     "T-nut M3 0173",
-    "T-nut M3 0174",
-    "T-nut M3 0175",
-    "T-nut M3 0176"
+    "T-nut M3 0174"
    ],
    "mat": "сталь",
    "note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
@@ -5437,9 +6201,9 @@
    ]
   },
   {
-   "file": "tnutM5_2020__T-nut_M5_0001_1_x77.stl",
+   "file": "tnutM5_2020__T-nut_M5_0001_1_x78.stl",
    "bom": "tnutM5_2020",
-   "qty": 77,
+   "qty": 78,
    "names": [
     "T-nut M5 0001/1",
     "T-nut M5 0001/2",
@@ -5488,6 +6252,7 @@
     "T-nut M5 0030",
     "T-nut M5 0031",
     "T-nut M5 0032",
+    "T-nut M5 0058",
     "T-nut M5 0059",
     "T-nut M5 0060",
     "T-nut M5 0061",
@@ -5500,7 +6265,7 @@
     "T-nut M5 0068",
     "T-nut M5 0069",
     "T-nut M5 0070",
-    "T-nut M5 0071",
+    "T-nut M5 0126",
     "T-nut M5 0127",
     "T-nut M5 0128",
     "T-nut M5 0129",
@@ -5512,12 +6277,12 @@
     "T-nut M5 0135",
     "T-nut M5 0136",
     "T-nut M5 0137",
-    "T-nut M5 0138",
-    "T-nut M5 0382/1",
-    "T-nut M5 0382/2",
-    "T-nut M5 0412",
-    "T-nut M5 0413",
-    "T-nut M5 0414"
+    "T-nut M5 0370/1",
+    "T-nut M5 0370/2",
+    "T-nut M5 0400",
+    "T-nut M5 0401",
+    "T-nut M5 0402",
+    "T-nut M5 0405"
    ],
    "mat": "сталь",
    "note": "Т-гайка M5 для паза 6 профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
@@ -5528,12 +6293,12 @@
    ]
   },
   {
-   "file": "washerM3_DIN9021__washer_M3_0379_x2.stl",
+   "file": "washerM3_DIN9021__washer_M3_0367_x2.stl",
    "bom": "washerM3_DIN9021",
    "qty": 2,
    "names": [
-    "washer M3 0379",
-    "washer M3 0380"
+    "washer M3 0367",
+    "washer M3 0368"
    ],
    "mat": "сталь",
    "note": "шайба M3 увеличенная (DIN 9021, Ø9): lever keeper — pivot bracket -148 (ред. 0.16b, fasteners.py)",

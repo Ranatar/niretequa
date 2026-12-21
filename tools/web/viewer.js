@@ -747,11 +747,55 @@ async function loadModel() {
   const sheetShift = () => (Math.max(0, hCarrier() - C.HB.S0) / C.HB.DS) * C.HB.HU;
   // rev. 0.9c: the escapement (mirror of escape.py): B and K turn CCW (machine frame) to take the wheel back, U and M
   // CW with the width, the rockers about Y; the links are stretched between their two balls
+  // rev. 0.17: the right stop's left end, the right margin's lock (0..1) and the bell's finger push (mm)
+  function stopR() {
+    return C.BELLV.x0 + (st.car - C.CAR0) - (st.margR - C.CAREND);
+  }
+  function marginLock() {
+    const B = C.BELLV;
+    return Math.min(1, Math.max(0, (B.ab + B.out - stopR()) / B.out));
+  }
+  function lockEff() {
+    return Math.max(st.lock || 0, marginLock());
+  }
+  function bellCock() {
+    const B = C.BELLV,
+      u = B.H[0] - stopR();
+    if (u < B.dog[0] || u > B.dog[2]) return 0;
+    const yd = B.dogy[0] + (B.dogy[1] - B.dogy[0]) * Math.min(1, (u - B.dog[0]) / (B.dog[1] - B.dog[0]));
+    return Math.max(0, yd - B.tip);
+  }
+  // rev. 0.17: the cycle's cam draws the holding dog out from the feed's start to 'dog'
+  function dogOut() {
+    return st.uIn && st.phi >= C.CYCLE.feed[0] && st.phi <= C.CYCLE.dog ? 1 : 0;
+  }
+  // rev. 0.17: the back link takes up its lost motion first (the switches are done meanwhile): B's turn by the key's
+  // travel is a table (C.MSW.bb), it stops at M's zero stop
+  const tabT = (a, t) => {
+    const f = Math.min(1, Math.max(0, t)) * (a.length - 1),
+      i = Math.min(a.length - 2, Math.floor(f));
+    return a[i] + (a[i + 1] - a[i]) * (f - i);
+  };
   function escB() {
     const E = C.ESC2,
       fb = st.f[46] || 0,
       fk = st.f[47] || 0;
-    return Math.max(E.bksp * fb, (E.catch + 6 * (st.mem.w || 0) + E.play) * fk);
+    return Math.max(E.bksp * fb, Math.min(E.catch + 6 * (st.mem.w || 0) + E.play, tabT(C.MSW.bb, fk)));
+  }
+  // rev. 0.17: M's switches: the back key's switch (0..1), the fork's lift by the cam's wire or the key's, the sector's
+  function backSw() {
+    return Math.min(1, Math.max(0, (st.f[47] || 0) / C.MSW.fsw));
+  }
+  function forkLift() {
+    return (C.MSW.lift + C.MSW.gap) * Math.max(st.uIn ? 1 : 0, backSw());
+  }
+  function sleeveT() {
+    return Math.max(0, forkLift() - C.MSW.gap) / C.MSW.lift;
+  }
+  function sectorLift() {
+    const r = C.CYCLE.m_reset,
+      on = st.phi >= r[0] && st.phi <= r[1] ? 1 : 0;
+    return C.MSW.sec * Math.max(on, backSw());
   }
   function rockerAt(key) {
     const R = C.ESC2.rock[key],
@@ -791,8 +835,15 @@ async function loadModel() {
       case 'dog': {
         const r = ((((st.car - C.CAR0) / 5.053 / deg) % E.pitch) + E.pitch) % E.pitch,
           i = Math.floor((r / E.pitch) * 24) % 24;
-        return T(0, Math.max(E.dog[i], 3.0 * st.carRelease), 0); // rev. 0.11: the release wire draws it out
+        // rev. 0.11: the release wire draws it out; rev. 0.17: so does the cycle's wire, for the feed
+        return T(0, Math.max(E.dog[i], C.ESCSW.dog * st.carRelease, C.ESCSW.dog * dogOut()), 0);
       }
+      case 'dogwr': // rev. 0.17: each wire's end moves only with its own pull
+        return T(0, C.ESCSW.dog * st.carRelease, 0);
+      case 'dogwc':
+        return T(0, C.ESCSW.dog * dogOut(), 0);
+      case 'guard': // rev. 0.17: U's finger guard comes down for the release
+        return T(0, 0, -C.ESCSW.guard * (st.uIn ? 1 : 0));
       case 'U':
         return rZ(-6 * sW * deg, cx, cy);
       case 'Uf': {
@@ -813,6 +864,13 @@ async function loadModel() {
         const R = rZ(-(6 * (st.mem.w || 0) - coup) * deg, cx, cy);
         return m.s === 'wedge' && fk ? R.multiply(T(0, 0, -E.wedge)) : R;
       }
+      case 'mwedge':
+      case 'mlever':
+      case 'msleeve':
+      case 'mfork':
+      case 'msector':
+      case 'bsw':
+        return mswM(m.s, beta, fk);
       case 'rock': {
         const R = E.rock[m.k];
         return rY(rockerAt(m.k).deg * deg, R.xa, R.z);
@@ -822,6 +880,34 @@ async function loadModel() {
           A1 = rockerAt(m.k).A,
           ang = m.k === 'bksp' ? E.bksp * (st.f[46] || 0) : beta;
         return stretch(R.A[0], studAt(m.k, 0), A1, studAt(m.k, ang));
+      }
+    }
+    return null;
+  }
+  function mswM(s, beta, fk) {
+    const E = C.ESC2,
+      W = C.MSW,
+      cx = E.c[0],
+      cy = E.c[1];
+    const coup = fk ? Math.max(0, beta - E.catch - E.play) : 0,
+      Mr = rZ(-(6 * (st.mem.w || 0) - coup) * deg, cx, cy);
+    switch (s) {
+      case 'mwedge':
+        return Mr.multiply(T(0, 0, tabT(W.wdz, sleeveT()) - W.wdz[0]));
+      case 'mlever': {
+        const a = -(tabT(W.lt, sleeveT()) - W.lt[0]) * deg,
+          R = new M().makeRotationAxis(new THREE.Vector3(W.u[0], W.u[1], W.u[2]), a);
+        return Mr.multiply(about(R, W.p[0], W.p[1], W.p[2]));
+      }
+      case 'msleeve':
+        return T(0, 0, Math.max(0, forkLift() - W.gap));
+      case 'mfork':
+        return T(0, 0, forkLift());
+      case 'msector':
+        return T(0, 0, sectorLift());
+      case 'bsw': {
+        const k = Math.sin(0.5 * Math.PI * backSw());
+        return rY(W.bsw.th * k * deg, W.bsw.xa, W.bsw.za);
       }
     }
     return null;
@@ -959,6 +1045,16 @@ async function loadModel() {
         return rY(tab(C.RET[m.k].ANG, st.phi) * deg, m.p[0], m.p[1]);
       case 'retrod':
         return T(0, 0, tab(C.RET[m.k].DZ, st.phi));
+      case 'wlatch': // rev. 0.17: exported held up (lock out); the cycle's lock lets it drop onto the strip
+        return rX(-m.a * lockEff() * deg, m.p[0], m.p[1]);
+      case 'escfol': {
+        // rev. 0.17: a follower of the escapement switches' cams, by whole degrees of the cycle (exported at phi = 0)
+        const R = C.ESCF[m.k],
+          a = ((st.phi % 360) + 360) % 360,
+          i = Math.floor(a),
+          f = a - i;
+        return rX(-(R[i] + (R[Math.min(i + 1, 360)] - R[i]) * f) * deg, m.p[0], m.p[1]);
+      }
       case 'readrocker': {
         // rev. 0.10: the model's rocker angle (roller on the cam's pitch curve) by whole degrees, interpolated
         // rev. 0.11: with the read lock in, the rocker stays where the cam leaves it at rest
@@ -1035,7 +1131,18 @@ async function loadModel() {
         return mm;
       }
       case 'lock':
-        return T(C.LOCK_SHIFT * st.lock, 0, 0);
+        return T(C.LOCK_SHIFT * lockEff(), 0, 0); // rev. 0.17: the right margin locks the keys too
+      case 'bell': {
+        // rev. 0.17: the dog on the right stop pushes the finger back, the lever turns about its axle
+        const B = C.BELLV;
+        return rZ(-bellCock() / (B.A[0] - B.H[0]), B.A[0], B.A[1]);
+      }
+      case 'mlock': {
+        const B = C.BELLV,
+          f = marginLock();
+        if (m.s === 'pin') return T(-B.out * f, 0, 0);
+        return rZ((-B.out * f) / (B.piv[1] - B.y), B.piv[0], B.piv[1]);
+      }
       case 'tier':
         return T(0, C.TIER * st.tier, 0);
       case 'ribbon':
@@ -1238,8 +1345,14 @@ async function loadModel() {
     pressMesh.ribbon.geometry = pressGeo(ymin - PR.pt - PR.rt, PR.rb, u0, u1, w0, w1);
     pressMesh.ribbon.visible = true;
   }
+  let bellPrev = 0; // rev. 0.17: the bell rings when its finger drops off the dog's step on the way left
+  let bellCar = null;
   function applyState() {
     treeCache = null;
+    const bc = bellCock();
+    if (bellPrev > 1.0 && bc === 0 && bellCar !== null && st.car < bellCar) snd('bell', 1);
+    bellPrev = bc;
+    bellCar = st.car;
     bendRibbon();
     const e = st.explode;
     for (const mesh of meshes) {

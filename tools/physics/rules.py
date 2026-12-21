@@ -264,6 +264,53 @@ def rule(pa, pb):
                 {'line space rack', 'line space rack pin'}):
         return dict(type='rigid', fastener='press', status='described', doc=R16B,
                     note='штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)')
+    # --- rev. 0.17: the keyboard deck (one print with the fascia) on its rests on the comb bridge
+    R17 = 'main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)'
+    if any(n.startswith('case deck rest') and n.endswith(' pin') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R17,
+                    note='штифт 3×8 в натяг в опору деки и в отверстие Ø3 в верху бруса гребёнки (ред. 0.17)')
+    if any(n.startswith('case deck rest') for n in both) and 'comb bridge' in both:
+        return dict(type='rigid', fastener='pin', status='described', doc=R17,
+                    note='опора деки охватывает брус щёками спереди и сзади, вдоль бруса её держит штифт (ред. 0.17)')
+    if any(n.startswith('case deck rest') for n in both) and \
+            any(n.startswith(('case keyboard deck', 'case keyboard strip')) for n in both):
+        return dict(type='contact_only', fastener=None, status='described', doc=R17,
+                    note='передняя кромка деки и задняя кромка полосы лежат на опоре (ред. 0.17)')
+    if any(n.startswith('case keyboard deck') for n in both) and \
+            any(n.startswith(('case keyboard strip', 'case tower front')) for n in both):
+        return dict(type='contact_only', fastener=None, status='described', doc=R17,
+                    note='дека встык с полосой и фасадом башни; держится на лице — уголками к верхнему поясу (ред. 0.17)')
+    if any(n.startswith('winding ratchet pin') for n in both) and both & {'winding ratchet', 'winding gear'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R17,
+                    note='штифт 2×6 в натяг: в храповик завода и в колесо завода (ред. 0.17)')
+    if both == {'winding gear', 'winding ratchet'}:
+        return dict(type='rigid', fastener='pin', status='described', doc=R17,
+                    note='храповик завода на двух штифтах в колесе завода (ред. 0.17)')
+    if 'winding click pin' in both and any(n.startswith('motor cheek') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R17,
+                    note='ось собачки завода в натяг в щёку двигателя (ред. 0.17)')
+    # --- rev. 0.17: the escapement's switches, the W latch, the right margin's lock, the bell (main.tex, «Включатели спуска»)
+    R17S = 'main.tex §«Спуск», «Включатели спуска» (ред. 0.17)'
+    if any(n.endswith((' wire end', ' wire anchor')) for n in both):
+        return dict(type='contact_only', fastener=None, status='described', doc=R17S,
+                    note='наконечник троса в гнезде или под ушком детали: прижат натяжением троса (ред. 0.17)')
+    if any(n.endswith('sheath stop') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R17S,
+                    note='втулка-упор оболочки запрессована в плиту или колодку (ред. 0.17)')
+    AX17 = {'M coupling fork rod': 'escapement bracket', 'M coupling lever pin': 'memory lever M', 'back switch axle': 'rocker bracket',
+            'finger guard rod 1': 'escapement bracket', 'finger guard rod 2': 'escapement bracket', 'esc follower axle': 'esc follower bracket',
+            'W latch axle': 'W wire bracket', 'margin lock axle': 'escapement bracket', 'bell axle': 'bell bracket', 'bell stud': 'bell bracket'}
+    for k_, v_ in AX17.items():
+        if both == {k_, v_}:
+            return dict(type='rigid', fastener='press', status='described', doc=R17S, note='ось / стержень запрессован в отверстие (ред. 0.17)')
+    if both == {'M return cord', 'memory lever M'}:
+        return dict(type='rigid', fastener='hook', status='described', doc=R17S,
+                    note='шнур продет в отверстие на дне канавки ступицы M и завязан узлом (ред. 0.17)')
+    if both == {'M sector stem', 'memory ratchet sector'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R17S, note='стержень запрессован в гнездо бобышки сектора (ред. 0.17)')
+    if both in ({'memory ratchet sector', 'escapement bracket'}, {'M sector stem', 'escapement bracket'}):
+        return dict(type='prismatic', fastener=None, status='described', doc=R17S,
+                    note='квадратный стержень сектора скользит в окне верхней плиты, головка ложится на плиту (ред. 0.17)')
     # --- the case (rev. 0.12)
     if ga == 'case' and gb == 'case':
         if any(n.startswith('case standoff') for n in both):

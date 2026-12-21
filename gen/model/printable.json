@@ -870,8 +870,8 @@
    11.5
   ],
   "fits": true,
-  "vol": 82656.0,
-  "mass": 105.0,
+  "vol": 82614.0,
+  "mass": 104.9,
   "first": "motor cheek 228",
   "names": [
    "motor cheek 228"
@@ -895,6 +895,146 @@
   "first": "winding crank",
   "names": [
    "winding crank"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0236",
+  "file": "0236_cam_escD__cam_escD.stl",
+  "bom": "cam_escD",
+  "qty": 1,
+  "dims": [
+   22.4,
+   22.5,
+   6.4
+  ],
+  "fits": true,
+  "vol": 1560.0,
+  "mass": 2.0,
+  "first": "cam escD",
+  "names": [
+   "cam escD"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0237",
+  "file": "0237_cam_escG__cam_escG.stl",
+  "bom": "cam_escG",
+  "qty": 1,
+  "dims": [
+   22.5,
+   22.5,
+   6.4
+  ],
+  "fits": true,
+  "vol": 1717.0,
+  "mass": 2.2,
+  "first": "cam escG",
+  "names": [
+   "cam escG"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0238",
+  "file": "0238_cam_escR__cam_escR.stl",
+  "bom": "cam_escR",
+  "qty": 1,
+  "dims": [
+   21.8,
+   21.8,
+   5.0
+  ],
+  "fits": true,
+  "vol": 1304.0,
+  "mass": 1.7,
+  "first": "cam escR",
+  "names": [
+   "cam escR"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0239",
+  "file": "0239_esc_follower_bracket__esc_follower_bracket.stl",
+  "bom": "esc_follower_bracket",
+  "qty": 1,
+  "dims": [
+   41.0,
+   39.8,
+   19.0
+  ],
+  "fits": true,
+  "vol": 8398.0,
+  "mass": 10.7,
+  "first": "esc follower bracket",
+  "names": [
+   "esc follower bracket"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0240",
+  "file": "0240_esc_follower__escD_follower.stl",
+  "bom": "esc_follower",
+  "qty": 1,
+  "dims": [
+   15.4,
+   15.5,
+   10.4
+  ],
+  "fits": true,
+  "vol": 264.0,
+  "mass": 0.3,
+  "first": "escD follower",
+  "names": [
+   "escD follower"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0241",
+  "file": "0241_esc_follower__escG_follower.stl",
+  "bom": "esc_follower",
+  "qty": 1,
+  "dims": [
+   16.2,
+   16.0,
+   10.4
+  ],
+  "fits": true,
+  "vol": 286.0,
+  "mass": 0.4,
+  "first": "escG follower",
+  "names": [
+   "escG follower"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0242",
+  "file": "0242_esc_follower__escR_follower.stl",
+  "bom": "esc_follower",
+  "qty": 1,
+  "dims": [
+   14.4,
+   14.5,
+   9.0
+  ],
+  "fits": true,
+  "vol": 224.0,
+  "mass": 0.3,
+  "first": "escR follower",
+  "names": [
+   "escR follower"
   ],
   "number_on": null,
   "bodies": 1
@@ -1410,6 +1550,27 @@
    "lever shift"
   ],
   "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0324",
+  "file": "0324_wl_wire_post__W_latch_wire_post_x2.stl",
+  "bom": "wl_wire_post",
+  "qty": 2,
+  "dims": [
+   24.5,
+   24.5,
+   3.0
+  ],
+  "fits": true,
+  "vol": 360.0,
+  "mass": 0.5,
+  "first": "W latch wire post",
+  "names": [
+   "W latch wire post",
+   "margin lock wire post"
+  ],
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -3143,13 +3304,13 @@
   "bom": "w_wire_bracket",
   "qty": 1,
   "dims": [
-   26.4,
-   31.2,
-   14.0
+   44.0,
+   44.1,
+   15.5
   ],
   "fits": true,
-  "vol": 1933.0,
-  "mass": 2.5,
+  "vol": 2530.0,
+  "mass": 3.2,
   "first": "W wire bracket",
   "names": [
    "W wire bracket"
@@ -3163,13 +3324,13 @@
   "bom": "w_latch_pawl",
   "qty": 1,
   "dims": [
-   16.7,
-   16.8,
-   7.6
+   12.3,
+   12.2,
+   4.0
   ],
   "fits": true,
-  "vol": 297.0,
-  "mass": 0.4,
+  "vol": 185.0,
+  "mass": 0.2,
   "first": "W latch pawl",
   "names": [
    "W latch pawl"
@@ -3183,13 +3344,13 @@
   "bom": "w_latch_rack",
   "qty": 1,
   "dims": [
-   15.3,
-   15.4,
+   23.0,
+   22.9,
    8.0
   ],
   "fits": true,
-  "vol": 233.0,
-  "mass": 0.3,
+  "vol": 292.0,
+  "mass": 0.4,
   "first": "W latch rack",
   "names": [
    "W latch rack"
@@ -4119,8 +4280,8 @@
    18.0
   ],
   "fits": true,
-  "vol": 5848.0,
-  "mass": 7.4,
+  "vol": 5870.0,
+  "mass": 7.5,
   "first": "rocker bracket",
   "names": [
    "rocker bracket"
@@ -4214,13 +4375,13 @@
   "bom": "esc_msector",
   "qty": 1,
   "dims": [
-   44.7,
-   44.4,
-   18.2
+   42.6,
+   42.8,
+   3.8
   ],
   "fits": true,
-  "vol": 552.0,
-  "mass": 0.7,
+  "vol": 283.0,
+  "mass": 0.4,
   "first": "memory ratchet sector",
   "names": [
    "memory ratchet sector"
@@ -4276,11 +4437,11 @@
   "dims": [
    29.6,
    29.6,
-   5.3
+   8.3
   ],
   "fits": true,
-  "vol": 589.0,
-  "mass": 0.7,
+  "vol": 600.0,
+  "mass": 0.8,
   "first": "memory lever M",
   "names": [
    "memory lever M"
@@ -4319,7 +4480,7 @@
    3.2
   ],
   "fits": true,
-  "vol": 53.0,
+  "vol": 51.0,
   "mass": 0.1,
   "first": "escapement stop finger",
   "names": [
@@ -4359,8 +4520,8 @@
    46.0
   ],
   "fits": true,
-  "vol": 38708.0,
-  "mass": 49.2,
+  "vol": 38524.0,
+  "mass": 48.9,
   "first": "escapement bracket",
   "names": [
    "escapement bracket"
@@ -4395,12 +4556,12 @@
   "qty": 1,
   "dims": [
    9.0,
-   9.3,
+   11.7,
    4.0
   ],
   "fits": true,
-  "vol": 178.0,
-  "mass": 0.2,
+  "vol": 251.0,
+  "mass": 0.3,
   "first": "escapement dog",
   "names": [
    "escapement dog"
@@ -4414,12 +4575,12 @@
   "bom": "esc_wedge",
   "qty": 1,
   "dims": [
-   12.2,
-   12.2,
-   2.8
+   12.4,
+   12.4,
+   4.4
   ],
   "fits": true,
-  "vol": 56.0,
+  "vol": 59.0,
   "mass": 0.1,
   "first": "memory coupling wedge",
   "names": [
@@ -4439,8 +4600,8 @@
    5.0
   ],
   "fits": true,
-  "vol": 242.0,
-  "mass": 0.3,
+  "vol": 181.0,
+  "mass": 0.2,
   "first": "margin abutment",
   "names": [
    "margin abutment"
@@ -4475,17 +4636,17 @@
   "qty": 1,
   "dims": [
    15.0,
-   8.0,
-   2.0
+   10.0,
+   5.0
   ],
   "fits": true,
-  "vol": 236.0,
-  "mass": 0.3,
+  "vol": 472.0,
+  "mass": 0.6,
   "first": "dog release sheath stop",
   "names": [
    "dog release sheath stop"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -4504,6 +4665,246 @@
   "first": "escapement stop return post",
   "names": [
    "escapement stop return post"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0923",
+  "file": "0923_back_switch_block__back_switch_block.stl",
+  "bom": "back_switch_block",
+  "qty": 1,
+  "dims": [
+   15.8,
+   15.7,
+   7.1
+  ],
+  "fits": true,
+  "vol": 366.0,
+  "mass": 0.5,
+  "first": "back switch block",
+  "names": [
+   "back switch block"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0924",
+  "file": "0924_back_switch_rocker__back_switch_rocker.stl",
+  "bom": "back_switch_rocker",
+  "qty": 1,
+  "dims": [
+   27.2,
+   27.2,
+   2.6
+  ],
+  "fits": true,
+  "vol": 337.0,
+  "mass": 0.4,
+  "first": "back switch rocker",
+  "names": [
+   "back switch rocker"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0925",
+  "file": "0925_bell_bracket__bell_bracket.stl",
+  "bom": "bell_bracket",
+  "qty": 1,
+  "dims": [
+   73.8,
+   73.8,
+   13.0
+  ],
+  "fits": true,
+  "vol": 3074.0,
+  "mass": 3.9,
+  "first": "bell bracket",
+  "names": [
+   "bell bracket"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0926",
+  "file": "0926_bell_finger__bell_finger.stl",
+  "bom": "bell_finger",
+  "qty": 1,
+  "dims": [
+   3.3,
+   2.7,
+   2.4
+  ],
+  "fits": true,
+  "vol": 13.0,
+  "mass": 0.0,
+  "first": "bell finger",
+  "names": [
+   "bell finger"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0927",
+  "file": "0927_bell_lever__bell_lever.stl",
+  "bom": "bell_lever",
+  "qty": 1,
+  "dims": [
+   12.6,
+   12.4,
+   1.5
+  ],
+  "fits": true,
+  "vol": 67.0,
+  "mass": 0.1,
+  "first": "bell lever",
+  "names": [
+   "bell lever"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0928",
+  "file": "0928_esc_finger_guard__finger_guard.stl",
+  "bom": "esc_finger_guard",
+  "qty": 1,
+  "dims": [
+   33.7,
+   33.7,
+   4.4
+  ],
+  "fits": true,
+  "vol": 603.0,
+  "mass": 0.8,
+  "first": "finger guard",
+  "names": [
+   "finger guard"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0929",
+  "file": "0929_esc_mfork__M_coupling_fork.stl",
+  "bom": "esc_mfork",
+  "qty": 1,
+  "dims": [
+   21.1,
+   21.0,
+   3.2
+  ],
+  "fits": true,
+  "vol": 161.0,
+  "mass": 0.2,
+  "first": "M coupling fork",
+  "names": [
+   "M coupling fork"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0930",
+  "file": "0930_esc_mret_post__M_return_spring_post.stl",
+  "bom": "esc_mret_post",
+  "qty": 1,
+  "dims": [
+   23.5,
+   23.5,
+   3.0
+  ],
+  "fits": true,
+  "vol": 270.0,
+  "mass": 0.3,
+  "first": "M return spring post",
+  "names": [
+   "M return spring post"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0931",
+  "file": "0931_esc_msleeve__M_coupling_sleeve.stl",
+  "bom": "esc_msleeve",
+  "qty": 1,
+  "dims": [
+   18.0,
+   18.0,
+   4.4
+  ],
+  "fits": true,
+  "vol": 316.0,
+  "mass": 0.4,
+  "first": "M coupling sleeve",
+  "names": [
+   "M coupling sleeve"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0932",
+  "file": "0932_esc_wedge_lever__M_coupling_lever.stl",
+  "bom": "esc_wedge_lever",
+  "qty": 1,
+  "dims": [
+   10.5,
+   10.4,
+   4.6
+  ],
+  "fits": true,
+  "vol": 23.0,
+  "mass": 0.0,
+  "first": "M coupling lever",
+  "names": [
+   "M coupling lever"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0933",
+  "file": "0933_mlock_bellcrank__margin_lock_bellcrank.stl",
+  "bom": "mlock_bellcrank",
+  "qty": 1,
+  "dims": [
+   14.5,
+   14.3,
+   1.7
+  ],
+  "fits": true,
+  "vol": 56.0,
+  "mass": 0.1,
+  "first": "margin lock bellcrank",
+  "names": [
+   "margin lock bellcrank"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0934",
+  "file": "0934_mlock_block__margin_lock_block.stl",
+  "bom": "mlock_block",
+  "qty": 1,
+  "dims": [
+   4.0,
+   4.0,
+   4.0
+  ],
+  "fits": true,
+  "vol": 64.0,
+  "mass": 0.1,
+  "first": "margin lock block",
+  "names": [
+   "margin lock block"
   ],
   "number_on": null,
   "bodies": 1
@@ -6661,9 +7062,9 @@
  },
  {
   "num": "1402",
-  "file": "1402_margin_stop__margin_stop_L_x2.stl",
+  "file": "1402_margin_stop__margin_stop_L.stl",
   "bom": "margin_stop",
-  "qty": 2,
+  "qty": 1,
   "dims": [
    6.0,
    7.5,
@@ -6674,8 +7075,7 @@
   "mass": 0.2,
   "first": "margin stop L",
   "names": [
-   "margin stop L",
-   "margin stop R"
+   "margin stop L"
   ],
   "number_on": null,
   "bodies": 1
@@ -6746,13 +7146,13 @@
   "bom": "guide_cheek",
   "qty": 1,
   "dims": [
-   25.5,
-   25.4,
+   20.5,
+   25.2,
    5.0
   ],
   "fits": true,
-  "vol": 1491.0,
-  "mass": 1.9,
+  "vol": 1394.0,
+  "mass": 1.8,
   "first": "paper guide cheek +1",
   "names": [
    "paper guide cheek +1"
@@ -6831,8 +7231,8 @@
    116.0
   ],
   "fits": true,
-  "vol": 141585.0,
-  "mass": 179.8,
+  "vol": 141814.0,
+  "mass": 180.1,
   "first": "carriage end plate -1",
   "names": [
    "carriage end plate -1"
@@ -6866,13 +7266,13 @@
   "bom": "paper_guide",
   "qty": 1,
   "dims": [
-   173.0,
-   173.0,
-   16.6
+   172.8,
+   172.8,
+   12.4
   ],
   "fits": true,
-  "vol": 9990.0,
-  "mass": 12.7,
+  "vol": 8450.0,
+  "mass": 10.7,
   "first": "paper guide",
   "names": [
    "paper guide"
@@ -7031,8 +7431,8 @@
    116.0
   ],
   "fits": true,
-  "vol": 141329.0,
-  "mass": 179.5,
+  "vol": 141560.0,
+  "mass": 179.8,
   "first": "carriage end plate +1",
   "names": [
    "carriage end plate +1"
@@ -7066,13 +7466,13 @@
   "bom": "guide_cheek",
   "qty": 1,
   "dims": [
-   25.5,
-   25.4,
+   20.5,
+   25.2,
    5.0
   ],
   "fits": true,
-  "vol": 1501.0,
-  "mass": 1.9,
+  "vol": 1403.0,
+  "mass": 1.8,
   "first": "paper guide cheek -1",
   "names": [
    "paper guide cheek -1"
@@ -7096,6 +7496,26 @@
   "first": "paper rest arm -1",
   "names": [
    "paper rest arm -1"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "1428",
+  "file": "1428_margin_stop__margin_stop_R.stl",
+  "bom": "margin_stop",
+  "qty": 1,
+  "dims": [
+   9.0,
+   9.5,
+   8.7
+  ],
+  "fits": true,
+  "vol": 248.0,
+  "mass": 0.3,
+  "first": "margin stop R",
+  "names": [
+   "margin stop R"
   ],
   "number_on": null,
   "bodies": 1
@@ -7570,12 +7990,12 @@
   "qty": 1,
   "dims": [
    139.0,
-   133.0,
-   3.8
+   139.0,
+   62.0
   ],
   "fits": true,
-  "vol": 23477.0,
-  "mass": 29.8,
+  "vol": 57165.0,
+  "mass": 72.6,
   "first": "case keyboard deck 2",
   "names": [
    "case keyboard deck 2"
@@ -7590,57 +8010,17 @@
   "qty": 1,
   "dims": [
    139.0,
-   133.0,
-   3.8
+   139.0,
+   62.0
   ],
   "fits": true,
-  "vol": 24643.0,
-  "mass": 31.3,
+  "vol": 58331.0,
+  "mass": 74.1,
   "first": "case keyboard deck 1",
   "names": [
    "case keyboard deck 1"
   ],
   "number_on": "bottom",
-  "bodies": 1
- },
- {
-  "num": "1723",
-  "file": "1723_case_fascia__case_fascia_2.stl",
-  "bom": "case_fascia",
-  "qty": 1,
-  "dims": [
-   139.0,
-   59.0,
-   10.8
-  ],
-  "fits": true,
-  "vol": 33748.0,
-  "mass": 42.9,
-  "first": "case fascia 2",
-  "names": [
-   "case fascia 2"
-  ],
-  "number_on": null,
-  "bodies": 1
- },
- {
-  "num": "1724",
-  "file": "1724_case_fascia__case_fascia_1.stl",
-  "bom": "case_fascia",
-  "qty": 1,
-  "dims": [
-   139.0,
-   59.0,
-   10.8
-  ],
-  "fits": true,
-  "vol": 33748.0,
-  "mass": 42.9,
-  "first": "case fascia 1",
-  "names": [
-   "case fascia 1"
-  ],
-  "number_on": null,
   "bodies": 1
  },
  {
@@ -7674,7 +8054,7 @@
    9.0
   ],
   "fits": true,
-  "vol": 23288.0,
+  "vol": 23282.0,
   "mass": 29.6,
   "first": "case tower wall +1",
   "names": [
@@ -7894,8 +8274,8 @@
    9.8
   ],
   "fits": true,
-  "vol": 39343.0,
-  "mass": 50.0,
+  "vol": 39650.0,
+  "mass": 50.4,
   "first": "case top band +1",
   "names": [
    "case top band +1"
@@ -7934,8 +8314,8 @@
    9.8
   ],
   "fits": true,
-  "vol": 39343.0,
-  "mass": 50.0,
+  "vol": 39650.0,
+  "mass": 50.4,
   "first": "case top band -1",
   "names": [
    "case top band -1"
@@ -8076,10 +8456,10 @@
    "case seam plate 048",
    "case seam plate 049",
    "case seam plate 050",
-   "case seam plate 052",
-   "case seam plate 053",
-   "case seam plate 054",
-   "case seam plate 055"
+   "case seam plate 066",
+   "case seam plate 067",
+   "case seam plate 068",
+   "case seam plate 069"
   ],
   "number_on": null,
   "bodies": 1
@@ -8110,7 +8490,6 @@
    "case seam plate 037",
    "case seam plate 038",
    "case seam plate 039",
-   "case seam plate 051",
    "case seam plate 056",
    "case seam plate 057",
    "case seam plate 058",
@@ -8119,7 +8498,8 @@
    "case seam plate 061",
    "case seam plate 062",
    "case seam plate 063",
-   "case seam plate 064"
+   "case seam plate 064",
+   "case seam plate 065"
   ],
   "number_on": "bottom",
   "bodies": 1
@@ -8377,13 +8757,36 @@
    9.0
   ],
   "fits": true,
-  "vol": 23288.0,
+  "vol": 23282.0,
   "mass": 29.6,
   "first": "case tower wall -1",
   "names": [
    "case tower wall -1"
   ],
   "number_on": "bottom",
+  "bodies": 1
+ },
+ {
+  "num": "1761",
+  "file": "1761_case_deck_rest__case_deck_rest_-120_x4.stl",
+  "bom": "case_deck_rest",
+  "qty": 4,
+  "dims": [
+   10.0,
+   13.0,
+   21.0
+  ],
+  "fits": true,
+  "vol": 2222.0,
+  "mass": 2.8,
+  "first": "case deck rest -120",
+  "names": [
+   "case deck rest -120",
+   "case deck rest -55",
+   "case deck rest +55",
+   "case deck rest +120"
+  ],
+  "number_on": null,
   "bodies": 1
  }
 ]

@@ -283,8 +283,23 @@ def bench_own(out, k, st, j):
         present |= set(members(out[q]))
     for t in sub['steps'][:pos]:
         present |= set(members(t))
+    steps_ = list(sub['steps'])
     if _hits(st, present):
-        return False
+        # rev. 0.17: a part of the unit put in before the fastener's own parts and in the fastener's way (the
+        # carriage release key over its bracket's screw): it goes in just after the fastener, if its way is free then
+        q = next((i for i, t in enumerate(steps_[:pos]) if t['t'] == 'part' and t['i'] == j), None)
+        if q is None:
+            return False
+        pres2 = present - set(members(steps_[q]))
+        if _hits(st, pres2):
+            return False
+        tj = steps_.pop(q); pos -= 1
+        if _hits(tj, pres2 | {st['i']}):
+            return False
+        steps_ = steps_[:pos] + [st, tj] + steps_[pos:]
+        out.pop(k)
+        out[kj] = dict(sub, parts=sorted(set(sub['parts']) | {st['i']}), steps=steps_)
+        return True
     out.pop(k)
     out[kj] = dict(sub, parts=sorted(set(sub['parts']) | {st['i']}), steps=sub['steps'][:pos] + [st] + sub['steps'][pos:])
     return True
@@ -293,7 +308,7 @@ def bench_own(out, k, st, j):
 def fast_repair(out):
     """a part whose way is blocked by a fastener put in before it: the fastener goes in after it; a fastener blocked
     by a part before it: another way in (a bracket), else it stays as it is (listed by verify.py)"""
-    for _ in range(3):
+    for _ in range(10):                     # rev. 0.17: 10 passes (3 left the selector post blocked by a screw of the brake plate)
         moved = False
         present = set()
         k = 0
@@ -1064,6 +1079,57 @@ def settle(steps, log):
     return steps
 
 
+def bench_fix(out):
+    """rev. 0.17: a fastener still blocked after the repairs by a part of an earlier bench unit that holds all its own
+    parts (the carriage release key over its bracket's screw): it goes into that unit after its own parts, and the
+    blocking part, if put in before them, just after it -- when both ways are then free"""
+    present = set()
+    k = 0
+    while k < len(out):
+        st = out[k]
+        h = _hits(st, present) if st.get('fastener') else []
+        own = {_ix[n] for n in st.get('own', ()) if n in _ix} if h else set()
+        cand = []
+        for _, j_ in h:
+            kj_ = next((q for q in range(k) if j_ in members(out[q])), None)
+            if kj_ is not None and out[kj_]['t'] == 'sub' and own and own <= set(out[kj_]['parts']):
+                cand.append((j_, kj_))
+        if h:
+            print('plan: bench fix? ' + names[st['i']] + ' -- ' + ', '.join(f'{names[x[1]]} {x[0]:.1f}' for x in h[:4]) + f' · units {len(cand)}')
+        if cand:
+            j, kj = cand[0]
+            if True:
+                sub = out[kj]; ss = list(sub['steps'])
+                pre = set()
+                for q in range(kj):
+                    pre |= set(members(out[q]))
+                qj = next((i for i, t in enumerate(ss) if j in members(t)), None)
+                tj = ss.pop(qj)
+                pos = max(i for i, t in enumerate(ss) if set(members(t)) & own) + 1
+                p1 = set(pre)
+                for t in ss[:pos]:
+                    p1 |= set(members(t))
+                ok_s = not _hits(st, p1)
+                if ok_s and _hits(tj, p1 | {st['i']}) and tj['t'] == 'part':
+                    for d_ in ([0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]):
+                        t2 = dict(tj, d=d_)
+                        if not _hits(t2, p1 | {st['i']}):
+                            tj = t2
+                            break
+                print(f'plan: bench fix: screw free {ok_s}, part free {not _hits(tj, p1 | {st["i"]})}, part way {tj.get("d")}')
+                if ok_s and not _hits(tj, p1 | {st['i']}):
+                    out[kj] = dict(sub, parts=sorted(set(sub['parts']) | {st['i']}), steps=ss[:pos] + [st, tj] + ss[pos:])
+                    out.pop(k)
+                    print(f'plan: bench fix -- {names[st["i"]]} into the unit of {names[sub["steps"][0]["i"]] if sub["steps"][0]["t"] == "part" else "?"}, {names[j]} after it')
+                    present = set()
+                    for q in range(k):
+                        present |= set(members(out[q]))
+                    continue
+        present |= set(members(st))
+        k += 1
+    return out
+
+
 def sub_repair(steps):
     """rev. 0.16e: the steps inside a bench unit swept again in their order: a part whose way an earlier part of the
     same unit blocks takes another free way, else the blocking part goes in just after it (if it then has a way of
@@ -1139,6 +1205,7 @@ def main():
     steps = fast_order(steps)
     progress.note("Перепроверка и поправка шагов внутри подузлов")
     steps = sub_repair(steps)
+    steps = bench_fix(steps)                # rev. 0.17
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
     json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),

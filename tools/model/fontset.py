@@ -102,7 +102,7 @@ json.dump(rep, open(os.path.join(out, 'report.json'), 'w'), ensure_ascii=False, 
 import subprocess
 progress.note('Подготовка листа осей глифов')
 subprocess.run([sys.executable, '-I', os.path.join(paths.TOOLS, 'font', 'fontaxes.py'),
-                os.path.join(D.ROOT, D.FONTSET['file']), os.path.join(out, 'axes.png')], check=True)
+                os.path.join(D.ROOT, D.FONTSET['file']), os.path.join(out, 'axes.png'), fid], check=True)
 
 # ---------------------------------------------------------------- STL on the bed
 for m in progress.track("Экспорт блоков и гребёнок в STL", range(P.NPOS), every=1):

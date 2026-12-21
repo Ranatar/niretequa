@@ -64,6 +64,10 @@ def cycle_state(a, pos_t, row_t, **kw):
         kw = dict(kw, feel=feel, frames=dict(kw.get('frames', {}), **fr))
     if 'u_in' not in kw:               # rev. 0.11: U's finger goes into the teeth for the release; rev. 0.14: from 190 deg
         kw = dict(kw, u_in=P.CYCLE['u_in'][0] <= a <= P.CYCLE['u_in'][1])
+    if 'm_reset' not in kw:            # rev. 0.17: the switches' cams (escR lifts M's sector, escD draws the dog out)
+        kw = dict(kw, m_reset=PT.cam_lift('escR', a))
+    if 'dog_out' not in kw:
+        kw = dict(kw, dog_out=PT.cam_lift('escD', a))
     return PT.State(pos=home_p + (pos_t - home_p) * k, row=P.REST_ROW + (row_t - P.REST_ROW) * k, cycle=a, bits=bits,
                     detent=PT.cam_lift('detent', a), hammer=0.0 if kw.get('lock_hammer') else PT.cam_lift('strike', a),
                     cock=PT.cam_lift('cock', a),
@@ -83,9 +87,13 @@ def escape_states():
                 out.append((PT.State(car=car0, frames={'W': float(w - 4)}, u_in=True, pm_u=pm), f'U w={w} pm={pm} car {n}u'))
         for mem in (0, 4, 10, 17):
             out.append((PT.State(car=car0, esc_mem=mem), f'M mem={mem} car {n}u'))
+            # rev. 0.17: M coupled (the wedge in, the sector down) and let go (the sector up)
+            out.append((PT.State(car=car0, esc_mem=mem, u_in=True), f'M in mem={mem} car {n}u'))
+            out.append((PT.State(car=car0, esc_mem=mem, m_reset=1.0), f'M reset mem={mem} car {n}u'))
             if n > 20:
-                for f in (0.3, 1.0):
-                    b = (E.B_CATCH + 6 * mem + E.M_PLAY) * f
+                for f in (0.05, 0.1, 0.3, 1.0):
+                    st_ = PT.State(pressed={47: f}, esc_mem=mem)
+                    b = E.b_angle(st_)
                     out.append((PT.State(car=car0 + 5.053 * math.radians(max(0.0, b - E.B_CATCH)), pressed={47: f}, esc_mem=mem),
                                 f'back mem={mem} at {f} car {n}u'))
         if n > 0:

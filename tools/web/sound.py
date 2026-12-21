@@ -135,6 +135,7 @@ def main(out):
         'wind_click': ['winding crank', 'winding gear'],
         'lever_stop': ['return lever', 'line space guide'],
         'shift': ['tier carriage -1', 'shuttle'],
+        'bell': ['bell cup', 'bell hammer'],                       # rev. 0.17
     }
     progress.note("Расчёт колебаний деталей и корпуса")
     pm = {}
@@ -199,6 +200,7 @@ def main(out):
         wind_click=dict(E=0.06e-3, tau=0.25e-3),
         lever_stop=dict(E=1.0e-3, tau=0.8e-3),
         shift=dict(E=2.0e-3, tau=1.0e-3),
+        bell=dict(E=0.4e-3, tau=0.08e-3),          # rev. 0.17: a steel ball on a brass cup (spring 0.3 N over 4.9 mm, about half kept)
     )
 
     # ---- the cycles: every sign at three winds

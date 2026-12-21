@@ -42,5 +42,21 @@ FONTSETS = [
     dict(id='formal', file='fonts/sets/TengwarFormalCSUR.ttf', name='Tengwar Formal CSUR', author='Michał Nowakowski', lic='—', shaped=True),
     dict(id='freemono', file='fonts/sets/FreeMonoTengwar-embedding.ttf', name='FreeMono Tengwar', author='GNU FreeFont', lic='GPL + font exception', shaped=True),
     dict(id='miue', file='fonts/sets/miue.ttf', name='miue serif', author='—', lic='—', shaped=True),
+    # rev. 0.17: nine fonts from the font workshop (preflight on 0.16i: every outline in the hammer's window, the codes in
+    # range, the reading and a strike of every cell checked). Dan Smith's layout, read as the others:
+    dict(id='hereno', file='fonts/sets/TengwarHereno.ttf', name='Tengwar Hereno', author='Paulo A. Otto, Ronald Kyrmse', lic='—', ds=True),
+    dict(id='caslon', file='fonts/sets/ElbicCaslon.ttf', name='Elbic Caslon', author='Peter Wiegel', lic='OFL / GPL + font exception', ds=True),
+    dict(id='noldor', file='fonts/sets/TengwarNoldor.ttf', name='Tengwar Noldor', author='Daniel Steven Smith',
+         lic='postcard-ware, некоммерч.', ds=True),
+    dict(id='optime', file='fonts/sets/TengwarOptime.ttf', name='Tengwar Optime', author='Peter Wiegel', lic='OFL / GPL + font exception', ds=True),
+    dict(id='optime-diagon', file='fonts/sets/TengwarOptimeDiagon.ttf', name='Tengwar Optime Diagon', author='Peter Wiegel',
+         lic='OFL / GPL + font exception', ds=True),
+    dict(id='greifswalder', file='fonts/sets/GreifswalderTengwar.ttf', name='Greifswalder Tengwar', author='Peter Wiegel',
+         lic='OFL / GPL + font exception', ds=True),
+    # ... and three in layouts of their own: the workshop's reviewed maps (data/legacy-glyph-maps.json, legacy_map.py)
+    dict(id='tengwar3', file='fonts/sets/Tengwar3.ttf', name='Tengwar № 3', author='Paulo A. Otto', lic='свободно (READ_ME)', legacy=True),
+    dict(id='tengwar4', file='fonts/sets/Tengwar4.ttf', name='Tengwar № 4', author='Paulo A. Otto', lic='свободно (READ_ME)', legacy=True),
+    dict(id='mazarbul', file='fonts/sets/Mazarbul.ttf', name='Tengwar Mazarbul', author="Redruth's Basement Software",
+         lic='freeware (с Readme)', legacy=True),
 ]
 BY_ID = {f['id']: f for f in FONTSETS}

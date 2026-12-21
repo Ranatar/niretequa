@@ -78,7 +78,8 @@ ESC_PARTS = {'escapement rod Y': 'rodY', 'escapement bellcrank': 'bc', 'escapeme
              'W latch rack': 'rodY'}     # rev. 0.10: the W wire's clamp and the latch strip ride rod Y (rev. 0.16d: one part)
 
 
-ESC2 = {'escdog': 'dog', 'backB': 'B', 'backK': 'K', 'escM': 'M', 'rockbksp': 'rock', 'rockback': 'rock', 'pmu': 'fixed'}
+ESC2 = {'escdog': 'dog', 'backB': 'B', 'backK': 'K', 'escM': 'M', 'rockbksp': 'rock', 'rockback': 'rock', 'pmu': 'fixed',
+        'escG': 'guard'}     # rev. 0.17: U's finger guard
 
 
 # rev. 0.16a: parts the model rebuilds in every state (their shape changes, not only their place); the page deforms
@@ -139,6 +140,20 @@ def motion(p):
             return dict(t='spr', a0=p0, b0=p1, ma=motion(_BY[a_]), mb=motion(_BY[b_]))
     if n == 'row detent wedge spring':               # rev. 0.16a: stretched between the wedge's tail and the lug
         return _DEFORM[n]
+    # rev. 0.17: the escapement's switches -- the dog's two wire ends, the cams' followers
+    if n in ('dog release wire end', 'dog cycle wire end'):
+        return dict(t='esc2', s='dogwr' if 'release' in n else 'dogwc')
+    if m == 'bell':                                  # rev. 0.17: the bell's lever and what rides it
+        return dict(t='bell')
+    if m == 'mlock':                                 # rev. 0.17: the right margin's key lock
+        return dict(t='mlock', s='pin' if n == 'margin lock pin' else 'bc')
+    if m == 'wlatch':                                # rev. 0.17: the W latch's pawl, held up at rest by the lock's wire
+        return dict(t='wlatch', p=list(PT.WL['piv']), a=PT.WL['lift_deg'])
+    if m in ('mwedge', 'mlever', 'msleeve', 'mfork', 'msector', 'bsw'):     # rev. 0.17: M's switches
+        return dict(t='esc2', s=m)
+    if m.startswith('folesc'):
+        import escsw as SW_
+        return dict(t='escfol', k=m[3:], p=list(SW_.fol_pivot()))
     # rev. 0.9c: the rebuilt escapement and the service keys' rockers
     if m in ESC2:
         s_ = ESC2[m]
@@ -155,8 +170,9 @@ def motion(p):
     if 'tail pin' in n and m.startswith('key'):
         kn = int(m[3:]); k = keys[kn]
         return dict(t='lever', n=kn, L=P.LEVER_PIVOT_Y - k['y'])
-    if n in ('escapement stop', 'escapement stop finger', 'escapement stop finger cap', 'escapement stop finger cap pin'):
-        return dict(t='esc2', s='U' if n == 'escapement stop' else 'Uf')
+    if n in ('escapement stop', 'escapement stop finger', 'escapement stop finger cap', 'escapement stop finger cap pin',
+             'escapement stop finger pin', 'escapement stop finger spring'):
+        return dict(t='esc2', s='U' if n in ('escapement stop', 'escapement stop finger spring') else 'Uf')
     if n == 'escapement tape':
         return dict(t='fixed')
     if n == 'detent link':
@@ -521,12 +537,27 @@ def _esc2():
                 wedge=4.6)
 
 
+def _msw():
+    import escape as E, escsw as SW, numpy as np
+    a = math.radians(E.TH_M + SW.MLEV['a']); r = SW.MLEV['piv'][0]
+    p_ = [-(E.ESC[0] + r * math.cos(a)), E.ESC[1] + r * math.sin(a), SW.MLEV['piv'][1]]
+    u_ = [math.sin(a), math.cos(a), 0.0]
+    ts = [i / 20 for i in range(21)]
+    return dict(p=[round(v, 4) for v in p_], u=[round(v, 6) for v in u_], lt=[round(SW.lever_turn_t(t), 4) for t in ts],
+                wdz=[round(SW.wedge_dz_t(t), 4) for t in ts], lift=SW.SLEEVE['lift'], gap=SW.SLEEVE['gap'], sec=SW.SECTOR['lift'],
+                fsw=SW.F_SW, bsw=dict(xa=SW.BSW['xa'], za=SW.BSW['za'], th=SW.BSW_TH),
+                bb=[round(E.back_beta(f), 3) for f in ts])
+
+
 # rev. 0.16a: the blow -- the hammer carries the sheet, the sheet the ribbon onto the type (parts.pressed)
 C.update(PRESS=dict(pb=PT.PAPER_BACK, pt=PT.PAPER_T, rb=P.RIBBON_Y + PT.RIBBON_T / 2, rt=PT.RIBBON_T))
 # rev. 0.8 links: whiffletrees, followers, escapement link, hammer cocking, row wedge, lock comb
 _E = LK.escape_link()
 _ys, _zs = PT.SECT_SHAFT
 _yroll = _ys - LK.FOLLOW_R * math.sin(math.radians(LK.THETA0))
+import escsw as _SW
+import escape as _E_
+E_REL_LIFT = _E_.REL_LIFT
 C.update(
     TREES={nm: dict(bits=t['bits'], b=t['sel']['tree']['b'], n=t['sel']['tree']['n'], G=t['sel']['amp']['G'],
                     delta=t['sel']['amp']['delta'], dir=t['dir']) for nm, t in PT.TREE.items()},
@@ -534,6 +565,17 @@ C.update(
     FOLLOW=dict(R=LK.FOLLOW_R, H0=LK.H0, TH0=LK.THETA0, AX=list(PT.SECT_SHAFT)),
     ESCL=dict(px=PT.ESC_ROD_X + 19.1, py=116.05 - _E['r_a'] - 19.1, ra=19.1, wheel=list(PT.ESC)),
     ESC2=_esc2(),
+    # rev. 0.17: the switches' followers by whole degrees of the cycle (escsw.py), the guard's travel
+    ESCF={k: [round(_SW.follower_angle(k, float(a)) - _SW.follower_angle(k, 0.0), 3) for a in range(361)] for k in ('escG', 'escD', 'escR')},
+    ESCSW=dict(guard=_SW.GUARD['travel'], dog=E_REL_LIFT),
+    # rev. 0.17: M's switches -- the wedge's lever (its axle in the machine frame at M's zero), the wedge's lift and the
+    # lever's turn by the sleeve's lift (0..1), the fork's, the sleeve's and the sector's travels; the back key's switch
+    # rocker and B's turn by the key's travel (the link's lost motion)
+    MSW=_msw(),
+    # rev. 0.17: the bell and the right margin's lock follow the right stop (its left end at the default margins: x0)
+    BELLV=dict(A=list(PT.BELL['A']), H=list(PT.BELL['H']), tip=PT.BELL['tip_y'], dog=list(PT.BELL['dog']), dogy=list(PT.BELL['dog_y']),
+               x0=P.CAR_X_START + PT.margin_rel(PT.State(), 'R'), ab=PT.MARGIN_AB[1], out=PT.MLOCK['out'], piv=list(PT.MLOCK['piv']),
+               y=PT.MLOCK['y']),
     RAMP=PT.RAMP, DET_RISE=PT.DET_RISE,
     READ=dict(C0=P.READ_C0, K=P.READ_K, TRAVEL=P.READ_TRAVEL, RAMP=list(P.READ_RAMP), CAM=PT.READ_CAM_LIFT,
               CH=list(P.READ_CH), ROCK=[round(PT.read_rocker_angle(PT.State(cycle=float(a))), 3) for a in range(361)]),

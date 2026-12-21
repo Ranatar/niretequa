@@ -1,7 +1,7 @@
 FONT=fonts/AlcarinTengwar-Regular.otf
 PY=python3 -I -u
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.16j
+VERSION=0.17
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -40,7 +40,7 @@ data/device/device_regions.json: tools/case/device.py data/device/nyankonyan_elv
 gen/model/model.json: $(MODEL_DEPS)
 	$(PY) tools/model/build.py gen/model gen
 # rev. 0.11: font sets of the shuttle (tools/font/fontsets.py): blocks, combs, checks, page data for every font
-FONTSETS=alcarin hanno nenya miriel miriel-bold miriel-italic miriel-bolditalic racina pixel comixanesse annatar annatar-bold parmaite reformalized sindarin elfica eldamar telcontar telcontar-bold formal freemono miue
+FONTSETS=alcarin hanno nenya miriel miriel-bold miriel-italic miriel-bolditalic racina pixel comixanesse annatar annatar-bold parmaite reformalized sindarin elfica eldamar telcontar telcontar-bold formal freemono miue hereno caslon noldor optime optime-diagon greifswalder tengwar3 tengwar4 mazarbul
 FONT_REPORTS=$(foreach f,$(FONTSETS),gen/fonts/$(f)/report.json)
 gen/fonts/%/report.json: gen/model/model.json tools/model/fontset.py
 	TPM_FONT=$* $(PY) tools/model/fontset.py gen/fonts

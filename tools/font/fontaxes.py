@@ -1,7 +1,8 @@
 """rev. 0.11: a sheet of every tengwa of a font with the axes the machine will use: the tehta 'a' placed over the top
 axis and the dot below under the bottom axis, as the shuttle's blocks will print them (for checking fonts without
 anchors, e.g. Dan Smith's layout, whose axes are estimated).
-Usage: python3 -I fontaxes.py FONT OUT_PNG"""
+Usage: python3 -I fontaxes.py FONT OUT_PNG [FONT_ID]
+rev. 0.17: with FONT_ID of a set in a layout of its own (fontsets.py, legacy=True) the font is read by its map"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
@@ -10,7 +11,16 @@ import fontprof as FP
 from glyphgeom import glyph_geom
 
 font, out = sys.argv[1], sys.argv[2]
-R, D = FP.fit(font)
+import fontsets
+_fs = fontsets.BY_ID.get(sys.argv[3]) if len(sys.argv) > 3 else None
+if _fs and _fs.get('legacy'):
+    import json, legacy_map
+    _root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    _map = next(x for x in json.load(open(os.path.join(_root, 'data', 'legacy-glyph-maps.json'), encoding='utf-8'))['sources']
+                if x['id'] == _fs['id'])
+    R, D = legacy_map.fit(font, _map)
+else:
+    R, D = FP.fit(font)
 gs = FP.glyphset(R, D)
 marks = {m['key']: m for m in D['marks'] if not m.get('missing')}
 S = 0.12                      # px per unit (1000 per em)

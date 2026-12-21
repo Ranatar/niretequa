@@ -1,0 +1,3304 @@
+{
+  "schema": "tpm2-legacy-glyph-maps/1",
+  "project_revision": "0.16i",
+  "status_meanings": {
+    "direct": "Идентифицирован исходный глиф.",
+    "adapted": "Исходный глиф с явно оговорённой подменой роли или механической обработкой.",
+    "derived": "Нужна операция над исходным контуром либо составление из нескольких контуров.",
+    "missing": "Знак не сопоставлен, клетка пустая."
+  },
+  "inventory": {
+    "U+E000": {
+      "label": "tinco",
+      "kind": "letter",
+      "keyboard": {
+        "key": "q",
+        "shift": false
+      },
+      "project_reference": "U+E000"
+    },
+    "U+E001": {
+      "label": "parma",
+      "kind": "letter",
+      "keyboard": {
+        "key": "w",
+        "shift": false
+      },
+      "project_reference": "U+E001"
+    },
+    "U+E002": {
+      "label": "calma",
+      "kind": "letter",
+      "keyboard": {
+        "key": "e",
+        "shift": false
+      },
+      "project_reference": "U+E002"
+    },
+    "U+E003": {
+      "label": "quesse",
+      "kind": "letter",
+      "keyboard": {
+        "key": "r",
+        "shift": false
+      },
+      "project_reference": "U+E003"
+    },
+    "U+E004": {
+      "label": "ando",
+      "kind": "letter",
+      "keyboard": {
+        "key": "t",
+        "shift": false
+      },
+      "project_reference": "U+E004"
+    },
+    "U+E005": {
+      "label": "umbar",
+      "kind": "letter",
+      "keyboard": {
+        "key": "y",
+        "shift": false
+      },
+      "project_reference": "U+E005"
+    },
+    "U+E006": {
+      "label": "anga",
+      "kind": "letter",
+      "keyboard": {
+        "key": "u",
+        "shift": true
+      },
+      "project_reference": "U+E006"
+    },
+    "U+E007": {
+      "label": "ungwe",
+      "kind": "letter",
+      "keyboard": {
+        "key": "z",
+        "shift": true
+      },
+      "project_reference": "U+E007"
+    },
+    "U+E008": {
+      "label": "thúle",
+      "kind": "letter",
+      "keyboard": {
+        "key": "a",
+        "shift": false
+      },
+      "project_reference": "U+E008"
+    },
+    "U+E009": {
+      "label": "formen",
+      "kind": "letter",
+      "keyboard": {
+        "key": "s",
+        "shift": false
+      },
+      "project_reference": "U+E009"
+    },
+    "U+E00A": {
+      "label": "harma",
+      "kind": "letter",
+      "keyboard": {
+        "key": "d",
+        "shift": false
+      },
+      "project_reference": "U+E00A"
+    },
+    "U+E00B": {
+      "label": "hwesta",
+      "kind": "letter",
+      "keyboard": {
+        "key": "d",
+        "shift": true
+      },
+      "project_reference": "U+E00B"
+    },
+    "U+E00C": {
+      "label": "anto",
+      "kind": "letter",
+      "keyboard": {
+        "key": "i",
+        "shift": false
+      },
+      "project_reference": "U+E00C"
+    },
+    "U+E00D": {
+      "label": "ampa",
+      "kind": "letter",
+      "keyboard": {
+        "key": "o",
+        "shift": false
+      },
+      "project_reference": "U+E00D"
+    },
+    "U+E00E": {
+      "label": "anca",
+      "kind": "letter",
+      "keyboard": {
+        "key": "u",
+        "shift": false
+      },
+      "project_reference": "U+E00E"
+    },
+    "U+E00F": {
+      "label": "unque",
+      "kind": "letter",
+      "keyboard": {
+        "key": "m",
+        "shift": true
+      },
+      "project_reference": "U+E00F"
+    },
+    "U+E010": {
+      "label": "númen",
+      "kind": "letter",
+      "keyboard": {
+        "key": "f",
+        "shift": false
+      },
+      "project_reference": "U+E010"
+    },
+    "U+E011": {
+      "label": "malta",
+      "kind": "letter",
+      "keyboard": {
+        "key": "g",
+        "shift": false
+      },
+      "project_reference": "U+E011"
+    },
+    "U+E012": {
+      "label": "noldo",
+      "kind": "letter",
+      "keyboard": {
+        "key": "f",
+        "shift": true
+      },
+      "project_reference": "U+E012"
+    },
+    "U+E013": {
+      "label": "nwalme",
+      "kind": "letter",
+      "keyboard": {
+        "key": "g",
+        "shift": true
+      },
+      "project_reference": "U+E013"
+    },
+    "U+E014": {
+      "label": "óre",
+      "kind": "letter",
+      "keyboard": {
+        "key": "z",
+        "shift": false
+      },
+      "project_reference": "U+E014"
+    },
+    "U+E015": {
+      "label": "vala",
+      "kind": "letter",
+      "keyboard": {
+        "key": "x",
+        "shift": false
+      },
+      "project_reference": "U+E015"
+    },
+    "U+E016": {
+      "label": "anna",
+      "kind": "letter",
+      "keyboard": {
+        "key": "c",
+        "shift": false
+      },
+      "project_reference": "U+E016"
+    },
+    "U+E017": {
+      "label": "vilya",
+      "kind": "letter",
+      "keyboard": {
+        "key": "x",
+        "shift": true
+      },
+      "project_reference": "U+E017"
+    },
+    "U+E018": {
+      "label": "ext. tinco",
+      "kind": "letter",
+      "keyboard": {
+        "key": "q",
+        "shift": true
+      },
+      "project_reference": "U+E018"
+    },
+    "U+E019": {
+      "label": "ext. parma",
+      "kind": "letter",
+      "keyboard": {
+        "key": "w",
+        "shift": true
+      },
+      "project_reference": "U+E019"
+    },
+    "U+E01A": {
+      "label": "ext. calma",
+      "kind": "letter",
+      "keyboard": {
+        "key": "e",
+        "shift": true
+      },
+      "project_reference": "U+E01A"
+    },
+    "U+E01B": {
+      "label": "ext. quesse",
+      "kind": "letter",
+      "keyboard": {
+        "key": "r",
+        "shift": true
+      },
+      "project_reference": "U+E01B"
+    },
+    "U+E01C": {
+      "label": "ext. ando",
+      "kind": "letter",
+      "keyboard": {
+        "key": "t",
+        "shift": true
+      },
+      "project_reference": "U+E01C"
+    },
+    "U+E01D": {
+      "label": "ext. umbar",
+      "kind": "letter",
+      "keyboard": {
+        "key": "y",
+        "shift": true
+      },
+      "project_reference": "U+E01D"
+    },
+    "U+E01E": {
+      "label": "ext. anga",
+      "kind": "letter",
+      "keyboard": {
+        "key": "i",
+        "shift": true
+      },
+      "project_reference": "U+E01E"
+    },
+    "U+E01F": {
+      "label": "ext. ungwe",
+      "kind": "letter",
+      "keyboard": {
+        "key": "o",
+        "shift": true
+      },
+      "project_reference": "U+E01F"
+    },
+    "U+E020": {
+      "label": "rómen",
+      "kind": "letter",
+      "keyboard": {
+        "key": "p",
+        "shift": false
+      },
+      "project_reference": "U+E020"
+    },
+    "U+E021": {
+      "label": "arda",
+      "kind": "letter",
+      "keyboard": {
+        "key": "p",
+        "shift": true
+      },
+      "project_reference": "U+E021"
+    },
+    "U+E022": {
+      "label": "lambe",
+      "kind": "letter",
+      "keyboard": {
+        "key": "[",
+        "shift": false
+      },
+      "project_reference": "U+E022"
+    },
+    "U+E023": {
+      "label": "alda",
+      "kind": "letter",
+      "keyboard": {
+        "key": "[",
+        "shift": true
+      },
+      "project_reference": "U+E023"
+    },
+    "U+E024": {
+      "label": "silme",
+      "kind": "letter",
+      "keyboard": {
+        "key": "v",
+        "shift": false
+      },
+      "project_reference": "U+E024"
+    },
+    "U+E025": {
+      "label": "silme nuquerna",
+      "kind": "letter",
+      "keyboard": {
+        "key": "b",
+        "shift": false
+      },
+      "project_reference": "U+E025"
+    },
+    "U+E026": {
+      "label": "esse",
+      "kind": "letter",
+      "keyboard": {
+        "key": "a",
+        "shift": true
+      },
+      "project_reference": "U+E026"
+    },
+    "U+E027": {
+      "label": "esse nuquerna",
+      "kind": "letter",
+      "keyboard": {
+        "key": "b",
+        "shift": true
+      },
+      "project_reference": "U+E027"
+    },
+    "U+E028": {
+      "label": "hyarmen",
+      "kind": "letter",
+      "keyboard": {
+        "key": "n",
+        "shift": false
+      },
+      "project_reference": "U+E028"
+    },
+    "U+E029": {
+      "label": "hwesta sindarinwa",
+      "kind": "letter",
+      "keyboard": {
+        "key": "s",
+        "shift": true
+      },
+      "project_reference": "U+E029"
+    },
+    "U+E02A": {
+      "label": "yanta",
+      "kind": "letter",
+      "keyboard": {
+        "key": "m",
+        "shift": false
+      },
+      "project_reference": "U+E02A"
+    },
+    "U+E02B": {
+      "label": "úre",
+      "kind": "letter",
+      "keyboard": {
+        "key": "c",
+        "shift": true
+      },
+      "project_reference": "U+E02B"
+    },
+    "U+E02C": {
+      "label": "ára (длинный носитель)",
+      "kind": "letter",
+      "keyboard": {
+        "key": ".",
+        "shift": false
+      },
+      "project_reference": "U+E02C"
+    },
+    "U+E02D": {
+      "label": "halla",
+      "kind": "letter",
+      "keyboard": {
+        "key": "n",
+        "shift": true
+      },
+      "project_reference": "U+E02D"
+    },
+    "U+E02E": {
+      "label": "telco (короткий носитель)",
+      "kind": "letter",
+      "keyboard": {
+        "key": ",",
+        "shift": false
+      },
+      "project_reference": "U+E02E"
+    },
+    "U+E058": {
+      "label": "sa-rincë (концевой крюк)",
+      "kind": "letter",
+      "keyboard": {
+        "key": "v",
+        "shift": true
+      },
+      "project_reference": "U+E058"
+    },
+    "mark:a": {
+      "label": "три точки — a",
+      "kind": "mark",
+      "keyboard": {
+        "key": "j",
+        "shift": false
+      },
+      "project_reference": "U+E040"
+    },
+    "mark:e": {
+      "label": "акут — e",
+      "kind": "mark",
+      "keyboard": {
+        "key": "k",
+        "shift": false
+      },
+      "project_reference": "U+E046"
+    },
+    "mark:i": {
+      "label": "точка — i",
+      "kind": "mark",
+      "keyboard": {
+        "key": "h",
+        "shift": false
+      },
+      "project_reference": "U+E044"
+    },
+    "mark:o": {
+      "label": "правый завиток — o*",
+      "kind": "mark",
+      "keyboard": {
+        "key": "l",
+        "shift": false
+      },
+      "project_reference": "U+E04A"
+    },
+    "mark:u": {
+      "label": "левый завиток — u*",
+      "kind": "mark",
+      "keyboard": {
+        "key": ";",
+        "shift": false
+      },
+      "project_reference": "U+E04C"
+    },
+    "mark:tilde": {
+      "label": "тильда сверху",
+      "kind": "mark",
+      "keyboard": {
+        "key": ",",
+        "shift": true
+      },
+      "project_reference": "U+E052"
+    },
+    "mark:ddota": {
+      "label": "две точки сверху — y",
+      "kind": "mark",
+      "keyboard": {
+        "key": "-",
+        "shift": true
+      },
+      "project_reference": "U+E042"
+    },
+    "mark:nas": {
+      "label": "носовая черта, узкая",
+      "kind": "mark",
+      "keyboard": {
+        "key": "\\",
+        "shift": false
+      },
+      "project_reference": "U+E050"
+    },
+    "mark:nasW": {
+      "label": "носовая черта, широкая",
+      "kind": "mark",
+      "keyboard": {
+        "key": "\\",
+        "shift": true
+      },
+      "project_reference": "U+E050"
+    },
+    "mark:dotb": {
+      "label": "точка снизу",
+      "kind": "mark",
+      "keyboard": {
+        "key": "'",
+        "shift": true
+      },
+      "project_reference": "U+E045"
+    },
+    "mark:ddotb": {
+      "label": "две точки снизу — y",
+      "kind": "mark",
+      "keyboard": {
+        "key": "'",
+        "shift": false
+      },
+      "project_reference": "U+E043"
+    },
+    "mark:dbl": {
+      "label": "черта удвоения, узкая",
+      "kind": "mark",
+      "keyboard": {
+        "key": "/",
+        "shift": false
+      },
+      "project_reference": "U+E051"
+    },
+    "mark:dblW": {
+      "label": "черта удвоения, широкая",
+      "kind": "mark",
+      "keyboard": {
+        "key": "/",
+        "shift": true
+      },
+      "project_reference": "U+E051"
+    },
+    "mark:dblL": {
+      "label": "черта удвоения для lambe/alda",
+      "kind": "mark",
+      "keyboard": {
+        "key": ".",
+        "shift": true
+      },
+      "project_reference": "U+E051"
+    },
+    "mark:ddotbL": {
+      "label": "две точки в lambe/alda — y",
+      "kind": "mark",
+      "keyboard": {
+        "key": "0",
+        "shift": true
+      },
+      "project_reference": "U+E043"
+    },
+    "mark:lsd": {
+      "label": "метка младшего разряда",
+      "kind": "mark",
+      "keyboard": {
+        "key": "9",
+        "shift": true
+      },
+      "project_reference": "U+E07D"
+    },
+    "combo:ára+a": {
+      "label": "ára+a",
+      "kind": "combo",
+      "keyboard": {
+        "key": "j",
+        "shift": true
+      },
+      "project_reference": [
+        "U+E02C",
+        "U+E040"
+      ]
+    },
+    "combo:ára+e": {
+      "label": "ára+e",
+      "kind": "combo",
+      "keyboard": {
+        "key": "k",
+        "shift": true
+      },
+      "project_reference": [
+        "U+E02C",
+        "U+E046"
+      ]
+    },
+    "combo:ára+i": {
+      "label": "ára+i",
+      "kind": "combo",
+      "keyboard": {
+        "key": "h",
+        "shift": true
+      },
+      "project_reference": [
+        "U+E02C",
+        "U+E044"
+      ]
+    },
+    "combo:ára+o": {
+      "label": "ára+o",
+      "kind": "combo",
+      "keyboard": {
+        "key": "l",
+        "shift": true
+      },
+      "project_reference": [
+        "U+E02C",
+        "U+E04A"
+      ]
+    },
+    "combo:ára+u": {
+      "label": "ára+u",
+      "kind": "combo",
+      "keyboard": {
+        "key": ";",
+        "shift": true
+      },
+      "project_reference": [
+        "U+E02C",
+        "U+E04C"
+      ]
+    },
+    "U+E070": {
+      "label": "0",
+      "kind": "number",
+      "keyboard": {
+        "key": "0",
+        "shift": false
+      },
+      "project_reference": "U+E070"
+    },
+    "U+E071": {
+      "label": "1",
+      "kind": "number",
+      "keyboard": {
+        "key": "1",
+        "shift": false
+      },
+      "project_reference": "U+E071"
+    },
+    "U+E072": {
+      "label": "2",
+      "kind": "number",
+      "keyboard": {
+        "key": "2",
+        "shift": false
+      },
+      "project_reference": "U+E072"
+    },
+    "U+E073": {
+      "label": "3",
+      "kind": "number",
+      "keyboard": {
+        "key": "3",
+        "shift": false
+      },
+      "project_reference": "U+E073"
+    },
+    "U+E074": {
+      "label": "4",
+      "kind": "number",
+      "keyboard": {
+        "key": "4",
+        "shift": false
+      },
+      "project_reference": "U+E074"
+    },
+    "U+E075": {
+      "label": "5",
+      "kind": "number",
+      "keyboard": {
+        "key": "5",
+        "shift": false
+      },
+      "project_reference": "U+E075"
+    },
+    "U+E076": {
+      "label": "6",
+      "kind": "number",
+      "keyboard": {
+        "key": "6",
+        "shift": false
+      },
+      "project_reference": "U+E076"
+    },
+    "U+E077": {
+      "label": "7",
+      "kind": "number",
+      "keyboard": {
+        "key": "7",
+        "shift": false
+      },
+      "project_reference": "U+E077"
+    },
+    "U+E078": {
+      "label": "8",
+      "kind": "number",
+      "keyboard": {
+        "key": "8",
+        "shift": false
+      },
+      "project_reference": "U+E078"
+    },
+    "U+E079": {
+      "label": "9",
+      "kind": "number",
+      "keyboard": {
+        "key": "9",
+        "shift": false
+      },
+      "project_reference": "U+E079"
+    },
+    "U+E07A": {
+      "label": "10",
+      "kind": "number",
+      "keyboard": {
+        "key": "-",
+        "shift": false
+      },
+      "project_reference": "U+E07A"
+    },
+    "U+E07B": {
+      "label": "11",
+      "kind": "number",
+      "keyboard": {
+        "key": "1",
+        "shift": true
+      },
+      "project_reference": "U+E07B"
+    },
+    "U+E060": {
+      "label": "пуста",
+      "kind": "punct",
+      "keyboard": {
+        "key": "2",
+        "shift": true
+      },
+      "project_reference": "U+E060"
+    },
+    "U+E061": {
+      "label": "двойная пуста",
+      "kind": "punct",
+      "keyboard": {
+        "key": "3",
+        "shift": true
+      },
+      "project_reference": "U+E061"
+    },
+    "U+E065": {
+      "label": "восклицательный",
+      "kind": "punct",
+      "keyboard": {
+        "key": "4",
+        "shift": true
+      },
+      "project_reference": "U+E065"
+    },
+    "U+E066": {
+      "label": "вопросительный",
+      "kind": "punct",
+      "keyboard": {
+        "key": "5",
+        "shift": true
+      },
+      "project_reference": "U+E066"
+    },
+    "U+E067": {
+      "label": "скобка",
+      "kind": "punct",
+      "keyboard": {
+        "key": "6",
+        "shift": true
+      },
+      "project_reference": "U+E067"
+    },
+    "U+E06A": {
+      "label": "кавычка открыв.",
+      "kind": "punct",
+      "keyboard": {
+        "key": "7",
+        "shift": true
+      },
+      "project_reference": "U+E06A"
+    },
+    "U+E06B": {
+      "label": "кавычка закрыв.",
+      "kind": "punct",
+      "keyboard": {
+        "key": "8",
+        "shift": true
+      },
+      "project_reference": "U+E06B"
+    }
+  },
+  "sources": [
+    {
+      "id": "tengwar3",
+      "display_name": "Tengwar № 3",
+      "font_file": "TENGWAR3.TTF",
+      "source_archive": "Tengwar345.zip",
+      "archive_member": "TENGWAR3.TTF",
+      "sha256": "af0613c290d20c28926bb5799c138b73f7360261bb6150e615b5d50348aba2e5",
+      "count": {
+        "direct": 69,
+        "missing": 7,
+        "derived": 11,
+        "adapted": 1
+      },
+      "cells": {
+        "U+E000": {
+          "status": "direct",
+          "source": {
+            "key": "A",
+            "codepoint": "U+0041",
+            "glyph": "A",
+            "gid": 34
+          }
+        },
+        "U+E001": {
+          "status": "direct",
+          "source": {
+            "key": "G",
+            "codepoint": "U+0047",
+            "glyph": "G",
+            "gid": 40
+          }
+        },
+        "U+E002": {
+          "status": "direct",
+          "source": {
+            "key": "M",
+            "codepoint": "U+004D",
+            "glyph": "M",
+            "gid": 46
+          }
+        },
+        "U+E003": {
+          "status": "direct",
+          "source": {
+            "key": "S",
+            "codepoint": "U+0053",
+            "glyph": "S",
+            "gid": 52
+          }
+        },
+        "U+E004": {
+          "status": "direct",
+          "source": {
+            "key": "B",
+            "codepoint": "U+0042",
+            "glyph": "B",
+            "gid": 35
+          }
+        },
+        "U+E005": {
+          "status": "direct",
+          "source": {
+            "key": "H",
+            "codepoint": "U+0048",
+            "glyph": "H",
+            "gid": 41
+          }
+        },
+        "U+E006": {
+          "status": "direct",
+          "source": {
+            "key": "N",
+            "codepoint": "U+004E",
+            "glyph": "N",
+            "gid": 47
+          }
+        },
+        "U+E007": {
+          "status": "direct",
+          "source": {
+            "key": "T",
+            "codepoint": "U+0054",
+            "glyph": "T",
+            "gid": 53
+          }
+        },
+        "U+E008": {
+          "status": "direct",
+          "source": {
+            "key": "C",
+            "codepoint": "U+0043",
+            "glyph": "C",
+            "gid": 36
+          }
+        },
+        "U+E009": {
+          "status": "direct",
+          "source": {
+            "key": "I",
+            "codepoint": "U+0049",
+            "glyph": "I",
+            "gid": 42
+          }
+        },
+        "U+E00A": {
+          "status": "direct",
+          "source": {
+            "key": "O",
+            "codepoint": "U+004F",
+            "glyph": "O",
+            "gid": 48
+          }
+        },
+        "U+E00B": {
+          "status": "direct",
+          "source": {
+            "key": "U",
+            "codepoint": "U+0055",
+            "glyph": "U",
+            "gid": 54
+          }
+        },
+        "U+E00C": {
+          "status": "direct",
+          "source": {
+            "key": "D",
+            "codepoint": "U+0044",
+            "glyph": "D",
+            "gid": 37
+          }
+        },
+        "U+E00D": {
+          "status": "direct",
+          "source": {
+            "key": "J",
+            "codepoint": "U+004A",
+            "glyph": "J",
+            "gid": 43
+          }
+        },
+        "U+E00E": {
+          "status": "direct",
+          "source": {
+            "key": "P",
+            "codepoint": "U+0050",
+            "glyph": "P",
+            "gid": 49
+          }
+        },
+        "U+E00F": {
+          "status": "direct",
+          "source": {
+            "key": "V",
+            "codepoint": "U+0056",
+            "glyph": "V",
+            "gid": 55
+          }
+        },
+        "U+E010": {
+          "status": "direct",
+          "source": {
+            "key": "E",
+            "codepoint": "U+0045",
+            "glyph": "E",
+            "gid": 38
+          }
+        },
+        "U+E011": {
+          "status": "direct",
+          "source": {
+            "key": "K",
+            "codepoint": "U+004B",
+            "glyph": "K",
+            "gid": 44
+          }
+        },
+        "U+E012": {
+          "status": "direct",
+          "source": {
+            "key": "Q",
+            "codepoint": "U+0051",
+            "glyph": "Q",
+            "gid": 50
+          }
+        },
+        "U+E013": {
+          "status": "direct",
+          "source": {
+            "key": "W",
+            "codepoint": "U+0057",
+            "glyph": "W",
+            "gid": 56
+          }
+        },
+        "U+E014": {
+          "status": "direct",
+          "source": {
+            "key": "F",
+            "codepoint": "U+0046",
+            "glyph": "F",
+            "gid": 39
+          }
+        },
+        "U+E015": {
+          "status": "direct",
+          "source": {
+            "key": "L",
+            "codepoint": "U+004C",
+            "glyph": "L",
+            "gid": 45
+          }
+        },
+        "U+E016": {
+          "status": "direct",
+          "source": {
+            "key": "R",
+            "codepoint": "U+0052",
+            "glyph": "R",
+            "gid": 51
+          }
+        },
+        "U+E017": {
+          "status": "direct",
+          "source": {
+            "key": "X",
+            "codepoint": "U+0058",
+            "glyph": "X",
+            "gid": 57
+          }
+        },
+        "U+E018": {
+          "status": "direct",
+          "source": {
+            "key": "o",
+            "codepoint": "U+006F",
+            "glyph": "o",
+            "gid": 78
+          }
+        },
+        "U+E019": {
+          "status": "direct",
+          "source": {
+            "key": "q",
+            "codepoint": "U+0071",
+            "glyph": "q",
+            "gid": 80
+          }
+        },
+        "U+E01A": {
+          "status": "direct",
+          "source": {
+            "key": "t",
+            "codepoint": "U+0074",
+            "glyph": "t",
+            "gid": 83
+          }
+        },
+        "U+E01B": {
+          "status": "direct",
+          "source": {
+            "key": "v",
+            "codepoint": "U+0076",
+            "glyph": "v",
+            "gid": 85
+          }
+        },
+        "U+E01C": {
+          "status": "direct",
+          "source": {
+            "key": "p",
+            "codepoint": "U+0070",
+            "glyph": "p",
+            "gid": 79
+          }
+        },
+        "U+E01D": {
+          "status": "direct",
+          "source": {
+            "key": "r",
+            "codepoint": "U+0072",
+            "glyph": "r",
+            "gid": 81
+          }
+        },
+        "U+E01E": {
+          "status": "direct",
+          "source": {
+            "key": "u",
+            "codepoint": "U+0075",
+            "glyph": "u",
+            "gid": 84
+          }
+        },
+        "U+E01F": {
+          "status": "direct",
+          "source": {
+            "key": "w",
+            "codepoint": "U+0077",
+            "glyph": "w",
+            "gid": 86
+          }
+        },
+        "U+E020": {
+          "status": "direct",
+          "source": {
+            "key": "Y",
+            "codepoint": "U+0059",
+            "glyph": "Y",
+            "gid": 58
+          }
+        },
+        "U+E021": {
+          "status": "direct",
+          "source": {
+            "key": "c",
+            "codepoint": "U+0063",
+            "glyph": "c",
+            "gid": 66
+          }
+        },
+        "U+E022": {
+          "status": "direct",
+          "source": {
+            "key": "g",
+            "codepoint": "U+0067",
+            "glyph": "g",
+            "gid": 70
+          }
+        },
+        "U+E023": {
+          "status": "direct",
+          "source": {
+            "key": "k",
+            "codepoint": "U+006B",
+            "glyph": "k",
+            "gid": 74
+          }
+        },
+        "U+E024": {
+          "status": "direct",
+          "source": {
+            "key": "Z",
+            "codepoint": "U+005A",
+            "glyph": "Z",
+            "gid": 59
+          }
+        },
+        "U+E025": {
+          "status": "direct",
+          "source": {
+            "key": "d",
+            "codepoint": "U+0064",
+            "glyph": "d",
+            "gid": 67
+          }
+        },
+        "U+E026": {
+          "status": "direct",
+          "source": {
+            "key": "h",
+            "codepoint": "U+0068",
+            "glyph": "h",
+            "gid": 71
+          }
+        },
+        "U+E027": {
+          "status": "direct",
+          "source": {
+            "key": "l",
+            "codepoint": "U+006C",
+            "glyph": "l",
+            "gid": 75
+          }
+        },
+        "U+E028": {
+          "status": "direct",
+          "source": {
+            "key": "a",
+            "codepoint": "U+0061",
+            "glyph": "a",
+            "gid": 64
+          }
+        },
+        "U+E029": {
+          "status": "direct",
+          "source": {
+            "key": "e",
+            "codepoint": "U+0065",
+            "glyph": "e",
+            "gid": 68
+          }
+        },
+        "U+E02A": {
+          "status": "direct",
+          "source": {
+            "key": "i",
+            "codepoint": "U+0069",
+            "glyph": "i",
+            "gid": 72
+          }
+        },
+        "U+E02B": {
+          "status": "direct",
+          "source": {
+            "key": "m",
+            "codepoint": "U+006D",
+            "glyph": "m",
+            "gid": 76
+          }
+        },
+        "U+E02C": {
+          "status": "direct",
+          "source": {
+            "key": "j",
+            "codepoint": "U+006A",
+            "glyph": "j",
+            "gid": 73
+          }
+        },
+        "U+E02D": {
+          "status": "direct",
+          "source": {
+            "key": "n",
+            "codepoint": "U+006E",
+            "glyph": "n",
+            "gid": 77
+          }
+        },
+        "U+E02E": {
+          "status": "direct",
+          "source": {
+            "key": "f",
+            "codepoint": "U+0066",
+            "glyph": "f",
+            "gid": 69
+          }
+        },
+        "U+E058": {
+          "status": "missing",
+          "source": null,
+          "note": "В авторской таблице нет надёжно опознанного концевого крюка. | — кандидат для отдельной сверки."
+        },
+        "mark:a": {
+          "status": "direct",
+          "source": {
+            "key": "*",
+            "codepoint": "U+002A",
+            "glyph": "asterisk",
+            "gid": 11
+          }
+        },
+        "mark:e": {
+          "status": "direct",
+          "source": {
+            "key": "#",
+            "codepoint": "U+0023",
+            "glyph": "numbersign",
+            "gid": 6
+          }
+        },
+        "mark:i": {
+          "status": "derived",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 13
+          },
+          "recipe": {
+            "operation": "move_dot",
+            "side": "above"
+          },
+          "note": "Точку перенести в нужный регистр и центрировать на оси техты. Источник — одиночная пуста. Штрих «\"» не принят за точку."
+        },
+        "mark:o": {
+          "status": "direct",
+          "source": {
+            "key": "/",
+            "codepoint": "U+002F",
+            "glyph": "slash",
+            "gid": 16
+          }
+        },
+        "mark:u": {
+          "status": "direct",
+          "source": {
+            "key": "-",
+            "codepoint": "U+002D",
+            "glyph": "hyphen",
+            "gid": 14
+          }
+        },
+        "mark:tilde": {
+          "status": "direct",
+          "source": {
+            "key": "@",
+            "codepoint": "U+0040",
+            "glyph": "at",
+            "gid": 33
+          }
+        },
+        "mark:ddota": {
+          "status": "direct",
+          "source": {
+            "key": "]",
+            "codepoint": "U+005D",
+            "glyph": "bracketright",
+            "gid": 62
+          }
+        },
+        "mark:nas": {
+          "status": "adapted",
+          "source": {
+            "key": "<",
+            "codepoint": "U+003C",
+            "glyph": "less",
+            "gid": 29
+          },
+          "note": "Взята авторская верхняя волна как носовая черта."
+        },
+        "mark:nasW": {
+          "status": "derived",
+          "source": {
+            "key": "<",
+            "codepoint": "U+003C",
+            "glyph": "less",
+            "gid": 29
+          },
+          "note": "Расширение узкого контура на 35% по X как стартовое значение для ТПМ-2.",
+          "recipe": {
+            "operation": "scale_width",
+            "factor": 1.35
+          }
+        },
+        "mark:dotb": {
+          "status": "derived",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 13
+          },
+          "recipe": {
+            "operation": "move_dot",
+            "side": "below"
+          },
+          "note": "Точку перенести в нужный регистр и центрировать на оси техты."
+        },
+        "mark:ddotb": {
+          "status": "direct",
+          "source": {
+            "key": "[",
+            "codepoint": "U+005B",
+            "glyph": "bracketleft",
+            "gid": 60
+          }
+        },
+        "mark:dbl": {
+          "status": "direct",
+          "source": {
+            "key": ">",
+            "codepoint": "U+003E",
+            "glyph": "greater",
+            "gid": 31
+          }
+        },
+        "mark:dblW": {
+          "status": "derived",
+          "source": {
+            "key": ">",
+            "codepoint": "U+003E",
+            "glyph": "greater",
+            "gid": 31
+          },
+          "recipe": {
+            "operation": "scale_width",
+            "factor": 1.35
+          },
+          "note": "Расширение узкого контура на 35% по X как стартовое значение для ТПМ-2."
+        },
+        "mark:dblL": {
+          "status": "derived",
+          "source": {
+            "key": ">",
+            "codepoint": "U+003E",
+            "glyph": "greater",
+            "gid": 31
+          },
+          "recipe": {
+            "operation": "place_in_bowl",
+            "from_item": "mark:dbl",
+            "carrier": "U+E022",
+            "also_check": [
+              "U+E023"
+            ]
+          },
+          "note": "Вариант для чаши lambe/alda, строится из обычной нижней техты."
+        },
+        "mark:ddotbL": {
+          "status": "derived",
+          "source": {
+            "key": "[",
+            "codepoint": "U+005B",
+            "glyph": "bracketleft",
+            "gid": 60
+          },
+          "recipe": {
+            "operation": "place_in_bowl",
+            "from_item": "mark:ddotb",
+            "carrier": "U+E022",
+            "also_check": [
+              "U+E023"
+            ]
+          },
+          "note": "Вариант для чаши lambe/alda, строится из обычной нижней техты."
+        },
+        "mark:lsd": {
+          "status": "missing",
+          "source": null,
+          "note": "Отдельная метка младшего разряда не обнаружена."
+        },
+        "combo:ára+a": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:a"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+e": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:e"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+i": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:i"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+o": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:o"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+u": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:u"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "U+E070": {
+          "status": "direct",
+          "source": {
+            "key": "0",
+            "codepoint": "U+0030",
+            "glyph": "zero",
+            "gid": 17
+          }
+        },
+        "U+E071": {
+          "status": "direct",
+          "source": {
+            "key": "1",
+            "codepoint": "U+0031",
+            "glyph": "one",
+            "gid": 18
+          }
+        },
+        "U+E072": {
+          "status": "direct",
+          "source": {
+            "key": "2",
+            "codepoint": "U+0032",
+            "glyph": "two",
+            "gid": 19
+          }
+        },
+        "U+E073": {
+          "status": "direct",
+          "source": {
+            "key": "3",
+            "codepoint": "U+0033",
+            "glyph": "three",
+            "gid": 20
+          }
+        },
+        "U+E074": {
+          "status": "direct",
+          "source": {
+            "key": "4",
+            "codepoint": "U+0034",
+            "glyph": "four",
+            "gid": 21
+          }
+        },
+        "U+E075": {
+          "status": "direct",
+          "source": {
+            "key": "5",
+            "codepoint": "U+0035",
+            "glyph": "five",
+            "gid": 22
+          }
+        },
+        "U+E076": {
+          "status": "direct",
+          "source": {
+            "key": "6",
+            "codepoint": "U+0036",
+            "glyph": "six",
+            "gid": 23
+          }
+        },
+        "U+E077": {
+          "status": "direct",
+          "source": {
+            "key": "7",
+            "codepoint": "U+0037",
+            "glyph": "seven",
+            "gid": 24
+          }
+        },
+        "U+E078": {
+          "status": "direct",
+          "source": {
+            "key": "8",
+            "codepoint": "U+0038",
+            "glyph": "eight",
+            "gid": 25
+          }
+        },
+        "U+E079": {
+          "status": "direct",
+          "source": {
+            "key": "9",
+            "codepoint": "U+0039",
+            "glyph": "nine",
+            "gid": 26
+          }
+        },
+        "U+E07A": {
+          "status": "missing",
+          "source": null,
+          "note": "В исходном ряду есть цифры 0–9."
+        },
+        "U+E07B": {
+          "status": "missing",
+          "source": null,
+          "note": "В исходном ряду есть цифры 0–9."
+        },
+        "U+E060": {
+          "status": "direct",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 13
+          }
+        },
+        "U+E061": {
+          "status": "direct",
+          "source": {
+            "key": ";",
+            "codepoint": "U+003B",
+            "glyph": "semicolon",
+            "gid": 28
+          }
+        },
+        "U+E065": {
+          "status": "direct",
+          "source": {
+            "key": "!",
+            "codepoint": "U+0021",
+            "glyph": "exclam",
+            "gid": 4
+          }
+        },
+        "U+E066": {
+          "status": "direct",
+          "source": {
+            "key": "?",
+            "codepoint": "U+003F",
+            "glyph": "question",
+            "gid": 32
+          }
+        },
+        "U+E067": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E06A": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E06B": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        }
+      }
+    },
+    {
+      "id": "tengwar4",
+      "display_name": "Tengwar № 4",
+      "font_file": "TENGWAR4.TTF",
+      "source_archive": "Tengwar345.zip",
+      "archive_member": "TENGWAR4.TTF",
+      "sha256": "6a8b0b4a9e1741a4d6202c7c74725a952830dd216e7493a22bace1aa9d91d20f",
+      "count": {
+        "direct": 69,
+        "missing": 7,
+        "derived": 11,
+        "adapted": 1
+      },
+      "cells": {
+        "U+E000": {
+          "status": "direct",
+          "source": {
+            "key": "A",
+            "codepoint": "U+0041",
+            "glyph": "A",
+            "gid": 34
+          }
+        },
+        "U+E001": {
+          "status": "direct",
+          "source": {
+            "key": "G",
+            "codepoint": "U+0047",
+            "glyph": "G",
+            "gid": 40
+          }
+        },
+        "U+E002": {
+          "status": "direct",
+          "source": {
+            "key": "M",
+            "codepoint": "U+004D",
+            "glyph": "M",
+            "gid": 46
+          }
+        },
+        "U+E003": {
+          "status": "direct",
+          "source": {
+            "key": "S",
+            "codepoint": "U+0053",
+            "glyph": "S",
+            "gid": 52
+          }
+        },
+        "U+E004": {
+          "status": "direct",
+          "source": {
+            "key": "B",
+            "codepoint": "U+0042",
+            "glyph": "B",
+            "gid": 35
+          }
+        },
+        "U+E005": {
+          "status": "direct",
+          "source": {
+            "key": "H",
+            "codepoint": "U+0048",
+            "glyph": "H",
+            "gid": 41
+          }
+        },
+        "U+E006": {
+          "status": "direct",
+          "source": {
+            "key": "N",
+            "codepoint": "U+004E",
+            "glyph": "N",
+            "gid": 47
+          }
+        },
+        "U+E007": {
+          "status": "direct",
+          "source": {
+            "key": "T",
+            "codepoint": "U+0054",
+            "glyph": "T",
+            "gid": 53
+          }
+        },
+        "U+E008": {
+          "status": "direct",
+          "source": {
+            "key": "C",
+            "codepoint": "U+0043",
+            "glyph": "C",
+            "gid": 36
+          }
+        },
+        "U+E009": {
+          "status": "direct",
+          "source": {
+            "key": "I",
+            "codepoint": "U+0049",
+            "glyph": "I",
+            "gid": 42
+          }
+        },
+        "U+E00A": {
+          "status": "direct",
+          "source": {
+            "key": "O",
+            "codepoint": "U+004F",
+            "glyph": "O",
+            "gid": 48
+          }
+        },
+        "U+E00B": {
+          "status": "direct",
+          "source": {
+            "key": "U",
+            "codepoint": "U+0055",
+            "glyph": "U",
+            "gid": 54
+          }
+        },
+        "U+E00C": {
+          "status": "direct",
+          "source": {
+            "key": "D",
+            "codepoint": "U+0044",
+            "glyph": "D",
+            "gid": 37
+          }
+        },
+        "U+E00D": {
+          "status": "direct",
+          "source": {
+            "key": "J",
+            "codepoint": "U+004A",
+            "glyph": "J",
+            "gid": 43
+          }
+        },
+        "U+E00E": {
+          "status": "direct",
+          "source": {
+            "key": "P",
+            "codepoint": "U+0050",
+            "glyph": "P",
+            "gid": 49
+          }
+        },
+        "U+E00F": {
+          "status": "direct",
+          "source": {
+            "key": "V",
+            "codepoint": "U+0056",
+            "glyph": "V",
+            "gid": 55
+          }
+        },
+        "U+E010": {
+          "status": "direct",
+          "source": {
+            "key": "E",
+            "codepoint": "U+0045",
+            "glyph": "E",
+            "gid": 38
+          }
+        },
+        "U+E011": {
+          "status": "direct",
+          "source": {
+            "key": "K",
+            "codepoint": "U+004B",
+            "glyph": "K",
+            "gid": 44
+          }
+        },
+        "U+E012": {
+          "status": "direct",
+          "source": {
+            "key": "Q",
+            "codepoint": "U+0051",
+            "glyph": "Q",
+            "gid": 50
+          }
+        },
+        "U+E013": {
+          "status": "direct",
+          "source": {
+            "key": "W",
+            "codepoint": "U+0057",
+            "glyph": "W",
+            "gid": 56
+          }
+        },
+        "U+E014": {
+          "status": "direct",
+          "source": {
+            "key": "F",
+            "codepoint": "U+0046",
+            "glyph": "F",
+            "gid": 39
+          }
+        },
+        "U+E015": {
+          "status": "direct",
+          "source": {
+            "key": "L",
+            "codepoint": "U+004C",
+            "glyph": "L",
+            "gid": 45
+          }
+        },
+        "U+E016": {
+          "status": "direct",
+          "source": {
+            "key": "R",
+            "codepoint": "U+0052",
+            "glyph": "R",
+            "gid": 51
+          }
+        },
+        "U+E017": {
+          "status": "direct",
+          "source": {
+            "key": "X",
+            "codepoint": "U+0058",
+            "glyph": "X",
+            "gid": 57
+          }
+        },
+        "U+E018": {
+          "status": "direct",
+          "source": {
+            "key": "o",
+            "codepoint": "U+006F",
+            "glyph": "o",
+            "gid": 78
+          }
+        },
+        "U+E019": {
+          "status": "direct",
+          "source": {
+            "key": "q",
+            "codepoint": "U+0071",
+            "glyph": "q",
+            "gid": 80
+          }
+        },
+        "U+E01A": {
+          "status": "direct",
+          "source": {
+            "key": "t",
+            "codepoint": "U+0074",
+            "glyph": "t",
+            "gid": 83
+          }
+        },
+        "U+E01B": {
+          "status": "direct",
+          "source": {
+            "key": "v",
+            "codepoint": "U+0076",
+            "glyph": "v",
+            "gid": 85
+          }
+        },
+        "U+E01C": {
+          "status": "direct",
+          "source": {
+            "key": "p",
+            "codepoint": "U+0070",
+            "glyph": "p",
+            "gid": 79
+          }
+        },
+        "U+E01D": {
+          "status": "direct",
+          "source": {
+            "key": "r",
+            "codepoint": "U+0072",
+            "glyph": "r",
+            "gid": 81
+          }
+        },
+        "U+E01E": {
+          "status": "direct",
+          "source": {
+            "key": "u",
+            "codepoint": "U+0075",
+            "glyph": "u",
+            "gid": 84
+          }
+        },
+        "U+E01F": {
+          "status": "direct",
+          "source": {
+            "key": "w",
+            "codepoint": "U+0077",
+            "glyph": "w",
+            "gid": 86
+          }
+        },
+        "U+E020": {
+          "status": "direct",
+          "source": {
+            "key": "Y",
+            "codepoint": "U+0059",
+            "glyph": "Y",
+            "gid": 58
+          }
+        },
+        "U+E021": {
+          "status": "direct",
+          "source": {
+            "key": "c",
+            "codepoint": "U+0063",
+            "glyph": "c",
+            "gid": 66
+          }
+        },
+        "U+E022": {
+          "status": "direct",
+          "source": {
+            "key": "g",
+            "codepoint": "U+0067",
+            "glyph": "g",
+            "gid": 70
+          }
+        },
+        "U+E023": {
+          "status": "direct",
+          "source": {
+            "key": "k",
+            "codepoint": "U+006B",
+            "glyph": "k",
+            "gid": 74
+          }
+        },
+        "U+E024": {
+          "status": "direct",
+          "source": {
+            "key": "Z",
+            "codepoint": "U+005A",
+            "glyph": "Z",
+            "gid": 59
+          }
+        },
+        "U+E025": {
+          "status": "direct",
+          "source": {
+            "key": "d",
+            "codepoint": "U+0064",
+            "glyph": "d",
+            "gid": 67
+          }
+        },
+        "U+E026": {
+          "status": "direct",
+          "source": {
+            "key": "h",
+            "codepoint": "U+0068",
+            "glyph": "h",
+            "gid": 71
+          }
+        },
+        "U+E027": {
+          "status": "direct",
+          "source": {
+            "key": "l",
+            "codepoint": "U+006C",
+            "glyph": "l",
+            "gid": 75
+          }
+        },
+        "U+E028": {
+          "status": "direct",
+          "source": {
+            "key": "a",
+            "codepoint": "U+0061",
+            "glyph": "a",
+            "gid": 64
+          }
+        },
+        "U+E029": {
+          "status": "direct",
+          "source": {
+            "key": "e",
+            "codepoint": "U+0065",
+            "glyph": "e",
+            "gid": 68
+          }
+        },
+        "U+E02A": {
+          "status": "direct",
+          "source": {
+            "key": "i",
+            "codepoint": "U+0069",
+            "glyph": "i",
+            "gid": 72
+          }
+        },
+        "U+E02B": {
+          "status": "direct",
+          "source": {
+            "key": "m",
+            "codepoint": "U+006D",
+            "glyph": "m",
+            "gid": 76
+          }
+        },
+        "U+E02C": {
+          "status": "direct",
+          "source": {
+            "key": "j",
+            "codepoint": "U+006A",
+            "glyph": "j",
+            "gid": 73
+          }
+        },
+        "U+E02D": {
+          "status": "direct",
+          "source": {
+            "key": "n",
+            "codepoint": "U+006E",
+            "glyph": "n",
+            "gid": 77
+          }
+        },
+        "U+E02E": {
+          "status": "direct",
+          "source": {
+            "key": "f",
+            "codepoint": "U+0066",
+            "glyph": "f",
+            "gid": 69
+          }
+        },
+        "U+E058": {
+          "status": "missing",
+          "source": null,
+          "note": "В авторской таблице нет надёжно опознанного концевого крюка. | — кандидат для отдельной сверки."
+        },
+        "mark:a": {
+          "status": "direct",
+          "source": {
+            "key": "*",
+            "codepoint": "U+002A",
+            "glyph": "asterisk",
+            "gid": 11
+          }
+        },
+        "mark:e": {
+          "status": "direct",
+          "source": {
+            "key": "#",
+            "codepoint": "U+0023",
+            "glyph": "numbersign",
+            "gid": 6
+          }
+        },
+        "mark:i": {
+          "status": "derived",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 13
+          },
+          "recipe": {
+            "operation": "move_dot",
+            "side": "above"
+          },
+          "note": "Точку перенести в нужный регистр и центрировать на оси техты. Источник — одиночная пуста. Штрих «\"» не принят за точку."
+        },
+        "mark:o": {
+          "status": "direct",
+          "source": {
+            "key": "/",
+            "codepoint": "U+002F",
+            "glyph": "slash",
+            "gid": 16
+          }
+        },
+        "mark:u": {
+          "status": "direct",
+          "source": {
+            "key": "-",
+            "codepoint": "U+002D",
+            "glyph": "hyphen",
+            "gid": 14
+          }
+        },
+        "mark:tilde": {
+          "status": "direct",
+          "source": {
+            "key": "@",
+            "codepoint": "U+0040",
+            "glyph": "at",
+            "gid": 33
+          }
+        },
+        "mark:ddota": {
+          "status": "direct",
+          "source": {
+            "key": "]",
+            "codepoint": "U+005D",
+            "glyph": "bracketright",
+            "gid": 62
+          }
+        },
+        "mark:nas": {
+          "status": "adapted",
+          "source": {
+            "key": "<",
+            "codepoint": "U+003C",
+            "glyph": "less",
+            "gid": 29
+          },
+          "note": "Взята авторская верхняя волна как носовая черта."
+        },
+        "mark:nasW": {
+          "status": "derived",
+          "source": {
+            "key": "<",
+            "codepoint": "U+003C",
+            "glyph": "less",
+            "gid": 29
+          },
+          "note": "Расширение узкого контура на 35% по X как стартовое значение для ТПМ-2.",
+          "recipe": {
+            "operation": "scale_width",
+            "factor": 1.35
+          }
+        },
+        "mark:dotb": {
+          "status": "derived",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 13
+          },
+          "recipe": {
+            "operation": "move_dot",
+            "side": "below"
+          },
+          "note": "Точку перенести в нужный регистр и центрировать на оси техты."
+        },
+        "mark:ddotb": {
+          "status": "direct",
+          "source": {
+            "key": "[",
+            "codepoint": "U+005B",
+            "glyph": "bracketleft",
+            "gid": 60
+          }
+        },
+        "mark:dbl": {
+          "status": "direct",
+          "source": {
+            "key": ">",
+            "codepoint": "U+003E",
+            "glyph": "greater",
+            "gid": 31
+          }
+        },
+        "mark:dblW": {
+          "status": "derived",
+          "source": {
+            "key": ">",
+            "codepoint": "U+003E",
+            "glyph": "greater",
+            "gid": 31
+          },
+          "recipe": {
+            "operation": "scale_width",
+            "factor": 1.35
+          },
+          "note": "Расширение узкого контура на 35% по X как стартовое значение для ТПМ-2."
+        },
+        "mark:dblL": {
+          "status": "derived",
+          "source": {
+            "key": ">",
+            "codepoint": "U+003E",
+            "glyph": "greater",
+            "gid": 31
+          },
+          "recipe": {
+            "operation": "place_in_bowl",
+            "from_item": "mark:dbl",
+            "carrier": "U+E022",
+            "also_check": [
+              "U+E023"
+            ]
+          },
+          "note": "Вариант для чаши lambe/alda, строится из обычной нижней техты."
+        },
+        "mark:ddotbL": {
+          "status": "derived",
+          "source": {
+            "key": "[",
+            "codepoint": "U+005B",
+            "glyph": "bracketleft",
+            "gid": 60
+          },
+          "recipe": {
+            "operation": "place_in_bowl",
+            "from_item": "mark:ddotb",
+            "carrier": "U+E022",
+            "also_check": [
+              "U+E023"
+            ]
+          },
+          "note": "Вариант для чаши lambe/alda, строится из обычной нижней техты."
+        },
+        "mark:lsd": {
+          "status": "missing",
+          "source": null,
+          "note": "Отдельная метка младшего разряда не обнаружена."
+        },
+        "combo:ára+a": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:a"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+e": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:e"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+i": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:i"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+o": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:o"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+u": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:u"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "U+E070": {
+          "status": "direct",
+          "source": {
+            "key": "0",
+            "codepoint": "U+0030",
+            "glyph": "zero",
+            "gid": 17
+          }
+        },
+        "U+E071": {
+          "status": "direct",
+          "source": {
+            "key": "1",
+            "codepoint": "U+0031",
+            "glyph": "one",
+            "gid": 18
+          }
+        },
+        "U+E072": {
+          "status": "direct",
+          "source": {
+            "key": "2",
+            "codepoint": "U+0032",
+            "glyph": "two",
+            "gid": 19
+          }
+        },
+        "U+E073": {
+          "status": "direct",
+          "source": {
+            "key": "3",
+            "codepoint": "U+0033",
+            "glyph": "three",
+            "gid": 20
+          }
+        },
+        "U+E074": {
+          "status": "direct",
+          "source": {
+            "key": "4",
+            "codepoint": "U+0034",
+            "glyph": "four",
+            "gid": 21
+          }
+        },
+        "U+E075": {
+          "status": "direct",
+          "source": {
+            "key": "5",
+            "codepoint": "U+0035",
+            "glyph": "five",
+            "gid": 22
+          }
+        },
+        "U+E076": {
+          "status": "direct",
+          "source": {
+            "key": "6",
+            "codepoint": "U+0036",
+            "glyph": "six",
+            "gid": 23
+          }
+        },
+        "U+E077": {
+          "status": "direct",
+          "source": {
+            "key": "7",
+            "codepoint": "U+0037",
+            "glyph": "seven",
+            "gid": 24
+          }
+        },
+        "U+E078": {
+          "status": "direct",
+          "source": {
+            "key": "8",
+            "codepoint": "U+0038",
+            "glyph": "eight",
+            "gid": 25
+          }
+        },
+        "U+E079": {
+          "status": "direct",
+          "source": {
+            "key": "9",
+            "codepoint": "U+0039",
+            "glyph": "nine",
+            "gid": 26
+          }
+        },
+        "U+E07A": {
+          "status": "missing",
+          "source": null,
+          "note": "В исходном ряду есть цифры 0–9."
+        },
+        "U+E07B": {
+          "status": "missing",
+          "source": null,
+          "note": "В исходном ряду есть цифры 0–9."
+        },
+        "U+E060": {
+          "status": "direct",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 13
+          }
+        },
+        "U+E061": {
+          "status": "direct",
+          "source": {
+            "key": ";",
+            "codepoint": "U+003B",
+            "glyph": "semicolon",
+            "gid": 28
+          }
+        },
+        "U+E065": {
+          "status": "direct",
+          "source": {
+            "key": "!",
+            "codepoint": "U+0021",
+            "glyph": "exclam",
+            "gid": 4
+          }
+        },
+        "U+E066": {
+          "status": "direct",
+          "source": {
+            "key": "?",
+            "codepoint": "U+003F",
+            "glyph": "question",
+            "gid": 32
+          }
+        },
+        "U+E067": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E06A": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E06B": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        }
+      }
+    },
+    {
+      "id": "mazarbul",
+      "display_name": "Mazarbul",
+      "font_file": "Mazarbul.ttf",
+      "source_archive": "Mazarbul.zip",
+      "archive_member": "Studio-Fonts/Tengwar-Ori/Mazarbul.ttf",
+      "sha256": "daad628933f2ba58edec6e9a87317bdc9166cea69740091a4e2ec27bc776dc8f",
+      "count": {
+        "direct": 63,
+        "missing": 11,
+        "derived": 10,
+        "adapted": 4
+      },
+      "cells": {
+        "U+E000": {
+          "status": "direct",
+          "source": {
+            "key": "t",
+            "codepoint": "U+0074",
+            "glyph": "t",
+            "gid": 74
+          }
+        },
+        "U+E001": {
+          "status": "direct",
+          "source": {
+            "key": "p",
+            "codepoint": "U+0070",
+            "glyph": "p",
+            "gid": 70
+          }
+        },
+        "U+E002": {
+          "status": "direct",
+          "source": {
+            "key": "C",
+            "codepoint": "U+0043",
+            "glyph": "C",
+            "gid": 26
+          }
+        },
+        "U+E003": {
+          "status": "direct",
+          "source": {
+            "key": "k",
+            "codepoint": "U+006B",
+            "glyph": "k",
+            "gid": 65
+          }
+        },
+        "U+E004": {
+          "status": "direct",
+          "source": {
+            "key": "d",
+            "codepoint": "U+0064",
+            "glyph": "d",
+            "gid": 58
+          }
+        },
+        "U+E005": {
+          "status": "direct",
+          "source": {
+            "key": "b",
+            "codepoint": "U+0062",
+            "glyph": "b",
+            "gid": 56
+          }
+        },
+        "U+E006": {
+          "status": "direct",
+          "source": {
+            "key": "j",
+            "codepoint": "U+006A",
+            "glyph": "j",
+            "gid": 64
+          }
+        },
+        "U+E007": {
+          "status": "direct",
+          "source": {
+            "key": "g",
+            "codepoint": "U+0067",
+            "glyph": "g",
+            "gid": 61
+          }
+        },
+        "U+E008": {
+          "status": "direct",
+          "source": {
+            "key": "T",
+            "codepoint": "U+0054",
+            "glyph": "T",
+            "gid": 43
+          }
+        },
+        "U+E009": {
+          "status": "direct",
+          "source": {
+            "key": "f",
+            "codepoint": "U+0066",
+            "glyph": "f",
+            "gid": 60
+          }
+        },
+        "U+E00A": {
+          "status": "direct",
+          "source": {
+            "key": "S",
+            "codepoint": "U+0053",
+            "glyph": "S",
+            "gid": 42
+          }
+        },
+        "U+E00B": {
+          "status": "direct",
+          "source": {
+            "key": "K",
+            "codepoint": "U+004B",
+            "glyph": "K",
+            "gid": 34
+          }
+        },
+        "U+E00C": {
+          "status": "direct",
+          "source": {
+            "key": "D",
+            "codepoint": "U+0044",
+            "glyph": "D",
+            "gid": 27
+          }
+        },
+        "U+E00D": {
+          "status": "direct",
+          "source": {
+            "key": "v",
+            "codepoint": "U+0076",
+            "glyph": "v",
+            "gid": 76
+          }
+        },
+        "U+E00E": {
+          "status": "direct",
+          "source": {
+            "key": "X",
+            "codepoint": "U+0058",
+            "glyph": "X",
+            "gid": 47
+          }
+        },
+        "U+E00F": {
+          "status": "direct",
+          "source": {
+            "key": "G",
+            "codepoint": "U+0047",
+            "glyph": "G",
+            "gid": 30
+          }
+        },
+        "U+E010": {
+          "status": "direct",
+          "source": {
+            "key": "n",
+            "codepoint": "U+006E",
+            "glyph": "n",
+            "gid": 68
+          }
+        },
+        "U+E011": {
+          "status": "direct",
+          "source": {
+            "key": "m",
+            "codepoint": "U+006D",
+            "glyph": "m",
+            "gid": 67
+          }
+        },
+        "U+E012": {
+          "status": "direct",
+          "source": {
+            "key": "M",
+            "codepoint": "U+004D",
+            "glyph": "M",
+            "gid": 36
+          }
+        },
+        "U+E013": {
+          "status": "direct",
+          "source": {
+            "key": "N",
+            "codepoint": "U+004E",
+            "glyph": "N",
+            "gid": 37
+          }
+        },
+        "U+E014": {
+          "status": "direct",
+          "source": {
+            "key": "J",
+            "codepoint": "U+004A",
+            "glyph": "J",
+            "gid": 33
+          }
+        },
+        "U+E015": {
+          "status": "direct",
+          "source": {
+            "key": "w",
+            "codepoint": "U+0077",
+            "glyph": "w",
+            "gid": 77
+          }
+        },
+        "U+E016": {
+          "status": "direct",
+          "source": {
+            "key": "y",
+            "codepoint": "U+0079",
+            "glyph": "y",
+            "gid": 79
+          }
+        },
+        "U+E017": {
+          "status": "direct",
+          "source": {
+            "key": "H",
+            "codepoint": "U+0048",
+            "glyph": "H",
+            "gid": 31
+          }
+        },
+        "U+E018": {
+          "status": "direct",
+          "source": {
+            "key": "B",
+            "codepoint": "U+0042",
+            "glyph": "B",
+            "gid": 25
+          },
+          "note": "Совпадение по форме. Клавиша в документации Mazarbul имеет собственное употребление."
+        },
+        "U+E019": {
+          "status": "direct",
+          "source": {
+            "key": "F",
+            "codepoint": "U+0046",
+            "glyph": "F",
+            "gid": 29
+          },
+          "note": "Совпадение по форме. Клавиша в документации Mazarbul имеет собственное употребление."
+        },
+        "U+E01A": {
+          "status": "missing",
+          "source": null,
+          "note": "Самостоятельный исходный контур этой формы не обнаружен."
+        },
+        "U+E01B": {
+          "status": "missing",
+          "source": null,
+          "note": "Самостоятельный исходный контур этой формы не обнаружен."
+        },
+        "U+E01C": {
+          "status": "direct",
+          "source": {
+            "key": "/",
+            "codepoint": "U+002F",
+            "glyph": "slash",
+            "gid": 9
+          },
+          "note": "Совпадение по форме. Клавиша в документации Mazarbul имеет собственное употребление."
+        },
+        "U+E01D": {
+          "status": "direct",
+          "source": {
+            "key": "\\",
+            "codepoint": "U+005C",
+            "glyph": "backslash",
+            "gid": 51
+          },
+          "note": "Совпадение по форме. Клавиша в документации Mazarbul имеет собственное употребление."
+        },
+        "U+E01E": {
+          "status": "missing",
+          "source": null,
+          "note": "Самостоятельный исходный контур этой формы не обнаружен."
+        },
+        "U+E01F": {
+          "status": "missing",
+          "source": null,
+          "note": "Самостоятельный исходный контур этой формы не обнаружен."
+        },
+        "U+E020": {
+          "status": "direct",
+          "source": {
+            "key": "r",
+            "codepoint": "U+0072",
+            "glyph": "r",
+            "gid": 72
+          }
+        },
+        "U+E021": {
+          "status": "direct",
+          "source": {
+            "key": "R",
+            "codepoint": "U+0052",
+            "glyph": "R",
+            "gid": 41
+          }
+        },
+        "U+E022": {
+          "status": "direct",
+          "source": {
+            "key": "l",
+            "codepoint": "U+006C",
+            "glyph": "l",
+            "gid": 66
+          }
+        },
+        "U+E023": {
+          "status": "direct",
+          "source": {
+            "key": "L",
+            "codepoint": "U+004C",
+            "glyph": "L",
+            "gid": 35
+          }
+        },
+        "U+E024": {
+          "status": "direct",
+          "source": {
+            "key": "s",
+            "codepoint": "U+0073",
+            "glyph": "s",
+            "gid": 73
+          }
+        },
+        "U+E025": {
+          "status": "direct",
+          "source": {
+            "key": "c",
+            "codepoint": "U+0063",
+            "glyph": "c",
+            "gid": 57
+          }
+        },
+        "U+E026": {
+          "status": "direct",
+          "source": {
+            "key": "Z",
+            "codepoint": "U+005A",
+            "glyph": "Z",
+            "gid": 49
+          }
+        },
+        "U+E027": {
+          "status": "direct",
+          "source": {
+            "key": "z",
+            "codepoint": "U+007A",
+            "glyph": "z",
+            "gid": 80
+          }
+        },
+        "U+E028": {
+          "status": "direct",
+          "source": {
+            "key": "h",
+            "codepoint": "U+0068",
+            "glyph": "h",
+            "gid": 62
+          }
+        },
+        "U+E029": {
+          "status": "direct",
+          "source": {
+            "key": "W",
+            "codepoint": "U+0057",
+            "glyph": "W",
+            "gid": 46
+          }
+        },
+        "U+E02A": {
+          "status": "direct",
+          "source": {
+            "key": "Y",
+            "codepoint": "U+0059",
+            "glyph": "Y",
+            "gid": 48
+          }
+        },
+        "U+E02B": {
+          "status": "direct",
+          "source": {
+            "key": "Q",
+            "codepoint": "U+0051",
+            "glyph": "Q",
+            "gid": 40
+          }
+        },
+        "U+E02C": {
+          "status": "direct",
+          "source": {
+            "key": "|",
+            "codepoint": "U+007C",
+            "glyph": "bar",
+            "gid": 82
+          }
+        },
+        "U+E02D": {
+          "status": "missing",
+          "source": null,
+          "note": "Самостоятельный исходный контур этой формы не обнаружен."
+        },
+        "U+E02E": {
+          "status": "derived",
+          "source": {
+            "key": "I",
+            "codepoint": "U+0049",
+            "glyph": "I",
+            "gid": 32
+          },
+          "recipe": {
+            "operation": "retain_lowest_component"
+          },
+          "note": "Клавиша I — носитель с точкой. Для telco оставить нижний контур, отделённый от точки."
+        },
+        "U+E058": {
+          "status": "adapted",
+          "source": {
+            "key": "+",
+            "codepoint": "U+002B",
+            "glyph": "plus",
+            "gid": 5
+          },
+          "recipe": {
+            "operation": "recenter_advancing_glyph",
+            "min_advance_u": 4
+          },
+          "note": "Авторский крюк + имеет нулевой шаг. Для машинки это отдельная продвигающая литера.",
+          "alternative_sources": [
+            {
+              "key": "=",
+              "codepoint": "U+003D",
+              "glyph": "equal",
+              "gid": 22
+            }
+          ]
+        },
+        "mark:a": {
+          "status": "direct",
+          "source": {
+            "key": "a",
+            "codepoint": "U+0061",
+            "glyph": "a",
+            "gid": 55
+          }
+        },
+        "mark:e": {
+          "status": "direct",
+          "source": {
+            "key": "e",
+            "codepoint": "U+0065",
+            "glyph": "e",
+            "gid": 59
+          }
+        },
+        "mark:i": {
+          "status": "direct",
+          "source": {
+            "key": "i",
+            "codepoint": "U+0069",
+            "glyph": "i",
+            "gid": 63
+          }
+        },
+        "mark:o": {
+          "status": "direct",
+          "source": {
+            "key": "o",
+            "codepoint": "U+006F",
+            "glyph": "o",
+            "gid": 69
+          }
+        },
+        "mark:u": {
+          "status": "adapted",
+          "source": {
+            "key": "u",
+            "codepoint": "U+0075",
+            "glyph": "u",
+            "gid": 75
+          },
+          "note": "В Mazarbul u — две точки над строкой. Оставлена авторская форма вместо левого завитка."
+        },
+        "mark:tilde": {
+          "status": "direct",
+          "source": {
+            "key": "~",
+            "codepoint": "U+007E",
+            "glyph": "asciitilde",
+            "gid": 84
+          }
+        },
+        "mark:ddota": {
+          "status": "missing",
+          "source": null,
+          "note": "Две верхние точки уже означают u в исходном шрифте. Для y нужен отличный от u знак."
+        },
+        "mark:nas": {
+          "status": "direct",
+          "source": {
+            "key": "-",
+            "codepoint": "U+002D",
+            "glyph": "hyphen",
+            "gid": 7
+          }
+        },
+        "mark:nasW": {
+          "status": "direct",
+          "source": {
+            "key": "_",
+            "codepoint": "U+005F",
+            "glyph": "underscore",
+            "gid": 53
+          }
+        },
+        "mark:dotb": {
+          "status": "derived",
+          "source": {
+            "key": "i",
+            "codepoint": "U+0069",
+            "glyph": "i",
+            "gid": 63
+          },
+          "recipe": {
+            "operation": "move_dot",
+            "side": "below"
+          },
+          "note": "Точку перенести в нужный регистр и центрировать на оси техты."
+        },
+        "mark:ddotb": {
+          "status": "derived",
+          "source": {
+            "key": "u",
+            "codepoint": "U+0075",
+            "glyph": "u",
+            "gid": 75
+          },
+          "recipe": {
+            "operation": "move_dot",
+            "side": "below"
+          },
+          "note": "Две точки взяты из авторской гласной u и перенесены под строку."
+        },
+        "mark:dbl": {
+          "status": "direct",
+          "source": {
+            "key": "[",
+            "codepoint": "U+005B",
+            "glyph": "bracketleft",
+            "gid": 50
+          },
+          "note": "Нижняя черта исходного шрифта. Узкий и широкий варианты имеют отдельные контуры."
+        },
+        "mark:dblW": {
+          "status": "direct",
+          "source": {
+            "key": "]",
+            "codepoint": "U+005D",
+            "glyph": "bracketright",
+            "gid": 52
+          },
+          "note": "Нижняя черта исходного шрифта. Узкий и широкий варианты имеют отдельные контуры."
+        },
+        "mark:dblL": {
+          "status": "derived",
+          "source": {
+            "key": "[",
+            "codepoint": "U+005B",
+            "glyph": "bracketleft",
+            "gid": 50
+          },
+          "recipe": {
+            "operation": "place_in_bowl",
+            "from_item": "mark:dbl",
+            "carrier": "U+E022",
+            "also_check": [
+              "U+E023"
+            ]
+          },
+          "note": "Вариант для чаши lambe/alda, строится из обычной нижней техты."
+        },
+        "mark:ddotbL": {
+          "status": "derived",
+          "source": {
+            "key": "u",
+            "codepoint": "U+0075",
+            "glyph": "u",
+            "gid": 75
+          },
+          "recipe": {
+            "operation": "place_in_bowl",
+            "from_item": "mark:ddotb",
+            "carrier": "U+E022",
+            "also_check": [
+              "U+E023"
+            ]
+          },
+          "note": "Вариант для чаши lambe/alda, строится из обычной нижней техты."
+        },
+        "mark:lsd": {
+          "status": "missing",
+          "source": null,
+          "note": "Отдельная метка младшего разряда не обнаружена."
+        },
+        "combo:ára+a": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:a"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+e": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:e"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+i": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:i"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+o": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:o"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "combo:ára+u": {
+          "status": "derived",
+          "source": null,
+          "recipe": {
+            "operation": "compose_on_carrier",
+            "carrier": "U+E02C",
+            "mark": "mark:u"
+          },
+          "note": "Составная литера из носителя и отдельной техты. Привязка и зазор проверяются при компоновке."
+        },
+        "U+E070": {
+          "status": "direct",
+          "source": {
+            "key": "0",
+            "codepoint": "U+0030",
+            "glyph": "zero",
+            "gid": 10
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E071": {
+          "status": "direct",
+          "source": {
+            "key": "1",
+            "codepoint": "U+0031",
+            "glyph": "one",
+            "gid": 11
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E072": {
+          "status": "direct",
+          "source": {
+            "key": "2",
+            "codepoint": "U+0032",
+            "glyph": "two",
+            "gid": 12
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E073": {
+          "status": "direct",
+          "source": {
+            "key": "3",
+            "codepoint": "U+0033",
+            "glyph": "three",
+            "gid": 13
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E074": {
+          "status": "direct",
+          "source": {
+            "key": "4",
+            "codepoint": "U+0034",
+            "glyph": "four",
+            "gid": 14
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E075": {
+          "status": "direct",
+          "source": {
+            "key": "5",
+            "codepoint": "U+0035",
+            "glyph": "five",
+            "gid": 16
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E076": {
+          "status": "direct",
+          "source": {
+            "key": "%",
+            "codepoint": "U+0025",
+            "glyph": "(five)",
+            "gid": 15
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E077": {
+          "status": "direct",
+          "source": {
+            "key": "6",
+            "codepoint": "U+0036",
+            "glyph": "six",
+            "gid": 17
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E078": {
+          "status": "direct",
+          "source": {
+            "key": "7",
+            "codepoint": "U+0037",
+            "glyph": "seven",
+            "gid": 18
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E079": {
+          "status": "direct",
+          "source": {
+            "key": "8",
+            "codepoint": "U+0038",
+            "glyph": "eight",
+            "gid": 19
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E07A": {
+          "status": "direct",
+          "source": {
+            "key": "9",
+            "codepoint": "U+0039",
+            "glyph": "nine",
+            "gid": 20
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E07B": {
+          "status": "direct",
+          "source": {
+            "key": "^",
+            "codepoint": "U+005E",
+            "glyph": "(eleven)",
+            "gid": 21
+          },
+          "note": "По строке Base-12 авторской таблицы. Форма цифры авторская."
+        },
+        "U+E060": {
+          "status": "adapted",
+          "source": {
+            "key": ",",
+            "codepoint": "U+002C",
+            "glyph": "comma",
+            "gid": 6
+          },
+          "note": "Авторский разделитель: запятая для короткой паузы, точка для длинной. Сохранена форма Mazarbul."
+        },
+        "U+E061": {
+          "status": "adapted",
+          "source": {
+            "key": ".",
+            "codepoint": "U+002E",
+            "glyph": "period",
+            "gid": 8
+          },
+          "note": "Авторский разделитель: запятая для короткой паузы, точка для длинной. Сохранена форма Mazarbul."
+        },
+        "U+E065": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E066": {
+          "status": "direct",
+          "source": {
+            "key": "?",
+            "codepoint": "U+003F",
+            "glyph": "question",
+            "gid": 23
+          }
+        },
+        "U+E067": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E06A": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        },
+        "U+E06B": {
+          "status": "missing",
+          "source": null,
+          "note": "Соответствие этому знаку не установлено. Значки на клавишах сами по себе его не подтверждают."
+        }
+      }
+    }
+  ]
+}
