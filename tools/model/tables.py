@@ -46,8 +46,17 @@ rods = sum(bom[k]['qty'] for k in bom if k in ('rod4x40', 'rod4x24', 'rod4x80', 
 rows.append(('пруток 3--6 мм, короткие оси', rods, 'оси секторов, молотка, спуска, передачи, поводок'))
 sh = [k for k in bom if k.startswith('shaft8x')]
 rows.append(('вал 8 мм', sum(bom[k]['qty'] for k in sh), 'вал челнока, ' + ', '.join(k[7:] + ' мм' for k in sh)))
+# rev. 0.18: the housings -- one row with their total cut length (each its route and what the head's swing needs more)
+if 'bowden_housing_2_5' in bom:
+    import sheaths as SH_
+    D_ = SH_.load()
+    tot = sum(SH_.cut_length(r) for r in D_.values())
+    rows.append(('оболочка тросов Ø2,5 мм со фторопластовым вкладышем', bom['bowden_housing_2_5']['qty'],
+                 f'отрезки 90--650 мм, всего {tot / 1000:.1f} м'.replace('.', '{,}')))
+if 'cord_dyneema_0_5' in bom:
+    rows.append(('шнур Dyneema SK78 0,5 мм', bom['cord_dyneema_0_5']['qty'], 'тросы чтения и внутренние тросы оболочек (отрезков)'))
 covered = {k for k, _, _ in simple} | {k for k in bom if k.startswith(('2020x', 'grubM3x', 'rod5x', 'shaft8x', 'rod6x1'))} | \
-    {'rod4x40', 'rod4x24', 'rod4x80', 'rod4x60', 'rod6x60', 'rod3x20'}
+    {'rod4x40', 'rod4x24', 'rod4x80', 'rod4x60', 'rod6x60', 'rod3x20', 'bowden_housing_2_5', 'cord_dyneema_0_5', 'stake'}
 NOTE = {'rod4x50': 'ось 4 мм, 50 мм (толкатель рамки W)', 'strip3x2_5': 'тяга запорной гребёнки, полоса 3×2,5 мм',
         'strip4x3x30': 'ползун узла коромысла: полоса 4×3 мм'}
 extra = defaultdict(int)

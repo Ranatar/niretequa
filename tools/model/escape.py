@@ -375,7 +375,9 @@ def parts(st, Part, COL, cached):
         return rotz(m, L_['a'], x, y)
     def marm():
         h = zcyl(x, y, *Z_M, 9.5, 48) - zcyl(x, y, Z_M[0] - 1, Z_M[1] + 1, 6.1, 32)
-        a = sec(8.0, 26.2, -5.0, 4.0, *Z_M) + zcyl(*P2(26.0, 2.5), Z_MH[0], Z_M[0], 1.0, 12)
+        # rev. 0.18: the peg goes 0.5 mm through the holding pawl: its end is staked over the pawl after assembly (a
+        # steel pin would need a boss on M that the sector's stem meets at w = 17)
+        a = sec(8.0, 26.2, -5.0, 4.0, *Z_M) + zcyl(*P2(26.0, 2.5), Z_MH[0] - 0.5, Z_M[0], 1.0, 12)
         pd = L_['pad']
         a = a + sec(pd[0], pd[1], pd[2], pd[3], *Z_M)                       # the pad under the lever's cheeks
         c0, c1, t0, t1, ztop = L_['cheek']
@@ -385,7 +387,7 @@ def parts(st, Part, COL, cached):
         g0, gz0, gz1 = MC['groove']
         groove = zcyl(x, y, gz0, gz1, 9.6, 48) - zcyl(x, y, gz0 - 1, gz1 + 1, g0, 48)
         return (h + a - groove) + mloc(ch) - slot
-    add('memory lever M', 'print', rotz(cached('escM17', marm), m_ang, x, y), COL['esc'], 'esc_memory', 'PETG',
+    add('memory lever M', 'print', rotz(cached('escM18', marm), m_ang, x, y), COL['esc'], 'esc_memory', 'PETG',
         'рычаг памяти M: помнит ширину последней литеры (6w°); на нём щёки рычажка клина, на ступице канавка шнура возврата (ред. 0.17)', 'escM')
     lever2d = SW.lever2d
     def mlever():
@@ -490,6 +492,10 @@ def parts(st, Part, COL, cached):
         return extrude(tip, *Z_MH) + zcyl(*P2(26.0, 2.5), *Z_MH, 1.4, 12) - zcyl(*P2(26.0, 2.5), Z_MH[0] - 1, Z_MH[1] + 1, 1.05, 12)
     add('memory holding pawl', 'print', rotz(cached('escMP', mpawl), m_ang, x, y), COL['esc'], 'esc_mpawl', 'PETG',
         'собачка удержания M в храповом секторе', 'escM')
+    pp_ = P2(26.0, 2.5)
+    add('memory holding pawl stake', 'buy', rotz(zcyl(*pp_, Z_MH[0] - 0.5, Z_MH[0] - 0.05, 1.6, 16), m_ang, x, y),
+        COL['esc'], 'stake', 'PETG', 'головка оси собачки удержания M: конец печатной оси рычага M расклёпан горячим инструментом под собачкой '
+        'после её установки (ред. 0.18)', 'escM')
     lg = P2(24.3, 3.9)
     add('memory holding pawl spring', 'buy', rotz(zcyl(lg[0], lg[1], Z_MH[0] + 0.3, Z_M[0] + 0.5, 0.35, 10), m_ang, x, y), COL['steel'],
         'wire_spring_0_7', 'сталь', 'проволочная пружина 0,7 мм на рычаге M, ножка на ступице собачки удержания, 0,1 Н (ред. 0.16e)', 'escM')

@@ -23,6 +23,42 @@ def rule(pa, pb):
     ga, gb = pa['group'], pb['group']
     ba, bb = _bom(pa), _bom(pb)
     both = {a, b}
+    # --- rev. 0.18: the joints left open since 0.17 (main.tex, «Что нового в редакции 0.18»)
+    R18 = 'main.tex §«Что нового в редакции 0.18»'
+    if both == {'stop selector lever', 'stop selector pin'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R18,
+                    note='рычаг N вращается на оси, ось запрессована в щёки кронштейна, щёки держат рычаг вдоль оси (ред. 0.18)')
+    if both == {'bell lever', 'bell axle'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R18,
+                    note='рычаг звонка на оси: снизу стойка кронштейна, сверху пружина и стопорное кольцо (ред. 0.18)')
+    if both == {'bell lever', 'bell bracket'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18, note='рычаг звонка лежит на торце стойки оси (ред. 0.18)')
+    if both in ({'bell lever', 'bell finger'}, {'bell lever', 'bell finger pin'}):
+        return dict(type='revolute', fastener=None, status='described', doc=R18,
+                    note='палец звонка со штифтом поворачивается в отверстии рычага: складывается при возврате каретки, '
+                         'пружина возвращает его на упор (ред. 0.18)')
+    if both == {'bell lever', 'bell finger tab'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18,
+                    note='ушко пальца лежит на рычаге и стоит на его упоре (ред. 0.18)')
+    if both in ({'bell axle clip', 'bell axle'},):
+        return dict(type='rigid', fastener='E-clip', status='described', doc=R18, note='стопорное кольцо в канавке оси (ред. 0.18)')
+    if 'bell axle clip' in both:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18, note='стопорное кольцо над пружиной рычага (ред. 0.18)')
+    if both == {'memory lever M', 'memory holding pawl'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R18,
+                    note='собачка удержания вращается на печатной оси рычага M, снизу её держит расклёпанная головка оси (ред. 0.18)')
+    if both == {'memory holding pawl', 'memory holding pawl stake'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18,
+                    note='расклёпанная головка оси держит собачку снизу (ред. 0.18)')
+    if both == {'memory lever M', 'memory holding pawl stake'}:
+        return dict(type='rigid', fastener='rivet', status='described', doc=R18,
+                    note='головка — расклёпанный конец печатной оси рычага M (ред. 0.18)')
+    if 'winding click' in both and both & {'winding ratchet', 'winding gear'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18,
+                    note='собачка завода на своей оси заходит в зубья храповика; колесо завода вращается рядом (ред. 0.18: было «неподвижный стык»)')
+    if both == {'backspace arm K', 'bksp link'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R18,
+                    note='шаровой наконечник тяги на шаровом пальце рычага K (ред. 0.18)')
     # --- rev. 0.16h: the axial stops -- spacer tubes and shim washers are loose on their shaft or pin: they turn on it and
     # bear on their neighbours end to end
     AX = ('escapement shaft spacer', 'escapement shim K-B', 'escapement shim B-wheel', 'hammer sear spacer', 'line space pinion spacer',

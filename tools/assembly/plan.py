@@ -48,7 +48,10 @@ FLEX_BOM = {'ball_link': 'шаровой наконечник: защёлкив�
             'cable_end': 'наконечник троса: заводится вместе с тросом',
             # rev. 0.17a: the cords and the housings are laid along their ways, after every part they touch
             'cord_dyneema_0_5': 'шнур троса: заводится по роликам и в оболочку',
-            'bowden_housing_2_5': 'оболочка троса: укладывается по трассе', 'noodle_2x12': 'гнутая трубка: вставляется в направляющую'}
+            'bowden_housing_2_5': 'оболочка троса: укладывается по трассе', 'noodle_2x12': 'гнутая трубка: вставляется в направляющую',
+            # rev. 0.18
+            'stake': 'головка оси: расклёпывается горячим инструментом на месте', 'eclip1_5': 'стопорное кольцо: надевается с разжимом',
+            'spring_t_2_0': 'пружина'}
 
 
 def flex_kind(i):
@@ -254,6 +257,7 @@ def bench_corner(out, k, st):
     kb = next((q for q in range(len(out)) if out[q]['t'] == 'part' and out[q]['i'] == br), None)
     if kb is None or kb < kh:
         return False
+    saved = list(out)
     take = [q for q in range(len(out)) if out[q]['t'] == 'part' and out[q]['i'] in (br, tn, st['i'])]
     moved_ = [out[q] for q in take]
     for q in sorted(take, reverse=True):
@@ -267,6 +271,20 @@ def bench_corner(out, k, st):
     else:
         host_st = dict(t='sub', parts=sorted({h} | {x['i'] for x in moved_}), d=host_st.get('d', [0, 0, -1]), steps=[host_st] + moved_,
                        node=host_st.get('node'))
+    # rev. 0.18a: the unit must still come in as a whole along its way, the bracket and the screw on it (the frame's
+    # right side with a corner's bracket met the comb post and the motor's cheek put in before it); else another
+    # straight way, else the corner is not put on the bench
+    pre = set()
+    for q in range(kh):
+        pre |= set(members(out[q]))
+    M_ = list(host_st['parts'])
+    if not clear(M_, np.asarray(host_st['d'], float), pre):
+        dw = next((d_ for d_ in ([0, 0, 1], [0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, -1])
+                   if clear(M_, np.asarray(d_, float), pre)), None)
+        if dw is None:
+            out[:] = saved
+            return False
+        host_st = dict(host_st, d=dw)
     out[kh] = host_st
     return True
 

@@ -2515,9 +2515,9 @@
 "kind": "print",
 "bom": "wl_wire_post",
 "mat": "PETG",
-"note": "стойка упора оболочки троса собачки тяги Y на основании, за запорной тягой, ушком над ней (ред. 0.17)",
+"note": "стойка упора оболочки троса собачки тяги Y на основании, за запорной тягой, ушком над ней (ред. 0.17); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 14
+"nv": 130
 },
 {
 "name": "W latch cam sheath stop",
@@ -2545,9 +2545,9 @@
 "kind": "print",
 "bom": "wl_wire_post",
 "mat": "PETG",
-"note": "стойка упора оболочки троса запора на правом поле на основании, за запорной тягой, ушком над ней (ред. 0.17)",
+"note": "стойка упора оболочки троса запора на правом поле на основании, за запорной тягой, ушком над ней (ред. 0.17); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 14
+"nv": 130
 },
 {
 "name": "margin lock cam sheath stop",
@@ -6767,7 +6767,7 @@
 "mat": "PETG",
 "note": "направляющая выходного ползуна и втулка толкателя вилки на плите рамы U (ред. 0.16b); втулка — глухое отверстие, крышки нет (ред. 0.16d)",
 "mov": "uframe",
-"nv": 79
+"nv": 106
 },
 {
 "name": "detent pawl",
@@ -9017,7 +9017,7 @@
 "mat": "PETG",
 "note": "рычаг звонка на вертикальной оси за рейкой: палец в дорожке упора правого поля, молоточек у чашки (ред. 0.17)",
 "mov": "bell",
-"nv": 131
+"nv": 154
 },
 {
 "name": "bell hammer",
@@ -9037,17 +9037,37 @@
 "mat": "PETG",
 "note": "палец рычага звонка на штифте: от упора правого поля, идущего влево, отходит назад вместе с рычагом; при возврате каретки складывается (ред. 0.17)",
 "mov": "bell",
-"nv": 64
+"nv": 56
 },
 {
 "name": "bell finger pin",
 "group": "esc",
 "kind": "buy",
-"bom": "pin1x5",
+"bom": "pin1x8",
 "mat": "сталь",
-"note": "штифт пальца звонка (ред. 0.17)",
+"note": "штифт пальца звонка 1×8: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)",
 "mov": "bell",
 "nv": 24
+},
+{
+"name": "bell finger tab",
+"group": "esc",
+"kind": "print",
+"bom": "bell_finger_tab",
+"mat": "PETG",
+"note": "ушко пальца звонка на штифте над рычагом: держит палец на весу, стоит на упоре рычага (ред. 0.18)",
+"mov": "bell",
+"nv": 67
+},
+{
+"name": "bell finger spring",
+"group": "esc",
+"kind": "buy",
+"bom": "spring_t_2_0",
+"mat": "сталь",
+"note": "пружина кручения 2×0,2 мм на штифте пальца над ушком: ножка на ушке, ножка на рычаге; возвращает сложенный палец на упор, 0,02 Н·мм (ред. 0.18)",
+"mov": "bell",
+"nv": 56
 },
 {
 "name": "bell cup",
@@ -9067,17 +9087,27 @@
 "mat": "PETG",
 "note": "кронштейн звонка на заднем профиле рамы: стойка оси рычага и стойка чашки (ред. 0.17)",
 "mov": "fixed",
-"nv": 159
+"nv": 163
 },
 {
 "name": "bell axle",
 "group": "esc",
 "kind": "buy",
-"bom": "rod2x9",
+"bom": "rod2x12",
 "mat": "сталь",
-"note": "ось рычага звонка (ред. 0.17)",
+"note": "ось рычага звонка: в натяг в стойку кронштейна, канавка под кольцо (ред. 0.18)",
 "mov": "fixed",
 "nv": 24
+},
+{
+"name": "bell axle clip",
+"group": "esc",
+"kind": "buy",
+"bom": "eclip1_5",
+"mat": "сталь",
+"note": "стопорное кольцо DIN 6799 на оси рычага звонка над пружиной (ред. 0.18)",
+"mov": "fixed",
+"nv": 56
 },
 {
 "name": "bell stud",
@@ -9940,6 +9970,16 @@
 "nv": 56
 },
 {
+"name": "memory holding pawl stake",
+"group": "esc",
+"kind": "buy",
+"bom": "stake",
+"mat": "PETG",
+"note": "головка оси собачки удержания M: конец печатной оси рычага M расклёпан горячим инструментом под собачкой после её установки (ред. 0.18)",
+"mov": "escM",
+"nv": 32
+},
+{
 "name": "memory holding pawl spring",
 "group": "esc",
 "kind": "buy",
@@ -10305,9 +10345,9 @@
 "kind": "print",
 "bom": "esc_follower_bracket",
 "mat": "PETG",
-"note": "стойка коромысел кулачков спуска на основании: щёки с осью и колодка упоров оболочек (ред. 0.17)",
+"note": "стойка коромысел кулачков спуска на основании: щёки с осью и колодка упоров оболочек (ред. 0.17); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 74
+"nv": 192
 },
 {
 "name": "esc follower axle",
@@ -11665,9 +11705,9 @@
 "kind": "cut",
 "bom": "plywood4_500x525",
 "mat": "фанера",
-"note": "основание: фанера 4 мм под рамой, на винтах М5 с Т-гайками в нижние пазы профиля; детали, стоящие на основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14); 12 окон 5×18 мм под бобышками боковин рамок R, O, N — на полном ходу они уходят на 0,5 мм ниже фанеры (ред. 0.16b; были четыре прорези во всю длину рамок); 51 отверстий с зенковкой под винты деталей на основании (ред. 0.16b)",
+"note": "основание: фанера 4 мм под рамой, на винтах М5 с Т-гайками в нижние пазы профиля; детали, стоящие на основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14); 12 окон 5×18 мм под бобышками боковин рамок R, O, N — на полном ходу они уходят на 0,5 мм ниже фанеры (ред. 0.16b; были четыре прорези во всю длину рамок); 57 отверстий с зенковкой под винты деталей на основании (ред. 0.16b)",
 "mov": "fixed",
-"nv": 4592
+"nv": 5120
 },
 {
 "name": "comb bridge",
@@ -20850,27 +20890,7 @@
 "nv": 88
 },
 {
-"name": "screw M5 0388",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x10",
-"mat": "сталь",
-"note": "винт M5×10 с цилиндрической головкой: bell bracket — frame back (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 92
-},
-{
-"name": "T-nut M5 0388",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: bell bracket — frame back (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0389",
+"name": "screw M3 0388",
 "group": "esc",
 "kind": "buy",
 "bom": "screwM3x8csk",
@@ -20880,7 +20900,7 @@
 "nv": 132
 },
 {
-"name": "insert M3 0389",
+"name": "insert M3 0388",
 "group": "esc",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -20890,7 +20910,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0390",
+"name": "screw M2 0389",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM2x8",
@@ -20900,7 +20920,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0391",
+"name": "screw M3 0390",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20910,7 +20930,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0391",
+"name": "insert M3 0390",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -20920,7 +20940,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0392",
+"name": "screw M3 0391",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20930,7 +20950,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0392",
+"name": "insert M3 0391",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -20938,6 +20958,16 @@
 "note": "резьбовая вставка M3: case seam plate 065 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
+},
+{
+"name": "screw M2 0392",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x6",
+"mat": "сталь",
+"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall -1 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
 },
 {
 "name": "screw M2 0393",
@@ -20950,17 +20980,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0394",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM2x6",
-"mat": "сталь",
-"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall -1 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M3 0395",
+"name": "screw M3 0394",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20970,7 +20990,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0395",
+"name": "insert M3 0394",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -20980,7 +21000,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0396",
+"name": "screw M3 0395",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20990,7 +21010,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0396",
+"name": "insert M3 0395",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21000,7 +21020,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0397",
+"name": "screw M3 0396",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21010,7 +21030,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0397",
+"name": "insert M3 0396",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21020,7 +21040,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0398",
+"name": "screw M3 0397",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21030,7 +21050,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0398",
+"name": "insert M3 0397",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21038,6 +21058,16 @@
 "note": "резьбовая вставка M3: case seam plate 067 — case top band -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
+},
+{
+"name": "screw M2 0398",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x6",
+"mat": "сталь",
+"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall +1 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
 },
 {
 "name": "screw M2 0399",
@@ -21050,17 +21080,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0400",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM2x6",
-"mat": "сталь",
-"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall +1 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M3 0401",
+"name": "screw M3 0400",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21070,7 +21090,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0401",
+"name": "insert M3 0400",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21080,7 +21100,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0402",
+"name": "screw M3 0401",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21090,7 +21110,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0402",
+"name": "insert M3 0401",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21100,7 +21120,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0403",
+"name": "screw M3 0402",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21110,7 +21130,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0403",
+"name": "insert M3 0402",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21120,7 +21140,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0404",
+"name": "screw M3 0403",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21130,7 +21150,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0404",
+"name": "insert M3 0403",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21140,7 +21160,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0405",
+"name": "screw M2 0404",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM2x18",
@@ -21150,7 +21170,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0406",
+"name": "screw M3 0405",
 "group": "esc",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -21160,7 +21180,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0406",
+"name": "insert M3 0405",
 "group": "esc",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21170,7 +21190,7 @@
 "nv": 80
 },
 {
-"name": "grub M3 0407",
+"name": "grub M3 0406",
 "group": "drive",
 "kind": "buy",
 "bom": "grubM3x8",
@@ -21180,7 +21200,7 @@
 "nv": 44
 },
 {
-"name": "insert M3 0407",
+"name": "insert M3 0406",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21190,7 +21210,7 @@
 "nv": 80
 },
 {
-"name": "grub M3 0408",
+"name": "grub M3 0407",
 "group": "drive",
 "kind": "buy",
 "bom": "grubM3x8",
@@ -21200,7 +21220,7 @@
 "nv": 44
 },
 {
-"name": "insert M3 0408",
+"name": "insert M3 0407",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21210,57 +21230,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0409",
-"group": "select",
-"kind": "buy",
-"bom": "screwM2x25",
-"mat": "сталь",
-"note": "винт M2×25 с цилиндрической головкой: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "nut M2 0409",
-"group": "select",
-"kind": "buy",
-"bom": "nutM2",
-"mat": "сталь",
-"note": "гайка M2: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 44
-},
-{
-"name": "screw M2 0410",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M2 0411",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M2 0412",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: lift bellcrank bracket — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M3 0413",
+"name": "screw M3 0408",
 "group": "reader",
 "kind": "buy",
 "bom": "screwM3x10",
@@ -21270,7 +21240,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0413",
+"name": "insert M3 0408",
 "group": "reader",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21280,27 +21250,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0414",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x4csk",
-"mat": "сталь",
-"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
-"mov": "tape",
-"nv": 132
-},
-{
-"name": "screw M2 0415",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x4csk",
-"mat": "сталь",
-"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
-"mov": "tape",
-"nv": 132
-},
-{
-"name": "screw M3 0416",
+"name": "screw M3 0409",
 "group": "reader",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -21310,7 +21260,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0416",
+"name": "insert M3 0409",
 "group": "reader",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21320,7 +21270,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0417",
+"name": "screw M3 0410",
 "group": "reader",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -21330,7 +21280,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0417",
+"name": "insert M3 0410",
 "group": "reader",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21340,7 +21290,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0418",
+"name": "screw M3 0411",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM3x10csk",
@@ -21350,7 +21300,7 @@
 "nv": 124
 },
 {
-"name": "screw M3 0419",
+"name": "screw M3 0412",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwM3x10",
@@ -21360,7 +21310,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0419",
+"name": "insert M3 0412",
 "group": "carriage",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -21370,7 +21320,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0420",
+"name": "screw M2 0413",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM2x10",
@@ -21380,67 +21330,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0421",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM2x10",
-"mat": "сталь",
-"note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M2 0421",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM2x4",
-"mat": "латунь",
-"note": "резьбовая вставка M2: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0422",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: cam rod guide — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0422",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: cam rod guide — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0423",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0423",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0424",
+"name": "screw M3 0414",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwM3x14",
@@ -21450,7 +21340,7 @@
 "nv": 88
 },
 {
-"name": "nut M3 0424",
+"name": "nut M3 0414",
 "group": "carriage",
 "kind": "buy",
 "bom": "nutM3",
@@ -21460,12 +21350,172 @@
 "nv": 44
 },
 {
+"name": "screw M5 0415",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: bell bracket — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0415",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: bell bracket — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M2 0416",
+"group": "select",
+"kind": "buy",
+"bom": "screwM2x25",
+"mat": "сталь",
+"note": "винт M2×25 с цилиндрической головкой: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "nut M2 0416",
+"group": "select",
+"kind": "buy",
+"bom": "nutM2",
+"mat": "сталь",
+"note": "гайка M2: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 44
+},
+{
+"name": "screw M2 0417",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x8",
+"mat": "сталь",
+"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M2 0418",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x8",
+"mat": "сталь",
+"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M2 0419",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x8",
+"mat": "сталь",
+"note": "винт M2×8 с цилиндрической головкой: lift bellcrank bracket — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M3 0420",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: lift output guide — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M2 0421",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x4csk",
+"mat": "сталь",
+"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
+"mov": "tape",
+"nv": 132
+},
+{
+"name": "screw M2 0422",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM2x4csk",
+"mat": "сталь",
+"note": "винт M2×4 потайной: tape clamp — tape slider MGN7C (ред. 0.16b, fasteners.py)",
+"mov": "tape",
+"nv": 132
+},
+{
+"name": "screw M2 0423",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM2x10",
+"mat": "сталь",
+"note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M2 0423",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM2x4",
+"mat": "латунь",
+"note": "резьбовая вставка M2: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0424",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: cam rod guide — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0424",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: cam rod guide — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0425",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0425",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
 "name": "sheath G",
 "group": "sheath",
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса G: кулачок escG → щиток пальца U: Ø2,5 мм со фторопластовым вкладышем, 92 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса G: кулачок escG → щиток пальца U: Ø2,5 мм со фторопластовым вкладышем, 95 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 566
 },
@@ -21475,7 +21525,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса A: кулачок escG → вилка клина M: Ø2,5 мм со фторопластовым вкладышем, 163 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса A: кулачок escG → вилка клина M: Ø2,5 мм со фторопластовым вкладышем, 165 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 1519
 },
@@ -21485,7 +21535,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса R: кулачок escR → сектор памяти спуска: Ø2,5 мм со фторопластовым вкладышем, 181 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса R: кулачок escR → сектор памяти спуска: Ø2,5 мм со фторопластовым вкладышем, 185 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2073
 },
@@ -21495,7 +21545,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса Ab: клавиша «назад» → вилка клина: Ø2,5 мм со фторопластовым вкладышем, 260 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса Ab: клавиша «назад» → вилка клина: Ø2,5 мм со фторопластовым вкладышем, 265 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2809
 },
@@ -21505,7 +21555,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса Rb: клавиша «назад» → сектор: Ø2,5 мм со фторопластовым вкладышем, 278 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса Rb: клавиша «назад» → сектор: Ø2,5 мм со фторопластовым вкладышем, 280 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2703
 },
@@ -21515,7 +21565,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса D: кулачок escD → собачка спуска: Ø2,5 мм со фторопластовым вкладышем, 152 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса D: кулачок escD → собачка спуска: Ø2,5 мм со фторопластовым вкладышем, 155 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2382
 },
@@ -21525,7 +21575,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса освобождение каретки: клавиша → собачка спуска: Ø2,5 мм со фторопластовым вкладышем, 647 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса освобождение каретки: клавиша → собачка спуска: Ø2,5 мм со фторопластовым вкладышем, 650 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 1684
 },
@@ -21535,7 +21585,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса задвижка тяги Y: запорная тяга → собачка: Ø2,5 мм со фторопластовым вкладышем, 499 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса задвижка тяги Y: запорная тяга → собачка: Ø2,5 мм со фторопластовым вкладышем, 500 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2835
 },
@@ -21545,7 +21595,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса запор на правом поле: запорная тяга → защёлка: Ø2,5 мм со фторопластовым вкладышем, 286 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса запор на правом поле: запорная тяга → защёлка: Ø2,5 мм со фторопластовым вкладышем, 290 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 3528
 },
@@ -21555,7 +21605,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса O: повторитель рамки O → каретка сдвига: Ø2,5 мм со фторопластовым вкладышем, 141 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса O: повторитель рамки O → каретка сдвига: Ø2,5 мм со фторопластовым вкладышем, 145 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2456
 },
@@ -21575,7 +21625,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса N: рычаг N → палец сдвига: Ø2,5 мм со фторопластовым вкладышем, 462 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса N: рычаг N → палец сдвига: Ø2,5 мм со фторопластовым вкладышем, 465 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2977
 },
@@ -21585,7 +21635,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса сброс: подъёмник собачек B, C → собачка H: Ø2,5 мм со фторопластовым вкладышем, 448 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса сброс: подъёмник собачек B, C → собачка H: Ø2,5 мм со фторопластовым вкладышем, 450 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2181
 },
@@ -21595,7 +21645,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса W: щуп W → тяга Y: Ø2,5 мм со фторопластовым вкладышем, 579 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса W: щуп W → тяга Y: Ø2,5 мм со фторопластовым вкладышем, 590 мм (трасса 579 мм и 8 мм на отвод головки); внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 4275
 },
@@ -21605,7 +21655,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса B: щуп B → ползунок B: Ø2,5 мм со фторопластовым вкладышем, 505 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса B: щуп B → ползунок B: Ø2,5 мм со фторопластовым вкладышем, 510 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 3962
 },
@@ -21615,7 +21665,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса C: щуп C → ползунок C: Ø2,5 мм со фторопластовым вкладышем, 488 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса C: щуп C → ползунок C: Ø2,5 мм со фторопластовым вкладышем, 500 мм (трасса 488 мм и 10 мм на отвод головки); внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2142
 },
@@ -21625,7 +21675,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса H: щуп H → ползунок H: Ø2,5 мм со фторопластовым вкладышем, 580 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса H: щуп H → ползунок H: Ø2,5 мм со фторопластовым вкладышем, 590 мм (трасса 580 мм и 7 мм на отвод головки); внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 5440
 },
@@ -21635,7 +21685,7 @@
 "kind": "buy",
 "bom": "bowden_housing_2_5",
 "mat": "сталь/ПТФЭ",
-"note": "оболочка троса R: коромысло кулачка чтения → тяга отвода: Ø2,5 мм со фторопластовым вкладышем, 396 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"note": "оболочка троса R: коромысло кулачка чтения → тяга отвода: Ø2,5 мм со фторопластовым вкладышем, 420 мм (трасса 396 мм и 20 мм на отвод головки); внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
 "mov": "fixed",
 "nv": 2889
 }

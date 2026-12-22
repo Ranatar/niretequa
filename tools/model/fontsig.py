@@ -24,7 +24,7 @@ def main(out):
         if os.path.exists(f):
             h.update(open(f, 'rb').read())
     for p in sorted(PT.build(PT.State()), key=lambda q: q.name):
-        if p.name.startswith(('reading', 'read ', 'head ', 'screw ', 'insert ', 'nut ', 'grub ', 'T-nut ', 'washer ', 'sheath ', 'shift cable')):   # the head's body, the fasteners (renumbered by every plan), the housings
+        if p.name.startswith(('reading', 'read ', 'head ', 'screw ', 'insert ', 'nut ', 'grub ', 'T-nut ', 'washer ', 'sheath ', 'shift cable', 'hammer lock')):   # rev. 0.18a: the hammer's lock is no part of a blow   # the head's body, the fasteners (renumbered by every plan), the housings
             continue
         b = p.mesh.bounding_box()
         near = all(b[i] < BOX[2 * i + 1] and b[i + 3] > BOX[2 * i] for i in range(3))

@@ -127,7 +127,9 @@ def apply(parts):
     return parts
 
 
-def plan():
+def plan(only=None):
+    """only: the names of the parts to plan (rev. 0.18): the others keep their choice in data/feet.json, and their
+    pads count as taken"""
     os.environ['TPM_NO_FEET'] = '1'                 # plan on the parts as they are without feet
     sys.path.insert(0, HERE)
     import parts as PT
@@ -205,8 +207,12 @@ def plan():
     out = {}
     report = []
     chosen = []
+    if only:
+        out = dict(load().get('parts', {}))
+        for n_, pts_ in out.items():
+            chosen += [tuple(q['box']) for q in pts_ if q['kind'] == 'pad']
     for p in ps:
-        if not on_plate(p, base):
+        if not on_plate(p, base) or (only and p.name not in only):
             continue
         m = p.mesh
         b = bbs[p.name]
@@ -293,4 +299,4 @@ def plan():
 
 
 if __name__ == '__main__':
-    plan()
+    plan(sys.argv[1:] or None)        # rev. 0.18: names given -- only those parts

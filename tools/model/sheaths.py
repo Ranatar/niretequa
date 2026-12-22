@@ -10,6 +10,7 @@ bent tubes at the stops, R 2.5..4, and the pulleys of 3 mm; at the loads here, u
 microns and does not creep). Where a stop leaves no room for a straight lead (a wall, a link, a cheek right behind it),
 the housing begins with a bent steel tube in the stop (a "noodle", as on a V-brake): the route picks it."""
 import json, os
+import math
 import numpy as np
 import paths
 from geo import cyl
@@ -191,6 +192,40 @@ def _moved(pts, da, db, La=FADE, Lb=FADE):
     return out
 
 
+def _dense(pts, near=(0, 1), step=3.0, reach=60.0):
+    """rev. 0.18: the route with no stretch longer than step within reach of the ends in near (0: a, 1: b), so that a
+    turned stop bends it where the fade says and not at the route's next corner"""
+    P_ = np.asarray(pts, float)
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))])
+    L = s[-1]
+    out = [P_[0]]
+    for i_, (a_, b_) in enumerate(zip(P_[:-1], P_[1:])):
+        close = (0 in near and s[i_] < reach) or (1 in near and L - s[i_ + 1] < reach)
+        n = max(1, int(math.ceil(np.linalg.norm(b_ - a_) / step))) if close else 1
+        out += [a_ + (b_ - a_) * (k / n) for k in range(1, n + 1)]
+    return np.array(out)
+
+
+TURN_HOLD, TURN_BLEND = 8.0, 10.0     # rev. 0.18: a turned end: rigid with its stop for 8 mm, blended over 10 more
+
+
+def _turned_end(pts, R, t, at_b):
+    """the end of a housing in a turned stop: its first TURN_HOLD mm turned and moved with the stop (R x + t), not
+    only moved -- the fade alone left the end straight while the stop turned round it (0.2-0.4 mm3 in the ferrule at
+    the head's swing for the ring's change); then blended into the faded route"""
+    P_ = np.asarray(pts, float)
+    if at_b:
+        P_ = P_[::-1]
+    s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))])
+    # near the end the faded route is the rest route moved by the stop's displacement: turn it about the moved end
+    p0 = P_[0]
+    rigid = (P_ - p0) @ R.T + p0
+    w = np.clip(1.0 - (s - TURN_HOLD) / TURN_BLEND, 0, 1)
+    w = w * w * (3 - 2 * w)
+    out = w[:, None] * rigid + (1 - w[:, None]) * P_
+    return out[::-1] if at_b else out
+
+
 def parts(st, out, Part, COL):
     D = load()
     if not D:
@@ -205,7 +240,7 @@ def parts(st, out, Part, COL):
         r = D.get(name)
         if not r:
             continue
-        fs, Ls = [], []
+        fs, Ls, rots = [], [], []
         for e, rec in ((a, r['a']), (b, r['b'])):
             e_ = _special(e)
             ref = e_[1] if e_[0] == 'wire' else e_[3]
@@ -220,10 +255,41 @@ def parts(st, out, Part, COL):
                     f = R_ @ p0 + t_ - p0                      # the stop's own displacement
             fs.append(f)
             turned = f is not None and abs(np.trace(R_) - 3.0) > 1e-4
+            rots.append((R_, t_) if turned else (None, None))
             # the carriage takes its housing's loop along; a stop turned with the reading head (a change of the font
             # ring) bends its housing right below it
             Ls.append(1e9 if ref == 'shift cable end' else 40.0 if turned else FADE)
-        pts = _moved(r['pts'], fs[0], fs[1], *Ls) if any(f is not None for f in fs) else r['pts']
-        res.append(Part(f'sheath {name}', 'sheath', 'buy', tube(pts), (40, 40, 46), 'bowden_housing_2_5', 'сталь/ПТФЭ',
-                        f'оболочка троса {note}: Ø2,5 мм со фторопластовым вкладышем, {r["len"]:.0f} мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)', mov='fixed'))
+        base = r['pts']
+        sw = r.get('swing')
+        if sw and getattr(st, 'head_swing', 0.0) > 0.0 and sw.get('poses'):
+            # rev. 0.18: the head swung out for a change of the ring -- the housing's free part as laid by
+            # sheathswing.py for the nearest pose, then its route at rest
+            fk = min(sw['poses'], key=lambda k: abs(float(k) - st.head_swing))
+            fp = np.asarray(sw['poses'][fk]['pts'], float)
+            P_ = np.asarray(base, float)
+            sr = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))])
+            pts = np.vstack([fp, P_[sr > sw['free'] + 0.5]])
+            res.append(_housing(name, pts, r, note, Part, COL))
+            continue
+        if any(R_k is not None for R_k, _ in rots):
+            base = _dense(base, near=[k_ for k_, (R_k, _) in enumerate(rots) if R_k is not None])
+        pts = _moved(base, fs[0], fs[1], *Ls) if any(f is not None for f in fs) else r['pts']
+        for k_, (R_k, t_k) in enumerate(rots):
+            if R_k is not None:                       # rev. 0.18: a turned stop takes its housing's end round with it
+                pts = _turned_end(pts, R_k, t_k, k_ == 1)
+        res.append(_housing(name, pts, r, note, Part, COL))
     return res
+
+
+def cut_length(r):
+    """rev. 0.18: the length a housing is cut to: its route, and what the free part needs more when the reading head
+    is swung out (sheathswing.py), rounded up to 5 mm -- at rest the housing lies in a gentle bow"""
+    ex = max(0.0, (r.get('swing') or {}).get('extra', 0.0))
+    return 5.0 * math.ceil((r['len'] + ex) / 5.0)
+
+
+def _housing(name, pts, r, note, Part, COL):
+    ex = max(0.0, (r.get('swing') or {}).get('extra', 0.0))
+    more = f' (трасса {r["len"]:.0f} мм и {ex:.0f} мм на отвод головки)' if ex > 0.5 else ''
+    return Part(f'sheath {name}', 'sheath', 'buy', tube(pts), (40, 40, 46), 'bowden_housing_2_5', 'сталь/ПТФЭ',
+                f'оболочка троса {note}: Ø2,5 мм со фторопластовым вкладышем, {cut_length(r):.0f} мм{more}; внутри шнур Dyneema 0,5 мм (ред. 0.17a)', mov='fixed')

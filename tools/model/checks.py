@@ -98,7 +98,7 @@ ALLOW = [
     ('stem ', 'lever '), ('selector rod', 'selector comb'), ('lift output pin', 'lift'), ('lift fork pin', 'lift fork'), ('amplifier', 'output slider'), ('amplifier', 'tape slider'), ('amplifier', 'tape clamp'),
     # rev. 0.8b: stops of the print unit, O link, frame springs (pins in their bores, rods in their slots)
     ('zero stop', 'zero stop screw'), ('stop bellcrank', 'stop bellcrank pin'), ('motor cheek 175', 'stop bellcrank pin'),
-    ('stop carrier', 'stop carrier rod'), ('stop carrier rod bracket', 'stop carrier rod'), ('stop selector lever', 'stop selector pin'),
+    ('stop carrier', 'stop carrier rod'), ('stop carrier rod bracket', 'stop carrier rod'), ('stop selector lever', 'stop selector pin'), ('stop selector pin', 'stop selector bracket'), ('bell finger pin', 'bell finger'), ('bell finger pin', 'bell finger tab'), ('bell finger pin', 'bell lever'), ('bell finger tab', 'bell lever'), ('bell finger spring', 'bell'), ('bell axle clip', 'bell'), ('memory holding pawl stake', 'memory lever M'), ('memory holding pawl stake', 'memory holding pawl'),
     ('motor cheek 175', 'stop selector pin'), ('stop selector lever', 'motor cheek 175'), ('W follower axis', 'O follower'),
     ('O follower', 'O rod A rear'), ('O rod A rear', 'O rod A spring'), ('O rod A spring', 'O rod A front'), ('O rod A front', 'O rocker'),
     ('O rocker', 'O rocker pin'), ('lock bail guide', 'O rocker pin'), ('O rocker', 'O rod B'), ('O rod B', 'O bellcrank'),

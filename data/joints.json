@@ -41,6 +41,7 @@
   "bail R spring -1",
   "bail W spring +1",
   "bail W spring -1",
+  "bell finger spring",
   "bell spring",
   "bksp link spring",
   "cam escD",
@@ -125,6 +126,7 @@
   "latch pin spring r4",
   "latch pin spring r8",
   "lift amplifier",
+  "lift output guide",
   "lift slider return spring l1",
   "lift slider return spring l2",
   "lift slider return spring l4",
@@ -847,7 +849,7 @@
   },
   {
    "a": "frame back",
-   "b": "T-nut M5 0388",
+   "b": "T-nut M5 0415",
    "gap": 0.11,
    "overlap": 0.0,
    "allow": false,
@@ -13978,12 +13980,12 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/feet.py (ред. 0.16b)",
-   "note": "деталь на основании без своего винта: места под вставку и лапку нет (feet.py)",
+   "note": "деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4; отверстия построены",
    "range": {},
    "type": "rigid",
    "fastener": "screw M3 + insert",
-   "status": "missing",
-   "source": "manual:rule",
+   "status": "described",
+   "source": "doc",
    "basis": "в примечании: «винт»"
   },
   {
@@ -14062,12 +14064,12 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/feet.py (ред. 0.16b)",
-   "note": "деталь на основании без своего винта: места под вставку и лапку нет (feet.py)",
+   "note": "деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4; отверстия построены",
    "range": {},
    "type": "rigid",
    "fastener": "screw M3 + insert",
-   "status": "missing",
-   "source": "manual:rule",
+   "status": "described",
+   "source": "doc",
    "basis": "в примечании: «винт»"
   },
   {
@@ -21877,45 +21879,30 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "",
-   "note": "",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "рычаг N вращается на оси, ось запрессована в щёки кронштейна, щёки держат рычаг вдоль оси (ред. 0.18)",
    "range": {},
-   "type": "planar_rest",
+   "type": "revolute",
    "fastener": null,
-   "status": "missing",
-   "source": "auto:geom",
+   "status": "described",
+   "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
   },
   {
    "a": "stop selector pin",
    "b": "motor cheek 175",
-   "gap": 0.0483,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 1.43,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {},
-   "type": "revolute",
-   "fastener": null,
+   "type": "rigid",
+   "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "stop selector pin в отверстии motor cheek 175 с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": {
-    "p": [
-     165.5,
-     -282.0,
-     44.0
-    ],
-    "d": [
-     0.0,
-     1.0,
-     0.0
-    ]
-   },
-   "rod": "stop selector pin",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "basis": "stop selector pin в отверстии с натягом (пересечение 1.43 мм³)"
   },
   {
    "a": "O follower",
@@ -23159,7 +23146,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "screw M2 0409",
+   "b": "screw M2 0416",
    "gap": 0.0,
    "overlap": 45.922,
    "allow": false,
@@ -23174,7 +23161,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "nut M2 0409",
+   "b": "nut M2 0416",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -25118,14 +25105,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",
-   "note": "направляющая выходного ползуна на плите рамы U (ред. 0.16b)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "U-frame base",
@@ -25624,52 +25609,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M2 0410",
-   "gap": 0.0,
-   "overlap": 15.307,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM2x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
-  },
-  {
-   "a": "U-frame base",
-   "b": "screw M2 0411",
-   "gap": 0.0,
-   "overlap": 15.307,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM2x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
-  },
-  {
-   "a": "U-frame base",
-   "b": "screw M2 0412",
-   "gap": 0.0,
-   "overlap": 15.307,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM2x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
-  },
-  {
-   "a": "U-frame base",
-   "b": "screw M3 0413",
+   "b": "screw M3 0408",
    "gap": 0.0,
    "overlap": 41.33,
    "allow": false,
@@ -25684,7 +25624,7 @@
   },
   {
    "a": "U-frame base",
-   "b": "insert M3 0413",
+   "b": "insert M3 0408",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -25696,6 +25636,66 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "U-frame base",
+   "b": "screw M2 0417",
+   "gap": 0.0,
+   "overlap": 15.307,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM2x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
+  },
+  {
+   "a": "U-frame base",
+   "b": "screw M2 0418",
+   "gap": 0.0,
+   "overlap": 15.307,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM2x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
+  },
+  {
+   "a": "U-frame base",
+   "b": "screw M2 0419",
+   "gap": 0.0,
+   "overlap": 15.307,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM2x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
+  },
+  {
+   "a": "U-frame base",
+   "b": "screw M3 0420",
+   "gap": 0.0,
+   "overlap": 34.442,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
    "a": "U-frame arm and hammer post",
@@ -26339,7 +26339,7 @@
   },
   {
    "a": "tape slider MGN7C",
-   "b": "screw M2 0414",
+   "b": "screw M2 0421",
    "gap": 0.0,
    "overlap": 6.123,
    "allow": false,
@@ -26354,7 +26354,7 @@
   },
   {
    "a": "tape slider MGN7C",
-   "b": "screw M2 0415",
+   "b": "screw M2 0422",
    "gap": 0.0,
    "overlap": 6.123,
    "allow": false,
@@ -26408,7 +26408,7 @@
   },
   {
    "a": "tape clamp",
-   "b": "screw M2 0414",
+   "b": "screw M2 0421",
    "gap": 0.0,
    "overlap": 8.687,
    "allow": false,
@@ -26423,7 +26423,7 @@
   },
   {
    "a": "tape clamp",
-   "b": "screw M2 0415",
+   "b": "screw M2 0422",
    "gap": 0.0,
    "overlap": 8.687,
    "allow": false,
@@ -27284,7 +27284,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0410",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -27299,7 +27299,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0411",
+   "b": "screw M2 0418",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -28015,24 +28015,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -7.493989409896106e-06,
-     18.288000106811516
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -3.800586402937043e-10,
-     -0.9999999999999996,
-     1.2080010648821702e-08
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "lift bellcrank",
@@ -28128,15 +28115,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 39.73582248713641,
-    "spread": 714046.226397854
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "lift push rod",
@@ -28177,24 +28160,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -18.288001229236585,
-     8.946446785005614e-06
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -1.2490745837005855e-09,
-     -2.1152916529487698e-08,
-     0.9999999999999998
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "lift push rod",
@@ -28249,7 +28219,7 @@
   },
   {
    "a": "lift bellcrank bracket",
-   "b": "screw M2 0412",
+   "b": "screw M2 0419",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -28261,6 +28231,21 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift output guide",
+   "b": "screw M3 0420",
+   "gap": 0.0,
+   "overlap": 20.61,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
    "a": "detent pawl",
@@ -29163,15 +29148,15 @@
    "range": {
     "travel": [
      -6.200000572204269,
-     4.768370232000052e-08
+     0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -7.745172224960966e-14,
-     4.105923195918478e-14
+     -1.7449919689483406e-13,
+     9.518714020227444e-14
     ]
    },
    "fastener": null,
@@ -29212,18 +29197,17 @@
   {
    "a": "hammer lock guide",
    "b": "hammer lock axle",
-   "gap": 0.0483,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.475,
    "allow": true,
-   "doc": "—",
-   "note": "детали одного движения (uframe) касаются; чем скреплены — нет",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
-   "fastener": null,
-   "status": "missing",
-   "source": "manual:rule",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "hammer lock axle в отверстии с натягом (пересечение 0.475 мм³)"
   },
   {
    "a": "hammer lock lever",
@@ -32391,7 +32375,7 @@
   },
   {
    "a": "reading cord frame",
-   "b": "screw M3 0416",
+   "b": "screw M3 0409",
    "gap": 0.0,
    "overlap": 9.644,
    "allow": false,
@@ -32406,7 +32390,7 @@
   },
   {
    "a": "reading cord frame",
-   "b": "insert M3 0416",
+   "b": "insert M3 0409",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -32421,7 +32405,7 @@
   },
   {
    "a": "reading cord frame",
-   "b": "screw M3 0417",
+   "b": "screw M3 0410",
    "gap": 0.0,
    "overlap": 9.578,
    "allow": false,
@@ -32436,7 +32420,7 @@
   },
   {
    "a": "reading cord frame",
-   "b": "insert M3 0417",
+   "b": "insert M3 0410",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -33522,7 +33506,7 @@
   },
   {
    "a": "reading stem and arm",
-   "b": "screw M3 0416",
+   "b": "screw M3 0409",
    "gap": 0.0,
    "overlap": 31.686,
    "allow": false,
@@ -33537,7 +33521,7 @@
   },
   {
    "a": "reading stem and arm",
-   "b": "insert M3 0416",
+   "b": "insert M3 0409",
    "gap": 0.0,
    "overlap": 27.675,
    "allow": false,
@@ -33552,7 +33536,7 @@
   },
   {
    "a": "reading stem and arm",
-   "b": "screw M3 0417",
+   "b": "screw M3 0410",
    "gap": 0.0,
    "overlap": 31.588,
    "allow": false,
@@ -33567,7 +33551,7 @@
   },
   {
    "a": "reading stem and arm",
-   "b": "insert M3 0417",
+   "b": "insert M3 0410",
    "gap": 0.0,
    "overlap": 27.599,
    "allow": false,
@@ -33693,7 +33677,7 @@
   },
   {
    "a": "reading post",
-   "b": "screw M3 0413",
+   "b": "screw M3 0408",
    "gap": 0.0,
    "overlap": 27.553,
    "allow": false,
@@ -33708,7 +33692,7 @@
   },
   {
    "a": "reading post",
-   "b": "insert M3 0413",
+   "b": "insert M3 0408",
    "gap": 0.0,
    "overlap": 27.675,
    "allow": false,
@@ -34683,7 +34667,7 @@
   },
   {
    "a": "carriage end plate -1",
-   "b": "screw M3 0418",
+   "b": "screw M3 0411",
    "gap": 0.0,
    "overlap": 25.129,
    "allow": false,
@@ -34698,7 +34682,7 @@
   },
   {
    "a": "carriage end plate -1",
-   "b": "screw M3 0419",
+   "b": "screw M3 0412",
    "gap": 0.0,
    "overlap": 42.349,
    "allow": false,
@@ -34713,7 +34697,7 @@
   },
   {
    "a": "carriage end plate -1",
-   "b": "insert M3 0419",
+   "b": "insert M3 0412",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -34728,7 +34712,7 @@
   },
   {
    "a": "carriage end plate -1",
-   "b": "screw M2 0420",
+   "b": "screw M2 0413",
    "gap": 0.0,
    "overlap": 11.756,
    "allow": false,
@@ -34743,7 +34727,7 @@
   },
   {
    "a": "carriage end plate -1",
-   "b": "screw M3 0424",
+   "b": "screw M3 0414",
    "gap": 0.0,
    "overlap": 41.325,
    "allow": false,
@@ -35073,7 +35057,7 @@
   },
   {
    "a": "paper guide",
-   "b": "screw M2 0390",
+   "b": "screw M2 0389",
    "gap": 0.0,
    "overlap": 5.854,
    "allow": false,
@@ -35088,7 +35072,7 @@
   },
   {
    "a": "paper guide cheek -1",
-   "b": "screw M2 0390",
+   "b": "screw M2 0389",
    "gap": 0.0,
    "overlap": 9.796,
    "allow": false,
@@ -35103,7 +35087,7 @@
   },
   {
    "a": "paper guide cheek -1",
-   "b": "screw M3 0424",
+   "b": "screw M3 0414",
    "gap": 0.0,
    "overlap": 34.313,
    "allow": false,
@@ -35118,7 +35102,7 @@
   },
   {
    "a": "paper guide cheek -1",
-   "b": "nut M3 0424",
+   "b": "nut M3 0414",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": false,
@@ -35825,13 +35809,13 @@
    "gap": 0.15,
    "overlap": 0.0,
    "allow": false,
-   "doc": "—",
-   "note": "детали одного движения (bell) касаются; чем скреплены — нет",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "палец звонка со штифтом поворачивается в отверстии рычага: складывается при возврате каретки, пружина возвращает его на упор (ред. 0.18)",
    "range": {},
-   "type": "rigid",
+   "type": "revolute",
    "fastener": null,
-   "status": "missing",
-   "source": "manual:rule",
+   "status": "described",
+   "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
   },
   {
@@ -35840,15 +35824,43 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "—",
-   "note": "детали одного движения (bell) касаются; чем скреплены — нет",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "палец звонка со штифтом поворачивается в отверстии рычага: складывается при возврате каретки, пружина возвращает его на упор (ред. 0.18)",
    "range": {},
-   "type": "rigid",
+   "type": "revolute",
    "fastener": null,
-   "status": "missing",
-   "source": "manual:rule",
+   "status": "described",
+   "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
+  },
+  {
+   "a": "bell lever",
+   "b": "bell finger tab",
+   "gap": 0.0,
+   "overlap": 0.503,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.503 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "bell lever",
+   "b": "bell finger spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "bell lever",
@@ -35856,13 +35868,13 @@
    "gap": 0.2,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "рычаг звонка лежит на торце стойки оси (ред. 0.18)",
    "range": {},
-   "type": "planar_rest",
+   "type": "contact_only",
    "fastener": null,
-   "status": "missing",
-   "source": "auto:geom",
+   "status": "described",
+   "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
   },
   {
@@ -35871,13 +35883,13 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "рычаг звонка на оси: снизу стойка кронштейна, сверху пружина и стопорное кольцо (ред. 0.18)",
    "range": {},
-   "type": "planar_rest",
+   "type": "revolute",
    "fastener": null,
-   "status": "missing",
-   "source": "auto:geom",
+   "status": "described",
+   "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
   },
@@ -35897,32 +35909,45 @@
   {
    "a": "bell finger",
    "b": "bell finger pin",
-   "gap": 0.0483,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.266,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {},
-   "type": "revolute",
-   "fastener": null,
+   "type": "rigid",
+   "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "bell finger pin в отверстии bell finger с зазором 0.0483 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": {
-    "p": [
-     64.5,
-     110.5999984741211,
-     105.30000305175781
-    ],
-    "d": [
-     -0.0,
-     0.0,
-     -1.0
-    ]
-   },
-   "rod": "bell finger pin",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "basis": "bell finger pin в отверстии с натягом (пересечение 0.266 мм³)"
+  },
+  {
+   "a": "bell finger pin",
+   "b": "bell finger tab",
+   "gap": 0.0,
+   "overlap": 0.092,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "bell finger pin в отверстии с натягом (пересечение 0.092 мм³)"
+  },
+  {
+   "a": "bell finger tab",
+   "b": "bell finger spring",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "bell cup",
@@ -35958,18 +35983,17 @@
   {
    "a": "bell bracket",
    "b": "bell axle",
-   "gap": 0.0483,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 0.223,
    "allow": true,
-   "doc": "main.tex §«Спуск», «Включатели спуска» (ред. 0.17)",
-   "note": "ось / стержень запрессован в отверстие (ред. 0.17)",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
    "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 240.0
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "bell axle в отверстии с натягом (пересечение 0.223 мм³)"
   },
   {
    "a": "bell bracket",
@@ -35988,7 +36012,7 @@
   },
   {
    "a": "bell bracket",
-   "b": "screw M5 0388",
+   "b": "screw M5 0415",
    "gap": 0.0,
    "overlap": 135.817,
    "allow": false,
@@ -36000,6 +36024,35 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт M5×10 с цилиндрической головкой"
+  },
+  {
+   "a": "bell axle",
+   "b": "bell axle clip",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "стопорное кольцо в канавке оси (ред. 0.18)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "E-clip",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "bell axle clip",
+   "b": "bell spring",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "roller knob -1",
@@ -36501,7 +36554,7 @@
   },
   {
    "a": "line space guide",
-   "b": "screw M3 0418",
+   "b": "screw M3 0411",
    "gap": 0.0,
    "overlap": 29.156,
    "allow": false,
@@ -36774,7 +36827,7 @@
   },
   {
    "a": "paper rest",
-   "b": "screw M2 0405",
+   "b": "screw M2 0404",
    "gap": 0.0,
    "overlap": 5.865,
    "allow": false,
@@ -36789,7 +36842,7 @@
   },
   {
    "a": "paper rest arm -1",
-   "b": "screw M2 0405",
+   "b": "screw M2 0404",
    "gap": 0.0,
    "overlap": 29.39,
    "allow": false,
@@ -36804,7 +36857,7 @@
   },
   {
    "a": "paper rest arm -1",
-   "b": "screw M3 0419",
+   "b": "screw M3 0412",
    "gap": 0.0,
    "overlap": 27.536,
    "allow": false,
@@ -36819,7 +36872,7 @@
   },
   {
    "a": "paper rest arm -1",
-   "b": "insert M3 0419",
+   "b": "insert M3 0412",
    "gap": 0.0,
    "overlap": 27.64,
    "allow": false,
@@ -37008,7 +37061,7 @@
    "note": "",
    "range": {
     "ang": 166.353076803402,
-    "spread": 387.48741350889816
+    "spread": 388.087317376996
    },
    "type": "contact_only",
    "fastener": null,
@@ -37520,7 +37573,7 @@
   },
   {
    "a": "escapement bracket",
-   "b": "screw M3 0406",
+   "b": "screw M3 0405",
    "gap": 0.0,
    "overlap": 30.86,
    "allow": false,
@@ -37535,7 +37588,7 @@
   },
   {
    "a": "escapement bracket",
-   "b": "insert M3 0406",
+   "b": "insert M3 0405",
    "gap": 0.0,
    "overlap": 27.675,
    "allow": false,
@@ -37817,22 +37870,22 @@
    "note": "",
    "range": {
     "ang": [
-     -102.00000049674992,
-     102.00000049674992
+     -102.00000049778073,
+     102.00000049778073
     ],
-    "axis_spread": 2.321193254189847e-06
+    "axis_spread": 2.377512099805713e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -1.3123345557877383e-06,
-     116.05000014326295,
-     -7.067203907342245e-07
+     -1.3182797241280967e-06,
+     116.0500001531076,
+     -7.135673067593516e-07
     ],
     "d": [
-     -1.5647841966921257e-08,
-     -6.089792420482434e-09,
-     -0.9999999999999999
+     -1.5989859680332593e-08,
+     -6.148792131814154e-09,
+     -1.0
     ]
    },
    "fastener": null,
@@ -38310,13 +38363,13 @@
    "gap": 0.0382,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "шаровой наконечник тяги на шаровом пальце рычага K (ред. 0.18)",
    "range": {},
-   "type": "planar_rest",
+   "type": "revolute",
    "fastener": null,
-   "status": "missing",
-   "source": "auto:geom",
+   "status": "described",
+   "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "audit": "—"
   },
@@ -38409,15 +38462,15 @@
    "range": {
     "travel": [
      0.0,
-     3.5622388073219557
+     3.5622388254664794
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -6.375802531296738e-07,
-     -1.1176985805771977e-06,
-     -0.9999999999991722
+     -6.379742998327796e-07,
+     -1.1170343373612113e-06,
+     -0.9999999999991724
     ]
    },
    "fastener": null,
@@ -38433,8 +38486,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 20.89622356158408,
-    "spread": 10545.45878660969
+    "ang": 20.89622356955595,
+    "spread": 11743.232137135059
    },
    "type": "contact_only",
    "fastener": null,
@@ -38478,34 +38531,14 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": [
-     -102.00000049674993,
-     102.00000049674993
-    ],
-    "axis_spread": 2.326545439019184e-06,
-    "axial": [
-     -4.0540258233012496e-07,
-     0.9199997546957545
-    ]
+    "ang": 102.00000049778073,
+    "spread": 17.50401584789138
    },
-   "type": "cylindrical",
-   "axis": {
-    "p": [
-     -1.3031064671138424e-06,
-     116.05000013630237,
-     -7.067203860502809e-07
-    ],
-    "d": [
-     1.5647841853148728e-08,
-     6.089792379241978e-09,
-     0.9999999999999999
-    ]
-   },
+   "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "втулка на ступице M",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "audit": "втулка на ступице M"
   },
   {
    "a": "memory lever M",
@@ -38517,21 +38550,21 @@
    "note": "",
    "range": {
     "ang": [
-     -102.00000049674993,
-     102.00000049674993
+     -102.00000049778073,
+     102.00000049778073
     ],
-    "axis_spread": 2.3211931648419953e-06
+    "axis_spread": 2.377511992752629e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -1.3123345557877379e-06,
-     116.0500001432629,
-     -7.067203893306457e-07
+     -1.3182797951823726e-06,
+     116.05000015310766,
+     -7.135673066128359e-07
     ],
     "d": [
-     1.564784197478084e-08,
-     6.0897924083878325e-09,
+     1.598985967663612e-08,
+     6.148792130551637e-09,
      0.9999999999999999
     ]
    },
@@ -38547,14 +38580,29 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "—",
-   "note": "детали одного движения (escM) касаются; чем скреплены — нет",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "собачка удержания вращается на печатной оси рычага M, снизу её держит расклёпанная головка оси (ред. 0.18)",
+   "range": {},
+   "type": "revolute",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "memory lever M",
+   "b": "memory holding pawl stake",
+   "gap": 0.0,
+   "overlap": 1.35,
+   "allow": true,
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
-   "fastener": null,
-   "status": "missing",
-   "source": "manual:rule",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 1.35 мм³ (запрессовка или вклейка по замыслу)"
   },
   {
    "a": "memory lever M",
@@ -38971,6 +39019,21 @@
   },
   {
    "a": "memory holding pawl",
+   "b": "memory holding pawl stake",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "расклёпанная головка оси держит собачку снизу (ред. 0.18)",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "memory holding pawl",
    "b": "memory holding pawl spring",
    "gap": 0.1164,
    "overlap": 0.0,
@@ -39332,7 +39395,7 @@
   },
   {
    "a": "back switch block",
-   "b": "screw M3 0389",
+   "b": "screw M3 0388",
    "gap": 0.0,
    "overlap": 31.208,
    "allow": false,
@@ -39347,7 +39410,7 @@
   },
   {
    "a": "back switch block",
-   "b": "insert M3 0389",
+   "b": "insert M3 0388",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -39408,7 +39471,7 @@
   },
   {
    "a": "rocker bracket",
-   "b": "screw M3 0389",
+   "b": "screw M3 0388",
    "gap": 0.0,
    "overlap": 30.86,
    "allow": false,
@@ -39423,7 +39486,7 @@
   },
   {
    "a": "rocker bracket",
-   "b": "insert M3 0389",
+   "b": "insert M3 0388",
    "gap": 0.0,
    "overlap": 27.675,
    "allow": false,
@@ -39813,12 +39876,12 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/feet.py (ред. 0.16b)",
-   "note": "деталь на основании без своего винта: места под вставку и лапку нет (feet.py)",
+   "note": "деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4; отверстия построены",
    "range": {},
    "type": "rigid",
    "fastener": "screw M3 + insert",
-   "status": "missing",
-   "source": "manual:rule",
+   "status": "described",
+   "source": "doc",
    "basis": "в примечании: «винт»"
   },
   {
@@ -40364,11 +40427,11 @@
    "gap": 0.2,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "собачка завода на своей оси заходит в зубья храповика; колесо завода вращается рядом (ред. 0.18: было «неподвижный стык»)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
@@ -40469,11 +40532,11 @@
    "gap": 0.0625,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18»",
+   "note": "собачка завода на своей оси заходит в зубья храповика; колесо завода вращается рядом (ред. 0.18: было «неподвижный стык»)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
@@ -41600,7 +41663,7 @@
   },
   {
    "a": "cycle shaft",
-   "b": "grub M3 0407",
+   "b": "grub M3 0406",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -41615,7 +41678,7 @@
   },
   {
    "a": "cycle shaft",
-   "b": "grub M3 0408",
+   "b": "grub M3 0407",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -42499,7 +42562,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "screw M2 0421",
+   "b": "screw M2 0423",
    "gap": 0.0,
    "overlap": 18.35,
    "allow": false,
@@ -42514,7 +42577,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "insert M2 0421",
+   "b": "insert M2 0423",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -42529,7 +42592,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "screw M3 0422",
+   "b": "screw M3 0424",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -42544,7 +42607,7 @@
   },
   {
    "a": "cam rod guide",
-   "b": "insert M3 0422",
+   "b": "insert M3 0424",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -42559,7 +42622,7 @@
   },
   {
    "a": "cam rod guide cap",
-   "b": "screw M2 0421",
+   "b": "screw M2 0423",
    "gap": 0.0,
    "overlap": 12.227,
    "allow": false,
@@ -42574,7 +42637,7 @@
   },
   {
    "a": "cam rod guide cap",
-   "b": "insert M2 0421",
+   "b": "insert M2 0423",
    "gap": 0.0,
    "overlap": 19.516,
    "allow": false,
@@ -42727,7 +42790,7 @@
   },
   {
    "a": "cycle bearing block 171",
-   "b": "screw M3 0422",
+   "b": "screw M3 0424",
    "gap": 0.0,
    "overlap": 30.844,
    "allow": false,
@@ -42742,7 +42805,7 @@
   },
   {
    "a": "cycle bearing block 171",
-   "b": "insert M3 0422",
+   "b": "insert M3 0424",
    "gap": 0.0,
    "overlap": 27.641,
    "allow": false,
@@ -42879,7 +42942,7 @@
   },
   {
    "a": "motor cheek 175",
-   "b": "screw M3 0423",
+   "b": "screw M3 0425",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -42894,7 +42957,7 @@
   },
   {
    "a": "motor cheek 175",
-   "b": "insert M3 0423",
+   "b": "insert M3 0425",
    "gap": 0.0,
    "overlap": 27.675,
    "allow": false,
@@ -43879,7 +43942,7 @@
   },
   {
    "a": "shift cable bracket",
-   "b": "screw M2 0420",
+   "b": "screw M2 0413",
    "gap": 0.0,
    "overlap": 7.837,
    "allow": false,
@@ -43950,7 +44013,7 @@
   },
   {
    "a": "N wire housing block",
-   "b": "screw M3 0423",
+   "b": "screw M3 0425",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -43965,7 +44028,7 @@
   },
   {
    "a": "N wire housing block",
-   "b": "insert M3 0423",
+   "b": "insert M3 0425",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -46734,7 +46797,7 @@
   },
   {
    "a": "zero stop M bridge",
-   "b": "screw M3 0406",
+   "b": "screw M3 0405",
    "gap": 0.0,
    "overlap": 24.109,
    "allow": false,
@@ -46749,7 +46812,7 @@
   },
   {
    "a": "zero stop M bridge",
-   "b": "insert M3 0406",
+   "b": "insert M3 0405",
    "gap": 0.02,
    "overlap": 0.0,
    "allow": false,
@@ -46779,7 +46842,7 @@
   },
   {
    "a": "pusher guide hanger -1",
-   "b": "screw M2 0409",
+   "b": "screw M2 0416",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -52780,7 +52843,7 @@
   },
   {
    "a": "case keyboard deck 1",
-   "b": "screw M3 0391",
+   "b": "screw M3 0390",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -52795,7 +52858,7 @@
   },
   {
    "a": "case keyboard deck 1",
-   "b": "insert M3 0391",
+   "b": "insert M3 0390",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -52807,6 +52870,21 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "case keyboard deck 1",
+   "b": "screw M2 0392",
+   "gap": 0.0,
+   "overlap": 5.878,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется"
   },
   {
    "a": "case keyboard deck 1",
@@ -52825,22 +52903,7 @@
   },
   {
    "a": "case keyboard deck 1",
-   "b": "screw M2 0394",
-   "gap": 0.0,
-   "overlap": 5.878,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwPTM2x6",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется"
-  },
-  {
-   "a": "case keyboard deck 1",
-   "b": "screw M3 0395",
+   "b": "screw M3 0394",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -52855,7 +52918,7 @@
   },
   {
    "a": "case keyboard deck 1",
-   "b": "insert M3 0395",
+   "b": "insert M3 0394",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -52870,7 +52933,7 @@
   },
   {
    "a": "case keyboard deck 1",
-   "b": "screw M3 0397",
+   "b": "screw M3 0396",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -52885,7 +52948,7 @@
   },
   {
    "a": "case keyboard deck 1",
-   "b": "insert M3 0397",
+   "b": "insert M3 0396",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -53158,7 +53221,7 @@
   },
   {
    "a": "case keyboard deck 2",
-   "b": "screw M3 0392",
+   "b": "screw M3 0391",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -53173,7 +53236,7 @@
   },
   {
    "a": "case keyboard deck 2",
-   "b": "insert M3 0392",
+   "b": "insert M3 0391",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -53185,6 +53248,21 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "case keyboard deck 2",
+   "b": "screw M2 0398",
+   "gap": 0.0,
+   "overlap": 5.878,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется"
   },
   {
    "a": "case keyboard deck 2",
@@ -53203,22 +53281,7 @@
   },
   {
    "a": "case keyboard deck 2",
-   "b": "screw M2 0400",
-   "gap": 0.0,
-   "overlap": 5.878,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwPTM2x6",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется"
-  },
-  {
-   "a": "case keyboard deck 2",
-   "b": "screw M3 0401",
+   "b": "screw M3 0400",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -53233,7 +53296,7 @@
   },
   {
    "a": "case keyboard deck 2",
-   "b": "insert M3 0401",
+   "b": "insert M3 0400",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -53248,7 +53311,7 @@
   },
   {
    "a": "case keyboard deck 2",
-   "b": "screw M3 0403",
+   "b": "screw M3 0402",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -53263,7 +53326,7 @@
   },
   {
    "a": "case keyboard deck 2",
-   "b": "insert M3 0403",
+   "b": "insert M3 0402",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -53773,7 +53836,7 @@
   },
   {
    "a": "case tower wall -1",
-   "b": "screw M2 0393",
+   "b": "screw M2 0392",
    "gap": 0.0,
    "overlap": 5.878,
    "allow": false,
@@ -53788,7 +53851,7 @@
   },
   {
    "a": "case tower wall -1",
-   "b": "screw M2 0394",
+   "b": "screw M2 0393",
    "gap": 0.0,
    "overlap": 5.878,
    "allow": false,
@@ -54208,7 +54271,7 @@
   },
   {
    "a": "case tower wall +1",
-   "b": "screw M2 0399",
+   "b": "screw M2 0398",
    "gap": 0.0,
    "overlap": 5.878,
    "allow": false,
@@ -54223,7 +54286,7 @@
   },
   {
    "a": "case tower wall +1",
-   "b": "screw M2 0400",
+   "b": "screw M2 0399",
    "gap": 0.0,
    "overlap": 5.878,
    "allow": false,
@@ -55423,7 +55486,7 @@
   },
   {
    "a": "case top band -1",
-   "b": "screw M3 0396",
+   "b": "screw M3 0395",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -55438,7 +55501,7 @@
   },
   {
    "a": "case top band -1",
-   "b": "insert M3 0396",
+   "b": "insert M3 0395",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -55453,7 +55516,7 @@
   },
   {
    "a": "case top band -1",
-   "b": "screw M3 0398",
+   "b": "screw M3 0397",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -55468,7 +55531,7 @@
   },
   {
    "a": "case top band -1",
-   "b": "insert M3 0398",
+   "b": "insert M3 0397",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -55844,7 +55907,7 @@
   },
   {
    "a": "case top band +1",
-   "b": "screw M3 0402",
+   "b": "screw M3 0401",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -55859,7 +55922,7 @@
   },
   {
    "a": "case top band +1",
-   "b": "insert M3 0402",
+   "b": "insert M3 0401",
    "gap": 0.0,
    "overlap": 27.565,
    "allow": false,
@@ -55874,7 +55937,7 @@
   },
   {
    "a": "case top band +1",
-   "b": "screw M3 0404",
+   "b": "screw M3 0403",
    "gap": 0.0,
    "overlap": 34.304,
    "allow": false,
@@ -55889,7 +55952,7 @@
   },
   {
    "a": "case top band +1",
-   "b": "insert M3 0404",
+   "b": "insert M3 0403",
    "gap": 0.0,
    "overlap": 27.564,
    "allow": false,
@@ -61711,6 +61774,36 @@
   },
   {
    "a": "case seam plate 065",
+   "b": "screw M3 0390",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 065",
+   "b": "insert M3 0390",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 065",
    "b": "screw M3 0391",
    "gap": 0.0,
    "overlap": 20.665,
@@ -61740,34 +61833,34 @@
    "basis": "крепёж в модели: накладка шва корпуса"
   },
   {
-   "a": "case seam plate 065",
-   "b": "screw M3 0392",
+   "a": "case seam plate 066",
+   "b": "screw M3 0394",
    "gap": 0.0,
    "overlap": 20.665,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
    "type": "rigid",
-   "fastener": "case_seam_strip",
+   "fastener": "case_seam_angle",
    "status": "modeled",
    "source": "auto:fastener",
    "range": {},
-   "basis": "крепёж в модели: накладка шва корпуса"
+   "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 065",
-   "b": "insert M3 0392",
+   "a": "case seam plate 066",
+   "b": "insert M3 0394",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
    "type": "rigid",
-   "fastener": "case_seam_strip",
+   "fastener": "case_seam_angle",
    "status": "modeled",
    "source": "auto:fastener",
    "range": {},
-   "basis": "крепёж в модели: накладка шва корпуса"
+   "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
    "a": "case seam plate 066",
@@ -61800,7 +61893,22 @@
    "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 066",
+   "a": "case seam plate 067",
+   "b": "screw M3 0302",
+   "gap": 0.2068,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_angle",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: уголок шва корпуса"
+  },
+  {
+   "a": "case seam plate 067",
    "b": "screw M3 0396",
    "gap": 0.0,
    "overlap": 20.665,
@@ -61815,24 +61923,9 @@
    "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 066",
+   "a": "case seam plate 067",
    "b": "insert M3 0396",
    "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "case_seam_angle",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: уголок шва корпуса"
-  },
-  {
-   "a": "case seam plate 067",
-   "b": "screw M3 0302",
-   "gap": 0.2068,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -61875,8 +61968,8 @@
    "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 067",
-   "b": "screw M3 0398",
+   "a": "case seam plate 068",
+   "b": "screw M3 0400",
    "gap": 0.0,
    "overlap": 20.665,
    "allow": false,
@@ -61890,8 +61983,8 @@
    "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 067",
-   "b": "insert M3 0398",
+   "a": "case seam plate 068",
+   "b": "insert M3 0400",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -61935,7 +62028,22 @@
    "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 068",
+   "a": "case seam plate 069",
+   "b": "screw M3 0304",
+   "gap": 0.2068,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_angle",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: уголок шва корпуса"
+  },
+  {
+   "a": "case seam plate 069",
    "b": "screw M3 0402",
    "gap": 0.0,
    "overlap": 20.665,
@@ -61950,24 +62058,9 @@
    "basis": "крепёж в модели: уголок шва корпуса"
   },
   {
-   "a": "case seam plate 068",
+   "a": "case seam plate 069",
    "b": "insert M3 0402",
    "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "case_seam_angle",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: уголок шва корпуса"
-  },
-  {
-   "a": "case seam plate 069",
-   "b": "screw M3 0304",
-   "gap": 0.2068,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -61997,36 +62090,6 @@
   {
    "a": "case seam plate 069",
    "b": "insert M3 0403",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "case_seam_angle",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: уголок шва корпуса"
-  },
-  {
-   "a": "case seam plate 069",
-   "b": "screw M3 0404",
-   "gap": 0.0,
-   "overlap": 20.665,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "case_seam_angle",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: уголок шва корпуса"
-  },
-  {
-   "a": "case seam plate 069",
-   "b": "insert M3 0404",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -67545,23 +67608,8 @@
    "basis": "крепёж в модели: винт M2×12 с цилиндрической головкой"
   },
   {
-   "a": "screw M5 0388",
-   "b": "T-nut M5 0388",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM5x10",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M5×10 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M3 0389",
-   "b": "insert M3 0389",
+   "a": "screw M3 0388",
+   "b": "insert M3 0388",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": false,
@@ -67573,6 +67621,21 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт M3×8 потайной"
+  },
+  {
+   "a": "screw M3 0390",
+   "b": "insert M3 0390",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
    "a": "screw M3 0391",
@@ -67590,8 +67653,8 @@
    "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0392",
-   "b": "insert M3 0392",
+   "a": "screw M3 0394",
+   "b": "insert M3 0394",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -67608,7 +67671,7 @@
    "a": "screw M3 0395",
    "b": "insert M3 0395",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -67623,7 +67686,7 @@
    "a": "screw M3 0396",
    "b": "insert M3 0396",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -67650,10 +67713,10 @@
    "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0398",
-   "b": "insert M3 0398",
+   "a": "screw M3 0400",
+   "b": "insert M3 0400",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -67668,7 +67731,7 @@
    "a": "screw M3 0401",
    "b": "insert M3 0401",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -67710,10 +67773,10 @@
    "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0404",
-   "b": "insert M3 0404",
+   "a": "screw M3 0405",
+   "b": "insert M3 0405",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -67725,7 +67788,7 @@
    "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0406",
+   "a": "grub M3 0406",
    "b": "insert M3 0406",
    "gap": 0.0,
    "overlap": -0.0,
@@ -67733,21 +67796,6 @@
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
    "type": "rigid",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
-  },
-  {
-   "a": "grub M3 0407",
-   "b": "insert M3 0407",
-   "gap": 0.0,
-   "overlap": -0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
    "fastener": "grubM3x8",
    "status": "modeled",
    "source": "auto:fastener",
@@ -67755,8 +67803,8 @@
    "basis": "крепёж в модели: установочный винт M3×8 с плоским концом"
   },
   {
-   "a": "grub M3 0408",
-   "b": "insert M3 0408",
+   "a": "grub M3 0407",
+   "b": "insert M3 0407",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -67770,8 +67818,98 @@
    "basis": "крепёж в модели: установочный винт M3×8 с плоским концом"
   },
   {
-   "a": "screw M2 0409",
-   "b": "nut M2 0409",
+   "a": "screw M3 0408",
+   "b": "insert M3 0408",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x10",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×10 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0409",
+   "b": "insert M3 0409",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0410",
+   "b": "insert M3 0410",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0412",
+   "b": "insert M3 0412",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x10",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×10 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0414",
+   "b": "nut M3 0414",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x14",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×14 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M5 0415",
+   "b": "T-nut M5 0415",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M5×10 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M2 0416",
+   "b": "nut M2 0416",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -67785,68 +67923,8 @@
    "basis": "крепёж в модели: винт M2×25 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0413",
-   "b": "insert M3 0413",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM3x10",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×10 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M3 0416",
-   "b": "insert M3 0416",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM3x6",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M3 0417",
-   "b": "insert M3 0417",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM3x6",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M3 0419",
-   "b": "insert M3 0419",
-   "gap": 0.0,
-   "overlap": -0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM3x10",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×10 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M2 0421",
-   "b": "insert M2 0421",
+   "a": "screw M2 0423",
+   "b": "insert M2 0423",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -67860,49 +67938,34 @@
    "basis": "крепёж в модели: винт M2×10 с цилиндрической головкой"
   },
   {
-   "a": "screw M3 0422",
-   "b": "insert M3 0422",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
-  },
-  {
-   "a": "screw M3 0423",
-   "b": "insert M3 0423",
-   "gap": 0.0,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "tools/model/fasteners.py (ред. 0.16b)",
-   "note": "",
-   "type": "rigid",
-   "fastener": "screwM3x8",
-   "status": "modeled",
-   "source": "auto:fastener",
-   "range": {},
-   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
-  },
-  {
    "a": "screw M3 0424",
-   "b": "nut M3 0424",
+   "b": "insert M3 0424",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
    "type": "rigid",
-   "fastener": "screwM3x14",
+   "fastener": "screwM3x8",
    "status": "modeled",
    "source": "auto:fastener",
    "range": {},
-   "basis": "крепёж в модели: винт M3×14 с цилиндрической головкой"
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0425",
+   "b": "insert M3 0425",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
    "a": "sheath read B",

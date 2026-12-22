@@ -5,7 +5,9 @@ The font set is the font ring with its eleven type blocks and eleven code combs 
   2. the reading arm's knurled nut off, the arm up 15 mm off its dowel and turned 90 deg about its pin toward the
      typist (reader.swing_tf): the head leaves the ring;
   3. the ring's two knurled screws out (their heads on the tabs at the ring's ends, from above);
-  4. the ring up 90 mm off its dowels, 8 mm toward the typist, and up out of the machine.
+  4. the ring up 90 mm off its dowels, 8 mm toward the typist and 6 mm to the right (rev. 0.18: the line space rack,
+     longer for 2 lines, stands over the ring's left end with the carriage at the line's start), and up out of the
+     machine.
 Back in the reverse order; nothing is set again (the dowels place the ring, the arm's dowel places the head).
 This script sweeps both motions in small steps against every other part of the model, at the carriage's start, middle
 and end, and writes gen/model/ringswap.json; it also renders the change (gen/model/renders/ring_change.png).
@@ -23,12 +25,13 @@ HEAD = ('reading head', 'feeler', 'print point indicator', 'reading stem', 'read
         'reading cord', 'read pulley', 'read cord', 'read sheath stop')      # rev. 0.17a: the cords, their pulleys, frame and stops ride it
 UNIT = ('font ring', 'type block', 'code comb', 'comb pin')       # 'font ring dowels' / 'screws' / 'inserts' stay
 UP1, TOWARD, UP2 = 90.0, 8.0, 120.0
+RIGHT = 6.0                     # rev. 0.18
 
 
 def ring_path():
     pts = [(0.0, 0.0, z) for z in np.arange(2.0, UP1 + 0.1, 4.0)]
-    pts += [(0.0, -y, UP1) for y in np.arange(2.0, TOWARD + 0.1, 2.0)]
-    pts += [(0.0, -TOWARD, UP1 + z) for z in np.arange(5.0, UP2 + 0.1, 5.0)]
+    pts += [(RIGHT * y / TOWARD, -y, UP1) for y in np.arange(2.0, TOWARD + 0.1, 2.0)]
+    pts += [(RIGHT, -TOWARD, UP1 + z) for z in np.arange(5.0, UP2 + 0.1, 5.0)]
     return pts
 
 
@@ -63,6 +66,22 @@ def _unit_part(n):
 
 
 _OWN = None
+_HEADF = None
+
+
+def is_head(n):
+    """rev. 0.18: the head's parts and the fasteners that hold them together (the cords' frame on the arm: its M3 screws
+    and inserts turned with the head, the check left them in place and found the head 'blocked' by them)"""
+    global _HEADF
+    if n.startswith(HEAD):
+        return True
+    if n.split()[0] in ('screw', 'insert', 'nut', 'grub', 'washer'):
+        if _HEADF is None:
+            import fasteners as FA
+            F = FA.load() or {}
+            _HEADF = {f'{i + 1:04d}' for i, e in enumerate(F.get('fasteners', [])) if e['a'].startswith(HEAD) and e['b'].startswith(HEAD)}
+        return n.split()[-1].split('/')[0] in _HEADF
+    return False
 
 
 def is_unit(n):
@@ -81,8 +100,8 @@ def run():
     # the head's swing (the ring still in place)
     for f in np.linspace(0.05, 1.0, 20):
         ps = PT.build(PT.State(head_swing=float(f)))
-        H = geo.union([p.mesh for p in ps if p.name.startswith(HEAD)])
-        others = [p for p in ps if not p.name.startswith(HEAD) and p.name not in ('reading post', 'reading arm pin', 'reading arm dowel')]
+        H = geo.union([p.mesh for p in ps if is_head(p.name)])
+        others = [p for p in ps if not is_head(p.name) and p.name not in ('reading post', 'reading arm pin', 'reading arm dowel')]
         h = hits(H, others)
         if h:
             res['swing'].append(dict(f=round(float(f), 3), hits=h))
@@ -109,7 +128,7 @@ def render_change(out_dir):
     for p in keep:
         if is_unit(p.name):
             import dataclasses
-            moved.append(dataclasses.replace(p, mesh=p.mesh.translate((0, -TOWARD, UP1 + UP2))))
+            moved.append(dataclasses.replace(p, mesh=p.mesh.translate((RIGHT, -TOWARD, UP1 + UP2))))
         else:
             moved.append(p)
     sel = [p for p in moved if p.group in ('shuttle', 'reader', 'uframe', 'carriage', 'hammer') or p.name.startswith(('shaft', 'guide rod'))]
@@ -129,7 +148,7 @@ if __name__ == '__main__':
     f = lambda x: f"{x:.0f}"
     open(paths.tex('ringswap_num.tex'), 'w').write(
         f"\\newcommand\\rsup{{{f(UP1)}}}\n\\newcommand\\rstoward{{{f(TOWARD)}}}\n\\newcommand\\rsuptwo{{{f(UP2)}}}\n"
-        f"\\newcommand\\rsswup{{{f(RD.SWING_UP)}}}\n\\newcommand\\rsswdeg{{{f(RD.SWING_DEG)}}}\n"
+        f"\\newcommand\\rsright{{{f(RIGHT)}}}\n\\newcommand\\rsswup{{{f(RD.SWING_UP)}}}\n\\newcommand\\rsswdeg{{{f(RD.SWING_DEG)}}}\n"
         f"\\newcommand\\rsok{{{'свободен' if r['ok'] else 'НЕ свободен'}}}\n")
     print('ring change ok' if r['ok'] else 'ring change BLOCKED', json.dumps({k: v for k, v in r.items() if k != 'steps'}, ensure_ascii=False)[:1500])
     try:

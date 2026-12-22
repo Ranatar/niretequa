@@ -3080,12 +3080,24 @@ def bell_cock(st):
     """the finger's push (mm along +Y) by the dog under it, in state st"""
     B = BELL
     x0 = st.car + margin_rel(st, 'R')
-    u = B['H'][0] - x0                   # where the finger's line is along the dog (from the stop's left end)
     d0, d1, d2 = B['dog']
-    if u < d0 or u > d2:
-        return 0.0
-    yd = B['dog_y'][0] + (B['dog_y'][1] - B['dog_y'][0]) * min(1.0, (u - d0) / (d1 - d0))
-    return max(0.0, yd - B['tip_y'])
+    best = 0.0
+    # rev. 0.18: over the finger's whole width (1.2 mm), not its middle line: it drops off the step only when its
+    # last edge has left it (at the middle line's drop its edge still stood 0.1 mm3 in the dog's step)
+    for du in (-0.6, -0.3, 0.0, 0.3, 0.6):
+        u = B['H'][0] - x0 + du          # where the finger's line is along the dog (from the stop's left end)
+        if u < d0 or u > d2:
+            continue
+        yd = B['dog_y'][0] + (B['dog_y'][1] - B['dog_y'][0]) * min(1.0, (u - d0) / (d1 - d0))
+        best = max(best, yd - B['tip_y'])
+    return best
+
+
+def T_ang(p, deg, cx, cy):
+    """rev. 0.18: a point turned about the vertical through (cx, cy) as rotz turns a mesh"""
+    a = math.radians(deg)
+    x, y = p[0] - cx, p[1] - cy
+    return (cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a), p[2])
 
 
 def bell_parts(st):
@@ -3097,6 +3109,9 @@ def bell_parts(st):
     z0, z1 = B['arm_z']
     lev = zcyl(ax, ay, z0, z1, 2.4, 16) + geo.Manifold.batch_hull([zcyl(ax, ay, z0, z1, 1.2, 12), zcyl(hx, hy, z0, z1, 1.2, 12)]) + \
         geo.Manifold.batch_hull([zcyl(ax, ay, z0, z1, 1.2, 12), zcyl(B['head'][0] - 1.0, B['head'][1], z0, z1, 1.0, 12)])
+    # rev. 0.18: a lug on the lever's top beside the finger's pin: the finger's tab stands on it when the ramp drags the
+    # finger along -X (so the push goes into the lever), and leaves it when the step folds the finger +X
+    lev = lev + box(hx - 1.7, hx - 0.65, hy - 2.3, hy + 0.2, z0, z1 + 1.2)
     lev = lev - zcyl(ax, ay, z0 - 1, z1 + 1, 1.05, 12) - zcyl(hx, hy, z0 - 1, z1 + 1, 0.55, 12)
     head = zcyl(B['head'][0], B['head'][1], z0, B['cup_z'][0] + 1.5, 1.0, 12) + \
         geo.Manifold.sphere(1.6, 16).translate((B['head'][0], B['head'][1] + 0.0, B['cup_z'][0] + 1.5))
@@ -3108,12 +3123,24 @@ def bell_parts(st):
     # pushed back, folds (+X) when the step meets it from the left
     fz0, fz1 = B['z']
     fing = box(hx - 0.6, hx + 0.6, B['tip_y'], hy, fz0, z0 - 0.15) + zcyl(hx, hy, fz0, z0 - 0.15, 1.2, 12)
-    fing = fing - zcyl(hx, hy, fz0 - 1, z0, 0.55, 12)
+    fing = fing - zcyl(hx, hy, fz0 - 1, z0, 0.47, 12)                 # rev. 0.18: the pin pressed in (it turns in the lever)
     parts.append(Part('bell finger', 'esc', 'print', rotz(fing, ang, ax, ay), (200, 120, 60), 'bell_finger', 'PETG',
                       note='палец рычага звонка на штифте: от упора правого поля, идущего влево, отходит назад вместе с рычагом; '
                            'при возврате каретки складывается (ред. 0.17)', mov='bell'))
-    parts.append(Part('bell finger pin', 'esc', 'buy', rotz(zcyl(hx, hy, fz0 + 0.3, z1 + 0.3, 0.5, 12), ang, ax, ay), COL['steel'], 'pin1x5',
-                      'сталь', 'штифт пальца звонка (ред. 0.17)', mov='bell'))
+    # rev. 0.18: the pin is pressed into the finger and into a tab on the lever's top: the finger hangs from the tab and
+    # turns with the pin in the lever's hole; the tab's ear stands on the lever's lug (finger dragged -X: the push goes
+    # into the lever) and a torsion coil round the pin over the tab brings the finger back after a fold (+X). Until
+    # 0.18 the finger lay loose on a pin loose in both: nothing held it up, nothing brought it back after a fold
+    zt = (z1 + 0.05, z1 + 1.1)
+    parts.append(Part('bell finger pin', 'esc', 'buy', rotz(zcyl(hx, hy, fz0 + 0.3, z1 + 3.0, 0.5, 12), ang, ax, ay), COL['steel'], 'pin1x8',
+                      'сталь', 'штифт пальца звонка 1×8: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)', mov='bell'))
+    tab = zcyl(hx, hy, *zt, 1.2, 16) + box(hx - 0.6, hx + 0.5, hy - 2.1, hy, *zt)
+    tab = tab - zcyl(hx, hy, zt[0] - 1, zt[1] + 1, 0.47, 12)
+    parts.append(Part('bell finger tab', 'esc', 'print', rotz(tab, ang, ax, ay), (200, 120, 60), 'bell_finger_tab', 'PETG',
+                      note='ушко пальца звонка на штифте над рычагом: держит палец на весу, стоит на упоре рычага (ред. 0.18)', mov='bell'))
+    parts.append(spring('bell finger spring', 'esc', T_ang((hx, hy, zt[1] + 0.1), ang, ax, ay), T_ang((hx, hy, z1 + 2.8), ang, ax, ay), 1.0,
+                        'spring_t_2_0', 'пружина кручения 2×0,2 мм на штифте пальца над ушком: ножка на ушке, ножка на рычаге; '
+                        'возвращает сложенный палец на упор, 0,02 Н·мм (ред. 0.18)', 'bell', a='bell lever', b='bell finger tab', st=st, wire=0.2))
     # the cup on a stud, the lever's axle on a post: both from a bracket on the frame's back member
     cx, cy, cr = B['cup']
     k0, k1 = B['cup_z']
@@ -3122,11 +3149,14 @@ def bell_parts(st):
                       'чашка звонка Ø10, латунь, на шпильке М2 (ред. 0.17)'))
     br = box(ax - 3.0, cx + 3.0, ay + 2.5, cy + 3.0, 20.0, 24.0) + zcyl(ax, ay + 4.5, 24.0, z0 - 0.2, 2.5, 16) + \
         box(ax - 2.5, ax + 2.5, ay - 0.5, ay + 4.5, z0 - 3.0, z0 - 0.2) + zcyl(cx, cy, 24.0, k1 + 0.0, 1.8, 16) - zcyl(cx, cy, k1 - 1.0, k1 + 1.0, 1.8, 16)
-    br = br - zcyl(ax, ay, z0 - 4.0, z0, 1.05, 12)
+    br = br - zcyl(ax, ay, z0 - 4.0, z0, 0.98, 12)                    # rev. 0.18: the axle pressed in
     parts.append(Part('bell bracket', 'esc', 'print', br, (110, 112, 120), 'bell_bracket', 'PETG',
                       note='кронштейн звонка на заднем профиле рамы: стойка оси рычага и стойка чашки (ред. 0.17)'))
-    parts.append(Part('bell axle', 'esc', 'buy', zcyl(ax, ay, z0 - 3.0, z1 + 0.6, 1.0, 12), COL['steel'], 'rod2x9', 'сталь',
-                      'ось рычага звонка (ред. 0.17)'))
+    # rev. 0.18: longer, with a retaining ring over the lever's spring: nothing kept the lever from rising off it
+    parts.append(Part('bell axle', 'esc', 'buy', zcyl(ax, ay, z0 - 3.0, z1 + 3.0, 1.0, 12), COL['steel'], 'rod2x12', 'сталь',
+                      'ось рычага звонка: в натяг в стойку кронштейна, канавка под кольцо (ред. 0.18)'))
+    parts.append(Part('bell axle clip', 'esc', 'buy', zcyl(ax, ay, z1 + 2.3, z1 + 2.7, 2.0, 16) - zcyl(ax, ay, z1 + 2.2, z1 + 2.8, 1.0, 12),
+                      COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо DIN 6799 на оси рычага звонка над пружиной (ред. 0.18)'))
     parts.append(Part('bell stud', 'esc', 'buy', zcyl(cx, cy, k1 - 1.5, k1 + 1.2, 1.0, 12), COL['steel'], 'screw_m2_stud', 'сталь',
                       'шпилька чашки звонка (ред. 0.17)'))
     parts.append(spring('bell spring', 'esc', (ax, ay, z1 + 0.1), (ax, ay, z1 + 2.2), 1.8, 'spring_t_3_6',
@@ -3913,7 +3943,7 @@ def hammer_lock(st, dx):
     # two cheeks down to the lever's axle (along Y), either side of the lever
     for y0, y1 in ((y - 4.2, y - 2.2), (y + 2.2, y + 4.2)):
         gd = gd + box(gx1 - 1.0, ax + 2.5, y0, y1, az - 2.5, z - 4.0 + 0.01)
-    gd = gd - cyl((ax, y - 5.0, az), (ax, y + 5.0, az), 1.05, 12)
+    gd = gd - cyl((ax, y - 5.0, az), (ax, y + 5.0, az), 0.98, 12)          # rev. 0.18: the axle pressed in (it was loose along Y)
     parts.append(Part('hammer lock guide', 'uframe', 'print', gd.translate((dx, 0, 0)), (110, 112, 120), 'hammer_lock_guide', 'PETG',
                       note='направляющая запора удара на стойке молотка', mov='uframe'))
     phi = lock_phi(g['travel'] * st.lock_hammer)
@@ -4188,9 +4218,11 @@ def mark_stops(st):
     parts.append(Part('stop selector lever', 'sectors', 'print', geo.roty(lev, a, nx, nz), COL['pin'], 'nsel_lever', 'PETG',
                       note='рычаг N: ролик на балке N, ход щупа 5 мм за первые 1,5 мм рамки', mov='nsel'))
     nb = box(167.5, 173, -290, -286, 38, 50) + box(167.5, 173, -278, -274, 38, 50) + box(171, 173, -290, -274, 38, 50)
-    parts.append(Part('stop selector bracket', 'sectors', 'print', nb - cyl((nx, -292, nz), (nx, -272, nz), 1.55, 12) +
+    # rev. 0.18: the pin pressed into the bracket's cheeks (it lay loose in them: nothing kept it along Y)
+    parts.append(Part('stop selector bracket', 'sectors', 'print', nb - cyl((nx, -292, nz), (nx, -272, nz), 1.48, 12) +
                       cyl((nx, -290, nz), (nx, -286, nz), 2.5, 12) + cyl((nx, -278, nz), (nx, -274, nz), 2.5, 12)
-                      - cyl((nx, -292, nz), (nx, -272, nz), 1.55, 12), (110, 112, 120), 'nsel_br', 'PETG'))
+                      - cyl((nx, -292, nz), (nx, -272, nz), 1.48, 12), (110, 112, 120), 'nsel_br', 'PETG',
+                      note='кронштейн рычага N: ось запрессована в щёки (ред. 0.18)'))
     parts.append(Part('stop selector pin', 'sectors', 'buy', cyl((nx, -290, nz), (nx, -274, nz), 1.5, 12), COL['steel'], 'rod3x20', 'сталь'))
     parts += o_link(st)
     return parts
