@@ -149,6 +149,8 @@ def motion(p):
         return dict(t='mlock', s='pin' if n == 'margin lock pin' else 'bc')
     if m == 'wlatch':                                # rev. 0.17: the W latch's pawl, held up at rest by the lock's wire
         return dict(t='wlatch', p=list(PT.WL['piv']), a=PT.WL['lift_deg'])
+    if m == 'lssel':                                 # rev. 0.17a: the line spacing selector (built at 1 line)
+        return dict(t='lssel')
     if m in ('mwedge', 'mlever', 'msleeve', 'mfork', 'msector', 'bsw'):     # rev. 0.17: M's switches
         return dict(t='esc2', s=m)
     if m.startswith('folesc'):
@@ -520,7 +522,8 @@ TB.heights()
 # rev. 0.15: the height of the tehta -- sector H, the carrier, the finger, the rocker, the sheet (mirror of heightblock.py)
 C.update(HB=dict(KBAR=D.K_BAR, S0=HB.S0, DS=HB.DS, NGATE=HB.N_GATE, OARM2=HB.O_ARM2, HU=HT.HU, HMAX=HT.H_MAX, ROLL_R=P.ROLLER[2],
                  PAWL_UP=6.0),
-         LS=dict(R=HB.LS_R, ENG=HB.LS_ENG, FEED=HB.LS_FEED, STROKE=HB.LS_STROKE, LF_DEG=HB.LF_DEG))
+         LS=dict(R=HB.LS_R, ENG=HB.LS_ENG, FEED=HB.LS_FEED, STROKE=HB.LS_STROKE, LF_DEG=HB.LF_DEG,
+                 STROKES={f'{n:g}': HB.ls_stroke_n(n) for n in HB.LS_LINES}))      # rev. 0.17a: the spacing selector's strokes
 def _esc2():
     """rev. 0.9c: numbers the page needs to move the escapement (machine frame; the design frame is mirrored)."""
     import escape as E, numpy as np

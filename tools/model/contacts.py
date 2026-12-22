@@ -170,10 +170,11 @@ def run(progress=None):
         if progress:
             progress.note(f"Рабочие контакты · {title} · положений {len(states)}, пар {len(pairs)}")
         per = {(a, b): [] for a, b, _ in pairs}
+        need = {n for a, b, _ in pairs for n in (a, b)}
         for tag, st in states:
             key = (grp, tag)
-            if key not in cache:
-                cache[key] = {p.name: p.mesh for p in PT.build(st)}
+            if key not in cache or not need <= set(cache[key]):      # rev. 0.18: only the parts the pairs ask (memory)
+                cache[key] = {p.name: p.mesh for p in PT.build(st) if p.name in need}
             ps = cache[key]
             for a, b, _ in pairs:
                 per[(a, b)].append((tag,) + measure(ps[a], ps[b]))

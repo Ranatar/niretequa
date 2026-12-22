@@ -94,7 +94,7 @@
      "first_visible": 0.0
     },
     "1": {
-     "hidden": 0.0,
+     "hidden": 0.0261437908496732,
      "first_visible": 0.0
     },
     "2": {
@@ -102,7 +102,7 @@
      "first_visible": 0.0
     },
     "3": {
-     "hidden": 0.0,
+     "hidden": 0.0065359477124183,
      "first_visible": 0.0
     },
     "4": {
@@ -119,8 +119,10 @@
     }
    },
    "occluders": {
-    "reading stem and arm": 21,
+    "reading stem and arm": 22,
+    "read cord W": 4,
     "reading head": 3,
+    "read cord R": 2,
     "carriage end plate -1": 1
    },
    "grid": {
@@ -251,11 +253,11 @@
      0.0,
      0.0,
      0.0,
+     1.0,
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
+     0.33,
      0.0,
      0.0,
      0.0,
@@ -392,7 +394,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.33,
      0.0,
      0.0,
      0.0,
@@ -536,7 +538,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.33,
      0.0,
      0.0,
      0.0,
@@ -611,7 +613,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.33,
      1.0
     ]
    }
@@ -619,36 +621,41 @@
   "выше и ближе": {
    "lines": {
     "0": {
-     "hidden": 0.0,
+     "hidden": 0.0196078431372549,
      "first_visible": 0.0
     },
     "1": {
-     "hidden": 0.0,
-     "first_visible": 0.0
+     "hidden": 0.0196078431372549,
+     "first_visible": -3.0
     },
     "2": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     },
     "3": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     },
     "4": {
-     "hidden": 0.0,
+     "hidden": 0.0065359477124183,
      "first_visible": 0.0
     },
     "5": {
-     "hidden": 0.0,
+     "hidden": 0.0065359477124183,
      "first_visible": 0.0
     },
     "6": {
-     "hidden": 0.0,
+     "hidden": 0.0457516339869281,
      "first_visible": 0.0
     }
    },
    "occluders": {
     "reading stem and arm": 21,
+    "reading cord frame": 15,
+    "read cord B": 6,
+    "read cord R": 5,
+    "read cord C": 3,
+    "read cord W": 3,
     "carriage end plate -1": 1
    },
    "grid": {
@@ -710,6 +717,7 @@
      0.0,
      0.0,
      0.0,
+     1.0,
      0.0,
      0.0,
      0.0,
@@ -717,8 +725,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
+     1.0,
      0.0,
      1.0
     ],
@@ -783,7 +790,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     1.0,
      0.0,
      0.0,
      0.0,
@@ -851,7 +858,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.67,
      0.0,
      0.0,
      0.0,
@@ -920,7 +927,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.67,
      0.0,
      0.0,
      0.0,
@@ -992,9 +999,9 @@
      0.0,
      0.0,
      0.0,
+     0.33,
      0.0,
-     0.0,
-     0.0,
+     0.67,
      0.0,
      0.0,
      0.0,
@@ -1061,7 +1068,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.33,
      0.0,
      0.0,
      0.0,
@@ -1127,19 +1134,19 @@
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
-     0.0,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     0.33,
+     1.0,
      1.0
     ]
    }
@@ -1151,15 +1158,15 @@
      "first_visible": -18.0
     },
     "1": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     },
     "2": {
-     "hidden": 0.0,
-     "first_visible": 0.0
+     "hidden": 0.0130718954248366,
+     "first_visible": -3.0
     },
     "3": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     },
     "4": {
@@ -1167,17 +1174,20 @@
      "first_visible": 0.0
     },
     "5": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     },
     "6": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     }
    },
    "occluders": {
     "reading head": 24,
     "reading stem and arm": 20,
+    "read cord B": 5,
+    "read cord R": 5,
+    "read cord W": 3,
     "print point indicator": 1,
     "carriage end plate -1": 1
    },
@@ -1309,8 +1319,8 @@
      0.0,
      0.0,
      0.0,
-     0.0,
-     0.0,
+     0.33,
+     0.33,
      0.0,
      0.0,
      0.0,
@@ -1383,7 +1393,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.67,
      0.0,
      0.0,
      0.0,
@@ -1451,7 +1461,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.67,
      0.0,
      0.0,
      0.0,
@@ -1592,9 +1602,9 @@
      0.0,
      0.0,
      0.0,
+     0.67,
      0.0,
-     0.0,
-     0.0,
+     1.0,
      0.0,
      0.0,
      0.0,
@@ -1661,7 +1671,7 @@
      0.0,
      0.0,
      0.0,
-     0.0,
+     0.67,
      0.0,
      0.0,
      0.0,
@@ -1709,7 +1719,8 @@
    },
    "occluders": {
     "font ring": 271,
-    "reading stem and arm": 9,
+    "reading stem and arm": 10,
+    "read cord R": 1,
     "carriage end plate -1": 1
    }
   },
@@ -1732,21 +1743,25 @@
      "first_visible": -39.0
     },
     "4": {
-     "hidden": 0.0,
+     "hidden": 0.0065359477124183,
      "first_visible": 0.0
     },
     "5": {
-     "hidden": 0.0,
+     "hidden": 0.0065359477124183,
      "first_visible": 0.0
     },
     "6": {
-     "hidden": 0.0,
+     "hidden": 0.0457516339869281,
      "first_visible": 0.0
     }
    },
    "occluders": {
     "font ring": 266,
+    "reading cord frame": 15,
     "reading stem and arm": 9,
+    "read cord R": 2,
+    "read cord B": 1,
+    "read cord W": 1,
     "carriage end plate -1": 1
    }
   },
@@ -1773,11 +1788,11 @@
      "first_visible": 0.0
     },
     "5": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     },
     "6": {
-     "hidden": 0.0,
+     "hidden": 0.0130718954248366,
      "first_visible": 0.0
     }
    },
@@ -1785,6 +1800,9 @@
     "font ring": 264,
     "type block 0": 11,
     "reading stem and arm": 9,
+    "read cord R": 3,
+    "read cord B": 2,
+    "read cord W": 2,
     "carriage end plate -1": 1
    }
   }

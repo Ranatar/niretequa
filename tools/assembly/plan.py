@@ -45,7 +45,10 @@ for b in json.load(open(os.path.join(os.path.dirname(os.path.abspath(web)), 'mod
 
 # ------------------------------------------------------------------ kinds of parts
 FLEX_BOM = {'ball_link': 'шаровой наконечник: защёлкивается на шар', 'bowden_end': 'наконечник троса: заводится вместе с тросом',
-            'cable_end': 'наконечник троса: заводится вместе с тросом'}
+            'cable_end': 'наконечник троса: заводится вместе с тросом',
+            # rev. 0.17a: the cords and the housings are laid along their ways, after every part they touch
+            'cord_dyneema_0_5': 'шнур троса: заводится по роликам и в оболочку',
+            'bowden_housing_2_5': 'оболочка троса: укладывается по трассе', 'noodle_2x12': 'гнутая трубка: вставляется в направляющую'}
 
 
 def flex_kind(i):
@@ -1167,6 +1170,96 @@ def sub_repair(steps):
     return steps
 
 
+def _sub_bad(x, have):
+    """rev. 0.18: the check verify.py makes of a step inside a unit (only the unit's own parts present)"""
+    if x['t'] != 'part' or x.get('how') in ('bend', 'bench', 'base', 'captive') or \
+            (x.get('how') == 'flex' and 'd' not in x):
+        return False
+    pr = mask(set(have) - {x['i']})
+    if x.get('turn'):
+        t = x['turn']
+        hit, pose = geom.turn(SW, x['i'], t['c'], t['a'], math.radians(t['deg']), pr)
+        if hit is not None:
+            return True
+        h = SW.sweep(x['i'], np.asarray(x['d'], float), pr, pose=pose)
+    else:
+        h = SW.sweep(x['i'], np.asarray(x['d'], float), pr)
+    if h and x.get('reach'):
+        h = [y for y in h if y[0] <= x['reach'] and not (y[0] < 0.5 and names[y[1]] in x.get('own', ()))]
+    return bool(h)
+
+
+def _sub_fails(ss):
+    have, bad = set(), []
+    for q, x in enumerate(ss):
+        if _sub_bad(x, have):
+            bad.append(q)
+        have |= set(members(x))
+    return bad
+
+
+def _sub_tries(ss, q):
+    """the orders to try for the failing step q of a unit: its own way changed; it put earlier; another part put
+    later (with a free straight way if its own is then shut), the blocked step then given another way as well"""
+    x = ss[q]
+    if x['t'] == 'part' and x.get('how') == 'path' and not x.get('turn') and not x.get('fastener'):
+        for d_ in ([0, 0, 1], [0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, -1]):
+            yield (ss[:q] + [dict(x, d=d_)] + ss[q + 1:])
+    for r in range(q):
+        yield (ss[:r] + [ss[q]] + ss[r:q] + ss[q + 1:])
+    for r in range(q):
+        y = ss[r]
+        for p in range(q, len(ss)):
+            t2 = ss[:r] + ss[r + 1:p + 1] + [y] + ss[p + 1:]
+            yield (t2)
+            if x['t'] == 'part' and x.get('how') == 'path' and not x.get('turn') and not x.get('fastener'):
+                for d_ in ([0, 0, 1], [0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, -1]):
+                    yield (t2[:q - 1] + [dict(x, d=d_)] + t2[q:])
+            if y['t'] == 'part' and y.get('how') == 'path' and not y.get('turn'):
+                have = set()
+                for z in t2[:p]:
+                    have |= set(members(z))
+                for d_ in ([0, 0, 1], [0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, -1]):
+                    y2 = dict(y, d=d_)
+                    if not _sub_bad(y2, have):
+                        yield (t2[:p] + [y2] + t2[p + 1:])
+                        break
+
+
+def _sub_improve(ss, bad):
+    """the first order tried that has fewer failing steps, or as many with the first of them later in the unit"""
+    for t2 in _sub_tries(ss, bad[0]):
+        b2 = _sub_fails(t2)
+        if len(b2) < len(bad) or (b2 and len(b2) == len(bad) and b2[0] > bad[0]):
+            return t2, b2
+    return None
+
+
+def sub_reorder(steps):
+    """rev. 0.18: what sub_repair leaves blocked inside a unit, checked as verify.py checks it (only the unit's own
+    parts present): the blocked step given another way, or put earlier, or a part before it put later -- two such
+    moves one after another when one alone only shifts the failure further on (the stop finger turns in only before the selector lever,
+    and the lever then comes in only before the memory pawl shaft); kept while fewer steps of the unit fail or the first failing one comes later"""
+    for k, st in enumerate(steps):
+        if st['t'] != 'sub':
+            continue
+        ss = list(st['steps'])
+        bad = _sub_fails(ss)
+        n0 = len(bad)
+        for _ in range(3 * len(ss)):
+            if not bad:
+                break
+            r = _sub_improve(ss, bad)
+            if r is None:
+                break
+            ss, bad = r
+        if bad:
+            ss = list(st['steps']) if len(bad) >= n0 else ss
+        if n0:
+            print(f'plan: unit {k} reordered, failing steps {n0} -> {len(bad)}')
+        steps[k] = dict(st, steps=ss)
+    return steps
+
 def members_hit(x, have):
     pr = mask(set(have) - {x['i']})
     return [j for _, j in SW.sweep(x['i'], np.asarray(x['d'], float), pr)]
@@ -1206,6 +1299,7 @@ def main():
     progress.note("Перепроверка и поправка шагов внутри подузлов")
     steps = sub_repair(steps)
     steps = bench_fix(steps)                # rev. 0.17
+    steps = sub_reorder(steps)              # rev. 0.18
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
     json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),

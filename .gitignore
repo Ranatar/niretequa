@@ -14,3 +14,5 @@ gen/model/fasteners_ck.json
 gen/model/fasteners_ck.json.tmp
 # rev. 0.16f: the snapshot of the parts for tools/inspect/
 gen/inspect/
+# rev. 0.18: the A* of the sheath router, compiled on demand from tools/model/astar3.c (tools/model/sheathroute.py)
+gen/astar3.so

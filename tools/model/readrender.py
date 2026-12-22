@@ -34,7 +34,7 @@ def save(img, name):
 
 st = SC.cycle_state(145.0, 4, 5)                 # ext. ando read: feelers on their tabs
 ps = PT.build(st)
-keep = ('code comb', 'comb pin', 'reading', 'feeler', 'read cable end', 'shaft', 'guide rod', 'pulley and detent wheel')
+keep = ('code comb', 'comb pin', 'reading', 'feeler', 'read cord', 'read pulley', 'read sheath stop', 'shaft', 'guide rod', 'pulley and detent wheel')
 sel = [p for p in ps if p.name.startswith(keep)]
 img, _ = render.render(objs(sel), ((260, -300, 420), (10, -45, 250)), W=1800, H=1700)
 save(img, 'read_head')

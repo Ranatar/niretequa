@@ -6767,7 +6767,7 @@
 "mat": "PETG",
 "note": "направляющая выходного ползуна и втулка толкателя вилки на плите рамы U (ред. 0.16b); втулка — глухое отверстие, крышки нет (ред. 0.16d)",
 "mov": "uframe",
-"nv": 103
+"nv": 79
 },
 {
 "name": "detent pawl",
@@ -7685,9 +7685,9 @@
 "kind": "print",
 "bom": "read_head",
 "mat": "PETG",
-"note": "головка чтения: четыре паза щупов, пружины, тяга отвода",
+"note": "головка чтения: четыре паза щупов, пружины, тяга отвода; в крыше — отверстия тросов и ушко ролика тяги (ред. 0.17a)",
 "mov": "uframe",
-"nv": 346
+"nv": 410
 },
 {
 "name": "reading head back stop -1",
@@ -7715,9 +7715,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка под тягу отвода; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f) и отверстием для шнура троса (ред. 0.17a)",
 "mov": "feelW",
-"nv": 73
+"nv": 93
 },
 {
 "name": "feeler B",
@@ -7725,9 +7725,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка под тягу отвода; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f) и отверстием для шнура троса (ред. 0.17a)",
 "mov": "feelB",
-"nv": 73
+"nv": 93
 },
 {
 "name": "feeler C",
@@ -7735,9 +7735,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка под тягу отвода; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f) и отверстием для шнура троса (ред. 0.17a)",
 "mov": "feelC",
-"nv": 73
+"nv": 93
 },
 {
 "name": "feeler H",
@@ -7745,9 +7745,9 @@
 "kind": "buy",
 "bom": "feeler_strip",
 "mat": "сталь",
-"note": "щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)",
+"note": "щуп: полоса 1,6×2×22 мм, лапка под тягу отвода; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f) и отверстием для шнура троса (ред. 0.17a)",
 "mov": "feelH",
-"nv": 73
+"nv": 93
 },
 {
 "name": "feeler guide rod W -1",
@@ -7910,6 +7910,526 @@
 "nv": 56
 },
 {
+"name": "reading cord hanger -1",
+"group": "reader",
+"kind": "print",
+"bom": "read_cord_hanger",
+"mat": "PETG",
+"note": "подвеска роликов тросов под крышей головки, за поперечинами щупов; ставится после щупов (ред. 0.17a)",
+"mov": "uframe",
+"nv": 72
+},
+{
+"name": "reading cord hanger +1",
+"group": "reader",
+"kind": "print",
+"bom": "read_cord_hanger",
+"mat": "PETG",
+"note": "подвеска роликов тросов под крышей головки, за поперечинами щупов; ставится после щупов (ред. 0.17a)",
+"mov": "uframe",
+"nv": 64
+},
+{
+"name": "reading cord hanger pin -1 0",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x3",
+"mat": "сталь",
+"note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+"mov": "uframe",
+"nv": 20
+},
+{
+"name": "reading cord hanger pin -1 1",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x3",
+"mat": "сталь",
+"note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+"mov": "uframe",
+"nv": 20
+},
+{
+"name": "reading cord hanger pin +1 0",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x3",
+"mat": "сталь",
+"note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+"mov": "uframe",
+"nv": 20
+},
+{
+"name": "reading cord hanger pin +1 1",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x3",
+"mat": "сталь",
+"note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+"mov": "uframe",
+"nv": 20
+},
+{
+"name": "reading cord frame",
+"group": "reader",
+"kind": "print",
+"bom": "read_cord_frame",
+"mat": "PETG",
+"note": "рамка роликов тросов на кронштейне головки: две щёки по полосам, верх и основание на кронштейне (ред. 0.17a)",
+"mov": "uframe",
+"nv": 462
+},
+{
+"name": "read cord W",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала W: шнур Dyneema 0,5 мм, от поперечины щупа через три ролика к упору оболочки на кронштейне и дальше в ней (ред. 0.17a)",
+"mov": "uframe",
+"nv": 547
+},
+{
+"name": "read cord W tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала W: конец у щупа (тот же шнур)",
+"mov": "feelW",
+"nv": 16
+},
+{
+"name": "read pulley A W",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin A W",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley C W",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin C W",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley D W",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin D W",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read sheath stop W",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса Ø2,5 в кронштейне головки: шнур идёт дальше в оболочке (ред. 0.17a)",
+"mov": "uframe",
+"nv": 52
+},
+{
+"name": "read cord B",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала B: шнур Dyneema 0,5 мм, от поперечины щупа через три ролика к упору оболочки на кронштейне и дальше в ней (ред. 0.17a)",
+"mov": "uframe",
+"nv": 551
+},
+{
+"name": "read cord B tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала B: конец у щупа (тот же шнур)",
+"mov": "feelB",
+"nv": 16
+},
+{
+"name": "read pulley A B",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin A B",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley C B",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin C B",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley D B",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin D B",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read sheath stop B",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса Ø2,5 в кронштейне головки: шнур идёт дальше в оболочке (ред. 0.17a)",
+"mov": "uframe",
+"nv": 52
+},
+{
+"name": "read cord C",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала C: шнур Dyneema 0,5 мм, от поперечины щупа через три ролика к упору оболочки на кронштейне и дальше в ней (ред. 0.17a)",
+"mov": "uframe",
+"nv": 405
+},
+{
+"name": "read cord C tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала C: конец у щупа (тот же шнур)",
+"mov": "feelC",
+"nv": 16
+},
+{
+"name": "read pulley A C",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin A C",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley C C",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin C C",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley D C",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin D C",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read sheath stop C",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса Ø2,5 в кронштейне головки: шнур идёт дальше в оболочке (ред. 0.17a)",
+"mov": "uframe",
+"nv": 52
+},
+{
+"name": "read cord H",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала H: шнур Dyneema 0,5 мм, от поперечины щупа через три ролика к упору оболочки на кронштейне и дальше в ней (ред. 0.17a)",
+"mov": "uframe",
+"nv": 405
+},
+{
+"name": "read cord H tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала H: конец у щупа (тот же шнур)",
+"mov": "feelH",
+"nv": 16
+},
+{
+"name": "read pulley A H",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin A H",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley C H",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin C H",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley D H",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin D H",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read sheath stop H",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса Ø2,5 в кронштейне головки: шнур идёт дальше в оболочке (ред. 0.17a)",
+"mov": "uframe",
+"nv": 52
+},
+{
+"name": "read cord R",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала R: шнур Dyneema 0,5 мм, от тяги отвода через три ролика к упору оболочки на кронштейне и дальше в ней (ред. 0.17a)",
+"mov": "uframe",
+"nv": 541
+},
+{
+"name": "read cord R tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала R: конец у тяги (тот же шнур)",
+"mov": "feelbar",
+"nv": 16
+},
+{
+"name": "read pulley A R",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin A R",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley C R",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin C R",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read pulley D R",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 168
+},
+{
+"name": "read pulley pin D R",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "uframe",
+"nv": 24
+},
+{
+"name": "read sheath stop R",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса Ø2,5 в кронштейне головки: шнур идёт дальше в оболочке (ред. 0.17a)",
+"mov": "uframe",
+"nv": 52
+},
+{
 "name": "reading retract bar",
 "group": "reader",
 "kind": "buy",
@@ -7925,9 +8445,9 @@
 "kind": "print",
 "bom": "read_stem",
 "mat": "PETG",
-"note": "стойка головки внутри кольца и кронштейн над челноком на оси стойки: поднять на 15 мм и повернуть — головка выходит из кольца (ред. 0.16); внутри — четыре троса",
+"note": "стойка головки внутри кольца и кронштейн над челноком на оси стойки: поднять на 15 мм и повернуть — головка выходит из кольца (ред. 0.16); на кронштейне — рамка роликов тросов и упоры их оболочек (ред. 0.17a)",
 "mov": "uframe",
-"nv": 313
+"nv": 668
 },
 {
 "name": "reading arm pin",
@@ -7967,7 +8487,7 @@
 "mat": "PETG",
 "note": "стойка на плите узла, справа от точки печати; внутри — оболочки тросов",
 "mov": "uframe",
-"nv": 107
+"nv": 135
 },
 {
 "name": "read slide B",
@@ -7977,7 +8497,7 @@
 "mat": "PETG",
 "note": "ползунок B: под роликом повторителя сектора B, тянется тросом",
 "mov": "slideB",
-"nv": 56
+"nv": 64
 },
 {
 "name": "read slide B guides",
@@ -7997,7 +8517,7 @@
 "mat": "PETG",
 "note": "ползунок C: под роликом повторителя сектора C, тянется тросом",
 "mov": "slideC",
-"nv": 56
+"nv": 64
 },
 {
 "name": "read slide C guides",
@@ -8010,64 +8530,114 @@
 "nv": 48
 },
 {
+"name": "read slide pulley B",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса у ползунка: шкив с канавкой Ø3 (ред. 0.17a)",
+"mov": "fixed",
+"nv": 168
+},
+{
+"name": "read slide pulley pin B",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "fixed",
+"nv": 20
+},
+{
+"name": "read slide cord B",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала B у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)",
+"mov": "fixed",
+"nv": 115
+},
+{
+"name": "read slide cord B tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала B: от ушка ползунка вниз к ролику",
+"mov": "slideB",
+"nv": 16
+},
+{
+"name": "read slide sheath stop B",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса в колодке (ред. 0.17a)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "read slide pulley C",
+"group": "reader",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса у ползунка: шкив с канавкой Ø3 (ред. 0.17a)",
+"mov": "fixed",
+"nv": 168
+},
+{
+"name": "read slide pulley pin C",
+"group": "reader",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "fixed",
+"nv": 20
+},
+{
+"name": "read slide cord C",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала C у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)",
+"mov": "fixed",
+"nv": 115
+},
+{
+"name": "read slide cord C tail",
+"group": "reader",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос канала C: от ушка ползунка вниз к ролику",
+"mov": "slideC",
+"nv": 16
+},
+{
+"name": "read slide sheath stop C",
+"group": "reader",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "латунь",
+"note": "упор оболочки троса в колодке (ред. 0.17a)",
+"mov": "fixed",
+"nv": 40
+},
+{
 "name": "read slide stops",
 "group": "reader",
 "kind": "print",
 "bom": "read_slide_stop",
 "mat": "PETG",
-"note": "колодка под обоими ползунками: упоры оболочек тросов и основания направляющих (ред. 0.16b: одна вместо двух); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
+"note": "колодка под обоими ползунками: ролики и упоры оболочек тросов (ред. 0.17a), основания направляющих (ред. 0.16b: одна вместо двух); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 129
-},
-{
-"name": "read cable end R",
-"group": "reader",
-"kind": "buy",
-"bom": "bowden_end",
-"mat": "сталь",
-"note": "наконечник оболочки троса Ø3,5",
-"mov": "uframe",
-"nv": 24
-},
-{
-"name": "read cable end W",
-"group": "reader",
-"kind": "buy",
-"bom": "bowden_end",
-"mat": "сталь",
-"note": "наконечник оболочки троса Ø3,5",
-"mov": "uframe",
-"nv": 24
-},
-{
-"name": "read cable end B",
-"group": "reader",
-"kind": "buy",
-"bom": "bowden_end",
-"mat": "сталь",
-"note": "наконечник оболочки троса Ø3,5",
-"mov": "uframe",
-"nv": 24
-},
-{
-"name": "read cable end C",
-"group": "reader",
-"kind": "buy",
-"bom": "bowden_end",
-"mat": "сталь",
-"note": "наконечник оболочки троса Ø3,5",
-"mov": "uframe",
-"nv": 24
-},
-{
-"name": "read cable end H",
-"group": "reader",
-"kind": "buy",
-"bom": "bowden_end",
-"mat": "сталь",
-"note": "наконечник оболочки троса Ø3,5",
-"mov": "uframe",
-"nv": 24
+"nv": 312
 },
 {
 "name": "cam read",
@@ -8167,7 +8737,7 @@
 "mat": "PETG",
 "note": "торцевая стенка каретки; паз оси прижимных роликов и бобышка её пружины (ред. 0.14); снизу ушко шнура двигателя каретки (ред. 0.16f); щиток собачки перевода строки печатается вместе с деталью (ред. 0.16d); щёчка отклонителя бумаги печатается вместе с деталью (ред. 0.16d)",
 "mov": "carriage",
-"nv": 420
+"nv": 433
 },
 {
 "name": "carriage bushing -1 92",
@@ -8247,7 +8817,7 @@
 "mat": "PETG",
 "note": "щёчка направляющей бумаги на торцевой стенке, винт М3 (ред. 0.14)",
 "mov": "carriage",
-"nv": 86
+"nv": 112
 },
 {
 "name": "paper guide cheek +1",
@@ -8303,9 +8873,9 @@
 "name": "pinch spring -1",
 "group": "carriage",
 "kind": "buy",
-"bom": "ext_spring_2_4",
+"bom": "ext_spring_1_8",
 "mat": "сталь",
-"note": "пружина растяжения 2,4 мм: ось роликов к бобышке стенки, натяг 1.5 Н (ред. 0.14)",
+"note": "пружина растяжения 1,8 мм: ось роликов к бобышке стенки, натяг 1.5 Н (ред. 0.14)",
 "mov": "carriage",
 "nv": 24
 },
@@ -8313,9 +8883,9 @@
 "name": "pinch spring +1",
 "group": "carriage",
 "kind": "buy",
-"bom": "ext_spring_2_4",
+"bom": "ext_spring_1_8",
 "mat": "сталь",
-"note": "пружина растяжения 2,4 мм: ось роликов к бобышке стенки, натяг 1.5 Н (ред. 0.14)",
+"note": "пружина растяжения 1,8 мм: ось роликов к бобышке стенки, натяг 1.5 Н (ред. 0.14)",
 "mov": "carriage",
 "nv": 24
 },
@@ -8637,7 +9207,7 @@
 "mat": "PETG",
 "note": "рейка перевода строки m1 поверх шестерни; в ней с натягом ступенчатый штифт, который висит буртиком на направляющей и идёт в паз рычага; концы паза — упоры хода (ред. 0.16b)",
 "mov": "lsrack",
-"nv": 112
+"nv": 162
 },
 {
 "name": "line space rack pin",
@@ -8650,6 +9220,16 @@
 "nv": 80
 },
 {
+"name": "line space selector",
+"group": "carriage",
+"kind": "print",
+"bom": "ls_selector",
+"mat": "PETG",
+"note": "переключатель интервала: упор на направляющей перед буртиком штифта рейки, шпенёк в одном из четырёх отверстий у паза — 0, 1, 1½ или 2 строки (ред. 0.17a)",
+"mov": "lssel",
+"nv": 32
+},
+{
 "name": "line space guide",
 "group": "carriage",
 "kind": "print",
@@ -8657,7 +9237,7 @@
 "mat": "PETG",
 "note": "направляющая рейки над шестерней, на верхней кромке левой стенки, два винта М3; паз штифта рейки — упоры хода (ред. 0.16b); кронштейн оси рычага возврата печатается вместе с деталью (ред. 0.16d)",
 "mov": "carriage",
-"nv": 132
+"nv": 231
 },
 {
 "name": "return lever",
@@ -8757,7 +9337,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "carriage",
-"nv": 106
+"nv": 90
 },
 {
 "name": "paper rest arm -1",
@@ -8767,7 +9347,7 @@
 "mat": "PETG",
 "note": "кронштейн подставки бумаги на торцевой стенке (ред. 0.14)",
 "mov": "carriage",
-"nv": 34
+"nv": 32
 },
 {
 "name": "paper rest arm +1",
@@ -8807,7 +9387,7 @@
 "mat": "PETG",
 "note": "кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм",
 "mov": "fixed",
-"nv": 430
+"nv": 440
 },
 {
 "name": "escapement dog",
@@ -9587,7 +10167,7 @@
 "mat": "PETG",
 "note": "кулачок включателя спуска на цикловом валу (ред. 0.17)",
 "mov": "cycle",
-"nv": 1612
+"nv": 1568
 },
 {
 "name": "escG follower",
@@ -9647,7 +10227,7 @@
 "mat": "PETG",
 "note": "кулачок включателя спуска на цикловом валу (ред. 0.17)",
 "mov": "cycle",
-"nv": 1614
+"nv": 1570
 },
 {
 "name": "escD follower",
@@ -10617,7 +11197,7 @@
 "mat": "PETG",
 "note": "кронштейн блока высоты на основании (левая башня): ось сектора, полка ползунков, направляющая каретки сдвига, нулевой упор; к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 406
+"nv": 549
 },
 {
 "name": "H axle",
@@ -10660,14 +11240,54 @@
 "nv": 48
 },
 {
-"name": "H cable end H",
+"name": "H slide pulley",
+"group": "height",
+"kind": "buy",
+"bom": "sheave_3x8",
+"mat": "сталь",
+"note": "ролик троса H в стенке полки: шкив с канавкой Ø3 (ред. 0.17a)",
+"mov": "fixed",
+"nv": 168
+},
+{
+"name": "H slide pulley pin",
+"group": "height",
+"kind": "buy",
+"bom": "pin1x6",
+"mat": "сталь",
+"note": "ось ролика Ø1 (ред. 0.17a)",
+"mov": "fixed",
+"nv": 20
+},
+{
+"name": "H slide cord",
+"group": "height",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос H у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)",
+"mov": "fixed",
+"nv": 115
+},
+{
+"name": "H slide cord tail",
+"group": "height",
+"kind": "buy",
+"bom": "cord_dyneema_0_5",
+"mat": "СВМПЭ",
+"note": "трос H: от низа ползунка сквозь полку к ролику (ред. 0.17a)",
+"mov": "hslideH",
+"nv": 16
+},
+{
+"name": "H slide sheath stop",
 "group": "height",
 "kind": "buy",
 "bom": "bowden_end",
-"mat": "сталь",
-"note": "наконечник оболочки троса под полкой",
+"mat": "латунь",
+"note": "упор оболочки троса H в стенке полки (ред. 0.17a)",
 "mov": "fixed",
-"nv": 24
+"nv": 40
 },
 {
 "name": "H pawl axle",
@@ -10737,7 +11357,7 @@
 "mat": "PETG",
 "note": "каретка сдвига: тянется тросом O через пружину, палец останавливает её на ступени сектора H",
 "mov": "hcar",
-"nv": 64
+"nv": 124
 },
 {
 "name": "H finger",
@@ -10768,6 +11388,26 @@
 "note": "оболочка троса O (привод сдвига) в переднем блоке",
 "mov": "fixed",
 "nv": 24
+},
+{
+"name": "H cable end N",
+"group": "height",
+"kind": "buy",
+"bom": "bowden_end",
+"mat": "сталь",
+"note": "упор оболочки троса N в ушке каретки сдвига: трос тянет палец к −X (ред. 0.17a)",
+"mov": "hcar",
+"nv": 24
+},
+{
+"name": "reset wire noodle",
+"group": "height",
+"kind": "buy",
+"bom": "noodle_2x12",
+"mat": "сталь",
+"note": "гнутая трубка 2×1 мм над хвостом подъёмника собачки H: трос сброса из неё вверх, оболочка — от её конца вдоль −Y (ред. 0.18)",
+"mov": "fixed",
+"nv": 177
 },
 {
 "name": "shift drive spring",
@@ -10837,7 +11477,7 @@
 "mat": "PETG",
 "note": "упор оболочки троса сдвига на левой стенке, за концом плеча",
 "mov": "carriage",
-"nv": 82
+"nv": 36
 },
 {
 "name": "shift cable end",
@@ -10877,7 +11517,7 @@
 "mat": "PETG",
 "note": "упор оболочки троса N на щеке двигателя",
 "mov": "fixed",
-"nv": 88
+"nv": 92
 },
 {
 "name": "reset wire clip",
@@ -14301,26 +14941,6 @@
 },
 {
 "name": "screw M3 0055",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0055",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0056",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -14330,7 +14950,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0057",
+"name": "screw M3 0056",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -14340,7 +14960,7 @@
 "nv": 88
 },
 {
-"name": "screw M5 0058",
+"name": "screw M5 0057",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14350,7 +14970,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0058",
+"name": "T-nut M5 0057",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14360,7 +14980,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0059",
+"name": "screw M5 0058",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14370,7 +14990,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0059",
+"name": "T-nut M5 0058",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14380,7 +15000,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0060",
+"name": "screw M5 0059",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14390,7 +15010,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0060",
+"name": "T-nut M5 0059",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14400,7 +15020,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0061",
+"name": "screw M5 0060",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14410,7 +15030,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0061",
+"name": "T-nut M5 0060",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14420,7 +15040,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0062",
+"name": "screw M5 0061",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14430,7 +15050,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0062",
+"name": "T-nut M5 0061",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14440,7 +15060,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0063",
+"name": "screw M5 0062",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14450,7 +15070,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0063",
+"name": "T-nut M5 0062",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14460,7 +15080,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0064",
+"name": "screw M5 0063",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14470,7 +15090,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0064",
+"name": "T-nut M5 0063",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14480,7 +15100,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0065",
+"name": "screw M5 0064",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14490,7 +15110,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0065",
+"name": "T-nut M5 0064",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14500,7 +15120,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0066",
+"name": "screw M5 0065",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14510,7 +15130,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0066",
+"name": "T-nut M5 0065",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14520,7 +15140,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0067",
+"name": "screw M5 0066",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14530,7 +15150,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0067",
+"name": "T-nut M5 0066",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14540,7 +15160,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0068",
+"name": "screw M5 0067",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14550,7 +15170,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0068",
+"name": "T-nut M5 0067",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14560,7 +15180,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0069",
+"name": "screw M5 0068",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14570,7 +15190,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0069",
+"name": "T-nut M5 0068",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14580,7 +15200,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0070",
+"name": "screw M5 0069",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -14590,7 +15210,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0070",
+"name": "T-nut M5 0069",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -14598,6 +15218,16 @@
 "note": "Т-гайка M5 для паза 6 профиля 2020: case standoff side +1 20 — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
+},
+{
+"name": "screw M3 0070",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: U-frame base — MGN12H block -150 -60 (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
 },
 {
 "name": "screw M3 0071",
@@ -14615,7 +15245,7 @@
 "kind": "buy",
 "bom": "screwM3x8",
 "mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: U-frame base — MGN12H block -150 -60 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 с цилиндрической головкой: U-frame base — MGN12H block -150 +60 (ред. 0.16b, fasteners.py)",
 "mov": "uframe",
 "nv": 88
 },
@@ -14635,7 +15265,7 @@
 "kind": "buy",
 "bom": "screwM3x8",
 "mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: U-frame base — MGN12H block -150 +60 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 с цилиндрической головкой: U-frame base — MGN12H block -20 -60 (ред. 0.16b, fasteners.py)",
 "mov": "uframe",
 "nv": 88
 },
@@ -14651,13 +15281,23 @@
 },
 {
 "name": "screw M3 0076",
-"group": "uframe",
+"group": "levers",
 "kind": "buy",
-"bom": "screwM3x8",
+"bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: U-frame base — MGN12H block -20 -60 (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
+"note": "винт M3×8 потайной: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "insert M3 0076",
+"group": "levers",
+"kind": "buy",
+"bom": "insertM3x4",
+"mat": "латунь",
+"note": "резьбовая вставка M3: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
 },
 {
 "name": "screw M3 0077",
@@ -14685,7 +15325,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — lock bail guide +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -14695,7 +15335,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — lock bail guide +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -14725,7 +15365,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — lock bail guide +1 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — ball race (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -14735,7 +15375,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — lock bail guide +1 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — ball race (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -14765,7 +15405,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — ball race (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — key return bar post -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -14775,7 +15415,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — ball race (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — key return bar post -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -14805,7 +15445,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — key return bar post -1 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — key return bar post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -14815,7 +15455,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — key return bar post -1 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — key return bar post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -14841,21 +15481,21 @@
 },
 {
 "name": "screw M3 0086",
-"group": "levers",
+"group": "sectors",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — key return bar post +1 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — pm-u bracket (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0086",
-"group": "levers",
+"group": "sectors",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — key return bar post +1 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — pm-u bracket (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -14881,21 +15521,21 @@
 },
 {
 "name": "screw M3 0088",
-"group": "sectors",
+"group": "select",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — pm-u bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — selector post -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0088",
-"group": "sectors",
+"group": "select",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — pm-u bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — selector post -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -14925,7 +15565,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — selector post -1 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — selector post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -14935,67 +15575,67 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — selector post -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0091",
-"group": "select",
-"kind": "buy",
-"bom": "screwM3x8csk",
-"mat": "сталь",
-"note": "винт M3×8 потайной: base plate — selector post +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "insert M3 0091",
-"group": "select",
-"kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
 "note": "резьбовая вставка M3: base plate — selector post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
-"name": "screw M3 0092",
-"group": "reader",
+"name": "screw M3 0091",
+"group": "esc",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — read slide stops (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "insert M3 0091",
+"group": "esc",
+"kind": "buy",
+"bom": "insertM3x4",
+"mat": "латунь",
+"note": "резьбовая вставка M3: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0092",
+"group": "esc",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0092",
-"group": "reader",
+"group": "esc",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — read slide stops (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0093",
-"group": "reader",
+"group": "drive",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — read slide stops (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0093",
-"group": "reader",
+"group": "drive",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — read slide stops (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15005,7 +15645,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — read rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15015,7 +15655,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — read rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15025,7 +15665,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — read rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15035,47 +15675,47 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — read rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0096",
-"group": "esc",
+"group": "drive",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0096",
-"group": "esc",
+"group": "drive",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0097",
-"group": "esc",
+"group": "drive",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0097",
-"group": "esc",
+"group": "drive",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — rocker bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15085,7 +15725,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15095,7 +15735,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15105,7 +15745,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15115,7 +15755,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — governor brake plate (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15125,7 +15765,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15135,7 +15775,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15145,7 +15785,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15155,7 +15795,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — return rocker post rotate (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15165,7 +15805,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15175,7 +15815,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15185,7 +15825,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15195,7 +15835,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — return rocker post lift (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15205,7 +15845,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15215,7 +15855,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15225,7 +15865,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15235,7 +15875,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle bearing block -153 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15245,7 +15885,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15255,7 +15895,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15265,7 +15905,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15275,7 +15915,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle bearing block 120 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15285,7 +15925,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15295,7 +15935,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15305,7 +15945,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15315,7 +15955,7 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -15325,7 +15965,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15335,89 +15975,69 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0111",
-"group": "drive",
+"group": "keys",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0111",
-"group": "drive",
+"group": "keys",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0112",
-"group": "drive",
+"group": "keys",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0112",
-"group": "drive",
+"group": "keys",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
-"name": "screw M3 0113",
-"group": "drive",
+"name": "screw 2.2 0113",
+"group": "levers",
 "kind": "buy",
-"bom": "screwM3x8csk",
+"bom": "screwST2.2x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
+"note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
-"name": "insert M3 0113",
-"group": "drive",
+"name": "screw 2.2 0114",
+"group": "levers",
 "kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — motor cheek 228 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0114",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM3x8csk",
+"bom": "screwST2.2x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
+"note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
-},
-{
-"name": "insert M3 0114",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
 },
 {
 "name": "screw M3 0115",
@@ -15425,7 +16045,7 @@
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15435,162 +16055,62 @@
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — lay shaft bearing (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0116",
-"group": "height",
+"group": "drive",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — H bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0116",
-"group": "height",
+"group": "drive",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — H bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0117",
-"group": "height",
+"group": "sectors",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — H bracket (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — Y rod eye (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0117",
-"group": "height",
+"group": "sectors",
 "kind": "buy",
 "bom": "insertM3x4",
 "mat": "латунь",
-"note": "резьбовая вставка M3: base plate — H bracket (ред. 0.16b, fasteners.py)",
+"note": "резьбовая вставка M3: base plate — Y rod eye (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
 {
 "name": "screw M3 0118",
-"group": "keys",
+"group": "sectors",
 "kind": "buy",
 "bom": "screwM3x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×8 потайной: base plate — Y rod eye (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
 "name": "insert M3 0118",
-"group": "keys",
-"kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0119",
-"group": "keys",
-"kind": "buy",
-"bom": "screwM3x8csk",
-"mat": "сталь",
-"note": "винт M3×8 потайной: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "insert M3 0119",
-"group": "keys",
-"kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — comb post +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw 2.2 0120",
-"group": "levers",
-"kind": "buy",
-"bom": "screwST2.2x8csk",
-"mat": "сталь",
-"note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "screw 2.2 0121",
-"group": "levers",
-"kind": "buy",
-"bom": "screwST2.2x8csk",
-"mat": "сталь",
-"note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "screw M3 0122",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM3x8csk",
-"mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "insert M3 0122",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0123",
-"group": "drive",
-"kind": "buy",
-"bom": "screwM3x8csk",
-"mat": "сталь",
-"note": "винт M3×8 потайной: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "insert M3 0123",
-"group": "drive",
-"kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — cycle stop latch post (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0124",
-"group": "sectors",
-"kind": "buy",
-"bom": "screwM3x8csk",
-"mat": "сталь",
-"note": "винт M3×8 потайной: base plate — Y rod eye (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "insert M3 0124",
 "group": "sectors",
 "kind": "buy",
 "bom": "insertM3x4",
@@ -15600,24 +16120,144 @@
 "nv": 80
 },
 {
-"name": "screw M3 0125",
-"group": "sectors",
+"name": "screw M5 0119",
+"group": "frame",
 "kind": "buy",
-"bom": "screwM3x8csk",
+"bom": "screwM5x8csk",
 "mat": "сталь",
-"note": "винт M3×8 потайной: base plate — Y rod eye (ред. 0.16b, fasteners.py)",
+"note": "винт M5×8 потайной: base plate — frame back (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
 {
-"name": "insert M3 0125",
-"group": "sectors",
+"name": "T-nut M5 0119",
+"group": "frame",
 "kind": "buy",
-"bom": "insertM3x4",
-"mat": "латунь",
-"note": "резьбовая вставка M3: base plate — Y rod eye (ред. 0.16b, fasteners.py)",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame back (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 80
+"nv": 40
+},
+{
+"name": "screw M5 0120",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8csk",
+"mat": "сталь",
+"note": "винт M5×8 потайной: base plate — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "T-nut M5 0120",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0121",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8csk",
+"mat": "сталь",
+"note": "винт M5×8 потайной: base plate — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "T-nut M5 0121",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame back (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0122",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8csk",
+"mat": "сталь",
+"note": "винт M5×8 потайной: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "T-nut M5 0122",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0123",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8csk",
+"mat": "сталь",
+"note": "винт M5×8 потайной: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "T-nut M5 0123",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0124",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8csk",
+"mat": "сталь",
+"note": "винт M5×8 потайной: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "T-nut M5 0124",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0125",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x8csk",
+"mat": "сталь",
+"note": "винт M5×8 потайной: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "T-nut M5 0125",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
 },
 {
 "name": "screw M5 0126",
@@ -15625,7 +16265,7 @@
 "kind": "buy",
 "bom": "screwM5x8csk",
 "mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame back (ред. 0.16b, fasteners.py)",
+"note": "винт M5×8 потайной: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15635,7 +16275,7 @@
 "kind": "buy",
 "bom": "tnutM5_2020",
 "mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame back (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -15645,7 +16285,7 @@
 "kind": "buy",
 "bom": "screwM5x8csk",
 "mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame back (ред. 0.16b, fasteners.py)",
+"note": "винт M5×8 потайной: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15655,7 +16295,7 @@
 "kind": "buy",
 "bom": "tnutM5_2020",
 "mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame back (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -15665,7 +16305,7 @@
 "kind": "buy",
 "bom": "screwM5x8csk",
 "mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame back (ред. 0.16b, fasteners.py)",
+"note": "винт M5×8 потайной: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15675,7 +16315,7 @@
 "kind": "buy",
 "bom": "tnutM5_2020",
 "mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame back (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -15685,7 +16325,7 @@
 "kind": "buy",
 "bom": "screwM5x8csk",
 "mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"note": "винт M5×8 потайной: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15695,7 +16335,7 @@
 "kind": "buy",
 "bom": "tnutM5_2020",
 "mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -15705,7 +16345,7 @@
 "kind": "buy",
 "bom": "screwM5x8csk",
 "mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
+"note": "винт M5×8 потайной: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 132
 },
@@ -15715,152 +16355,12 @@
 "kind": "buy",
 "bom": "tnutM5_2020",
 "mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M5 0131",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0131",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M5 0132",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0132",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M5 0133",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0133",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M5 0134",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0134",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame side +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M5 0135",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0135",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
 "note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
 {
-"name": "screw M5 0136",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0136",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M5 0137",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM5x8csk",
-"mat": "сталь",
-"note": "винт M5×8 потайной: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 132
-},
-{
-"name": "T-nut M5 0137",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM5_2020",
-"mat": "сталь",
-"note": "Т-гайка M5 для паза 6 профиля 2020: base plate — frame cross pivot (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0138",
+"name": "screw M3 0131",
 "group": "frame",
 "kind": "buy",
 "bom": "screwPTM3x20",
@@ -15870,7 +16370,7 @@
 "nv": 88
 },
 {
-"name": "grub M2 0139",
+"name": "grub M2 0132",
 "group": "levers",
 "kind": "buy",
 "bom": "grubM2x5",
@@ -15880,7 +16380,7 @@
 "nv": 44
 },
 {
-"name": "insert M2 0139",
+"name": "insert M2 0132",
 "group": "levers",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -15890,7 +16390,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0140",
+"name": "screw M3 0133",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -15900,7 +16400,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0141",
+"name": "screw M3 0134",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -15910,7 +16410,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0142",
+"name": "screw M3 0135",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -15920,7 +16420,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0143",
+"name": "screw M3 0136",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -15930,7 +16430,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0143",
+"name": "insert M3 0136",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -15940,7 +16440,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0144",
+"name": "screw M3 0137",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -15950,7 +16450,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0144",
+"name": "insert M3 0137",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -15960,7 +16460,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0145",
+"name": "screw M3 0138",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -15970,7 +16470,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0145",
+"name": "insert M3 0138",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -15980,7 +16480,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0146",
+"name": "screw M3 0139",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -15990,7 +16490,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0146",
+"name": "insert M3 0139",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -16000,7 +16500,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0147",
+"name": "screw M3 0140",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -16010,7 +16510,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0147",
+"name": "insert M3 0140",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -16020,7 +16520,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0148",
+"name": "screw M3 0141",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -16030,7 +16530,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0148",
+"name": "insert M3 0141",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -16040,7 +16540,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0149",
+"name": "screw M3 0142",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -16050,7 +16550,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0149",
+"name": "insert M3 0142",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -16060,7 +16560,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0150",
+"name": "screw M3 0143",
 "group": "drive",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -16070,7 +16570,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0150",
+"name": "insert M3 0143",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -16078,6 +16578,146 @@
 "note": "резьбовая вставка M3: cycle stop latch post — cycle stop latch (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
+},
+{
+"name": "screw M3 0144",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0144",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M3 0145",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0145",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M3 0146",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0146",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M3 0147",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0147",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M3 0148",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0148",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M3 0149",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0149",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M3 0150",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "T-nut M3 0150",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM3_2020",
+"mat": "сталь",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
 },
 {
 "name": "screw M3 0151",
@@ -16185,7 +16825,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16195,7 +16835,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16205,7 +16845,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16215,7 +16855,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16225,7 +16865,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16235,7 +16875,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16245,7 +16885,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16255,7 +16895,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16265,7 +16905,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16275,7 +16915,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16285,7 +16925,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16295,7 +16935,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16305,7 +16945,7 @@
 "kind": "buy",
 "bom": "screwM3x10",
 "mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 88
 },
@@ -16315,7 +16955,7 @@
 "kind": "buy",
 "bom": "tnutM3_2020",
 "mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
+"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 40
 },
@@ -16421,186 +17061,6 @@
 },
 {
 "name": "screw M3 0168",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0168",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0169",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0169",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0170",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0170",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0171",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0171",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0172",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0172",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0173",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0173",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0174",
-"group": "frame",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "T-nut M3 0174",
-"group": "frame",
-"kind": "buy",
-"bom": "tnutM3_2020",
-"mat": "сталь",
-"note": "Т-гайка M3 для паза 6 профиля 2020: rail MGN12 -20 — beam -20 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 40
-},
-{
-"name": "screw M3 0175",
-"group": "reader",
-"kind": "buy",
-"bom": "screwPTM3x12",
-"mat": "сталь",
-"note": "винт для пластика M3×12 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): U-frame base — reading post (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
-},
-{
-"name": "screw M3 0176",
-"group": "carriage",
-"kind": "buy",
-"bom": "screwM3x14",
-"mat": "сталь",
-"note": "винт M3×14 с цилиндрической головкой: carriage end plate -1 — paper guide cheek -1 (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 88
-},
-{
-"name": "nut M3 0176",
-"group": "carriage",
-"kind": "buy",
-"bom": "nutM3",
-"mat": "сталь",
-"note": "гайка M3: carriage end plate -1 — paper guide cheek -1 (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 44
-},
-{
-"name": "screw M3 0177",
-"group": "carriage",
-"kind": "buy",
-"bom": "screwPTM3x10",
-"mat": "сталь",
-"note": "винт для пластика M3×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): line space guide — carriage end plate -1 (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 88
-},
-{
-"name": "screw M3 0178",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwM3x14",
@@ -16610,7 +17070,7 @@
 "nv": 88
 },
 {
-"name": "nut M3 0178",
+"name": "nut M3 0168",
 "group": "carriage",
 "kind": "buy",
 "bom": "nutM3",
@@ -16620,7 +17080,7 @@
 "nv": 44
 },
 {
-"name": "screw M3 0179",
+"name": "screw M3 0169",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM3x12",
@@ -16630,27 +17090,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0180",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM3x12csk",
-"mat": "сталь",
-"note": "винт M3×12 потайной: U-frame base — lift output guide (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 132
-},
-{
-"name": "nut M3 0180",
-"group": "uframe",
-"kind": "buy",
-"bom": "nutM3",
-"mat": "сталь",
-"note": "гайка M3: U-frame base — lift output guide (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 44
-},
-{
-"name": "screw M3 0181",
+"name": "screw M3 0170",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM3x10",
@@ -16660,7 +17100,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0181",
+"name": "insert M3 0170",
 "group": "uframe",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -16670,27 +17110,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0182",
-"group": "carriage",
-"kind": "buy",
-"bom": "screwM3x12",
-"mat": "сталь",
-"note": "винт M3×12 с цилиндрической головкой: carriage end plate -1 — shift cable bracket (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 88
-},
-{
-"name": "nut M3 0182",
-"group": "carriage",
-"kind": "buy",
-"bom": "nutM3",
-"mat": "сталь",
-"note": "гайка M3: carriage end plate -1 — shift cable bracket (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 44
-},
-{
-"name": "screw M2 0183",
+"name": "screw M2 0171",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16700,7 +17120,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0184",
+"name": "screw M2 0172",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16710,7 +17130,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0185",
+"name": "screw M2 0173",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16720,7 +17140,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0186",
+"name": "screw M2 0174",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16730,7 +17150,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0187",
+"name": "screw M2 0175",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16740,7 +17160,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0188",
+"name": "screw M2 0176",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16750,7 +17170,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0189",
+"name": "screw M2 0177",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16760,7 +17180,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0190",
+"name": "screw M2 0178",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16770,7 +17190,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0191",
+"name": "screw M2 0179",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -16780,7 +17200,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0192",
+"name": "screw M2 0180",
 "group": "sectors",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -16790,7 +17210,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0192",
+"name": "insert M2 0180",
 "group": "sectors",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -16800,7 +17220,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0193",
+"name": "screw M2 0181",
 "group": "sectors",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -16810,7 +17230,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0193",
+"name": "insert M2 0181",
 "group": "sectors",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -16820,7 +17240,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0194",
+"name": "screw M3 0182",
 "group": "frame",
 "kind": "buy",
 "bom": "screwPTM3x20",
@@ -16830,7 +17250,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0195",
+"name": "screw M3 0183",
 "group": "ribbon",
 "kind": "buy",
 "bom": "screwPTM3x10",
@@ -16840,7 +17260,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0196",
+"name": "screw M3 0184",
 "group": "ribbon",
 "kind": "buy",
 "bom": "screwPTM3x10",
@@ -16850,7 +17270,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0197",
+"name": "screw M3 0185",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8csk",
@@ -16860,7 +17280,7 @@
 "nv": 132
 },
 {
-"name": "insert M3 0197",
+"name": "insert M3 0185",
 "group": "keys",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -16870,7 +17290,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0198",
+"name": "screw M2 0186",
 "group": "levers",
 "kind": "buy",
 "bom": "screwM2x8",
@@ -16880,7 +17300,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0199",
+"name": "screw M2 0187",
 "group": "levers",
 "kind": "buy",
 "bom": "screwM2x8",
@@ -16890,7 +17310,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0200",
+"name": "screw M3 0188",
 "group": "sectors",
 "kind": "buy",
 "bom": "screwM3x8csk",
@@ -16900,7 +17320,7 @@
 "nv": 132
 },
 {
-"name": "insert M3 0200",
+"name": "insert M3 0188",
 "group": "sectors",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -16910,7 +17330,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0201",
+"name": "screw M2 0189",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x14",
@@ -16920,7 +17340,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0202",
+"name": "screw M3 0190",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwPTM3x12",
@@ -16930,7 +17350,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0203",
+"name": "screw M3 0191",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -16940,7 +17360,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0204",
+"name": "screw M3 0192",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM3x10",
@@ -16950,7 +17370,7 @@
 "nv": 88
 },
 {
-"name": "nut M3 0204",
+"name": "nut M3 0192",
 "group": "uframe",
 "kind": "buy",
 "bom": "nutM3",
@@ -16960,27 +17380,7 @@
 "nv": 44
 },
 {
-"name": "screw M3 0205",
-"group": "carriage",
-"kind": "buy",
-"bom": "screwM3x10",
-"mat": "сталь",
-"note": "винт M3×10 с цилиндрической головкой: carriage end plate -1 — paper rest arm -1 (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 88
-},
-{
-"name": "insert M3 0205",
-"group": "carriage",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: carriage end plate -1 — paper rest arm -1 (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 80
-},
-{
-"name": "screw M3 0206",
+"name": "screw M3 0193",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -16990,7 +17390,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0207",
+"name": "screw M3 0194",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17000,7 +17400,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0208",
+"name": "screw M3 0195",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -17010,7 +17410,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0208",
+"name": "insert M3 0195",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -17020,7 +17420,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0209",
+"name": "screw M3 0196",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -17030,7 +17430,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0209",
+"name": "insert M3 0196",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -17040,7 +17440,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0210",
+"name": "screw M3 0197",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -17050,7 +17450,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0210",
+"name": "insert M3 0197",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -17060,7 +17460,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0211",
+"name": "screw M3 0198",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -17070,7 +17470,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0211",
+"name": "insert M3 0198",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -17080,7 +17480,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0212",
+"name": "screw M3 0199",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -17090,7 +17490,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0212",
+"name": "insert M3 0199",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -17100,7 +17500,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0213",
+"name": "screw M3 0200",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x6",
@@ -17110,7 +17510,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0213",
+"name": "insert M3 0200",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x3",
@@ -17120,7 +17520,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0214",
+"name": "screw M2 0201",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -17130,7 +17530,7 @@
 "nv": 88
 },
 {
-"name": "grub M3 0215",
+"name": "grub M3 0202",
 "group": "shuttle",
 "kind": "buy",
 "bom": "grubM3x20",
@@ -17140,7 +17540,7 @@
 "nv": 44
 },
 {
-"name": "insert M3 0215",
+"name": "insert M3 0202",
 "group": "shuttle",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17150,7 +17550,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0216",
+"name": "screw M3 0203",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17160,7 +17560,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0216",
+"name": "insert M3 0203",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17170,7 +17570,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0217",
+"name": "screw M3 0204",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17180,7 +17580,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0217",
+"name": "insert M3 0204",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17190,7 +17590,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0218",
+"name": "screw M3 0205",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17200,7 +17600,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0218",
+"name": "insert M3 0205",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17210,7 +17610,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0219",
+"name": "screw M3 0206",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17220,7 +17620,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0219",
+"name": "insert M3 0206",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17230,7 +17630,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0220",
+"name": "screw M3 0207",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17240,7 +17640,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0220",
+"name": "insert M3 0207",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17250,7 +17650,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0221",
+"name": "screw M3 0208",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17260,7 +17660,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0221",
+"name": "insert M3 0208",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17270,7 +17670,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0222",
+"name": "screw M3 0209",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17280,7 +17680,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0222",
+"name": "insert M3 0209",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17290,7 +17690,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0223",
+"name": "screw M3 0210",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17300,7 +17700,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0223",
+"name": "insert M3 0210",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17310,7 +17710,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0224",
+"name": "screw M3 0211",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17320,7 +17720,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0224",
+"name": "insert M3 0211",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17330,7 +17730,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0225",
+"name": "screw M3 0212",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17340,7 +17740,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0225",
+"name": "insert M3 0212",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17350,7 +17750,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0226",
+"name": "screw M3 0213",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17360,7 +17760,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0226",
+"name": "insert M3 0213",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17370,7 +17770,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0227",
+"name": "screw M3 0214",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17380,7 +17780,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0227",
+"name": "insert M3 0214",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17390,7 +17790,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0228",
+"name": "screw M3 0215",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17400,7 +17800,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0228",
+"name": "insert M3 0215",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17410,7 +17810,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0229",
+"name": "screw M3 0216",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17420,7 +17820,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0229",
+"name": "insert M3 0216",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17430,7 +17830,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0230",
+"name": "screw M3 0217",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17440,7 +17840,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0230",
+"name": "insert M3 0217",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17450,7 +17850,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0231",
+"name": "screw M3 0218",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17460,7 +17860,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0231",
+"name": "insert M3 0218",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17470,7 +17870,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0232",
+"name": "screw M3 0219",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17480,7 +17880,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0232",
+"name": "insert M3 0219",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17490,7 +17890,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0233",
+"name": "screw M3 0220",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17500,7 +17900,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0233",
+"name": "insert M3 0220",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17510,7 +17910,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0234",
+"name": "screw M3 0221",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17520,7 +17920,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0234",
+"name": "insert M3 0221",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17530,7 +17930,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0235",
+"name": "screw M3 0222",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17540,7 +17940,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0235",
+"name": "insert M3 0222",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17550,7 +17950,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0236",
+"name": "screw M3 0223",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17560,7 +17960,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0236",
+"name": "insert M3 0223",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17570,7 +17970,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0237",
+"name": "screw M3 0224",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17580,7 +17980,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0237",
+"name": "insert M3 0224",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17590,7 +17990,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0238",
+"name": "screw M3 0225",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17600,7 +18000,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0238",
+"name": "insert M3 0225",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17610,7 +18010,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0239",
+"name": "screw M3 0226",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17620,7 +18020,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0239",
+"name": "insert M3 0226",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17630,7 +18030,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0240",
+"name": "screw M3 0227",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17640,7 +18040,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0240",
+"name": "insert M3 0227",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17650,7 +18050,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0241",
+"name": "screw M3 0228",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17660,7 +18060,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0241",
+"name": "insert M3 0228",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17670,7 +18070,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0242",
+"name": "screw M3 0229",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17680,7 +18080,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0242",
+"name": "insert M3 0229",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17690,7 +18090,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0243",
+"name": "screw M3 0230",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17700,7 +18100,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0243",
+"name": "insert M3 0230",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17710,7 +18110,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0244",
+"name": "screw M3 0231",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17720,7 +18120,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0244",
+"name": "insert M3 0231",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17730,7 +18130,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0245",
+"name": "screw M3 0232",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17740,7 +18140,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0245",
+"name": "insert M3 0232",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17750,7 +18150,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0246",
+"name": "screw M3 0233",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17760,7 +18160,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0246",
+"name": "insert M3 0233",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17770,7 +18170,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0247",
+"name": "screw M3 0234",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17780,7 +18180,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0247",
+"name": "insert M3 0234",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17790,7 +18190,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0248",
+"name": "screw M3 0235",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17800,7 +18200,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0248",
+"name": "insert M3 0235",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17810,7 +18210,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0249",
+"name": "screw M3 0236",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17820,7 +18220,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0249",
+"name": "insert M3 0236",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17830,7 +18230,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0250",
+"name": "screw M3 0237",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17840,7 +18240,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0250",
+"name": "insert M3 0237",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17850,7 +18250,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0251",
+"name": "screw M3 0238",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17860,7 +18260,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0251",
+"name": "insert M3 0238",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17870,7 +18270,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0252",
+"name": "screw M3 0239",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17880,7 +18280,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0252",
+"name": "insert M3 0239",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17890,7 +18290,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0253",
+"name": "screw M3 0240",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17900,7 +18300,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0253",
+"name": "insert M3 0240",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17910,7 +18310,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0254",
+"name": "screw M3 0241",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17920,7 +18320,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0254",
+"name": "insert M3 0241",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17930,7 +18330,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0255",
+"name": "screw M3 0242",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17940,7 +18340,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0255",
+"name": "insert M3 0242",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17950,7 +18350,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0256",
+"name": "screw M3 0243",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17960,7 +18360,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0256",
+"name": "insert M3 0243",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17970,7 +18370,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0257",
+"name": "screw M3 0244",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -17980,7 +18380,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0257",
+"name": "insert M3 0244",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -17990,7 +18390,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0258",
+"name": "screw M3 0245",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18000,7 +18400,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0258",
+"name": "insert M3 0245",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18010,7 +18410,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0259",
+"name": "screw M3 0246",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18020,7 +18420,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0259",
+"name": "insert M3 0246",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18030,7 +18430,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0260",
+"name": "screw M3 0247",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18040,7 +18440,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0260",
+"name": "insert M3 0247",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18050,7 +18450,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0261",
+"name": "screw M3 0248",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18060,7 +18460,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0261",
+"name": "insert M3 0248",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18070,7 +18470,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0262",
+"name": "screw M3 0249",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18080,7 +18480,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0262",
+"name": "insert M3 0249",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18090,7 +18490,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0263",
+"name": "screw M3 0250",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18100,7 +18500,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0263",
+"name": "insert M3 0250",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18110,7 +18510,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0264",
+"name": "screw M3 0251",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18120,7 +18520,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0264",
+"name": "insert M3 0251",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18130,7 +18530,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0265",
+"name": "screw M3 0252",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18140,7 +18540,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0265",
+"name": "insert M3 0252",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18150,7 +18550,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0266",
+"name": "screw M3 0253",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18160,7 +18560,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0266",
+"name": "insert M3 0253",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18170,7 +18570,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0267",
+"name": "screw M3 0254",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18180,7 +18580,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0267",
+"name": "insert M3 0254",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18190,7 +18590,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0268",
+"name": "screw M3 0255",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18200,7 +18600,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0268",
+"name": "insert M3 0255",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18210,7 +18610,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0269",
+"name": "screw M3 0256",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18220,7 +18620,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0269",
+"name": "insert M3 0256",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18230,7 +18630,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0270",
+"name": "screw M3 0257",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18240,7 +18640,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0270",
+"name": "insert M3 0257",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18250,7 +18650,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0271",
+"name": "screw M3 0258",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18260,7 +18660,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0271",
+"name": "insert M3 0258",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18270,7 +18670,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0272",
+"name": "screw M3 0259",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18280,7 +18680,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0272",
+"name": "insert M3 0259",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18290,7 +18690,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0273",
+"name": "screw M3 0260",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18300,7 +18700,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0273",
+"name": "insert M3 0260",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18310,7 +18710,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0274",
+"name": "screw M3 0261",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18320,7 +18720,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0274",
+"name": "insert M3 0261",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18330,7 +18730,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0275",
+"name": "screw M3 0262",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18340,7 +18740,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0275",
+"name": "insert M3 0262",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18350,7 +18750,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0276",
+"name": "screw M3 0263",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18360,7 +18760,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0276",
+"name": "insert M3 0263",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18370,7 +18770,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0277",
+"name": "screw M3 0264",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18380,7 +18780,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0277",
+"name": "insert M3 0264",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18390,7 +18790,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0278",
+"name": "screw M3 0265",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18400,7 +18800,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0278",
+"name": "insert M3 0265",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18410,7 +18810,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0279",
+"name": "screw M3 0266",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18420,7 +18820,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0279",
+"name": "insert M3 0266",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18430,7 +18830,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0280",
+"name": "screw M3 0267",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18440,7 +18840,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0280",
+"name": "insert M3 0267",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18450,7 +18850,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0281",
+"name": "screw M3 0268",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18460,7 +18860,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0281",
+"name": "insert M3 0268",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18470,7 +18870,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0282",
+"name": "screw M3 0269",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18480,7 +18880,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0282",
+"name": "insert M3 0269",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18490,7 +18890,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0283",
+"name": "screw M3 0270",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18500,7 +18900,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0283",
+"name": "insert M3 0270",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18510,7 +18910,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0284",
+"name": "screw M3 0271",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18520,7 +18920,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0284",
+"name": "insert M3 0271",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18530,7 +18930,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0285",
+"name": "screw M3 0272",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18540,7 +18940,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0285",
+"name": "insert M3 0272",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18550,7 +18950,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0286",
+"name": "screw M3 0273",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18560,7 +18960,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0286",
+"name": "insert M3 0273",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18570,7 +18970,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0287",
+"name": "screw M3 0274",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18580,7 +18980,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0287",
+"name": "insert M3 0274",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18590,7 +18990,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0288",
+"name": "screw M3 0275",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18600,7 +19000,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0288",
+"name": "insert M3 0275",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18610,7 +19010,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0289",
+"name": "screw M3 0276",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18620,7 +19020,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0289",
+"name": "insert M3 0276",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18630,7 +19030,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0290",
+"name": "screw M3 0277",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18640,7 +19040,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0290",
+"name": "insert M3 0277",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18650,7 +19050,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0291",
+"name": "screw M3 0278",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18660,7 +19060,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0291",
+"name": "insert M3 0278",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18670,7 +19070,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0292",
+"name": "screw M3 0279",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18680,7 +19080,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0292",
+"name": "insert M3 0279",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18690,7 +19090,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0293",
+"name": "screw M3 0280",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18700,7 +19100,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0293",
+"name": "insert M3 0280",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18710,7 +19110,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0294",
+"name": "screw M3 0281",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18720,7 +19120,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0294",
+"name": "insert M3 0281",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18730,7 +19130,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0295",
+"name": "screw M3 0282",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18740,7 +19140,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0295",
+"name": "insert M3 0282",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18750,7 +19150,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0296",
+"name": "screw M3 0283",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18760,7 +19160,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0296",
+"name": "insert M3 0283",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18770,7 +19170,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0297",
+"name": "screw M3 0284",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18780,7 +19180,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0297",
+"name": "insert M3 0284",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18790,7 +19190,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0298",
+"name": "screw M3 0285",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18800,7 +19200,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0298",
+"name": "insert M3 0285",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18810,7 +19210,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0299",
+"name": "screw M3 0286",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18820,7 +19220,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0299",
+"name": "insert M3 0286",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18830,7 +19230,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0300",
+"name": "screw M3 0287",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18840,7 +19240,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0300",
+"name": "insert M3 0287",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18850,7 +19250,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0301",
+"name": "screw M3 0288",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18860,7 +19260,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0301",
+"name": "insert M3 0288",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18870,7 +19270,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0302",
+"name": "screw M3 0289",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18880,7 +19280,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0302",
+"name": "insert M3 0289",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18890,7 +19290,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0303",
+"name": "screw M3 0290",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18900,7 +19300,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0303",
+"name": "insert M3 0290",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18910,7 +19310,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0304",
+"name": "screw M3 0291",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18920,7 +19320,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0304",
+"name": "insert M3 0291",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18930,7 +19330,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0305",
+"name": "screw M3 0292",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18940,7 +19340,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0305",
+"name": "insert M3 0292",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18950,7 +19350,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0306",
+"name": "screw M3 0293",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18960,7 +19360,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0306",
+"name": "insert M3 0293",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18970,7 +19370,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0307",
+"name": "screw M3 0294",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -18980,7 +19380,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0307",
+"name": "insert M3 0294",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -18990,7 +19390,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0308",
+"name": "screw M3 0295",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19000,7 +19400,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0308",
+"name": "insert M3 0295",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19010,7 +19410,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0309",
+"name": "screw M3 0296",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19020,7 +19420,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0309",
+"name": "insert M3 0296",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19030,7 +19430,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0310",
+"name": "screw M3 0297",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19040,7 +19440,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0310",
+"name": "insert M3 0297",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19050,7 +19450,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0311",
+"name": "screw M3 0298",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19060,7 +19460,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0311",
+"name": "insert M3 0298",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19070,7 +19470,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0312",
+"name": "screw M3 0299",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19080,7 +19480,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0312",
+"name": "insert M3 0299",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19090,7 +19490,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0313",
+"name": "screw M3 0300",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19100,7 +19500,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0313",
+"name": "insert M3 0300",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19110,7 +19510,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0314",
+"name": "screw M3 0301",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19120,7 +19520,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0314",
+"name": "insert M3 0301",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19130,7 +19530,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0315",
+"name": "screw M3 0302",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19140,7 +19540,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0315",
+"name": "insert M3 0302",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19150,7 +19550,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0316",
+"name": "screw M3 0303",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19160,7 +19560,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0316",
+"name": "insert M3 0303",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19170,7 +19570,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0317",
+"name": "screw M3 0304",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19180,7 +19580,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0317",
+"name": "insert M3 0304",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19190,7 +19590,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0318",
+"name": "screw M3 0305",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19200,7 +19600,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0318",
+"name": "insert M3 0305",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19210,7 +19610,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0319",
+"name": "screw M3 0306",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19220,7 +19620,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0319",
+"name": "insert M3 0306",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19230,7 +19630,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0320",
+"name": "screw M3 0307",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19240,7 +19640,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0320",
+"name": "insert M3 0307",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19250,7 +19650,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0321",
+"name": "screw M3 0308",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19260,7 +19660,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0321",
+"name": "insert M3 0308",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19270,7 +19670,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0322",
+"name": "screw M3 0309",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19280,7 +19680,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0322",
+"name": "insert M3 0309",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19290,7 +19690,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0323",
+"name": "screw M3 0310",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19300,7 +19700,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0323",
+"name": "insert M3 0310",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19310,7 +19710,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0324",
+"name": "screw M3 0311",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19320,7 +19720,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0324",
+"name": "insert M3 0311",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19330,7 +19730,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0325",
+"name": "screw M3 0312",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19340,7 +19740,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0325",
+"name": "insert M3 0312",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19350,7 +19750,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0326",
+"name": "screw M3 0313",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19360,7 +19760,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0326",
+"name": "insert M3 0313",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19370,7 +19770,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0327",
+"name": "screw M3 0314",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19380,7 +19780,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0327",
+"name": "insert M3 0314",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19390,7 +19790,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0328",
+"name": "screw M3 0315",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19400,7 +19800,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0328",
+"name": "insert M3 0315",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19410,7 +19810,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0329",
+"name": "screw M3 0316",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19420,7 +19820,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0329",
+"name": "insert M3 0316",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19430,27 +19830,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0330",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM3x8",
-"mat": "сталь",
-"note": "винт для пластика M3×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case lip 1 — case top band -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M3 0331",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM3x8",
-"mat": "сталь",
-"note": "винт для пластика M3×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case lip 1 — case top band -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M3 0332",
+"name": "screw M3 0317",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19460,7 +19840,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0332",
+"name": "insert M3 0317",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19470,7 +19850,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0333",
+"name": "screw M3 0318",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19480,7 +19860,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0333",
+"name": "insert M3 0318",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19490,7 +19870,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0334",
+"name": "screw M3 0319",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19500,7 +19880,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0335",
+"name": "screw M3 0320",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19510,7 +19890,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0336",
+"name": "screw M3 0321",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19520,7 +19900,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0336",
+"name": "insert M3 0321",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19530,7 +19910,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0337",
+"name": "screw M3 0322",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19540,7 +19920,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0337",
+"name": "insert M3 0322",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19550,7 +19930,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0338",
+"name": "screw M3 0323",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19560,7 +19940,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0339",
+"name": "screw M3 0324",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19570,7 +19950,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0340",
+"name": "screw M3 0325",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19580,7 +19960,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0341",
+"name": "screw M3 0326",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19590,7 +19970,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0341",
+"name": "insert M3 0326",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19600,7 +19980,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0342",
+"name": "screw M3 0327",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19610,7 +19990,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0342",
+"name": "insert M3 0327",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19620,7 +20000,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0343",
+"name": "screw M3 0328",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19630,7 +20010,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0344",
+"name": "screw M3 0329",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19640,7 +20020,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0345",
+"name": "screw M3 0330",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19650,7 +20030,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0346",
+"name": "screw M3 0331",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19660,7 +20040,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0347",
+"name": "screw M3 0332",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19670,7 +20050,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0348",
+"name": "screw M3 0333",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19680,7 +20060,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0349",
+"name": "screw M3 0334",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19690,7 +20070,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0349",
+"name": "insert M3 0334",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19700,7 +20080,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0350",
+"name": "screw M3 0335",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19710,7 +20090,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0351",
+"name": "screw M3 0336",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19720,7 +20100,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0352",
+"name": "screw M3 0337",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19730,7 +20110,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0352",
+"name": "insert M3 0337",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19740,7 +20120,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0353",
+"name": "screw M3 0338",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19750,7 +20130,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0353",
+"name": "insert M3 0338",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19760,7 +20140,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0354",
+"name": "screw M3 0339",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19770,7 +20150,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0355",
+"name": "screw M3 0340",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19780,7 +20160,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0356",
+"name": "screw M3 0341",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19790,7 +20170,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0357",
+"name": "screw M3 0342",
 "group": "case",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -19800,7 +20180,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0357",
+"name": "insert M3 0342",
 "group": "case",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -19810,7 +20190,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0358",
+"name": "screw M3 0343",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19820,7 +20200,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0359",
+"name": "screw M3 0344",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19830,7 +20210,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0360",
+"name": "screw M3 0345",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19840,7 +20220,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0361",
+"name": "screw M3 0346",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19850,7 +20230,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0362",
+"name": "screw M3 0347",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19860,7 +20240,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0363",
+"name": "screw M3 0348",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19870,7 +20250,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0364",
+"name": "screw M2 0349",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM2x10",
@@ -19880,7 +20260,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0365",
+"name": "screw M2 0350",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM2x10",
@@ -19890,7 +20270,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0366",
+"name": "screw M2 0351",
 "group": "case",
 "kind": "buy",
 "bom": "screwPTM2x10",
@@ -19900,7 +20280,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0367",
+"name": "screw M3 0352",
 "group": "levers",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19910,7 +20290,7 @@
 "nv": 88
 },
 {
-"name": "washer M3 0367",
+"name": "washer M3 0352",
 "group": "levers",
 "kind": "buy",
 "bom": "washerM3_DIN9021",
@@ -19920,7 +20300,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0368",
+"name": "screw M3 0353",
 "group": "levers",
 "kind": "buy",
 "bom": "screwPTM3x8",
@@ -19930,7 +20310,7 @@
 "nv": 88
 },
 {
-"name": "washer M3 0368",
+"name": "washer M3 0353",
 "group": "levers",
 "kind": "buy",
 "bom": "washerM3_DIN9021",
@@ -19940,7 +20320,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0369",
+"name": "screw M3 0354",
 "group": "select",
 "kind": "buy",
 "bom": "screwPTM3x8csk",
@@ -19950,7 +20330,7 @@
 "nv": 124
 },
 {
-"name": "bracket M5 0370",
+"name": "bracket M5 0355",
 "group": "frame",
 "kind": "buy",
 "bom": "corner2020",
@@ -19960,7 +20340,7 @@
 "nv": 107
 },
 {
-"name": "screw M5 0370/1",
+"name": "screw M5 0355/1",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -19970,7 +20350,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0370/1",
+"name": "T-nut M5 0355/1",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -19980,7 +20360,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0370/2",
+"name": "screw M5 0355/2",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -19990,7 +20370,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0370/2",
+"name": "T-nut M5 0355/2",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -20000,7 +20380,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0371",
+"name": "screw M5 0356",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x35csk",
@@ -20010,7 +20390,7 @@
 "nv": 132
 },
 {
-"name": "screw M5 0372",
+"name": "screw M5 0357",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x35csk",
@@ -20020,7 +20400,7 @@
 "nv": 132
 },
 {
-"name": "screw M2 0373",
+"name": "screw M2 0358",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20030,7 +20410,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0373",
+"name": "insert M2 0358",
 "group": "keys",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -20040,7 +20420,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0374",
+"name": "screw M2 0359",
 "group": "drive",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20050,7 +20430,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0374",
+"name": "insert M2 0359",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -20060,7 +20440,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0375",
+"name": "screw M2 0360",
 "group": "select",
 "kind": "buy",
 "bom": "screwM2x25",
@@ -20070,7 +20450,7 @@
 "nv": 88
 },
 {
-"name": "nut M2 0375",
+"name": "nut M2 0360",
 "group": "select",
 "kind": "buy",
 "bom": "nutM2",
@@ -20080,7 +20460,7 @@
 "nv": 44
 },
 {
-"name": "screw M2 0376",
+"name": "screw M2 0361",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwM2x8",
@@ -20090,7 +20470,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0376",
+"name": "insert M2 0361",
 "group": "carriage",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -20100,27 +20480,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0377",
-"group": "carriage",
-"kind": "buy",
-"bom": "screwM2x18",
-"mat": "сталь",
-"note": "винт M2×18 с цилиндрической головкой: paper rest arm -1 — paper rest (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 88
-},
-{
-"name": "insert M2 0377",
-"group": "carriage",
-"kind": "buy",
-"bom": "insertM2x4",
-"mat": "латунь",
-"note": "резьбовая вставка M2: paper rest arm -1 — paper rest (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 80
-},
-{
-"name": "screw M2 0378",
+"name": "screw M2 0362",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM2x18",
@@ -20130,7 +20490,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0379",
+"name": "screw M2 0363",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwPTM2x18",
@@ -20140,7 +20500,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0380",
+"name": "screw M2 0364",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwPTM2x10",
@@ -20150,7 +20510,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0381",
+"name": "screw M3 0365",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8csk",
@@ -20160,7 +20520,7 @@
 "nv": 132
 },
 {
-"name": "insert M3 0381",
+"name": "insert M3 0365",
 "group": "keys",
 "kind": "buy",
 "bom": "insertM3x4",
@@ -20170,7 +20530,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0382",
+"name": "screw M3 0366",
 "group": "keys",
 "kind": "buy",
 "bom": "screwM3x8csk",
@@ -20180,7 +20540,7 @@
 "nv": 132
 },
 {
-"name": "insert M3 0382",
+"name": "insert M3 0366",
 "group": "keys",
 "kind": "buy",
 "bom": "insertM3x4",
@@ -20190,7 +20550,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0383",
+"name": "screw M2 0367",
 "group": "shuttle",
 "kind": "buy",
 "bom": "screwPTM2x6",
@@ -20200,7 +20560,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0384",
+"name": "screw M3 0368",
 "group": "carriage",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20210,7 +20570,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0384",
+"name": "insert M3 0368",
 "group": "carriage",
 "kind": "buy",
 "bom": "insertM3x4",
@@ -20220,7 +20580,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0385",
+"name": "screw M2 0369",
 "group": "sectors",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20230,7 +20590,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0385",
+"name": "insert M2 0369",
 "group": "sectors",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -20240,7 +20600,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0386",
+"name": "screw M2 0370",
 "group": "sectors",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20250,7 +20610,7 @@
 "nv": 88
 },
 {
-"name": "nut M2 0386",
+"name": "nut M2 0370",
 "group": "sectors",
 "kind": "buy",
 "bom": "nutM2",
@@ -20260,7 +20620,7 @@
 "nv": 44
 },
 {
-"name": "screw M2 0387",
+"name": "screw M2 0371",
 "group": "select",
 "kind": "buy",
 "bom": "screwPTM2x5",
@@ -20270,7 +20630,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0388",
+"name": "screw M2 0372",
 "group": "select",
 "kind": "buy",
 "bom": "screwPTM2x5",
@@ -20280,7 +20640,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0389",
+"name": "screw M3 0373",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20290,7 +20650,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0390",
+"name": "screw M3 0374",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20300,7 +20660,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0391",
+"name": "screw M2 0375",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x12",
@@ -20310,7 +20670,7 @@
 "nv": 88
 },
 {
-"name": "nut M2 0391",
+"name": "nut M2 0375",
 "group": "uframe",
 "kind": "buy",
 "bom": "nutM2",
@@ -20320,7 +20680,7 @@
 "nv": 44
 },
 {
-"name": "grub M3 0392",
+"name": "grub M3 0376",
 "group": "shuttle",
 "kind": "buy",
 "bom": "grubM3x20",
@@ -20330,7 +20690,7 @@
 "nv": 44
 },
 {
-"name": "insert M3 0392",
+"name": "insert M3 0376",
 "group": "shuttle",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -20340,7 +20700,7 @@
 "nv": 80
 },
 {
-"name": "screw M2 0393",
+"name": "screw M2 0377",
 "group": "select",
 "kind": "buy",
 "bom": "screwPTM2x5",
@@ -20350,7 +20710,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0394",
+"name": "screw M2 0378",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20360,7 +20720,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0395",
+"name": "screw M2 0379",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20370,7 +20730,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0396",
+"name": "screw M2 0380",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20380,7 +20740,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0397",
+"name": "screw M2 0381",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20390,7 +20750,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0398",
+"name": "screw M2 0382",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x6",
@@ -20400,27 +20760,7 @@
 "nv": 88
 },
 {
-"name": "screw M3 0399",
-"group": "esc",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: zero stop M bridge — escapement bracket (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0399",
-"group": "esc",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: zero stop M bridge — escapement bracket (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M5 0400",
+"name": "screw M5 0383",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x10",
@@ -20430,7 +20770,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0400",
+"name": "T-nut M5 0383",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -20440,7 +20780,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0401",
+"name": "screw M5 0384",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -20450,7 +20790,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0401",
+"name": "T-nut M5 0384",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -20460,7 +20800,7 @@
 "nv": 40
 },
 {
-"name": "screw M5 0402",
+"name": "screw M5 0385",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x8",
@@ -20470,7 +20810,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0402",
+"name": "T-nut M5 0385",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -20480,7 +20820,7 @@
 "nv": 40
 },
 {
-"name": "screw M2 0403",
+"name": "screw M2 0386",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x12",
@@ -20490,7 +20830,7 @@
 "nv": 88
 },
 {
-"name": "nut M2 0403",
+"name": "nut M2 0386",
 "group": "uframe",
 "kind": "buy",
 "bom": "nutM2",
@@ -20500,7 +20840,7 @@
 "nv": 44
 },
 {
-"name": "screw M3 0404",
+"name": "screw M3 0387",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwPTM3x12",
@@ -20510,7 +20850,7 @@
 "nv": 88
 },
 {
-"name": "screw M5 0405",
+"name": "screw M5 0388",
 "group": "frame",
 "kind": "buy",
 "bom": "screwM5x10",
@@ -20520,7 +20860,7 @@
 "nv": 92
 },
 {
-"name": "T-nut M5 0405",
+"name": "T-nut M5 0388",
 "group": "frame",
 "kind": "buy",
 "bom": "tnutM5_2020",
@@ -20530,7 +20870,7 @@
 "nv": 40
 },
 {
-"name": "screw M3 0406",
+"name": "screw M3 0389",
 "group": "esc",
 "kind": "buy",
 "bom": "screwM3x8csk",
@@ -20540,12 +20880,292 @@
 "nv": 132
 },
 {
-"name": "insert M3 0406",
+"name": "insert M3 0389",
 "group": "esc",
 "kind": "buy",
 "bom": "insertM3x5",
 "mat": "латунь",
 "note": "резьбовая вставка M3: back switch block — rocker bracket (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M2 0390",
+"group": "carriage",
+"kind": "buy",
+"bom": "screwPTM2x8",
+"mat": "сталь",
+"note": "винт для пластика M2×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper guide cheek -1 — paper guide (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 88
+},
+{
+"name": "screw M3 0391",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 065 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0391",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 065 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0392",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 065 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0392",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 065 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M2 0393",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x6",
+"mat": "сталь",
+"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall -1 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M2 0394",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x6",
+"mat": "сталь",
+"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall -1 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M3 0395",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 066 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0395",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 066 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0396",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 066 — case top band -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0396",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 066 — case top band -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0397",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 067 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0397",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 067 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0398",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 067 — case top band -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0398",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 067 — case top band -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M2 0399",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x6",
+"mat": "сталь",
+"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall +1 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M2 0400",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x6",
+"mat": "сталь",
+"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall +1 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M3 0401",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 068 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0401",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 068 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0402",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 068 — case top band +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0402",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 068 — case top band +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0403",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 069 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0403",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 069 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0404",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 069 — case top band +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0404",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 069 — case top band +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M2 0405",
+"group": "carriage",
+"kind": "buy",
+"bom": "screwPTM2x18",
+"mat": "сталь",
+"note": "винт для пластика M2×18 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper rest arm -1 — paper rest (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 88
+},
+{
+"name": "screw M3 0406",
+"group": "esc",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: zero stop M bridge — escapement bracket (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0406",
+"group": "esc",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: zero stop M bridge — escapement bracket (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },
@@ -20591,256 +21211,6 @@
 },
 {
 "name": "screw M2 0409",
-"group": "carriage",
-"kind": "buy",
-"bom": "screwPTM2x8",
-"mat": "сталь",
-"note": "винт для пластика M2×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper guide cheek -1 — paper guide (ред. 0.16b, fasteners.py)",
-"mov": "carriage",
-"nv": 88
-},
-{
-"name": "screw M3 0410",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 065 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0410",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 065 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0411",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 065 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0411",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 065 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M2 0412",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM2x6",
-"mat": "сталь",
-"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall -1 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M2 0413",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM2x6",
-"mat": "сталь",
-"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall -1 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M3 0414",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 066 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0414",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 066 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0415",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 066 — case top band -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0415",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 066 — case top band -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0416",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 067 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0416",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 067 — case keyboard deck 1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0417",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 067 — case top band -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0417",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 067 — case top band -1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M2 0418",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM2x6",
-"mat": "сталь",
-"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall +1 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M2 0419",
-"group": "case",
-"kind": "buy",
-"bom": "screwPTM2x6",
-"mat": "сталь",
-"note": "винт для пластика M2×6 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case tower wall +1 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "screw M3 0420",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 068 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0420",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 068 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0421",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 068 — case top band +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0421",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 068 — case top band +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0422",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 069 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0422",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 069 — case keyboard deck 2 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M3 0423",
-"group": "case",
-"kind": "buy",
-"bom": "screwM3x8",
-"mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: case seam plate 069 — case top band +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 88
-},
-{
-"name": "insert M3 0423",
-"group": "case",
-"kind": "buy",
-"bom": "insertM3x5",
-"mat": "латунь",
-"note": "резьбовая вставка M3: case seam plate 069 — case top band +1 (ред. 0.16b, fasteners.py)",
-"mov": "fixed",
-"nv": 80
-},
-{
-"name": "screw M2 0424",
 "group": "select",
 "kind": "buy",
 "bom": "screwM2x25",
@@ -20850,7 +21220,7 @@
 "nv": 88
 },
 {
-"name": "nut M2 0424",
+"name": "nut M2 0409",
 "group": "select",
 "kind": "buy",
 "bom": "nutM2",
@@ -20860,7 +21230,7 @@
 "nv": 44
 },
 {
-"name": "screw M2 0425",
+"name": "screw M2 0410",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x8",
@@ -20870,7 +21240,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0426",
+"name": "screw M2 0411",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x8",
@@ -20880,7 +21250,7 @@
 "nv": 88
 },
 {
-"name": "screw M2 0427",
+"name": "screw M2 0412",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x8",
@@ -20890,7 +21260,27 @@
 "nv": 88
 },
 {
-"name": "screw M2 0428",
+"name": "screw M3 0413",
+"group": "reader",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: U-frame base — reading post (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "insert M3 0413",
+"group": "reader",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: U-frame base — reading post (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 80
+},
+{
+"name": "screw M2 0414",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x4csk",
@@ -20900,7 +21290,7 @@
 "nv": 132
 },
 {
-"name": "screw M2 0429",
+"name": "screw M2 0415",
 "group": "uframe",
 "kind": "buy",
 "bom": "screwM2x4csk",
@@ -20910,7 +21300,87 @@
 "nv": 132
 },
 {
-"name": "screw M2 0430",
+"name": "screw M3 0416",
+"group": "reader",
+"kind": "buy",
+"bom": "screwM3x6",
+"mat": "сталь",
+"note": "винт M3×6 с цилиндрической головкой: reading cord frame — reading stem and arm (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "insert M3 0416",
+"group": "reader",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: reading cord frame — reading stem and arm (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 80
+},
+{
+"name": "screw M3 0417",
+"group": "reader",
+"kind": "buy",
+"bom": "screwM3x6",
+"mat": "сталь",
+"note": "винт M3×6 с цилиндрической головкой: reading cord frame — reading stem and arm (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "insert M3 0417",
+"group": "reader",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: reading cord frame — reading stem and arm (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 80
+},
+{
+"name": "screw M3 0418",
+"group": "carriage",
+"kind": "buy",
+"bom": "screwPTM3x10csk",
+"mat": "сталь",
+"note": "винт для пластика M3×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): line space guide — carriage end plate -1 (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 124
+},
+{
+"name": "screw M3 0419",
+"group": "carriage",
+"kind": "buy",
+"bom": "screwM3x10",
+"mat": "сталь",
+"note": "винт M3×10 с цилиндрической головкой: carriage end plate -1 — paper rest arm -1 (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 88
+},
+{
+"name": "insert M3 0419",
+"group": "carriage",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: carriage end plate -1 — paper rest arm -1 (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 80
+},
+{
+"name": "screw M2 0420",
+"group": "carriage",
+"kind": "buy",
+"bom": "screwPTM2x10",
+"mat": "сталь",
+"note": "винт для пластика M2×10 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): carriage end plate -1 — shift cable bracket (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 88
+},
+{
+"name": "screw M2 0421",
 "group": "drive",
 "kind": "buy",
 "bom": "screwM2x10",
@@ -20920,7 +21390,7 @@
 "nv": 88
 },
 {
-"name": "insert M2 0430",
+"name": "insert M2 0421",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM2x4",
@@ -20930,7 +21400,7 @@
 "nv": 80
 },
 {
-"name": "screw M3 0431",
+"name": "screw M3 0422",
 "group": "drive",
 "kind": "buy",
 "bom": "screwM3x8",
@@ -20940,7 +21410,7 @@
 "nv": 88
 },
 {
-"name": "insert M3 0431",
+"name": "insert M3 0422",
 "group": "drive",
 "kind": "buy",
 "bom": "insertM3x5",
@@ -20948,5 +21418,225 @@
 "note": "резьбовая вставка M3: cam rod guide — cycle bearing block 171 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
+},
+{
+"name": "screw M3 0423",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0423",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: N wire housing block — motor cheek 175 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0424",
+"group": "carriage",
+"kind": "buy",
+"bom": "screwM3x14",
+"mat": "сталь",
+"note": "винт M3×14 с цилиндрической головкой: carriage end plate -1 — paper guide cheek -1 (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 88
+},
+{
+"name": "nut M3 0424",
+"group": "carriage",
+"kind": "buy",
+"bom": "nutM3",
+"mat": "сталь",
+"note": "гайка M3: carriage end plate -1 — paper guide cheek -1 (ред. 0.16b, fasteners.py)",
+"mov": "carriage",
+"nv": 44
+},
+{
+"name": "sheath G",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса G: кулачок escG → щиток пальца U: Ø2,5 мм со фторопластовым вкладышем, 92 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 566
+},
+{
+"name": "sheath A",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса A: кулачок escG → вилка клина M: Ø2,5 мм со фторопластовым вкладышем, 163 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 1519
+},
+{
+"name": "sheath escR",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса R: кулачок escR → сектор памяти спуска: Ø2,5 мм со фторопластовым вкладышем, 181 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2073
+},
+{
+"name": "sheath Ab",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса Ab: клавиша «назад» → вилка клина: Ø2,5 мм со фторопластовым вкладышем, 260 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2809
+},
+{
+"name": "sheath Rb",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса Rb: клавиша «назад» → сектор: Ø2,5 мм со фторопластовым вкладышем, 278 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2703
+},
+{
+"name": "sheath D",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса D: кулачок escD → собачка спуска: Ø2,5 мм со фторопластовым вкладышем, 152 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2382
+},
+{
+"name": "sheath release",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса освобождение каретки: клавиша → собачка спуска: Ø2,5 мм со фторопластовым вкладышем, 647 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 1684
+},
+{
+"name": "sheath W latch",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса задвижка тяги Y: запорная тяга → собачка: Ø2,5 мм со фторопластовым вкладышем, 499 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2835
+},
+{
+"name": "sheath margin lock",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса запор на правом поле: запорная тяга → защёлка: Ø2,5 мм со фторопластовым вкладышем, 286 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 3528
+},
+{
+"name": "sheath O",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса O: повторитель рамки O → каретка сдвига: Ø2,5 мм со фторопластовым вкладышем, 141 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2456
+},
+{
+"name": "sheath shift",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса сдвиг: каретка сдвига → качалка на валике: Ø2,5 мм со фторопластовым вкладышем, 630 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 3226
+},
+{
+"name": "sheath N",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса N: рычаг N → палец сдвига: Ø2,5 мм со фторопластовым вкладышем, 462 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2977
+},
+{
+"name": "sheath reset",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса сброс: подъёмник собачек B, C → собачка H: Ø2,5 мм со фторопластовым вкладышем, 448 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2181
+},
+{
+"name": "sheath read W",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса W: щуп W → тяга Y: Ø2,5 мм со фторопластовым вкладышем, 579 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 4275
+},
+{
+"name": "sheath read B",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса B: щуп B → ползунок B: Ø2,5 мм со фторопластовым вкладышем, 505 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 3962
+},
+{
+"name": "sheath read C",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса C: щуп C → ползунок C: Ø2,5 мм со фторопластовым вкладышем, 488 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2142
+},
+{
+"name": "sheath read H",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса H: щуп H → ползунок H: Ø2,5 мм со фторопластовым вкладышем, 580 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 5440
+},
+{
+"name": "sheath read R",
+"group": "sheath",
+"kind": "buy",
+"bom": "bowden_housing_2_5",
+"mat": "сталь/ПТФЭ",
+"note": "оболочка троса R: коромысло кулачка чтения → тяга отвода: Ø2,5 мм со фторопластовым вкладышем, 396 мм; внутри шнур Dyneema 0,5 мм (ред. 0.17a)",
+"mov": "fixed",
+"nv": 2889
 }
 ]

@@ -70,7 +70,7 @@
    16.4
   ],
   "fits": true,
-  "vol": 2659.0,
+  "vol": 2647.0,
   "mass": 3.4,
   "first": "carriage release bracket",
   "names": [
@@ -750,7 +750,7 @@
    34.5
   ],
   "fits": true,
-  "vol": 84047.0,
+  "vol": 84054.0,
   "mass": 106.7,
   "first": "motor cheek 175",
   "names": [
@@ -905,12 +905,12 @@
   "bom": "cam_escD",
   "qty": 1,
   "dims": [
-   22.4,
+   22.5,
    22.5,
    6.4
   ],
   "fits": true,
-  "vol": 1560.0,
+  "vol": 1555.0,
   "mass": 2.0,
   "first": "cam escD",
   "names": [
@@ -930,7 +930,7 @@
    6.4
   ],
   "fits": true,
-  "vol": 1717.0,
+  "vol": 1713.0,
   "mass": 2.2,
   "first": "cam escG",
   "names": [
@@ -4134,13 +4134,13 @@
   "bom": "read_slide_stop",
   "qty": 1,
   "dims": [
-   25.1,
-   25.2,
+   23.2,
+   23.0,
    6.0
   ],
   "fits": true,
-  "vol": 1249.0,
-  "mass": 1.6,
+  "vol": 1401.0,
+  "mass": 1.8,
   "first": "read slide stops",
   "names": [
    "read slide stops"
@@ -4156,10 +4156,10 @@
   "dims": [
    29.0,
    29.0,
-   4.0
+   4.5
   ],
   "fits": true,
-  "vol": 1237.0,
+  "vol": 1241.0,
   "mass": 1.6,
   "first": "read slide B",
   "names": [
@@ -4176,10 +4176,10 @@
   "dims": [
    29.0,
    29.0,
-   4.0
+   4.5
   ],
   "fits": true,
-  "vol": 1237.0,
+  "vol": 1241.0,
   "mass": 1.6,
   "first": "read slide C",
   "names": [
@@ -4199,7 +4199,7 @@
    19.0
   ],
   "fits": true,
-  "vol": 8104.0,
+  "vol": 8081.0,
   "mass": 10.3,
   "first": "reading post",
   "names": [
@@ -4214,13 +4214,13 @@
   "bom": "read_stem",
   "qty": 1,
   "dims": [
-   90.3,
    90.7,
-   10.0
+   91.2,
+   17.6
   ],
   "fits": true,
-  "vol": 3893.0,
-  "mass": 4.9,
+  "vol": 4560.0,
+  "mass": 5.8,
   "first": "reading stem and arm",
   "names": [
    "reading stem and arm"
@@ -4236,10 +4236,10 @@
   "dims": [
    39.7,
    51.0,
-   13.9
+   17.7
   ],
   "fits": true,
-  "vol": 2835.0,
+  "vol": 2814.0,
   "mass": 3.6,
   "first": "reading head",
   "names": [
@@ -4265,6 +4265,66 @@
   "names": [
    "reading head back stop -1",
    "reading head back stop +1"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0808",
+  "file": "0808_read_cord_frame__reading_cord_frame.stl",
+  "bom": "read_cord_frame",
+  "qty": 1,
+  "dims": [
+   78.6,
+   78.6,
+   17.6
+  ],
+  "fits": true,
+  "vol": 6712.0,
+  "mass": 8.5,
+  "first": "reading cord frame",
+  "names": [
+   "reading cord frame"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0809",
+  "file": "0809_read_cord_hanger__reading_cord_hanger_+1.stl",
+  "bom": "read_cord_hanger",
+  "qty": 1,
+  "dims": [
+   9.1,
+   9.1,
+   1.5
+  ],
+  "fits": true,
+  "vol": 15.0,
+  "mass": 0.0,
+  "first": "reading cord hanger +1",
+  "names": [
+   "reading cord hanger +1"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0810",
+  "file": "0810_read_cord_hanger__reading_cord_hanger_-1.stl",
+  "bom": "read_cord_hanger",
+  "qty": 1,
+  "dims": [
+   4.9,
+   2.8,
+   1.5
+  ],
+  "fits": true,
+  "vol": 8.0,
+  "mass": 0.0,
+  "first": "reading cord hanger -1",
+  "names": [
+   "reading cord hanger -1"
   ],
   "number_on": null,
   "bodies": 1
@@ -4520,7 +4580,7 @@
    46.0
   ],
   "fits": true,
-  "vol": 38524.0,
+  "vol": 38518.0,
   "mass": 48.9,
   "first": "escapement bracket",
   "names": [
@@ -4615,8 +4675,8 @@
   "bom": "zero_m_bridge",
   "qty": 1,
   "dims": [
-   21.3,
-   21.4,
+   20.0,
+   20.2,
    3.6
   ],
   "fits": true,
@@ -5746,12 +5806,12 @@
   "bom": "wlever_rotate_2",
   "qty": 1,
   "dims": [
-   31.0,
-   31.3,
+   30.4,
+   30.6,
    5.0
   ],
   "fits": true,
-  "vol": 337.0,
+  "vol": 328.0,
   "mass": 0.4,
   "first": "rotate summing lever 2",
   "names": [
@@ -5846,13 +5906,13 @@
   "bom": "lift_out_guide",
   "qty": 1,
   "dims": [
-   45.4,
-   45.8,
+   45.2,
+   44.7,
    7.6
   ],
   "fits": true,
-  "vol": 1216.0,
-  "mass": 1.5,
+  "vol": 1127.0,
+  "mass": 1.4,
   "first": "lift output guide",
   "names": [
    "lift output guide"
@@ -6371,8 +6431,8 @@
    12.0
   ],
   "fits": true,
-  "vol": 436.0,
-  "mass": 0.6,
+  "vol": 419.0,
+  "mass": 0.5,
   "first": "O wire clip",
   "names": [
    "O wire clip"
@@ -6386,13 +6446,13 @@
   "bom": "h_bracket",
   "qty": 1,
   "dims": [
-   131.0,
+   132.5,
    95.1,
    40.0
   ],
   "fits": true,
-  "vol": 54677.0,
-  "mass": 69.4,
+  "vol": 54576.0,
+  "mass": 69.3,
   "first": "H bracket",
   "names": [
    "H bracket"
@@ -6426,13 +6486,13 @@
   "bom": "h_carrier",
   "qty": 1,
   "dims": [
-   16.7,
-   16.6,
+   24.5,
+   24.4,
    6.0
   ],
   "fits": true,
-  "vol": 712.0,
-  "mass": 0.9,
+  "vol": 855.0,
+  "mass": 1.1,
   "first": "H carrier",
   "names": [
    "H carrier"
@@ -6506,12 +6566,12 @@
   "bom": "n_wire_block",
   "qty": 1,
   "dims": [
-   15.4,
-   15.2,
-   3.5
+   15.8,
+   15.7,
+   4.5
   ],
   "fits": true,
-  "vol": 359.0,
+  "vol": 391.0,
   "mass": 0.5,
   "first": "N wire housing block",
   "names": [
@@ -7166,13 +7226,13 @@
   "bom": "shift_cable_br",
   "qty": 1,
   "dims": [
-   6.4,
-   5.9,
-   4.6
+   4.6,
+   11.0,
+   4.0
   ],
   "fits": true,
-  "vol": 57.0,
-  "mass": 0.1,
+  "vol": 153.0,
+  "mass": 0.2,
   "first": "shift cable bracket",
   "names": [
    "shift cable bracket"
@@ -7231,7 +7291,7 @@
    116.0
   ],
   "fits": true,
-  "vol": 141814.0,
+  "vol": 141805.0,
   "mass": 180.1,
   "first": "carriage end plate -1",
   "names": [
@@ -7246,18 +7306,18 @@
   "bom": "ls_guide",
   "qty": 1,
   "dims": [
-   60.9,
-   61.4,
+   73.4,
+   73.6,
    6.3
   ],
   "fits": true,
-  "vol": 5366.0,
-  "mass": 6.8,
+  "vol": 6878.0,
+  "mass": 8.7,
   "first": "line space guide",
   "names": [
    "line space guide"
   ],
-  "number_on": "bottom",
+  "number_on": "top",
   "bodies": 1
  },
  {
@@ -7326,18 +7386,18 @@
   "bom": "ls_rack",
   "qty": 1,
   "dims": [
-   34.6,
-   34.6,
+   45.0,
+   44.7,
    5.0
   ],
   "fits": true,
-  "vol": 1273.0,
-  "mass": 1.6,
+  "vol": 1793.0,
+  "mass": 2.3,
   "first": "line space rack",
   "names": [
    "line space rack"
   ],
-  "number_on": "top",
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -7408,16 +7468,16 @@
   "dims": [
    193.7,
    193.7,
-   5.6
+   3.7
   ],
   "fits": true,
-  "vol": 29675.0,
+  "vol": 29646.0,
   "mass": 37.7,
   "first": "paper rest",
   "names": [
    "paper rest"
   ],
-  "number_on": null,
+  "number_on": "top",
   "bodies": 1
  },
  {
@@ -7431,7 +7491,7 @@
    116.0
   ],
   "fits": true,
-  "vol": 141560.0,
+  "vol": 141549.0,
   "mass": 179.8,
   "first": "carriage end plate +1",
   "names": [
@@ -7466,12 +7526,12 @@
   "bom": "guide_cheek",
   "qty": 1,
   "dims": [
-   20.5,
+   21.5,
    25.2,
    5.0
   ],
   "fits": true,
-  "vol": 1403.0,
+  "vol": 1442.0,
   "mass": 1.8,
   "first": "paper guide cheek -1",
   "names": [
@@ -7491,7 +7551,7 @@
    15.0
   ],
   "fits": true,
-  "vol": 2782.0,
+  "vol": 2778.0,
   "mass": 3.5,
   "first": "paper rest arm -1",
   "names": [
@@ -7516,6 +7576,26 @@
   "first": "margin stop R",
   "names": [
    "margin stop R"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "1429",
+  "file": "1429_ls_selector__line_space_selector.stl",
+  "bom": "ls_selector",
+  "qty": 1,
+  "dims": [
+   8.2,
+   5.0,
+   3.6
+  ],
+  "fits": true,
+  "vol": 45.0,
+  "mass": 0.1,
+  "first": "line space selector",
+  "names": [
+   "line space selector"
   ],
   "number_on": null,
   "bodies": 1
@@ -7889,13 +7969,13 @@
   "bom": "case_bay_hood",
   "qty": 1,
   "dims": [
-   84.5,
-   84.5,
+   89.1,
+   89.1,
    140.0
   ],
   "fits": true,
-  "vol": 28962.0,
-  "mass": 36.8,
+  "vol": 37880.0,
+  "mass": 48.1,
   "first": "case bay hood",
   "names": [
    "case bay hood"
@@ -8294,8 +8374,8 @@
    6.0
   ],
   "fits": true,
-  "vol": 8279.0,
-  "mass": 10.5,
+  "vol": 8332.0,
+  "mass": 10.6,
   "first": "case lip 1",
   "names": [
    "case lip 1"
@@ -8314,7 +8394,7 @@
    9.8
   ],
   "fits": true,
-  "vol": 39650.0,
+  "vol": 39668.0,
   "mass": 50.4,
   "first": "case top band -1",
   "names": [

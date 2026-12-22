@@ -158,6 +158,8 @@ def feeler_mesh(ch, t):
     yk = box(-YOKE_X, YOKE_X, y1 - FEELER_L, y1 - FEELER_L + 2.0, zc - h / 2, zc + h / 2)
     for sx in (-1, 1):
         yk = yk - cyl((sx * SPR_X, y1 - FEELER_L - 1, zc), (sx * SPR_X, y1 - FEELER_L + 3, zc), SPR_RODS_R + 0.1, 12)
+    import readcords as RC                               # rev. 0.17a: the hole for the cord (a stopper knot in front)
+    yk = yk - cyl((RC.XK[ch], y1 - FEELER_L - 1, zc), (RC.XK[ch], y1 - FEELER_L + 3, zc), 0.35, 10)
     return m + yk
 
 
@@ -182,7 +184,8 @@ def head_mesh():
         for sx in (-1, 1):
             hb = hb - cyl((sx * SPR_X, STOP_Y - 3.0, zc), (sx * SPR_X, yf + 1.5, zc), SPR_RODS_R - 0.02, 12)
     hb = hb - box(-HEAD_X + 1.1, -1.1, y0 - 1.0, y0 + 18.5, z0 + 1.0, z1 + 1.0)   # retract bar lane (through the roof; 0.1 mm each side)
-    return hb
+    import readcords as RC                                  # rev. 0.17a: the cords' holes and the R pulley's ear
+    return hb - RC.roof_cuts() + RC.ear_mesh()
 
 
 def back_stop_mesh(sx):
@@ -207,7 +210,8 @@ def retract_bar_mesh(t):
     the cam lets it go out by the full stroke, so no feeler is held by it (t = bar travel)."""
     yl = P.AXIS_Y + P.READ_R0 - FEELER_L + 2.0          # front face of the lugs at rest
     # rev. 0.16f: its top rides in the slot through the head's roof (the head's middle is open now: the yokes run there)
-    return box(-HEAD_X + 1.2, -1.2, yl, yl + 1.5, HEAD_Z[0] + 1.3, HEAD_Z[1] + 1.4 + 0.5).translate((0, t, 0))
+    import readcords as RC                              # rev. 0.17a: 1 mm higher, its cord over the roof
+    return box(-HEAD_X + 1.2, -1.2, yl, yl + 1.5, HEAD_Z[0] + 1.3, RC.bar_top()).translate((0, t, 0))
 
 
 # rev. 0.16: the arm sits on the post's cap on a pin (along Z, at the post's axis) and a dowel, and a knurled nut holds
@@ -232,6 +236,8 @@ def stem_mesh():
     x, y = STEM_XY
     s = geo.tube(x, y, HEAD_Z[1] - 3.0, ARM_Z[1], STEM_R, STEM_R - 1.0)
     arm = box(x - 3.0, PIVOT[0], y - 3.0, y + 3.0, *ARM_Z) + zcyl(*PIVOT, *ARM_Z, 5.0, 24)
+    import readcords as RC                                # rev. 0.17a: wider at the cords' stops
+    arm = arm + RC.arm_add() - RC.arm_cuts()
     arm = arm - zcyl(*PIVOT, ARM_Z[0] - 1, ARM_Z[1] + 1, 2.05, 16) - zcyl(*ARM_DOWEL, ARM_Z[0] - 1, ARM_Z[0] + 4.0, 1.55, 12)
     return s + arm
 
@@ -270,7 +276,7 @@ def reader_parts(st, Part, COL):
             parts.append(Part(f'comb pin {m} {k}', 'shuttle', 'buy', TS(_cached(f'cpin{m}{k}', lambda m=m, k=k: pin_home(m, k))), COL['steel'],
                               'pin2x5', 'сталь', 'штифт 2×5 мм (гребёнка на кольце)', mov='shuttle'))
     parts.append(Part('reading head', 'reader', 'print', TH(_cached('head', head_mesh)), (120, 140, 190), 'read_head', 'PETG',
-                      note='головка чтения: четыре паза щупов, пружины, тяга отвода', mov='uframe'))
+                      note='головка чтения: четыре паза щупов, пружины, тяга отвода; в крыше — отверстия тросов и ушко ролика тяги (ред. 0.17a)', mov='uframe'))
     for sx in (-1, 1):       # rev. 0.16f
         parts.append(Part(f'reading head back stop {sx:+d}', 'reader', 'print', TH(_cached(f'bstop{sx}', lambda sx=sx: back_stop_mesh(sx))),
                           (120, 140, 190), 'read_head_stop', 'PETG',
@@ -278,8 +284,8 @@ def reader_parts(st, Part, COL):
     t = travels(st)
     for ch in CH:
         parts.append(Part(f'feeler {ch}', 'reader', 'buy', TH(feeler_mesh(ch, t[ch])), COL['steel'], 'feeler_strip', 'сталь',
-                          'щуп: полоса 1,6×2×22 мм, лапка с зажимом троса; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); '
-                          'на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f)', mov=f'feel{ch}'))
+                          'щуп: полоса 1,6×2×22 мм, лапка под тягу отвода; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б: отскок от зубца ≤ 0,3 мм); '
+                          'на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки пружин (ред. 0.16f) и отверстием для шнура троса (ред. 0.17a)', mov=f'feel{ch}'))
     import parts as PT                                   # rev. 0.16f: two springs per feeler on their rods
     for ch in CH:
         zc = Z_READ + P.READ_DZ[ch]
@@ -294,10 +300,13 @@ def reader_parts(st, Part, COL):
                                    f'пружина сжатия Ø{1.9 + d_:.1f}×{d_:.2f} мм, {n_} витков, на прутке сбоку щупа {ch}: от задней упорки на поперечину щупа; '
                                    f'вдвоём {P.read_f(ch, 0.0):.2f} Н в покое, {P.read_f(ch, P.READ_TRAVEL):.2f} Н в конце хода (ред. 0.16f)',
                                    f'feel{ch}', a='reading head', b=f'feeler {ch}', st=st, wire=d_))
-    parts.append(Part('reading retract bar', 'reader', 'buy', TH(retract_bar_mesh(P.READ_TRAVEL if max(t.values()) > 0 else 0.0)), COL['steel'], 'strip_retract', 'сталь',
+    bar_t = P.READ_TRAVEL if max(t.values()) > 0 else 0.0
+    import readcords as RC
+    parts += RC.parts(st, Part, COL, TH, t, bar_t)          # rev. 0.17a: the cords on their pulleys
+    parts.append(Part('reading retract bar', 'reader', 'buy', TH(retract_bar_mesh(bar_t)), COL['steel'], 'strip_retract', 'сталь',
                       'тяга отвода щупов (полоса 1,5 мм)', mov='feelbar'))
     parts.append(Part('reading stem and arm', 'reader', 'print', TH(_cached('stem', stem_mesh)), (120, 140, 190), 'read_stem', 'PETG',
-                      note='стойка головки внутри кольца и кронштейн над челноком на оси стойки: поднять на 15 мм и повернуть — головка выходит из кольца (ред. 0.16); внутри — четыре троса', mov='uframe'))
+                      note='стойка головки внутри кольца и кронштейн над челноком на оси стойки: поднять на 15 мм и повернуть — головка выходит из кольца (ред. 0.16); на кронштейне — рамка роликов тросов и упоры их оболочек (ред. 0.17a)', mov='uframe'))
     parts.append(Part('reading arm pin', 'reader', 'buy', TU(zcyl(*PIVOT, CAP_Z[0], ARM_Z[1] + 5.0 + 15.0 * 0, 2.0, 16)), COL['steel'], 'pin4x30_M4', 'сталь',
                       'ось кронштейна головки Ø4, запрессована в крышку стойки; сверху резьба М4 (ред. 0.16)', mov='uframe'))
     parts.append(Part('reading arm dowel', 'reader', 'buy', TU(zcyl(*ARM_DOWEL, CAP_Z[0], ARM_Z[0] + 3.5, 1.5, 12)), COL['steel'], 'pin3x8', 'сталь',
@@ -386,9 +395,30 @@ SLIDE_RODS_Y = (-338.8, -331.2)
 STOP_Z = (0.0, 3.0)             # Bowden stops under the slides (C at its 9 units ends 1 mm over it)
 
 
+# rev. 0.17a: the wire cannot come down out of the block into the base plate (there is nothing under it): it goes over
+# a pulley beside the slide, in a pocket of the block, and on along -Y in the block to its housing. A cord (as in the
+# head: Dyneema 0.5 on a 3 mm pulley) from a lug on the slide's outer face, the inner of the housing on from the stop
+RCV = dict(B=dict(xc=137.6, s=-1), C=dict(xc=149.4, s=1))
+RCV_Y = -335.0                 # the cord's line down (the lug's middle)
+RCV_PZ = 3.0                   # the pulley's centre (z)
+RCV_STOP_Y = (-342.0, -339.0)  # the stop (ferrule) in the block, along Y
+
+
+def rcv_pulley_c(name):
+    return (RCV[name]['xc'], RCV_Y - 1.5, RCV_PZ)
+
+
+def slide_sheath_end(name):
+    return (RCV[name]['xc'], RCV_STOP_Y[0], RCV_PZ - 1.5), (0.0, -1.0, 0.0)
+
+
 def slide_mesh(name):
     x = SLIDE_X[name]
     m = box(x - 2.0, x + 2.0, *SLIDE_Y, *SLIDE_Z)
+    xc, sg = RCV[name]['xc'], RCV[name]['s']
+    lo, hi = sorted((x + sg * 2.0, xc - sg * 0.9))
+    m = m + box(lo, hi, RCV_Y - 1.5, RCV_Y + 1.5, SLIDE_Z[0] + 4.0, SLIDE_Z[0] + 7.0)          # rev. 0.17a: the cord's lug
+    m = m - zcyl(xc, RCV_Y, SLIDE_Z[0] + 3.0, SLIDE_Z[0] + 8.0, 0.4, 8)
     for y in SLIDE_RODS_Y:
         m = m - zcyl(x, y, SLIDE_Z[0] - 1, SLIDE_Z[1] - 5.5, 1.05, 12)     # blind holes on the guide rods
     return m
@@ -409,22 +439,36 @@ def receivers(st, Part, COL, LK=None):
     # to the base plate)
     x0, x1 = min(SLIDE_X.values()) - 2.5, max(SLIDE_X.values()) + 2.5
     stop = box(x0, x1, SLIDE_Y[0] - 1.0, SLIDE_Y[1] + 1.0, *STOP_Z)
+    import readcords as RC, parts as PT
+    for name in ('B', 'C'):                          # rev. 0.17a: the pulleys and the cords' stops
+        xc, sg = RCV[name]['xc'], RCV[name]['s']
+        cx, cy, cz = rcv_pulley_c(name)
+        lo, hi = sorted((xc - sg * 2.0, xc + sg * 1.35))
+        stop = stop + box(lo, hi, SLIDE_Y[0] - 1.0, RCV_Y + 2.6, STOP_Z[0], 5.0)
+        stop = stop - box(xc - 0.9, xc + 0.9, cy - 2.5, cy + 2.5, 0.5, 6.0)                       # the pulley's pocket
+        stop = stop - box(xc - 0.4, xc + 0.4, RCV_STOP_Y[1] - 0.5, cy, 1.5 - 0.5, 1.5 + 0.5)           # the cord's channel
+        stop = stop - cyl((xc, RCV_STOP_Y[0] - 1, 1.5), (xc, RCV_STOP_Y[1], 1.5), 1.23, 12)
+        p0, p1 = sorted((xc - sg * 1.9, xc + sg * 1.3))
+        pin = cyl((p0, cy, cz), (p1, cy, cz), 0.5, 10)
+        stop = stop - cyl((p0, cy, cz), (p1, cy, cz), 0.48, 10)
+        s_ = st.frames.get(name, 0.0)
+        top = (xc, RCV_Y, SLIDE_Z[0] + 4.0 - s_)
+        arc = [(xc, cy + 1.5 * math.cos(math.radians(a)), cz - 1.5 * math.sin(math.radians(a))) for a in range(0, 91, 10)]
+        parts.append(Part(f'read slide pulley {name}', 'reader', 'buy', RC.sheave_mesh(dict(c=np.array([cx, cy, cz]), ax=np.array([1.0, 0, 0]))),
+                          COL['steel'], 'sheave_3x8', 'сталь', 'ролик троса у ползунка: шкив с канавкой Ø3 (ред. 0.17a)'))
+        parts.append(Part(f'read slide pulley pin {name}', 'reader', 'buy', pin, COL['steel'], 'pin1x6', 'сталь', 'ось ролика Ø1 (ред. 0.17a)'))
+        parts.append(Part(f'read slide cord {name}', 'reader', 'buy', RC.tube(arc + [(xc, RCV_STOP_Y[1] + 0.5, 1.5)]), (235, 235, 225),
+                          'cord_dyneema_0_5', 'СВМПЭ', f'трос канала {name} у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)'))
+        nm = f'read slide cord {name} tail'
+        if st == PT.State():
+            PT.SPRING_ENDS[nm] = (f'read slide pulley {name}', f'read slide {name}', [xc, RCV_Y, cz], list(top))
+        parts.append(Part(nm, 'reader', 'buy', RC.tube([(xc, RCV_Y, cz), top]), (235, 235, 225), 'cord_dyneema_0_5', 'СВМПЭ',
+                          f'трос канала {name}: от ушка ползунка вниз к ролику', mov=f'slide{name}'))
+        parts.append(Part(f'read slide sheath stop {name}', 'reader', 'buy', cyl((xc, RCV_STOP_Y[0], 1.5), (xc, RCV_STOP_Y[1], 1.5), 1.25, 12) -
+                          cyl((xc, RCV_STOP_Y[0] - 1, 1.5), (xc, RCV_STOP_Y[1] + 1, 1.5), 0.45, 8), COL['buy'], 'bowden_end', 'латунь',
+                          'упор оболочки троса в колодке (ред. 0.17a)'))
     parts.append(Part('read slide stops', 'reader', 'print', stop, (110, 112, 120), 'read_slide_stop', 'PETG',
-                      note='колодка под обоими ползунками: упоры оболочек тросов и основания направляющих (ред. 0.16b: одна вместо двух)'))
-    return parts
-
-
-def post_fittings(st, Part, COL):
-    """Four Bowden housing ends on the post foot (retract, W, B, C)."""
-    dx = -st.slide()
-    z0 = P.UF_Z + P.UF_T + 4.0
-    parts = []
-    for i, ch in enumerate(('R',) + CH):
-        x = POST_X[0] - 5.0 + i * 0.0
-        y = POST_Y[0] - 4.0 + i * 0.0
-        f = zcyl(POST_X[0] - 4.0 + 4.0 * i, POST_Y[0] - 3.0, z0, z0 + 6.0, 1.8, 12)
-        parts.append(Part(f'read cable end {ch}', 'reader', 'buy', f.translate((dx, 0, 0)), COL['buy'], 'bowden_end', 'сталь',
-                          'наконечник оболочки троса Ø3,5', mov='uframe'))
+                      note='колодка под обоими ползунками: ролики и упоры оболочек тросов (ред. 0.17a), основания направляющих (ред. 0.16b: одна вместо двух)'))
     return parts
 
 

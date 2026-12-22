@@ -348,8 +348,10 @@ def main():
         D = S1.setup(mode, **shared)
         shared = dict(S=D['S'], J=D['J'], pairs=D['pairs'], P=D['P'], M=D['M'])
         wsp, used, skipped = S1.spring_loads(D, springs)
-        progress.note(f"Режим {mode} · тел {D['nb']}, пружин приложено {len(used)}, пропущено {len(skipped)}")
-        rd = dict(nbodies=D['nb'], springs_applied=used, springs_not_applied=skipped,
+        wwi, wires = S1.wire_loads(D)                  # rev. 0.17a: the wires' tension on their ends
+        wsp = wsp + wwi
+        progress.note(f"Режим {mode} · тел {D['nb']}, пружин приложено {len(used)}, пропущено {len(skipped)}, натяжений тросов {len(wires)}")
+        rd = dict(nbodies=D['nb'], springs_applied=used, springs_not_applied=skipped, wires_tensioned=wires,
                   not_connected=[dict(body=b, parts=S1.body_names(D, b)[:5]) for b in S1.connectivity(D)])
         if mode == 'model':
             progress.note("Модель · проверка удержания в рабочем положении")

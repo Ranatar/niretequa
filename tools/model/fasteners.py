@@ -89,6 +89,27 @@ MANUAL = {
     ('W latch rack', 'escapement rod Y'): [dict(type='nut', size='M2', p=[-177.0, -330.2, 62.85], d=[0.0, 1.0, 0.0], L=6,
                                                  q=[-177.0, -327.2, 62.85], tA=1.5, tB=1.5, csk=False, ears=[],
                                                  a='W latch rack', b='escapement rod Y')],
+    # rev. 0.17a: the line space guide's foot on the left end plate: a countersunk M3 (its head flush with the foot) -- the
+    # return lever's longer arm (the 2 lines of the spacing selector) sweeps 1.5 mm over the foot
+    ('line space guide', 'carriage end plate -1'): [dict(type='pt', size='M3', p=[-30.620458666738948, 26.28156144223366, 345.29998779296875],
+                                                         d=[0.0, 0.0, -1.0], L=10, tA=4.3, ears=[], csk=True,
+                                                         a='line space guide', b='carriage end plate -1')],
+    # rev. 0.17a: the shift cable's bracket: the plan's M3 and its nut sat across the bore of the housing (the housing
+    # now goes on through it); an M2 thread-forming from the end plate into the bracket's top, 5.5 mm over the bore
+    # rev. 0.18: the escapement switches' cams: the plan's set screw boss ran out to 13.46 mm from the shaft, its corners
+    # to 13.84 -- past the cams' high rim (13.5), into the roller (255..262 deg); the boss to 12.9 from the shaft
+    ('cam escG', 'cycle shaft'): [dict(type='grub', size='M3', p=[12.0, -9.0, 22.5], d=[0.0, 1.0, 0.0], L=8, a='cam escG', b='cycle shaft',
+                                       ears=[('cam escG', ['col', [12.0, -1.02, 22.5], [12.0, -9.88, 22.5], 3.2])], q=[12.0, -9.9, 22.5], li=5.0)],
+    ('cam escD', 'cycle shaft'): [dict(type='grub', size='M3', p=[23.0, -9.0, 22.5], d=[0.0, 1.0, 0.0], L=8, a='cam escD', b='cycle shaft',
+                                       ears=[('cam escD', ['col', [23.0, -1.02, 22.5], [23.0, -9.88, 22.5], 3.2])], q=[23.0, -9.9, 22.5], li=5.0)],
+    # rev. 0.18: the N housing's block (4.5 mm thick now): the plan's insert M3 of 0.17 from the block's ear into the cheek
+    ('N wire housing block', 'motor cheek 175'): [dict(type='insert', size='M3', p=[168.5, -310.26, 113.085], d=[1.0, 0.0, 0.0], L=8,
+                                                       q=[173.0, -310.26, 113.085], li=5.0, tA=4.5, tB=4.0, csk=False,
+                                                       ears=[('motor cheek 175', ['col', [173.02, -310.26, 113.085], [178.8, -310.26, 113.085], 3.2]),
+                                                             ('N wire housing block', ['lug', [172.98, -301.44, 109.43], [172.98, -310.26, 113.085], [1.0, 0.0, 0.0], 3.55, 3.5])],
+                                                       a='N wire housing block', b='motor cheek 175')],
+    ('carriage end plate -1', 'shift cable bracket'): [dict(type='pt', size='M2', p=[-33.0, 28.18, 308.04], d=[1.0, 0.0, 0.0], L=10, tA=6.0,
+                                                            ears=[], csk=False, a='carriage end plate -1', b='shift cable bracket')],
 }
 CK_VERSION = '1'          # change it when the plan's rules change: the checkpoint is not used then
 WHY = []

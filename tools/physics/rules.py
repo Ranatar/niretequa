@@ -92,6 +92,9 @@ def rule(pa, pb):
     if 'bowden_end' in (ba, bb) or 'cable_end' in (ba, bb):
         return dict(type='rigid', fastener='seat', status='described', doc=R16F,
                     note='наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)')
+    if 'line space selector' in both and 'line space guide' in both:
+        return dict(type='rigid', fastener='snap', status='described', doc='main.tex §«Межстрочный интервал»',
+                    note='упор интервала — колодочка на штырьке в одном из четырёх отверстий направляющей, переставляется рукой (ред. 0.18)')
     if any(n.startswith('margin stop') for n in both) and ({'carriage rack', 'margin strip'} & both):
         return dict(type='rigid', fastener='snap', status='described', doc='main.tex §«Рычаг возврата», упоры полей',
                     note='упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)')

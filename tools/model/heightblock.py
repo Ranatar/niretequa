@@ -58,6 +58,13 @@ ROD_Y = (Y_H + 16.0, Y_H + F0 + 23.0)       # the rear block's face is the carri
 PAWL_X = X_SEC
 PZ = Z_H + R_TEETH + 3.0
 PAX = (Y_H + 9.0, PZ + 3.0)
+# rev. 0.17a: the ends of the N and reset housings at this block (before, only their other ends were in the model)
+N_WIRE = (Y_H + F0 + 7.5, CAR_ROD[1])         # the N wire's line (along X): the finger head's middle
+N_LUG = (X_SEC - N_GATE - 2.6 - 2.0 - 3.5, X_SEC - N_GATE - 2.6 - 2.0)   # the lug, -X of the channel's open end
+N_SLOT_C = 12.0                               # the carrier's travel the slot in the plate takes
+RESET_WIRE = (PAWL_X + 3.0, PAX[0] + 9.5)     # the reset wire's line (along Z) over the lifter's tail tip
+NOODLE = dict(z0=129.5, r=4.0, ro=1.0)        # a bent steel tube (a "noodle"): up from the guide, then along -Y
+N_BLOCK_X0 = 168.5                            # the N housing's block on the motor cheek: its -X face
 
 
 def follower_angle(s):
@@ -187,12 +194,70 @@ def bracket_mesh():
     m = m + box(XB[1], xz + 1.5, Y_H + F0 - S0 - 4.0, Y_H + F0 - S0, Z_H - 3.0, Z_H + 3.0)
     for dy in (-SL_RODS_DY, SL_RODS_DY):
         m = m - zcyl(X_FH, yc + dy, SHELF_Z[0] - 1, SHELF_Z[1] + 1, 1.0, 12)
-    m = m - zcyl(X_FH, yc, SHELF_Z[0] - 6.5, SHELF_Z[0], 1.8, 16)               # pocket of the H housing end in the web,
-    m = m - box(X_FH - 1.2, X_FH + 1.2, yc, -330.0, SHELF_Z[0] - 6.5, SHELF_Z[0])   # open to the web's rear face (the housing)
+    # rev. 0.17a: the H wire cannot go down out of the web (it is solid to the base plate) -- a cord from the slide goes
+    # through the shelf to a pulley in the web and on along -Y to its housing's stop in the web's front face (until
+    # 0.17a a housing end in a pocket under the shelf, its housing to go nowhere)
+    cx, cy, cz = h_pulley_c()
+    m = m - zcyl(X_FH, yc, SHELF_Z[0] - 1.0, SHELF_Z[1] + 1.0, 0.5, 8)
+    m = m - box(X_FH - 0.9, X_FH + 0.9, cy - 2.5, cy + 2.5, cz - 2.6, cz + 2.6)
+    m = m - box(X_FH - 0.4, X_FH + 0.4, H_STOP_Y[1] - 0.5, cy, cz - 2.0, cz - 1.0)
+    m = m - cyl((X_FH, H_STOP_Y[0] - 1, cz - 1.5), (X_FH, H_STOP_Y[1], cz - 1.5), 1.23, 12)
+    m = m - cyl((X_FH - 1.9, cy, cz), (X_FH + 1.9, cy, cz), 0.48, 10)
     m = m - cyl((XB[0] - 1, Y_H, Z_H), (XB[1] + 1, Y_H, Z_H), 2.05, 16)
     m = m - cyl((XB[0] - 1, *PAX), (XB[1] + 1, *PAX), 1.55, 12)
     m = m - cyl((x, ROD_Y[0] - 2, z), (x, ROD_Y[1] + 2, z), 1.55, 12)
+    # rev. 0.17a: the slot for the N housing (it rides the carrier) and the guide of the reset wire's noodle on the rod
+    # block's arm, over the lifter's tail
+    ny, nz = N_WIRE
+    m = m - box(XB[0] - 1, XB[1] + 1, ny - N_SLOT_C - 1.6, ny + 1.6, nz - 1.6, nz + 1.6)
+    rx, ry = RESET_WIRE
+    g = box(rx + 2.0, rx + 4.0, ROD_Y[0] - 1.0, ROD_Y[0] + 3.0, Z_H + 29.0, NOODLE['z0'] + 3.0)
+    g = g + box(rx - 2.0, rx + 4.0, ry - 2.5, ROD_Y[0] + 3.0, NOODLE['z0'], NOODLE['z0'] + 2.5)
+    m = m + g - noodle_mesh(-0.03)               # (pressed in)
     return m
+
+
+H_PZ = 44.0                    # rev. 0.17a: the H cord's pulley in the web (centre z)
+H_STOP_Y = (SL_Y[0] - 3.0, SL_Y[0])
+
+
+def h_pulley_c():
+    yc = (SL_Y[0] + SL_Y[1]) / 2
+    return X_FH, yc - 1.5, H_PZ
+
+
+def h_sheath_end():
+    return (X_FH, H_STOP_Y[0], H_PZ - 1.5), (0.0, -1.0, 0.0)
+
+
+def noodle_pts():
+    rx, ry = RESET_WIRE
+    z0, r = NOODLE['z0'], NOODLE['r']
+    zc = z0 + 1.0
+    pts = [(rx, ry, z0 - 0.5), (rx, ry, zc)]
+    for i in range(1, 10):
+        t = math.radians(90.0 * i / 9)
+        pts.append((rx, ry - (r - r * math.cos(t)), zc + r * math.sin(t)))      # (rev. 0.18: toward -Y, the clip's way)
+    return pts
+
+
+def noodle_mesh(grow=0.0):
+    pts = noodle_pts()
+    m = None
+    for p, q in zip(pts[:-1], pts[1:]):
+        c = cyl(p, q, NOODLE['ro'] + grow, 12)
+        m = c if m is None else m + c
+    return m
+
+
+def n_sheath_end():
+    ny, nz = N_WIRE
+    return (N_LUG[0], ny, nz), (-1.0, 0.0, 0.0)
+
+
+def reset_sheath_end():
+    p = noodle_pts()[-1]
+    return tuple(p), (0.0, -1.0, 0.0)
 
 
 def carrier_mesh():
@@ -206,6 +271,12 @@ def carrier_mesh():
     m = m - box(X_SEC - 1.1 - N_GATE - 0.2, X_SEC + 1.1, yt + 4.9, yt + 7.1, z - 3.1, z - 1.5)     # the upright's slot
     m = m + box(x + 3.0, x + 6.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 3.0, z + 3.0)            # wire anchors (O in front, shift behind)
     m = m + box(x - 6.0, x - 3.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 2.0, z + 2.0)            # the spring's hook
+    # rev. 0.17a: the N housing's stop -- a lug at the channel's open end, past the finger's head moved aside: the wire
+    # pulls the head toward -X; the housing goes on -X through a slot in the bracket's plate (it rides the carrier)
+    ny, nz = N_WIRE
+    m = m + box(N_LUG[0], N_LUG[1], yt + 4.9, yt + 10.1, z - 3.0, z + 3.0)
+    m = m + box(N_LUG[1] - 0.5, X_SEC - 2.9, yt + 4.9, yt + 10.1, z + 1.6, z + 3.0)       # over the channel, to the arm
+    m = m - cyl((N_LUG[0] - 1, ny, nz), (N_LUG[1] + 1, ny, nz), 0.5, 10) - cyl((N_LUG[0] - 1, ny, nz), (N_LUG[0] + 3.0, ny, nz), 1.23, 12)
     return m
 
 
@@ -254,8 +325,23 @@ def h_block(st, Part, COL):
                       note='ползунок H: под роликом повторителя H, тянется тросом щупа H (h литеры, k_bar черты)', mov='hslideH'))
     rods = union([zcyl(x, yc + dy, SHELF_Z[1], SL_TOP - 5.0 - HT.H_MAX - 1.0, 1.0, 12) for dy in (-SL_RODS_DY, SL_RODS_DY)])
     parts.append(Part('H slide H guides', 'height', 'buy', rods, COL['steel'], 'rod2x25', 'сталь', 'направляющие ползунка 2 мм'))
-    parts.append(Part('H cable end H', 'height', 'buy', zcyl(x, yc, SHELF_Z[0] - 6.0, SHELF_Z[0], 1.8, 12), COL['buy'], 'bowden_end', 'сталь',
-                      'наконечник оболочки троса под полкой'))
+    import readcords as RC, parts as PT_                # rev. 0.17a: the pulley and the stop in the web
+    cx, cy, cz = h_pulley_c()
+    parts.append(Part('H slide pulley', 'height', 'buy', RC.sheave_mesh(dict(c=np.array([cx, cy, cz]), ax=np.array([1.0, 0, 0]))), COL['steel'],
+                      'sheave_3x8', 'сталь', 'ролик троса H в стенке полки: шкив с канавкой Ø3 (ред. 0.17a)'))
+    parts.append(Part('H slide pulley pin', 'height', 'buy', cyl((cx - 1.9, cy, cz), (cx + 1.9, cy, cz), 0.5, 10), COL['steel'], 'pin1x6', 'сталь',
+                      'ось ролика Ø1 (ред. 0.17a)'))
+    arc = [(cx, cy + 1.5 * math.cos(math.radians(a)), cz - 1.5 * math.sin(math.radians(a))) for a in range(0, 91, 10)]
+    parts.append(Part('H slide cord', 'height', 'buy', RC.tube(arc + [(cx, H_STOP_Y[1] + 0.5, cz - 1.5)]), (235, 235, 225), 'cord_dyneema_0_5',
+                      'СВМПЭ', 'трос H у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)'))
+    top = (cx, yc, SL_TOP - SL_H - st.frames.get('H', 0.0))
+    if st == PT_.State():
+        PT_.SPRING_ENDS['H slide cord tail'] = ('H slide pulley', 'H slide H', [cx, yc, cz], list(top))
+    parts.append(Part('H slide cord tail', 'height', 'buy', RC.tube([(cx, yc, cz), top]), (235, 235, 225), 'cord_dyneema_0_5', 'СВМПЭ',
+                      'трос H: от низа ползунка сквозь полку к ролику (ред. 0.17a)', mov='hslideH'))
+    parts.append(Part('H slide sheath stop', 'height', 'buy', cyl((cx, H_STOP_Y[0], cz - 1.5), (cx, H_STOP_Y[1], cz - 1.5), 1.25, 12) -
+                      cyl((cx, H_STOP_Y[0] - 1, cz - 1.5), (cx, H_STOP_Y[1] + 1, cz - 1.5), 0.45, 8), COL['buy'], 'bowden_end', 'латунь',
+                      'упор оболочки троса H в стенке полки (ред. 0.17a)'))
     # pawl, its axle, lifter (reset wire)
     parts.append(Part('H pawl axle', 'height', 'buy', cyl((XB[0], *PAX), (PAWL_X + 5.0, *PAX), 1.5, 12), COL['steel'], 'rod3x30', 'сталь'))
     # rev. 0.16e (springs): the sector's return spring -- a torsion coil on the axle's free end beside the sleeve; the
@@ -290,6 +376,11 @@ def h_block(st, Part, COL):
     # wire pulls past the carrier's stop (the finger on its step)
     pull = o_pull(st.frames.get('O', 0.0))
     ya = CAR_Y[1] - 4.0 - c
+    ny, nz = N_WIRE                                  # rev. 0.17a
+    parts.append(Part('H cable end N', 'height', 'buy', cyl((N_LUG[0], ny, nz), (N_LUG[0] + 3.0, ny, nz), 1.25, 12).translate((0, -c, 0)),
+                      COL['buy'], 'bowden_end', 'сталь', 'упор оболочки троса N в ушке каретки сдвига: трос тянет палец к −X (ред. 0.17a)', mov='hcar'))
+    parts.append(Part('reset wire noodle', 'height', 'buy', noodle_mesh(), COL['steel'], 'noodle_2x12', 'сталь',
+                      'гнутая трубка 2×1 мм над хвостом подъёмника собачки H: трос сброса из неё вверх, оболочка — от её конца вдоль −Y (ред. 0.18)'))
     parts.append(PT.spring('shift drive spring', 'height', (x + 4.5, ya - 0.1, z), (x + 4.5, ya - 9.0 - max(0.0, pull - c), z), 1.2,
                            'spring_e_2_4x0_4', 'пружина растяжения 2,4×0,4 мм в тросе O перед его зажимом на каретке сдвига: 2,5 Н + 0,05 Н/мм (ред. 0.16e)',
                            'hcar', wire=0.4))
@@ -313,12 +404,22 @@ LS_RATCHET = 3 * LF_TEETH       # 39 teeth: at every notch of the detent wheel t
 LS_PICK = 3.0                   # deg the pinion turns before its pawl, off the shield, catches a ratchet tooth
 LS_ENG = LS_R * math.radians(LS_PICK)
 LS_FEED = LS_R * math.radians(LF_DEG)          # 17.4 mm of rack for a line
-LS_STROKE = LS_ENG + LS_FEED
+# rev. 0.17a: the line spacing selector (0, 1, 1 1/2, 2 lines): a stop on the guide sets where the rack's pin stops; the
+# guide's slot, the rack's teeth and the lever are made for 2 lines. 0: the rack stops before the pawl catches -- the
+# lever takes the carriage at once (to type over a line or to set a heading's start)
+LS_LINES = (0.0, 1.0, 1.5, 2.0)
+LS_STROKE = LS_ENG + max(LS_LINES) * LS_FEED
+
+
+def ls_stroke_n(n):
+    """the rack's stroke for n lines (the selector's stop)"""
+    return LS_ENG + n * LS_FEED if n > 0 else 0.5 * LS_ENG
 
 
 def lf_frac(st):
-    """rev. 0.16: how far the line feed has gone (0..1) at the return lever's travel st.ret_lever (0..1 of the rack's stroke)."""
-    s = min(1.0, max(0.0, getattr(st, 'ret_lever', 0.0))) * LS_STROKE
+    """rev. 0.16: how far the line feed has gone (in lines: 0..n) at the return lever's travel st.ret_lever (0..1 of the
+    rack's stroke to the selector's stop, rev. 0.17a)"""
+    s = min(1.0, max(0.0, getattr(st, 'ret_lever', 0.0))) * ls_stroke_n(getattr(st, 'line_space', 1.0))
     return max(0.0, s - LS_ENG) / LS_FEED
 
 
@@ -377,6 +478,7 @@ def rocker_parts(st, Part, COL):
     za = rz - L_ROCK
     yb0 = ry + 2.0 + L_ROCK * math.sin(math.radians(25.0)) + 1.0     # behind the arm's end at its largest turn
     br = box(xi, x1, yb0 + 5.0, yb0 + 9.0, za - 3.0, za + 3.0) + box(xi, xi + 2.0, yb0 + 5.0, 30.0, za - 3.0, za + 3.0)
+    br = br + box(xi, x1, yb0 + 5.0, yb0 + 9.0, za + 3.0, za + 8.0)       # rev. 0.17a: up 5 mm -- its screw over the housing's bore (was through it)
     parts.append(Part('shift cable bracket', 'carriage', 'print', br - cyl(((x0 + x1) / 2, yb0 + 4.0, za), ((x0 + x1) / 2, yb0 + 10.0, za), 1.85, 12),
                       COL['carriage'], 'shift_cable_br', 'PETG', note='упор оболочки троса сдвига на левой стенке, за концом плеча', mov='carriage'))
     xm = (x0 + x1) / 2
@@ -411,7 +513,9 @@ def wire_ends(st, Part, COL):
     eye = box(nx, nx + 1.5, -301.0, -297.0, zt - 1.5, zt + 1.5) - cyl((nx - 0.5, -299.0, zt), (nx + 2.0, -299.0, zt), 0.6, 8)   # on the lever's face
     parts.append(Part('N wire eyelet', 'height', 'print', geo.roty(eye, a, nx, nz), COL['pin'], 'n_eyelet', 'PETG',
                       note='ушко троса N на верхней планке рычага N (винт М2)', mov='nsel'))
-    hb = box(171.7, 173.0, -301.5, -296.5, zt - 1.0, zt + 3.0) - cyl((171.0, -299.0, zt), (174.0, -299.0, zt), 0.9, 12)   # over the stop carrier
+    # rev. 0.17a: 4.5 mm thick (was 1.3): the housing cannot go on +X (the cheek, the barrel's gear behind it) -- a bent
+    # tube in the block turns it (sheathroute.py picks the way)
+    hb = box(N_BLOCK_X0, 173.0, -301.5, -296.5, zt - 2.0, zt + 3.0) - cyl((N_BLOCK_X0 - 1.0, -299.0, zt), (174.0, -299.0, zt), 0.9, 12)   # over the stop carrier
     parts.append(Part('N wire housing block', 'height', 'print', hb, (110, 112, 120), 'n_wire_block', 'PETG',
                       note='упор оболочки троса N на щеке двигателя'))
     # reset: an eyelet on the front bar of the pawl lifter of B and C; the housing end on a clip on the pawl shaft

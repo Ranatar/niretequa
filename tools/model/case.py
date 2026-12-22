@@ -48,7 +48,7 @@ YFA = -236.0                   # front face of the fascia (top row of caps ends 
 COURT = (192.0, -170.0, -10.0)  # open over the print unit: x +-192, y -170..-10
 PIT = (216.0, -10.0, 114.0)     # open over the carriage: x +-216, y -10..114
 BAY = 46.0                     # half-width of the back bay over the escapement (reaches y 151)
-BAY_Y = 158.5
+BAY_Y = 165.0                  # rev. 0.17a: 6.5 mm deeper (was 158.5): the housings of the dog's two wires turn behind its stop
 PIL = dict(x=240.0, y=98.0, half=18.0, z0=ZT, z1=282.0, hole=12.0)
 H_IN = 0.8                     # height of the silver relief over a face
 NICHE_D = 1.2                  # depth of the niches

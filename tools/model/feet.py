@@ -35,7 +35,10 @@ SKIP = ('tier carriage',)
 # behind): its outer front pad took the place of the angle bracket in the frame's inside corner
 MANUAL = {'cycle trip post': [dict(kind='self', x=121.6, y=-249.8), dict(kind='self', x=125.4, y=-246.6)],
           'comb post -1': [dict(kind='pad', x=-196.1, y=-370.0, box=[-200.6, -191.6, -374.5, -365.5]),
-                           dict(kind='pad', x=-209.9, y=-364.0, box=[-214.4, -205.4, -368.5, -359.5])]}       # they slide on the plate with the shift key: not fastened
+                           dict(kind='pad', x=-209.9, y=-364.0, box=[-214.4, -205.4, -368.5, -359.5])],       # they slide on the plate with the shift key: not fastened
+          # rev. 0.17a: the slides' block -- off the pulleys and the ways of the housings (they leave the block forward)
+          'read slide stops': [dict(kind='pad', x=132.0, y=-335.0, box=[127.5, 136.5, -339.5, -330.5]),
+                               dict(kind='pad', x=143.55, y=-346.5, box=[139.1, 148.0, -351.0, -342.0])]}     # (between the two housings; behind the block the bail N bar B comes down)
 
 
 _DONE = {}

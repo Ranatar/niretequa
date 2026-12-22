@@ -403,7 +403,42 @@ def follower_angle(kind, a):
             hi = mid
         else:
             lo = mid
-    return 0.5 * (lo + hi)
+    d0 = 0.5 * (lo + hi)
+    # rev. 0.18: the polar pitch curve is exact only where the lift does not change within the roller's reach; by a flank
+    # the roller (2 mm) went 0.1 mm into the cam (escG, escD at 255..262 deg). The roller is put tangent to the cam itself
+    from shapely.geometry import Point
+    cam = _cam_shape(kind, a)
+    def g(d):
+        t = a0 + math.radians(d)
+        return cam.distance(Point(py - FOL['arm'] * math.cos(t), pz + FOL['arm'] * math.sin(t))) - 2.0
+    if g(d0) >= 0.0:
+        return d0
+    lo, hi = d0, d0 + 6.0
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        if g(mid) < 0.005:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+_CAMSHAPE = {}
+
+
+def _cam_shape(kind, a):
+    """the cam's section (y, z) turned by the cycle angle a, as parts.cam_mesh draws it"""
+    import parts as PT
+    from shapely.geometry import Polygon
+    from shapely import affinity
+    if kind not in _CAMSHAPE:                    # the mesh's own section (unturned), its centre moved to the origin
+        import numpy as np
+        m = PT.cam_mesh(kind, 0.0, lift=CAM_LIFT).transform(np.array([[0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]], float))
+        yC0, zC0 = PT.CYC
+        polys = [Polygon(np.asarray(q) - (yC0, zC0)) for q in m.slice(0.0).to_polygons()]
+        _CAMSHAPE[kind] = max(polys, key=lambda q: q.area)
+    yC, zC = PT.CYC
+    return affinity.translate(affinity.rotate(_CAMSHAPE[kind], a, origin=(0, 0)), yC, zC)
 
 
 def fol_pivot():

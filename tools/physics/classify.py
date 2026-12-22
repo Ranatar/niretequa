@@ -38,6 +38,8 @@ def deformable(S):
     for i, p in enumerate(S.parts):
         if (p['kind'] == 'ref' or 'spring' in p['name'] or p['name'] == 'mainspring') and not p['name'].startswith('governor leaf spring'):
             dfm.add(p['name'])
+        if p['name'].startswith(('sheath ', 'read cord ', 'read slide cord ', 'H slide cord')):     # rev. 0.17a: housings, cords
+            dfm.add(p['name'])
     return dfm, bad
 
 

@@ -71,6 +71,13 @@ ALLOW = [
     ('code comb', 'shuttle'), ('comb pin', 'shuttle'), ('comb pin', 'code comb'), ('feeler', 'reading head'),
     ('reading retract bar', 'reading head'), ('reading retract bar', 'feeler'), ('reading head', 'reading stem'),
     ('reading stem', 'reading post'), ('reading post', 'U-frame base'), ('read cable end', 'reading post'),
+    ('read cord', 'read pulley'), ('read cord', 'feeler'), ('read cord', 'reading retract bar'), ('read cord', 'read sheath stop'),
+    ('read pulley', 'read pulley pin'), ('read pulley pin', 'reading cord hanger'), ('read pulley pin', 'reading cord frame'),
+    ('read pulley pin', 'reading head'), ('read sheath stop', 'reading stem and arm'), ('reading cord frame', 'reading stem and arm'),
+    ('reading cord hanger', 'reading head'), ('reading cord hanger pin', 'reading'), ('H cable end N', 'H carrier'), ('reset wire noodle', 'H bracket'),
+    ('read slide pulley', 'read slide stops'), ('H slide pulley', 'H bracket'), ('H slide cord', 'H slide'), ('H slide cord', 'H slide pulley'),
+    ('H slide cord', 'H slide sheath stop'), ('H slide sheath stop', 'H bracket'), ('H slide cord', 'H bracket'), ('read slide cord', 'read slide stops'), ('read slide cord', 'read slide'), ('read slide cord', 'read slide pulley'),
+    ('read slide cord', 'read slide sheath stop'), ('read slide sheath stop', 'read slide stops'),
     ('read cable end', 'U-frame base'), ('read slide', 'memory sleeve'), ('read slide', 'read slide stop'),
     ('read slide', 'guides'), ('read slide stop', 'guides'), ('cam read', 'cycle shaft'), ('read rocker', 'cam read'),
     ('read rocker', 'read rocker axle'), ('read rocker bracket', 'read rocker axle'), 
@@ -193,6 +200,15 @@ def allowed(a, b):
         if (x in a and y in b) or (x in b and y in a):
             return True
     return False
+
+
+try:                                   # rev. 0.17a: each housing and its stops' hosts
+    import sheaths as _SH
+    ALLOW += [(f'sheath {n_}', h_) for n_, hs_ in _SH.all_hosts().items() for h_ in hs_]
+    # the reading channels' housings go down as a bundle along the head's post: they lie on it and on each other
+    ALLOW += [('sheath read', 'sheath read'), ('sheath read', 'reading post'), ('sheath read', 'reading arm pin'), ('sheath read', 'reading arm dowel')]
+except ImportError:
+    pass
 
 
 def bboxes(parts):

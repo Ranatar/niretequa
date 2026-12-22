@@ -19,7 +19,7 @@ from scipy.optimize import linprog
 import meshes as MS
 import contactgeo as CG
 
-FLEX_NAMES = {'rotate tape', 'escapement tape', 'ribbon', 'paper', 'bksp link', 'back link', 'mainspring',
+FLEX_NAMES = {'M return cord', 'rotate tape', 'escapement tape', 'ribbon', 'paper', 'bksp link', 'back link', 'mainspring',
               'escapement stop return tape', 'carriage motor cord', 'carriage motor cord A'}     # rev. 0.16f: a tape and the cord
 LINEAR = ('MGN12H', 'MGN7C', 'LM8UU')
 
@@ -36,7 +36,7 @@ REST_GAP = 0.25     # mm: a pair farther apart at rest is no support (the audit-
 def is_flex(name):
     if name in STIFF_SPRINGS:
         return False
-    return name in FLEX_NAMES or 'spring' in name.split() or name.endswith(' spring')
+    return name in FLEX_NAMES or name.startswith(('read cord ', 'sheath ', 'read slide cord ', 'H slide cord')) or 'spring' in name.split() or name.endswith(' spring')
 
 
 class UF:
@@ -525,6 +525,55 @@ def spring_loads(D, springs, scale=1.0):
         used.append(nm)
     return w, used, skipped
 
+
+# rev. 0.17a: the wires' tension. A wire's end (a nipple in its part's pocket or under its lug, a wire's end in a
+# follower's arm, M's return cord) is held by the wire, which the spring at the other end keeps taut -- the model draws
+# the wire's ends, not the wire. The tension is applied as a force on the end's body toward its sheath stop (the wire
+# leaves the end that way), and back on the stop's body. WIRE_T: the least tension that the far spring keeps (N).
+WIRE_T = 0.1
+WIRE_TO = {}
+
+
+def _wire_partner(name, names):
+    if name in WIRE_TO:
+        return WIRE_TO[name]
+    for suf in (' wire end', ' wire anchor'):
+        if name.endswith(suf):
+            key = name[:-len(suf)]
+            for cand in (f'{key} sheath stop', f'{key} cam sheath stop', f'{key} key sheath stop'):
+                if cand in names:
+                    return cand, WIRE_T
+            if key.startswith('dog '):
+                return 'dog release sheath stop', WIRE_T
+    return None
+
+
+def wire_loads(D, scale=1.0):
+    """the wires' tension on their ends (see WIRE_T); -> (wrench, names of the ends loaded)"""
+    S = D['S']
+    w = np.zeros(6 * D['nb'])
+    used = []
+    names = set(S.idx)
+    for nm in S.idx:
+        pr = _wire_partner(nm, names)
+        if not pr or pr[0] not in names:
+            continue
+        a, b = S.idx[nm], S.idx[pr[0]]
+        ba, bb = int(D['body'][a]), int(D['body'][b])
+        if ba == bb:
+            continue
+        ca, cb = S.V[a].mean(0), S.V[b].mean(0)
+        # the wire's direction: the end's part is the nipple with the wire's run to the stop -- its long axis, toward the stop
+        _, _, Vt = np.linalg.svd(S.V[a] - ca, full_matrices=False)
+        u = Vt[0] if float(Vt[0] @ (cb - ca)) >= 0 else -Vt[0]
+        F = pr[1] * scale
+        for body, c, sg in ((ba, ca, 1.0), (bb, cb, -1.0)):
+            if body < 0 or body >= D['nb']:            # the ground (the frame) takes it
+                continue
+            f = sg * F * u
+            w[6 * body:6 * body + 3] += np.cross(c * U.MM, f); w[6 * body + 3:6 * body + 6] += f
+        used.append(nm)
+    return w, used
 
 def local_hold(D, gdir, wsp=None, zero_mu=False, mu_scale=1.0, bodies_=None):
     """Each body alone on its neighbours (held fixed): can its contacts and joints carry its weight (and spring loads)?

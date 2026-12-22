@@ -41,6 +41,7 @@ kind,a,b,status,what,doc,note
 крепёж стыка,selector bar r8,selector rod r8,described,press,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",гнутый стержень выбора запрессован в отверстие планки (ред. 0.14)
 крепёж стыка,selector comb keeper l2,selector comb,described,seat,main.tex §«Крепёж» (ред. 0.16d),"замок l2 охватывает передний край гребёнки (лапка снизу, губа сверху), вперёд его держит балка (ред. 0.16d)"
 крепёж стыка,U-frame base,bearing 608 z102,described,press,main.tex §«Крепёж» (ред. 0.16b),подшипник запрессован в гнездо (ред. 0.16b)
+крепёж стыка,U-frame base,lift output guide,described,screw M3,"main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",направляющая выходного ползуна на плите рамы U (ред. 0.16b)
 крепёж стыка,shaft tower,bearing 608 z80,described,press,main.tex §«Крепёж» (ред. 0.16b),подшипник запрессован в гнездо (ред. 0.16b)
 крепёж стыка,shaft tower,bearing 608 z102,described,press,main.tex §«Крепёж» (ред. 0.16b),подшипник запрессован в гнездо (ред. 0.16b)
 крепёж стыка,rotate drive bellcrank post,rotate drive bellcrank axle,described,press,"main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",ось качалки в стойках с натягом (ред. 0.16b)
@@ -76,15 +77,16 @@ kind,a,b,status,what,doc,note
 крепёж стыка,code comb 9,comb pin 9 1,described,press,main.tex §«Крепёж» (ред. 0.16b),гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)
 крепёж стыка,code comb 10,comb pin 10 0,described,press,main.tex §«Крепёж» (ред. 0.16b),гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)
 крепёж стыка,code comb 10,comb pin 10 1,described,press,main.tex §«Крепёж» (ред. 0.16b),гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)
-крепёж стыка,reading post,read cable end R,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
-крепёж стыка,reading post,read cable end W,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
-крепёж стыка,reading post,read cable end B,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
-крепёж стыка,reading post,read cable end C,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
-крепёж стыка,reading post,read cable end H,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
 крепёж стыка,read slide B guides,read slide stops,described,press,main.tex §«Крепёж» (ред. 0.16b),прутки направляющих запрессованы в колодку (ред. 0.16b)
 крепёж стыка,read slide C guides,read slide stops,described,press,main.tex §«Крепёж» (ред. 0.16b),прутки направляющих запрессованы в колодку (ред. 0.16b)
+крепёж стыка,read slide pulley B,read slide pulley pin B,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,read slide sheath stop B,base plate,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
+крепёж стыка,read slide pulley C,read slide pulley pin C,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,read slide sheath stop C,base plate,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
+крепёж стыка,read slide stops,base plate,described,screw M3 + insert,tools/model/feet.py (ред. 0.16b),деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4; отверстия построены
 крепёж стыка,cam read,cycle shaft,described,setscrew M3,main.tex §«Цикловой вал» (ред. 0.14),
 крепёж стыка,read rocker bracket,read rocker axle,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
+крепёж стыка,read rocker bracket,base plate,described,screw M3 + insert,tools/model/feet.py (ред. 0.16b),деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4; отверстия построены
 крепёж стыка,carriage end plate -1,carriage bushing -1 92,described,press,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",LM8UU запрессован в торцевую стенку (ред. 0.14)
 крепёж стыка,carriage end plate -1,carriage bushing -1 262,described,press,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",LM8UU запрессован в торцевую стенку (ред. 0.14)
 крепёж стыка,carriage end plate -1,paper tube,described,seat,main.tex §«Крепёж» (ред. 0.16b),"труба бумаги концами в гнёздах торцевых стенок, зажата между ними: стенки стянуты рейкой, валиком и прутками (ред. 0.16b)"
@@ -102,6 +104,7 @@ kind,a,b,status,what,doc,note
 крепёж стыка,bell bracket,bell axle,described,press,"main.tex §«Спуск», «Включатели спуска» (ред. 0.17)",ось / стержень запрессован в отверстие (ред. 0.17)
 крепёж стыка,line space ratchet,feed roller shaft end,described,screw M3,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)","сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)"
 крепёж стыка,line space rack,line space rack pin,described,press,"main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)","штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)"
+крепёж стыка,line space selector,line space guide,described,snap,main.tex §«Межстрочный интервал»,"упор интервала — колодочка на штырьке в одном из четырёх отверстий направляющей, переставляется рукой (ред. 0.18)"
 крепёж стыка,line space guide,return lever pivot,described,screw M3,"main.tex §«Физические проверки», «Крепёж» (ред. 0.14)","сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)"
 крепёж стыка,escapement stop finger,escapement stop finger cap,described,pin,main.tex §«Что нового в редакции 0.16i»,стальная накладка на ползуне пальца U на штифте (ред. 0.16i)
 крепёж стыка,escapement stop finger,escapement stop finger cap pin,described,press,main.tex §«Что нового в редакции 0.16i»,штифт запрессован сквозь накладку в ползун (ред. 0.16i)
@@ -131,6 +134,8 @@ kind,a,b,status,what,doc,note
 крепёж стыка,H bracket,H slide H guides,described,press,main.tex §«Крепёж» (ред. 0.16b),прутки направляющих запрессованы в кронштейн (ред. 0.16b)
 крепёж стыка,H bracket,H cable end O,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
 крепёж стыка,H bracket,H cable end S,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
+крепёж стыка,H bracket,base plate,described,screw M3 + insert,tools/model/feet.py (ред. 0.16b),деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4; отверстия построены
+крепёж стыка,H slide pulley,H slide pulley pin,described,screw M3,"main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",стык неподвижных деталей: вид крепежа не назван
 крепёж стыка,shift cable bracket,shift cable end,described,seat,main.tex §«Крепёж» (ред. 0.16b),наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)
 крепёж стыка,carriage motor arbor,carriage motor ratchet,described,spline,"main.tex §«Что нового в редакции 0.16f», двигатель каретки",храповик на шлице оси (ред. 0.16f)
 крепёж стыка,carriage motor barrel,carriage motor snail,described,snap,"main.tex §«Что нового в редакции 0.16f», двигатель каретки",улитка защёлкнута на барабан как крышка (ред. 0.16f)
@@ -251,6 +256,7 @@ kind,a,b,status,what,doc,note
 крепёж стыка,case top band -1,case top band +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top band -1,case top band +1 inlay,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top band -1,case top side -1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
+крепёж стыка,case top band -1,case lip 1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top band -1,case lip 2,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top band -1,case lip 3,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена
 крепёж стыка,case top band -1 inlay,case top band +1,described,screw M3 + insert,§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»,шов панелей: накладка на винтах М3 — не построена

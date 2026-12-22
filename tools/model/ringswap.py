@@ -19,7 +19,8 @@ import parts as PT
 import reader as RD
 import geo
 
-HEAD = ('reading head', 'feeler', 'print point indicator', 'reading stem', 'reading retract', 'reading arm nut')
+HEAD = ('reading head', 'feeler', 'print point indicator', 'reading stem', 'reading retract', 'reading arm nut',
+        'reading cord', 'read pulley', 'read cord', 'read sheath stop')      # rev. 0.17a: the cords, their pulleys, frame and stops ride it
 UNIT = ('font ring', 'type block', 'code comb', 'comb pin')       # 'font ring dowels' / 'screws' / 'inserts' stay
 UP1, TOWARD, UP2 = 90.0, 8.0, 120.0
 

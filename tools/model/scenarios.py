@@ -145,9 +145,10 @@ def run(verbose=True, progress=None):
                 out.append((f'car {car:.0f} hammer {hm}',) + r)
     # rev. 0.16: the return lever: the rack's stroke (the pinion, the pawl, the roller one line) at both ends of the line
     for car in (P.CAR_X_START, P.CAR_X_END):
-        for rl in (0.02, 0.3, 0.7, 1.0):
-            for r in check_moving(PT.State(car=float(car), ret_lever=rl), ['roller', 'ls', 'retlever']):
-                out.append((f'return lever {rl} car {car:.0f}',) + r)
+        for n_ in (0.0, 1.0, 1.5, 2.0):             # rev. 0.17a: every position of the line spacing selector
+            for rl in (0.02, 0.3, 0.7, 1.0):
+                for r in check_moving(PT.State(car=float(car), ret_lever=rl, line_space=n_), ['roller', 'ls', 'retlever']):
+                    out.append((f'return lever {rl} lines {n_:g} car {car:.0f}',) + r)
     report['carriage'] = out
     finished("Движение каретки и рычага возврата", out)
     out = []

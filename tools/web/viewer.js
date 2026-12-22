@@ -1155,6 +1155,8 @@ async function loadModel() {
         return T(st.car - C.CAR0, 0, 0);
       case 'release': // rev. 0.11: the carriage release key turns about its axle
         return rX(m.ang * st.carRelease * deg, m.p[0], m.p[1]);
+      case 'lssel': // rev. 0.17a: the line spacing selector's block: built at 1 line, moved along the guide
+        return T(st.car - C.CAR0, C.LS.STROKES[String(lsN())] - C.LS.STROKES['1'], 0);
       case 'marg': // rev. 0.11: a margin stop: exported at the full line, moved by whole rack teeth (6u)
         return T(st.car - C.CAR0 - (m.s === 'L' ? st.margL - C.CAR0 : st.margR - C.CAREND), 0, 0);
       case 'esc':
@@ -1377,9 +1379,16 @@ async function loadModel() {
     sctx.fillStyle = '#fbfaf6';
     sctx.fillRect(0, 0, sheet.width, sheet.height);
     sctx.fillStyle = '#20232a';
-    const n = lines.length - 1;
+    // rev. 0.17a: each line keeps the spacing it was fed by (ln.gap, lines: 0, 1, 1.5, 2): line k lies the sum of the
+    // gaps of the lines after the first, down to it, under the first
+    let down = 0;
+    const ys = [];
+    for (let k = lines.length - 1; k >= 0; k--) {
+      if (k < lines.length - 1) down += lines[k].gap === undefined ? 1 : lines[k].gap;
+      ys[k] = down;
+    }
     lines.forEach((ln, k) => {
-      const y = (TOP_MARGIN + (n - k) * LS) * PX; // the first line 25 mm under the top edge, the next ones under it
+      const y = (TOP_MARGIN + ys[k] * LS) * PX; // the first line 25 mm under the top edge, the next ones under it
       for (const g of ln) {
         sctx.save();
         sctx.translate(g.x * PX, y - (g.y || 0) * PX); // rev. 0.15: a mark struck on the sheet let down lands higher
@@ -1462,11 +1471,13 @@ async function loadModel() {
   }
   const LINES_MAX = Math.floor((SHEET_H - TOP_MARGIN - 20) / LS) + 1;
   // rev. 0.16: the return lever on the left end plate: first its rack turns the roller one line, then it takes the carriage
+  // rev. 0.17a: the line spacing selector sets the rack's stroke (0, 1, 1.5, 2 lines); st.lever is 0..1 of that stroke
+  const lsN = () => (st.lineSpace === undefined ? 1 : st.lineSpace);
   function lsStroke() {
-    return (st.lever || 0) * C.LS.STROKE;
+    return (st.lever || 0) * C.LS.STROKES[String(lsN())];
   }
   function lfFrac() {
-    return st.leverBack ? 0 : Math.max(0, Math.min(1, (lsStroke() - C.LS.ENG) / C.LS.FEED));
+    return st.leverBack ? 0 : Math.max(0, Math.min(lsN(), (lsStroke() - C.LS.ENG) / C.LS.FEED));
   }
   function lfTurn() {
     return C.LS.LF_DEG * ((st.lfLines || 0) + lfFrac());
@@ -1474,20 +1485,23 @@ async function loadModel() {
   async function newLine() {
     const up0 = sheetUp,
       car0 = st.car,
-      full = lines.length >= LINES_MAX;
+      full = sheetUp + LS * lsN() > (LINES_MAX - 1) * LS;
     st.leverBack = false;
     if (full) {
       // the page is full: a fresh sheet
       lines = [[]];
       sheetUp = 0;
       st.msg = 'v.msg.sheet_new';
-    } else lines.unshift([]);
+    } else {
+      lines.unshift([]);
+      lines[0].gap = lsN(); // rev. 0.17a: the spacing this line was fed by
+    }
     drawSheet();
     if (SND) {
       // the line-space pawl over its ratchet while the lever turns the roller; the lever's stroke is eased
-      const nt = Math.max(1, Math.round(C.LS.LF_DEG / (360 / SND.teeth.ls))),
-        f0 = C.LS.ENG / C.LS.STROKE,
-        f1 = (C.LS.ENG + C.LS.FEED) / C.LS.STROKE,
+      const nt = Math.round((lsN() * C.LS.LF_DEG) / (360 / SND.teeth.ls)),
+        f0 = C.LS.ENG / C.LS.STROKES[String(lsN())],
+        f1 = (C.LS.ENG + C.LS.FEED * lsN()) / C.LS.STROKES[String(lsN())],
         tt = [];
       for (let i = 1; i <= nt; i++) tt.push(easeInv(f0 + ((f1 - f0) * i) / nt) * 220 * slow);
       SND.train('ratchet_ls', tt, 1);
@@ -1497,9 +1511,9 @@ async function loadModel() {
       if (!full) sheetUp = up0 + LS * lfFrac();
     });
     st.lever = 1;
-    st.lfLines = (st.lfLines || 0) + 1;
+    st.lfLines = (st.lfLines || 0) + lsN();
     st.leverBack = true;
-    if (!full) sheetUp = up0 + LS;
+    if (!full) sheetUp = up0 + LS * lsN();
     if (SND) {
       // the carriage back to the left margin: it runs on its rails, the escapement's dog clicks over each tooth
       // (1u), and it stops on the margin stop
@@ -1993,6 +2007,15 @@ async function loadModel() {
   for (const [id, sg] of [['free-l', -1], ['free-r', 1]]) {
     const b = $(id);
     if (b) b.addEventListener('click', () => enqueue(() => freeMove(sg * Math.max(1, Math.round(+$('free-n').value || 1)))));
+  }
+  if ($('line-space')) {
+    // rev. 0.17a: the line spacing selector
+    $('line-space').addEventListener('change', () =>
+      enqueue(async () => {
+        st.lineSpace = +$('line-space').value;
+        dirty = true;
+      })
+    );
   }
   if ($('marg-l')) {
     $('marg-l').addEventListener('change', () => enqueue(async () => setMargins()));
