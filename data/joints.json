@@ -23146,7 +23146,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "screw M2 0416",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 45.922,
    "allow": false,
@@ -23161,7 +23161,7 @@
   },
   {
    "a": "pusher guide",
-   "b": "nut M2 0416",
+   "b": "nut M2 0417",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
@@ -25639,18 +25639,18 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M2 0417",
+   "b": "screw M3 0416",
    "gap": 0.0,
-   "overlap": 15.307,
+   "overlap": 34.442,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
    "type": "rigid",
-   "fastener": "screwM2x8",
+   "fastener": "screwM3x8",
    "status": "modeled",
    "source": "auto:fastener",
    "range": {},
-   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
    "a": "U-frame base",
@@ -25684,18 +25684,18 @@
   },
   {
    "a": "U-frame base",
-   "b": "screw M3 0420",
+   "b": "screw M2 0420",
    "gap": 0.0,
-   "overlap": 34.442,
+   "overlap": 15.307,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
    "type": "rigid",
-   "fastener": "screwM3x8",
+   "fastener": "screwM2x8",
    "status": "modeled",
    "source": "auto:fastener",
    "range": {},
-   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+   "basis": "крепёж в модели: винт M2×8 с цилиндрической головкой"
   },
   {
    "a": "U-frame arm and hammer post",
@@ -27284,7 +27284,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0417",
+   "b": "screw M2 0418",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -27299,7 +27299,7 @@
   },
   {
    "a": "rotate drive bellcrank post",
-   "b": "screw M2 0418",
+   "b": "screw M2 0419",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -28219,7 +28219,7 @@
   },
   {
    "a": "lift bellcrank bracket",
-   "b": "screw M2 0419",
+   "b": "screw M2 0420",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -28234,7 +28234,7 @@
   },
   {
    "a": "lift output guide",
-   "b": "screw M3 0420",
+   "b": "screw M3 0416",
    "gap": 0.0,
    "overlap": 20.61,
    "allow": false,
@@ -33835,7 +33835,7 @@
    "a": "read slide pulley pin B",
    "b": "read slide stops",
    "gap": 0.0,
-   "overlap": 0.216,
+   "overlap": 0.253,
    "allow": true,
    "doc": "",
    "note": "",
@@ -33844,7 +33844,7 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "read slide pulley pin B в отверстии с натягом (пересечение 0.216 мм³)"
+   "basis": "read slide pulley pin B в отверстии с натягом (пересечение 0.253 мм³)"
   },
   {
    "a": "read slide cord B",
@@ -43157,7 +43157,7 @@
    "a": "H bracket",
    "b": "H slide pulley pin",
    "gap": 0.0,
-   "overlap": 0.115,
+   "overlap": 0.219,
    "allow": true,
    "doc": "",
    "note": "",
@@ -43166,7 +43166,7 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "H slide pulley pin в отверстии с натягом (пересечение 0.115 мм³)"
+   "basis": "H slide pulley pin в отверстии с натягом (пересечение 0.219 мм³)"
   },
   {
    "a": "H bracket",
@@ -43519,15 +43519,29 @@
    "gap": 0.0319,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "",
+   "note": "",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "type": "revolute",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "H slide pulley pin в отверстии H slide pulley с зазором 0.0319 мм (охват 330°); вращение модель не показывает",
+   "cover_deg": 330.0,
+   "axis": {
+    "p": [
+     -212.08636127818716,
+     -335.2162392356179,
+     44.0
+    ],
+    "d": [
+     0.9999999999994496,
+     -1.0492760445298477e-06,
+     -4.007238763310108e-18
+    ]
+   },
+   "rod": "H slide pulley pin",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "H slide pulley",
@@ -46842,7 +46856,7 @@
   },
   {
    "a": "pusher guide hanger -1",
-   "b": "screw M2 0416",
+   "b": "screw M2 0417",
    "gap": 0.0,
    "overlap": 9.184,
    "allow": false,
@@ -67908,8 +67922,8 @@
    "basis": "крепёж в модели: винт M5×10 с цилиндрической головкой"
   },
   {
-   "a": "screw M2 0416",
-   "b": "nut M2 0416",
+   "a": "screw M2 0417",
+   "b": "nut M2 0417",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,

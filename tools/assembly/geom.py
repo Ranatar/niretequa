@@ -22,13 +22,20 @@ def bvh(v, f):
     return b
 
 
+def _thin(v):
+    e = np.sort(v.max(0) - v.min(0))
+    return e[1] <= 2.2 and e[2] >= 2.0 * e[1]
+
+
 class Parts:
     def __init__(self, meshes):
         self.n = len(meshes)
         self.lo = np.array([v.min(0) for v, f in meshes])
         self.hi = np.array([v.max(0) for v, f in meshes])
         self.full = [bvh(v, f) for v, f in meshes]
-        self.small = [bvh(*shrunk(v, f)) for v, f in meshes]
+        # rev. 0.18a: a thin pin (the pulleys' 1 mm pins, pressed 0.02 mm into their bores) is shrunk by 0.1: the
+        # page's meshes (12 facets, quantized, a pin at a slant) made it stick 0.05 in its own bore along its axis
+        self.small = [bvh(*shrunk(v, f, 0.1 if _thin(v) else EPS)) for v, f in meshes]
         self.obj = [fcl.CollisionObject(b, fcl.Transform()) for b in self.full]
 
     @staticmethod
@@ -54,7 +61,8 @@ def directions(v):
     w, V = np.linalg.eigh(c.T @ c)
     for k in range(3):
         a = V[:, k] / np.linalg.norm(V[:, k])
-        if max(abs(a)) < 0.996:            # not a world axis (more than about 5 degrees off)
+        # (rev. 0.18a: a thin pin's own axis always -- a pin 3 degrees off Y rubbed its bore going straight along Y)
+        if max(abs(a)) < (0.99999 if _thin(v) else 0.996):            # not a world axis (more than about 5 degrees off)
             D += [a, -a]
     return D
 

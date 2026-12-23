@@ -404,6 +404,16 @@ RCV_PZ = 3.0                   # the pulley's centre (z)
 RCV_STOP_Y = (-342.0, -339.0)  # the stop (ferrule) in the block, along Y
 
 
+RCV_B_FACE = 127.5             # rev. 0.18a: the -X face of the block's pad (data/feet.json)
+
+
+def b_pin_bore():
+    """rev. 0.18a: the free part of B's pin bore, through the pad (feet.py cuts it again after it adds the pad)"""
+    xc = RCV['B']['xc']
+    cx, cy, cz = rcv_pulley_c('B')
+    return cyl((RCV_B_FACE - 1.0, cy, cz), (xc - 1.35, cy, cz), 0.55, 10)
+
+
 def rcv_pulley_c(name):
     return (RCV[name]['xc'], RCV_Y - 1.5, RCV_PZ)
 
@@ -449,14 +459,25 @@ def receivers(st, Part, COL, LK=None):
         stop = stop - box(xc - 0.4, xc + 0.4, RCV_STOP_Y[1] - 0.5, cy, 1.5 - 0.5, 1.5 + 0.5)           # the cord's channel
         stop = stop - cyl((xc, RCV_STOP_Y[0] - 1, 1.5), (xc, RCV_STOP_Y[1], 1.5), 1.23, 12)
         p0, p1 = sorted((xc - sg * 1.9, xc + sg * 1.3))
+        if sg < 0:
+            # rev. 0.18a: B's pocket has the block on both sides: its pin went into blind holes at both ends and could
+            # not be put in. The bore goes on through the pad to the block's -X face (free fit there), the pin from it
+            p0 = RCV_B_FACE + 0.2
+            stop = stop - b_pin_bore()
+        if sg > 0:
+            # rev. 0.18a: C's pin went into blind holes at both ends too (0.05 mm of the wall closed the +X one): the
+            # bore goes through the +X wall, the pin flush with its face
+            p1 = xc + 1.35 - 0.05
+            stop = stop - cyl((p0, cy, cz), (xc + 2.5, cy, cz), 0.48, 10)
         pin = cyl((p0, cy, cz), (p1, cy, cz), 0.5, 10)
-        stop = stop - cyl((p0, cy, cz), (p1, cy, cz), 0.48, 10)
+        stop = stop - cyl((max(p0, xc - 1.35), cy, cz), (p1, cy, cz), 0.48, 10)
         s_ = st.frames.get(name, 0.0)
         top = (xc, RCV_Y, SLIDE_Z[0] + 4.0 - s_)
         arc = [(xc, cy + 1.5 * math.cos(math.radians(a)), cz - 1.5 * math.sin(math.radians(a))) for a in range(0, 91, 10)]
         parts.append(Part(f'read slide pulley {name}', 'reader', 'buy', RC.sheave_mesh(dict(c=np.array([cx, cy, cz]), ax=np.array([1.0, 0, 0]))),
                           COL['steel'], 'sheave_3x8', 'сталь', 'ролик троса у ползунка: шкив с канавкой Ø3 (ред. 0.17a)'))
-        parts.append(Part(f'read slide pulley pin {name}', 'reader', 'buy', pin, COL['steel'], 'pin1x6', 'сталь', 'ось ролика Ø1 (ред. 0.17a)'))
+        parts.append(Part(f'read slide pulley pin {name}', 'reader', 'buy', pin, COL['steel'], 'pin1x12' if sg < 0 else 'pin1x6', 'сталь',
+                          'ось ролика Ø1×12: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)' if sg < 0 else 'ось ролика Ø1 (ред. 0.17a)'))
         parts.append(Part(f'read slide cord {name}', 'reader', 'buy', RC.tube(arc + [(xc, RCV_STOP_Y[1] + 0.5, 1.5)]), (235, 235, 225),
                           'cord_dyneema_0_5', 'СВМПЭ', f'трос канала {name} у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)'))
         nm = f'read slide cord {name} tail'

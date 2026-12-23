@@ -2206,6 +2206,21 @@
    ]
   },
   {
+   "file": "pin1x12__read_slide_pulley_pin_B.stl",
+   "bom": "pin1x12",
+   "qty": 1,
+   "names": [
+    "read slide pulley pin B"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1×12: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)",
+   "dims": [
+    11.8,
+    1.0,
+    1.0
+   ]
+  },
+  {
    "file": "pin1x2__escapement_stop_finger_cap_pin.stl",
    "bom": "pin1x2",
    "qty": 1,
@@ -2282,18 +2297,18 @@
    ]
   },
   {
-   "file": "pin1x6__H_slide_pulley_pin.stl",
-   "bom": "pin1x6",
+   "file": "pin1x5_head__H_slide_pulley_pin.stl",
+   "bom": "pin1x5_head",
    "qty": 1,
    "names": [
     "H slide pulley pin"
    ],
    "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "note": "ось ролика Ø1 с головкой Ø2: сквозь ролик в натяг в глухое отверстие стенки, головка держит ролик (ред. 0.18a)",
    "dims": [
-    3.8,
-    1.0,
-    1.0
+    5.5,
+    2.0,
+    2.0
    ]
   },
   {
@@ -2452,11 +2467,10 @@
    ]
   },
   {
-   "file": "pin1x6__read_slide_pulley_pin_B_x2.stl",
+   "file": "pin1x6__read_slide_pulley_pin_C.stl",
    "bom": "pin1x6",
-   "qty": 2,
+   "qty": 1,
    "names": [
-    "read slide pulley pin B",
     "read slide pulley pin C"
    ],
    "mat": "сталь",
@@ -6027,7 +6041,7 @@
     "nut M2 0370",
     "nut M2 0375",
     "nut M2 0386",
-    "nut M2 0416"
+    "nut M2 0417"
    ],
    "mat": "сталь",
    "note": "гайка M2: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -6106,7 +6120,7 @@
    "qty": 2,
    "names": [
     "screw M2 0360",
-    "screw M2 0416"
+    "screw M2 0417"
    ],
    "mat": "сталь",
    "note": "винт M2×25 с цилиндрической головкой: pusher guide hanger +1 — pusher guide (ред. 0.16b, fasteners.py)",
@@ -6183,9 +6197,9 @@
     "screw M2 0186",
     "screw M2 0187",
     "screw M2 0361",
-    "screw M2 0417",
     "screw M2 0418",
-    "screw M2 0419"
+    "screw M2 0419",
+    "screw M2 0420"
    ],
    "mat": "сталь",
    "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -6460,7 +6474,7 @@
     "screw M3 0402",
     "screw M3 0403",
     "screw M3 0405",
-    "screw M3 0420",
+    "screw M3 0416",
     "screw M3 0424",
     "screw M3 0425"
    ],

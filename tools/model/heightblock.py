@@ -202,7 +202,10 @@ def bracket_mesh():
     m = m - box(X_FH - 0.9, X_FH + 0.9, cy - 2.5, cy + 2.5, cz - 2.6, cz + 2.6)
     m = m - box(X_FH - 0.4, X_FH + 0.4, H_STOP_Y[1] - 0.5, cy, cz - 2.0, cz - 1.0)
     m = m - cyl((X_FH, H_STOP_Y[0] - 1, cz - 1.5), (X_FH, H_STOP_Y[1], cz - 1.5), 1.23, 12)
-    m = m - cyl((X_FH - 1.9, cy, cz), (X_FH + 1.9, cy, cz), 0.48, 10)
+    # rev. 0.18a: the pulley's pocket was closed on all sides (neither the pulley nor its pin could go in): it opens
+    # through the +X wall; the pin, with a head that keeps the pulley on it, is pressed into a blind hole in the -X wall
+    m = m - box(X_FH + 0.85, X_FH + 6.0, cy - 2.5, cy + 2.5, cz - 2.6, cz + 2.6)
+    m = m - cyl((X_FH - 4.9, cy, cz), (X_FH + 1.0, cy, cz), 0.48, 10)
     m = m - cyl((XB[0] - 1, Y_H, Z_H), (XB[1] + 1, Y_H, Z_H), 2.05, 16)
     m = m - cyl((XB[0] - 1, *PAX), (XB[1] + 1, *PAX), 1.55, 12)
     m = m - cyl((x, ROD_Y[0] - 2, z), (x, ROD_Y[1] + 2, z), 1.55, 12)
@@ -329,8 +332,9 @@ def h_block(st, Part, COL):
     cx, cy, cz = h_pulley_c()
     parts.append(Part('H slide pulley', 'height', 'buy', RC.sheave_mesh(dict(c=np.array([cx, cy, cz]), ax=np.array([1.0, 0, 0]))), COL['steel'],
                       'sheave_3x8', 'сталь', 'ролик троса H в стенке полки: шкив с канавкой Ø3 (ред. 0.17a)'))
-    parts.append(Part('H slide pulley pin', 'height', 'buy', cyl((cx - 1.9, cy, cz), (cx + 1.9, cy, cz), 0.5, 10), COL['steel'], 'pin1x6', 'сталь',
-                      'ось ролика Ø1 (ред. 0.17a)'))
+    parts.append(Part('H slide pulley pin', 'height', 'buy', cyl((cx - 4.7, cy, cz), (cx + 0.5, cy, cz), 0.5, 10) +
+                      cyl((cx + 0.5, cy, cz), (cx + 0.85, cy, cz), 1.0, 12), COL['steel'], 'pin1x5_head', 'сталь',
+                      'ось ролика Ø1 с головкой Ø2: сквозь ролик в натяг в глухое отверстие стенки, головка держит ролик (ред. 0.18a)'))
     arc = [(cx, cy + 1.5 * math.cos(math.radians(a)), cz - 1.5 * math.sin(math.radians(a))) for a in range(0, 91, 10)]
     parts.append(Part('H slide cord', 'height', 'buy', RC.tube(arc + [(cx, H_STOP_Y[1] + 0.5, cz - 1.5)]), (235, 235, 225), 'cord_dyneema_0_5',
                       'СВМПЭ', 'трос H у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)'))

@@ -8543,9 +8543,9 @@
 "name": "read slide pulley pin B",
 "group": "reader",
 "kind": "buy",
-"bom": "pin1x6",
+"bom": "pin1x12",
 "mat": "сталь",
-"note": "ось ролика Ø1 (ред. 0.17a)",
+"note": "ось ролика Ø1×12: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)",
 "mov": "fixed",
 "nv": 20
 },
@@ -8637,7 +8637,7 @@
 "mat": "PETG",
 "note": "колодка под обоими ползунками: ролики и упоры оболочек тросов (ред. 0.17a), основания направляющих (ред. 0.16b: одна вместо двух); к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 312
+"nv": 354
 },
 {
 "name": "cam read",
@@ -11237,7 +11237,7 @@
 "mat": "PETG",
 "note": "кронштейн блока высоты на основании (левая башня): ось сектора, полка ползунков, направляющая каретки сдвига, нулевой упор; к основанию — 2 винта М3×8 потайных снизу сквозь фанеру во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 549
+"nv": 537
 },
 {
 "name": "H axle",
@@ -11293,11 +11293,11 @@
 "name": "H slide pulley pin",
 "group": "height",
 "kind": "buy",
-"bom": "pin1x6",
+"bom": "pin1x5_head",
 "mat": "сталь",
-"note": "ось ролика Ø1 (ред. 0.17a)",
+"note": "ось ролика Ø1 с головкой Ø2: сквозь ролик в натяг в глухое отверстие стенки, головка держит ролик (ред. 0.18a)",
 "mov": "fixed",
-"nv": 20
+"nv": 44
 },
 {
 "name": "H slide cord",
@@ -21370,7 +21370,17 @@
 "nv": 40
 },
 {
-"name": "screw M2 0416",
+"name": "screw M3 0416",
+"group": "uframe",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: lift output guide — U-frame base (ред. 0.16b, fasteners.py)",
+"mov": "uframe",
+"nv": 88
+},
+{
+"name": "screw M2 0417",
 "group": "select",
 "kind": "buy",
 "bom": "screwM2x25",
@@ -21380,7 +21390,7 @@
 "nv": 88
 },
 {
-"name": "nut M2 0416",
+"name": "nut M2 0417",
 "group": "select",
 "kind": "buy",
 "bom": "nutM2",
@@ -21388,16 +21398,6 @@
 "note": "гайка M2: pusher guide hanger -1 — pusher guide (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 44
-},
-{
-"name": "screw M2 0417",
-"group": "uframe",
-"kind": "buy",
-"bom": "screwM2x8",
-"mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
-"mov": "uframe",
-"nv": 88
 },
 {
 "name": "screw M2 0418",
@@ -21415,17 +21415,17 @@
 "kind": "buy",
 "bom": "screwM2x8",
 "mat": "сталь",
-"note": "винт M2×8 с цилиндрической головкой: lift bellcrank bracket — U-frame base (ред. 0.16b, fasteners.py)",
+"note": "винт M2×8 с цилиндрической головкой: rotate drive bellcrank post — U-frame base (ред. 0.16b, fasteners.py)",
 "mov": "uframe",
 "nv": 88
 },
 {
-"name": "screw M3 0420",
+"name": "screw M2 0420",
 "group": "uframe",
 "kind": "buy",
-"bom": "screwM3x8",
+"bom": "screwM2x8",
 "mat": "сталь",
-"note": "винт M3×8 с цилиндрической головкой: lift output guide — U-frame base (ред. 0.16b, fasteners.py)",
+"note": "винт M2×8 с цилиндрической головкой: lift bellcrank bracket — U-frame base (ред. 0.16b, fasteners.py)",
 "mov": "uframe",
 "nv": 88
 },

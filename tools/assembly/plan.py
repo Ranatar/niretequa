@@ -1188,8 +1188,22 @@ def sub_repair(steps):
     return steps
 
 
+_SUB_BAD = {}
+
+
 def _sub_bad(x, have):
-    """rev. 0.18: the check verify.py makes of a step inside a unit (only the unit's own parts present)"""
+    """rev. 0.18: the check verify.py makes of a step inside a unit (only the unit's own parts present); remembered
+    (rev. 0.18a: the orders tried share most of their steps)"""
+    if x['t'] != 'part':
+        return False
+    k = (x['i'], tuple(np.round(x.get('d', (0, 0, 0)), 6)), json.dumps(x.get('turn')), x.get('how'), x.get('reach'),
+         frozenset(have) - {x['i']})
+    if k not in _SUB_BAD:
+        _SUB_BAD[k] = _sub_bad0(x, have)
+    return _SUB_BAD[k]
+
+
+def _sub_bad0(x, have):
     if x['t'] != 'part' or x.get('how') in ('bend', 'bench', 'base', 'captive') or \
             (x.get('how') == 'flex' and 'd' not in x):
         return False
@@ -1245,8 +1259,11 @@ def _sub_tries(ss, q):
 
 
 def _sub_improve(ss, bad):
-    """the first order tried that has fewer failing steps, or as many with the first of them later in the unit"""
-    for t2 in _sub_tries(ss, bad[0]):
+    """the first order tried that has fewer failing steps, or as many with the first of them later in the unit (at
+    most 4000 orders: rev. 0.18a)"""
+    for n_, t2 in enumerate(_sub_tries(ss, bad[0])):
+        if n_ >= 4000:
+            break
         b2 = _sub_fails(t2)
         if len(b2) < len(bad) or (b2 and len(b2) == len(bad) and b2[0] > bad[0]):
             return t2, b2
