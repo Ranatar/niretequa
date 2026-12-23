@@ -254,6 +254,7 @@ async function loadModel() {
     m.castShadow = true;
     m.receiveShadow = true;
     if (p.n === 'paper') m.visible = false; // the printed sheet below replaces it
+    if (p.g === 'sheath') m.visible = false; // rev. 0.18c: the cables' housings are hidden until asked for (t-sheath)
     scene.add(m);
     meshes.push(m);
     // rev. 0.16a: parts whose shape the model rebuilds in each state (tapes, slotted levers): their vertices follow
@@ -2705,6 +2706,12 @@ async function loadModel() {
   }
   toggle('t-car', (p) => p.g === 'carriage' || p.g === 'paper' || p.g === 'esc');
   toggle('t-keys', (p) => p.g === 'keys');
+  // rev. 0.18c: the cables' housings: hidden by default, shown on demand
+  if ($('t-sheath'))
+    $('t-sheath').addEventListener('change', (e) => {
+      for (const m of meshes) if (m.userData.g === 'sheath') m.visible = e.target.checked;
+      dirty = true;
+    });
   // ghost frame: the frame, beams and posts become translucent glass
   const ghostMat = new THREE.MeshStandardMaterial({
     color: 0x9fb0c4,

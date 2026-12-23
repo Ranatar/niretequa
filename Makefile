@@ -1,7 +1,7 @@
 FONT=fonts/AlcarinTengwar-Regular.otf
 PY=python3 -I -u
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.18b
+VERSION=0.18c
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -42,12 +42,18 @@ gen/model/model.json: $(MODEL_DEPS)
 # rev. 0.11: font sets of the shuttle (tools/font/fontsets.py): blocks, combs, checks, page data for every font
 FONTSETS=alcarin hanno nenya miriel miriel-bold miriel-italic miriel-bolditalic racina pixel comixanesse annatar annatar-bold parmaite reformalized sindarin elfica eldamar telcontar telcontar-bold formal freemono miue hereno caslon noldor optime optime-diagon greifswalder tengwar3 tengwar4 mazarbul
 FONT_REPORTS=$(foreach f,$(FONTSETS),gen/fonts/$(f)/report.json)
-# rev. 0.17a: a set depends on the shuttle's signature (tools/model/fontsig.py), not on the whole model; the file
-# changes only when the blocks, combs, head, hammer, ribbon, sheet or the chain's code change
-gen/fonts/shuttle.sig: $(MODEL_DEPS) tools/model/fontsig.py
-	$(PY) tools/model/fontsig.py gen/fonts/shuttle.sig
-gen/fonts/%/report.json: gen/fonts/shuttle.sig tools/model/fontset.py
+# rev. 0.18c: a set is rebuilt only when its own font changes (tools/font/fontsig.py: the font file and its entry in
+# fontsets.py); after a change of the blocks, combs, print point or the sets' code: make fonts-rebuild [SETS="..."]
+FONT_FILES=$(wildcard fonts/*.otf fonts/*.ttf fonts/sets/*.ttf fonts/sets/*.otf)
+gen/fonts/sigs.stamp: tools/font/fontsets.py $(FONT_FILES) tools/font/fontsig.py
+	$(PY) tools/font/fontsig.py gen/fonts && touch $@
+gen/fonts/%/font.sig: gen/fonts/sigs.stamp ;
+gen/fonts/%/report.json: gen/fonts/%/font.sig
 	TPM_FONT=$* $(PY) tools/model/fontset.py gen/fonts
+SETS?=$(FONTSETS)
+fonts-rebuild:
+	rm -f $(foreach f,$(SETS),gen/fonts/$(f)/report.json)
+	$(MAKE) $(foreach f,$(SETS),gen/fonts/$(f)/report.json)
 $(T)/tab_fonts.tex: $(FONT_REPORTS) tools/model/fonttab.py
 	$(PY) tools/model/fonttab.py gen
 fonts: $(FONT_REPORTS)
@@ -121,7 +127,10 @@ physics: $(T)/tab_stage1.tex $(T)/tab_stage2.tex $(T)/tab_stage2b.tex $(T)/bar_t
 
 TEX_IN=$(T)/tab_stage1.tex $(T)/tab_stage2.tex $(T)/tab_stage2b.tex $(T)/bar_timing.tex $(T)/ringswap_num.tex $(T)/asm_num.tex $(T)/tab_fonts.tex \
   $(T)/freq_num.tex gen/shuttle/stats.json gen/fdm/fdmsim_thick.json gen/fdm/fdm_panel.png gen/fdm/fdm_panel2.png $(T)/tab_stamps.tex \
-  $(T)/tab_model_buy.tex $(T)/read_num.tex gen/model/renders/read_head.png
+  $(T)/tab_model_buy.tex $(T)/read_num.tex gen/model/renders/read_head.png gen/model/renders/pictures.stamp
+# rev. 0.18c: the model's pictures (tools/docs/modelpictures.py), apart from the model's build
+gen/model/renders/pictures.stamp: gen/model/model.json tools/docs/modelpictures.py
+	$(PY) tools/docs/modelpictures.py gen/model && touch $@
 # rev. 0.16b: LaTeX runs in docs/src and keeps its own files in docs/src/build (three runs: a fresh build settles the
 # contents and the references on the third); the PDF goes to docs/
 $(DOC).pdf: docs/src/main.tex docs/src/preamble.tex $(TEX_IN)
