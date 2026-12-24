@@ -52,6 +52,31 @@ def state_of(kind, p):
     return md5_file(p) if os.path.isfile(a) else None
 
 
+TIMING = ('time', 'time_s')            # keys of an output that tell how long the step ran, not what it found
+
+
+def _strip(v):
+    if isinstance(v, dict):
+        return {k: _strip(x) for k, x in v.items() if k not in TIMING}
+    if isinstance(v, list):
+        return [_strip(x) for x in v]
+    return v
+
+
+def _keep_if_only_timing(before, _open):
+    """a JSON output that differs from what it was before the step only in its timing keys is put back as it was:
+    otherwise its md5 changes on every run and every step that reads it runs again for nothing"""
+    for a, old in before.items():
+        try:
+            with _open(a, 'rb') as f:
+                new = f.read()
+            if new != old and _strip(json.loads(new)) == _strip(json.loads(old)):
+                with _open(a, 'wb') as f:
+                    f.write(old)
+        except (OSError, ValueError):
+            pass
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -87,10 +112,23 @@ def main():
                 pass
 
     _open = builtins.open
+    before = {}                        # a JSON output as it was before the step wrote it (see _keep_if_only_timing)
+
+    def stash(file):
+        try:
+            a = os.path.abspath(os.fspath(file))
+        except TypeError:
+            return
+        if a.endswith('.json') and a not in before and _rel(a) is not None and os.path.isfile(a):
+            with _open(a, 'rb') as f:
+                before[a] = f.read()
 
     def hopen(file, mode='r', *a, **k):
         if isinstance(file, (str, bytes, os.PathLike)):
-            ev('w' if any(c in mode for c in 'wax+') else 'r', file)
+            w = any(c in mode for c in 'wax+')
+            if w:
+                stash(file)
+            ev('w' if w else 'r', file)
         return _open(file, mode, *a, **k)
     builtins.open = hopen
     io.open = hopen
@@ -114,7 +152,7 @@ def main():
     _replace, _rename = os.replace, os.rename
 
     def hreplace(src, dst, *a, **k):
-        ev('w', dst); return _replace(src, dst, *a, **k)
+        stash(dst); ev('w', dst); return _replace(src, dst, *a, **k)
     os.replace = hreplace
 
     def hrename(src, dst, *a, **k):
@@ -168,6 +206,7 @@ def main():
     os.listdir, os.scandir, os.path.exists, os.path.isfile, os.path.isdir = _listdir, _scandir, _exists, _isfile, _isdir
     os.replace, os.rename = _replace, _rename
     os.close(fd)
+    _keep_if_only_timing(before, _open)
     reads, writes, impure = [], set(), False
     for line in _open(log, encoding='utf-8'):
         k, p = line.rstrip('\n').split('\t', 1)

@@ -5,7 +5,7 @@
 [
 "f",
 "tools/physics/stage1_run.py",
-"6e0ff50067267fbd8eedded68d092d3f"
+"2c1b9a345171b978d166a3d6033a754b"
 ],
 [
 "f",
@@ -134,6 +134,11 @@ false
 ],
 [
 "f",
+"data/joints.json",
+"0d3a40279872c045fded036cdaccc00b"
+],
+[
+"f",
 "gen/physics/pairs.json",
 "b20d9882d8687368252dccee313501d9"
 ],
@@ -154,12 +159,22 @@ true
 ],
 [
 "e",
+"gen/physics/joints_axial.json",
+true
+],
+[
+"e",
 "gen",
 true
 ],
 [
 "e",
 "gen/physics",
+true
+],
+[
+"e",
+"gen/physics/stage1.json",
 true
 ],
 [
@@ -449,11 +464,11 @@ true
 ]
 ],
 "outputs": {
-"data/joints.json": "bcf207d1ab2d3db4e24631c68a930fea",
 "docs/src/gen/tab_stage1.tex": "e57a25ab00bc3fb760ef2457371f951a",
+"gen/physics/joints_axial.json": "77af1c2441db8b7534868caa5ab90d8c",
 "gen/physics/patches_rest.pkl": "18089a60c2e9f051fdb8eb519cd2443f",
-"gen/physics/stage1.json": "ed25b1477e8629509a11755cb841c461",
+"gen/physics/stage1.json": "4d76ee291401f8e030c7c4c4724988c9",
 "gen/physics/stage1_missing.csv": "7f42628a2e1be2cd2e582cc244268098"
 },
-"time": 1798108352.3427494
+"time": 1798114801.1397157
 }

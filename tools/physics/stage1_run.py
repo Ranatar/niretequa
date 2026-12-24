@@ -1,5 +1,5 @@
 """Stage 1: the full run and its outputs (spec §4.9): gen/physics/stage1.json, stage1_missing.csv, stage1_*.png,
-docs/src/gen/tab_stage1.tex; fills 'axial' of revolute joints in data/joints.json from the mobility.
+docs/src/gen/tab_stage1.tex; gen/physics/joints_axial.json: whether each revolute joint is held along its axis (from the mobility).
 Usage: python3 -I tools/physics/stage1_run.py"""
 import sys, os, json, math, time, csv
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -301,7 +301,7 @@ def edge_joints(D):
     full = comps((j['a'], j['b']) for j in rig)
     good = comps((j['a'], j['b']) for j in rig if (j['a'], j['b']) not in keys)
     groups = collections.defaultdict(list)
-    for n in nodes:
+    for n in sorted(nodes):            # rev. 0.18d: in a fixed order (a set's order changed from run to run)
         groups[full[n]].append(n)
     hanging = []
     for g in groups.values():
@@ -309,7 +309,7 @@ def edge_joints(D):
         if len(cnt) > 1:
             main = cnt.most_common(1)[0][0]
             hanging += sorted(n for n in g if good[n] != main)
-    return dict(edge_only=bad, hanging=hanging)
+    return dict(edge_only=bad, hanging=sorted(hanging))
 
 
 def tex_table(st):
@@ -372,7 +372,7 @@ def main():
     miss = missing_list(Dd['J'], st['readings']['design']['attitudes'], st['mobility'], Dd)
     st['n_missing'] = len(miss)
     # axial retention of the revolute joints (step D) from the mobility of the bodies on both sides
-    J = Dd['J']; free_ax = {}
+    J = Dd['J']; free_ax = {}; axial = {}
     for m in st['mobility']:
         free_ax[m['body']] = [np.array(t['d']) for t in m['twists'] if t['kind'] == 'сдвиг']
     for j in J['joints']:
@@ -383,8 +383,10 @@ def main():
                 b = int(Dd['body'][Dd['S'].idx[nm]]) if not S1.is_flex(nm) else -1
                 if b > 0 and any(abs(v @ d) > 0.98 for v in free_ax.get(b, [])):
                     fr.append(nm)
-            j['axial'] = 'free: ' + ', '.join(fr) if fr else 'retained (геометрия: упоры у торцов)'
-    json.dump(J, open(os.path.join(U.DATA, 'joints.json'), 'w'), ensure_ascii=False, indent=1)
+            axial[f"{j['a']} | {j['b']}"] = 'free: ' + ', '.join(fr) if fr else 'retained (геометрия: упоры у торцов)'
+    # rev. 0.18d: into a file of its own; data/joints.json is classify.py's alone (written by two steps, it made the
+    # first one run again on every build: tools/memorun.py saw its output changed)
+    json.dump(axial, open(os.path.join(U.GEN, 'joints_axial.json'), 'w'), ensure_ascii=False, indent=1)
     os.makedirs(U.GEN, exist_ok=True)
     with open(os.path.join(U.GEN, 'stage1_missing.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['kind', 'a', 'b', 'status', 'what', 'doc', 'note']); w.writeheader(); w.writerows(miss)
