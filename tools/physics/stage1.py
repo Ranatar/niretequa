@@ -284,17 +284,29 @@ def describe_twist(v, c):
 
 
 def all_patches(S, J, pairs, cache):
-    """Contact patches of every candidate pair (cached on disk; independent of the reading of the registry)."""
-    import pickle
+    """Contact patches of every candidate pair (cached on disk; independent of the reading of the registry).
+    rev. 0.18d: the cache carries the md5 of what the patches are made of (the parts at rest, the pairs, the joints);
+    one made from other files is made anew (the Makefile no longer deletes it before every run of stage 1)"""
+    import pickle, hashlib
     progress = Console("физика / пятна контакта")
+    h = hashlib.md5()
+    for f in (os.path.join(U.GEN, 'rest.npz'), os.path.join(U.GEN, 'pairs.json'), os.path.join(U.DATA, 'joints.json')):
+        with open(f, 'rb') as fh:
+            h.update(fh.read())
+    key = h.hexdigest()
     if os.path.exists(cache):
-        progress.note(f"Чтение кэша {cache}")
-        return pickle.load(open(cache, 'rb'))
+        try:
+            c = pickle.load(open(cache, 'rb'))
+        except Exception:
+            c = None
+        if isinstance(c, dict) and c.get('key') == key:
+            progress.note(f"Чтение кэша {cache}")
+            return c['out']
     body = np.arange(len(S.names))         # every part its own body: all pairs
     J2 = dict(J, joints=[j for j in J['joints']])
     t0 = time.time()
     out = build_contacts(S, J2, body, pairs, progress=progress)
-    pickle.dump(out, open(cache, 'wb'))
+    pickle.dump(dict(key=key, out=out), open(cache, 'wb'))
     print('patches', len(out), sum(len(c['X']) for c in out), 'points', round(time.time() - t0, 1), 's', flush=True)
     return out
 

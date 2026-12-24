@@ -95,7 +95,7 @@ data/springs.json: $(PHYS)/springs.py gen/model/links.json gen/model/motor.json
 data/joints.json: gen/physics/pairs.json $(PHYS)/classify.py $(PHYS)/rules.py data/fasteners.json
 	$(PY) $(PHYS)/classify.py
 gen/physics/stage1.json: data/joints.json data/springs.json gen/physics/mass.json $(PHYS)/stage1.py $(PHYS)/stage1_run.py $(PHYS)/contactgeo.py
-	rm -f gen/physics/patches_rest.pkl && $(PY) $(PHYS)/stage1_run.py
+	$(PY) $(PHYS)/stage1_run.py
 $(T)/tab_stage1.tex: gen/physics/stage1.json
 gen/physics/node_c.json: gen/physics/mass.json gen/model/links.json gen/model/motor.json $(PHYS)/node_c.py
 	$(PY) $(PHYS)/node_c.py
