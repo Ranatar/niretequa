@@ -1,0 +1,49 @@
+{
+"script": "tools/model/freqtab.py",
+"args": [
+"gen"
+],
+"inputs": [
+[
+"f",
+"tools/model/freqtab.py",
+"3e0593da64c37527473e45e3af7e6027"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"f",
+"tools/shuttle/layout.py",
+"2c5e160cca4bf353b618021ec5ca8dba"
+],
+[
+"f",
+"tools/font/inventory.py",
+"2899789a85e50305418a4907c817f363"
+],
+[
+"f",
+"gen/model/freq.json",
+"b3a71751859e824a5fd3a31627a261e3"
+],
+[
+"e",
+"docs/src",
+true
+],
+[
+"e",
+"docs/src/gen",
+true
+]
+],
+"outputs": {
+"docs/src/gen/freq_num.tex": "cc368c197988029a355eea7e6c650bd2",
+"docs/src/gen/tab_freq_rows.tex": "b7b272e296bad5b1b7fb8fa5cb6da249",
+"docs/src/gen/tab_freq_top.tex": "da18d3dc6d78f8e1fe3bb82243890e25"
+},
+"time": 1798117111.2457545
+}

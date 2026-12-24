@@ -1,0 +1,97 @@
+{
+"script": "tools/shuttle/gen_shuttle.py",
+"args": [
+"fonts/AlcarinTengwar-Regular.otf",
+"data",
+"gen"
+],
+"inputs": [
+[
+"f",
+"tools/shuttle/gen_shuttle.py",
+"17cc7ab6962c4f8912196859b1f54157"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"f",
+"tools/font/inventory.py",
+"2899789a85e50305418a4907c817f363"
+],
+[
+"f",
+"tools/shuttle/layout.py",
+"2c5e160cca4bf353b618021ec5ca8dba"
+],
+[
+"e",
+"gen",
+true
+],
+[
+"f",
+"fonts/AlcarinTengwar-Regular.otf",
+"96b0b914d1dca77f5a4802a88c3733db"
+],
+[
+"f",
+"data/codes.json",
+"3b5f5a3f359a7da8c4f9d82dde64238c"
+],
+[
+"f",
+"tools/shuttle/items.py",
+"eb4068290a57d650562f3d047264155c"
+],
+[
+"f",
+"tools/font/measure_helpers.py",
+"63eb37e5ae9e46e073aaf9a2349e0230"
+],
+[
+"e",
+"docs/src",
+true
+],
+[
+"e",
+"docs/src/gen",
+true
+],
+[
+"e",
+"gen/shuttle",
+true
+],
+[
+"e",
+"gen/shuttle/stats.json",
+true
+],
+[
+"f",
+"gen/shuttle/analysis_fdm.json",
+"4bbfaad3fe7394352cd17ba2c2ad5c99"
+]
+],
+"outputs": {
+"docs/src/gen/fig_geometry.tex": "4f44065ec8b5ba318e20b7158cf31ab8",
+"docs/src/gen/fig_shuttle.tex": "610a72ffc092e133db6335596f7267df",
+"docs/src/gen/fig_slugs_adv.tex": "29eec37d08d8d209aa6b95e89f8689f1",
+"docs/src/gen/fig_slugs_dead.tex": "7003297ebd3b8e87b49643a23efbe924",
+"docs/src/gen/fig_test.tex": "4d44182eb5b6c5ca00a27e911aa0a6d2",
+"docs/src/gen/fig_trace_q.tex": "ac7b917b8063c4879ab8a74a03e99c5d",
+"docs/src/gen/fig_trace_s.tex": "08649303af8dcb1b4f3c0995e05141a7",
+"docs/src/gen/keyboard.tex": "13993f1a75013d410589983a2e31d3cb",
+"docs/src/gen/tab_codes.tex": "baab1c8712ef936c5079ade1861c065b",
+"docs/src/gen/tab_plates.tex": "9adb6fe1f9fe5a3a23a40e4598ab862d",
+"docs/src/gen/tab_test.tex": "61718284d6c0769e4a08eaeaca1805f2",
+"docs/src/gen/tab_trace_q.tex": "855db2ad2643da2fbee01d1ccc817eb1",
+"docs/src/gen/tab_trace_s.tex": "292b95c0413284571410f0661e9c68aa",
+"gen/shuttle/stats.json": "d66ee779e050c7b31d95c36499c9101b"
+},
+"time": 1798117101.3674204
+}

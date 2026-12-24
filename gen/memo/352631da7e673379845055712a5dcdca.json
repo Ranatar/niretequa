@@ -1,0 +1,37 @@
+{
+"script": "tools/model/freq.py",
+"args": [
+"gen/model/freq.json"
+],
+"inputs": [
+[
+"f",
+"tools/model/freq.py",
+"6730ba10fd516b282cc35075b390528d"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"f",
+"tools/shuttle/layout.py",
+"2c5e160cca4bf353b618021ec5ca8dba"
+],
+[
+"f",
+"data/freq_books.json",
+"7c6efdeddba1043209f78be39dacb833"
+],
+[
+"e",
+"gen/model/freq.json",
+true
+]
+],
+"outputs": {
+"gen/model/freq.json": "b3a71751859e824a5fd3a31627a261e3"
+},
+"time": 1798117109.8715963
+}

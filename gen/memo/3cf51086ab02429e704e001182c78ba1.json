@@ -1,0 +1,58 @@
+{
+"script": "tools/shuttle/analysis.py",
+"args": [
+"data",
+"gen"
+],
+"inputs": [
+[
+"f",
+"tools/shuttle/analysis.py",
+"22480542ad251012709c72ad9ad828c0"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"e",
+"gen",
+true
+],
+[
+"f",
+"data/codes.json",
+"3b5f5a3f359a7da8c4f9d82dde64238c"
+],
+[
+"e",
+"docs/src",
+true
+],
+[
+"e",
+"docs/src/gen",
+true
+],
+[
+"e",
+"gen/shuttle",
+true
+],
+[
+"e",
+"gen/shuttle/analysis.json",
+true
+]
+],
+"outputs": {
+"docs/src/gen/tab_assume.tex": "a6f66093fc9104f7a0344967d6030600",
+"docs/src/gen/tab_budget.tex": "7d0e063d759c48d74946e9510eadc6fa",
+"docs/src/gen/tab_gap.tex": "e40884f697b7ac9eee1c235daa7a2619",
+"docs/src/gen/tab_mc.tex": "b94d7aaf596e31de533b8d11cefb0188",
+"docs/src/gen/tab_trade.tex": "fe3b9f871a41d923d92ee8c65edcd550",
+"gen/shuttle/analysis.json": "75f5bad6dba8af8e85ebc6e777fe30c4"
+},
+"time": 1798117088.9471202
+}

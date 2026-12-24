@@ -1,0 +1,44 @@
+{
+"script": "tools/fdm/tables_fdm.py",
+"args": [
+"gen",
+"gen/fdm/stamps"
+],
+"inputs": [
+[
+"f",
+"tools/fdm/tables_fdm.py",
+"78119a4a6601346cb7358bc7909921da"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"f",
+"gen/fdm/fdmsim.json",
+"61b0f41e11d5531f4cc27be64bc458ce"
+],
+[
+"e",
+"docs/src",
+true
+],
+[
+"e",
+"docs/src/gen",
+true
+],
+[
+"f",
+"gen/fdm/stamps/stamps.json",
+"33cefc62189cbbac42b7281b958991c1"
+]
+],
+"outputs": {
+"docs/src/gen/tab_fdmsim.tex": "f7e9c8adcdeab3900156c21e06f691b7",
+"docs/src/gen/tab_stamps.tex": "b76157104fd544b0c0907caa7d9dfa16"
+},
+"time": 1798117711.6473205
+}
