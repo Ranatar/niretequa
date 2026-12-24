@@ -44,7 +44,9 @@ def state_of(kind, p):
     """the input's present content: a file's md5, a folder's listing, a path's existence"""
     a = os.path.join(ROOT, p)
     if kind == 'l':
-        return hashlib.md5('\n'.join(sorted(os.listdir(a))).encode()).hexdigest() if os.path.isdir(a) else None
+        # the byte code Python leaves (__pycache__) is not part of a folder: a fresh clone has none
+        return hashlib.md5('\n'.join(sorted(n for n in os.listdir(a) if n != '__pycache__' and not n.endswith('.pyc')))
+                           .encode()).hexdigest() if os.path.isdir(a) else None
     if kind == 'e':
         return os.path.exists(a)
     return md5_file(p) if os.path.isfile(a) else None
@@ -142,9 +144,10 @@ def main():
                 busy.pop()
             return None
     sys.meta_path.insert(0, Finder)
+    me = os.path.abspath(__file__)
     for m in list(sys.modules.values()):
         f = getattr(m, '__file__', None)
-        if f:
+        if f and os.path.abspath(f) != me:      # this file runs the step; what the step gives does not depend on it
             ev('m', f)
     ev('m', script)
     sys.argv = [script] + args

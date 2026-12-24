@@ -1,0 +1,103 @@
+{
+"script": "tools/assembly/webdata.py",
+"args": [
+"gen/web",
+"gen/assembly/plan.json",
+"gen/assembly/verify.json",
+"tools/web"
+],
+"inputs": [
+[
+"f",
+"tools/assembly/webdata.py",
+"9a9e35c91675489188f0a91d8649295c"
+],
+[
+"f",
+"tools/tpm_progress.py",
+"9a6edccb8209886ea425482442bd2a25"
+],
+[
+"f",
+"tools/assembly/meshes.py",
+"e0cc0da31bbd52ac94f47a02048e7a61"
+],
+[
+"f",
+"gen/web/model.json",
+"4429483774d102e53259b2b5d69fd947"
+],
+[
+"f",
+"gen/web/model.bin",
+"2ceb060d3c44bee7baeb78745a9ca075"
+],
+[
+"f",
+"gen/assembly/plan.json",
+"51031d1614f0ccc6b6182dfc03f2fe88"
+],
+[
+"f",
+"gen/assembly/verify.json",
+"5aa5a48f0b4217ca6f5f20e1979b726a"
+],
+[
+"f",
+"gen/model/model.json",
+"08aeee8a9c5963e90f341475d986b133"
+],
+[
+"f",
+"gen/model/printable.json",
+"adf4035384f93e3fc818b9597c0ebfd0"
+],
+[
+"f",
+"gen/model/assembly.json",
+"d1f504c305eaad11062719b39eec0d1c"
+],
+[
+"f",
+"gen/assembly/facts.json",
+"794fc1a99e89331c2b2c80d7683f1a08"
+],
+[
+"f",
+"gen/assembly/seats.json",
+"1cc5ef6e408d91e2b2bdb81fd9573bbd"
+],
+[
+"f",
+"tools/web/assembly.html",
+"3e3f172b2fb4f6e48e3ec27830e3f550"
+],
+[
+"f",
+"tools/web/assembly.js",
+"0d7598a143290f8e49bfe1e597b8d2b5"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"e",
+"docs/src",
+true
+],
+[
+"e",
+"docs/src/gen",
+true
+]
+],
+"outputs": {
+"docs/src/gen/asm_num.tex": "fe5b1d79fb8f1d03e838e97331d04bee",
+"gen/web/tpm2-assembly-data.js": "03f67fb770662381bb85ba2e28d38bdf",
+"gen/web/tpm2-assembly.html": "3e3f172b2fb4f6e48e3ec27830e3f550",
+"gen/web/tpm2-assembly.js": "0d7598a143290f8e49bfe1e597b8d2b5"
+},
+"time": 1798104805.6755888
+}

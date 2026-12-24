@@ -17,6 +17,10 @@ gen/inspect/
 # rev. 0.18: the A* of the sheath router, compiled on demand from tools/model/astar3.c (tools/model/sheathroute.py)
 gen/astar3.so
 gen/fonts/sigs.stamp
-gen/memo/
-gen/rcache/
-gen/assembly/plan_warm.json
+# rev. 0.18d: the records of the chain's steps (gen/memo), the small stores of tools/rcache.py and the last order of
+# assembly are kept in the repository (a fresh clone rebuilds only what changed); the store of the builders' parts
+# (558 MB) is not -- a fresh clone makes it on its first build
+gen/memo/*.log
+gen/memo/*.tmp
+gen/rcache/builders.sqlite*
+gen/rcache/*.tmp
