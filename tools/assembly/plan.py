@@ -1300,6 +1300,118 @@ def members_hit(x, have):
     return [j for _, j in SW.sweep(x['i'], np.asarray(x['d'], float), pr)]
 
 
+# ------------------------------------------------------------------ rev. 0.18d: the last settled order as the start
+WARM = os.path.join(os.path.dirname(os.path.abspath(out)), 'plan_warm.json')
+_IDX_KEYS = ('i', 'parts', 'stop')
+
+
+def _rename(x, f):
+    if isinstance(x, list):
+        return [_rename(y, f) for y in x]
+    if isinstance(x, dict):
+        return {k: (f(v) if k in _IDX_KEYS else _rename(v, f)) for k, v in x.items()}
+    return x
+
+
+def save_warm(steps, log):
+    """the settled order with the parts' names (indices change when a part is added), for the next run to start from"""
+    def f(v):
+        return [names[j] for j in v] if isinstance(v, list) else names[v]
+    json.dump(dict(steps=_rename(steps, f), log=log, keys={names[i]: _mkey(i) for i in range(N)}),
+              open(WARM, 'w', encoding='utf-8'), ensure_ascii=False)
+
+
+_MK = {}
+
+
+def _mkey(i):
+    """the part's geometry as this run has it (the key of its mesh, tools/rcache.py)"""
+    k = _MK.get(i)
+    if k is None:
+        import rcache as RC
+        k = _MK[i] = RC.array_key(*PM[i])
+    return k
+
+
+def warm_steps(S, log):
+    """the last run's settled order, if it still holds: the same parts, and every step still goes in its way past what
+    is before it (a step whose way is shut now gets another straight way if it has one). None: start cold (phase 2
+    from nothing) -- no file, TPM_COLD=1, other parts, or a step that cannot go in. The order is then settled again
+    (settle() finds nothing to move when nothing changed), and verify.py checks it as it checks any order; a failing
+    check of a warm order makes the Makefile run the plan cold."""
+    if os.environ.get('TPM_COLD') == '1' or os.environ.get('TPM_RCACHE') == '0' or not os.path.exists(WARM):
+        return None
+    try:
+        W = json.load(open(WARM, encoding='utf-8'))
+    except ValueError:
+        return None
+    ix = {n: k for k, n in enumerate(names)}
+
+    def f(v):
+        return [ix[n] for n in v] if isinstance(v, list) else ix[v]
+    try:
+        steps = _rename(W['steps'], f)
+    except KeyError as e:
+        print(f'plan: warm order not used: no part {e} now')
+        return None
+    have = set()
+    for st in steps:
+        have |= set(members(st))
+    if have != set(S):
+        print(f'plan: warm order not used: parts differ ({len(have ^ set(S))})')
+        return None
+    keys = W.get('keys')
+    if not keys:
+        print('plan: warm order not used: no keys of the parts in it')
+        return None
+    changed = {i for i in S if keys.get(names[i]) != _mkey(i)}
+    STRAIGHT = (None, 'path')
+
+    def inner_ok(st, have=None):
+        # a subassembly is put together off the machine (each of its steps past the ones before it, as verify.py
+        # checks it), then goes in whole along its way; its steps are checked again only where a part changed
+        have = set() if have is None else have
+        for x in st['steps']:
+            if x['t'] == 'sub':
+                if not inner_ok(x, set()):
+                    return False
+            elif set(members(x)) & changed and not way_of(x, have):
+                return False
+            have |= set(members(x))
+        return True
+
+    def warm_ok(st, present):
+        M = set(members(st))
+        if st.get('turn') or st.get('how') not in STRAIGHT and st['t'] == 'part':
+            # a turn, a bent part, a captive one, a flexed one: the way the planner found for it holds as long as the
+            # part is the same; a changed one is checked as the planner checks it (verify.py checks every way after)
+            return not (M & changed) or way_of(st, present)
+        if not clear(sorted(M), np.array(st['d'], float), present):
+            return False
+        return st['t'] != 'sub' or inner_ok(st)
+
+    present, out_, fixed = set(), [], 0
+    print(f'plan: warm start: parts changed since the last order {len(changed)}:',
+          ', '.join(sorted(names[i] for i in changed))[:300])
+    for k, st in enumerate(steps):
+        progress.count("Проверка прежнего порядка", k + 1, len(steps), f"исправлено путей {fixed}", every=50)
+        st = dict(st)
+        if not warm_ok(st, present):
+            w = free_way(st, present) if st['t'] == 'part' and not st.get('turn') and st.get('how') in STRAIGHT else None
+            if w is None and st['t'] == 'sub' and not st.get('turn') and inner_ok(st):
+                w = next(((0.0, d_) for d_ in ([0, 0, 1], [0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, -1])
+                          if clear(sorted(members(st)), np.array(d_, float), present)), None)
+            if w is None:
+                print(f'plan: warm order not used: step {k} ({names[members(st)[0]]}) cannot go in')
+                return None
+            st['d'] = list(w[1]); fixed += 1
+        out_.append(st)
+        present |= set(members(st))
+    record(log, f'начало от прежнего порядка: путей исправлено {fixed}')
+    print(f'plan: warm start from {WARM}: {len(out_)} steps, ways changed {fixed}')
+    return out_
+
+
 def main():
     t0 = time.time()
     S = [i for i in range(N) if i not in skip and i not in ribbon]
@@ -1310,7 +1422,10 @@ def main():
     print(f'plan: phase 1 {time.time() - t0:.0f} s, {len(units)} units')
     print(f'plan: held by nothing but touch ({len(UNHELD)}):', ', '.join(names[i] for i in UNHELD))
     cache = os.environ.get('PLAN_CACHE')                  # the order before settling, kept for trying settle alone
-    if cache and os.path.exists(cache):
+    warm = None if cache else warm_steps(S, log)
+    if warm is not None:
+        steps = warm
+    elif cache and os.path.exists(cache):
         progress.note(f'Чтение порядка из кэша {cache}')
         steps, log = json.load(open(cache, encoding='utf-8'))
     else:
@@ -1318,16 +1433,24 @@ def main():
         steps = phase2(units, log)
         if cache:
             json.dump([steps, log], open(cache, 'w', encoding='utf-8'))
+    if warm is None:
+        print('plan: cold start (phase 2 from nothing)')
     n0 = sum(1 for st in steps if st.get('loose'))
     sc = (cache + '.settled') if cache else None
     if sc and os.path.exists(sc):
         progress.note(f'Чтение порядка с опорами из кэша {sc}')
         steps, log = json.load(open(sc, encoding='utf-8'))
+    elif warm is not None:
+        # rev. 0.18d: the last run's order is already settled: settle() would only try again, step after step, the
+        # moves it tried then and found no room for (the 94 min of a cold run). The held steps stay as they were;
+        # verify.py checks every way of the order. TPM_COLD=1 settles anew from nothing.
+        progress.note(f"Опоры прежнего порядка · шагов с временным удержанием {n0}")
     else:
         progress.note(f"Поиск опор · шагов с временным удержанием {n0}")
         steps = settle(steps, log)
         if sc:
             json.dump([steps, log], open(sc, 'w', encoding='utf-8'))
+    save_warm(steps, log)
     print(f"plan: held in the air {n0} -> {sum(1 for st in steps if st.get('loose'))}")
     progress.note("Уточнение порядка установки крепежа")
     steps = fast_order(steps)
@@ -1337,7 +1460,7 @@ def main():
     steps = sub_reorder(steps)              # rev. 0.18
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))
-    json.dump(dict(steps=steps, log=log, time=round(time.time() - t0)), open(out, 'w', encoding='utf-8'),
+    json.dump(dict(steps=steps, log=log, time=round(time.time() - t0), warm=warm is not None), open(out, 'w', encoding='utf-8'),
               ensure_ascii=False, indent=0)
     print(f'plan: {len(steps)} steps, {time.time() - t0:.0f} s')
     progress.note(f'Готово · {out}')

@@ -1,6 +1,7 @@
 """Interference checks between parts of the layout model."""
 import functools
 import numpy as np
+import rcache as RC          # rev. 0.18d: content-addressed results (tools/rcache.py)
 from manifold3d import Manifold
 
 # designed contacts: (substring a, substring b)
@@ -211,12 +212,13 @@ except ImportError:
     pass
 
 
+_BB = RC.IdMemo()
+
+
 def bboxes(parts):
-    out = []
-    for p in parts:
-        b = p.mesh.bounding_box()
-        out.append(np.array(b, float))
-    return np.array(out)
+    """rev. 0.18d: a mesh's box is kept by the mesh object (the same mesh in many states: 0.45 ms a call was 0.9 s a
+    state)"""
+    return np.array([_BB.get(p.mesh, lambda m: np.array(m.bounding_box(), float)) for p in parts])
 
 
 def interferences(parts, tol=0.05, skip_allowed=True):
@@ -230,7 +232,7 @@ def interferences(parts, tol=0.05, skip_allowed=True):
             a, b = parts[i], parts[j]
             if skip_allowed and allowed(a.name, b.name):
                 continue
-            v = (a.mesh ^ b.mesh).volume()
+            v = RC.pair_volume(a.mesh, b.mesh)     # rev. 0.18d: kept by the meshes' keys
             if v > tol:
                 res.append((a.name, b.name, v))
     return res

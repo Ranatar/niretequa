@@ -230,8 +230,23 @@ def _rotations(w):
     return out
 
 
+def _canon_tm(M):
+    """rev. 0.18d: the mesh with its vertices and triangles in a canonical order: the surface samples below are drawn
+    face by face, so the same shape with its triangles in another order gave other samples, and a shape near the
+    tolerance (a turned part faceted at another phase: the governor weights) was one file or two by chance"""
+    V, F = np.asarray(M.vertices, float), np.asarray(M.faces, np.int64)
+    order = np.lexsort(V.T[::-1])
+    inv = np.empty(len(order), np.int64)
+    inv[order] = np.arange(len(order))
+    F2 = inv[F]
+    k = np.argmin(F2, axis=1)
+    F2 = np.take_along_axis(F2, (k[:, None] + np.arange(3)[None, :]) % 3, 1)
+    return _tm.Trimesh(V[order], F2[np.lexsort(F2.T[::-1])], process=False)
+
+
 def _same_shape(A, B):
     """A, B: trimesh meshes. True if B is A turned (a proper rotation) and moved, within SAME_TOL"""
+    A, B = _canon_tm(A), _canon_tm(B)
     if abs(A.volume - B.volume) > 1e-3 * max(A.volume, 1.0) or abs(A.area - B.area) > 1e-3 * max(A.area, 1.0):
         return False
     ca, Ea, wa = _frame(A)

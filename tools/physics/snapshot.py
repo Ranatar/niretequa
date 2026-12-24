@@ -11,6 +11,7 @@ from tpm_progress import Console
 
 progress = Console("физика / снимок")
 import units as U
+import rcache as RC
 import numpy as np
 from scipy.spatial import cKDTree
 import parts as PT, params as P, scenarios as SC, contacts as CT, geo, escape as E
@@ -44,6 +45,16 @@ def icp(A, B, iters=40):
     d1, _ = tree.query(X)
     d2, _ = cKDTree(X).query(B)
     return R, t, float(max(d1.max(), d2.max()))
+
+
+def fit(A, V):
+    """the pose (4x4), residual and method (1 kabsch, 2 icp) of rest vertices A onto state vertices V"""
+    if V.shape == A.shape:
+        R, t, r = kabsch(A, V)
+        if r < 1e-3:
+            return T44(R, t), r, 1
+    R, t, r = icp(A, V)
+    return T44(R, t), r, 2
 
 
 def T44(R, t):
@@ -167,6 +178,10 @@ def main():
     method = np.zeros((len(states), N), np.int8)    # 0 same mesh, 1 kabsch, 2 icp, -1 missing
     smeta = []
     idx = {n: i for i, n in enumerate(names)}
+    # rev. 0.18d: a part's pose is kept by its vertices at rest and in the state (tools/rcache.py): only what moved
+    # differently since the last run is fitted again
+    RK = [RC.array_key(a) for a in RV]
+    POSE = RC.store('snapshot_pose', [os.path.abspath(__file__)], 'kabsch / icp pose, v1')
     for s, (tag, scen, st) in enumerate(states):
         ps = PT.build(st)
         seen = np.zeros(N, bool)
@@ -180,13 +195,7 @@ def main():
             if V.shape == A.shape and np.abs(V - A).max() < 1e-9:
                 poses[s, i] = np.eye(4); resid[s, i] = 0.0; method[s, i] = 0
                 continue
-            if V.shape == A.shape:
-                R, t, r = kabsch(A, V)
-                if r < 1e-3:
-                    poses[s, i] = T44(R, t); resid[s, i] = r; method[s, i] = 1
-                    continue
-            R, t, r = icp(A, V)
-            poses[s, i] = T44(R, t); resid[s, i] = r; method[s, i] = 2
+            poses[s, i], resid[s, i], method[s, i] = POSE.get((RK[i], RC.array_key(V)), lambda: fit(A, V))
         method[s, ~seen] = -1
         smeta.append(dict(tag=tag, scen=scen, state=state_dict(st)))
         progress.count("Положения", s + 1, len(states), f"{scen} · {tag} · отсутствует деталей {(~seen).sum()}", every=25)

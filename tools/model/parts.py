@@ -4012,22 +4012,64 @@ def _memo_call(fn, st):
         hit = table.get(k)
         if hit is not None:
             table.move_to_end(k)
+            if _READS:
+                _READS[-1].update(fields)
             return [copy.copy(p) for p in hit]
+    # rev. 0.18d: what the builder made in an earlier run, if its code and constants are the same (tools/model/bmemo.py)
+    import bmemo as BM
+    if BM.ON:
+        BM.prime(_BUILDERS())
+        for fields in BM.known_fields(fn):
+            vals = tuple(_freeze(object.__getattribute__(st, f)) for f in fields)
+            dk = BM.entry_key(fn, fields, vals)
+            if dk is None:
+                break
+            got = BM.load(fn, dk, st, fields, Part)
+            if got is not None:
+                out = got[0]
+                BM.STATS['hits'] += 1
+                if fields not in fsets:
+                    fsets.append(fields)
+                table[(fields, vals)] = out
+                while len(table) > _MEMO_CAP:
+                    table.popitem(last=False)
+                if _READS:
+                    _READS[-1].update(fields)
+                return [copy.copy(p) for p in out]
     rec = set()
     _READS.append(rec)
+    files = ()
     try:
-        out = fn(st)
+        if BM.ON:
+            out, files = BM.run_recorded(fn, st)
+        else:
+            out = fn(st)
     finally:
         _READS.pop()
     if _READS:                         # a builder inside a builder: the outer one has read what the inner one read
         _READS[-1].update(rec)
+    BM.canon_parts(out)                # rev. 0.18d: the meshes as they come back from the store (bmemo.canon)
     fields = tuple(sorted(rec))
     if fields not in fsets:
         fsets.append(fields)
-    table[(fields, tuple(_freeze(object.__getattribute__(st, f)) for f in fields))] = out
+    vals = tuple(_freeze(object.__getattribute__(st, f)) for f in fields)
+    table[(fields, vals)] = out
     while len(table) > _MEMO_CAP:
         table.popitem(last=False)
+    if BM.ON:
+        if BM.fingerprint(fn) is None:
+            BM.STATS['uncacheable'] += 1
+        else:
+            BM.STATS['miss'] += 1
+            dk = BM.entry_key(fn, fields, vals)
+            if dk is not None and BM.save(dk, out, fields, files, list(BM._LASTOPS)):
+                BM.add_fields(fn, fields)
     return [copy.copy(p) for p in out]
+
+
+def _BUILDERS():
+    return (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle,
+            reading, carriage, escapement, esc_cams, carriage_release, ribbon, drive, height, carriage_motor)
 
 
 def copy_part(p):
@@ -4042,6 +4084,8 @@ def esc_cams(st):
 
 
 def build(st):
+    import rcache as _RC
+    _RC.EPOCH[0] += 1                  # rev. 0.18d: a new build: what the memos of meshes saw before is another state
     out = []
     for fn in (frame, keyboard, levers, key_return, plates, bails, frame_springs, sectors, mark_stops, selectors, uframe, shuttle, reading, carriage,
                escapement, esc_cams, carriage_release, ribbon, drive, height, carriage_motor):

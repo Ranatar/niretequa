@@ -1,7 +1,10 @@
 FONT=fonts/AlcarinTengwar-Regular.otf
-PY=python3 -I -u
+# rev. 0.18d: every step runs through tools/memorun.py: it is skipped when nothing it read has changed (TPM_MEMO=0: run
+# everything); PYRAW runs a script as it is
+PYRAW=python3 -I -u
+PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.18c
+VERSION=0.18d
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -150,7 +153,7 @@ doc: $(DOC).pdf $(DOC).html
 PAGES?=../$(notdir $(CURDIR))-pages
 pages: $(DOC).html gen/web/tpm2-model.html gen/web/tpm2-assembly-data.js
 	test -d $(PAGES) || git worktree add $(PAGES) gh-pages
-	$(PY) tools/docs/pages.py $(PAGES)
+	$(PYRAW) tools/docs/pages.py $(PAGES)        # writes outside the repository: not through memorun
 
 gen/web/model.json: gen/model/model.json gen/model/motor.json tools/model/webexport.py
 	mkdir -p gen/web && $(PY) tools/model/webexport.py gen/web/model.json
@@ -175,8 +178,12 @@ gen/assembly/seats.json: gen/assembly/facts.json tools/assembly/seats.py
 	$(PY) tools/assembly/seats.py gen/web gen/assembly/facts.json gen/assembly/seats.json
 gen/assembly/plan.json: gen/assembly/facts.json gen/assembly/seats.json data/joints.json $(ASM_SRC) tools/assembly/plan.py gen/model/bores.json
 	$(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
+# rev. 0.18d: an order started from the last one (plan.py: warm) that fails the check is made again from nothing
 gen/assembly/verify.json: gen/assembly/plan.json tools/assembly/verify.py
-	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json
+	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json || \
+	  { grep -q '"warm": true' gen/assembly/plan.json && \
+	    TPM_COLD=1 $(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json && \
+	    $(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json; }
 gen/web/tpm2-assembly-data.js: gen/assembly/verify.json gen/assembly/facts.json tools/assembly/webdata.py tools/web/assembly.html tools/web/assembly.js gen/model/printable.json gen/model/assembly.json
 	$(PY) tools/assembly/webdata.py gen/web gen/assembly/plan.json gen/assembly/verify.json tools/web
 assembly: gen/web/tpm2-assembly-data.js

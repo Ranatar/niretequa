@@ -478,26 +478,12 @@
    ]
   },
   {
-   "file": "LM8UU__carriage_bushing_-1_262.stl",
+   "file": "LM8UU__carriage_bushing_-1_92_x4.stl",
    "bom": "LM8UU",
-   "qty": 1,
-   "names": [
-    "carriage bushing -1 262"
-   ],
-   "mat": "сталь",
-   "note": "линейный подшипник LM8UU",
-   "dims": [
-    15.0,
-    14.0,
-    14.0
-   ]
-  },
-  {
-   "file": "LM8UU__carriage_bushing_-1_92_x3.stl",
-   "bom": "LM8UU",
-   "qty": 3,
+   "qty": 4,
    "names": [
     "carriage bushing -1 92",
+    "carriage bushing -1 262",
     "carriage bushing +1 92",
     "carriage bushing +1 262"
    ],
@@ -1894,13 +1880,12 @@
    ]
   },
   {
-   "file": "gov_weight__governor_weight_1_x3.stl",
+   "file": "gov_weight__governor_weight_1_x2.stl",
    "bom": "gov_weight",
-   "qty": 3,
+   "qty": 2,
    "names": [
     "governor weight 1",
-    "governor weight 2",
-    "governor weight 3"
+    "governor weight 2"
    ],
    "mat": "латунь",
    "note": "грузик регулятора: латунный шарик Ø4 мм на пружине",
@@ -1908,6 +1893,21 @@
     4.0,
     4.0,
     4.6
+   ]
+  },
+  {
+   "file": "gov_weight__governor_weight_3.stl",
+   "bom": "gov_weight",
+   "qty": 1,
+   "names": [
+    "governor weight 3"
+   ],
+   "mat": "латунь",
+   "note": "грузик регулятора: латунный шарик Ø4 мм на пружине",
+   "dims": [
+    4.0,
+    4.6,
+    4.0
    ]
   },
   {
@@ -4485,12 +4485,26 @@
    ]
   },
   {
-   "file": "spool__ribbon_spool_-1_x2.stl",
+   "file": "spool__ribbon_spool_+1.stl",
    "bom": "spool",
-   "qty": 2,
+   "qty": 1,
    "names": [
-    "ribbon spool -1",
     "ribbon spool +1"
+   ],
+   "mat": "пластик",
+   "note": "катушка ленты 13 мм",
+   "dims": [
+    32.0,
+    32.0,
+    14.0
+   ]
+  },
+  {
+   "file": "spool__ribbon_spool_-1.stl",
+   "bom": "spool",
+   "qty": 1,
+   "names": [
+    "ribbon spool -1"
    ],
    "mat": "пластик",
    "note": "катушка ленты 13 мм",
@@ -6724,29 +6738,15 @@
    ]
   },
   {
-   "file": "screwM5x8__screw_M5_0058.stl",
+   "file": "screwM5x8__screw_M5_0058_x2.stl",
    "bom": "screwM5x8",
-   "qty": 1,
+   "qty": 2,
    "names": [
-    "screw M5 0058"
-   ],
-   "mat": "сталь",
-   "note": "винт M5×8 с цилиндрической головкой: case standoff front 0 — frame front (ред. 0.16b, fasteners.py)",
-   "dims": [
-    8.5,
-    8.5,
-    13.0
-   ]
-  },
-  {
-   "file": "screwM5x8__screw_M5_0069.stl",
-   "bom": "screwM5x8",
-   "qty": 1,
-   "names": [
+    "screw M5 0058",
     "screw M5 0069"
    ],
    "mat": "сталь",
-   "note": "винт M5×8 с цилиндрической головкой: case standoff side +1 20 — frame side +1 (ред. 0.16b, fasteners.py)",
+   "note": "винт M5×8 с цилиндрической головкой: case standoff front 0 — frame front (ред. 0.16b, fasteners.py)",
    "dims": [
     8.5,
     8.5,

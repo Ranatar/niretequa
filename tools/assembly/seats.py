@@ -23,6 +23,7 @@ from tpm_progress import Console, collect
 
 progress = Console("сборка / опоры")
 import meshes  # noqa: E402
+import rcache as RC  # noqa: E402
 
 SEAT = 0.8          # mm: the narrower extent of a conforming patch that bears (or a strip twice as long, all conforming)
 CONFORM_DEG = 6.0   # normals of the two surfaces opposite within this
@@ -47,6 +48,7 @@ if os.path.exists(out):
 
 F = json.load(open(facts_path, encoding='utf-8'))
 meta, PM = meshes.load(web)
+MK = [RC.array_key(v, f) for v, f in PM]          # rev. 0.18d: the meshes' keys
 names = [p['n'] for p in meta['parts']]
 fi = [names.index(n) if n in names else -1 for n in F['names']]
 _tm = {}
@@ -149,7 +151,9 @@ def patch_width(a, b, tol, rng):
 def kind(job):
     """-> (kind, which part holds the other up: 'a', 'b', 'both' or '' -- side by side, nothing holds by itself)"""
     a, b, tol = job
-    rng = np.random.default_rng(a * 7919 + b)
+    # rev. 0.18d: the samples' seed from the two meshes, not from their indices: the same pair gives the same answer
+    # when parts are added elsewhere (and the answer can be kept by the meshes: tools/rcache.py)
+    rng = np.random.default_rng(int(MK[a][:8], 16) ^ int(MK[b][8:16], 16))
     best = None
     for t in sorted({tol, TOL_NEAR}):             # a bore touching at one place surrounds its shaft over its clearance
         for x, y in ((a, b), (b, a)):
@@ -187,6 +191,12 @@ for a, b in F['near']:
     jobs.append((fi[a], fi[b], TOL_TOUCH if frozenset((a, b)) in touch else TOL_NEAR))
     keys.append([a, b])
 jobs_n = int(os.environ.get('TPM_JOBS', 1))     # trimesh's proximity is heavy on memory: one at a time by default
+# rev. 0.18d: kept by the two meshes and the tolerance (tools/rcache.py); only the pairs not kept are classified
+SEATS = RC.store('seats', [os.path.abspath(__file__)], 'seat kind, v1')
+jkey = [(MK[a], MK[b], t) for a, b, t in jobs]
+todo = [q for q, k in enumerate(jkey) if not (RC.ON and k in SEATS.map)]
+progress.note(f'Пар из кэша {len(jobs) - len(todo)}, классифицируется заново {len(todo)}')
+jobs = [jobs[q] for q in todo]
 progress.note(f'Классификация опор · пар {len(jobs)}, процессов {jobs_n}')
 def pair_name(job):
     return f"{names[job[0]]} / {names[job[1]]}"
@@ -197,6 +207,8 @@ if jobs_n > 1:
         kinds = collect(pool, kind, jobs, progress, "Проверка опор", chunksize=8, describe=pair_name)
 else:
     kinds = [kind(j) for j in progress.track('Проверка опор', jobs, describe=pair_name)]
+SEATS.merge({jkey[q]: tuple(k) for q, k in zip(todo, kinds)})
+kinds = [SEATS.map[k] if RC.ON else None for k in jkey] if RC.ON else kinds
 res = [[a, b, 'fit', 'both'] for a, b in F['overlap']] + [k + list(t) for k, t in zip(keys, kinds)]
 json.dump(dict(key=key, pairs=res), open(out, 'w', encoding='utf-8'), separators=(',', ':'))
 from collections import Counter  # noqa: E402

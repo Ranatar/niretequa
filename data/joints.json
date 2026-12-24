@@ -23,6 +23,7 @@
   "M return cord",
   "M return spring post",
   "M sector spring",
+  "O follower",
   "O rod A spring",
   "R wire anchor",
   "R wire end",
@@ -32,6 +33,7 @@
   "W latch wire end",
   "back link",
   "back link spring",
+  "back pawl",
   "back pawl spring",
   "bail N spring +1",
   "bail N spring -1",
@@ -44,19 +46,44 @@
   "bell finger spring",
   "bell spring",
   "bksp link spring",
+  "cam detent",
   "cam escD",
   "cam escG",
+  "cam escR",
+  "cam hammer",
+  "cam lift",
+  "cam lift return",
+  "cam read",
+  "cam ribbon",
+  "cam rotate",
+  "cam rotate return",
   "carriage drive spring",
   "carriage motor cord",
   "carriage release key spring",
+  "code comb 0",
+  "code comb 1",
+  "code comb 10",
+  "code comb 2",
+  "code comb 3",
+  "code comb 4",
+  "code comb 5",
+  "code comb 6",
+  "code comb 7",
+  "code comb 8",
+  "code comb 9",
+  "cycle stop arm",
   "cycle stop latch spring",
   "detent pawl spring",
   "escapement dog spring",
   "escapement rod X",
+  "escapement stop",
+  "escapement stop finger",
+  "escapement stop finger cap",
   "escapement stop finger spring",
   "escapement stop return spring",
   "escapement stop return tape",
   "escapement tape",
+  "escapement wheel and pinion",
   "feeler spring B +1",
   "feeler spring B -1",
   "feeler spring C +1",
@@ -68,6 +95,8 @@
   "finger guard spring 1",
   "finger guard spring 2",
   "font ring",
+  "hammer",
+  "hammer collar",
   "hammer lock spring",
   "hammer rod return spring",
   "hammer sear spring",
@@ -126,6 +155,7 @@
   "latch pin spring r4",
   "latch pin spring r8",
   "lift amplifier",
+  "lift collar keeper",
   "lift output guide",
   "lift slider return spring l1",
   "lift slider return spring l2",
@@ -135,11 +165,15 @@
   "line space pawl spring",
   "mainspring",
   "margin lock spring",
+  "memory coupling wedge",
+  "memory holding pawl",
   "memory holding pawl spring",
   "memory lever M return spring",
   "memory pawl spring B",
   "memory pawl spring C",
   "memory pawl spring H",
+  "memory sector B",
+  "memory sleeve C",
   "paper",
   "paper guide cheek -1",
   "paper rest arm +1",
@@ -209,6 +243,8 @@
   "shift detent spring",
   "shift drive spring",
   "shift rocker spring",
+  "shuttle",
+  "shuttle bushing",
   "slide return spring",
   "spring barrel",
   "spring barrel lid",
@@ -253,7 +289,7 @@
    "a": "frame front",
    "b": "case standoff front -185",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "§«Корпус»: «упоры, привёрнутые в пазы профиля (… винты М5 с Т-гайками — нет)»",
    "note": "винт М5 с Т-гайкой не построен",
@@ -285,7 +321,7 @@
    "a": "frame front",
    "b": "case standoff front 185",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "§«Корпус»: «упоры, привёрнутые в пазы профиля (… винты М5 с Т-гайками — нет)»",
    "note": "винт М5 с Т-гайкой не построен",
@@ -3365,15 +3401,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000053581138
+     170.00000053603983
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -8.52957738100573e-10,
-     -1.7225539702548177e-10
+     -8.52160897410448e-10,
+     -1.707506065724361e-10
     ]
    },
    "fastener": null,
@@ -3561,15 +3597,15 @@
    "range": {
     "travel": [
      0.0,
-     170.00000053581138
+     170.00000053603983
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -8.52957738100573e-10,
-     -1.7225539702548177e-10
+     -8.52160897410448e-10,
+     -1.707506065724361e-10
     ]
    },
    "fastener": null,
@@ -10862,7 +10898,7 @@
    "a": "lever k25",
    "b": "plate k25",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -14450,7 +14486,7 @@
    "a": "key return bar",
    "b": "key return spring k02",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14476,7 +14512,7 @@
    "a": "key return bar",
    "b": "key return spring k04",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14502,7 +14538,7 @@
    "a": "key return bar",
    "b": "key return spring k06",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14554,7 +14590,7 @@
    "a": "key return bar",
    "b": "key return spring k010",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14593,7 +14629,7 @@
    "a": "key return bar",
    "b": "key return spring k12",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14606,7 +14642,7 @@
    "a": "key return bar",
    "b": "key return spring k13",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14632,7 +14668,7 @@
    "a": "key return bar",
    "b": "key return spring k15",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14671,7 +14707,7 @@
    "a": "key return bar",
    "b": "key return spring k18",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14801,7 +14837,7 @@
    "a": "key return bar",
    "b": "key return spring k27",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14814,7 +14850,7 @@
    "a": "key return bar",
    "b": "key return spring k28",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14892,7 +14928,7 @@
    "a": "key return bar",
    "b": "key return spring k33",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14905,7 +14941,7 @@
    "a": "key return bar",
    "b": "key return spring k34",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14957,7 +14993,7 @@
    "a": "key return bar",
    "b": "key return spring k38",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -14983,7 +15019,7 @@
    "a": "key return bar",
    "b": "key return spring k310",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -17875,7 +17911,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 16.620769813450035
+    "trans": 16.620769813450117
    },
    "type": "contact_only",
    "fastener": null,
@@ -19449,15 +19485,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 58.828936246905066,
-    "spread": 807.1148644473396
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "bail O plate +1",
@@ -20156,15 +20188,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 32.62562042511423,
-    "spread": 412.48826130116805
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "memory trip hub R",
@@ -20190,15 +20218,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 32.62562042511423,
-    "spread": 3550.4263313402394
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "memory sleeve B",
@@ -20206,14 +20230,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",
-   "note": "ступица на торце трубки: шпонка в пазу торца, вдоль оси держат соседняя ступица и накладка на щёке (ред. 0.16b)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "key",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "memory sleeve B",
@@ -20222,15 +20244,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 21.408227967807484,
-    "spread": 69942.13790706813
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "memory sleeve B",
@@ -20270,15 +20288,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 32.62562042511434,
-    "spread": 3.18262690738116
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "memory sector B",
@@ -20300,15 +20314,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 32.625618562209596,
-    "spread": 3246.3671865859433
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "memory sleeve C",
@@ -20343,16 +20353,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 32.625618562209596,
-    "spread": 11509.064659059899
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "ползунок → ролик повторителя C"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "memory pawl shaft",
@@ -20836,31 +20841,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": [
-     -58.828936247591166,
-     58.828936247591166
-    ],
-    "axis_spread": 2.010703863836465e-05
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     8.15539530902069e-07,
-     -321.9999982696052,
-     47.00000336629429
-    ],
-    "d": [
-     0.9999999999999998,
-     6.0376193548748395e-09,
-     2.401220872527664e-08
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "W follower axis",
@@ -21107,8 +21092,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 10.99999105574142,
-    "spread": 3523.5353115727326
+    "ang": 10.999991055741352,
+    "spread": 3523.535243026215
    },
    "type": "cam",
    "fastener": null,
@@ -21141,8 +21126,8 @@
    "note": "",
    "range": {
     "ang": [
-     -10.999983389779185,
-     10.999983389779185
+     -10.999983389779253,
+     10.999983389779253
     ],
     "axis_spread": 0.0
    },
@@ -21150,8 +21135,8 @@
    "axis": {
     "p": [
      0.0,
-     -342.99999877167494,
-     71.49998748067704
+     -342.9999987716749,
+     71.49998748067688
     ],
     "d": [
      1.0,
@@ -21704,7 +21689,7 @@
    "a": "stop carrier",
    "b": "stop finger",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -21911,15 +21896,11 @@
    "overlap": -0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 61.558568261820895,
-    "spread": 230966.01405246928
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "O rod A rear",
@@ -21986,16 +21967,16 @@
    "note": "",
    "range": {
     "travel": [
-     -5.645606678241921,
+     -5.64560667824182,
      8.664498859847807
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -5.2053167042840546e-09,
-     0.9999999983588865,
-     -5.729072862716273e-05
+     -5.20531670428477e-09,
+     0.9999999983588866,
+     -5.729072863765514e-05
     ]
    },
    "fastener": null,
@@ -23456,7 +23437,7 @@
    "a": "selector rod l1",
    "b": "selector comb keeper l1",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -24935,7 +24916,7 @@
    "a": "U-frame base",
    "b": "shaft tower",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -25801,8 +25782,8 @@
    "doc": "main.tex §«Что нового в редакции 0.16i»",
    "note": "ось молотка вращается в отверстиях стойки (ред. 0.16i: в модели ось теперь поворачивается вместе с молотком)",
    "range": {
-    "ang": 17.999946627112013,
-    "spread": 47.10531454288385
+    "ang": 10.001416105885431,
+    "spread": 119.9448681745292
    },
    "type": "revolute",
    "fastener": null,
@@ -26136,22 +26117,22 @@
    "note": "",
    "range": {
     "ang": [
-     -48.005108328026374,
-     48.005108328026374
+     -7.264561019492429,
+     7.264561019492429
     ],
-    "axis_spread": 0.00011702025001000581
+    "axis_spread": 0.00011702024975806673
    },
    "type": "revolute",
    "axis": {
     "p": [
-     2.1172557350027227e-14,
-     -60.59999998410545,
-     2.0540638955365952e-15
+     -3.971479933677611e-14,
+     -60.599999984105466,
+     -4.184422297173964e-15
     ],
     "d": [
-     5.038028599787427e-16,
-     -3.389544234583906e-17,
-     -1.0
+     -1.5285521661192214e-16,
+     -6.904987638753103e-17,
+     1.0
     ]
    },
    "fastener": null,
@@ -26169,22 +26150,22 @@
    "note": "",
    "range": {
     "ang": [
-     -48.005108328026374,
-     48.005108328026374
+     -7.264561019492429,
+     7.264561019492429
     ],
-    "axis_spread": 0.00011702025001000581
+    "axis_spread": 0.00011702024975806673
    },
    "type": "revolute",
    "axis": {
     "p": [
-     2.1172557350027227e-14,
-     -60.59999998410545,
-     2.0540638955365952e-15
+     -3.971479933677611e-14,
+     -60.599999984105466,
+     -4.184422297173964e-15
     ],
     "d": [
-     5.038028599787427e-16,
-     -3.389544234583906e-17,
-     -1.0
+     -1.5285521661192214e-16,
+     -6.904987638753103e-17,
+     1.0
     ]
    },
    "fastener": null,
@@ -27221,7 +27202,7 @@
    "note": "",
    "range": {
     "ang": 55.32968021517607,
-    "spread": 509092.6873380551
+    "spread": 509092.68733996525
    },
    "type": "contact_only",
    "fastener": null,
@@ -27903,7 +27884,7 @@
    "note": "",
    "range": {
     "ang": 55.3296804424602,
-    "spread": 752115.0442495927
+    "spread": 752115.0442495523
    },
    "type": "contact_only",
    "fastener": null,
@@ -28066,7 +28047,7 @@
    "note": "",
    "range": {
     "ang": 39.73582244339655,
-    "spread": 2649923.7448379216
+    "spread": 2649923.74483792
    },
    "type": "cam",
    "fastener": null,
@@ -28101,7 +28082,7 @@
    "note": "",
    "range": {
     "ang": 39.735822443420695,
-    "spread": 2246024.8818915146
+    "spread": 2246024.8172807763
    },
    "type": "contact_only",
    "fastener": null,
@@ -28125,7 +28106,7 @@
    "a": "lift push rod",
    "b": "lift push rod pin",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",
    "note": "штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)",
@@ -28192,8 +28173,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 31.366485034623686,
-    "spread": 650858.7659160729
+    "ang": 31.366485034511108,
+    "spread": 653305.369298951
    },
    "type": "cam",
    "fastener": null,
@@ -28258,15 +28239,15 @@
    "range": {
     "travel": [
      -2.9999999999999964,
-     1.288010433502467e-06
+     1.2880104477133217e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -0.9999999999999988,
-     -3.234798116943789e-08,
-     -3.7680348689602784e-08
+     -3.234798116943767e-08,
+     -3.768034868960167e-08
     ]
    },
    "fastener": null,
@@ -28542,8 +28523,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 21.40000282173392,
-    "spread": 1134237.4823528032
+    "ang": 25.900056195390892,
+    "spread": 1382915.6186249887
    },
    "type": "contact_only",
    "fastener": null,
@@ -28557,15 +28538,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 21.40000282173392,
-    "spread": 1134018.8893612006
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "hammer spring",
@@ -28590,7 +28567,7 @@
    "note": "",
    "range": {
     "ang": 20.715494356783108,
-    "spread": 5616.117058839599
+    "spread": 5616.11705871375
    },
    "type": "contact_only",
    "fastener": null,
@@ -28651,15 +28628,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 20.715494356783108,
-    "spread": 3580.5550385299757
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "hammer sear pin",
@@ -28750,7 +28723,7 @@
    "note": "",
    "range": {
     "ang": 31.366485034511083,
-    "spread": 1233111.7156991533
+    "spread": 1233111.7156991514
    },
    "type": "contact_only",
    "fastener": null,
@@ -28817,16 +28790,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00510980177705,
-    "spread": 60.31009578623573
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "кольцо → челнок"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "lift collar",
@@ -28835,16 +28803,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00510954438466,
-    "spread": 20940.94683078582
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "лапки под воротником"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "row detent wedge",
@@ -28905,7 +28868,7 @@
    "a": "row detent wedge",
    "b": "row detent roller axle",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "main.tex §«Что нового в редакции 0.16i»",
    "note": "ось ролика заклёпана в хвосте клина (ред. 0.16i)",
@@ -29087,7 +29050,7 @@
     "d": [
      0.0,
      -1.0,
-     1.3877787807814457e-17
+     -1.3877787807814457e-17
     ]
    },
    "rod": "lift fork pin",
@@ -29100,13 +29063,11 @@
    "overlap": 34.162,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "hammer axle в отверстии с натягом (пересечение 34.162 мм³)"
+   "fastener": null
   },
   {
    "a": "hammer axle",
@@ -29114,15 +29075,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Что нового в редакции 0.16i»",
-   "note": "втулка молотка на оси на поперечном штифте (ред. 0.16i: была «шарнир»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "pin",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «запрессов»",
-   "cover_deg": 0.0
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "hammer lock pin",
@@ -29262,13 +29220,11 @@
    "overlap": 1.642,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "font ring dowels в отверстии с натягом (пересечение 1.642 мм³)"
+   "fastener": null
   },
   {
    "a": "shuttle",
@@ -29277,13 +29233,11 @@
    "overlap": 3.26,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 3.26 мм³ (запрессовка или вклейка по замыслу)"
+   "fastener": null
   },
   {
    "a": "shuttle",
@@ -29292,24 +29246,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -91.43998723856942,
-     2.6397872774777954e-10
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -1.2264657306612094e-08,
-     -1.9232393455581587e-10,
-     1.0
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "shuttle",
@@ -29318,24 +29259,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -91.43998723856939,
-     2.641711474491505e-10
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -3.482375856002649e-08,
-     -1.2428687745646982e-08,
-     0.9999999999999994
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "shuttle",
@@ -29344,13 +29272,11 @@
    "overlap": 468.613,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 468.613 мм³ (запрессовка или вклейка по замыслу)"
+   "fastener": null
   },
   {
    "a": "shuttle",
@@ -29359,13 +29285,11 @@
    "overlap": 42.692,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 42.692 мм³ (запрессовка или вклейка по замыслу)"
+   "fastener": null
   },
   {
    "a": "font ring",
@@ -30150,13 +30074,11 @@
    "overlap": 0.022,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "font ring dowels в отверстии с натягом (пересечение 0.022 мм³)"
+   "fastener": null
   },
   {
    "a": "font ring dowels",
@@ -30165,13 +30087,11 @@
    "overlap": 0.022,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "font ring dowels в отверстии с натягом (пересечение 0.022 мм³)"
+   "fastener": null
   },
   {
    "a": "font ring screws",
@@ -30474,24 +30394,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -2.393926645750784e-13,
-     91.43998718261773
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -5.164062716733184e-08,
-     -1.8514961341864478e-08,
-     0.9999999999999987
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "guide rod",
@@ -30514,17 +30421,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 0 0 в отверстии code comb 0 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 0 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 0",
@@ -30532,17 +30434,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 0 1 в отверстии code comb 0 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 0 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 1",
@@ -30550,17 +30447,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 1 0 в отверстии code comb 1 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 1 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 1",
@@ -30568,17 +30460,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 1 1 в отверстии code comb 1 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 1 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 2",
@@ -30586,17 +30473,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 2 0 в отверстии code comb 2 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 2 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 2",
@@ -30604,17 +30486,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 2 1 в отверстии code comb 2 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 2 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 3",
@@ -30622,17 +30499,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 3 0 в отверстии code comb 3 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 3 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 3",
@@ -30640,17 +30512,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 3 1 в отверстии code comb 3 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 3 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 4",
@@ -30658,17 +30525,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 4 0 в отверстии code comb 4 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 4 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 4",
@@ -30676,17 +30538,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 4 1 в отверстии code comb 4 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 4 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 5",
@@ -30694,17 +30551,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 5 0 в отверстии code comb 5 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 5 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 5",
@@ -30712,17 +30564,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 5 1 в отверстии code comb 5 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 5 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 6",
@@ -30730,17 +30577,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 6 0 в отверстии code comb 6 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 6 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 6",
@@ -30748,17 +30590,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 6 1 в отверстии code comb 6 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 6 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 7",
@@ -30766,17 +30603,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 7 0 в отверстии code comb 7 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 7 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 7",
@@ -30784,17 +30616,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 7 1 в отверстии code comb 7 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 7 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 8",
@@ -30802,17 +30629,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 8 0 в отверстии code comb 8 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 8 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 8",
@@ -30820,17 +30642,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 8 1 в отверстии code comb 8 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 8 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 9",
@@ -30838,17 +30655,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 9 0 в отверстии code comb 9 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 9 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 9",
@@ -30856,17 +30668,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 9 1 в отверстии code comb 9 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 9 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 10",
@@ -30874,17 +30681,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 10 0 в отверстии code comb 10 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 10 0"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "code comb 10",
@@ -30892,17 +30694,12 @@
    "gap": 0.029,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "гребёнка надета на свои два штифта с натягом: к поясу её прижимает посадка (ред. 0.16b; было «прижим к поясу — чем?»)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "comb pin 10 1 в отверстии code comb 10 с зазором 0.029 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "comb pin 10 1"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "reading head",
@@ -31702,15 +31499,15 @@
    "range": {
     "travel": [
      -9.000000000000135,
-     5.4467223208461516e-09
+     5.446644161145768e-09
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.6530483727527936e-09,
+     -1.65304837275237e-09,
      1.0000000000000004,
-     2.4330396725620423e-09
+     2.4330390696462933e-09
     ]
    },
    "fastener": null,
@@ -31740,16 +31537,16 @@
    "note": "",
    "range": {
     "travel": [
-     -9.000000000000135,
-     5.446715080616437e-09
+     -9.00000000000013,
+     5.446743502325589e-09
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.2305710016643388e-09,
-     1.0000000000000004,
-     2.4332386347402285e-09
+     -1.2305709969544121e-09,
+     0.9999999999999999,
+     2.433238785469106e-09
     ]
    },
    "fastener": null,
@@ -32534,7 +32331,7 @@
     ],
     "d": [
      0.9952305448508143,
-     3.592959263443163e-14,
+     3.595734821004726e-14,
      -0.09755082058061278
     ]
    },
@@ -32565,7 +32362,7 @@
     "d": [
      0.0,
      0.983968902554773,
-     -0.1783401211313816
+     -0.17834012113138156
     ]
    },
    "rod": "read pulley pin C W",
@@ -32620,7 +32417,7 @@
    "a": "read sheath stop W",
    "b": "sheath read W",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -32729,9 +32526,9 @@
      236.8207867940267
     ],
     "d": [
-     -0.9940700592492383,
-     -2.566002965664893e-14,
-     0.10874151601029056
+     0.9940700592492383,
+     2.568778523226456e-14,
+     -0.10874151601029046
     ]
    },
    "rod": "read pulley pin A B",
@@ -32759,9 +32556,9 @@
      339.6140302022298
     ],
     "d": [
-     -1.592333489789896e-15,
-     0.9833440737739036,
-     -0.18175376907713325
+     -1.6028662494944936e-15,
+     0.9833440737739032,
+     -0.1817537690771337
     ]
    },
    "rod": "read pulley pin C B",
@@ -32925,9 +32722,9 @@
      234.1576690673828
     ],
     "d": [
-     -1.0,
-     -0.0,
-     -0.0
+     1.0,
+     0.0,
+     0.0
     ]
    },
    "rod": "read pulley pin A C",
@@ -32955,9 +32752,9 @@
      335.15389760335285
     ],
     "d": [
-     -7.899867264615879e-15,
-     0.9985518315070013,
-     -0.05379813931739319
+     7.91370210111971e-15,
+     -0.9985518315070008,
+     0.05379813931739352
     ]
    },
    "rod": "read pulley pin C C",
@@ -32985,9 +32782,9 @@
      335.1000061035156
     ],
     "d": [
-     -0.0,
-     -1.0,
-     -0.0
+     0.0,
+     1.0,
+     0.0
     ]
    },
    "rod": "read pulley pin D C",
@@ -33151,9 +32948,9 @@
      339.85035705566406
     ],
     "d": [
-     -1.0875331966485069e-14,
-     -0.9987352830810375,
-     0.05027757282367337
+     1.0861582930834739e-14,
+     0.9987352830810374,
+     -0.05027757282367333
     ]
    },
    "rod": "read pulley pin C H",
@@ -33181,9 +32978,9 @@
      339.79998779296875
     ],
     "d": [
-     -0.0,
-     -1.0,
-     -0.0
+     0.0,
+     1.0,
+     0.0
     ]
    },
    "rod": "read pulley pin D H",
@@ -33330,9 +33127,9 @@
      244.2479680379232
     ],
     "d": [
-     0.9974204152183209,
+     0.9974204152183211,
      3.627653732962699e-14,
-     -0.07178102329803002
+     -0.07178102329803003
     ]
    },
    "rod": "read pulley pin A R",
@@ -33360,9 +33157,9 @@
      334.8893585205078
     ],
     "d": [
-     -1.616476861791154e-14,
-     0.9788547646638063,
-     -0.20455647067488386
+     -1.6170061131216473e-14,
+     0.9788547646638064,
+     -0.20455647067488375
     ]
    },
    "rod": "read pulley pin C R",
@@ -34063,16 +33860,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.99999914622634,
-    "spread": 3.555636585208918
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "ролик коромысла на кулачке"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam read",
@@ -34080,15 +33872,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
-   "status": "described",
-   "source": "manual:rule",
-   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
-   "axis": null
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "read rocker",
@@ -34099,8 +33888,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 23.609670500965283,
-    "spread": 23474.236057456626
+    "ang": 23.609670500965223,
+    "spread": 18428.919383496326
    },
    "type": "contact_only",
    "fastener": null,
@@ -34477,22 +34266,22 @@
    "note": "",
    "range": {
     "ang": [
-     -113.769254850111,
-     113.769254850111
+     -56.884624408066045,
+     56.884624408066045
     ],
-    "axis_spread": 2.4720652595114013e-05
+    "axis_spread": 1.601522896846343e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -3.6580124577714786e-06,
-     7.000000506744723,
-     329.0000015068526
+     -9.665985721556316e-07,
+     7.000003228374146,
+     329.0000111247451
     ],
     "d": [
-     -0.9999999999999925,
-     1.2207167986487036e-07,
-     -1.3715848812814543e-08
+     -0.9999999999999848,
+     1.7457568876071756e-07,
+     -6.65236742574586e-09
     ]
    },
    "fastener": null,
@@ -34558,7 +34347,7 @@
    "note": "",
    "range": {
     "travel": [
-     -170.00000053581147,
+     -170.00000053603986,
      0.0
     ]
    },
@@ -34566,8 +34355,8 @@
    "axis": {
     "d": [
      -1.0,
-     -3.930486765172705e-09,
-     -1.5109887097255328e-09
+     -3.929360211698883e-09,
+     -1.5085287980425265e-09
     ]
    },
    "fastener": null,
@@ -34596,7 +34385,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 170.00000053581147
+    "trans": 170.00000053603986
    },
    "type": "contact_only",
    "fastener": null,
@@ -34613,20 +34402,20 @@
    "note": "",
    "range": {
     "ang": [
-     -110.76921599380894,
-     110.76921599380894
+     -8.662505224840325,
+     8.662505224840325
     ],
-    "axis_spread": 3.1569151038560393e-07
+    "axis_spread": 3.549243234197963e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     6.999999999999998,
+     7.000000000000042,
      329.0
     ],
     "d": [
-     -1.0,
+     1.0,
      0.0,
      0.0
     ]
@@ -34811,20 +34600,20 @@
    "note": "",
    "range": {
     "ang": [
-     -110.7692329159083,
-     110.7692329159083
+     -2.8730577126844956,
+     2.8730577126844956
     ],
-    "axis_spread": 2.724046365495827e-07
+    "axis_spread": 1.8376543816712791e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     6.999999982588549,
-     329.0000000231852
+     6.999999982588878,
+     328.99999943682724
     ],
     "d": [
-     -1.0,
+     1.0,
      0.0,
      0.0
     ]
@@ -34888,20 +34677,20 @@
    "note": "",
    "range": {
     "ang": [
-     -110.76921599380894,
-     110.76921599380894
+     -8.662505224840325,
+     8.662505224840325
     ],
-    "axis_spread": 3.1569151038560393e-07
+    "axis_spread": 3.549243234197963e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     6.999999999999998,
+     7.000000000000042,
      329.0
     ],
     "d": [
-     -1.0,
+     1.0,
      0.0,
      0.0
     ]
@@ -35155,20 +34944,20 @@
    "note": "",
    "range": {
     "ang": [
-     -110.7692329159083,
-     110.7692329159083
+     -2.873057712685511,
+     2.873057712685511
     ],
-    "axis_spread": 2.7240447176010725e-07
+    "axis_spread": 1.8376542804308276e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     6.99999998258861,
-     329.00000002318507
+     6.999999982585655,
+     328.9999994368271
     ],
     "d": [
-     1.0,
+     -1.0,
      0.0,
      0.0
     ]
@@ -35188,20 +34977,20 @@
    "note": "",
    "range": {
     "ang": [
-     -110.7692329159083,
-     110.7692329159083
+     -2.873057712685511,
+     2.873057712685511
     ],
-    "axis_spread": 2.7240447176010725e-07
+    "axis_spread": 1.8376542804308276e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     6.99999998258861,
-     329.00000002318507
+     6.999999982585655,
+     328.9999994368271
     ],
     "d": [
-     1.0,
+     -1.0,
      0.0,
      0.0
     ]
@@ -35219,26 +35008,29 @@
    "allow": true,
    "doc": "",
    "note": "",
-   "range": {},
+   "range": {
+    "ang": [
+     -11.249948593698097,
+     11.249948593698097
+    ],
+    "axis_spread": 6.827163474092962e-07
+   },
    "type": "revolute",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:geom",
-   "basis": "feed roller shaft right в отверстии feed roller с зазором 0.0 мм (охват 342°); вращение модель не показывает",
-   "cover_deg": 342.0,
    "axis": {
     "p": [
-     215.0,
-     7.0,
-     329.0
+     0.0,
+     6.9999999912082105,
+     328.99999982691645
     ],
     "d": [
-     1.0,
+     -1.0,
      0.0,
      0.0
     ]
    },
-   "rod": "feed roller shaft right",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
    "axial": "retained (геометрия: упоры у торцов)"
   },
   {
@@ -35261,13 +35053,31 @@
    "overlap": 55.623,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "ось с пересечением 55.623 мм³ — посадка с натягом при подвижном соединении?",
+   "range": {
+    "ang": [
+     -11.249948593698097,
+     11.249948593698097
+    ],
+    "axis_spread": 6.827163474092962e-07
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     0.0,
+     6.9999999912082105,
+     328.99999982691645
+    ],
+    "d": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "fastener": null,
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "feed roller shaft end в отверстии с натягом (пересечение 55.623 мм³)"
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "pinch roller -1",
@@ -35404,15 +35214,11 @@
    "overlap": -0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.35307680006957,
-    "spread": 21749.02708509006
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "carriage rack",
@@ -35463,7 +35269,7 @@
    "a": "margin strip",
    "b": "margin stop R",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "main.tex §«Рычаг возврата», упоры полей",
    "note": "упор поля — печатная защёлка: охватывает рейку и встаёт на зуб, переставляется рукой (ред. 0.11)",
@@ -36060,32 +35866,14 @@
    "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": [
-     -110.76922940728059,
-     110.76922940728059
-    ],
-    "axis_spread": 9.04519619631351e-08
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -1.2962599569618817e-07,
-     7.00000001074784,
-     328.99999996334594
-    ],
-    "d": [
-     1.0,
-     1.3446853708855905e-11,
-     3.937138836915285e-10
-    ]
-   },
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "осевой упор: торец о торец (ред. 0.16h)",
+   "range": {},
+   "type": "contact_only",
    "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "roller knob -1",
@@ -36123,32 +35911,14 @@
    "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": [
-     -113.76922675766953,
-     113.76922675766953
-    ],
-    "axis_spread": 2.324194269212481e-08
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -2.306432108072645e-08,
-     6.999999991930224,
-     328.99999999976046
-    ],
-    "d": [
-     1.0,
-     -1.2625831725349101e-10,
-     7.279066656686763e-11
-    ]
-   },
+   "doc": "main.tex §«Что нового в редакции 0.16h»",
+   "note": "осевой упор: торец о торец (ред. 0.16h)",
+   "range": {},
+   "type": "contact_only",
    "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
   },
   {
    "a": "line space pinion",
@@ -36156,32 +35926,14 @@
    "gap": 0.0,
    "overlap": -0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": [
-     -21.656445569215098,
-     21.656445569215098
-    ],
-    "axis_spread": 1.4155545478859082e-05
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     7.63412893210696e-08,
-     7.000009958043634,
-     329.0000004784945
-    ],
-    "d": [
-     1.0,
-     -4.0633566702142395e-10,
-     -2.2339494300579735e-10
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "line space pinion",
@@ -36219,16 +35971,14 @@
    "gap": 0.0053,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 113.76922662488934,
-    "spread": 5.080998332678781
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "audit": "рейка в зацеплении с шестерней"
   },
   {
@@ -36241,22 +35991,22 @@
    "note": "",
    "range": {
     "ang": [
-     -21.656462318349167,
-     21.656462318349167
+     -8.662505224840325,
+     8.662505224840325
     ],
-    "axis_spread": 1.8391460361601763e-06
+    "axis_spread": 3.156915136723969e-07
    },
    "type": "revolute",
    "axis": {
     "p": [
-     7.634090759531546e-08,
-     6.999999976158224,
+     0.0,
+     7.000000000000042,
      329.0
     ],
     "d": [
      1.0,
-     -4.0632221855107183e-10,
-     -2.2339407922631597e-10
+     0.0,
+     0.0
     ]
    },
    "fastener": null,
@@ -36274,20 +36024,20 @@
    "note": "",
    "range": {
     "ang": [
-     -110.76921599380894,
-     110.76921599380894
+     -8.662505224840325,
+     8.662505224840325
     ],
-    "axis_spread": 3.1569151038560393e-07
+    "axis_spread": 3.549243234197963e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
      0.0,
-     6.999999999999998,
+     7.000000000000042,
      329.0
     ],
     "d": [
-     -1.0,
+     1.0,
      0.0,
      0.0
     ]
@@ -36303,16 +36053,14 @@
    "gap": 0.0211,
    "overlap": 0.0,
    "allow": false,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 21.656445569215098,
-    "spread": 498363.81042343157
-   },
-   "type": "contact_only",
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "line space ratchet",
@@ -36336,15 +36084,32 @@
    "gap": 0.0475,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "собачка перевода строки качается на своём штифте (ред. 0.16)",
-   "range": {},
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": [
+     -72.00024719795604,
+     72.00024719795604
+    ],
+    "axis_spread": 0.0
+   },
    "type": "revolute",
+   "axis": {
+    "p": [
+     -7.867858035717265e-06,
+     9.907162303818048,
+     336.98738802515936
+    ],
+    "d": [
+     0.9999999999999827,
+     -1.8410959480493177e-07,
+     2.8760309784697857e-08
+    ]
+   },
    "fastener": null,
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «запрессов»",
-   "cover_deg": 0.0
+   "status": "modeled",
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "line space pawl",
@@ -36469,8 +36234,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 29.96251822473064,
-    "spread": 20.599902314780177
+    "ang": 16.079053836648928,
+    "spread": 7.035107218781502
    },
    "type": "cam",
    "fastener": null,
@@ -36592,8 +36357,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 29.962518224730665,
-    "spread": 8.17059685328174
+    "ang": 16.07905383664884,
+    "spread": 3.321085141221026
    },
    "type": "contact_only",
    "fastener": null,
@@ -36609,8 +36374,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 29.962518224730665,
-    "spread": 8.17059685328174
+    "ang": 16.07905383664884,
+    "spread": 3.321085141221026
    },
    "type": "contact_only",
    "fastener": null,
@@ -36626,8 +36391,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 29.962518224730665,
-    "spread": 8.17059685328174
+    "ang": 16.07905383664884,
+    "spread": 3.321085141221026
    },
    "type": "contact_only",
    "fastener": null,
@@ -36937,15 +36702,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 309.2181862009725
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -36954,16 +36715,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.35307692403268,
-    "spread": 3381.682218929544
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "собачка Д на зубе"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -36972,15 +36728,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 3401.1969876570315
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -36989,15 +36741,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 309.2181862009725
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -37006,15 +36754,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 309.2181862009725
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -37023,15 +36767,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 309.2181862009725
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -37040,16 +36780,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 15134.739928067464
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "собачка B ведёт колесо"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -37058,15 +36793,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 388.087317376996
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement wheel and pinion",
@@ -37075,15 +36806,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.353076803402,
-    "spread": 157.71746861479807
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement shaft",
@@ -37124,8 +36851,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 108.59999882262083,
-    "spread": 3163.561818066826
+    "ang": 45.528664154729526,
+    "spread": 5776.671011334114
    },
    "type": "contact_only",
    "fastener": null,
@@ -37189,13 +36916,29 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 12.599999538868397,
-    "spread": 45.27795012972992
+    "ang": [
+     -1.260000007265271,
+     1.260000007265271
+    ],
+    "axis_spread": 0.0
    },
-   "type": "contact_only",
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -1.7002804241926156e-05,
+     116.04999909247051,
+     -1.1874261522244814e-06
+    ],
+    "d": [
+     4.742166377323081e-08,
+     1.023202902034997e-08,
+     0.9999999999999989
+    ]
+   },
    "fastener": null,
    "status": "modeled",
-   "source": "auto:pose"
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "escapement bracket",
@@ -37207,16 +36950,16 @@
    "note": "",
    "range": {
     "travel": [
-     -2.999999999999994,
+     -3.0000000000000777,
      0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -6.366513353287135e-08,
-     -0.999999999999998,
-     -2.0524834898131203e-08
+     -6.366513721072314e-08,
+     -0.9999999999999976,
+     -2.0524844764848487e-08
     ]
    },
    "fastener": null,
@@ -37313,7 +37056,7 @@
    "a": "escapement bracket",
    "b": "escapement shaft spacer",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "main.tex §«Что нового в редакции 0.16h»",
    "note": "осевой упор: торец о торец (ред. 0.16h)",
@@ -37403,7 +37146,7 @@
    "a": "escapement bracket",
    "b": "M sector stem",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "",
@@ -37624,16 +37367,16 @@
    "note": "",
    "range": {
     "travel": [
-     -8.471526152549745e-22,
-     2.999999999999991
+     0.0,
+     3.0000000000000786
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -7.587074286892234e-08,
+     -7.587074634660838e-08,
      -0.999999999999997,
-     -2.4345025031840692e-08
+     -2.4345034830045716e-08
     ]
    },
    "fastener": null,
@@ -37650,16 +37393,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.747694278617653e-06,
-     2.999999999999957
+     -4.747694250195912e-06,
+     3.0000000000000444
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.3895506093302277e-07,
+     -1.389550692471475e-07,
      -0.9999999999999857,
-     -9.555841252729654e-08
+     -9.555842011183411e-08
     ]
    },
    "fastener": null,
@@ -37725,15 +37468,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 78.00000141335629,
-    "spread": 2736.805473261588
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement stop",
@@ -37742,15 +37481,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 78.00000141335629,
-    "spread": 2736.805473261588
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement stop",
@@ -37759,50 +37494,24 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -2.6395999535841093e-05,
-     3.0000034136864495
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -0.9945219373072902,
-     0.1045280642433583,
-     3.0103511152583996e-07
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement stop",
    "b": "escapement stop finger cap",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     0.0,
-     3.000052443924711
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -0.9945218092796347,
-     0.10452928234279334,
-     -2.4942341626356735e-07
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement stop",
@@ -37824,15 +37533,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 78.00000145828051,
-    "spread": 24160.67137419181
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement stop",
@@ -37870,22 +37575,22 @@
    "note": "",
    "range": {
     "ang": [
-     -102.00000049778073,
-     102.00000049778073
+     -63.07133506146601,
+     63.07133506146601
     ],
-    "axis_spread": 2.377512099805713e-06
+    "axis_spread": 1.6404729988221612e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -1.3182797241280967e-06,
-     116.0500001531076,
-     -7.135673067593516e-07
+     -2.0468107051030367e-06,
+     116.0499999538628,
+     -1.0086056188417657e-06
     ],
     "d": [
-     -1.5989859680332593e-08,
-     -6.148792131814154e-09,
-     -1.0
+     -1.8691657864924744e-08,
+     -8.691130180965406e-09,
+     -0.9999999999999999
     ]
    },
    "fastener": null,
@@ -37897,16 +37602,14 @@
    "a": "escapement stop finger",
    "b": "escapement stop finger cap",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Что нового в редакции 0.16i»",
-   "note": "стальная накладка на ползуне пальца U на штифте (ред. 0.16i)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "pin",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "escapement stop finger",
@@ -37914,17 +37617,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Что нового в редакции 0.16i»",
-   "note": "штифт запрессован сквозь накладку в ползун (ред. 0.16i)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "escapement stop finger cap pin в отверстии escapement stop finger с зазором 0.0 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "escapement stop finger cap pin"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "escapement stop finger",
@@ -37933,13 +37631,11 @@
    "overlap": 2.067,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "escapement stop finger pin в отверстии с натягом (пересечение 2.067 мм³)"
+   "fastener": null
   },
   {
    "a": "escapement stop finger",
@@ -37948,15 +37644,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 77.99999859426416,
-    "spread": 77210.91261995869
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "escapement stop finger cap",
@@ -37964,17 +37656,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Что нового в редакции 0.16i»",
-   "note": "штифт запрессован сквозь накладку в ползун (ред. 0.16i)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "escapement stop finger cap pin в отверстии escapement stop finger cap с зазором 0.0 мм (охват 330°); вращение модель не показывает",
-   "cover_deg": 330.0,
-   "axis": null,
-   "rod": "escapement stop finger cap pin"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "escapement stop finger cap",
@@ -37983,28 +37670,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "revolute",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "escapement stop finger pin в отверстии escapement stop finger cap с зазором 0.0 мм (охват 337°); вращение модель не показывает",
-   "cover_deg": 337.5,
-   "axis": {
-    "p": [
-     29.835656881332397,
-     112.91414594650269,
-     77.20000076293945
-    ],
-    "d": [
-     0.0,
-     0.0,
-     1.0
-    ]
-   },
-   "rod": "escapement stop finger pin",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "fastener": null
   },
   {
    "a": "escapement stop finger pin",
@@ -38028,8 +37698,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 77.99997097603195,
-    "spread": 13402.583272115826
+    "ang": 10.50005643569861,
+    "spread": 575849.061183578
    },
    "type": "contact_only",
    "fastener": null,
@@ -38047,14 +37717,14 @@
    "range": {
     "travel": [
      0.0,
-     4.299990584938694
+     4.299990584938666
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.4389376508115973e-07,
-     9.035598043105608e-07,
+     -2.43893776689806e-07,
+     9.035598136364342e-07,
      0.999999999999562
     ]
    },
@@ -38086,14 +37756,14 @@
    "range": {
     "travel": [
      0.0,
-     4.299990584938694
+     4.299990584938666
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.4389376508115973e-07,
-     9.035598043105608e-07,
+     -2.43893776689806e-07,
+     9.035598136364342e-07,
      0.999999999999562
     ]
    },
@@ -38118,7 +37788,7 @@
    "a": "finger guard",
    "b": "G wire end",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -38219,8 +37889,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 108.59999882262085,
-    "spread": 3029.100755996798
+    "ang": 45.528664154729576,
+    "spread": 5278.9595228224225
    },
    "type": "contact_only",
    "fastener": null,
@@ -38236,8 +37906,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 108.59999882262085,
-    "spread": 3029.100755996798
+    "ang": 45.528664154729576,
+    "spread": 5278.9595228224225
    },
    "type": "contact_only",
    "fastener": null,
@@ -38254,22 +37924,22 @@
    "note": "",
    "range": {
     "ang": [
-     -108.59999882262085,
-     108.59999882262085
+     -45.528664154729576,
+     45.528664154729576
     ],
-    "axis_spread": 1.0542352230774577e-05
+    "axis_spread": 1.0542353186825613e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -3.6012481984284573e-06,
-     116.04999955059377,
-     -6.875314351433751e-08
+     -3.601247889237005e-06,
+     116.0499995505929,
+     4.0769260687299387e-07
     ],
     "d": [
-     -1.370211116807799e-07,
-     -5.924484035124385e-10,
-     -0.9999999999999907
+     -1.7931572984340472e-07,
+     3.513071630257589e-09,
+     -0.9999999999999839
     ]
    },
    "fastener": null,
@@ -38285,15 +37955,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 22.22829586851319,
-    "spread": 80.06715141449338
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "back lever B",
@@ -38332,13 +37998,29 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 12.599999538868397,
-    "spread": 45.27795012972992
+    "ang": [
+     -1.260000007265271,
+     1.260000007265271
+    ],
+    "axis_spread": 0.0
    },
-   "type": "contact_only",
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -1.7002804241926156e-05,
+     116.04999909247051,
+     -1.1874261522244814e-06
+    ],
+    "d": [
+     4.742166377323081e-08,
+     1.023202902034997e-08,
+     0.9999999999999989
+    ]
+   },
    "fastener": null,
    "status": "modeled",
-   "source": "auto:pose"
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "escapement shim K-B",
@@ -38349,13 +38031,29 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 12.599999538868397,
-    "spread": 45.27795012972992
+    "ang": [
+     -1.260000007265271,
+     1.260000007265271
+    ],
+    "axis_spread": 0.0
    },
-   "type": "contact_only",
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -1.7002804241926156e-05,
+     116.04999909247051,
+     -1.1874261522244814e-06
+    ],
+    "d": [
+     4.742166377323081e-08,
+     1.023202902034997e-08,
+     0.9999999999999989
+    ]
+   },
    "fastener": null,
    "status": "modeled",
-   "source": "auto:pose"
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "backspace arm K",
@@ -38380,15 +38078,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 22.22832812236246,
-    "spread": 656.9824793903264
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "back pawl",
@@ -38397,16 +38091,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 130.8282912494603,
-    "spread": 20094.005007755128
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "собачка B на щитке"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "back pawl clip",
@@ -38458,24 +38147,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     0.0,
-     3.5622388254664794
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -6.379742998327796e-07,
-     -1.1170343373612113e-06,
-     -0.9999999999991724
-    ]
-   },
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "memory lever M",
@@ -38486,8 +38162,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 20.89622356955595,
-    "spread": 11743.232137135059
+    "ang": 20.89622356955591,
+    "spread": 17126.008004896594
    },
    "type": "contact_only",
    "fastener": null,
@@ -38531,14 +38207,34 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 102.00000049778073,
-    "spread": 17.50401584789138
+    "ang": [
+     -63.071335061465966,
+     63.071335061465966
+    ],
+    "axis_spread": 1.6367488214619731e-06,
+    "axial": [
+     -2.673204597848793e-07,
+     0.9200000213345818
+    ]
    },
-   "type": "cam",
+   "type": "cylindrical",
+   "axis": {
+    "p": [
+     -2.03422573023351e-06,
+     116.04999992459264,
+     -1.0086056197029612e-06
+    ],
+    "d": [
+     1.869165801526484e-08,
+     8.691130188036978e-09,
+     0.9999999999999999
+    ]
+   },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "втулка на ступице M"
+   "audit": "втулка на ступице M",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "memory lever M",
@@ -38550,21 +38246,21 @@
    "note": "",
    "range": {
     "ang": [
-     -102.00000049778073,
-     102.00000049778073
+     -63.071335061465966,
+     63.071335061465966
     ],
-    "axis_spread": 2.377511992752629e-06
+    "axis_spread": 1.6404729915530902e-06
    },
    "type": "revolute",
    "axis": {
     "p": [
-     -1.3182797951823726e-06,
-     116.05000015310766,
-     -7.135673066128359e-07
+     -2.0468107219234254e-06,
+     116.04999995386281,
+     -1.0086056139937485e-06
     ],
     "d": [
-     1.598985967663612e-08,
-     6.148792130551637e-09,
+     1.869165789157701e-08,
+     8.691130139190163e-09,
      0.9999999999999999
     ]
    },
@@ -38580,14 +38276,12 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Что нового в редакции 0.18»",
-   "note": "собачка удержания вращается на печатной оси рычага M, снизу её держит расклёпанная головка оси (ред. 0.18)",
-   "range": {},
-   "type": "revolute",
-   "fastener": null,
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "memory lever M",
@@ -38596,13 +38290,31 @@
    "overlap": 1.35,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
+   "note": "ось с пересечением 1.35 мм³ — посадка с натягом при подвижном соединении?",
+   "range": {
+    "ang": [
+     -67.49999975404552,
+     67.49999975404552
+    ],
+    "axis_spread": 3.582776841533977e-06
+   },
+   "type": "revolute",
+   "axis": {
+    "p": [
+     -13.969791651087819,
+     94.12182267170422,
+     -5.40046341568994e-07
+    ],
+    "d": [
+     1.858064402397334e-08,
+     8.495522537887225e-09,
+     0.9999999999999998
+    ]
+   },
+   "fastener": null,
    "status": "modeled",
-   "source": "auto:geom",
-   "basis": "пересечение 1.35 мм³ (запрессовка или вклейка по замыслу)"
+   "source": "auto:pose",
+   "axial": "retained (геометрия: упоры у торцов)"
   },
   {
    "a": "memory lever M",
@@ -38637,16 +38349,11 @@
    "overlap": 0.001,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 20.896226584951336,
-    "spread": 447073.8690703249
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "конец рычажка в гнезде клина"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "M coupling lever",
@@ -38658,7 +38365,7 @@
    "note": "",
    "range": {
     "ang": 20.896223423010163,
-    "spread": 34755.74106950447
+    "spread": 50452.745203321174
    },
    "type": "contact_only",
    "fastener": null,
@@ -38687,7 +38394,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 103.53034748345468
+    "ang": 66.1025204840259
    },
    "type": "cam",
    "fastener": null,
@@ -38718,16 +38425,16 @@
    "note": "",
    "range": {
     "travel": [
-     -0.20000457763668425,
+     -0.2000045776367269,
      0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.2762329582747844e-07,
-     -2.1014213902326162e-07,
-     -0.9999999999999696
+     -1.2762324158447526e-07,
+     -2.101419260824855e-07,
+     -0.9999999999999697
     ]
    },
    "fastener": null,
@@ -38746,14 +38453,14 @@
    "range": {
     "travel": [
      0.0,
-     1.1200027465820026
+     1.1200027465820168
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.1867379901421996e-08,
-     -1.953547101862796e-08,
+     -1.1867370059035096e-08,
+     -1.9535496553757525e-08,
      -1.0
     ]
    },
@@ -38897,7 +38604,7 @@
    "a": "memory ratchet sector",
    "b": "R wire end",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": false,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -38926,16 +38633,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 101.99998117319552,
-    "spread": 3169.718117662248
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "собачка M в секторе"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "M sector stem",
@@ -39023,14 +38725,12 @@
    "gap": 0.05,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Что нового в редакции 0.18»",
-   "note": "расклёпанная головка оси держит собачку снизу (ред. 0.18)",
-   "range": {},
-   "type": "contact_only",
-   "fastener": null,
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "memory holding pawl",
@@ -39136,8 +38836,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 6.000006067648563,
-    "spread": 50.81647376376427
+    "ang": 6.0000060676484415,
+    "spread": 50.81647376376366
    },
    "type": "contact_only",
    "fastener": null,
@@ -39247,19 +38947,19 @@
      -6.000006067648685,
      6.000006067648685
     ],
-    "axis_spread": 1.339820653470335e-05
+    "axis_spread": 1.3392832920836982e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     133.79999863777803,
+     133.7999986377768,
      -3.637978807091713e-12,
-     44.50001242528916
+     44.50001242528275
     ],
     "d": [
-     7.827777689332303e-15,
+     7.460699660073368e-15,
      -1.0,
-     -1.1062175929910892e-13
+     -1.0961744945201252e-13
     ]
    },
    "fastener": null,
@@ -39560,8 +39260,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 23.609671008670677,
-    "spread": 304.3969514351509
+    "ang": 23.609671008670645,
+    "spread": 307.7689107267524
    },
    "type": "contact_only",
    "fastener": null,
@@ -39698,8 +39398,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 23.609671051454324,
-    "spread": 10107.285758976088
+    "ang": 23.60967105145426,
+    "spread": 10107.379422785576
    },
    "type": "contact_only",
    "fastener": null,
@@ -39754,15 +39454,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.99999852122068,
-    "spread": 17.22098914852736
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "cam escR",
@@ -39770,15 +39466,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
-   "status": "described",
-   "source": "manual:rule",
-   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
-   "axis": null
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "escR follower",
@@ -39802,8 +39495,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 23.60967136358842,
-    "spread": 28117.961607293022
+    "ang": 23.609671363588483,
+    "spread": 36152.94157578351
    },
    "type": "contact_only",
    "fastener": null,
@@ -40080,7 +39773,7 @@
    "a": "ribbon link",
    "b": "ribbon vibrator",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "main.tex §«Что нового в редакции 0.16i»",
    "note": "тяга приклёпана к перекладине вибратора (ред. 0.16i)",
@@ -40321,22 +40014,22 @@
    "note": "ось с пересечением 760.928 мм³ — посадка с натягом при подвижном соединении?",
    "range": {
     "ang": [
-     -6.562499975113886,
-     6.562499975113886
+     -6.562499975113997,
+     6.562499975113997
     ],
-    "axis_spread": 4.224281450986053e-05
+    "axis_spread": 4.224284208760429e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     3.661105729456442e-12,
-     -265.0000013644607,
-     64.99999682989827
+     -1.507084400714426e-11,
+     -265.00000136445675,
+     64.99999682988528
     ],
     "d": [
      -1.0,
-     -1.000762386456373e-14,
-     1.5524391499301477e-14
+     4.5389430569160226e-14,
+     -4.680992328365347e-14
     ]
    },
    "fastener": null,
@@ -40399,8 +40092,8 @@
     ],
     "d": [
      0.0,
-     -3.266150516711974e-08,
-     0.9999999999999997
+     -2.648706232122322e-08,
+     0.9999999999999998
     ]
    },
    "rod": "winding pinion",
@@ -40670,8 +40363,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 50.31249882459355,
-    "spread": 1.8229883848445103
+    "ang": 50.312498824593526,
+    "spread": 1.8229883848445685
    },
    "type": "contact_only",
    "fastener": null,
@@ -40783,8 +40476,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 178.75000013431136,
-    "spread": 8.53668084265965
+    "ang": 178.75000013431196,
+    "spread": 8.536680842659809
    },
    "type": "contact_only",
    "fastener": null,
@@ -40863,7 +40556,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 179.99999914622634
+    "ang": 179.99999879258172
    },
    "type": "contact_only",
    "fastener": null,
@@ -40974,7 +40667,7 @@
    "note": "",
    "range": {
     "ang": 180.0,
-    "spread": 139.94114450688681
+    "spread": 139.94114450688474
    },
    "type": "contact_only",
    "fastener": null,
@@ -41372,16 +41065,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "manual:rule",
-   "basis": "крепёж построен: 1 × setscrew M3 (fasteners.py)",
-   "axis": null,
-   "built": true
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41389,16 +41078,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "manual:rule",
-   "basis": "крепёж построен: 1 × setscrew M3 (fasteners.py)",
-   "axis": null,
-   "built": true
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41406,15 +41091,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
-   "status": "described",
-   "source": "manual:rule",
-   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
-   "axis": null
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41422,15 +41104,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
-   "status": "described",
-   "source": "manual:rule",
-   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
-   "axis": null
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41438,15 +41117,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
-   "status": "described",
-   "source": "manual:rule",
-   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
-   "axis": null
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41454,16 +41130,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "manual:rule",
-   "basis": "крепёж построен: 1 × setscrew M3 (fasteners.py)",
-   "axis": null,
-   "built": true
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41471,16 +41143,12 @@
    "gap": 0.0,
    "overlap": 184.137,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "manual:rule",
-   "basis": "крепёж построен: 1 × setscrew M3 (fasteners.py)",
-   "axis": null,
-   "built": true
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41488,16 +41156,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Цикловой вал» (ред. 0.14)",
-   "note": "",
-   "range": {},
-   "type": "rigid",
-   "fastener": "setscrew M3",
-   "status": "described",
-   "source": "manual:rule",
-   "basis": "на лыске вала, установочный винт М3 (ред. 0.14)",
-   "cover_deg": 0.0,
-   "axis": null
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cycle shaft",
@@ -41512,7 +41176,7 @@
      -180.0,
      180.0
     ],
-    "axis_spread": 2.6080412496298835e-07
+    "axis_spread": 2.608041249629882e-07
    },
    "type": "revolute",
    "axis": {
@@ -41546,7 +41210,7 @@
      -180.0,
      180.0
     ],
-    "axis_spread": 2.6080412496298835e-07
+    "axis_spread": 2.608041249629882e-07
    },
    "type": "revolute",
    "axis": {
@@ -41580,7 +41244,7 @@
      -180.0,
      180.0
     ],
-    "axis_spread": 2.6080412496298835e-07
+    "axis_spread": 2.608041249629882e-07
    },
    "type": "revolute",
    "axis": {
@@ -41698,16 +41362,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.99999829245272,
-    "spread": 5.464779915136838
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "кулачок ряда"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam rotate",
@@ -41715,15 +41374,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
-   "doc": "—",
-   "note": "детали одного движения (cycle) касаются; чем скреплены — нет",
-   "range": {},
-   "type": "rigid",
-   "fastener": "via",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "manual:rule",
-   "basis": "детали — одно тело через другие скреплённые стыки; своего крепежа стыку не нужно (fasteners.py)",
-   "built": true
+   "fastener": null
   },
   {
    "a": "cam rotate",
@@ -41732,16 +41388,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 180.0,
-    "spread": 5.464780175084526
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "кулачок позиции"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam rotate",
@@ -41750,15 +41401,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 180.0,
-    "spread": 1.7320507593886878
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "cam detent",
@@ -41766,15 +41413,12 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
-   "doc": "—",
-   "note": "детали одного движения (cycle) касаются; чем скреплены — нет",
-   "range": {},
-   "type": "rigid",
-   "fastener": "via",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "manual:rule",
-   "basis": "детали — одно тело через другие скреплённые стыки; своего крепежа стыку не нужно (fasteners.py)",
-   "built": true
+   "fastener": null
   },
   {
    "a": "cam detent",
@@ -41783,15 +41427,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 180.0,
-    "spread": 5.464780163156772
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "cam detent",
@@ -41800,16 +41440,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 180.0,
-    "spread": 1.7320507773741811
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "кулачок фиксаторов"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam detent",
@@ -41818,15 +41453,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 180.0,
-    "spread": 1.9609714600128128
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "cam hammer",
@@ -41835,15 +41466,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.99999914622634,
-    "spread": 1.732050762263483
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
    "status": "modeled",
-   "source": "auto:pose"
+   "fastener": null
   },
   {
    "a": "cam hammer",
@@ -41852,16 +41479,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.99999852122068,
-    "spread": 1.9609716403166786
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "кулачок молотка"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam ribbon",
@@ -41870,16 +41492,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 180.0,
-    "spread": 4.98476184418455
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "кулачок ленты"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam rotate return",
@@ -41888,16 +41505,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.9999979086902,
-    "spread": 2.257355910799894
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "обратный кулачок позиции"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cam rotate return",
@@ -41921,16 +41533,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 179.99999809090409,
-    "spread": 2.309315846497628
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "обратный кулачок ряда"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "cycle stop latch",
@@ -42016,7 +41623,7 @@
    "note": "",
    "range": {
     "ang": 29.241749074507396,
-    "spread": 2961.8934021955965
+    "spread": 2961.8933926939458
    },
    "type": "cam",
    "fastener": null,
@@ -42059,8 +41666,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.75851333051385,
-    "spread": 1904.4228952428714
+    "ang": 32.7585133305138,
+    "spread": 2890.7932255173932
    },
    "type": "cam",
    "fastener": null,
@@ -42260,7 +41867,7 @@
    "note": "",
    "range": {
     "ang": 32.75851333051387,
-    "spread": 3341.056519632415
+    "spread": 2628.180316642063
    },
    "type": "cam",
    "fastener": null,
@@ -42278,22 +41885,22 @@
    "note": "",
    "range": {
     "ang": [
-     -32.75851333051377,
-     32.75851333051377
+     -32.7585133305138,
+     32.7585133305138
     ],
-    "axis_spread": 0.00015768565788361167
+    "axis_spread": 0.0001576856584730782
    },
    "type": "revolute",
    "axis": {
     "p": [
-     120.00000081679,
-     4.981044749023145e-13,
-     39.95000047622583
+     120.00000081678999,
+     -4.694931785779044e-14,
+     39.950000476225846
     ],
     "d": [
-     -4.077303855537135e-15,
+     3.517618905591203e-16,
      1.0,
-     -2.2097652226193795e-16
+     1.185955145228267e-16
     ]
    },
    "fastener": null,
@@ -42398,7 +42005,7 @@
    "note": "",
    "range": {
     "ang": 29.241749074507574,
-    "spread": 2720.0161711059386
+    "spread": 3923.7779949216715
    },
    "type": "cam",
    "fastener": null,
@@ -42419,19 +42026,19 @@
      -29.24174907450755,
      29.24174907450755
     ],
-    "axis_spread": 0.00011935157929917845
+    "axis_spread": 0.00011935156835718139
    },
    "type": "revolute",
    "axis": {
     "p": [
      -121.99999983388088,
-     -2.6200928731333093e-13,
-     43.00000000000007
+     -3.1299829322847076e-13,
+     43.00000000000006
     ],
     "d": [
-     2.3219961868611135e-15,
+     2.615323717575855e-15,
      -1.0,
-     4.947499325115567e-16
+     1.4119069491461082e-16
     ]
    },
    "fastener": null,
@@ -43843,29 +43450,13 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": [
-     -110.76921599380893,
-     110.76921599380893
-    ],
-    "axis_spread": 9.24177356864675e-08
+    "ang": 17.999973546421664,
+    "spread": 105.25958378512867
    },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     0.0,
-     7.000000011920799,
-     328.99999992963626
-    ],
-    "d": [
-     1.0,
-     0.0,
-     0.0
-    ]
-   },
+   "type": "contact_only",
    "fastener": null,
    "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "source": "auto:pose"
   },
   {
    "a": "shift detent wheel",
@@ -43873,32 +43464,14 @@
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": [
-     -110.76922740214017,
-     110.76922740214017
-    ],
-    "axis_spread": 1.649014226486256e-05
-   },
-   "type": "revolute",
-   "axis": {
-    "p": [
-     -2.1052934662202166e-14,
-     7.000001277115757,
-     328.9999987712619
-    ],
-    "d": [
-     1.0,
-     7.341715498888628e-17,
-     6.242861568457803e-17
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose",
-   "axial": "retained (геометрия: упоры у торцов)"
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3",
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
   },
   {
    "a": "shift detent wheel",
@@ -68163,16 +67736,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.005109527839714,
-    "spread": 303.49372653388065
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп W на зубце W"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler B",
@@ -68181,16 +67749,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.0051094928188,
-    "spread": 303.3925486539589
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп B на зубце B"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler C",
@@ -68199,16 +67762,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00510931472458,
-    "spread": 314.37711879299013
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп C на зубце C"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler H",
@@ -68217,16 +67775,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00510931472458,
-    "spread": 302.816949580077
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп H на зубце H"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler H",
@@ -68235,16 +67788,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00511084548493,
-    "spread": 83.72511472978633
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп H на зубце H"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler W",
@@ -68253,16 +67801,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.0051093116492,
-    "spread": 103.12412844850766
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп W на нулевом зубце"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler B",
@@ -68271,16 +67814,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00510931164923,
-    "spread": 47.284529594680436
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "—"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler C",
@@ -68289,16 +67827,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.005109514332126,
-    "spread": 111.84672403784198
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "—"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler H",
@@ -68307,16 +67840,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00510947894053,
-    "spread": 63.18149919965666
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "—"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler H",
@@ -68325,16 +67853,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.00511219815657,
-    "spread": 58.916240536671936
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп H на зубце k_bar"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler W",
@@ -68343,16 +67866,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.005112030865114,
-    "spread": 105.17457043331548
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп W на нулевом зубце"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "feeler B",
@@ -68361,16 +67879,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 48.005112030865114,
-    "spread": 57.36934158034088
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "щуп B на нулевом зубце"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "H finger",
@@ -68414,16 +67927,11 @@
    "overlap": 0.0,
    "allow": true,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.3530768034021,
-    "spread": 60109.003824207604
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "палец U у зуба"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "memory coupling wedge",
@@ -68432,16 +67940,11 @@
    "overlap": 0.0,
    "allow": false,
    "doc": "",
-   "note": "",
-   "range": {
-    "ang": 166.3530768034021,
-    "spread": 13300.880042219793
-   },
-   "type": "cam",
-   "fastener": null,
-   "status": "modeled",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
    "source": "auto:pose",
-   "audit": "клин M в зубьях (люфт 1,2°)"
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "margin stop R",

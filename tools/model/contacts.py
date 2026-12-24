@@ -21,10 +21,22 @@ def _co(m):
     return fcl.CollisionObject(o, fcl.Transform())
 
 
-def measure(a, b):
+def _measure(a, b):
     ov = (a ^ b).volume()
     d = fcl.distance(_co(a), _co(b), fcl.DistanceRequest(), fcl.DistanceResult())
     return max(0.0, float(d)), float(ov)
+
+
+_MS = None
+
+
+def measure(a, b):
+    """rev. 0.18d: kept by the two meshes' keys (tools/rcache.py)"""
+    global _MS
+    import rcache as RC
+    if _MS is None:
+        _MS = RC.store('measure', [], 'fcl distance and manifold overlap, v1')
+    return _MS.get((RC.mesh_key(a), RC.mesh_key(b)), lambda: _measure(a, b))
 
 
 K = {k['id']: k for k in PT.key_list()}

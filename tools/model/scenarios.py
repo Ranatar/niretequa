@@ -1,5 +1,6 @@
 """Motion scenarios for interference checks."""
 import numpy as np
+import rcache as RC          # rev. 0.18d: content-addressed results (tools/rcache.py)
 import params as P
 import parts as PT
 import data as D
@@ -28,7 +29,7 @@ def check_moving(state, movers, others_filter=None):
             if a.mov == b.mov or checks.allowed(a.name, b.name):
                 continue
             if np.all(bb_m[j, :3] < bb_m[i, 3:] - 0.05) and np.all(bb_m[j, 3:] > bb_m[i, :3] + 0.05):
-                v = (a.mesh ^ b.mesh).volume()
+                v = RC.pair_volume(a.mesh, b.mesh)     # rev. 0.18d: kept by the meshes' keys
                 if v > 0.05:
                     res.append((a.name, b.name, round(v, 2)))
     for i, a in enumerate(mov):
@@ -38,7 +39,7 @@ def check_moving(state, movers, others_filter=None):
             b = rest[j]
             if checks.allowed(a.name, b.name):
                 continue
-            v = (a.mesh ^ b.mesh).volume()
+            v = RC.pair_volume(a.mesh, b.mesh)     # rev. 0.18d: kept by the meshes' keys
             if v > 0.05:
                 res.append((a.name, b.name, round(v, 2)))
     return res
