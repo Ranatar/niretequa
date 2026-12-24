@@ -233,7 +233,7 @@ def main():
             t, f, st, why = basis_rigid(pa, pb, pr, owners)
             rec.update(type=t, fastener=f, status=st, source='auto:geom', basis=why)
             # rev. 0.16b: not on the base plate -- its screw holes (feet.py) are no bores, and 'Y rod eye' is no rod
-            if t == 'planar_rest' and pr['overlap'] == 0.0 and (is_rod(pa) or is_rod(pb)) and 'base plate' not in (a, b):
+            if t == 'planar_rest' and pr['overlap'] == 0.0 and (is_rod(pa) or is_rod(pb)) and not any(x == 'base plate' or x.startswith('base plate ') for x in (a, b)):
                 ir, io = (i, j) if is_rod(pa) else (j, i)
                 cov, c, d = bore_cover(S, ir, io, pr['gap'])
                 rec['cover_deg'] = round(cov, 1)
@@ -285,6 +285,19 @@ def main():
         elif k in via and rec['status'] in ('described', 'missing'):
             rec.update(type='rigid', status='modeled', built=True, fastener='via',
                        basis='детали — одно тело через другие скреплённые стыки; своего крепежа стыку не нужно (fasteners.py)')
+    # rev. 0.18e: the base is nine tiles; a part standing on two of them is screwed to one (its feet), a profile
+    # lying along a seam touches the next tile with its face: those contacts are one body through the screws built
+    isb = lambda n: n == 'base plate' or n.startswith('base plate ')
+    screwed = {e['b'] if isb(e['a']) else e['a'] for e in F.get('fasteners', []) if isb(e['a']) != isb(e['b'])}
+    for rec in joints:
+        a_, b_ = rec['a'], rec['b']
+        if isb(a_) == isb(b_) or rec.get('built') or rec.get('source') == 'auto:fastener' or rec.get('type') not in ('rigid', 'planar_rest'):
+            continue
+        o_ = b_ if isb(a_) else a_
+        if o_ in screwed:
+            rec.update(type='rigid', status='modeled', built=True, fastener='via',
+                       basis='деталь привинчена к соседней части основания, а части основания — к профилям рамы: '
+                             'одно тело через построенный крепёж (ред. 0.18e)')
     joints = manual + joints
     out = dict(version=1, model_revision='0.12', ground=ground, deformable=sorted(dfm), bodies_override={}, joints=joints)
     json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)

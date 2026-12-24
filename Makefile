@@ -4,11 +4,11 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.18d
+VERSION=0.18e
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
-all: $(DOC).pdf $(DOC).html web
+all: $(DOC).pdf $(DOC).html web gen/model/base_check.json
 
 data/codes.json: tools/font/measure.py tools/font/inventory.py tools/font/measure_helpers.py $(FONT)
 	$(PY) tools/font/measure.py $(FONT) data
@@ -40,6 +40,9 @@ data/inscription.json: tools/case/inscription.py tools/web/transcribe.js
 	$(PY) tools/case/inscription.py data/inscription.json
 data/device/device_regions.json: tools/case/device.py data/device/nyankonyan_elvish_device_v12_rope.svg
 	$(PY) tools/case/device.py data/device/nyankonyan_elvish_device_v12_rope.svg data/device/device_regions.json
+# rev. 0.18e: the base's screw holes against its screws (the 12 screws missing in 0.17-0.18a would have failed it)
+gen/model/base_check.json: data/feet.json data/fasteners.json tools/model/fasteners.py tools/model/supports.py tools/inspect/basecheck.py
+	$(PYRAW) tools/inspect/basecheck.py $@
 gen/model/model.json: $(MODEL_DEPS)
 	$(PY) tools/model/build.py gen/model gen
 # rev. 0.11: font sets of the shuttle (tools/font/fontsets.py): blocks, combs, checks, page data for every font

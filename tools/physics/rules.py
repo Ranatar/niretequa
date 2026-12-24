@@ -207,12 +207,16 @@ def rule(pa, pb):
         return dict(type='rigid', fastener='thread M3', status='described', doc=R16F,
                     note='толкатель взвода ввёрнут в тягу: резьба М3 на нижнем конце прутка 3 мм, контргайка (ред. 0.16b)')
     # --- rev. 0.14: the base plate and the supports added after stage 1 (tools/model/supports.py)
-    if 'base plate' in both:
-        o = b if a == 'base plate' else a
+    _isb = lambda n: n == 'base plate' or n.startswith('base plate ')        # rev. 0.18e: the nine tiles
+    if _isb(a) and _isb(b):
+        return dict(type='rigid', fastener='dovetail', status='modeled', doc='tools/model/supports.py (ред. 0.18e)',
+                    note='части основания: ласточкины хвосты, напечатанные с ними (зазор 0,2 мм); каждую держат винты М5 к профилю')
+    if _isb(a) or _isb(b):
+        o = b if _isb(a) else a
         if o.startswith('frame '):
             return dict(type='rigid', fastener='screw M5 + T-nut', status='described', doc=R14,
                         note='основание к профилю 2020: винты М5 снизу в Т-гайки нижнего паза')
-        po = pb if a == 'base plate' else pa
+        po = pb if _isb(a) else pa
         if 'к основанию —' in (po.get('note') or ''):
             m2 = 'М2×8' in po['note']
             st_ = 'самореза' in po['note']
@@ -220,7 +224,7 @@ def rule(pa, pb):
                         doc='tools/model/feet.py (ред. 0.16b)',
                         note=('деталь на основании: два самореза 2,2×8 для пластика снизу прямо в деталь' if st_ else
                               'деталь на основании: винт М2×8 потайной снизу во вставку М2×4' if m2 else
-                              'деталь на основании: винты М3×8 потайные снизу сквозь фанеру во вставки М3×4') + '; отверстия построены')
+                              'деталь на основании: винты М3×8 потайные снизу сквозь основание во вставки М3×4') + '; отверстия построены')
         if po.get('kind') == 'print':                  # rev. 0.16b: feet.py found no room for a screw
             return dict(type='rigid', fastener='screw M3 + insert', status='missing', doc='tools/model/feet.py (ред. 0.16b)',
                         note='деталь на основании без своего винта: места под вставку и лапку нет (feet.py)')

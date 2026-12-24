@@ -504,6 +504,120 @@ PREFIX = ('screw M', 'screw 2', 'insert M', 'nut M', 'T-nut M', 'bracket M', 'gr
 
 
 # ------------------------------------------------------------------ the plan
+def _tnut_entry(tile, prof, x, y):
+    """the countersunk M5 from under a tile of the base into a T-nut in the profile's bottom slot (as try_tnut makes it)"""
+    import supports as SUP
+    ax = SUP.profile_boxes()[prof][1]
+    av = [1.0, 0.0, 0.0] if ax == 0 else [0.0, 1.0, 0.0]
+    sv = [0.0, 1.0, 0.0] if ax == 0 else [1.0, 0.0, 0.0]
+    z0, z1 = SUP.PLATE_Z
+    return dict(type='tnut', size='M5', p=[x, y, z0], d=[0.0, 0.0, 1.0], L=8, q=[x, y, z1], ax=av, side=sv,
+                tA=round(z1 - z0, 2), csk=True, ears=[], a=tile, b=prof)
+
+
+def base_sync(res, names=None):
+    """rev. 0.18e: the base's screws, point by point (until 0.18d the feet's screws went into the plan all at once and
+    only into a plan that had none yet: the points feet.py added later -- 12 of 0.17/0.18 -- had holes and no screws):
+    * the single plate of old plans ('base plate') -> the tile under the screw;
+    * the M5 from the tiles into the profiles: as supports.profile_m5 has them (kept in their places where they stay);
+    * the feet: an entry for each point of data/feet.json that has none, entries of points it no longer has dropped.
+    names: the parts of the model (a part not in it keeps no screws). The list keeps its order where it can (the
+    fasteners' names carry their place in it). -> (added, dropped)"""
+    import supports as SUP
+    import feet as FEET
+    z0 = SUP.PLATE_Z[0]
+    tile_at = lambda p: SUP.tile_name(SUP.tile_of(p[0], p[1]))
+    for e in res:
+        for k_ in ('a', 'b'):
+            if e[k_] == 'base plate':
+                e[k_] = tile_at(e['p'])
+        if 'through' in e:
+            e['through'] = [tile_at(e['p']) if t == 'base plate' else t for t in e['through']]
+    added = dropped = 0
+    # the profiles' M5
+    want = [[SUP.tile_name(k), pr, x, y] for k, pr, x, y in SUP.profile_m5()]
+    key = lambda w: (w[1], round(w[2], 1), round(w[3], 1))
+    left = {key(w): w for w in want}
+    out = []
+    spare = []
+    for e in res:
+        if e['type'] == 'tnut' and SUP.is_base(e['a']) and e['b'] in SUP.FRAME_PROFILES:
+            k_ = (e['b'], round(e['p'][0], 1), round(e['p'][1], 1))
+            if k_ in left:
+                w = left.pop(k_)
+                out.append(_tnut_entry(*w))
+            else:
+                out.append(None); spare.append((len(out) - 1, e['b']))
+            continue
+        out.append(e)
+    for pos, prof in spare:                         # a place given up: the profile's new one takes its place in the list
+        w = next((w for k_, w in left.items() if w[1] == prof), None)
+        if w is not None:
+            del left[key(w)]
+            out[pos] = _tnut_entry(*w)
+        else:
+            dropped += 1
+    for w in left.values():
+        out.append(_tnut_entry(*w)); added += 1
+    res[:] = [e for e in out if e is not None]
+    # the feet
+    F = FEET.load().get('parts', {})
+    pts = {}
+    for name, ps_ in F.items():
+        if names is not None and name not in names:
+            continue
+        for q in ps_:
+            pts[(name, round(q['x'], 2), round(q['y'], 2))] = q
+    have = set()
+    keep = []
+    for e in res:
+        if e['type'] in ('csk', 'self') and SUP.is_base(e['a']):
+            k_ = (e['b'], round(e['p'][0], 2), round(e['p'][1], 2))
+            if k_ not in pts or k_ in have:
+                dropped += 1
+                continue
+            have.add(k_)
+            e['a'] = tile_at(e['p'])
+        keep.append(e)
+    res[:] = keep
+    for (name, x, y), q in pts.items():
+        if (name, x, y) in have:
+            continue
+        added += 1
+        if q['kind'] == 'self':
+            res.append(dict(type='self', size='2.2', p=[q['x'], q['y'], z0], d=[0.0, 0.0, 1.0], L=8, a=tile_at((x, y)), b=name))
+        else:
+            res.append(dict(type='csk', size='M2' if q['kind'] == 'inner2' else 'M3', p=[q['x'], q['y'], z0], d=[0.0, 0.0, 1.0], L=8,
+                            q=[q['x'], q['y'], 0.0], li=4.0, a=tile_at((x, y)), b=name))
+    return added, dropped
+
+
+def base_check(res=None):
+    """rev. 0.18e: every hole of the base has its screw and every screw of the base its hole -> [problems]"""
+    import supports as SUP
+    import feet as FEET
+    res = load().get('fasteners', []) if res is None else res
+    bad = []
+    F = FEET.load().get('parts', {})
+    want = {(n, round(q['x'], 2), round(q['y'], 2)) for n, ps_ in F.items() for q in ps_}
+    have = [(e['b'], round(e['p'][0], 2), round(e['p'][1], 2)) for e in res if e['type'] in ('csk', 'self') and SUP.is_base(e['a'])]
+    bad += [f'нет винта: {n} ({x}, {y})' for n, x, y in sorted(want - set(have))]
+    bad += [f'винт без отверстия: {n} ({x}, {y})' for n, x, y in sorted(set(have) - want)]
+    bad += [f'винт дважды: {k}' for k in sorted({k for k in have if have.count(k) > 1})]
+    m5 = {(SUP.tile_name(k), pr, round(x, 1), round(y, 1)) for k, pr, x, y in SUP.profile_m5()}
+    got = [(e['a'], e['b'], round(e['p'][0], 1), round(e['p'][1], 1)) for e in res
+           if e['type'] == 'tnut' and SUP.is_base(e['a']) and e['b'] in SUP.FRAME_PROFILES]
+    bad += [f'нет М5 к профилю: {t} — {pr} ({x}, {y})' for t, pr, x, y in sorted(m5 - set(got))]
+    bad += [f'лишний М5 к профилю: {t} — {pr} ({x}, {y})' for t, pr, x, y in sorted(set(got) - m5)]
+    for e in res:
+        if any(n == 'base plate' for n in [e['a'], e['b']] + e.get('through', [])):
+            bad.append(f'старое имя основания: {e["a"]} — {e["b"]}')
+        for n in [e['a'], e['b']] + e.get('through', []):
+            if SUP.is_base(n) and n != 'base plate' and SUP.tile_name(SUP.tile_of(e['p'][0], e['p'][1])) != n:
+                bad.append(f'винт не в своей части основания: {e["a"]} — {e["b"]} {e["p"][:2]}')
+    return bad
+
+
 def plan():
     FORCED = set()                                  # rev. 0.16d: joints planned again because their fastener was dropped
     os.environ['TPM_NO_FASTENERS'] = '1'
@@ -511,6 +625,7 @@ def plan():
     import trimesh
     import parts as PT
     import params as P
+    import supports as SUP
     import geo
     from geo import box, cyl
     st = PT.State()
@@ -1037,9 +1152,9 @@ def plan():
         bracket's place taken in front, the profile too short behind): an M5 countersunk screw from under the plywood,
         through the lying profile, into the post's end (the core's bore 4.2 mm tapped M5), as the plywood is held"""
         axA, cA, loA, hiA = PT.slot_section(by[A].mesh)
-        if axA != 2 or abs(bbs[A][2] - bbs[B][5]) > 0.05 or abs(bbs[B][2] - bbs['base plate'][5]) > 0.05:
+        if axA != 2 or abs(bbs[A][2] - bbs[B][5]) > 0.05 or abs(bbs[B][2] - SUP.PLATE_Z[1]) > 0.05:
             return None
-        z0 = float(bbs['base plate'][2])
+        z0 = float(SUP.PLATE_Z[0])
         thick = float(bbs[B][5] - z0)
         L = next((x for x in LENGTHS if x >= thick + 10.0), None)
         if L is None:
@@ -1047,12 +1162,13 @@ def plan():
         p = np.array([cA[0], cA[1], z0])
         d = np.array([0.0, 0.0, 1.0])
         m = screw_mesh(p, d, 'M5', L, csk=True)
-        if not free(m, 'fixed', {A, B, 'base plate'}):
+        tile = SUP.tile_name(SUP.tile_of(float(cA[0]), float(cA[1])))         # rev. 0.18e
+        if not free(m, 'fixed', {A, B, tile}):
             if os.environ.get('TPM_FAST_DEBUG'):
                 print('    endtap: not free', A, B, BLK[-2:])
             return None
         return dict(type='tap', size='M5', p=p.tolist(), d=d.tolist(), L=L, csk=True, a=B, b=A, tA=round(thick, 2), ears=[],
-                    through=['base plate'])
+                    through=[tile])
 
     def try_grub(rod, holder):
         """a set screw M3 radially through the holder's wall onto the rod (a heat-set insert in a printed holder, a
@@ -1509,7 +1625,7 @@ def plan():
         if (j.get('note') or '').startswith(CASE_SEAM):
             continue
         f = j.get('fastener') or ''
-        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue', 'hook', 'rivet', 'pin'):
+        if f in ('press', 'key', 'print', 'E-clip', 'seat', 'solder', 'via', 'thread M4', 'thread M3', 'snap', 'glue', 'hook', 'rivet', 'pin', 'dovetail'):
             continue
         if j['a'] not in by or j['b'] not in by:
             continue
@@ -1519,8 +1635,8 @@ def plan():
             continue
         if any(x.startswith('code comb') for x in (j['a'], j['b'])) and 'font ring' in (j['a'], j['b']):
             continue                                     # the comb is pressed onto its two pins (rules.py)
-        if 'base plate' in (j['a'], j['b']) and not (is_profile(j['a']) or is_profile(j['b'])):
-            continue                                     # feet.py
+        if (SUP.is_base(j['a']) or SUP.is_base(j['b'])) and not (is_profile(j['a']) or is_profile(j['b'])):
+            continue                                     # feet.py (base_sync)
         todo.append(j)
     # a joint whose two parts are already one body (through joints built in the model or fasteners set before it) needs
     # no fastener of its own: two cams side by side on the shaft, a block in its ring that sits in the shuttle's socket
@@ -1570,18 +1686,17 @@ def plan():
         prefer = ['insert', 'tap', 'pt', 'nut'] if 'insert' in f or not f else ['tap', 'insert', 'pt', 'nut']
         if (a, b) in MANUAL or (b, a) in MANUAL:
             got = MANUAL.get((a, b)) or MANUAL.get((b, a))
-        elif 'base plate' in (a, b):
+        elif SUP.is_base(a) or SUP.is_base(b):
+            # rev. 0.18e: a tile of the base under a profile -- the M5 of supports.profile_m5 in it
             prof = a if is_profile(a) else b
-            bp = bbs[prof]
-            ax = PT.slot_section(by[prof].mesh)[0]
+            tile = b if prof == a else a
             got = []
-            Lp = bp[3 + ax] - bp[ax]
-            nn = 2 if Lp < 300 else 3
-            for t in np.linspace(bp[ax] + 30, bp[3 + ax] - 30, nn):
-                p = (bp[:3] + bp[3:]) / 2; p[ax] = t; p[2] = 0.0
-                g = try_tnut('base plate', prof, p, np.array([0, 0, 1.0]), 'M5', csk=True)
+            for k_, pr_, x_, y_ in SUP.profile_m5():
+                if pr_ != prof or SUP.tile_name(k_) != tile:
+                    continue
+                g = try_tnut(tile, prof, np.array([x_, y_, 0.0]), np.array([0, 0, 1.0]), 'M5', csk=True)
                 if g:
-                    g['a'], g['b'] = 'base plate', prof
+                    g['a'], g['b'] = tile, prof
                     got.append(g)
         elif 'rail MGN7' in a or 'rail MGN7' in b:
             # rev. 0.16b: MGN7 -- M2 x 6 through the rail's counterbores every 15 mm into the tapped plate
@@ -1890,22 +2005,8 @@ def plan():
                 print(f'  no room: {A} | {B} | seam', dict(__import__('collections').Counter(WHY)), __import__('collections').Counter(BLK).most_common(4), flush=True)
             WHY.clear(); BLK.clear()
 
-    # the base plate's screws (feet.py)
-    import feet as FEET
-    feet_done = any(e['type'] in ('csk', 'self') for e in res)
-    for name, pts in ({} if feet_done else FEET.load().get('parts', {})).items():
-        if name not in by:
-            continue
-        for q in pts:
-            if q['kind'] == 'self':
-                res.append(dict(type='self', size='2.2', p=[q['x'], q['y'], float(bbs['base plate'][2])], d=[0.0, 0.0, 1.0], L=8,
-                                a='base plate', b=name))
-                continue
-            small = q['kind'] == 'inner2'
-            size = 'M2' if small else 'M3'
-            z0 = bbs['base plate'][2]
-            res.append(dict(type='csk', size=size, p=[q['x'], q['y'], z0], d=[0.0, 0.0, 1.0], L=8, q=[q['x'], q['y'], 0.0],
-                            li=4.0, a='base plate', b=name))
+    # the base plate's screws (feet.py) and the profiles' M5 under the tiles: point by point (rev. 0.18e)
+    base_sync(res, set(by))
     seen_ = set()
     for e in list(res):
         k_ = json.dumps([e['type'], e['a'], e['b'], [round(x, 3) for x in e['p']]])
@@ -1927,4 +2028,12 @@ def plan():
 
 
 if __name__ == '__main__':
-    plan()
+    if sys.argv[1:] == ['--base']:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        # rev. 0.18e: only the base's screws brought in line with data/feet.json and the tiles (no new plan)
+        D_ = load()
+        a_, d_ = base_sync(D_['fasteners'])
+        json.dump(D_, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'{DATA}: base screws added {a_}, dropped {d_}; check:', base_check(D_['fasteners']) or 'ok')
+    else:
+        plan()

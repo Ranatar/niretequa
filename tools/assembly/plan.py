@@ -140,7 +140,7 @@ for p in FASTENED & _near:                  # fastened where the parts only come
 
 
 def _reach():
-    g, st = {BASE0}, [BASE0]
+    g, st = set(BASES0), list(BASES0)
     while st:
         a = st.pop()
         for b in carries[a] - g:
@@ -151,7 +151,10 @@ def _reach():
 # a part held in the finished machine by nothing the above counts (its axle not built: the escapement bellcrank, the
 # lift bellcrank; a slide held only by its spring: the escapement dog; a pawl on its wheel) stands, for the order,
 # on whatever it touches, as before
-BASE0 = names.index('base plate')
+# rev. 0.18e: the base is nine printed tiles ('base plate 1..9'; 'base plate' before): they are laid first, the first
+# of them where the single plate was
+BASES0 = [i for i, n in enumerate(names) if n == 'base plate' or n.startswith('base plate ')]
+BASE0 = BASES0[0]
 UNHELD = sorted(set(range(N)) - _reach() - skip)
 for i in UNHELD:
     for a, b, kd, hold in SEATS['pairs']:
@@ -489,7 +492,8 @@ def removal_score(i, pres):
     return (0 if i in flex else 1 if i in fasten else 2, nb, -zc[i])
 
 
-BASE = names.index('base plate')
+BASE = BASE0
+BASES = set(BASES0)
 
 
 # ------------------------------------------------------------------ phase 1: units (single parts and subassemblies)
@@ -527,6 +531,7 @@ def phase1(S, depth, log):
     returns ops in the order of taking apart"""
     pres = set(S); ops = []
     base = BASE if BASE in pres else None          # the base plate stays to the end: the machine is built on it
+    bases = BASES & pres                           # rev. 0.18e: so do all its tiles
     benches = [g for g in BENCH if g <= pres and g != pres] if depth == 0 else []
     while pres:
         if depth == 0:
@@ -546,27 +551,29 @@ def phase1(S, depth, log):
         if done_b:
             continue
         inb = {j for g in benches if g <= pres for j in g}
-        cand = [i for i in pres if i != base and i not in inb and can_leave(i, pres)]
+        cand = [i for i in pres if i not in bases and i not in inb and can_leave(i, pres)]
         if cand:
             for i in sorted(cand, key=lambda i: removal_score(i, pres)):
                 if i in pres and can_leave(i, pres):
                     ops.append(('part', i, can_leave(i, pres))); pres.discard(i)
             continue
-        if pres == {base}:
-            pres.pop(); ops.append(('part', base, ('base', None))); break
+        if base is not None and pres <= bases:
+            for i in sorted(pres - {base}, reverse=True):
+                ops.append(('part', i, ('base', None)))
+            pres.clear(); ops.append(('part', base, ('base', None))); break
         if len(pres) == 1:
             i = pres.pop(); ops.append(('part', i, ('base', None))); break
         sizes = []
         for i in pres:
             for k in range(min(6, len(paths[i]))):
                 C = cluster(i, k, pres)
-                if len(C) < len(pres) and base not in C:
+                if len(C) < len(pres) and not (bases & C):
                     sizes.append((not connected(C), len(C), i, k, C))
         sizes.sort(key=lambda s: s[:2])
         tried, turned = set(), None
         for nc, n_, i, k, C in sizes[:12]:
             for j in sorted(C):
-                if j in tried or j in flex or j == base:
+                if j in tried or j in flex or j in bases:
                     continue
                 tried.add(j)
                 t = try_turn(j, pres)
@@ -577,7 +584,7 @@ def phase1(S, depth, log):
         if not turned and not sizes:
             # rev. 0.16d: no smaller set leaves (a rocker on its post): a turn of any one part is tried before calling
             # the rest captive (the cluster list above is empty here, so no turn was tried)
-            for j in sorted(pres - {base} - set(flex), key=lambda j: (len([e for e in touch[j] if e in pres]), -zc[j])):
+            for j in sorted(pres - bases - set(flex), key=lambda j: (len([e for e in touch[j] if e in pres]), -zc[j])):
                 t = try_turn(j, pres)
                 if t:
                     turned = (j, t); break
@@ -593,7 +600,7 @@ def phase1(S, depth, log):
             continue
         # captive: no part and no smaller set leaves
         pr = np.zeros(N, bool); pr[list(pres)] = True
-        i = min(pres - {base}, key=lambda i: (len([j for j in touch[i] if j in pres]), -zc[i]))
+        i = min(pres - bases or pres, key=lambda i: (len([j for j in touch[i] if j in pres]), -zc[i]))
         best = None
         for k, (d, h) in enumerate(paths[i]):
             hits = SW.sweep(i, d, pr, first=False)
@@ -753,7 +760,7 @@ def phase2(units, log):
                 continue
             p_, st = min(ways, key=lambda w: w[0])
             nsup = len(U.support & placed)
-            standing = nsup > 0 or BASE in U.m
+            standing = nsup > 0 or bool(BASES & set(U.m))
             # the node in hand first, then the nodes in the order wished for; within a node what stands on the
             # built part first, fasteners and springs as soon as they can go in, then from the bottom up
             key = (U.node != cur, 0 if U.node == cur else rank.get(U.node, 99), not standing,
@@ -767,7 +774,7 @@ def phase2(units, log):
                 cert = c2
                 placed_units.add(u); placed |= set(units[u].m)
                 st = dict(st); st['node'] = units[u].node
-                if BASE in units[u].m:
+                if BASES & set(units[u].m):
                     st['base'] = True
                 if not standing:
                     st['loose'] = True
@@ -823,7 +830,7 @@ def grounding(steps):
         for j in M:
             owner_step[j] = k
         placed |= M
-        if BASE in M or any(grounded & support[j] for j in M):
+        if BASES & M or any(grounded & support[j] for j in M):
             stack = list(M); grounded |= M
             while stack:
                 a = stack.pop()

@@ -1,9 +1,13 @@
 """rev. 0.14 (physics checks, stage 1): supports and retainers the model lacked.
 
-* base plate: 4 mm plywood under the frame, screwed into the profiles' bottom slots (M5 + T-nuts). Everything that
+* base plate: 4 mm under the frame, screwed into the profiles' bottom slots (M5 + T-nuts). Everything that
   stood on z = 0 without anything under it (the cycle bearing blocks, the selector posts, the lock bail guides, the
   ball race, the rocker bracket) now stands on it and is screwed through it from below (M3 into inserts). Windows let
   the side plates of the frames R, O and N go 0.5 mm under z = 0 at full travel.
+  rev. 0.18e: printed (PETG) in nine tiles 'base plate 1..9' (was plywood 500 x 525): every tile fits the bed and lies
+  under at least one profile, which holds it by two M5 or more (profile_m5); the tiles keep each other in the plane by
+  dovetails printed with them (0.2 mm play), set where no screw hole is near (tabs); seams clear of every hole, of the
+  windows and of the shift's carriages (they slide on the plate). Numbers are debossed by build.py (labels).
 * comb bridge: the key comb and the space comb lay on the levers; a square bar (Д16Т 6x6) across the front on two
   posts standing on the base plate carries them by four tabs.
 * lever pivot rod: it ended 2 mm short of its brackets; it now passes through them and two E-clips (DIN 6799, 3.2)
@@ -17,6 +21,7 @@
 * Y rod eye (rev. 0.14, edge audit): an eye on a post from the base plate under the front of the escapement rod Y.
 * E-clips on the stop carrier rod (its outer end stops on the sector bracket) and the read lock axle."""
 import math
+import numpy as np
 import params as P
 from geo import box, cyl
 
@@ -41,6 +46,309 @@ def windows():
                 a, b = sorted((s * (x - 2.5), s * (x + 2.5)))
                 out.append((a, b, yy - 4.5 + min(0.0, P.TIER_SHIFT), yy + 4.5 + max(0.0, P.TIER_SHIFT)))
     return out
+# ------------------------------------------------------------------ rev. 0.18e: the printed base in nine tiles
+TILE_X = (-P.FRAME_X, -88.0, 88.0, P.FRAME_X)          # the seams: 14 mm or more off every screw, inside the windows' |x| 108
+TILE_Y = (P.FRAME_Y0, -200.0, -60.0, P.FRAME_Y1)        # -200: between the carriages' way (to -226.5) and the lock bail guides;
+#                                                         -60: the back face of the cross profile (it lies on the middle row)
+SEAM = 0.2              # the gap at a seam (0.1 each side)
+TAB = dict(neck=10.0, head=16.0, depth=8.0, play=0.2, keep=3.5, end=20.0)
+HOLE_KEEP = 3.5         # a screw hole's radius with its countersink and a wall (for the tabs and the labels)
+FRAME_PROFILES = ('frame front', 'frame back', 'frame side -1', 'frame side +1', 'frame cross pivot')
+_TILES = {}
+
+
+def tile_name(k):
+    return f'base plate {k}'
+
+
+def is_base(n):
+    return n == 'base plate' or n.startswith('base plate ')
+
+
+def tile_rects():
+    """{k: (x0, x1, y0, y1)} the tiles' rectangles (the seams on their lines), k = 1..9 from the back left, row by row"""
+    out = {}
+    k = 1
+    for r in (2, 1, 0):
+        for c in range(3):
+            out[k] = (TILE_X[c], TILE_X[c + 1], TILE_Y[r], TILE_Y[r + 1])
+            k += 1
+    return out
+
+
+def tile_of(x, y):
+    for k, (x0, x1, y0, y1) in tile_rects().items():
+        if x0 - 1e-6 <= x <= x1 + 1e-6 and y0 - 1e-6 <= y <= y1 + 1e-6:
+            return k
+    return None
+
+
+def profile_boxes():
+    """the frame profiles' footprints (x0, x1, y0, y1) and their slot axis (0: along x, 1: along y)"""
+    X, Y0, Y1, E = P.FRAME_X, P.FRAME_Y0, P.FRAME_Y1, 20.0
+    return {'frame front': ((-X, X, Y0, Y0 + E), 0), 'frame back': ((-X, X, Y1 - E, Y1), 0),
+            'frame side -1': ((-X, -X + E, Y0 + E, Y1 - E), 1), 'frame side +1': ((X - E, X, Y0 + E, Y1 - E), 1),
+            'frame cross pivot': ((-X + E, X - E, P.LEVER_PIVOT_Y - E / 2, P.LEVER_PIVOT_Y + E / 2), 0)}
+
+
+def profile_m5():
+    """[(tile, profile, x, y)] the base's M5 into the profiles' bottom slots: as many along each profile as before (two
+    under 300 mm, else three, 30 mm in from its ends), each in the tile under it; a tile that gets one only and lies
+    under that one profile gets two instead, 50 mm either side of its middle"""
+    out = []
+    for prof, ((x0, x1, y0, y1), ax) in profile_boxes().items():
+        lo, hi = (x0, x1) if ax == 0 else (y0, y1)
+        n = 2 if hi - lo < 300 else 3
+        c = (y0 + y1) / 2 if ax == 0 else (x0 + x1) / 2
+        for k in range(n):
+            t = lo + 30 + (hi - lo - 60) * k / (n - 1)
+            x, y = (t, c) if ax == 0 else (c, t)
+            out.append([tile_of(x, y), prof, round(x, 2), round(y, 2)])
+    R = tile_rects()
+    for k in R:
+        mine = [e for e in out if e[0] == k]
+        profs = {e[1] for e in mine}
+        if len(mine) == 1:
+            others = [pr for pr, (b, ax) in profile_boxes().items() if pr not in profs and
+                      b[0] < R[k][1] and b[1] > R[k][0] and b[2] < R[k][3] and b[3] > R[k][2]]
+            if not others:
+                e = mine[0]; out.remove(e)
+                (x0, x1, y0, y1), ax = profile_boxes()[e[1]]
+                if ax == 0:
+                    m = (max(x0, R[k][0]) + min(x1, R[k][1])) / 2
+                    out += [[k, e[1], round(m - 50, 2), e[3]], [k, e[1], round(m + 50, 2), e[3]]]
+                else:
+                    m = (max(y0, R[k][2]) + min(y1, R[k][3])) / 2
+                    out += [[k, e[1], e[2], round(m - 50, 2)], [k, e[1], e[2], round(m + 50, 2)]]
+    return sorted(out)
+
+
+def screw_points():
+    """every screw hole of the base: the feet (data/feet.json), the profiles' M5 and whatever else the fasteners' plan
+    sends up through it (data/fasteners.json)"""
+    import json, os
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(os.path.dirname(here))
+    pts = [(e[2], e[3]) for e in profile_m5()]
+    try:
+        F = json.load(open(os.path.join(root, 'data', 'feet.json'), encoding='utf-8'))
+        pts += [(q['x'], q['y']) for v in F.get('parts', {}).values() for q in v]
+    except FileNotFoundError:
+        pass
+    try:
+        F = json.load(open(os.path.join(root, 'data', 'fasteners.json'), encoding='utf-8'))
+        pts += [(e['p'][0], e['p'][1]) for e in F.get('fasteners', [])
+                if abs(e['p'][2] - PLATE_Z[0]) < 0.05 and abs(e['d'][2]) > 0.99]
+    except FileNotFoundError:
+        pass
+    return sorted(set((round(x, 2), round(y, 2)) for x, y in pts))
+
+
+def seams():
+    """[(ka, kb, axis, at, s0, s1)]: the seam between tiles ka and kb (ka on the lower side) on the line axis = at
+    (0: x = at, 1: y = at), from s0 to s1 along it"""
+    R = tile_rects()
+    out = []
+    for a, ra in R.items():
+        for b, rb in R.items():
+            if abs(ra[1] - rb[0]) < 1e-6 and min(ra[3], rb[3]) - max(ra[2], rb[2]) > 1:
+                out.append((a, b, 0, ra[1], max(ra[2], rb[2]), min(ra[3], rb[3])))
+            if abs(ra[3] - rb[2]) < 1e-6 and min(ra[1], rb[1]) - max(ra[0], rb[0]) > 1:
+                out.append((a, b, 1, ra[3], max(ra[0], rb[0]), min(ra[1], rb[1])))
+    return out
+
+
+def seam_keepout(w=5.0):
+    """boxes (x0, x1, y0, y1) w either side of every seam: no foot pad there (feet.py)"""
+    out = []
+    for a, b, ax, at, s0, s1 in seams():
+        out.append((at - w, at + w, s0, s1) if ax == 0 else (s0, s1, at - w, at + w))
+    return out
+
+
+def _tab_poly(ax, at, s, sgn):
+    """the dovetail at s along the seam, grown from the tile on the side -sgn into the one on +sgn (shapely)"""
+    from shapely.geometry import Polygon
+    n, h, d = TAB['neck'] / 2, TAB['head'] / 2, TAB['depth']
+    pts = [(s - n, -SEAM), (s + n, -SEAM), (s + h, d), (s - h, d)]
+    if ax == 0:
+        return Polygon([(at + sgn * v, u) for u, v in pts])
+    return Polygon([(u, at + sgn * v) for u, v in pts])
+
+
+def tabs():
+    """[(owner, other, polygon)]: two dovetails on every seam, near a third and two thirds of it, where the tab with
+    TAB['keep'] round it meets no screw hole and no window; the tab grows into the tile with more room"""
+    if 'tabs' in _TILES:
+        return _TILES['tabs']
+    from shapely.geometry import Point, box as sbox
+    from shapely.ops import unary_union
+    keep = unary_union([Point(x, y).buffer(HOLE_KEEP, 16) for x, y in screw_points()] +
+                       [sbox(a, c, b, d) for a, b, c, d in windows()])
+    out = []
+    for ka, kb, ax, at, s0, s1 in seams():
+        got = []
+        for want in (s0 + (s1 - s0) / 3, s0 + 2 * (s1 - s0) / 3):
+            best = None
+            for ds in np.arange(0.0, (s1 - s0) / 6, 1.0):
+                for s in (want + ds, want - ds):
+                    if not (s0 + TAB['end'] <= s <= s1 - TAB['end']) or any(abs(s - g[1]) < TAB['head'] + 6 for g in got):
+                        continue
+                    for sgn, own, oth in ((1, ka, kb), (-1, kb, ka)):
+                        tp = _tab_poly(ax, at, s, sgn)
+                        if not tp.buffer(TAB['keep']).intersects(keep):
+                            best = (own, s, oth, tp)
+                            break
+                    if best:
+                        break
+                if best:
+                    break
+            if best:
+                got.append(best)
+        assert len(got) == 2, f'seam {ka}|{kb}: room for {len(got)} dovetails'
+        out += [(own, oth, tp) for own, s, oth, tp in got]
+    _TILES['tabs'] = out
+    return out
+
+
+def tile_shape(k):
+    """the tile k's outline (shapely): its rectangle 0.1 mm back from the seams, with its dovetails, less the sockets of
+    its neighbours' (0.2 mm play), less the windows"""
+    from shapely.geometry import box as sbox
+    from shapely.ops import unary_union
+    x0, x1, y0, y1 = tile_rects()[k]
+    g = 0.5 * SEAM
+    r = sbox(x0 + (g if x0 > -P.FRAME_X else 0), y0 + (g if y0 > P.FRAME_Y0 else 0),
+             x1 - (g if x1 < P.FRAME_X else 0), y1 - (g if y1 < P.FRAME_Y1 else 0))
+    T = tabs()
+    r = unary_union([r] + [tp for own, oth, tp in T if own == k])
+    socks = [tp.buffer(TAB['play'], join_style=2) for own, oth, tp in T if oth == k]
+    win = [sbox(a, c, b, d) for a, b, c, d in windows()]
+    return r.difference(unary_union(socks + win)).buffer(0)
+
+
+LABEL_H = dict(top=4.0, bottom=3.5, own=8.0)
+LABEL_DEPTH = dict(top=0.4, bottom=0.6)
+LABEL_MISS = []         # (tile, text, face) that found no room
+
+
+def tile_labels(k, num_of):
+    """rev. 0.18e: what is debossed on the tile k: under it, by each screw hole, the number (NNDD) of the part that
+    screw holds ('М5' by the profiles' screws) and the tile's own number; on top, the number of each part standing on
+    it beside the part's first screw, off the profiles. num_of: {part name: 'NNDD'}. The texts as shapely shapes in the
+    machine's x, y; the ones under the tile mirrored, to read from below. -> (top, bottom)"""
+    import json, os
+    import relief
+    from shapely import affinity
+    from shapely.geometry import Point, box as sbox
+    from shapely.ops import unary_union
+    here = os.path.dirname(os.path.abspath(__file__))
+    F = json.load(open(os.path.join(os.path.dirname(os.path.dirname(here)), 'data', 'fasteners.json'), encoding='utf-8'))
+    me = tile_name(k)
+    holes = []
+    for e in F['fasteners']:
+        if abs(e['p'][2] - PLATE_Z[0]) > 0.05 or abs(e['d'][2]) < 0.99 or tile_of(e['p'][0], e['p'][1]) != k:
+            continue
+        if e['a'] == me and e['type'] in ('csk', 'self'):
+            holes.append((e['p'][0], e['p'][1], e['b']))
+        elif e['a'] == me or me in e.get('through', []):
+            holes.append((e['p'][0], e['p'][1], None))
+    shape = tile_shape(k)
+    room = shape.buffer(-1.5)
+    for own, oth, tp in tabs():
+        if own == k:
+            room = room.difference(tp.buffer(1.0))
+    keep = unary_union([Point(x, y).buffer(HOLE_KEEP + 0.5, 16) for x, y in screw_points()])
+    room = room.difference(keep)
+    profs = unary_union([sbox(b[0], b[2], b[1], b[3]) for b, ax in profile_boxes().values()])
+
+    def put(text, h, x, y, taken, area, mirror):
+        g = relief.text_geom(text, relief.SANS, h)
+        if g is None:
+            return None
+        b = g.bounds
+        g = affinity.translate(g, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2)
+        if mirror:
+            g = affinity.scale(g, -1, 1, origin=(0, 0))
+        w, hh = b[2] - b[0], b[3] - b[1]
+        r0 = HOLE_KEEP + 1.2
+        for extra in (0.0, 3.0, 6.0, 10.0):
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)):
+                cx = x + dx * (r0 + extra + w / 2) if dx else x
+                cy = y + dy * (r0 + extra + hh / 2) if dy else y
+                gg = affinity.translate(g, cx, cy)
+                env = gg.envelope.buffer(0.6)
+                if area.contains(env) and not env.intersects(taken):
+                    return gg
+        return None
+    top, bottom = [], []
+    tb = Point(0, 0).buffer(0.01)
+    tt = Point(0, 0).buffer(0.01)
+    seen = set()
+    for x, y, part in holes:
+        txt = num_of.get(part, '') if part else 'М5'
+        if txt:
+            g = put(txt, LABEL_H['bottom'], x, y, tb, room, True)
+            if g is not None:
+                bottom.append(g); tb = tb.union(g.envelope.buffer(0.8))
+            else:
+                LABEL_MISS.append((k, txt, 'bottom'))
+        if part and part not in seen and num_of.get(part):
+            g = put(num_of[part], LABEL_H['top'], x, y, tt, room.difference(profs), False)
+            if g is not None:
+                seen.add(part); top.append(g); tt = tt.union(g.envelope.buffer(0.8))
+            elif all(h[2] != part or (h[0], h[1]) == (x, y) for h in holes[holes.index((x, y, part)) + 1:]):
+                LABEL_MISS.append((k, num_of[part], 'top'))
+    own = num_of.get(me)
+    if own:
+        c = shape.representative_point()
+        cx, cy = shape.centroid.x, shape.centroid.y
+        for r in range(0, 80, 4):
+            done = False
+            for a in range(0, 360, 30):
+                import math as _m
+                g = relief.text_geom(own, relief.SANS, LABEL_H['own'])
+                b = g.bounds
+                g = affinity.scale(affinity.translate(g, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2), -1, 1, origin=(0, 0))
+                g = affinity.translate(g, cx + r * _m.cos(_m.radians(a)), cy + r * _m.sin(_m.radians(a)))
+                env = g.envelope.buffer(1.0)
+                if room.contains(env) and not env.intersects(tb):
+                    bottom.append(g); done = True
+                    break
+            if done:
+                break
+        else:
+            LABEL_MISS.append((k, own, 'own'))
+    return (unary_union(top) if top else None), (unary_union(bottom) if bottom else None)
+
+
+def label_tile(k, mesh, num_of):
+    """the tile's mesh with its labels debossed (build.py, for its STL)"""
+    import geo
+    top, bottom = tile_labels(k, num_of)
+    if top is not None:
+        d = LABEL_DEPTH['top']
+        mesh = mesh - geo.shapely_to_cs(top).extrude(d + 1.0).translate((0, 0, PLATE_Z[1] - d))
+    if bottom is not None:
+        d = LABEL_DEPTH['bottom']
+        mesh = mesh - geo.shapely_to_cs(bottom).extrude(d + 1.0).translate((0, 0, PLATE_Z[0] - 1.0))
+    return mesh
+
+
+def tile_parts(Part):
+    import geo
+    out = []
+    for k, (x0, x1, y0, y1) in tile_rects().items():
+        g = tile_shape(k)
+        m = geo.shapely_to_cs(g).extrude(PLATE_Z[1] - PLATE_Z[0]).translate((0, 0, PLATE_Z[0]))
+        out.append(Part(tile_name(k), 'frame', 'print', m, (196, 170, 130), f'base_tile_{k}', 'PETG',
+                        note=f'основание, часть {k} из 9 ({x1 - x0:.0f}×{y1 - y0:.0f} мм, 4 мм): печатается верхней гранью на столе; '
+                             'к профилям рамы — винтами М5 снизу в Т-гайки нижнего паза, с соседними частями — '
+                             'ласточкиными хвостами (зазор 0,2 мм); детали на ней привёрнуты снизу потайными М3 во вставки (ред. 0.18e; '
+                             'до неё основание было фанерой 500×525 мм)'))
+    return out
+
+
 BRIDGE = dict(x=(-207.0, 206.0), y=(-373.0, -367.0), z=(56.0, 62.0))
 POSTS = ((-206.0, -200.0), (199.0, 205.0))
 KEY_TABS = ((-138.0, -134.5), (134.5, 138.0))
@@ -50,13 +358,7 @@ TAB_Z = (60.3, 62.0)
 
 def parts(st, Part, COL):
     out = []
-    pl = box(-P.FRAME_X, P.FRAME_X, P.FRAME_Y0, P.FRAME_Y1, *PLATE_Z)
-    for a, b, c, d in windows():
-        pl = pl - box(a, b, c, d, PLATE_Z[0] - 1, PLATE_Z[1] + 1)
-    out.append(Part('base plate', 'frame', 'cut', pl, (196, 170, 130), 'plywood4_500x525', 'фанера',
-                    note='основание: фанера 4 мм под рамой, на винтах М5 с Т-гайками в нижние пазы профиля; детали, стоящие на '
-                         'основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14); 12 окон 5×18 мм под бобышками боковин '
-                         'рамок R, O, N — на полном ходу они уходят на 0,5 мм ниже фанеры (ред. 0.16b; были четыре прорези во всю длину рамок)'))
+    out += tile_parts(Part)
     out.append(Part('comb bridge', 'keys', 'cut', box(BRIDGE['x'][0], BRIDGE['x'][1], *BRIDGE['y'], *BRIDGE['z']), COL['steel'],
                     'bar6x6x413', 'Д16Т', note='брус гребёнок: квадрат 6×6 мм, на двух стойках; гребёнки клавиш и пробела на лапках, на винтах М3 (ред. 0.14)'))
     for k, (x0, x1) in enumerate(POSTS):

@@ -48,10 +48,17 @@ def load():
     return json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
 
 
-def on_plate(p, base):
-    if p.kind != 'print' or p.group == 'case' or p.mov != 'fixed' or p.name.startswith(SKIP):
+def base_bbox():
+    """rev. 0.18e: the box of the whole base (its nine tiles)"""
+    import params as P, supports as SUP
+    return np.array([-P.FRAME_X, P.FRAME_Y0, SUP.PLATE_Z[0], P.FRAME_X, P.FRAME_Y1, SUP.PLATE_Z[1]])
+
+
+def on_plate(p, base=None):
+    import supports as SUP
+    if p.kind != 'print' or p.group == 'case' or p.mov != 'fixed' or p.name.startswith(SKIP) or SUP.is_base(p.name):
         return False
-    b = np.array(p.mesh.bounding_box()); bp = np.array(base.mesh.bounding_box())
+    b = np.array(p.mesh.bounding_box()); bp = base_bbox()
     return abs(b[2]) < 0.05 and b[0] >= bp[0] - 0.1 and b[3] <= bp[3] + 0.1 and b[1] >= bp[1] - 0.1 and b[4] <= bp[4] + 0.1
 
 
@@ -61,8 +68,9 @@ def apply(parts):
     if not F:
         return parts
     from geo import box, zcyl, cyl
+    import supports as SUP
     by = {p.name: p for p in parts}
-    base = by.get('base plate')
+    tiles = {k: by.get(SUP.tile_name(k)) for k in SUP.tile_rects()}
     holes = []
     for name, pts in F['parts'].items():
         p = by.get(name)
@@ -103,29 +111,35 @@ def apply(parts):
                 p.printable = with_rebuild(lambda pr=pr, m=m: pr.rebuild(m), pr.rebuild)
             n = len(pts)
             if any(q['kind'] == 'self' for q in pts):
-                add = (f'к основанию — {n} самореза 2,2×8 для пластика снизу сквозь фанеру прямо в деталь (засверловка 1,8 мм; '
+                add = (f'к основанию — {n} самореза 2,2×8 для пластика снизу сквозь основание прямо в деталь (засверловка 1,8 мм; '
                        'для вставки места нет; ред. 0.16b)')
             elif any(q['kind'] == 'inner2' for q in pts):
-                add = 'к основанию — винт М2×8 потайной снизу сквозь фанеру во вставку М2×4 (для М3 места нет; ред. 0.16b)'
+                add = 'к основанию — винт М2×8 потайной снизу сквозь основание во вставку М2×4 (для М3 места нет; ред. 0.16b)'
             else:
-                add = (f'к основанию — {n} винт{"а" if n in (2, 3, 4) else ""} М3×8 потайных снизу сквозь фанеру во вставки М3×4' +
+                add = (f'к основанию — {n} винт{"а" if n in (2, 3, 4) else ""} М3×8 потайных снизу сквозь основание во вставки М3×4' +
                        (' в лапках' if any(q['kind'] == 'pad' for q in pts) else '') + ' (ред. 0.16b)')
             p.note = (p.note + '; ' if p.note else '') + add
             _DONE[key] = (m, p.note)
-    if base is not None and holes and not getattr(base, '_feet', False):
+    # rev. 0.18e: each hole in the tile it falls in
+    for k, base in tiles.items():
+        if base is None or getattr(base, '_feet', False):
+            continue
+        mine = [h for h in holes if SUP.tile_of(h[0], h[1]) == k]
         base._feet = True
-        bkey = ('base plate', id(base.mesh))
+        if not mine:
+            continue
+        bkey = (base.name, id(base.mesh))
         if bkey in _DONE:
             base.mesh, base.note = _DONE[bkey]
-            return parts
+            continue
         z0 = np.array(base.mesh.bounding_box())[2]
         cut = None
-        for x, y, small in holes:
+        for x, y, small in mine:
             hr, cr, cd = (1.2, 2.2, 1.0) if small else (HOLE_R, CSK_R, CSK_D)
             h = zcyl(x, y, z0 - 1, 1.0, hr, 16) + cyl((x, y, z0 - 0.01), (x, y, z0 + cd), cr, 24, r1=hr)
             cut = h if cut is None else cut + h
         base.mesh = base.mesh - cut
-        base.note = base.note + f'; {len(holes)} отверстий с зенковкой под винты деталей на основании (ред. 0.16b)'
+        base.note = base.note + f'; {len(mine)} отв. с зенковкой под винты деталей на ней'
         _DONE[bkey] = (base.mesh, base.note)
     return parts
 
@@ -142,12 +156,12 @@ def plan(only=None):
     st = PT.State()
     ps = PT.build(st)
     by = {p.name: p for p in ps}
-    base = by['base plate']
-    fixed = [p for p in ps if p.mov == 'fixed' and p.name != 'base plate' and p.kind not in ('ref', 'inlay')]
+    base = None
+    fixed = [p for p in ps if p.mov == 'fixed' and not SUP.is_base(p.name) and p.kind not in ('ref', 'inlay')]
     moving = [p for p in ps if p.mov != 'fixed' and p.kind not in ('ref', 'inlay')]
     bbs = {p.name: np.array(p.mesh.bounding_box()) for p in ps}
-    windows = list(SUP.windows())
-    bp = bbs['base plate']
+    windows = list(SUP.windows()) + SUP.seam_keepout()       # rev. 0.18e: and no pad on a seam of the tiles
+    bp = base_bbox()
 
     def free(bx, me):
         x0, x1, y0, y1 = bx
@@ -286,7 +300,7 @@ def plan(only=None):
                 chosen.append(tuple(q['box']))
         out[p.name] = best
         report.append(f'{p.name}: ' + ', '.join(f"{q['kind']} ({q['x']:.1f}, {q['y']:.1f})" for q in best))
-    json.dump(dict(note='tools/model/feet.py: крепление деталей к фанерному основанию (ред. 0.16b)', parts=out),
+    json.dump(dict(note='tools/model/feet.py: крепление деталей к основанию (ред. 0.16b)', parts=out),
               open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('\n'.join(report))
     print(f'{DATA}: {len(out)} parts, {sum(len(v) for v in out.values())} screws')

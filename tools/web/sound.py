@@ -151,7 +151,7 @@ def main(out):
         p = parts.get(n)
         if not p:
             continue
-        if n == 'base plate' or n.startswith('frame ') or (p['group'] == 'case' and p['kind'] == 'print' and mp['m'] > 0.01):
+        if n == 'base plate' or n.startswith(('base plate ', 'frame ')) or (p['group'] == 'case' and p['kind'] == 'print' and mp['m'] > 0.01):
             a, b, c = box_of(mp)
             w = math.sqrt(a * b) / (1.0 if n.startswith('frame') else 0.6)
             for f, d, g in modes(mp, p, n_max=16):

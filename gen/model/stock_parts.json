@@ -280,21 +280,6 @@
    ]
   },
   {
-   "file": "plywood4_500x525__base_plate.stl",
-   "bom": "plywood4_500x525",
-   "qty": 1,
-   "names": [
-    "base plate"
-   ],
-   "mat": "фанера",
-   "note": "основание: фанера 4 мм под рамой, на винтах М5 с Т-гайками в нижние пазы профиля; детали, стоящие на основании, привёрнуты снизу винтами М3 во вставки (ред. 0.14); 12 окон 5×18 мм под бобышками боковин рамок R, O, N — на полном ходу они уходят на 0,5 мм ниже фанеры (ред. 0.16b; были четыре прорези во всю длину рамок); 57 отверстий с зенковкой под винты деталей на основании (ред. 0.16b)",
-   "dims": [
-    500.0,
-    525.0,
-    4.0
-   ]
-  },
-  {
    "file": "ratchet20_3mm__winding_ratchet.stl",
    "bom": "ratchet20_3mm",
    "qty": 1,
@@ -5817,9 +5802,9 @@
    ]
   },
   {
-   "file": "insertM3x4__insert_M3_0076_x44.stl",
+   "file": "insertM3x4__insert_M3_0076_x56.stl",
    "bom": "insertM3x4",
-   "qty": 44,
+   "qty": 56,
    "names": [
     "insert M3 0076",
     "insert M3 0077",
@@ -5864,10 +5849,22 @@
     "insert M3 0118",
     "insert M3 0365",
     "insert M3 0366",
-    "insert M3 0368"
+    "insert M3 0368",
+    "insert M3 0429",
+    "insert M3 0430",
+    "insert M3 0431",
+    "insert M3 0432",
+    "insert M3 0433",
+    "insert M3 0434",
+    "insert M3 0435",
+    "insert M3 0436",
+    "insert M3 0437",
+    "insert M3 0438",
+    "insert M3 0439",
+    "insert M3 0440"
    ],
    "mat": "латунь",
-   "note": "резьбовая вставка M3: base plate — lock bail guide -1 (ред. 0.16b, fasteners.py)",
+   "note": "резьбовая вставка M3: base plate 7 — lock bail guide -1 (ред. 0.16b, fasteners.py)",
    "dims": [
     4.0,
     4.0,
@@ -6501,9 +6498,9 @@
    ]
   },
   {
-   "file": "screwM3x8csk__screw_M3_0035_x48.stl",
+   "file": "screwM3x8csk__screw_M3_0035_x60.stl",
    "bom": "screwM3x8csk",
-   "qty": 48,
+   "qty": 60,
    "names": [
     "screw M3 0035",
     "screw M3 0036",
@@ -6552,7 +6549,19 @@
     "screw M3 0188",
     "screw M3 0365",
     "screw M3 0366",
-    "screw M3 0388"
+    "screw M3 0388",
+    "screw M3 0429",
+    "screw M3 0430",
+    "screw M3 0431",
+    "screw M3 0432",
+    "screw M3 0433",
+    "screw M3 0434",
+    "screw M3 0435",
+    "screw M3 0436",
+    "screw M3 0437",
+    "screw M3 0438",
+    "screw M3 0439",
+    "screw M3 0440"
    ],
    "mat": "сталь",
    "note": "винт M3×8 потайной: space comb — key comb tab 0 (ред. 0.16b, fasteners.py)",
@@ -6754,9 +6763,9 @@
    ]
   },
   {
-   "file": "screwM5x8csk__screw_M5_0017_x15.stl",
+   "file": "screwM5x8csk__screw_M5_0017_x18.stl",
    "bom": "screwM5x8csk",
-   "qty": 15,
+   "qty": 18,
    "names": [
     "screw M5 0017",
     "screw M5 0018",
@@ -6772,10 +6781,13 @@
     "screw M5 0127",
     "screw M5 0128",
     "screw M5 0129",
-    "screw M5 0130"
+    "screw M5 0130",
+    "screw M5 0426",
+    "screw M5 0427",
+    "screw M5 0428"
    ],
    "mat": "сталь",
-   "note": "винт M5×8 потайной: base plate — frame front (ред. 0.16b, fasteners.py)",
+   "note": "винт M5×8 потайной: base plate 7 — frame front (ред. 0.16b, fasteners.py)",
    "dims": [
     8.5,
     8.5,
@@ -7008,7 +7020,7 @@
     "screw 2.2 0114"
    ],
    "mat": "сталь",
-   "note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate — cycle trip post (ред. 0.16b, fasteners.py)",
+   "note": "саморез для пластика 2.2×8 потайной (резьба не рисуется: стержень — по внутреннему диаметру): base plate 9 — cycle trip post (ред. 0.16b, fasteners.py)",
    "dims": [
     4.2,
     4.1,
@@ -7054,9 +7066,9 @@
    ]
   },
   {
-   "file": "tnutM5_2020__T-nut_M5_0001_1_x78.stl",
+   "file": "tnutM5_2020__T-nut_M5_0001_1_x81.stl",
    "bom": "tnutM5_2020",
-   "qty": 78,
+   "qty": 81,
    "names": [
     "T-nut M5 0001/1",
     "T-nut M5 0001/2",
@@ -7135,7 +7147,10 @@
     "T-nut M5 0383",
     "T-nut M5 0384",
     "T-nut M5 0385",
-    "T-nut M5 0415"
+    "T-nut M5 0415",
+    "T-nut M5 0426",
+    "T-nut M5 0427",
+    "T-nut M5 0428"
    ],
    "mat": "сталь",
    "note": "Т-гайка M5 для паза 6 профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",

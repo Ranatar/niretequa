@@ -8,7 +8,7 @@
 [
 "f",
 "tools/model/build.py",
-"07acfe7326860694d5a4435d98e28b4b"
+"553e705d761ffe93f2b978544c2a7d56"
 ],
 [
 "f",
@@ -253,7 +253,7 @@ true
 [
 "l",
 "gen/model/stl",
-"17302e53318340000322e9ca70151e32"
+"aff4daa389717c81bd050205d4dc0a17"
 ],
 [
 "e",
@@ -367,6 +367,96 @@ true
 ],
 [
 "e",
+"tools/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/model/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/web/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/fdm/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/assembly/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/physics/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/font/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/shuttle",
+true
+],
+[
+"e",
+"tools/shuttle/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/case",
+true
+],
+[
+"e",
+"tools/case/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/rcache.py",
+true
+],
+[
+"e",
+"tools/tpm_progress.py",
+true
+],
+[
+"e",
+"tools/inspect",
+true
+],
+[
+"e",
+"tools/inspect/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/docs",
+true
+],
+[
+"e",
+"tools/docs/uharfbuzz.py",
+false
+],
+[
+"e",
+"tools/memorun.py",
+true
+],
+[
+"e",
 "tools/fasteners.py",
 false
 ],
@@ -378,7 +468,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"f0f465d6f22ac0a3410e6003702d07dd"
+"502d6cd3ac244f1d7309c43d2c3eaebb"
 ],
 [
 "e",
@@ -398,22 +488,27 @@ true
 [
 "f",
 "tools/model/supports.py",
-"8efcf02ddb16a801875bb9ff1267412d"
-],
-[
-"f",
-"tools/model/feet.py",
-"d7bed3c658e1a31bae5d1e78bfd2c516"
-],
-[
-"e",
-"data/feet.json",
-true
+"a37bc220bf39943ec6abab8734ef622e"
 ],
 [
 "f",
 "data/feet.json",
 "500f7cd58d878bbc086ad6deb26e129f"
+],
+[
+"f",
+"data/fasteners.json",
+"3ab64e6d0c97f0ee2677b4969764bae0"
+],
+[
+"f",
+"tools/model/feet.py",
+"1a8d159842e419c4a56f5d8e55e614e9"
+],
+[
+"e",
+"data/feet.json",
+true
 ],
 [
 "f",
@@ -452,13 +547,13 @@ true
 ],
 [
 "f",
-"data/fasteners.json",
-"f90735220bab81f003b9c6fbca2ba854"
-],
-[
-"f",
 "data/sheaths.json",
 "878250fa3949366fcea2af15c8d8a683"
+],
+[
+"e",
+"gen/model/contacts.json",
+true
 ],
 [
 "e",
@@ -468,6 +563,11 @@ true
 [
 "e",
 "docs/src/gen",
+true
+],
+[
+"e",
+"gen/model/strike.json",
 true
 ],
 [
@@ -487,6 +587,11 @@ true
 ],
 [
 "e",
+"gen/model/height.json",
+true
+],
+[
+"e",
 "gen/model/renders/height_compare.png",
 true
 ],
@@ -494,6 +599,11 @@ true
 "f",
 "tools/model/bores.py",
 "e9e7c69137358de01f654885eed33126"
+],
+[
+"e",
+"gen/model/bores.json",
+true
 ],
 [
 "f",
@@ -508,7 +618,7 @@ true
 [
 "f",
 "data/numbers.json",
-"425416c7712981d27239cd80427818f1"
+"1c256d2e75d82aef989363d29bc83b58"
 ],
 [
 "e",
@@ -558,6 +668,51 @@ true
 [
 "e",
 "gen/model/stl/0111_car_motor_snail__carriage_motor_snail.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0112_base_tile_1__base_plate_1.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0113_base_tile_2__base_plate_2.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0114_base_tile_3__base_plate_3.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0115_base_tile_4__base_plate_4.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0116_base_tile_5__base_plate_5.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0117_base_tile_6__base_plate_6.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0118_base_tile_7__base_plate_7.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0119_base_tile_8__base_plate_8.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0120_base_tile_9__base_plate_9.stl",
 true
 ],
 [
@@ -2682,13 +2837,18 @@ true
 ],
 [
 "e",
+"gen/model/printable.json",
+true
+],
+[
+"e",
 "gen/model/stl_cut",
 true
 ],
 [
 "l",
 "gen/model/stl_cut",
-"9dffd16d7266aee7231a6d6010e03ad0"
+"ea908dc6dfd67d2b7422647b2c5d018a"
 ],
 [
 "e",
@@ -2778,11 +2938,6 @@ true
 [
 "e",
 "gen/model/stl_cut/pipe32x230__paper_tube.stl",
-true
-],
-[
-"e",
-"gen/model/stl_cut/plywood4_500x525__base_plate.stl",
 true
 ],
 [
@@ -4463,7 +4618,7 @@ true
 [
 "l",
 "gen/model/stl_fast",
-"780b8d7aaab29205227757f8d6b7af36"
+"3f5d3b60cc830300d1d316d9bbcfcaf0"
 ],
 [
 "e",
@@ -4507,7 +4662,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/insertM3x4__insert_M3_0076_x44.stl",
+"gen/model/stl_fast/insertM3x4__insert_M3_0076_x56.stl",
 true
 ],
 [
@@ -4592,7 +4747,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x48.stl",
+"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x60.stl",
 true
 ],
 [
@@ -4642,7 +4797,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/screwM5x8csk__screw_M5_0017_x15.stl",
+"gen/model/stl_fast/screwM5x8csk__screw_M5_0017_x18.stl",
 true
 ],
 [
@@ -4712,12 +4867,17 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x78.stl",
+"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x81.stl",
 true
 ],
 [
 "e",
 "gen/model/stl_fast/washerM3_DIN9021__washer_M3_0352_x2.stl",
+true
+],
+[
+"e",
+"gen/model/stock_parts.json",
 true
 ],
 [
@@ -4803,6 +4963,16 @@ true
 [
 "e",
 "gen/model/renders/asm_case.png",
+true
+],
+[
+"e",
+"gen/model/assembly.json",
+true
+],
+[
+"e",
+"gen/model/model.json",
 true
 ],
 [
@@ -5070,24 +5240,24 @@ true
 "docs/src/gen/height_num.tex": "0f223e3ac46497018c0ea0df3f99f488",
 "docs/src/gen/tab_contacts.tex": "566df757088e04ebade60cb2fb6ee2d9",
 "docs/src/gen/tab_height.tex": "a06f553a33c2893324675656de5c5eb7",
-"docs/src/gen/tab_part_numbers.tex": "04b06d86b83a08306a97bcd6d201a74b",
+"docs/src/gen/tab_part_numbers.tex": "e47b91245d6354c3cb29f21a4e20ca80",
 "docs/src/gen/tab_strike.tex": "6982736f41fef91637ccbfcc0fb9bfa9",
-"gen/model/assembly.json": "d1f504c305eaad11062719b39eec0d1c",
-"gen/model/bores.json": "e0121b0e0851c8e861df45c85c9a0ff5",
+"gen/model/assembly.json": "ec21d6bea4c5afc84d945fb72ffb2376",
+"gen/model/bores.json": "2adbaa71e792602187d673b2d39da60f",
 "gen/model/contacts.json": "05ad6c6a65f682a6e1a7fddab5a77bca",
 "gen/model/height.json": "7d86416d7531d2d96d5ee114bb12f52d",
-"gen/model/model.json": "08aeee8a9c5963e90f341475d986b133",
-"gen/model/printable.json": "adf4035384f93e3fc818b9597c0ebfd0",
+"gen/model/model.json": "460ab40e80bff529af00c207989212e7",
+"gen/model/printable.json": "9499c6f13e2e99c60f0d8add4bb9910a",
 "gen/model/renders/asm_bails.png": "745debc256716a01c65bfde61865124f",
 "gen/model/renders/asm_carriage.png": "0dece91e2e1ef91676b66fc3a5faa447",
 "gen/model/renders/asm_case.png": "57bfc4350ebd49905992f185902c1f4f",
-"gen/model/renders/asm_drive.png": "40588e59d4dba4a95078023a4d942d61",
+"gen/model/renders/asm_drive.png": "1ed8bb0a199e48dcae688e6fba64a0f6",
 "gen/model/renders/asm_esc.png": "64e3a6ee9f3e790735efc33fa4403229",
-"gen/model/renders/asm_frame.png": "d7b24915bcdba27c2eb546bf6bf1ffd7",
+"gen/model/renders/asm_frame.png": "fc552aa193a0fa0b478821b002abe133",
 "gen/model/renders/asm_hammer.png": "7828a0949dc8b8e3621de3a2449bdf91",
-"gen/model/renders/asm_height.png": "cc47e69d6c54a5653d1d7826fc418863",
+"gen/model/renders/asm_height.png": "219362bf96ff34eb9628166042c606e8",
 "gen/model/renders/asm_keys.png": "89b93ad235c3622c088e632a59d1b6ea",
-"gen/model/renders/asm_levers.png": "54616c539212ada062d9445caeac29fd",
+"gen/model/renders/asm_levers.png": "9df13104dbb732bdc7e236240e543c60",
 "gen/model/renders/asm_plates.png": "4e094966bb504893ed97ea091a1e1f5f",
 "gen/model/renders/asm_ribbon.png": "f73dfb10ebda9f852c5b7e74d9ebee60",
 "gen/model/renders/asm_sectors.png": "20f753e8b2adc3490c3e24e636b1e479",
@@ -5106,6 +5276,15 @@ true
 "gen/model/stl/0108_car_motor_bracket__carriage_motor_bracket.stl": "4e3514761ab28f0396a32ef956abc2ac",
 "gen/model/stl/0110_car_motor_ratchet__carriage_motor_ratchet.stl": "3ad39a98a95215745416bec92c7e2b0a",
 "gen/model/stl/0111_car_motor_snail__carriage_motor_snail.stl": "a60fd0df042257747fd19fa6bf0c5d20",
+"gen/model/stl/0112_base_tile_1__base_plate_1.stl": "ba2541a058ba40469d5101b1546908aa",
+"gen/model/stl/0113_base_tile_2__base_plate_2.stl": "2eba87b1dea5393b3b7942b3652edf08",
+"gen/model/stl/0114_base_tile_3__base_plate_3.stl": "fdbc4fe790a57b1d0d89521c79da248b",
+"gen/model/stl/0115_base_tile_4__base_plate_4.stl": "0fd190128f45978ab2956239ea74230c",
+"gen/model/stl/0116_base_tile_5__base_plate_5.stl": "081bf98ebd0a06555a59ca81ad7b2ae2",
+"gen/model/stl/0117_base_tile_6__base_plate_6.stl": "229f45d56a9b28432b9a9dbbdbf87e8e",
+"gen/model/stl/0118_base_tile_7__base_plate_7.stl": "e15db7c47a361a2c334e9f298433d4de",
+"gen/model/stl/0119_base_tile_8__base_plate_8.stl": "5fe0edf561425dbd311f7f4455e605e1",
+"gen/model/stl/0120_base_tile_9__base_plate_9.stl": "42daee10f1f971a93fd075dc5bb4992c",
 "gen/model/stl/0201_cycle_bearing__cycle_bearing_block_-153.stl": "a533329918e59f400e495d983043ba66",
 "gen/model/stl/0202_ret_post__return_rocker_post_lift.stl": "45ee6b329c6ff517c99f17e7901aeb1b",
 "gen/model/stl/0203_ret_rocker_lift__return_rocker_lift.stl": "937838f78072af824171f4ba149a5562",
@@ -5504,7 +5683,7 @@ true
 "gen/model/stl/1731_case_tower_front__case_tower_front_+1.stl": "4731396dab18ec0fbce2fd0c959b3a51",
 "gen/model/stl/1732_case_top__case_top_pit_-1.stl": "5a91537bd19a64e5bddf1268f2f13a3a",
 "gen/model/stl/1733_case_top__case_top_tower_+1.stl": "c68149b1937954bf3a6a43bb57b54ab8",
-"gen/model/stl/1734_device_relief__case_device_relief.stl": "dfc77990e6554ea35a687609f2978d7f",
+"gen/model/stl/1734_device_relief__case_device_relief.stl": "d7e028edc1ca2dbbf300331d3f7f96f2",
 "gen/model/stl/1735_case_bay__case_bay_back.stl": "d7729fdc0864b748f3e888e986aa10ea",
 "gen/model/stl/1736_case_pillar__case_pillar_-1.stl": "4c85a8c1186e0603b4fb4689d6258b2f",
 "gen/model/stl/1737_case_top__case_top_band_+1.stl": "9dd69ec8aab7985698f542091439996e",
@@ -5869,7 +6048,6 @@ true
 "gen/model/stl_cut/comb_plate__lock_bail.stl": "f6368837c35a62a24ab1f6b943ce4ea3",
 "gen/model/stl_cut/esc_finger_cap__escapement_stop_finger_cap.stl": "bb8e9fb33d8e42ad47e780e2698ddc93",
 "gen/model/stl_cut/pipe32x230__paper_tube.stl": "a2af0c6b0d513701edc121649ee112ee",
-"gen/model/stl_cut/plywood4_500x525__base_plate.stl": "98019687bc78aaa2b1fc22ce501862a8",
 "gen/model/stl_cut/ratchet20_3mm__winding_ratchet.stl": "9140e697b428995a8c8073d23dd69768",
 "gen/model/stl_cut/return_lever__return_lever.stl": "b83aaeb52f04c0c225687f2ea74e2311",
 "gen/model/stl_cut/row_wedge__row_detent_wedge.stl": "c3a957aa3403b39d9dc5fdb49eafdefe",
@@ -5889,7 +6067,7 @@ true
 "gen/model/stl_fast/grubM3x8__grub_M3_0054_x3.stl": "6dae1bcbad76aa6a82135bdb681556ad",
 "gen/model/stl_fast/insertM2x4__insert_M2_0037_x14.stl": "f8c3a3909588806246db328d1355aa1f",
 "gen/model/stl_fast/insertM3x3__insert_M3_0136_x13.stl": "0b758522dcbbf0df35a9a55abbcf935b",
-"gen/model/stl_fast/insertM3x4__insert_M3_0076_x44.stl": "4a15e9889ceffc1eb51e517c2c1aa5ee",
+"gen/model/stl_fast/insertM3x4__insert_M3_0076_x56.stl": "4a15e9889ceffc1eb51e517c2c1aa5ee",
 "gen/model/stl_fast/insertM3x5__insert_M3_0034_x157.stl": "8a2f7a8c88b204b8b61cdb5cb5042d24",
 "gen/model/stl_fast/nutM2__nut_M2_0045_x6.stl": "362e7ba2f49ff3ce4b965797164e4e3a",
 "gen/model/stl_fast/nutM3__nut_M3_0168_x3.stl": "3b6ea863492eb807195bb163139b0e65",
@@ -5906,7 +6084,7 @@ true
 "gen/model/stl_fast/screwM3x14__screw_M3_0168_x2.stl": "56424adbb972c9db0733397ca96c5038",
 "gen/model/stl_fast/screwM3x6__screw_M3_0034_x17.stl": "e26239ce804bdc8efe3fc834e94160fe",
 "gen/model/stl_fast/screwM3x8__screw_M3_0040_x159.stl": "f186efc2cc8e16471e0cd06f0c8141ac",
-"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x48.stl": "4d26a0adac5f4f3a58ddf8c66d0cb76c",
+"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x60.stl": "4d26a0adac5f4f3a58ddf8c66d0cb76c",
 "gen/model/stl_fast/screwM5x10__screw_M5_0020_x8.stl": "9b2f5856761cd527606fa9c3b2c6cc87",
 "gen/model/stl_fast/screwM5x10__screw_M5_0383.stl": "17d496faa8c8b7396331d34e9d848f28",
 "gen/model/stl_fast/screwM5x14__screw_M5_0032.stl": "5e2806e879f50d66cede2c2440c358ca",
@@ -5916,7 +6094,7 @@ true
 "gen/model/stl_fast/screwM5x8__screw_M5_0001_2_x34.stl": "61c22f5fe7b603aab1eb228f8ffe4274",
 "gen/model/stl_fast/screwM5x8__screw_M5_0004_1_x10.stl": "367e273fcb79cbafd2ecfbbed32cbc8d",
 "gen/model/stl_fast/screwM5x8__screw_M5_0058_x2.stl": "d71873ca4373823db166283e6b858cfe",
-"gen/model/stl_fast/screwM5x8csk__screw_M5_0017_x15.stl": "b357d1b885e3879b91c1a790118f9b02",
+"gen/model/stl_fast/screwM5x8csk__screw_M5_0017_x18.stl": "b357d1b885e3879b91c1a790118f9b02",
 "gen/model/stl_fast/screwPTM2x10__screw_M2_0349_x5.stl": "58e68cd921cca765a7c3c76b06ae5ed5",
 "gen/model/stl_fast/screwPTM2x18__screw_M2_0362_x3.stl": "6829ba920a4a37c7727ee1889c62fb3b",
 "gen/model/stl_fast/screwPTM2x5__screw_M2_0371_x3.stl": "8b5f5a261a8b53777adb0f89d0d25aa6",
@@ -5930,11 +6108,11 @@ true
 "gen/model/stl_fast/screwPTM3x8csk__screw_M3_0048_x2.stl": "758936f6e2f63a2b5e63289ec0dc7637",
 "gen/model/stl_fast/screwST2.2x8csk__screw_2.2_0113_x2.stl": "73a9d8b7047e0c891f28ca9cf91e0897",
 "gen/model/stl_fast/tnutM3_2020__T-nut_M3_0144_x24.stl": "a9f7fecbff82d394f006270cdf1fe5b4",
-"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x78.stl": "244e6850dd1df6e9a281d201e7338faa",
+"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x81.stl": "244e6850dd1df6e9a281d201e7338faa",
 "gen/model/stl_fast/washerM3_DIN9021__washer_M3_0352_x2.stl": "ea66f4ba4bc3568e992a519280eb9354",
-"gen/model/stock_parts.json": "4d7a82dbbe6d70e3f2c4f8eb025b1d31",
+"gen/model/stock_parts.json": "a605ce54dae565e89439c9a1932f3160",
 "gen/model/strike.json": "a2a7c3c5b4ef6e5f7f40c855bef4ce86",
-"gen/model/tpm2_assembly.glb": "770a4d441cafda83a417bd728ea6609d"
+"gen/model/tpm2_assembly.glb": "72da33f0bed07a614ab41d8cbf232116"
 },
-"time": 1798107781.0201402
+"time": 1798127877.2092068
 }

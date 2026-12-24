@@ -27,6 +27,10 @@ parts = PT.build(REST)
 progress.note(f"Построено деталей {len(parts)}")
 _empty = [p.name for p in parts if p.mesh.is_empty() or p.mesh.volume() < 1e-6]
 assert not _empty, f'empty parts: {_empty}'
+# rev. 0.18e: every screw hole of the base has its screw (in 0.17-0.18a twelve had none) -- fasteners.base_check
+import fasteners as _FX
+_bc = _FX.base_check()
+assert not _bc, 'base screws: ' + '; '.join(_bc)
 
 # ------------------------------------------------------------------ checks
 progress.note("Проверка пересечений в покое")
@@ -145,6 +149,8 @@ _grp = {p.name: p.group for p in stl_parts}
 _key = {sig: numbering.key(u['bom'], u['names'], u['piece'] if u['npcs'] > 1 else 0) for sig, u in uniq.items()}
 _num = numbering.assign(sorted(((_key[sig], u['names']) for sig, u in uniq.items()), key=lambda kn: kn[0]), _grp)
 numbered_shapes = sorted(uniq.items(), key=lambda kv: _num[_key[kv[0]]])
+_name_num = {n: _num[_key[sig]] for sig, u in uniq.items() for n in u['names']}
+import supports as _SUP
 for i, (sig, u) in enumerate(progress.track("Нумерация и экспорт STL", numbered_shapes,
                                            describe=lambda row: row[1]['names'][0])):
     num_ = _num[_key[sig]]
@@ -152,6 +158,11 @@ for i, (sig, u) in enumerate(progress.track("Нумерация и экспор�
     rear = None
     if u['bom'] in ('keycap', 'spacebar'):          # rev. 0.14: the number goes to the cap's rear face, the top keeps the legend
         m, rear = relief.number_rear(m, num_)
+    elif u['bom'].startswith('base_tile_'):
+        # rev. 0.18e: a tile of the base -- the numbers by its screws and its own (supports.tile_labels), printed with
+        # its top face on the bed (the flattest face carries the parts and the shift's carriages)
+        m = _SUP.label_tile(int(u['bom'].rsplit('_', 1)[1]), m, _name_num).rotate((180, 0, 0))
+        u['keep'], rear = True, 'bottom'
     rot, dims, fits = checks.bed_fit(m, keep_up=u['keep'])
     mm = m.rotate((rot[0], rot[1], 0)).rotate((0, 0, rot[2]))
     b = mm.bounding_box(); mm = mm.translate((-b[0], -b[1], -b[2]))
@@ -176,6 +187,7 @@ for i, (sig, u) in enumerate(progress.track("Нумерация и экспор�
     fit_rows.append(dict(num=num_, file=fn, bom=u['bom'], qty=len(u['names']), dims=[round(float(d), 1) for d in dims], fits=bool(fits),
                          vol=round(float(u['vol']), 0), mass=round(float(u['vol']) * DENS, 1), first=u['names'][0], names=u['names'],
                          number_on=where, bodies=bodies))
+print('base tiles: labels without room:', _SUP.LABEL_MISS or 'none')
 json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii=False, indent=1)
 relief.numbers_prune()           # rev. 0.16a: the numbers' cache keeps only this build's parts
 
