@@ -162,7 +162,13 @@ def main():
     _popen_init = subprocess.Popen.__init__
 
     def hpopen(self, *a, **k):
-        os.write(fd, b'x\t-\n'); return _popen_init(self, *a, **k)
+        args = a[0] if a else k.get('args')
+        # the one program started that reads nothing of the project: glfw (imported with mujoco) asks a Python of its
+        # own for the version of its library
+        harmless = isinstance(args, (list, tuple)) and len(args) == 3 and args[1] == '-c' and 'glfwGetVersion' in str(args[2])
+        if not harmless:
+            os.write(fd, b'x\t-\n')
+        return _popen_init(self, *a, **k)
     subprocess.Popen.__init__ = hpopen
 
     import importlib.machinery
