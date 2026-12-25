@@ -81,7 +81,37 @@
 новые сессии план дополняли. Теперь винт ставится на каждую точку,
 лишний снимается (<code>fasteners.py</code>, <code>base_sync</code>), а
 проверка сверяет отверстия основания с винтами
-(<code>base_check</code>); недоставало 12 винтов М3 и 12 вставок.</p>
+(<code>base_check</code>); недоставало 12 винтов М3 и 12 вставок.
+<em>Ведомость недостающего крепежа ступени 1 разобрана.</em> В ней было
+236 строк, но крепёж требовался немногим: 135 — швы корпуса, у которых
+накладки построены (подсчёт не видел отдельного списка накладок, а
+серебряный рельеф, отдельное тело модели только ради цвета, считался
+отдельной деталью); около 80 — соединения без винта по замыслу (натяг,
+гнездо, стопорное кольцо, защёлка, штифт, заклёпка, загнутый конец,
+резьба), теперь они идут в ведомости отдельной строкой; стык, детали
+которого уже одно тело через построенный крепёж и посадки соседних
+стыков, своего винта не требует (<code>classify.py</code>). Из 21 стыка,
+где реестр требовал винт, большинство оказались не неподвижными: ролики
+на осях, качалка спуска цикла на штифте, подъёмник собачек на оси,
+шестерня и храповик перевода строки, качалка сдвига на валу, зацепление
+рейки, торец вала спуска на заднем профиле; оси коромысла чтения и
+клавиши освобождения каретки запрессованы, ось рычага возврата держат
+стопорные кольца, храповик завода — штифты в колесо завода. Храповик
+перевода строки посажен на лыску вала D-образным отверстием с натягом (в
+примечании был установочный винт, но диску толщиной 2 мм он не по
+силам), как и колесо фиксатора. Настоящим пробелом оказались прутки
+каретки: они упирались торцами в стойки и ничем не держались; теперь
+каждый конец держит винт М4 с низкой головкой (DIN 7984) снаружи сквозь
+стойку в резьбу торца прутка, под головкой — увеличенная шайба на
+кромках паза (до боковой стенки корпуса остаётся 1,2 мм); у верхних
+прутков винт с шайбой заводится снаружи сквозь отверстие 13 мм в
+наружной стенке пилястры над стойкой, поэтому его можно ставить и
+снимать, не снимая пилястру). Ещё два пробела нашлись в корпусе: крыша
+ниши спуска (одна деталь со щеками с 0.16b) не была скреплена с задними
+полосами деки — теперь шов держат две накладки под ним, как все швы
+деки; вставка с гербом лежала на уступе деки ничем не прижатая — теперь
+её держат четыре винта для пластика М2<span
+class="math inline">\times</span>4 снизу сквозь уступ.</p>
 <p><strong>Что нового в редакции 0.18d.</strong> Пересборка после правки
 идёт только там, где что-то изменилось. Шаг цепочки не запускается, если
 всё, что он читает, осталось прежним (<code>tools/memorun.py</code>).
@@ -8175,7 +8205,7 @@ class="header-section-number">19.5</span> Физические проверки<
 <tr class="odd">
 <td style="text-align: left;">тел (по замыслу / объявлено / в
 модели)</td>
-<td style="text-align: right;">430 / 430 / 511</td>
+<td style="text-align: right;">439 / 439 / 507</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">тел без пути к раме (по замыслу)</td>
@@ -8200,11 +8230,11 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="odd">
 <td style="text-align: left;">наклон 15° влево</td>
-<td style="text-align: right;">1 / 1 / 83</td>
+<td style="text-align: right;">1 / 1 / 87</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">наклон 15° вправо</td>
-<td style="text-align: right;">1 / 0 / 85</td>
+<td style="text-align: right;">1 / 0 / 89</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">перенос 30° вперёд</td>
@@ -8212,12 +8242,12 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="even">
 <td style="text-align: left;">вверх дном</td>
-<td style="text-align: right;">0 / 1 / 46</td>
+<td style="text-align: right;">0 / 1 / 47</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">неподвижных тел с лишней степенью
 свободы</td>
-<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">мест «работает весом»</td>
@@ -8226,11 +8256,16 @@ class="header-section-number">19.5</span> Физические проверки<
 <tr class="odd">
 <td style="text-align: left;">жёстких стыков только по ребру или точке /
 деталей, держащихся только на них</td>
-<td style="text-align: right;">48 / 9</td>
+<td style="text-align: right;">44 / 5</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">строк в списке недостающего крепежа</td>
-<td style="text-align: right;">236</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">соединений без винта по замыслу (натяг,
+гнездо, кольцо, защёлка, штифт), не моделируемых ступенью</td>
+<td style="text-align: right;">85</td>
 </tr>
 </tbody>
 </table>
@@ -9255,18 +9290,18 @@ class="header-section-number">19.6</span> Номера, целостность �
 PT Sans Bold. Для FDM вдавленные цифры надёжнее выпуклых: выпуклые на
 верхней грани требуют поддержки только если они нависают, но отрываются
 при печати и мешают посадке; вдавленные печатаются без поддержек и не
-меняют размеров детали. Из 443 деталей номер получили 133 (43 сверху,
-42 снизу, 48 сзади — колпачки); у 310 мелких или узких деталей (планки
+меняют размеров детали. Из 443 деталей номер получили 131 (43 сверху,
+40 снизу, 48 сзади — колпачки); у 312 мелких или узких деталей (планки
 3 мм, штоки, пальцы) места для цифр нет — их номер есть только в имени
 файла и на сборочном листе.</p>
 <p><strong>Детали из заготовки и покупные (ред. 0.16a, 0.16c).</strong>
 У них тоже есть файлы STL — в своих папках:
 <code>gen/model/stl_cut</code> (29 форм на 38 деталей: профиль, полосы,
 тяги, кулачки, плиты, рычаг возврата, гребёнка, вибратор, труба кассеты,
-основание), <code>gen/model/stl_fast</code> — крепёж (51 форм на
-828 деталей: винты, вставки, гайки, Т-гайки, шайбы, уголки, установочные
+основание), <code>gen/model/stl_fast</code> — крепёж (54 форм на
+848 деталей: винты, вставки, гайки, Т-гайки, шайбы, уголки, установочные
 винты — то, что строят <code>fasteners.py</code> и <code>feet.py</code>;
-ред. 0.16c) и <code>gen/model/stl_buy</code> — прочие покупные (321 форм
+ред. 0.16c) и <code>gen/model/stl_buy</code> — прочие покупные (322 форм
 на 692 деталей: валы, оси и прутки, штифты, подшипники, пружины,
 направляющие, кодовые установочные винты рычагов). По файлу на форму, в
 ориентации сборки, без номеров (на них ничего не выдавливается);
@@ -9421,9 +9456,9 @@ class="math inline">\times</span>3 поперёк него (ряд 0 — цел
 </tr>
 <tr class="odd">
 <td style="text-align: left;">корпус (ред. 0.12)</td>
-<td style="text-align: right;">123</td>
+<td style="text-align: right;">125</td>
 <td style="text-align: right;">54</td>
-<td style="text-align: right;">2549</td>
+<td style="text-align: right;">2550</td>
 <td style="text-align: right;">209</td>
 </tr>
 <tr class="even">
@@ -9435,9 +9470,9 @@ class="math inline">\times</span>3 поперёк него (ряд 0 — цел
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>итого</strong></td>
-<td style="text-align: right;">653</td>
+<td style="text-align: right;">655</td>
 <td style="text-align: right;">443</td>
-<td style="text-align: right;">6896</td>
+<td style="text-align: right;">6897</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
@@ -9722,58 +9757,72 @@ tab 0 (ред. 0.16b, fasteners.py)</td>
 <tr class="even">
 <td style="text-align: left;">винт M3×8 с цилиндрической головкой:
 selector comb – selector post -1 (ред. 0.16b, fasteners.py)</td>
-<td style="text-align: right;">159</td>
+<td style="text-align: right;">163</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">винт M4×30 с цилиндрической головкой:
+carriage post hi -1 – carriage rod hi (ред. 0.16b, fasteners.py)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">винт M5×10 с цилиндрической головкой: pm-u
 bracket – frame back (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">9</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">винт M5×14 потайной: carriage release
 bracket – frame front (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">винт M5×14 с цилиндрической головкой: lay
 shaft bearing – frame cross pivot (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">винт M5×35 потайной: frame side -1 –
 carriage post hi -1 (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">винт M5×8 потайной: base plate 7 – frame
 front (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">18</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">винт M5×8 с цилиндрической головкой: frame
 side +1 – frame front (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">52</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">винт для пластика M2×10 (саморез с
 метрическим шагом; резьба не рисуется: стержень – по внутреннему
 диаметру): case lip 2 – case lip 5 (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">винт для пластика M2×18 (саморез с
 метрическим шагом; резьба не рисуется: стержень – по внутреннему
 диаметру): paper rest arm +1 – paper rest (ред. 0.16b,
 fasteners.py)</td>
 <td style="text-align: right;">3</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">винт для пластика M2×4 (саморез с
+метрическим шагом; резьба не рисуется: стержень – по внутреннему
+диаметру): case top tower -1 – case device relief (ред. 0.16b,
+fasteners.py)</td>
+<td style="text-align: right;">4</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -10566,7 +10615,7 @@ bail guide -1 (ред. 0.16b, fasteners.py)</td>
 <tr class="even">
 <td style="text-align: left;">резьбовая вставка M3: key comb tab +1 –
 key comb (ред. 0.16b, fasteners.py)</td>
-<td style="text-align: right;">157</td>
+<td style="text-align: right;">161</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -10812,132 +10861,138 @@ keeper – pivot bracket -148 (ред. 0.16b, fasteners.py)</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">шайба M4 увеличенная (DIN 9021, Ø12):
+carriage post hi -1 – carriage rod hi (ред. 0.16b, fasteners.py)</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">шайба на ступице колеса спуска (ред.
 0.16h)</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шестерня 12 зубьев m 1, ширина 8 мм,
 сталь, покупная (ред. 0.14)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шестерня 12 зубьев m 1,5, ширина 10 мм,
 сталь, покупная (ред. 0.14)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шестерня 18 зубьев m 1,5, ширина 6 мм,
 сталь, покупная (ред. 0.14)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шнур возврата M 0,5 мм: в канавке ступицы
 M (закреплён в ней узлом), от неё к пружине (ред. 0.17)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шнур от улитки к ролику (нарисован на
 среднем радиусе улитки) (ред. 0.16f)</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шпилька чашки звонка (ред. 0.17)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 1×3: подвеска роликов в крыше
 головки (ред. 0.18)</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 2×3 мм поперёк нахлёста рычага, в
 натяг, заподлицо с гранями (ред. 0.16b)</td>
 <td style="text-align: right;">74</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 2×5 мм (гребёнка на кольце)</td>
 <td style="text-align: right;">22</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт Ø1,5 в ползуне пальца U, вниз под
 рычаг: по нему щиток выводит палец (ред. 0.17)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт Ø1,8 в задней половине тяги A: ходит
 в пазу стенки швеллера, держит поджатие пружины; запрессовывается сквозь
 паз, когда задняя половина в швеллере (ред. 0.16i)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт Ø1×2: накладка к ползуну пальца,
 запрессован сверху до клина M (ред. 0.16i)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт пальца звонка 1×8: в натяг в палец и
 в ушко над рычагом, вращается в рычаге (ред. 0.18)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифты 3×8 мм в спицах: место кольца
 шрифта (ред. 0.16)</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штырь запора клавиш в упоре полей:
 выступает на 2 мм из правой грани, его вдвигает упор правого поля (ред.
 0.17)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штырь запора удара Ø3×22 с головкой Ø7 и
 резиновой втулкой; входит на 6,2 мм перед плечом молотка</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штырь запора чтения Ø3×18 с головкой Ø7;
 входит на 5 мм перед нижним плечом коромысла</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штырь пружины вибратора, запрессован в
 основание П-рамы (ред. 0.16e)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штырь пружины фиксатора, запрессован в
 основание П-рамы (ред. 0.16e)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">щуп упоров: полоса 4×4 мм на плите
 узла</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">щуп: полоса 1,6×2×22 мм, лапка под тягу
 отвода; на носу эластомерный наконечник 0,5 мм (ред. 0.14, ступень 2б:
 отскок от зубца ≤ 0,3 мм); на хвосте поперечина 13,6×2 мм с двумя
@@ -11542,12 +11597,12 @@ class="math inline">\pm</span>192 мм, от 170 мм перед осью до
 <img src="img/model/renders/case_device_slant.png" />
 <figcaption>Рис. 43. Он же сбоку: вставка в гнезде деки.</figcaption>
 </figure>
-<p><strong>Печать и сборка.</strong> Корпус — 124 печатных деталей
-(2<span>,</span>5 кг PETG при сплошной печати; масса механизма —
+<p><strong>Печать и сборка.</strong> Корпус — 126 печатных деталей
+(2<span>,</span>6 кг PETG при сплошной печати; масса механизма —
 4<span>,</span>3 кг), все укладываются на стол 220<span
 class="math inline">\times</span>220 мм: стенки и деки разрезаны по
 промежуткам между нишами и клавишами; швы скрепляются изнутри накладками
-(в плоскости панели) и уголками (на углах) на бобышках панелей (их 63),
+(в плоскости панели) и уголками (на углах) на бобышках панелей (их 65),
 по винту М3 во вставку каждой бобышки (ред. 0.16b; до неё накладок в
 модели не было). Рельеф — не отдельные детали: серебро печатается вместе
 со своей панелью. Панель лежит лицом вверх, весь орнамент выше лица, и
@@ -11752,7 +11807,7 @@ class="math inline">z = 10</span>, модуль 1,0106 мм: зуб колес�
 <tr class="even">
 <td style="text-align: left;">корпус</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">124 печатных деталей: стенки с нишами,
+<td style="text-align: left;">126 печатных деталей: стенки с нишами,
 деки, башни, лицо с надписью, щит с гербом, решётка-звезда, эркер,
 пилястры; на упорах к раме (§21)</td>
 </tr>
@@ -12074,10 +12129,10 @@ label="sec:asmorder"></span> Листы показывают, из чего со
 они стоят, не поставить раньше. На странице у каждой такой детали
 сказано, что её держит и через сколько шагов это поставят. Готовый
 порядок проверен заново (<code>verify.py</code>): каждый шаг проведён по
-своему пути сквозь детали, поставленные к нему. Итог: 2206 деталей
-(печатных 614, вставок корпуса 33, покупных 1520, из заготовок 38,
-лента), 82 подузлов, 2288 шагов; по прямой ставятся 1760, с изгибом —
-446, невыполнимых шагов — 0. Крепёж (ред. 0.16b: винты, вставки, гайки,
+своему пути сквозь детали, поставленные к нему. Итог: 2228 деталей
+(печатных 616, вставок корпуса 33, покупных 1540, из заготовок 38,
+лента), 82 подузлов, 2310 шагов; по прямой ставятся 1778, с изгибом —
+450, невыполнимых шагов — 0. Крепёж (ред. 0.16b: винты, вставки, гайки,
 Т-гайки, уголки) в поиск не входит: он ставится в найденный порядок по
 своим стыкам — вставка вплавляется в деталь до того, как её ставят,
 Т-гайка заводится в паз до своей детали, винт и гайка идут, когда обе
@@ -12310,9 +12365,9 @@ class="math inline">\times</span>203 мм). Швы выбраны по моде
 в модели не было ни винтов, ни отверстий под них, кроме немногих
 (установочные винты кулачков, винты кольца шрифта, стопорные кольца,
 крепление к основанию). Теперь крепёж — детали модели. Крепёжных деталей
-— 828: винтов — 444, резьбовых вставок — 240, Т-гаек — 105, гаек — 9,
+— 848: винтов — 456, резьбовых вставок — 244, Т-гаек — 105, гаек — 9,
 уголков 20<span class="math inline">\times</span>20 — 16, установочных
-винтов — 12; мест крепежа — 440. Расставляет их
+винтов — 12; мест крепежа — 452. Расставляет их
 <code>tools/model/fasteners.py</code> по реестру стыков (план —
 <code>data/fasteners.json</code>, как у основания
 <code>data/feet.json</code>).</p>
@@ -12333,7 +12388,7 @@ class="math inline">\times</span>203 мм). Швы выбраны по моде
 <li><p>Где у печатной детали вокруг отверстия мало материала, ей
 добавлена бобышка; где на самом пятне винту не встать (ось, паз, сосед
 над ним), — лапка рядом, плашмя на грани другой детали (бобышек и лапок
-— 247). Бобышки и лапки — часть печатной детали и её STL.</p></li>
+— 251). Бобышки и лапки — часть печатной детали и её STL.</p></li>
 <li><p>Ось или пруток в отверстии держит установочный винт сквозь стенку
 (в печатной стенке — во вставку); где стенки под него нет, ось сидит с
 натягом, как и прочие оси машинки (таких стыков — 24).</p></li>
@@ -12346,7 +12401,7 @@ class="math inline">\times</span>20 на двух винтах М5 с Т-гай�
 абзаце «Крепление к основанию». Профили в модели теперь с Т-пазами (шлиц
 6,2 мм, полость под Т-гайку) и отверстием сердечника.</p></li>
 <li><p>Швы корпуса — накладки в плоскости панелей и уголки на углах,
-изнутри (их 63): на каждой панели бобышка, винт М3 сквозь накладку во
+изнутри (их 65): на каждой панели бобышка, винт М3 сквозь накладку во
 вставку бобышки; лицевая сторона с орнаментом не тронута. Упоры стенок —
 уголки на верхней грани профиля (раньше — бруски между стенкой и
 профилем, где спереди и сзади было 1,8 и 0,8 мм и ни голове, ни ключу
@@ -12359,7 +12414,7 @@ class="math inline">\times</span>20 на двух винтах М5 с Т-гай�
 основание держат винты в Т-гайки. План ведётся с контрольной точки
 (<code>gen/model/fasteners_ck.json</code>): новые стыки планируются,
 готовые сохраняются; перепланировать с нуля значит получить другой план
-(сейчас — 384 места вместо 440), поэтому план меняют по стыкам.</p></li>
+(сейчас — 384 места вместо 452), поэтому план меняют по стыкам.</p></li>
 <li><p>Стык, детали которого уже одно тело через другие скреплённые
 стыки, своего крепежа не получает (таких стыков 23: соседние кулачки на
 валу, блок в кольце, у которого кольцо уже на челноке). Стыки,
@@ -15319,7 +15374,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 <td style="text-align: left;"><code>case top back +1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Корпус</td>
-<td style="text-align: left;">снизу</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="even">
 <td style="text-align: right;">1716</td>
@@ -15340,7 +15395,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 <td style="text-align: left;"><code>case top back -1</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Корпус</td>
-<td style="text-align: left;">снизу</td>
+<td style="text-align: left;">—</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">1719</td>
@@ -15513,7 +15568,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 <tr class="odd">
 <td style="text-align: right;">1745</td>
 <td style="text-align: left;"><code>case seam plate 001</code></td>
-<td style="text-align: right;">21</td>
+<td style="text-align: right;">23</td>
 <td style="text-align: left;">Корпус</td>
 <td style="text-align: left;">снизу</td>
 </tr>
