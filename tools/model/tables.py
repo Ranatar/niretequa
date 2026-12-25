@@ -10,6 +10,9 @@ MO = json.load(open(os.path.join(paths.MODEL, 'motor.json')))
 DY = json.load(open(os.path.join(paths.MODEL, 'links.json')))['strength']
 import params as P
 N = M['numbers']
+# rev. 0.18e: the parts that got a number, from the STL files' list (no longer in model.json)
+NUMB = dict(numbered=sum(1 for r in PR if r['number_on']), numbered_top=sum(1 for r in PR if r['number_on'] == 'top'),
+            numbered_rear=sum(1 for r in PR if r['number_on'] == 'rear'))
 f = lambda x, d=1: f'{x:.{d}f}'.replace('.', '{,}')
 
 
@@ -219,8 +222,8 @@ num = dict(parts=N['parts'], printfiles=len(PR), printpieces=tot_q, printmass=f(
            bkspneed=f(LK['back']['pull_bksp_need'], 1),
            bcatch=f(LK['back']['b_catch'], 1), bdrop=f(LK['back']['b_drop'], 1), mplay=f(LK['back']['m_play'], 1), bkspdeg=f(LK['back']['bksp_deg'], 1),
            rockbk=f(LK['back']['detail']['back']['rock_deg'], 0), rockbs=f(LK['back']['detail']['bksp']['rock_deg'], 0),
-           ncont=str(N['contacts']), ncontbad=str(N['contacts_failed']), nstrike=str(N['strike']), nstrikebad=str(N['strike_failed']), nprint=str(N['unique_print']), nnum=str(N['numbered']),
-           nnumtop=str(N['numbered_top']), nnumbot=str(N['numbered'] - N['numbered_top'] - N.get('numbered_rear', 0)), nnumrear=str(N.get('numbered_rear', 0)), nnonum=str(N['unique_print'] - N['numbered']),
+           ncont=str(N['contacts']), ncontbad=str(N['contacts_failed']), nstrike=str(N['strike']), nstrikebad=str(N['strike_failed']), nprint=str(N['unique_print']), nnum=str(NUMB['numbered']),
+           nnumtop=str(NUMB['numbered_top']), nnumbot=str(NUMB['numbered'] - NUMB['numbered_top'] - NUMB['numbered_rear']), nnumrear=str(NUMB['numbered_rear']), nnonum=str(N['unique_print'] - NUMB['numbered']),
            nescst=str(N['nstates']['escape']),
            # rev. 0.12: the case
            fastentries=str(N.get('fast', {}).get('entries', 0)), fastparts=str(N.get('fast', {}).get('parts', 0)),

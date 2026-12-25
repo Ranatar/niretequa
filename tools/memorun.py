@@ -10,6 +10,10 @@ Not kept, always run: a step that starts another program (subprocess: what that 
 fails, a step run with TPM_MEMO=0. Files of gen/rcache and gen/memo, and anything outside the repository (the Python
 libraries), are neither inputs nor outputs. Environment variables TPM_* and PLAN_CACHE are part of the step's key.
 
+rev. 0.18e: every step that runs leaves its run log in gen/runlog/<script>-<key>.txt (kept in the repository): how it
+ended, how long it ran, and what it printed, without the progress lines ([label + seconds] ...). A step that is not run
+keeps the log of its last run, so after a build `git diff gen/runlog` shows which steps ran and what changed in them.
+
 Usage (the Makefile's PYM): python3 -I -u tools/memorun.py SCRIPT [ARGS...]"""
 import os, sys, json, hashlib, builtins, io, time
 
@@ -20,6 +24,39 @@ MEMO = os.path.join(ROOT, 'gen', 'memo')
 SKIP_DIRS = (os.path.join(ROOT, 'gen', 'rcache') + os.sep, os.path.join(ROOT, 'gen', 'model_cache') + os.sep,
              MEMO + os.sep, os.path.join(ROOT, '.git') + os.sep)
 ON = os.environ.get('TPM_MEMO', '1') != '0'
+RUNLOG = os.path.join(ROOT, 'gen', 'runlog')
+RUNLOG_MAX = 400                       # lines kept (the last ones)
+
+
+class _Tee:
+    """stdout as it is, and a copy of what is printed for the run log"""
+    def __init__(self, out):
+        self.out, self.buf = out, []
+
+    def write(self, s):
+        self.buf.append(s)
+        return self.out.write(s)
+
+    def flush(self):
+        self.out.flush()
+
+    def __getattr__(self, a):
+        return getattr(self.out, a)
+
+
+def _write_runlog(name, args, env, key, code, secs, text, _open):
+    import re
+    keep = [ln.rstrip() for ln in text.replace('\r', '\n').split('\n')
+            if ln.strip() and not re.match(r'^\[[^\]]*\+\s*[0-9.]+ с\]', ln) and not ln.startswith('memo: ')]
+    if len(keep) > RUNLOG_MAX:
+        keep = [f'... ({len(keep) - RUNLOG_MAX} строк выше опущено)'] + keep[-RUNLOG_MAX:]
+    m, s_ = divmod(int(round(secs)), 60)
+    head = [f'# {name} {" ".join(args)}'.rstrip()] + ([f'# env: ' + ' '.join(f'{k}={v}' for k, v in env)] if env else []) + \
+        [f'# exit {code}, ran {m} min {s_} s']
+    os.makedirs(RUNLOG, exist_ok=True)
+    fn = os.path.join(RUNLOG, name.replace(os.sep, '__').replace('/', '__')[:-3] + f'-{key[:6]}.txt')
+    with _open(fn, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(head + keep) + '\n')
 
 
 def _rel(p):
@@ -100,6 +137,9 @@ def main():
             print(f'memo: {name} -- what it reads has not changed: outputs kept ({len(rec["outputs"])})', flush=True)
             return 0
     os.makedirs(MEMO, exist_ok=True)
+    t_start = time.time()
+    tee = _Tee(sys.stdout)
+    sys.stdout = tee
     log = os.path.join(MEMO, f'{key}.{os.getpid()}.log')
     fd = os.open(log, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_APPEND, 0o644)
 
@@ -223,6 +263,11 @@ def main():
         else:
             reads.append(('f' if k in 'rm' else k, p))
     os.remove(log)
+    sys.stdout = tee.out
+    try:
+        _write_runlog(name, args, env, key, code, time.time() - t_start, ''.join(tee.buf), _open)
+    except Exception as e:
+        print(f'memo: {name}: run log not written: {e!r}', flush=True)
     if code != 0 or impure or not ON:
         if os.path.exists(rec_path):
             os.remove(rec_path)

@@ -372,11 +372,11 @@ scene.export(os.path.join(out, 'tpm2_assembly.glb'))
 # of a picture no longer rebuilds the model)
 
 # ------------------------------------------------------------------ numbers for the document
+# rev. 0.18e: what the STL files say (how many parts got a number, where) is not here but in printable.json (tables.py
+# counts it there): model.json is read by the physics and the order of assembly, and a change of the numbers' font
+# alone ran them all again
 num = dict(parts=len(parts), unique_print=len(uniq), rest_interferences=len(rest_int), contacts=len(cont),
            contacts_failed=sum(1 for r in cont if not r['ok']), strike=len(strk), strike_failed=sum(1 for r in strk if not r['ok']),
-           numbered=sum(1 for r in fit_rows if r['number_on']),
-           numbered_top=sum(1 for r in fit_rows if r['number_on'] == 'top'),
-           numbered_rear=sum(1 for r in fit_rows if r['number_on'] == 'rear'),
            scen={k: len(v) for k, v in scen.items()}, nstates=nstates,
            footprint=[2 * P.FRAME_X, P.FRAME_Y1 - P.FRAME_Y0],
            height=round(max(p.mesh.bounding_box()[5] for p in parts), 1),
