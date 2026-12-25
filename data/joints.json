@@ -34671,6 +34671,22 @@
   },
   {
    "a": "carriage end plate -1",
+   "b": "pinch roller shaft clip -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "стопорное кольцо DIN 6799 в канавке",
+   "range": {},
+   "type": "rigid",
+   "fastener": "E-clip",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 168.0
+  },
+  {
+   "a": "carriage end plate -1",
    "b": "pinch spring -1",
    "gap": 0.0,
    "overlap": 0.039,
@@ -35076,6 +35092,22 @@
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
    "cover_deg": 0.0
+  },
+  {
+   "a": "carriage end plate +1",
+   "b": "pinch roller shaft clip +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "стопорное кольцо DIN 6799 в канавке",
+   "range": {},
+   "type": "rigid",
+   "fastener": "E-clip",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 168.0
   },
   {
    "a": "carriage end plate +1",
@@ -35567,6 +35599,36 @@
    "source": "auto:pose",
    "status": "modeled",
    "fastener": null
+  },
+  {
+   "a": "pinch roller shaft",
+   "b": "pinch roller shaft clip -1",
+   "gap": 0.0,
+   "overlap": 0.55,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "pinch roller shaft в отверстии с натягом (пересечение 0.55 мм³)"
+  },
+  {
+   "a": "pinch roller shaft",
+   "b": "pinch roller shaft clip +1",
+   "gap": 0.0,
+   "overlap": 0.55,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "pinch roller shaft в отверстии с натягом (пересечение 0.55 мм³)"
   },
   {
    "a": "pinch roller shaft",

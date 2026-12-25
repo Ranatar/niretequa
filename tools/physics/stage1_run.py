@@ -36,8 +36,54 @@ def symmetric_axis(S, ids, M):
     return None
 
 
+PLAY_MAX = 1.5          # mm: a slide stopped both ways within this is play, not a free motion (rev. 0.18e)
+
+
+def shift_stop(D, b, d, limit=PLAY_MAX):
+    """rev. 0.18e: how far the body b goes along d before it runs into another part (not a spring or a cord -- a torsion
+    coil, wound close, does count: along its axis it is solid); None past `limit`. The stage's mobility counts touching
+    parts only, so a part with a stop 0.45 mm away (a pulley in its pocket) showed as free along its pin."""
+    import fcl
+    S = D['S']
+    ids = list(np.nonzero(D['body'] == b)[0])
+    lo = S.lo[ids].min(0) - limit - 0.5; hi = S.hi[ids].max(0) + limit + 0.5
+    nb = [k for k in np.nonzero(np.all(S.lo <= hi, 1) & np.all(S.hi >= lo, 1))[0]
+          if k not in ids and (not S1.is_flex(S.names[k]) or str(S.parts[k].get('bom', '')).startswith('spring_t'))]
+    d = np.asarray(d, float) / np.linalg.norm(d)
+
+    def hit(s):
+        T = np.eye(4); T[:3, 3] = d * s
+        for i in ids:
+            for k in nb:
+                r = MS.collide(S, i, k, Ti=T, maxc=50)
+                if not r.is_collision:
+                    continue
+                if s == 0.0:
+                    continue
+                pen = max((c.penetration_depth for c in r.contacts), default=0.0)
+                r0 = MS.collide(S, i, k, maxc=50)
+                pen0 = max((c.penetration_depth for c in r0.contacts), default=0.0) if r0.is_collision else 0.0
+                if pen > pen0 + 0.05:
+                    return True
+        return False
+    for s in np.arange(0.25, limit + 1e-9, 0.25):
+        if hit(float(s)):
+            return round(float(s), 2)
+    return None
+
+
 def harmless(D, b, tw):
-    """A spin of a body about its own axis of symmetry (rod, roller, bushing, shaft with its gears)."""
+    """A spin of a body about its own axis of symmetry (rod, roller, bushing, shaft with its gears); rev. 0.18e: a slide
+    stopped both ways within PLAY_MAX (play, not a free motion)."""
+    if tw['kind'] == 'сдвиг':
+        ids = list(np.nonzero(D['body'] == b)[0])
+        if len(ids) > 12:
+            return False
+        a_, b_ = shift_stop(D, b, tw['d']), shift_stop(D, b, -np.asarray(tw['d'], float))
+        if a_ is not None and b_ is not None:
+            tw['play_mm'] = [a_, b_]
+            return True
+        return False
     if tw['kind'] != 'поворот':
         return False
     ids = list(np.nonzero(D['body'] == b)[0])
@@ -61,9 +107,9 @@ def mobility(D):
         ids = np.nonzero(D['body'] == b)[0]
         movs = sorted({S.parts[i]['mov'] for i in ids})
         tws = [S1.describe_twist(v, D['c'][b]) for v in mob[b]]
-        for t in tws:
-            t['harmless'] = harmless(D, b, t)
         fixed = movs == ['fixed']
+        for t in tws:
+            t['harmless'] = harmless(D, b, t) if (fixed or t['kind'] != 'сдвиг') else False
         extra = [t for t in tws if not t['harmless']] if fixed else []
         out.append(dict(body=b, parts=[S.names[i] for i in ids][:8], nparts=len(ids), mov=movs[:4], dof=len(tws), twists=tws,
                         fixed=fixed, extra=len(extra)))

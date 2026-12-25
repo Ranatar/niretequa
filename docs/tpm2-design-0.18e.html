@@ -111,7 +111,16 @@
 полосами деки — теперь шов держат две накладки под ним, как все швы
 деки; вставка с гербом лежала на уступе деки ничем не прижатая — теперь
 её держат четыре винта для пластика М2<span
-class="math inline">\times</span>4 снизу сквозь уступ.</p>
+class="math inline">\times</span>4 снизу сквозь уступ. <em>Ось прижимных
+роликов</em> вдоль себя держалась только крючками пружин в канавках: в
+ступени 1 при наклоне машинки на 15° вбок ось с роликами уходила вдоль
+себя (единственный вердикт «падает»); теперь у внутренней грани каждой
+торцевой стенки на ней стопорное кольцо DIN 6799. Ступень 1 теперь
+отличает люфт от свободы: сдвиг неподвижной детали, который в обе
+стороны упирается в соседнюю деталь не дальше чем через 1,5 мм (витки
+пружины кручения вдоль оси считаются сплошными), — это люфт, а не лишняя
+степень свободы (ролики ползунков B и C — 0,5 мм в кармане колодки,
+подъёмник собачек — 0,25 и 1,25 мм).</p>
 <p><strong>Что нового в редакции 0.18d.</strong> Пересборка после правки
 идёт только там, где что-то изменилось. Шаг цепочки не запускается, если
 всё, что он читает, осталось прежним (<code>tools/memorun.py</code>).
@@ -8205,7 +8214,7 @@ class="header-section-number">19.5</span> Физические проверки<
 <tr class="odd">
 <td style="text-align: left;">тел (по замыслу / объявлено / в
 модели)</td>
-<td style="text-align: right;">439 / 439 / 507</td>
+<td style="text-align: right;">438 / 438 / 507</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">тел без пути к раме (по замыслу)</td>
@@ -8222,7 +8231,7 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="odd">
 <td style="text-align: left;">наклон 15° вперёд</td>
-<td style="text-align: right;">0 / 1 / 93</td>
+<td style="text-align: right;">0 / 0 / 93</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">наклон 15° назад</td>
@@ -8230,11 +8239,11 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="odd">
 <td style="text-align: left;">наклон 15° влево</td>
-<td style="text-align: right;">1 / 1 / 87</td>
+<td style="text-align: right;">0 / 1 / 87</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">наклон 15° вправо</td>
-<td style="text-align: right;">1 / 0 / 89</td>
+<td style="text-align: right;">0 / 0 / 89</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">перенос 30° вперёд</td>
@@ -8242,12 +8251,12 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="even">
 <td style="text-align: left;">вверх дном</td>
-<td style="text-align: right;">0 / 1 / 47</td>
+<td style="text-align: right;">0 / 0 / 47</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">неподвижных тел с лишней степенью
 свободы</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">мест «работает весом»</td>
@@ -8260,12 +8269,12 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="even">
 <td style="text-align: left;">строк в списке недостающего крепежа</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">соединений без винта по замыслу (натяг,
 гнездо, кольцо, защёлка, штифт), не моделируемых ступенью</td>
-<td style="text-align: right;">85</td>
+<td style="text-align: right;">87</td>
 </tr>
 </tbody>
 </table>
@@ -8710,9 +8719,9 @@ style="text-align: right;">170<span>,</span>3–170<span>,</span>6</td>
 <td style="text-align: left;">каретка: запас до Д, мс</td>
 <td style="text-align: right;">14<span>,</span>9–126<span>,</span>8</td>
 <td style="text-align: right;">42<span>,</span>1–44<span>,</span>0</td>
-<td style="text-align: right;">15<span>,</span>3–129<span>,</span>5</td>
+<td style="text-align: right;">15<span>,</span>2–129<span>,</span>5</td>
 <td style="text-align: right;">13<span>,</span>9–108<span>,</span>8</td>
-<td style="text-align: right;">12<span>,</span>6–93<span>,</span>3</td>
+<td style="text-align: right;">12<span>,</span>5–93<span>,</span>3</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">не успевает (запас &lt; 3 мс)</td>
@@ -9302,7 +9311,7 @@ PT Sans Bold. Для FDM вдавленные цифры надёжнее вып
 848 деталей: винты, вставки, гайки, Т-гайки, шайбы, уголки, установочные
 винты — то, что строят <code>fasteners.py</code> и <code>feet.py</code>;
 ред. 0.16c) и <code>gen/model/stl_buy</code> — прочие покупные (322 форм
-на 692 деталей: валы, оси и прутки, штифты, подшипники, пружины,
+на 694 деталей: валы, оси и прутки, штифты, подшипники, пружины,
 направляющие, кодовые установочные винты рычагов). По файлу на форму, в
 ориентации сборки, без номеров (на них ничего не выдавливается);
 отверстия под посадки вырезаны так же, как у печатных. Одна форма — один
@@ -10129,7 +10138,8 @@ guide cheek +1 (ред. 0.16b, fasteners.py)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ось прижимных роликов 2 мм, 248 мм, концы
-в пазах торцевых стенок, канавки под пружины (ред. 0.14)</td>
+в пазах торцевых стенок, канавки под пружины и стопорные кольца (ред.
+0.14, 0.18e)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
@@ -10729,7 +10739,7 @@ cycle trip post (ред. 0.16b, fasteners.py)</td>
 <tr class="even">
 <td style="text-align: left;">стопорное кольцо DIN 6799 на оси шептала
 (ред. 0.16h)</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -12129,10 +12139,10 @@ label="sec:asmorder"></span> Листы показывают, из чего со
 они стоят, не поставить раньше. На странице у каждой такой детали
 сказано, что её держит и через сколько шагов это поставят. Готовый
 порядок проверен заново (<code>verify.py</code>): каждый шаг проведён по
-своему пути сквозь детали, поставленные к нему. Итог: 2228 деталей
-(печатных 616, вставок корпуса 33, покупных 1540, из заготовок 38,
-лента), 82 подузлов, 2310 шагов; по прямой ставятся 1778, с изгибом —
-450, невыполнимых шагов — 0. Крепёж (ред. 0.16b: винты, вставки, гайки,
+своему пути сквозь детали, поставленные к нему. Итог: 2230 деталей
+(печатных 616, вставок корпуса 33, покупных 1542, из заготовок 38,
+лента), 82 подузлов, 2312 шагов; по прямой ставятся 1778, с изгибом —
+452, невыполнимых шагов — 0. Крепёж (ред. 0.16b: винты, вставки, гайки,
 Т-гайки, уголки) в поиск не входит: он ставится в найденный порядок по
 своим стыкам — вставка вплавляется в деталь до того, как её ставят,
 Т-гайка заводится в паз до своей детали, винт и гайка идут, когда обе

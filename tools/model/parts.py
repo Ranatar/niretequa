@@ -2573,8 +2573,17 @@ def carriage(st):
     xs0, xs1 = xc - P.CAR_HALF - 3.0 - 3.0, xc + P.CAR_HALF + 3.0 + 3.0
     parts.append(Part('pinch roller shaft', 'carriage', 'buy', cyl((xs0, PINCH_Y, rz), (xs1, PINCH_Y, rz), PINCH_R, 16), COL['steel'],
                       f'rod2x{int(round(xs1 - xs0))}', 'сталь',
-                      f'ось прижимных роликов 2 мм, {xs1 - xs0:.0f} мм, концы в пазах торцевых стенок, канавки под пружины (ред. 0.14)',
+                      f'ось прижимных роликов 2 мм, {xs1 - xs0:.0f} мм, концы в пазах торцевых стенок, канавки под пружины и стопорные кольца (ред. 0.14, 0.18e)',
                       mov='carriage'))
+    # rev. 0.18e: along its axis only the springs' hooks in its grooves held the shaft (stage 1: at 15 deg sideways the
+    # shaft with the rollers slid out): an E-clip on it at the inner face of each end plate
+    for sx in (-1, 1):
+        xi_ = xc + sx * (P.CAR_HALF - 3.0)
+        a0, a1 = sorted((xi_ - sx * 0.05, xi_ - sx * 0.45))
+        parts.append(Part(f'pinch roller shaft clip {sx:+d}', 'carriage', 'buy',
+                          cyl((a0, PINCH_Y, rz), (a1, PINCH_Y, rz), 1.9, 16) - cyl((a0 - 0.5, PINCH_Y, rz), (a1 + 0.5, PINCH_Y, rz), 0.75, 12),
+                          COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо DIN 6799 на оси прижимных роликов у внутренней грани торцевой стенки (ред. 0.18e)',
+                          mov='carriage'))
     for sx in (-1, 1):
         xsp = xc + sx * (P.CAR_HALF + 3.0 + 1.0)       # rev. 0.17a: 0.6 closer to the plate, 1.8 mm across (was 2.4): the line space
         # pawl's 2 lines' sweep passes 0.2 mm beside it
