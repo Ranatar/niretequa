@@ -1,0 +1,9 @@
+# tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
+# exit 0, ran 90 min 52 s
+plan: phase 1 100 s, 1175 units
+plan: held by nothing but touch (14): rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift slider return spring l1, lift slider return spring l2, lift slider return spring l4, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, carriage motor cord A
+plan: warm start: parts changed since the last order 196: H bracket, H slide cord, H slide cord tail, N wire housing block, O bellcrank bracket, O wire clip, W follower bracket, W wire bracket, back pawl guard, back switch block, bell bracket, cam escD, cam escG, cam rod guide, cam rod guide cap, carriage end plate -1, carriage rack, carriage release brack
+plan: warm order not used: step 35 (cycle stop latch) cannot go in
+plan: cold start (phase 2 from nothing)
+plan: held in the air 159 -> 74
+plan: 1814 steps, 5443 s

@@ -107,7 +107,8 @@ subprocess.run([sys.executable, '-I', os.path.join(paths.TOOLS, 'font', 'fontaxe
 # ---------------------------------------------------------------- STL on the bed
 for m in progress.track("Экспорт блоков и гребёнок в STL", range(P.NPOS), every=1):
     for nm, mesh in ((f'type_block_{m}', TB.block_print_bed(m)), (f'code_comb_{m}', RD.comb_print_bed(m))):
-        V, F = geo.to_arrays(mesh)
+        V, F = geo.to_arrays(geo.clean(mesh))                 # rev. 0.18f: no micro edges, no needles
+        assert not geo.faults(V, F), f'{nm}: {geo.faults(V, F)}'
         trimesh.Trimesh(V, F, process=False).export(os.path.join(out, 'stl', nm + '.stl'))
 
 progress.note("Подготовка геометрии и контуров глифов для страницы")
