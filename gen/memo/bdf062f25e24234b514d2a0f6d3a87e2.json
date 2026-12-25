@@ -5,7 +5,7 @@
 [
 "f",
 "tools/physics/stage1_run.py",
-"2c1b9a345171b978d166a3d6033a754b"
+"7379d120428d80ca8cbac0402b5eb9ee"
 ],
 [
 "f",
@@ -90,17 +90,17 @@ false
 [
 "f",
 "tools/physics/classify.py",
-"59c58d2c3d5d1b9cce09a93d2ee50067"
+"d568bc005816597c94d5a6313a909d55"
 ],
 [
 "f",
 "tools/physics/rules.py",
-"8ec066679278261240c02d90563ae994"
+"cee2e8effb960f1d215c7fc9fea63daf"
 ],
 [
 "f",
 "tools/model/fasteners.py",
-"502d6cd3ac244f1d7309c43d2c3eaebb"
+"78d7fcc8cff431c5419bf7e837939617"
 ],
 [
 "f",
@@ -110,22 +110,22 @@ false
 [
 "f",
 "gen/model/model.json",
-"460ab40e80bff529af00c207989212e7"
+"c4b34be737cf0c1a45addb67ec1e1261"
 ],
 [
 "f",
 "gen/physics/parts.json",
-"16bddb7e59b35dce6c64c68e22210c9a"
+"b8f399fb456eee840a5065746b471700"
 ],
 [
 "f",
 "gen/physics/rest.npz",
-"5985056ee10647e7e01bf5223ae69b3c"
+"87324fee271b0a009c3becb6c4a1e011"
 ],
 [
 "f",
 "gen/physics/poses.npz",
-"011cc1339851dcad36a7eba9a8e980ad"
+"a6e4f553b301d3f211a83c2b59c7b46f"
 ],
 [
 "f",
@@ -135,17 +135,17 @@ false
 [
 "f",
 "data/joints.json",
-"25dc608c5f916cfc20c2faa843a1e157"
+"2a4330a57ceaa0f0a448dc4eaaa6de00"
 ],
 [
 "f",
 "gen/physics/pairs.json",
-"826482f1d86445778c2aaf94fa753af7"
+"5ebca7265ad721b16ee0cf0dc6253221"
 ],
 [
 "f",
 "gen/physics/mass.json",
-"6b4cdff7e11c84a3e13bd9c1df3b908c"
+"dba39c52b75ba58f1166fe6dc2ebd8e0"
 ],
 [
 "e",
@@ -170,6 +170,51 @@ true
 [
 "e",
 "gen/physics",
+true
+],
+[
+"e",
+"gen/physics/img",
+true
+],
+[
+"f",
+"tools/model/render.py",
+"d164c256d5b869d5d94db388775de8b4"
+],
+[
+"e",
+".numba_config.yaml",
+false
+],
+[
+"e",
+"tools/model/render.py",
+true
+],
+[
+"e",
+"tools/model",
+true
+],
+[
+"f",
+"tools/model/geo.py",
+"8c41cd3677a5c0dab779932f8b5f4bda"
+],
+[
+"e",
+"gen/physics/img/stage1_dof_00.png",
+true
+],
+[
+"e",
+"gen/physics/img/stage1_dof_01.png",
+true
+],
+[
+"e",
+"gen/physics/img/stage1_dof_02.png",
 true
 ],
 [
@@ -464,11 +509,14 @@ true
 ]
 ],
 "outputs": {
-"docs/src/gen/tab_stage1.tex": "e5312aed9d8d7d1548ce2aa6f1735428",
+"docs/src/gen/tab_stage1.tex": "65b579220dd811214391dbd39b90b789",
+"gen/physics/img/stage1_dof_00.png": "9b61f4106148f2c6a1ae6c3717d6a15b",
+"gen/physics/img/stage1_dof_01.png": "f75a417f6fcdae5d3dd0b1ffbdc2d8a8",
+"gen/physics/img/stage1_dof_02.png": "ae315796a7b24ccae02aa954a7d593b0",
 "gen/physics/joints_axial.json": "77af1c2441db8b7534868caa5ab90d8c",
-"gen/physics/patches_rest.pkl": "81d6ac81acaafe36a32b03eaca4bd874",
-"gen/physics/stage1.json": "40b9afa7344bdef67c92955f9e693090",
-"gen/physics/stage1_missing.csv": "d3f37266854aa1da5e537ef5c8fd60a3"
+"gen/physics/patches_rest.pkl": "9657042ed9e580c4002e1e96523291a4",
+"gen/physics/stage1.json": "37c0497ba391274df321f1155870d8f0",
+"gen/physics/stage1_missing.csv": "e8ba44441fcfec58e7b2cf130f66d9ad"
 },
-"time": 1798130176.2666655
+"time": 1798156752.6364808
 }

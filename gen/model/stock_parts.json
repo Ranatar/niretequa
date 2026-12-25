@@ -4187,12 +4187,26 @@
    ]
   },
   {
-   "file": "rod8x460__carriage_rod_lo_x2.stl",
+   "file": "rod8x460__carriage_rod_hi.stl",
    "bom": "rod8x460",
-   "qty": 2,
+   "qty": 1,
    "names": [
-    "carriage rod lo",
     "carriage rod hi"
+   ],
+   "mat": "сталь",
+   "note": "калиброванный пруток 8 мм, 460 мм",
+   "dims": [
+    460.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "file": "rod8x460__carriage_rod_lo.stl",
+   "bom": "rod8x460",
+   "qty": 1,
+   "names": [
+    "carriage rod lo"
    ],
    "mat": "сталь",
    "note": "калиброванный пруток 8 мм, 460 мм",
@@ -5872,9 +5886,9 @@
    ]
   },
   {
-   "file": "insertM3x5__insert_M3_0034_x157.stl",
+   "file": "insertM3x5__insert_M3_0034_x161.stl",
    "bom": "insertM3x5",
-   "qty": 157,
+   "qty": 161,
    "names": [
     "insert M3 0034",
     "insert M3 0035",
@@ -6032,7 +6046,11 @@
     "insert M3 0410",
     "insert M3 0412",
     "insert M3 0424",
-    "insert M3 0425"
+    "insert M3 0425",
+    "insert M3 0449",
+    "insert M3 0450",
+    "insert M3 0451",
+    "insert M3 0452"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M3: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
@@ -6325,9 +6343,9 @@
    ]
   },
   {
-   "file": "screwM3x8__screw_M3_0040_x159.stl",
+   "file": "screwM3x8__screw_M3_0040_x163.stl",
    "bom": "screwM3x8",
-   "qty": 159,
+   "qty": 163,
    "names": [
     "screw M3 0040",
     "screw M3 0041",
@@ -6487,7 +6505,11 @@
     "screw M3 0405",
     "screw M3 0416",
     "screw M3 0424",
-    "screw M3 0425"
+    "screw M3 0425",
+    "screw M3 0449",
+    "screw M3 0450",
+    "screw M3 0451",
+    "screw M3 0452"
    ],
    "mat": "сталь",
    "note": "винт M3×8 с цилиндрической головкой: selector comb — selector post -1 (ред. 0.16b, fasteners.py)",
@@ -6569,6 +6591,24 @@
     5.5,
     5.4,
     8.0
+   ]
+  },
+  {
+   "file": "screwM4x30__screw_M4_0441_x4.stl",
+   "bom": "screwM4x30",
+   "qty": 4,
+   "names": [
+    "screw M4 0441",
+    "screw M4 0442",
+    "screw M4 0443",
+    "screw M4 0444"
+   ],
+   "mat": "сталь",
+   "note": "винт M4×30 с цилиндрической головкой: carriage post hi -1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+   "dims": [
+    32.8,
+    7.0,
+    7.0
    ]
   },
   {
@@ -6828,6 +6868,24 @@
     20.0,
     3.8,
     3.8
+   ]
+  },
+  {
+   "file": "screwPTM2x4__screw_M2_0445_x4.stl",
+   "bom": "screwPTM2x4",
+   "qty": 4,
+   "names": [
+    "screw M2 0445",
+    "screw M2 0446",
+    "screw M2 0447",
+    "screw M2 0448"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case top tower -1 — case device relief (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    3.8,
+    6.0
    ]
   },
   {
@@ -7174,6 +7232,24 @@
     9.0,
     9.0,
     0.8
+   ]
+  },
+  {
+   "file": "washerM4_DIN9021__washer_M4_0441_x4.stl",
+   "bom": "washerM4_DIN9021",
+   "qty": 4,
+   "names": [
+    "washer M4 0441",
+    "washer M4 0442",
+    "washer M4 0443",
+    "washer M4 0444"
+   ],
+   "mat": "сталь",
+   "note": "шайба M4 увеличенная (DIN 9021, Ø12): carriage post hi -1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+   "dims": [
+    1.0,
+    12.0,
+    12.0
    ]
   }
  ]

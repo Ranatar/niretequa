@@ -30,6 +30,7 @@ JOINTS = os.path.join(ROOT, 'data', 'joints.json')
 # size: d, head d, head h, clearance r, insert outer r, insert length, nut across flats, nut h
 SIZE = {'M2': dict(d=2.0, dk=3.8, k=2.0, rc=1.2, ri=1.6, li=4.0, s=4.0, m=1.6),
         'M3': dict(d=3.0, dk=5.5, k=3.0, rc=1.7, ri=2.0, li=5.0, s=5.5, m=2.4),
+        'M4': dict(d=4.0, dk=7.0, k=2.8, rc=2.25, ri=2.8, li=6.0, s=7.0, m=3.2),       # rev. 0.18e: DIN 7984 (a low head)
         'M5': dict(d=5.0, dk=8.5, k=5.0, rc=2.75, ri=3.2, li=7.0, s=8.0, m=4.0),
         'ST2.2': dict(d=1.8, dk=4.2, k=1.3, rc=1.2, ri=0, li=0, s=0, m=0)}
 LENGTHS = [4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 25, 30, 35, 40, 45, 50]
@@ -108,9 +109,35 @@ MANUAL = {
                                                        ears=[('motor cheek 175', ['col', [173.02, -310.26, 113.085], [178.8, -310.26, 113.085], 3.2]),
                                                              ('N wire housing block', ['lug', [172.98, -301.44, 109.43], [172.98, -310.26, 113.085], [1.0, 0.0, 0.0], 3.55, 3.5])],
                                                        a='N wire housing block', b='motor cheek 175')],
+    # rev. 0.18e: the carriage's rods butted against the posts' inner faces and nothing held them: an M4 with a low
+    # head from outside through the post (across its slots and core) into a thread in the rod's end, a DIN 9021 washer
+    # on the outer slot's lips (the head 1.2 mm short of the case's side wall; the upper ones' heads in a pocket of the
+    # pillar over the post, reached through a hole 13 mm in the pillar's outer wall: the screw goes in after the pillar)
+    **{(f'carriage post {lv} {sx:+d}', f'carriage rod {lv}'): [dict(type='tap', size='M4', p=[sx * 251.0, y_, z_], d=[-float(sx), 0.0, 0.0],
+                                                                     L=30, tA=21.0, tB=9.0, ears=[], csk=False, washer=[sx * 250.0, y_, z_],
+                                                                     a=f'carriage post {lv} {sx:+d}', b=f'carriage rod {lv}',
+                                                                     **({'through': [f'case pillar {sx:+d}']} if lv == 'hi' else {}))]
+       for lv, y_, z_ in (('hi', 98.0, 262.0), ('lo', 58.0, 92.0)) for sx in (-1, 1)},
     ('carriage end plate -1', 'shift cable bracket'): [dict(type='pt', size='M2', p=[-33.0, 28.18, 308.04], d=[1.0, 0.0, 0.0], L=10, tA=6.0,
                                                             ears=[], csk=False, a='carriage end plate -1', b='shift cable bracket')],
 }
+# rev. 0.18e: joints of the case the plan never reached (it came before the bay's hood was one piece and before the
+# device's relief was an insert): the hood's roof to the back strips of the deck by seam strips under the seam (as
+# every seam of the deck), the relief on its ledge by four thread-forming M2 x 4 from below (1.2 mm of ledge, 2.8 into
+# the relief's 4.1 mm field)
+def _strip(name, a, b, x, y_seam, ya, yb, z_deck=137.0):
+    z1 = z_deck - 6.02
+    return dict(name=name, a=a, b=b, kind='strip', box=[x - 6.0, x + 6.0, y_seam - 13.0, y_seam + 13.0, z1 - 3.0, z1], w=[0.0, 0.0, -1.0],
+                screws=[dict(type='insert', size='M3', p=[x, yy, z1 - 3.0], d=[0.0, 0.0, 1.0], L=8, q=[x, yy, z1], li=5.0, tA=3.0, tB=9.02,
+                             ears=[[nm, 'col', [x, yy, z_deck + 0.5], [x, yy, z1 + 0.02], 3.4]], csk=False, a=name, b=nm)
+                        for yy, nm in ((ya, a), (yb, b))])
+
+
+MANUAL_PLATES = [_strip('case seam plate 070', 'case top back -1', 'case bay hood', -25.0, 131.0, 124.0, 138.0),
+                 _strip('case seam plate 071', 'case top back +1', 'case bay hood', 25.0, 131.0, 124.0, 138.0)]
+MANUAL[('case top tower -1', 'case device relief')] = [
+    dict(type='pt', size='M2', p=[-201.0 + dx, -300.5 + dy, 135.8], d=[0.0, 0.0, 1.0], L=4, tA=1.2, ears=[], csk=False,
+         a='case top tower -1', b='case device relief') for dx in (-27.0, 27.0) for dy in (-27.0, 27.0)]
 CK_VERSION = '1'          # change it when the plan's rules change: the checkpoint is not used then
 WHY = []
 BLK = []
@@ -168,7 +195,7 @@ RIGID_REMODELED = {frozenset(x) for x in (('pulley and detent wheel', 'shaft'), 
 # socket (ISO 4026). Only the part's own shape: the cut in the parts it sits in keeps the plain head (Part.cut)
 SLOT = {'M2': (0.5, 0.6, 0.45), 'M3': (0.8, 0.85, 0.6), 'ST2.2': (0.6, 0.5, 0.5)}      # width, depth (cheese, countersunk)
 HEXS = {('M5', False): (4.0, 2.5), ('M5', True): (3.0, 2.0), ('M2', 'grub'): (0.9, 0.9), ('M3', 'grub'): (1.5, 1.4),
-        ('M5', 'grub'): (2.5, 2.0)}
+        ('M5', 'grub'): (2.5, 2.0), ('M4', False): (3.0, 1.8)}     # rev. 0.18e: DIN 7984 M4 -- hex key 3, 1.8 deep
 
 
 def drive_recess(p, d, size, csk=False, grub=False):
@@ -179,7 +206,7 @@ def drive_recess(p, d, size, csk=False, grub=False):
     d, e1, e2 = _frame(d)
     p = np.asarray(p, float)
     top = p if (csk or grub) else p - S['k'] * d
-    if grub or size == 'M5':
+    if grub or size in ('M5', 'M4'):
         sx, t = HEXS[(size, 'grub' if grub else bool(csk))]
         R = sx / math.sqrt(3)
         ring = [top - 0.05 * d + R * (math.cos(a) * e1 + math.sin(a) * e2) for a in np.radians(np.arange(0, 360, 60))]
@@ -313,6 +340,10 @@ def parts_of(entry, k):
         out.append(('nut', f'nut{size}', nut_mesh(np.array(entry['q']), d, size), f'гайка {size}'))
     elif t == 'tnut':
         out.append(('T-nut', f'tnut{size}_2020', tnut_mesh(np.array(entry['q']), d, entry['ax'], entry['side'], size), f'Т-гайка {size} для паза 6 профиля 2020'))
+    if 'washer' in entry:                       # rev. 0.18e: a large washer under the head (over a profile's slot)
+        w = np.array(entry['washer'])
+        ro, th = {'M3': (4.5, 0.8), 'M4': (6.0, 1.0), 'M5': (7.5, 1.2)}[size]
+        out.append(('washer', f'washer{size}_DIN9021', tube_mesh(w, -d, ro, S['d'] / 2 + 0.1, th), f'шайба {size} увеличенная (DIN 9021, Ø{2 * ro:.0f})'))
     return out
 
 
@@ -2028,6 +2059,28 @@ def plan():
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--manual']:
+        # rev. 0.18e: the hand-made entries (MANUAL) of joints the plan has no fastener for yet, added without a new plan
+        D_ = load()
+        have = {frozenset((e['a'], e['b'])) for e in D_['fasteners']}
+        n_ = 0
+        for (a_, b_), es in MANUAL.items():
+            if frozenset((a_, b_)) not in have:
+                D_['fasteners'] += [dict(e) for e in es]; n_ += len(es)
+        import trimesh as _T
+        names_ = {pl['name'] for pl in D_['plates']}
+        for pl in MANUAL_PLATES:
+            if pl['name'] in names_:
+                continue
+            x0, x1, y0, y1, z0, z1 = pl['box']
+            bx = _T.creation.box(extents=[x1 - x0, y1 - y0, z1 - z0])
+            bx.apply_translation([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])
+            D_['plates'].append(dict(name=pl['name'], a=pl['a'], b=pl['b'], kind=pl['kind'],
+                                     mesh=[bx.vertices.tolist(), bx.faces.tolist()], w=pl['w']))
+            D_['fasteners'] += [dict(e) for e in pl['screws']]; n_ += len(pl['screws'])
+        json.dump(D_, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print(f'{DATA}: manual entries added {n_}')
+        sys.exit(0)
     if sys.argv[1:] == ['--base']:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         # rev. 0.18e: only the base's screws brought in line with data/feet.json and the tiles (no new plan)

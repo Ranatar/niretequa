@@ -2799,7 +2799,7 @@ def return_lever(st):
     import heightblock as HB_
     psi = HB_.rocker_deg(st) + HB_.lf_deg(st)
     parts.append(Part('line space ratchet', 'carriage', 'print', rotx(rat, psi, ry, rz), COL['carriage'], 'ls_ratchet', 'PETG',
-                      note=f'храповик перевода строки на валу валика, {HB.LS_RATCHET} зуба (втрое против фиксатора), винт на лыске (ред. 0.16)', mov='roller'))
+                      note=f'храповик перевода строки на валу валика, {HB.LS_RATCHET} зуба (втрое против фиксатора), на лыске вала D-образным отверстием с натягом (ред. 0.16; 0.18e: винту в диске 2 мм места нет)', mov='roller'))
     # the pawl on its pin (drawn lifted: nose 0.3 mm over the teeth, tail under the shield)
     pa = math.radians(LS_PAWL_A)
     P_ = (ry + 8.5 * math.cos(pa), rz + 8.5 * math.sin(pa))

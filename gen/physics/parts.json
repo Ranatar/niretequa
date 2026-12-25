@@ -9185,7 +9185,7 @@
 "kind": "print",
 "bom": "ls_ratchet",
 "mat": "PETG",
-"note": "храповик перевода строки на валу валика, 39 зуба (втрое против фиксатора), винт на лыске (ред. 0.16)",
+"note": "храповик перевода строки на валу валика, 39 зуба (втрое против фиксатора), на лыске вала D-образным отверстием с натягом (ред. 0.16; 0.18e: винту в диске 2 мм места нет)",
 "mov": "roller",
 "nv": 274
 },
@@ -11485,7 +11485,7 @@
 "kind": "print",
 "bom": "shift_detent",
 "mat": "PETG",
-"note": "фиксаторное колесо на валу валика (винт на лыске): 13 вырезов, строка — 4 выреза (ред. 0.16)",
+"note": "фиксаторное колесо на валу валика (на лыске, D-образным отверстием с натягом): 13 вырезов, строка — 4 выреза (ред. 0.16)",
 "mov": "roller",
 "nv": 188
 },
@@ -12287,7 +12287,7 @@
 "mat": "PETG",
 "note": "щёки и крыша ниши одной деталью (ред. 0.16b: были три), печатается крышей вниз",
 "mov": "fixed",
-"nv": 26
+"nv": 122
 },
 {
 "name": "case standoff side -1 -360",
@@ -12797,7 +12797,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 10
+"nv": 58
 },
 {
 "name": "case top back +1",
@@ -12807,7 +12807,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 10
+"nv": 58
 },
 {
 "name": "case device relief",
@@ -12905,9 +12905,9 @@
 "kind": "print",
 "bom": "case_pillar",
 "mat": "PETG",
-"note": "пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель)",
+"note": "пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель); в наружной стенке — отверстие 13 мм к винту верхнего прутка каретки (ред. 0.18e)",
 "mov": "fixed",
-"nv": 128
+"nv": 192
 },
 {
 "name": "case pillar base -1",
@@ -12945,9 +12945,9 @@
 "kind": "print",
 "bom": "case_pillar",
 "mat": "PETG",
-"note": "пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель)",
+"note": "пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель); в наружной стенке — отверстие 13 мм к винту верхнего прутка каретки (ред. 0.18e)",
 "mov": "fixed",
-"nv": 128
+"nv": 192
 },
 {
 "name": "case pillar base +1",
@@ -13608,6 +13608,26 @@
 "note": "уголок шва корпуса: case keyboard deck 2 — case top band +1, по винту М3 изнутри во вставку М3×3 каждой панели (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 16
+},
+{
+"name": "case seam plate 070",
+"group": "case",
+"kind": "print",
+"bom": "case_seam_strip",
+"mat": "PETG",
+"note": "накладка шва корпуса: case top back -1 — case bay hood, по винту М3 изнутри во вставку М3×3 каждой панели (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 8
+},
+{
+"name": "case seam plate 071",
+"group": "case",
+"kind": "print",
+"bom": "case_seam_strip",
+"mat": "PETG",
+"note": "накладка шва корпуса: case top back +1 — case bay hood, по винту М3 изнутри во вставку М3×3 каждой панели (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 8
 },
 {
 "name": "bracket M5 0001",
@@ -21886,6 +21906,206 @@
 "bom": "insertM3x4",
 "mat": "латунь",
 "note": "резьбовая вставка M3: base plate 2 — esc follower bracket (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M4 0441",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM4x30",
+"mat": "сталь",
+"note": "винт M4×30 с цилиндрической головкой: carriage post hi -1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "washer M4 0441",
+"group": "frame",
+"kind": "buy",
+"bom": "washerM4_DIN9021",
+"mat": "сталь",
+"note": "шайба M4 увеличенная (DIN 9021, Ø12): carriage post hi -1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M4 0442",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM4x30",
+"mat": "сталь",
+"note": "винт M4×30 с цилиндрической головкой: carriage post hi +1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "washer M4 0442",
+"group": "frame",
+"kind": "buy",
+"bom": "washerM4_DIN9021",
+"mat": "сталь",
+"note": "шайба M4 увеличенная (DIN 9021, Ø12): carriage post hi +1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M4 0443",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM4x30",
+"mat": "сталь",
+"note": "винт M4×30 с цилиндрической головкой: carriage post lo -1 — carriage rod lo (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "washer M4 0443",
+"group": "frame",
+"kind": "buy",
+"bom": "washerM4_DIN9021",
+"mat": "сталь",
+"note": "шайба M4 увеличенная (DIN 9021, Ø12): carriage post lo -1 — carriage rod lo (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M4 0444",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM4x30",
+"mat": "сталь",
+"note": "винт M4×30 с цилиндрической головкой: carriage post lo +1 — carriage rod lo (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "washer M4 0444",
+"group": "frame",
+"kind": "buy",
+"bom": "washerM4_DIN9021",
+"mat": "сталь",
+"note": "шайба M4 увеличенная (DIN 9021, Ø12): carriage post lo +1 — carriage rod lo (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M2 0445",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x4",
+"mat": "сталь",
+"note": "винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case top tower -1 — case device relief (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M2 0446",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x4",
+"mat": "сталь",
+"note": "винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case top tower -1 — case device relief (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M2 0447",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x4",
+"mat": "сталь",
+"note": "винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case top tower -1 — case device relief (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M2 0448",
+"group": "case",
+"kind": "buy",
+"bom": "screwPTM2x4",
+"mat": "сталь",
+"note": "винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case top tower -1 — case device relief (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "screw M3 0449",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 070 — case top back -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0449",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 070 — case top back -1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0450",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 070 — case bay hood (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0450",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 070 — case bay hood (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0451",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 071 — case top back +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0451",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 071 — case top back +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
+},
+{
+"name": "screw M3 0452",
+"group": "case",
+"kind": "buy",
+"bom": "screwM3x8",
+"mat": "сталь",
+"note": "винт M3×8 с цилиндрической головкой: case seam plate 071 — case bay hood (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 88
+},
+{
+"name": "insert M3 0452",
+"group": "case",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: case seam plate 071 — case bay hood (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
 },

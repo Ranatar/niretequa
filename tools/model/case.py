@@ -474,6 +474,10 @@ def _build():
         shaft = shaft - geo.box(cx - PIL['hole'], cx + PIL['hole'], cy - PIL['hole'], cy + PIL['hole'], 0, PIL['z1'] + 1)
         ix = cx - sx * hf                                     # the inner face (toward the carriage): the rod goes in here
         shaft = shaft - geo.cyl((ix - 8, cy, P.CAR_RAIL_HI[1]), (ix + 8, cy, P.CAR_RAIL_HI[1]), 5.5, 32)
+        # rev. 0.18e: the upper rod's screw (M4 with a washer from outside through the post into the rod's end) goes in
+        # after the pillar: a hole 13 mm through the pillar's outer wall on the rod's axis
+        ox = cx + sx * hf
+        shaft = shaft - geo.cyl((ox - 8, cy, P.CAR_RAIL_HI[1]), (ox + 8, cy, P.CAR_RAIL_HI[1]), 6.6, 32)
         for du in (-9.0, 0.0, 9.0):                           # flutes on the front and back faces
             for y0_, y1_ in ((cy - hf - 0.1, cy - hf + 1.2), (cy + hf - 1.2, cy + hf + 0.1)):
                 shaft = shaft - geo.box(cx + du - 2.0, cx + du + 2.0, y0_, y1_, PIL['z0'] + 22.0, PIL['z1'] - 12.0)
@@ -491,7 +495,8 @@ def _build():
         pl_.rebuild = (lambda pieces: (lambda nb, inls=None: _lay(nb + geo.union(inls or pieces), 'z')()))([base_, cap, fin])
         add(f'case pillar {sx:+d}', shaft, 'case_pillar', PILLAR, printable=pl_,
             note='пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, '
-                 'серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель)')
+                 'серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель); в наружной стенке — отверстие 13 мм '
+                 'к винту верхнего прутка каретки (ред. 0.18e)')
         add(f'case pillar base {sx:+d}', base_, None, SILVER, 'inlay')
         add(f'case pillar capital {sx:+d}', cap, None, SILVER, 'inlay')
         add(f'case finial {sx:+d}', fin, None, SILVER, 'inlay')

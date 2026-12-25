@@ -466,7 +466,7 @@ def rocker_parts(st, Part, COL):
     parts.append(Part('feed roller shaft end', 'carriage', 'buy', rotx(shaft, psi, ry, rz), COL['steel'], 'rod6x41', 'сталь',
                       'вал валика от ручки до резины: через стенку, муфту шестерни перевода строки (ред. 0.16)', mov='roller'))
     parts.append(Part('shift detent wheel', 'carriage', 'print', rotx(detent_wheel(x0, ry, rz), psi, ry, rz), COL['carriage'], 'shift_detent', 'PETG',
-                      note=f'фиксаторное колесо на валу валика (винт на лыске): {LF_TEETH} вырезов, строка — {LF_STEP} выреза (ред. 0.16)', mov='roller'))
+                      note=f'фиксаторное колесо на валу валика (на лыске, D-образным отверстием с натягом): {LF_TEETH} вырезов, строка — {LF_STEP} выреза (ред. 0.16)', mov='roller'))
     hub = cyl((x0 + 1.6, ry, rz), (x1, ry, rz), 6.0, 32) - cyl((x0 + 1.0, ry, rz), (x1 + 1.0, ry, rz), 3.1, 16)
     arm = box(x0 + 1.6, x1, ry - 2.0, ry + 2.0, rz - L_ROCK - 3.0, rz - 5.0)
     slot = cyl(((x0 + x1) / 2, ry - 2.5, rz - L_ROCK), ((x0 + x1) / 2, ry + 2.5, rz - L_ROCK), 0.6, 10)   # the wire's hole

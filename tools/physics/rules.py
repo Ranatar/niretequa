@@ -23,6 +23,47 @@ def rule(pa, pb):
     ga, gb = pa['group'], pb['group']
     ba, bb = _bom(pa), _bom(pb)
     both = {a, b}
+    # --- rev. 0.18e: joints the registry took for fixed ones wanting a screw (main.tex, «Что нового в редакции 0.18e»)
+    R18E = 'main.tex §«Что нового в редакции 0.18e»'
+    if both == {'frame back', 'escapement shaft'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18E, override=True,
+                    note='нижний торец вала спуска на верхней грани заднего профиля: упор вала вдоль оси; вал вращается в кронштейне (ред. 0.18e)')
+    if both == {'cycle trip lever', 'cycle trip post'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18E, override=True,
+                    note='качалка спуска поворачивается на штифте в стойке, щёки стойки держат её вдоль оси (ред. 0.18e)')
+    if any(n.startswith('read slide pulley pin') for n in both) and any(n.startswith('read slide pulley ') and 'pin' not in n for n in both):
+        return dict(type='revolute', fastener=None, status='described', doc=R18E, override=True, note='ролик троса вращается на своей оси (ред. 0.18e)')
+    if both == {'read rocker bracket', 'read rocker axle'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R18E, override=True,
+                    note='ось коромысла чтения запрессована в стойку; коромысло качается на ней (ред. 0.18e)')
+    if both == {'carriage release bracket', 'carriage release axle'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R18E, override=True,
+                    note='ось клавиши освобождения запрессована в щёки кронштейна; клавиша качается на ней (ред. 0.18e)')
+    if both == {'line space guide', 'return lever pivot'}:
+        return dict(type='rigid', fastener='E-clip', status='described', doc=R18E, override=True,
+                    note='ось рычага возврата в отверстии кронштейна направляющей, по обе стороны стопорные кольца (ред. 0.18e)')
+    if both == {'line space ratchet', 'feed roller shaft end'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R18E, override=True,
+                    note='храповик посажен на лыску вала D-образным отверстием с натягом: для установочного винта диск толщиной 2 мм мал (ред. 0.18e)')
+    if both in ({'line space pinion', 'line space ratchet'}, {'line space ratchet', 'line space pawl'}, {'shift detent wheel', 'shift rocker'}):
+        return dict(type='contact_only', fastener=None, status='described', doc=R18E, override=True,
+                    note='соседние детали на валу валика: одна свободна на валу (шестерня, качалка), другая на нём закреплена; '
+                         'касание торцами или собачки о зубья (ред. 0.18e)')
+    if both == {'line space pinion', 'line space rack'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18E, override=True, note='зацепление рейки и шестерни m1 (ред. 0.18e)')
+    if both == {'O wire clip', 'W follower axis'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R18E, override=True,
+                    note='ось повторителей проходит сквозь хомут; хомут привинчен к гребёнке клавиш винтом М2 (ред. 0.18e)')
+    if both == {'memory pawl lifter', 'memory pawl shaft'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R18E, override=True,
+                    note='подъёмник свободно на оси собачек: на нём ножки пружин собачек, его поворачивает трос сброса (ред. 0.18e)')
+    if both == {'winding ratchet', 'barrel arbor'}:
+        return dict(type='rigid', fastener='pin', status='described', doc=R18E, override=True,
+                    note='храповик на оси барабана; от поворота его держат два штифта в колесо завода, напрессованное на ось (ред. 0.18e)')
+    if any(n.startswith('carriage post ') for n in both) and any(n.startswith('carriage rod ') for n in both):
+        return dict(type='rigid', fastener='screw M4', status='described', doc=R18E, override=True,
+                    note='пруток каретки торцом в стойку: винт М4 с низкой головкой снаружи сквозь стойку в резьбу торца прутка, '
+                         'под головкой увеличенная шайба на кромках паза (ред. 0.18e)')
     # --- rev. 0.18: the joints left open since 0.17 (main.tex, «Что нового в редакции 0.18»)
     R18 = 'main.tex §«Что нового в редакции 0.18»'
     if both == {'stop selector lever', 'stop selector pin'}:

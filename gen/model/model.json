@@ -1,13 +1,13 @@
 {
  "numbers": {
-  "parts": 2207,
+  "parts": 2229,
   "unique_print": 443,
   "rest_interferences": 0,
   "contacts": 120,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
-  "numbered": 133,
+  "numbered": 131,
   "numbered_top": 43,
   "numbered_rear": 48,
   "scen": {
@@ -51,9 +51,9 @@
     371.7
    ]
   ],
-  "case_parts": 124,
+  "case_parts": 126,
   "case_inlays": 33,
-  "case_mass_g": 2619.0,
+  "case_mass_g": 2621.0,
   "case_extent": [
    [
     -265.8,
@@ -74,19 +74,19 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 6735.0,
+  "print_mass_g": 6736.0,
   "not_fit": [],
   "fast": {
-   "entries": 440,
-   "parts": 828,
-   "screws": 444,
-   "inserts": 240,
+   "entries": 452,
+   "parts": 848,
+   "screws": 456,
+   "inserts": 244,
    "tnuts": 105,
    "nuts": 9,
    "brackets": 16,
    "grubs": 12,
-   "plates": 63,
-   "ears": 247,
+   "plates": 65,
+   "ears": 251,
    "pressed": 24,
    "redundant": 23,
    "fails": 0
@@ -168,7 +168,7 @@
    "mat": "алюминий",
    "note": "профиль 2020, 82 мм",
    "qty": 2,
-   "vol": 34178.73627501025,
+   "vol": 34075.73964258295,
    "names": [
     "carriage post lo -1",
     "carriage post lo +1"
@@ -181,7 +181,7 @@
    "mat": "сталь",
    "note": "калиброванный пруток 8 мм, 460 мм",
    "qty": 2,
-   "vol": 45717.79612690924,
+   "vol": 45276.944812824666,
    "names": [
     "carriage rod lo",
     "carriage rod hi"
@@ -194,7 +194,7 @@
    "mat": "алюминий",
    "note": "профиль 2020, 252 мм",
    "qty": 2,
-   "vol": 104913.16376436755,
+   "vol": 104810.16713194025,
    "names": [
     "carriage post hi -1",
     "carriage post hi +1"
@@ -4155,7 +4155,7 @@
    "kind": "print",
    "group": "carriage",
    "mat": "PETG",
-   "note": "храповик перевода строки на валу валика, 39 зуба (втрое против фиксатора), винт на лыске (ред. 0.16)",
+   "note": "храповик перевода строки на валу валика, 39 зуба (втрое против фиксатора), на лыске вала D-образным отверстием с натягом (ред. 0.16; 0.18e: винту в диске 2 мм места нет)",
    "qty": 1,
    "vol": 172.91694879099092,
    "names": [
@@ -6002,7 +6002,7 @@
    "kind": "print",
    "group": "carriage",
    "mat": "PETG",
-   "note": "фиксаторное колесо на валу валика (винт на лыске): 13 вырезов, строка — 4 выреза (ред. 0.16)",
+   "note": "фиксаторное колесо на валу валика (на лыске, D-образным отверстием с натягом): 13 вырезов, строка — 4 выреза (ред. 0.16)",
    "qty": 1,
    "vol": 172.28656927678202,
    "names": [
@@ -6548,7 +6548,7 @@
    "mat": "PETG",
    "note": "щёки и крыша ниши одной деталью (ред. 0.16b: были три), печатается крышей вниз",
    "qty": 1,
-   "vol": 37880.00000000002,
+   "vol": 38187.104326156856,
    "names": [
     "case bay hood"
    ]
@@ -6651,7 +6651,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 10,
-   "vol": 292148.64585495205,
+   "vol": 292446.1866228266,
    "names": [
     "case top tower -1",
     "case top tower +1",
@@ -6672,7 +6672,7 @@
    "mat": "PETG",
    "note": "герб Mírë Nolmeo рельефом (ред. 0.14): вставка в гнездо деки левой башни на уступе; роспись или многоцветная печать; запасной вариант — плоская вставка с наклейкой (data/device/mire_nolmeo_plain_insert.stl)",
    "qty": 1,
-   "vol": 28758.07146031225,
+   "vol": 28736.146093983105,
    "names": [
     "case device relief"
    ]
@@ -6701,9 +6701,9 @@
    "kind": "print",
    "group": "case",
    "mat": "PETG",
-   "note": "пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель)",
+   "note": "пилястра над стойкой каретки с базой, капителью и навершием-звездой: одна деталь, печатается стоя, серебро — сменой прутка на высоте 10 мм (база) и 132 мм (капитель); в наружной стенке — отверстие 13 мм к винту верхнего прутка каретки (ред. 0.18e)",
    "qty": 2,
-   "vol": 183878.1154097303,
+   "vol": 182246.47359974193,
    "names": [
     "case pillar -1",
     "case pillar +1"
@@ -6715,8 +6715,8 @@
    "group": "case",
    "mat": "PETG",
    "note": "накладка шва корпуса: case front wall 1 — case front wall 2, по винту М3 изнутри во вставку М3×3 каждой панели (ред. 0.16b, fasteners.py)",
-   "qty": 21,
-   "vol": 18788.052902927637,
+   "qty": 23,
+   "vol": 20577.388731008876,
    "names": [
     "case seam plate 001",
     "case seam plate 005",
@@ -6738,7 +6738,9 @@
     "case seam plate 062",
     "case seam plate 063",
     "case seam plate 064",
-    "case seam plate 065"
+    "case seam plate 065",
+    "case seam plate 070",
+    "case seam plate 071"
    ]
   },
   {
@@ -7097,8 +7099,8 @@
    "group": "keys",
    "mat": "латунь",
    "note": "резьбовая вставка M3: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
-   "qty": 157,
-   "vol": 4344.9847201442535,
+   "qty": 161,
+   "vol": 4455.684967791241,
    "names": [
     "insert M3 0034",
     "insert M3 0035",
@@ -7256,7 +7258,11 @@
     "insert M3 0410",
     "insert M3 0412",
     "insert M3 0424",
-    "insert M3 0425"
+    "insert M3 0425",
+    "insert M3 0449",
+    "insert M3 0450",
+    "insert M3 0451",
+    "insert M3 0452"
    ]
   },
   {
@@ -7376,8 +7382,8 @@
    "group": "select",
    "mat": "сталь",
    "note": "винт M3×8 с цилиндрической головкой: selector comb — selector post -1 (ред. 0.16b, fasteners.py)",
-   "qty": 159,
-   "vol": 19376.647694283365,
+   "qty": 163,
+   "vol": 19864.110529359674,
    "names": [
     "screw M3 0040",
     "screw M3 0041",
@@ -7537,7 +7543,11 @@
     "screw M3 0405",
     "screw M3 0416",
     "screw M3 0424",
-    "screw M3 0425"
+    "screw M3 0425",
+    "screw M3 0449",
+    "screw M3 0450",
+    "screw M3 0451",
+    "screw M3 0452"
    ]
   },
   {
@@ -8086,6 +8096,51 @@
    "vol": 51.90863059420844,
    "names": [
     "screw M2 0423"
+   ]
+  },
+  {
+   "id": "screwM4x30",
+   "kind": "buy",
+   "group": "frame",
+   "mat": "сталь",
+   "note": "винт M4×30 с цилиндрической головкой: carriage post hi -1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+   "qty": 4,
+   "vol": 1839.505609973504,
+   "names": [
+    "screw M4 0441",
+    "screw M4 0442",
+    "screw M4 0443",
+    "screw M4 0444"
+   ]
+  },
+  {
+   "id": "washerM4_DIN9021",
+   "kind": "buy",
+   "group": "frame",
+   "mat": "сталь",
+   "note": "шайба M4 увеличенная (DIN 9021, Ø12): carriage post hi -1 — carriage rod hi (ред. 0.16b, fasteners.py)",
+   "qty": 4,
+   "vol": 393.2350239617938,
+   "names": [
+    "washer M4 0441",
+    "washer M4 0442",
+    "washer M4 0443",
+    "washer M4 0444"
+   ]
+  },
+  {
+   "id": "screwPTM2x4",
+   "kind": "buy",
+   "group": "case",
+   "mat": "сталь",
+   "note": "винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): case top tower -1 — case device relief (ред. 0.16b, fasteners.py)",
+   "qty": 4,
+   "vol": 116.52525079935441,
+   "names": [
+    "screw M2 0445",
+    "screw M2 0446",
+    "screw M2 0447",
+    "screw M2 0448"
    ]
   },
   {

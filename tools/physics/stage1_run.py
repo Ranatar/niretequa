@@ -210,13 +210,19 @@ def gravity_work(D, att_design, springs):
     return out
 
 
+NONSCREW = ('press', 'spline', 'seat', 'E-clip', 'snap', 'pin', 'rivet', 'hook', 'thread M3', 'thread M4', 'glue', 'solder', 'key', 'via')
+
+
 def missing_list(J, att, mob, D):
     rows = []
     for j in J['joints']:
         if j['type'] == 'rigid' and j['status'] in ('missing', 'described') and j.get('fastener') not in (None, 'print') or \
                 (j['type'] == 'rigid' and j['status'] == 'missing'):
-            rows.append(dict(kind='крепёж стыка', a=j['a'], b=j['b'], status=j['status'], what=j.get('fastener') or '?', doc=j.get('doc', ''),
-                             note=j.get('note', '')))
+            # rev. 0.18e: a joint held by design without a screw (a press fit, a seat, a retaining ring, a snap, a pin,
+            # a rivet, a bent end, a thread) is listed apart: it wants no fastener, only it is not modeled
+            ns = j['status'] == 'described' and (j.get('fastener') or '') in NONSCREW
+            rows.append(dict(kind='соединение без винта (по замыслу)' if ns else 'крепёж стыка', a=j['a'], b=j['b'], status=j['status'],
+                             what=j.get('fastener') or '?', doc=j.get('doc', ''), note=j.get('note', '')))
     for u in att['рабочее']['unheld']:
         if u.get('verdict') in ('падает', 'опрокидывается'):
             rows.append(dict(kind='не держится в рабочем положении', a=', '.join(u['parts'][:3]), b=(u['path'][-1][3] or '') if u.get('path') else '',
@@ -333,6 +339,7 @@ def tex_table(st):
     ej = st['edge_joints']
     L.append(f"жёстких стыков только по ребру или точке / деталей, держащихся только на них & {len(ej['edge_only'])} / {len(ej['hanging'])} \\\\")
     L.append(f"строк в списке недостающего крепежа & {st['n_missing']} \\\\")
+    L.append(f"соединений без винта по замыслу (натяг, гнездо, кольцо, защёлка, штифт), не моделируемых ступенью & {st.get('n_nonscrew', 0)} \\\\")
     return '\n'.join(L) + '\n'
 
 
@@ -370,7 +377,8 @@ def main():
     st['edge_joints'] = edge_joints(Dd)
     print('edge-only rigid joints', len(st['edge_joints']['edge_only']), 'hanging on them', st['edge_joints']['hanging'], flush=True)
     miss = missing_list(Dd['J'], st['readings']['design']['attitudes'], st['mobility'], Dd)
-    st['n_missing'] = len(miss)
+    st['n_missing'] = sum(1 for r in miss if not r['kind'].startswith('соединение без винта'))
+    st['n_nonscrew'] = len(miss) - st['n_missing']
     # axial retention of the revolute joints (step D) from the mobility of the bodies on both sides
     J = Dd['J']; free_ax = {}; axial = {}
     for m in st['mobility']:

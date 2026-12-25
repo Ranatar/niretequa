@@ -274,9 +274,24 @@ def main():
     for e in F.get('fasteners', []):
         built.setdefault(frozenset((e['a'], e['b'])), []).append(e)
     via = {frozenset((r['a'], r['b'])) for r in F.get('redundant', [])}
+    # rev. 0.18e: the case's seam plates and angles are built too (F['plates'], each joins two panels); a panel's
+    # silver relief is a body of its own in the model only for its colour -- in print it is the panel
+    plates = {frozenset((pl['a'], pl['b'])) for pl in F.get('plates', [])}
+    own = lambda n: n[:-6] if n.endswith(' inlay') else n
     for rec in joints:
         k = frozenset((rec['a'], rec['b']))
         if rec.get('type') not in ('rigid', 'planar_rest') or rec.get('source') == 'auto:fastener':
+            continue
+        k2 = frozenset((own(rec['a']), own(rec['b'])))
+        if len(k2) == 1:
+            rec.update(type='rigid', status='modeled', built=True, fastener='print',
+                       basis='рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)')
+            continue
+        if k2 != k and k2 in built:
+            k = k2
+        if k2 in plates and k not in built:
+            rec.update(type='rigid', status='modeled', built=True, fastener='seam plate',
+                       basis='шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)')
             continue
         if k in built:
             es = built[k]
@@ -298,6 +313,26 @@ def main():
             rec.update(type='rigid', status='modeled', built=True, fastener='via',
                        basis='деталь привинчена к соседней части основания, а части основания — к профилям рамы: '
                              'одно тело через построенный крепёж (ред. 0.18e)')
+    # rev. 0.18e: a fixed joint with a screw named but not built whose two parts are one body already through the
+    # joints built (screws, plates, press fits, prints) needs no screw of its own
+    par_ = {}
+
+    def root_(x):
+        par_.setdefault(x, x)
+        while par_[x] != x:
+            par_[x] = par_[par_[x]]
+            x = par_[x]
+        return x
+    for g in ground[1:]:
+        par_[root_(g)] = root_(ground[0])
+    for rec in joints:
+        if rec.get('type') == 'rigid' and rec.get('status') == 'modeled':
+            par_[root_(rec['a'])] = root_(rec['b'])
+    for rec in joints:
+        if rec.get('type') == 'rigid' and rec.get('status') in ('described', 'missing') and str(rec.get('fastener') or '').startswith('screw') \
+                and root_(rec['a']) == root_(rec['b']):
+            rec.update(status='modeled', built=True, fastener='via',
+                       basis='детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)')
     joints = manual + joints
     out = dict(version=1, model_revision='0.12', ground=ground, deformable=sorted(dfm), bodies_override={}, joints=joints)
     json.dump(out, open(path, 'w'), ensure_ascii=False, indent=1)

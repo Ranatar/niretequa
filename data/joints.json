@@ -583,15 +583,16 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "деталь на профиле 2020: винт М5 с Т-гайкой не построен",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "нижний торец вала спуска на верхней грани заднего профиля: упор вала вдоль оси; вал вращается в кронштейне (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M5 + T-nut",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 225.0
+   "cover_deg": 225.0,
+   "override": true
   },
   {
    "a": "frame back",
@@ -3416,15 +3417,17 @@
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "пруток каретки торцом в стойку: винт М4 с низкой головкой снаружи сквозь стойку в резьбу торца прутка, под головкой увеличенная шайба на кромках паза (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
+   "fastener": "screw M4",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 240.0
+   "basis": "крепёж построен: 1 × screw M4 (fasteners.py)",
+   "cover_deg": 240.0,
+   "override": true,
+   "built": true
   },
   {
    "a": "carriage post lo -1",
@@ -3503,20 +3506,52 @@
    "basis": "крепёж в модели: Т-гайка M5 для паза 6 профиля 2020"
   },
   {
+   "a": "carriage post lo -1",
+   "b": "screw M4 0443",
+   "gap": 0.0,
+   "overlap": 51.498,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage post lo -1",
+   "b": "washer M4 0443",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "washerM4_DIN9021",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: шайба M4 увеличенная (DIN 9021, Ø12)"
+  },
+  {
    "a": "carriage post lo +1",
    "b": "carriage rod lo",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "пруток каретки торцом в стойку: винт М4 с низкой головкой снаружи сквозь стойку в резьбу торца прутка, под головкой увеличенная шайба на кромках паза (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
+   "fastener": "screw M4",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 240.0
+   "basis": "крепёж построен: 1 × screw M4 (fasteners.py)",
+   "cover_deg": 240.0,
+   "override": true,
+   "built": true
   },
   {
    "a": "carriage post lo +1",
@@ -3547,6 +3582,36 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: Т-гайка M5 для паза 6 профиля 2020"
+  },
+  {
+   "a": "carriage post lo +1",
+   "b": "screw M4 0444",
+   "gap": 0.0,
+   "overlap": 51.498,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage post lo +1",
+   "b": "washer M4 0444",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "washerM4_DIN9021",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: шайба M4 увеличенная (DIN 9021, Ø12)"
   },
   {
    "a": "carriage rod lo",
@@ -3653,20 +3718,52 @@
    "source": "auto:pose"
   },
   {
+   "a": "carriage rod lo",
+   "b": "screw M4 0443",
+   "gap": 0.0,
+   "overlap": 110.213,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage rod lo",
+   "b": "screw M4 0444",
+   "gap": 0.0,
+   "overlap": 110.213,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
    "a": "carriage post hi -1",
    "b": "carriage rod hi",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "пруток каретки торцом в стойку: винт М4 с низкой головкой снаружи сквозь стойку в резьбу торца прутка, под головкой увеличенная шайба на кромках паза (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
+   "fastener": "screw M4",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 240.0
+   "basis": "крепёж построен: 1 × screw M4 (fasteners.py)",
+   "cover_deg": 240.0,
+   "override": true,
+   "built": true
   },
   {
    "a": "carriage post hi -1",
@@ -3699,20 +3796,52 @@
    "basis": "крепёж в модели: винт M5×35 потайной"
   },
   {
+   "a": "carriage post hi -1",
+   "b": "screw M4 0441",
+   "gap": 0.0,
+   "overlap": 51.498,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage post hi -1",
+   "b": "washer M4 0441",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "washerM4_DIN9021",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: шайба M4 увеличенная (DIN 9021, Ø12)"
+  },
+  {
    "a": "carriage post hi +1",
    "b": "carriage rod hi",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "пруток каретки торцом в стойку: винт М4 с низкой головкой снаружи сквозь стойку в резьбу торца прутка, под головкой увеличенная шайба на кромках паза (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
+   "fastener": "screw M4",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 240.0
+   "basis": "крепёж построен: 1 × screw M4 (fasteners.py)",
+   "cover_deg": 240.0,
+   "override": true,
+   "built": true
   },
   {
    "a": "carriage post hi +1",
@@ -3743,6 +3872,36 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт M5×35 потайной"
+  },
+  {
+   "a": "carriage post hi +1",
+   "b": "screw M4 0442",
+   "gap": 0.0,
+   "overlap": 51.498,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage post hi +1",
+   "b": "washer M4 0442",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "washerM4_DIN9021",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: шайба M4 увеличенная (DIN 9021, Ø12)"
   },
   {
    "a": "carriage rod hi",
@@ -3847,6 +4006,36 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "carriage rod hi",
+   "b": "screw M4 0441",
+   "gap": 0.0,
+   "overlap": 110.213,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "carriage rod hi",
+   "b": "screw M4 0442",
+   "gap": 0.0,
+   "overlap": 110.213,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
   },
   {
    "a": "frame cross pivot",
@@ -14345,14 +14534,15 @@
    "gap": 0.2,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "качалка спуска поворачивается на штифте в стойке, щёки стойки держат её вдоль оси (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "override": true
   },
   {
    "a": "cycle trip lever",
@@ -20329,11 +20519,12 @@
    "note": "стык неподвижных деталей: вид крепежа не назван",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "в примечании: «запрессов»",
-   "cover_deg": 0.0
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "cover_deg": 0.0,
+   "built": true
   },
   {
    "a": "sector axis",
@@ -20600,15 +20791,16 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "подъёмник свободно на оси собачек: на нём ножки пружин собачек, его поворачивает трос сброса (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "revolute",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "memory pawl shaft",
@@ -20678,11 +20870,12 @@
    "note": "стык неподвижных деталей: вид крепежа не назван",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "cover_deg": 0.0,
+   "built": true
   },
   {
    "a": "memory pawl shaft",
@@ -21051,15 +21244,16 @@
    "gap": 0.049,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "ось повторителей проходит сквозь хомут; хомут привинчен к гребёнке клавиш винтом М2 (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "W follower",
@@ -33762,15 +33956,16 @@
    "gap": 0.0319,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "ролик троса вращается на своей оси (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "revolute",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "read slide pulley B",
@@ -33875,15 +34070,16 @@
    "gap": 0.0319,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "ролик троса вращается на своей оси (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "revolute",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "read slide pulley C",
@@ -34103,15 +34299,16 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "ось коромысла чтения запрессована в стойку; коромысло качается на ней (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
+   "fastener": "press",
    "status": "described",
    "source": "doc",
    "basis": "в примечании: «винт»",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "read rocker bracket",
@@ -36159,14 +36356,15 @@
    "gap": 0.0,
    "overlap": -0.0,
    "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "соседние детали на валу валика: одна свободна на валу (шестерня, качалка), другая на нём закреплена; касание торцами или собачки о зубья (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
-   "basis": "в примечании: «винт»"
+   "basis": "в примечании: «винт»",
+   "override": true
   },
   {
    "a": "line space pinion",
@@ -36204,14 +36402,15 @@
    "gap": 0.0053,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "зацепление рейки и шестерни m1 (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "override": true,
    "audit": "рейка в зацеплении с шестерней"
   },
   {
@@ -36284,14 +36483,15 @@
    "gap": 0.0211,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "соседние детали на валу валика: одна свободна на валу (шестерня, качалка), другая на нём закреплена; касание торцами или собачки о зубья (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
-   "basis": "в примечании: «винт»"
+   "basis": "в примечании: «винт»",
+   "override": true
   },
   {
    "a": "line space ratchet",
@@ -36299,15 +36499,16 @@
    "gap": 0.0494,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "храповик посажен на лыску вала D-образным отверстием с натягом: для установочного винта диск толщиной 2 мм мал (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
+   "fastener": "press",
    "status": "described",
    "source": "doc",
    "basis": "в примечании: «винт»",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "line space pawl",
@@ -36494,15 +36695,16 @@
    "gap": 0.049,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "ось рычага возврата в отверстии кронштейна направляющей, по обе стороны стопорные кольца (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
+   "fastener": "E-clip",
    "status": "described",
    "source": "doc",
    "basis": "в примечании: «винт»",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "line space guide",
@@ -39849,15 +40051,16 @@
    "gap": 0.0483,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "ось клавиши освобождения запрессована в щёки кронштейна; клавиша качается на ней (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
+   "fastener": "press",
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "carriage release bracket",
@@ -40243,15 +40446,16 @@
    "gap": 0.0283,
    "overlap": 0.0,
    "allow": false,
-   "doc": "main.tex §«Перечень покупного»: «Пружины, крепёж рамы и стыков … в перечень не входят» — крепёж задуман, но не назван и не построен",
-   "note": "стык неподвижных деталей: вид крепежа не назван",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "храповик на оси барабана; от поворота его держат два штифта в колесо завода, напрессованное на ось (ред. 0.18e)",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3",
+   "fastener": "pin",
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 0.0
+   "cover_deg": 0.0,
+   "override": true
   },
   {
    "a": "barrel arbor",
@@ -43755,14 +43959,15 @@
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
-   "note": "сборка каретки: торцевые стенки на винтах М3 к трубе, валику и рейке, LM8UU в запрессовку, щёчки и кронштейны на М3 (ред. 0.14)",
+   "doc": "main.tex §«Что нового в редакции 0.18e»",
+   "note": "соседние детали на валу валика: одна свободна на валу (шестерня, качалка), другая на нём закреплена; касание торцами или собачки о зубья (ред. 0.18e)",
    "range": {},
-   "type": "rigid",
-   "fastener": "screw M3",
+   "type": "contact_only",
+   "fastener": null,
    "status": "described",
    "source": "doc",
-   "basis": "в примечании: «винт»"
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "override": true
   },
   {
    "a": "shift detent wheel",
@@ -47391,7 +47596,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1",
@@ -47403,10 +47609,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1",
@@ -47418,10 +47625,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1",
@@ -47433,10 +47641,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1",
@@ -47448,10 +47657,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1",
@@ -47479,10 +47689,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1",
@@ -47704,10 +47915,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 1 inlay",
@@ -47719,10 +47931,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2",
@@ -47737,7 +47950,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2",
@@ -47749,10 +47963,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2",
@@ -47764,10 +47979,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2",
@@ -47795,10 +48011,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2",
@@ -47810,10 +48027,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2",
@@ -48125,10 +48343,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 2 inlay",
@@ -48140,10 +48359,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 3",
@@ -48158,7 +48378,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 3",
@@ -48170,10 +48391,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 3",
@@ -48185,10 +48407,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 3",
@@ -48216,10 +48439,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case front wall 3",
@@ -48444,7 +48668,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48456,10 +48681,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48471,10 +48697,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48502,10 +48729,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48517,10 +48745,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48532,10 +48761,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48547,10 +48777,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1",
@@ -48817,10 +49048,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 1 inlay",
@@ -48832,10 +49064,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2",
@@ -48850,7 +49083,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2",
@@ -48862,10 +49096,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2",
@@ -48877,10 +49112,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2",
@@ -48908,10 +49144,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2",
@@ -48923,10 +49160,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2",
@@ -49103,10 +49341,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 2 inlay",
@@ -49118,10 +49357,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49136,7 +49376,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49148,10 +49389,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49179,10 +49421,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49194,10 +49437,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49209,10 +49453,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49224,10 +49469,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case right wall 3",
@@ -49494,10 +49740,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49512,7 +49759,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49524,10 +49772,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49539,10 +49788,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49554,10 +49804,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49585,10 +49836,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49600,10 +49852,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49615,10 +49868,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49630,10 +49884,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1",
@@ -49900,10 +50155,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1 inlay",
@@ -49915,10 +50171,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 1 inlay",
@@ -49930,10 +50187,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2",
@@ -49948,7 +50206,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2",
@@ -49960,10 +50219,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2",
@@ -49975,10 +50235,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2",
@@ -50006,10 +50267,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2",
@@ -50021,10 +50283,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2",
@@ -50291,10 +50554,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 2 inlay",
@@ -50306,10 +50570,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50324,7 +50589,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50352,10 +50618,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50367,10 +50634,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50382,10 +50650,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50397,10 +50666,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50412,10 +50682,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case left wall 3",
@@ -50775,7 +51046,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 1",
@@ -50787,10 +51059,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 1",
@@ -50802,10 +51075,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 1",
@@ -50833,10 +51107,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 1",
@@ -51058,10 +51333,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 1 inlay",
@@ -51073,10 +51349,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 2",
@@ -51091,7 +51368,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 2",
@@ -51103,10 +51381,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 2",
@@ -51134,10 +51413,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 2",
@@ -51269,10 +51549,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4",
@@ -51287,7 +51568,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4",
@@ -51299,10 +51581,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4",
@@ -51314,10 +51597,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4",
@@ -51329,10 +51613,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4",
@@ -51360,10 +51645,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4",
@@ -51495,10 +51781,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4 inlay",
@@ -51510,10 +51797,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 4 inlay",
@@ -51525,10 +51813,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 5",
@@ -51543,7 +51832,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 5",
@@ -51571,10 +51861,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case back wall 5",
@@ -51799,7 +52090,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case bay back",
@@ -51826,10 +52118,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case bay hood",
@@ -51841,10 +52134,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case bay hood",
@@ -51856,10 +52150,101 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
+  },
+  {
+   "a": "case bay hood",
+   "b": "case seam plate 070",
+   "gap": 0.02,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case bay hood",
+   "b": "case seam plate 071",
+   "gap": 0.02,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case bay hood",
+   "b": "screw M3 0450",
+   "gap": 0.0,
+   "overlap": 34.304,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "case bay hood",
+   "b": "insert M3 0450",
+   "gap": 0.0,
+   "overlap": 27.565,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "case bay hood",
+   "b": "screw M3 0452",
+   "gap": 0.0,
+   "overlap": 34.304,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "case bay hood",
+   "b": "insert M3 0452",
+   "gap": 0.0,
+   "overlap": 27.565,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
   },
   {
    "a": "case standoff side -1 -360",
@@ -52489,7 +52874,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 1",
@@ -52501,10 +52887,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 1",
@@ -52516,10 +52903,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 1",
@@ -52591,10 +52979,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 1",
@@ -52786,10 +53175,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 1 inlay",
@@ -52801,10 +53191,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 2",
@@ -52819,7 +53210,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 2",
@@ -52891,10 +53283,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard strip 2",
@@ -53089,7 +53482,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1",
@@ -53116,10 +53510,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1",
@@ -53131,10 +53526,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1",
@@ -53146,10 +53542,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1",
@@ -53238,10 +53635,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1",
@@ -53434,10 +53832,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1 inlay",
@@ -53449,10 +53848,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1 fascia inlay",
@@ -53464,10 +53864,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1 fascia inlay",
@@ -53479,10 +53880,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 1 fascia inlay",
@@ -53494,10 +53896,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 2",
@@ -53512,7 +53915,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 2",
@@ -53632,10 +54036,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case keyboard deck 2",
@@ -53812,10 +54217,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case deck rest -120",
@@ -53890,7 +54296,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower front -1",
@@ -53902,10 +54309,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower front -1",
@@ -53917,10 +54325,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower front -1",
@@ -54112,10 +54521,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall -1",
@@ -54127,10 +54537,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall -1",
@@ -54142,10 +54553,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall -1",
@@ -54157,10 +54569,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall -1",
@@ -54340,7 +54753,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower front +1",
@@ -54352,10 +54766,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower front +1",
@@ -54367,10 +54782,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower front +1",
@@ -54562,10 +54978,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall +1",
@@ -54577,10 +54994,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall +1",
@@ -54592,10 +55010,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case tower wall +1",
@@ -54775,7 +55194,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top tower -1",
@@ -54802,10 +55222,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top tower -1",
@@ -54817,10 +55238,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top tower -1",
@@ -54832,10 +55254,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "screw M2 thread-forming",
+   "status": "modeled",
    "source": "doc",
-   "basis": "в примечании: «клей»"
+   "basis": "крепёж построен: 4 × screw M2 thread-forming (fasteners.py)",
+   "built": true
   },
   {
    "a": "case top tower -1",
@@ -55207,10 +55630,71 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "в примечании: «клей»"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
+  },
+  {
+   "a": "case top tower -1 ledge",
+   "b": "screw M2 0445",
+   "gap": 0.0,
+   "overlap": 2.351,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case top tower -1 ledge",
+   "b": "screw M2 0446",
+   "gap": 0.0,
+   "overlap": 2.351,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case top tower -1 ledge",
+   "b": "screw M2 0447",
+   "gap": 0.0,
+   "overlap": 2.351,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case top tower -1 ledge",
+   "b": "screw M2 0448",
+   "gap": 0.0,
+   "overlap": 2.351,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
   },
   {
    "a": "case top tower +1",
@@ -55225,7 +55709,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top tower +1",
@@ -55237,10 +55722,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top tower +1",
@@ -55252,10 +55738,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top tower +1",
@@ -55630,7 +56117,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -55642,10 +56130,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -55657,10 +56146,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -55672,10 +56162,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -55687,10 +56178,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -55702,10 +56194,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -55717,10 +56210,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1",
@@ -56017,10 +56511,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band -1 inlay",
@@ -56032,10 +56527,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band +1",
@@ -56050,7 +56546,8 @@
    "fastener": "print",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "одна печать (вставка или часть корпусной детали)"
+   "basis": "рельеф печатается вместе со своей панелью: отдельное тело в модели только ради цвета (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band +1",
@@ -56062,10 +56559,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band +1",
@@ -56077,10 +56575,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band +1",
@@ -56108,10 +56607,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top band +1",
@@ -56438,10 +56938,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top side -1",
@@ -56485,10 +56986,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top side -1",
@@ -56770,10 +57272,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "seam plate",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "шов скреплён накладкой или уголком на винтах М3 (fasteners.py, ред. 0.16b; учтено с ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top side +1",
@@ -56817,10 +57320,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top side +1",
@@ -57102,10 +57606,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top pit -1",
@@ -57133,10 +57638,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top pit -1",
@@ -57419,10 +57925,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top pit +1",
@@ -57450,10 +57957,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top pit +1",
@@ -57736,10 +58244,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top back -1",
@@ -57761,15 +58270,15 @@
    "a": "case top back -1",
    "b": "case lip 7",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": 4.782,
    "allow": true,
-   "doc": "§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»",
-   "note": "шов панелей: накладка на винтах М3 — не построена",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "source": "doc",
+   "source": "auto:geom",
    "basis": "крепёж построен: 2 × screw M3 thread-forming (fasteners.py)",
    "built": true
   },
@@ -57783,10 +58292,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top back -1",
@@ -57803,6 +58313,21 @@
    "source": "doc",
    "basis": "крепёж построен: 2 × screw M3 + insert (fasteners.py)",
    "built": true
+  },
+  {
+   "a": "case top back -1",
+   "b": "case seam plate 070",
+   "gap": 0.02,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
   },
   {
    "a": "case top back -1",
@@ -57895,6 +58420,36 @@
    "basis": "крепёж в модели: винт для пластика M3×8 (саморез с метрическим шагом; резьба не рисуется"
   },
   {
+   "a": "case top back -1",
+   "b": "screw M3 0449",
+   "gap": 0.0,
+   "overlap": 34.304,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "case top back -1",
+   "b": "insert M3 0449",
+   "gap": 0.0,
+   "overlap": 27.564,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
    "a": "case top back +1",
    "b": "case lip 6",
    "gap": 0.0,
@@ -57920,24 +58475,25 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case top back +1",
    "b": "case lip 8",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": 4.782,
    "allow": true,
-   "doc": "§«Корпус»: «швы скрепляются накладками на винтах (в модели их нет)»",
-   "note": "шов панелей: накладка на винтах М3 — не построена",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "source": "doc",
+   "source": "auto:geom",
    "basis": "крепёж построен: 2 × screw M3 thread-forming (fasteners.py)",
    "built": true
   },
@@ -57956,6 +58512,21 @@
    "source": "doc",
    "basis": "крепёж построен: 2 × screw M3 thread-forming (fasteners.py)",
    "built": true
+  },
+  {
+   "a": "case top back +1",
+   "b": "case seam plate 071",
+   "gap": 0.02,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
   },
   {
    "a": "case top back +1",
@@ -58033,6 +58604,96 @@
    "basis": "крепёж в модели: винт для пластика M3×8 (саморез с метрическим шагом; резьба не рисуется"
   },
   {
+   "a": "case top back +1",
+   "b": "screw M3 0451",
+   "gap": 0.0,
+   "overlap": 34.304,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "case top back +1",
+   "b": "insert M3 0451",
+   "gap": 0.0,
+   "overlap": 27.564,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x5",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "case device relief",
+   "b": "screw M2 0445",
+   "gap": 0.0,
+   "overlap": 5.481,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case device relief",
+   "b": "screw M2 0446",
+   "gap": 0.0,
+   "overlap": 5.481,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case device relief",
+   "b": "screw M2 0447",
+   "gap": 0.0,
+   "overlap": 5.481,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case device relief",
+   "b": "screw M2 0448",
+   "gap": 0.0,
+   "overlap": 5.481,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwPTM2x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт для пластика M2×4 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
    "a": "case lip 1",
    "b": "case lip 2",
    "gap": 0.0,
@@ -58042,10 +58703,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case lip 1",
@@ -58057,10 +58719,11 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "case lip 1",
@@ -58390,10 +59053,26 @@
    "note": "шов панелей: накладка на винтах М3 — не построена",
    "range": {},
    "type": "rigid",
-   "fastener": "screw M3 + insert",
-   "status": "described",
+   "fastener": "via",
+   "status": "modeled",
    "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
+  },
+  {
+   "a": "case lip 7",
+   "b": "case seam plate 070",
+   "gap": 0.02,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
   },
   {
    "a": "case lip 7",
@@ -58439,6 +59118,21 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт для пластика M2×10 (саморез с метрическим шагом; резьба не рисуется"
+  },
+  {
+   "a": "case lip 8",
+   "b": "case seam plate 071",
+   "gap": 0.02,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
   },
   {
    "a": "case lip 8",
@@ -62564,6 +63258,126 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: уголок шва корпуса"
+  },
+  {
+   "a": "case seam plate 070",
+   "b": "screw M3 0449",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 070",
+   "b": "insert M3 0449",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 070",
+   "b": "screw M3 0450",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 070",
+   "b": "insert M3 0450",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 071",
+   "b": "screw M3 0451",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 071",
+   "b": "insert M3 0451",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 071",
+   "b": "screw M3 0452",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
+  },
+  {
+   "a": "case seam plate 071",
+   "b": "insert M3 0452",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "case_seam_strip",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: накладка шва корпуса"
   },
   {
    "a": "bracket M5 0001",
@@ -68654,6 +69468,126 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт M3×8 потайной"
+  },
+  {
+   "a": "screw M4 0441",
+   "b": "washer M4 0441",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M4 0442",
+   "b": "washer M4 0442",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M4 0443",
+   "b": "washer M4 0443",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M4 0444",
+   "b": "washer M4 0444",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM4x30",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M4×30 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0449",
+   "b": "insert M3 0449",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0450",
+   "b": "insert M3 0450",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0451",
+   "b": "insert M3 0451",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0452",
+   "b": "insert M3 0452",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
   },
   {
    "a": "sheath read B",
