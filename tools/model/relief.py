@@ -2,7 +2,8 @@
 
 * part numbers: the part's running number, debossed 0.6 mm into its top face (in print orientation) or, if the top
   has no room, into the face on the bed (mirrored, so it reads from below); at least 1.2 mm of solid stays under the
-  text; text 3..6 mm high (PT Sans Bold); a part with no flat room for 3.5 mm digits gets no number;
+  text; text 3..6 mm high (rev. 0.18e: straight strokes as on the postal index, seg_text; were PT Sans Bold); a part
+  with no flat room for 3.5 mm digits gets no number;
 * key legends: the key's glyphs debossed into the cap top: the lower register large (lower left), the upper small
   (upper right); service keys get a symbol (DejaVu Sans Bold), the space bars "4u" / "6u".
 Text outlines come from the fonts as shapely geometry; strokes of the tengwar are thickened to 0.8 mm at their size
@@ -62,6 +63,42 @@ def text_geom(text, path=SANS, height=5.0, cap=True):
         ref = upm
     s = height / ref
     return affinity.scale(g, s, s, origin=(0, 0)).buffer(0)
+
+
+# rev. 0.18e: numbers in straight strokes, as the digits of the postal index template: a box of two squares, its sides,
+# its middle line and two diagonals (from the upper right corner to the middle of the left side, from the middle of the
+# right side to the lower left corner). The outlines are a few straight edges: the PT Sans digits had hundreds of
+# points on their curves, and the base's tiles, with a number by every hole, came to 4-8 MB of STL each.
+SEG_W = 0.55            # the digit's width to its height
+SEG_GAP = 0.32          # the space between digits to the height
+SEG_STROKE = (0.8, 0.13)  # the stroke: at least 0.8 mm (two lines of a 0.4 mm nozzle), else this part of the height
+_SEG = {'T': ('TL', 'TR'), 'M': ('ML', 'MR'), 'B': ('BL', 'BR'), 'LU': ('TL', 'ML'), 'LL': ('ML', 'BL'),
+        'RU': ('TR', 'MR'), 'RL': ('MR', 'BR'), 'DU': ('TR', 'ML'), 'DL': ('MR', 'BL'),
+        'MV1': ('TL', 'BC'), 'MV2': ('TR', 'BC')}
+SEG_CHARS = {'0': ('T', 'B', 'LU', 'LL', 'RU', 'RL'), '1': ('DU', 'RU', 'RL'), '2': ('T', 'RU', 'DL', 'B'),
+             '3': ('T', 'DU', 'M', 'RL', 'B'), '4': ('LU', 'M', 'RU', 'RL'), '5': ('T', 'LU', 'M', 'RL', 'B'),
+             '6': ('DU', 'LL', 'M', 'RL', 'B'), '7': ('T', 'DU', 'LL'), '8': ('T', 'M', 'B', 'LU', 'LL', 'RU', 'RL'),
+             '9': ('T', 'LU', 'RU', 'M', 'DL'), 'M': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2'), 'М': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2')}
+
+
+def seg_text(text, height=5.0):
+    """The string in straight strokes (SEG_CHARS), y up, origin at the left of the baseline, `height` the digits'
+    height -- as text_geom gives it. Characters it has no strokes for are left out."""
+    from shapely.geometry import LineString
+    w = SEG_W * height
+    sw = max(SEG_STROKE[0], SEG_STROKE[1] * height)
+    e = sw / 2
+    out, x = [], 0.0
+    for ch in text:
+        segs = SEG_CHARS.get(ch)
+        if segs is None:
+            continue
+        P_ = {'TL': (x + e, height - e), 'TR': (x + w - e, height - e), 'ML': (x + e, height / 2), 'MR': (x + w - e, height / 2),
+              'BL': (x + e, e), 'BR': (x + w - e, e), 'BC': (x + w / 2, height / 2)}
+        g = unary_union([LineString([P_[a_], P_[b_]]).buffer(e, cap_style=3, join_style=2) for a_, b_ in (_SEG[s_] for s_ in segs)])
+        out.append(g.intersection(sbox(x, 0.0, x + w, height)))
+        x += w + SEG_GAP * height
+    return unary_union(out).buffer(0) if out else None
 
 
 def tengwar_geom(item, em, pmin=0.8):
@@ -217,12 +254,12 @@ def _number_part(mesh, n, bottom_only=False):
         return None if r.is_empty else r
     # top face
     r = None if bottom_only else region(ztop - 0.05, ztop - DEPTH - FLOOR)
-    pl = _place(r, lambda h: text_geom(label, SANS, h)) if r is not None else None
+    pl = _place(r, lambda h: seg_text(label, h)) if r is not None else None
     if pl is not None:
         return _num_apply(mesh, 'top', pl), 'top', pl
     # the face on the bed: the text is mirrored so it reads from below
     r = region(zbot + 0.05, zbot + DEPTH + FLOOR)
-    pl = _place(r, lambda h: affinity.scale(text_geom(label, SANS, h), -1, 1, origin=(0, 0)))
+    pl = _place(r, lambda h: affinity.scale(seg_text(label, h), -1, 1, origin=(0, 0)))
     if pl is not None:
         return _num_apply(mesh, 'bottom', pl), 'bottom', pl
     return mesh, None, None
@@ -236,7 +273,7 @@ def number_rear(mesh, n, height=3.0):
     # the cap block: the top 8 mm (the stem below is narrower and is not on this face)
     z1 = hi[2]; z0 = z1 - 8.0
     h = min(height, (z1 - z0) - 2 * MARGIN - 0.6)
-    g = text_geom(str(n), SANS, h)
+    g = seg_text(str(n), h)
     if g is None:
         return mesh, None
     b = g.bounds

@@ -263,7 +263,7 @@ def tile_labels(k, num_of):
     profs = unary_union([sbox(b[0], b[2], b[1], b[3]) for b, ax in profile_boxes().values()])
 
     def put(text, h, x, y, taken, area, mirror):
-        g = relief.text_geom(text, relief.SANS, h)
+        g = relief.seg_text(text, h)
         if g is None:
             return None
         b = g.bounds
@@ -307,7 +307,7 @@ def tile_labels(k, num_of):
             done = False
             for a in range(0, 360, 30):
                 import math as _m
-                g = relief.text_geom(own, relief.SANS, LABEL_H['own'])
+                g = relief.seg_text(own, LABEL_H['own'])
                 b = g.bounds
                 g = affinity.scale(affinity.translate(g, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2), -1, 1, origin=(0, 0))
                 g = affinity.translate(g, cx + r * _m.cos(_m.radians(a)), cy + r * _m.sin(_m.radians(a)))
