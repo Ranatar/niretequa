@@ -109,6 +109,26 @@ def _rebored(p):
     return q
 stl_parts = [_rebored(p) for p in parts]
 view_parts = [dataclasses.replace(p, mesh=_view_m[p.name]) if p.name in _view_m else p for p in parts]
+# rev. 0.18f: every mesh that leaves the build is cleaned (geo.clean) and checked (geo.faults); the build stops on a fault
+MESH_FAULTS = []
+
+
+def _out_mesh(name, m, scale=1.0):
+    """the cleaned mesh of m as arrays, as the file will hold it (float32, in mm * scale); its faults are kept"""
+    V, F = geo.to_arrays(geo.clean(m))
+    bad = geo.faults((V * scale).astype(np.float32).astype(float) / scale, F)
+    if bad:
+        MESH_FAULTS.append((name, bad))
+    return V, F
+
+
+def _stop_on_faults(where):
+    if MESH_FAULTS:
+        for n_, b_ in MESH_FAULTS:
+            print('  mesh fault:', where, n_, b_)
+        raise SystemExit(f'{where}: {len(MESH_FAULTS)} meshes with faults (geo.faults)')
+
+
 print('bores: cut', len(_cuts), 'left', len(_left), 'split', len(_split_s) + len(_split_v), 'printables not rebuilt', _no_rebuild)
 
 # ------------------------------------------------------------------ BOM
@@ -182,11 +202,12 @@ for i, (sig, u) in enumerate(progress.track("Нумерация и экспор�
     base = SAFE(u['names'][0].replace(' ', '_'))
     suf = f"_p{u['piece'] + 1}" if u['npcs'] > 1 else ''
     fn = f"{num_}_{SAFE(u['bom'])}__{base}{suf}" + (f"_x{len(u['names'])}" if len(u['names']) > 1 else '') + '.stl'
-    V, F = geo.to_arrays(mm)
+    V, F = _out_mesh(fn, mm)
     trimesh.Trimesh(V, F, process=False).export(os.path.join(out, 'stl', fn))
     fit_rows.append(dict(num=num_, file=fn, bom=u['bom'], qty=len(u['names']), dims=[round(float(d), 1) for d in dims], fits=bool(fits),
                          vol=round(float(u['vol']), 0), mass=round(float(u['vol']) * DENS, 1), first=u['names'][0], names=u['names'],
                          number_on=where, bodies=bodies))
+_stop_on_faults('stl')
 print('base tiles: labels without room:', _SUP.LABEL_MISS or 'none')
 json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii=False, indent=1)
 relief.numbers_prune()           # rev. 0.16a: the numbers' cache keeps only this build's parts
@@ -325,7 +346,7 @@ def _export_kind(kind, sub, pick=lambda p: True):
             _nb = len(_cs)
             assert _nb == 1, f"{u['names'][0]}: {_nb} bodies"
             mm = _cs[0]
-        V, F = geo.to_arrays(mm)
+        V, F = _out_mesh(sub + '/' + fn, mm)
         trimesh.Trimesh(V, F, process=False).export(os.path.join(d, fn + '.stl'))
         rows.append(dict(file=fn + '.stl', bom=u['bom'], qty=len(u['names']), names=u['names'], mat=u['mat'], note=u['note'],
                          dims=[round(float(b[3] - b[0]), 1), round(float(b[4] - b[1]), 1), round(float(b[5] - b[2]), 1)]))
@@ -334,6 +355,7 @@ def _export_kind(kind, sub, pick=lambda p: True):
 # feet.py) in a folder of their own, gen/model/stl_fast; the other bought parts stay in stl_buy
 stock = dict(cut=_export_kind('cut', 'stl_cut'), buy=_export_kind('buy', 'stl_buy', lambda p: not FAST_NAME.match(p.name)),
              fast=_export_kind('buy', 'stl_fast', lambda p: bool(FAST_NAME.match(p.name))))
+_stop_on_faults('stl of stock parts')
 json.dump(stock, open(os.path.join(out, 'stock_parts.json'), 'w'), ensure_ascii=False, indent=1)
 print('stl of stock parts: cut', len(stock['cut']), 'buy', len(stock['buy']), 'fasteners', len(stock['fast']))
 # rev. 0.12a: the device is a decal (data/device/*.svg), not parts: no colour files
@@ -359,14 +381,43 @@ print('stl written', round(time.time() - t0))
 parts = view_parts          # rev. 0.15: from here on (the assembly, the pictures at rest) with the holes cut
 progress.note("Экспорт сборочной модели GLB")
 scene = trimesh.Scene()
+# rev. 0.18f: the colour is a material's (glTF: baseColorFactor is linear, the palette is sRGB; as vertex colours, which
+# glTF takes for linear, the model came out too light), and the sheet of paper is left out: it is no part of the machine
+def _linear(c):
+    c = np.asarray(c, float) / 255.0
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+_mats = {}
 for p in parts:
-    V, F = geo.to_arrays(p.mesh)
+    if p.name == 'paper':
+        continue
+    V, F = _out_mesh(p.name, p.mesh, 1e-3)
     if len(F) == 0:
         continue
+    if p.color not in _mats:
+        _mats[p.color] = trimesh.visual.material.PBRMaterial(name='rgb_%02x%02x%02x' % tuple(p.color), metallicFactor=0.0, roughnessFactor=0.7,
+                                                             baseColorFactor=[float(x) for x in _linear(p.color)] + [1.0])
     tm = trimesh.Trimesh(V / 1000.0, F, process=False)
-    tm.visual = trimesh.visual.ColorVisuals(tm, face_colors=np.tile(np.r_[p.color, 255], (len(F), 1)).astype(np.uint8))
+    tm.visual = trimesh.visual.TextureVisuals(material=_mats[p.color])
     scene.add_geometry(tm, node_name=p.name, geom_name=p.name)
-scene.export(os.path.join(out, 'tpm2_assembly.glb'))
+_stop_on_faults('glb')
+def _exact_colours(glb):
+    """trimesh keeps a material's colour in 8 bits, too coarse for a dark linear one: the exact numbers put into the file"""
+    import struct
+    n = struct.unpack('<I', glb[12:16])[0]
+    J = json.loads(glb[20:20 + n])
+    want = {m.name: [round(float(x), 6) for x in _linear(c)] + [1.0] for c, m in _mats.items()}
+    for m in J['materials']:
+        m['pbrMetallicRoughness']['baseColorFactor'] = want[m['name']]
+    t = json.dumps(J, separators=(',', ':')).encode()
+    t += b' ' * (-len(t) % 4)
+    rest = glb[20 + n:]
+    return struct.pack('<4sII', b'glTF', 2, 20 + len(t) + len(rest)) + struct.pack('<I4s', len(t), b'JSON') + t + rest
+
+
+with open(os.path.join(out, 'tpm2_assembly.glb'), 'wb') as f_:
+    f_.write(_exact_colours(scene.export(file_type='glb')))
 
 # rev. 0.18c: the pictures are drawn by tools/docs/modelpictures.py (a rule of their own in the Makefile: a change
 # of a picture no longer rebuilds the model)

@@ -89,13 +89,8 @@ def pin_mesh(s, toward):
 
 
 def tube(pts, r=R_CORD):
-    m = None
-    for p, q in zip(pts[:-1], pts[1:]):
-        if np.linalg.norm(np.asarray(q) - np.asarray(p)) < 1e-6:
-            continue
-        s = cyl(tuple(p), tuple(q), r, 8)
-        m = s if m is None else m + s
-    return m
+    import geo
+    return geo.sweep_tube(pts, r, 8)          # rev. 0.18f: one mesh, was a union of short cylinders
 
 
 def bar_top():

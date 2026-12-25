@@ -219,3 +219,131 @@ def from_arrays(V, F):
     if out.status() != manifold3d.Error.NoError:
         raise ValueError(f'from_arrays: {out.status()}')
     return out
+
+
+# ---------------------------------------------------------------- rev. 0.18f: one-mesh tubes, clean meshes and their check
+def sweep_tube(pts, r, seg=10, eps=1e-3):
+    """rev. 0.18f: a round tube along a polyline as one closed mesh, no booleans (a union of short cylinders left micro
+    edges where two almost coaxial ones meet). Every straight piece is an exact prism of the section cyl() gives; at a
+    corner the pieces meet on the plane that halves the angle, so the tube does not get thinner in a bend."""
+    P_ = [np.asarray(pts[0], float)]
+    for p in pts[1:]:
+        p = np.asarray(p, float)
+        if np.linalg.norm(p - P_[-1]) >= eps:
+            P_.append(p)
+    if len(P_) < 2:
+        return Manifold()
+    P_ = np.array(P_)
+    T = np.diff(P_, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
+    n = len(P_)
+    a = 2 * np.pi * np.arange(seg) / seg
+    ring = (np.c_[np.cos(a), np.sin(a), np.zeros(seg)] * r) @ _rot_to(T[0]).T        # the phase of cyl()
+    V = [P_[0] + ring]
+    for i in range(1, n):
+        if i < n - 1:
+            nb = T[i - 1] + T[i]
+            at = ring - np.outer(ring @ nb / (T[i - 1] @ nb), T[i - 1])     # onto the halving plane along the piece
+            V.append(P_[i] + at)
+            ring = at - np.outer(at @ T[i], T[i])                          # the section of the next piece
+        else:
+            V.append(P_[i] + ring)
+    V = np.vstack(V + [P_[:1], P_[-1:]])
+    F, c0, c1, e = [], n * seg, n * seg + 1, (n - 1) * seg
+    for k in range(seg):
+        k1 = (k + 1) % seg
+        F += [[c0, k1, k], [c1, e + k, e + k1]]
+        for i in range(n - 1):
+            p, q = i * seg + k, i * seg + k1
+            F += [[p, q, q + seg], [p, q + seg, p + seg]]
+    return from_arrays(V, F)
+
+
+EDGE_MIN = 1e-4       # mm: a shorter edge is two points that should be one
+NEEDLE_H = 1e-6       # mm: a triangle lower than this has no plane
+
+
+NEEDLE_SAFE = 3e-5   # mm: what clean() aims at -- a file's float32 moves a vertex this much
+
+
+def faults(V, F, h_min=NEEDLE_H):
+    """rev. 0.18f: what is wrong with a mesh, as {} or {'zero': edges shorter than EDGE_MIN, 'needle': triangles with no
+    height, 'nonmanifold': edges not shared by two triangles once the short edges are closed, 'touch': vertices that lie
+    in one point (the surface touches itself)}"""
+    V = np.asarray(V, float); F = np.asarray(F, np.int64)
+    if not len(F):
+        return {}
+    P_ = V[F]
+    L = np.linalg.norm(np.roll(P_, -1, 1) - P_, axis=2)
+    A = np.linalg.norm(np.cross(P_[:, 1] - P_[:, 0], P_[:, 2] - P_[:, 0]), axis=1)
+    h = A / np.maximum(L.max(1), 1e-12)
+    short = L < EDGE_MIN
+    G = _weld(V, F, EDGE_MIN)[1]
+    e = np.sort(np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]), 1)
+    _, c = np.unique(e, axis=0, return_counts=True)
+    used = np.unique(F)
+    out = dict(zero=int(short.sum() + 1) // 2, needle=int(((h < h_min) & ~short.any(1)).sum()), nonmanifold=int((c != 2).sum()),
+               touch=int(len(used) - len(np.unique(np.round(V[used], 4) + 0.0, axis=0))))
+    return {k: v for k, v in out.items() if v}
+
+
+def _weld(V, F, tol):
+    """the edges shorter than tol closed to a point, the triangles this leaves without area dropped"""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    while True:
+        e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+        e = e[(np.linalg.norm(V[e[:, 0]] - V[e[:, 1]], axis=1) < tol) & (e[:, 0] != e[:, 1])]
+        if not len(e):
+            return V, F
+        _, lab = connected_components(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), shape=(len(V), len(V))), directed=False)
+        _, first = np.unique(lab, return_index=True)
+        F = first[lab][F]
+        F = F[(F[:, 0] != F[:, 1]) & (F[:, 1] != F[:, 2]) & (F[:, 0] != F[:, 2])]
+
+
+def _no_needles(V, F, h_min=NEEDLE_SAFE):
+    """a triangle whose middle vertex lies on its longest side: the side is turned over with the triangle beyond it (the
+    two are remade on the middle vertex), so nothing opens"""
+    F = F.copy()
+    for _ in range(4):
+        P_ = V[F]
+        L = np.linalg.norm(np.roll(P_, -1, 1) - P_, axis=2)
+        A = np.linalg.norm(np.cross(P_[:, 1] - P_[:, 0], P_[:, 2] - P_[:, 0]), axis=1)
+        nd = np.nonzero(A / np.maximum(L.max(1), 1e-12) < h_min)[0]
+        if not len(nd):
+            break
+        at = {(int(t[k]), int(t[(k + 1) % 3])): i for i, t in enumerate(F) for k in range(3)}
+        done = set()
+        for i in nd:
+            k = int(L[i].argmax())
+            a, c, b = (int(F[i][(k + j) % 3]) for j in range(3))        # the long side a-c, b between its ends
+            j = at.get((c, a))
+            if j is None or i in done or j in done:
+                continue
+            d = next(int(x) for x in F[j] if x not in (a, c))
+            F[i], F[j] = (a, d, b), (d, c, b)
+            done |= {i, j}
+    return F
+
+
+def clean(m):
+    """rev. 0.18f: the same solid without micro edges and needles (what booleans of almost coinciding faces leave); a
+    mesh that has none is returned as it is"""
+    if m.is_empty() or not faults(*to_arrays(m), NEEDLE_SAFE):
+        return m
+    good = None
+    for tol in (EDGE_MIN, 0.0, 3 * EDGE_MIN, 10 * EDGE_MIN):
+        V, F = _weld(*to_arrays(m.simplify(tol) if tol else m), 1.5 * EDGE_MIN)
+        F = _no_needles(V, F)
+        u, i = np.unique(F, return_inverse=True)
+        try:
+            out = from_arrays(V[u], i.reshape(-1, 3))
+        except ValueError:                       # the closed edge would fold the surface: try the next one
+            continue
+        if abs(out.volume() - m.volume()) > 0.05 + 1e-5 * abs(m.volume()):
+            continue
+        if not faults(*to_arrays(out), NEEDLE_SAFE):
+            return out
+        if good is None and not faults(*to_arrays(out)):
+            good = out
+    return m if good is None else good

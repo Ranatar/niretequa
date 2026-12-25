@@ -163,7 +163,29 @@ def std_len(L):
 def load():
     if os.environ.get('TPM_NO_FASTENERS') == '1' or not os.path.exists(DATA):
         return {}
-    return json.load(open(DATA, encoding='utf-8'))
+    return snap_plan(json.load(open(DATA, encoding='utf-8')))
+
+
+# rev. 0.18f: the points of the plan come from meshes (float32), the parts' planes from numbers (float64): a head's seat
+# 1e-5 mm off its part's face left rings of micro edges in the hole. The points lie on a grid of 1e-4 mm: well over the
+# float32 noise at 400 mm, far under any size
+def _snap(v):
+    if isinstance(v, (list, tuple)):
+        return [_snap(x) for x in v]
+    return round(v, 4) + 0.0 if isinstance(v, float) else v
+
+
+def snap_plan(F):
+    for e in F.get('fasteners', []):
+        for s in [e] + e.get('screws', []):
+            for k in ('p', 'q', 'washer', 'ears'):
+                if k in s:
+                    s[k] = _snap(s[k])
+    return F
+
+
+def save(F):
+    json.dump(snap_plan(F), open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 # ------------------------------------------------------------------ geometry of a fastener
@@ -235,6 +257,55 @@ def tube_mesh(p, d, r_out, r_in, L):
     from geo import cyl
     d = np.asarray(d, float); p = np.asarray(p, float)
     return cyl(tuple(p), tuple(p + L * d), r_out, 24) - cyl(tuple(p - d), tuple(p + (L + 1) * d), r_in, 16)
+
+
+TIP_GAP = 0.5         # mm between a screw's tip and the floor of its insert's pocket
+SKIN_THROUGH = 1.0    # a floor thinner than this in a part inside the machine is left out: the pocket goes through
+
+
+def pocket_mesh(e):
+    """rev. 0.18f: the pocket of an insert, cut out of its part: a plain cylinder (cut in the insert's own shape, a tube,
+    it left a core that the screw then took off up to its tip), as deep as entry['pocket'] says (pocket_sync)"""
+    from geo import cyl
+    S = SIZE[e['size']]; q = np.asarray(e['q'], float); d = np.asarray(e['d'], float)
+    return cyl(tuple(q), tuple(q + e.get('pocket', e.get('li', S['li'])) * d), S['ri'], 24)
+
+
+def pocket_sync(res, by):
+    """rev. 0.18f: the depth of every insert's pocket (entry['pocket']): the insert's length, or more where the screw's
+    tip would stand on the floor (200 of 236 did, to the last hundredth: with any tolerance the screw bottoms before it
+    clamps): TIP_GAP past the tip. Where the floor left is a skin thinner than SKIN_THROUGH and the part is not the
+    case's (its outside), the pocket goes through, if it opens into free room. The base's inserts sit in feet.py's bores,
+    which are deeper than the insert already. by: name -> part, with its bosses. -> [(place, part, depth, 'through'/'')]"""
+    from geo import cyl
+    out = []
+    for i, e in enumerate(res):
+        if e['type'] not in ('insert', 'csk') or 'q' not in e:
+            continue
+        e.pop('pocket', None)
+        S = SIZE[e['size']]; li = e.get('li', S['li']); q = np.array(e['q'], float); d = np.array(e['d'], float)
+        at = lambda a, b, r=S['ri']: cyl(tuple(q + a * d), tuple(q + b * d), r, 24)
+        core = at(0.1, li - 0.1)
+        host = max((by[n] for n in (e['a'], e['b']) if n in by), key=lambda p: (core ^ p.mesh).volume(), default=None)
+        if host is None or (core ^ host.mesh).volume() < 0.5 * (li - 0.2) * math.pi * S['ri'] ** 2:
+            continue                                   # a bore of feet.py
+        tip = float((np.array(e['p'], float) + e['L'] * d - q) @ d)
+        depth, how = max(li, round(tip + TIP_GAP, 2)), ''
+        full = lambda a, b: (at(a, b) ^ host.mesh).volume() / at(a, b).volume()
+        if host.group != 'case':
+            # the floor: how far the plastic goes on past the pocket, and what is behind it
+            t = next((round(0.1 * k, 1) for k in range(1, 40) if full(depth + 0.1 * k - 0.1, depth + 0.1 * k) < 0.02), None)
+            if t is not None and t - 0.1 < SKIN_THROUGH:
+                behind = at(depth, depth + t + 1.0)
+                if not any((behind ^ p.mesh).volume() > 1e-3 for n, p in by.items()
+                           if p is not host and not n.endswith(f' {i + 1:04d}') and p.kind != 'ref'):
+                    depth, how = round(depth + t + 0.2, 2), 'through'
+        if not how and full(li, depth + 0.3) < 0.98 and depth > li:
+            how = 'thin'                               # reported: the deeper pocket comes out somewhere
+        if depth > li:
+            e['pocket'] = depth
+            out.append((i + 1, host.name, depth, how))
+    return out
 
 
 def nut_mesh(p, d, size):
@@ -385,6 +456,7 @@ def _lay(m, w):
 
 _REST = {}        # host name -> its vertices at rest (before the bosses): the poses of moving hosts in other states
 _DONE = {}        # (host, id(mesh), pose key) -> the host's mesh with its bosses
+_JOINED = {}      # a moving host's mesh at rest with its bosses
 _PARTS = None     # [(fastener index, name, suffix, bom, mesh at rest, note)]
 
 
@@ -503,6 +575,13 @@ def apply(parts, st=None):
                 m = m + _moved(ear_mesh(sp), Rt)
             if q.mov == 'fixed':                 # the same mesh in every state (the builders' memo): kept
                 _DONE[key] = m
+            # rev. 0.18f: a moving part keeps the vertices it has at rest: the boss joined in another pose, its face in the
+            # part's face but for the rounding, could come out split otherwise, and the part was taken for one that changes
+            # its shape (reading cord frame)
+            elif rest:
+                _JOINED[key] = m
+            elif key in _JOINED and m.num_vert() != _JOINED[key].num_vert():
+                m = _moved(_JOINED[key], Rt)
             q.mesh = m
         pr = q.printable
         if pr is not None and hasattr(pr, 'rebuild') and not getattr(q, '_ears', False):
@@ -527,7 +606,7 @@ def apply(parts, st=None):
         shown = mesh if rc_ is None else mesh - rc_
         out.append(PT.Part(nm, host.group, 'buy', _moved(shown, Rt), col, bom, mat,
                            note=f'{note}: {e["a"]} — {e["b"]} (ред. 0.16b, fasteners.py)', mov=host.mov,
-                           cut=None if rc_ is None else _moved(mesh, Rt)))
+                           cut=_moved(pocket_mesh(e), Rt) if suffix == 'insert' else None if rc_ is None else _moved(mesh, Rt)))
     return out
 
 
@@ -2052,8 +2131,8 @@ def plan():
             redundant.append(dict(a=r['a'], b=r['b'], fastener=r.get('fastener')))
     if ONLY:
         return
-    json.dump(dict(note='tools/model/fasteners.py: крепёж машинки (ред. 0.16b)', fasteners=res, fails=fails, redundant=redundant, pressed=pressfit, plates=plates),
-              open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    pocket_sync(res, by)
+    save(dict(note='tools/model/fasteners.py: крепёж машинки (ред. 0.16b)', fasteners=res, fails=fails, redundant=redundant, pressed=pressfit, plates=plates))
     from collections import Counter
     print(f'{DATA}: {len(res)} fasteners', Counter(g['type'] + ' ' + g['size'] for g in res), f'; joints with no room: {len(fails)}; already one body: {len(redundant)}')
 
@@ -2078,15 +2157,27 @@ if __name__ == '__main__':
             D_['plates'].append(dict(name=pl['name'], a=pl['a'], b=pl['b'], kind=pl['kind'],
                                      mesh=[bx.vertices.tolist(), bx.faces.tolist()], w=pl['w']))
             D_['fasteners'] += [dict(e) for e in pl['screws']]; n_ += len(pl['screws'])
-        json.dump(D_, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        save(D_)
         print(f'{DATA}: manual entries added {n_}')
+        sys.exit(0)
+    if sys.argv[1:] == ['--pockets']:
+        # rev. 0.18f: only the depths of the inserts' pockets (no new plan)
+        sys.path.insert(0, os.path.join(HERE, '..')); import paths  # noqa: F401
+        import parts as PT_
+        D_ = load()
+        r_ = pocket_sync(D_['fasteners'], {p.name: p for p in PT_.build(PT_.State())})
+        save(D_)
+        for x in r_:
+            if x[3]:
+                print('  ', *x)
+        print(f'{DATA}: pockets deeper than their insert {len(r_)}, through {sum(x[3] == "through" for x in r_)}, thin {sum(x[3] == "thin" for x in r_)}')
         sys.exit(0)
     if sys.argv[1:] == ['--base']:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         # rev. 0.18e: only the base's screws brought in line with data/feet.json and the tiles (no new plan)
         D_ = load()
         a_, d_ = base_sync(D_['fasteners'])
-        json.dump(D_, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        save(D_)
         print(f'{DATA}: base screws added {a_}, dropped {d_}; check:', base_check(D_['fasteners']) or 'ok')
     else:
         plan()

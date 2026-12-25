@@ -4235,7 +4235,9 @@ def mark_stops(st):
     bc = bc - zcyl(bx, by, 96, 104, 1.55, 12)
     parts.append(Part('stop bellcrank', 'sectors', 'print', rotz(bc, -phi, bx, by), COL['pin'], 'stop_bc', 'PETG',
                       note='синусный угловой рычаг 1:1 с роликами', mov='stopbc'))
-    br = box(150, 173, -263.5, -258, 103.2, 106.2) + box(172, 173, -263.5, -256, 92, 106.2)
+    # rev. 0.18f: a lug round the pin toward -Y (the pin's bore touched the plate's edge: no wall at all); it ends 1.5 mm
+    # short of the carrier
+    br = box(150, 173, -263.5, -258, 103.2, 106.2) + box(172, 173, -263.5, -256, 92, 106.2) + box(151, 157, -265.5, -263, 103.2, 106.2)
     parts.append(Part('stop bellcrank bracket', 'sectors', 'print', br, (110, 112, 120), 'stop_bc_br', 'PETG'))
     parts.append(Part('stop bellcrank pin', 'sectors', 'buy', zcyl(bx, by, 97, 106.2, 1.5, 12), COL['steel'], 'rod3x20', 'сталь'))
     # carrier: slides along -Y on a rod; carries the finger slider

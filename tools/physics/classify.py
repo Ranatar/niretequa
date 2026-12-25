@@ -314,7 +314,8 @@ def main():
                        basis='деталь привинчена к соседней части основания, а части основания — к профилям рамы: '
                              'одно тело через построенный крепёж (ред. 0.18e)')
     # rev. 0.18e: a fixed joint with a screw named but not built whose two parts are one body already through the
-    # joints built (screws, plates, press fits, prints) needs no screw of its own
+    # joints built (screws, plates, press fits, prints) needs no screw of its own (rev. 0.18f: nor does one with no
+    # fastener named: two parts screwed to the same plate that touch side by side)
     par_ = {}
 
     def root_(x):
@@ -329,7 +330,7 @@ def main():
         if rec.get('type') == 'rigid' and rec.get('status') == 'modeled':
             par_[root_(rec['a'])] = root_(rec['b'])
     for rec in joints:
-        if rec.get('type') == 'rigid' and rec.get('status') in ('described', 'missing') and str(rec.get('fastener') or '').startswith('screw') \
+        if rec.get('type') == 'rigid' and rec.get('status') in ('described', 'missing') and str(rec.get('fastener') or 'screw').startswith('screw') \
                 and root_(rec['a']) == root_(rec['b']):
             rec.update(status='modeled', built=True, fastener='via',
                        basis='детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)')

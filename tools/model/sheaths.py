@@ -147,14 +147,8 @@ def load():
 
 
 def tube(pts, r=R_OUT):
-    pts = [np.asarray(p, float) for p in pts]
-    m = None
-    for p, q in zip(pts[:-1], pts[1:]):
-        if np.linalg.norm(q - p) < 1e-3:
-            continue
-        s = cyl(tuple(p), tuple(q), r, 10)
-        m = s if m is None else m + s
-    return m
+    import geo
+    return geo.sweep_tube(pts, r, 10)          # rev. 0.18f: one mesh, was a union of short cylinders
 
 
 _REST = {}         # the rest pose of the parts the housings' ends ride on (vertices), for the moved poses
