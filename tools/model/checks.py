@@ -166,7 +166,7 @@ ALLOW = [
     ('column pusher', 'lever '), ('column pusher', 'pusher guide'), ('selector bar', 'column pusher'), ('selector bar', 'lever '),
     ('selector rod', 'selector bar'), ('selector rod', 'selector comb'), ('selector comb', 'selector post'), ('selector post', 'frame'),
     ('pusher guide', 'selector post'), ('latch pad', 'U-frame base'), ('latch pad', 'selector rod'), ('cam rod', 'whiffletree'), ('cam rod', 'latch pad'),
-    ('cam rod', 'cam '), ('cam ', 'cycle shaft'), ('cycle stop arm', 'cycle shaft'), ('cycle stop arm', 'cycle stop latch'),
+    ('cam rod', 'cam '), ('cam ', 'cycle shaft'), ('cycle stop arm', 'cycle shaft'), ('cycle stop arm pin', 'cycle stop arm'), ('cycle stop arm pin', 'cycle shaft'), ('memory lever M return spring', 'escapement bracket'), ('cycle stop arm', 'cycle stop latch'),
     ('cycle bearing block', 'cycle shaft'), ('cycle bearing block', 'frame'), ('tape rail', 'U-frame base'),
     ('tape rail', 'tape slider'), ('tape slider', 'tape clamp'), ('rotate tape', 'tape clamp'), ('rotate tape', 'pulley and detent'),
     ('whiffletree', 'U-frame base'), ('whiffletree', 'latch pad'), ('whiffletree', 'tape slider'), ('whiffletree', 'tape clamp'),

@@ -274,6 +274,18 @@ def mcord_geom(m_ang):
     return H, th, MCORD['wrap0'] + turn, S, T, r
 
 
+def mcord_post():
+    """the post of M's return spring on the bracket's middle plate. rev. 0.18g: one print with the bracket (it stood on
+    3 x 3 mm with nothing to hold it), its foot wider"""
+    from geo import box, cyl, Manifold
+    H = mcord_geom(0.0)[0]
+    z = MCORD['z']
+    foot = Manifold.batch_hull([box(H[0] - 3.0, H[0] + 3.0, H[1] - 3.0, H[1] + 3.0, PLATE_MID[1] - 0.5, PLATE_MID[1] + 0.2),
+                                box(H[0] - 1.5, H[0] + 1.5, H[1] - 1.5, H[1] + 1.5, PLATE_MID[1] + 2.5, PLATE_MID[1] + 3.0)])
+    return box(H[0] - 1.5, H[0] + 1.5, H[1] - 1.5, H[1] + 1.5, PLATE_MID[1] - 0.5, z + 1.6) + foot - \
+        cyl((H[0] - 2, H[1], z), (H[0] + 2, H[1], z), 0.4, 8)
+
+
 def mcord_parts(st, m_ang, x, y):
     import escape as E
     H, th, wrap, S, T, r = mcord_geom(m_ang)
@@ -282,14 +294,10 @@ def mcord_parts(st, m_ang, x, y):
     cord = cyl((S[0], S[1], z), (T[0], T[1], z), cr, 8) + E.sec(r - cr, r + cr, th, th + wrap, z - cr, z + cr)
     out.append(('part', 'M return cord', 'buy', cord, (60, 60, 70), 'cord_0_5', 'полиэфир',
                 'шнур возврата M 0,5 мм: в канавке ступицы M (закреплён в ней узлом), от неё к пружине (ред. 0.17)', 'escM'))
-    post = box(H[0] - 1.5, H[0] + 1.5, H[1] - 1.5, H[1] + 1.5, PLATE_MID[1], z + 1.6) - \
-        cyl((H[0] - 2, H[1], z), (H[0] + 2, H[1], z), 0.4, 8)
-    out.append(('part', 'M return spring post', 'print', post, (110, 112, 120), 'esc_mret_post', 'PETG',
-                'стойка пружины возврата M на средней плите кронштейна спуска (ред. 0.17)', 'fixed'))
     out.append(('spring', 'memory lever M return spring', 'esc', (H[0], H[1], z), (S[0], S[1], z), 1.2, 'spring_e_2_4x0_2',
                 'пружина растяжения 2,4×0,2 мм: от стойки на средней плите к шнуру на ступице M; 0,12 Н в нуле, 0,16 Н при w = 17 '
                 '(1,1–1,5 Н·мм) (ред. 0.17: была пружиной кручения над ступицей M, там теперь втулка)', 'escM',
-                'M return spring post', 'M return cord', st, 0.2))
+                'escapement bracket', 'M return cord', st, 0.2))
     return out
 
 

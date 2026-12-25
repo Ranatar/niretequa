@@ -62,7 +62,60 @@ def plan(parts):
             left.append(dict(a=a, b=b, vol=round(v, 2), why=s))
         else:
             cut.append(dict(host=h.name, guest=g.name, scope=s, vol=round(v, 2)))
-    return cut, left
+    return cut + _reamed(parts), left
+
+
+# rev. 0.18g: a hole is drawn as a polygon inside its circle: its sides stand r(1 - cos(pi/n)) nearer the axis, and the
+# 0.05 mm of play of a 3 mm axle (12 sides) were gone -- a real round rod did not go in. The holes in which a round rod
+# turns or slides, and those of the cams and hubs set-screwed on their shafts, are reamed to the rod's true circle
+# (the polygon round it), with REAM_GAP of play where the parts move against each other. Press fits stay as drawn
+REAM_GAP = 0.05
+REAM_SIDES = 48
+
+
+def _round_rod(m):
+    """(centre, axis, r, half length down, up) of a mesh that is one round cylinder of 12 sides and more, or None"""
+    import numpy as np, geo
+    V = np.asarray(geo.to_arrays(m)[0], float)
+    if len(V) < 24 or len(V) > 200 or len(V) % 2:
+        return None
+    c = V.mean(0)
+    _, E = np.linalg.eigh((V - c).T @ (V - c))
+    for k in (2, 0):
+        a = E[:, k]; t = (V - c) @ a
+        r = np.linalg.norm((V - c) - np.outer(t, a), axis=1)
+        if np.ptp(r) < 2e-3 and np.ptp(t) > 1.0 and np.sum(t > t.max() - 1e-3) == len(V) // 2:
+            return c, a, float(r.mean()), float(t.min()), float(t.max())
+    return None
+
+
+def _ream(q, gap):
+    """the reamer: a polygon round the circle of the rod q, gap wider"""
+    import math, geo
+    c, a, r, t0, t1 = _round_rod(q.mesh)
+    return geo.cyl(tuple(c + t0 * a), tuple(c + t1 * a), (r + gap) / math.cos(math.pi / REAM_SIDES), REAM_SIDES)
+
+
+def _reamed(parts):
+    import numpy as np, fasteners as FA
+    held = {frozenset((e['a'], e['b'])) for e in FA.load().get('fasteners', []) if e['type'] == 'grub'}
+    held |= {frozenset((n, 'cycle shaft')) for n in ('cam detent', 'cam hammer', 'cycle stop arm')}      # screwed to the cam beside, pinned
+    bb = checks.bboxes(parts)
+    out = []
+    for i, g in enumerate(parts):
+        if g.kind not in ('buy', 'cut') or FAST.match(g.name) or _round_rod(g.mesh) is None:
+            continue
+        near = np.all(bb[:, :3] < bb[i, 3:] + 0.1, 1) & np.all(bb[:, 3:] > bb[i, :3] - 0.1, 1)
+        for j in np.nonzero(near)[0]:
+            h = parts[j]
+            fixed = frozenset((g.name, h.name)) in held
+            if j == i or h.kind not in ('print', 'cut') or not (fixed or h.mov != g.mov) or h.name.startswith('code comb'):
+                continue
+            gap = 0.0 if fixed else REAM_GAP
+            v = (h.mesh ^ _ream(g, gap)).volume()
+            if v > 1e-3 and bodies(h.mesh - _ream(g, gap)) <= bodies(h.mesh):
+                out.append(dict(host=h.name, guest=g.name, scope='all', vol=round(v, 3), ream=gap))
+    return out
 
 
 SLIVER = 0.05        # mm3: a shell smaller than this (a cube of 0.37 mm, under the 0.4 mm nozzle) is a sliver of a cut
@@ -137,8 +190,12 @@ def apply(parts, cuts, scope):
     """{host name: new mesh} for scope 'stl' (no inlays) or 'view' (all); hosts that would fall apart keep their mesh
     (listed in the second result)."""
     by = {p.name: p for p in parts}
-    guests = {}
+    guests, reams = {}, {}
     for c in cuts:
+        if 'ream' in c:                                # rev. 0.18g
+            if c['host'] in by and c['guest'] in by:
+                reams.setdefault(c['host'], []).append((c['guest'], c['ream']))
+            continue
         if scope == 'stl' and c['scope'] == 'view':
             continue
         if c['host'] in by and c['guest'] in by:
@@ -151,6 +208,8 @@ def apply(parts, cuts, scope):
                     h, g = g, h
             guests.setdefault(h, []).append(g)
     out, split = {}, []
+    for h in reams:
+        guests.setdefault(h, [])
     for h, gs in guests.items():
         m0 = by[h].mesh
         n0 = bodies(m0)
@@ -163,6 +222,10 @@ def apply(parts, cuts, scope):
                 split.append((h, g))
                 continue
             m = m2
+        for g, gap in reams.get(h, ()):
+            m2 = m - _ream(by[g], gap)
+            if not m2.is_empty() and bodies(m2) <= n0:
+                m = m2
         if m is not m0:
             out[h] = m
     return out, split

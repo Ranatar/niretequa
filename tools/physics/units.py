@@ -47,3 +47,6 @@ def mu_pair(mat_a, mat_b, which=1):
 
 # allowable loads on fasteners, N (spec §4.7, guide values)
 FASTENER_ALLOW = {'screw M3 + insert': 100.0, 'screw M3': 20.0, 'screw M5 + T-nut': 500.0, 'press': 5.0, 'circlip': 30.0}
+
+# rev. 0.18g: rigid parts with 'spring' in their names (the names of springs, tapes and cords mark what bends)
+RIGID_NAMES = ('spring barrel', 'spring barrel lid')

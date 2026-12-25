@@ -347,3 +347,125 @@ def clean(m):
         if good is None and not faults(*to_arrays(out)):
             good = out
     return m if good is None else good
+
+
+# ---------------------------------------------------------------- rev. 0.18g: the pose of a part from its mesh
+def _kabsch(A, B):
+    ca, cb = A.mean(0), B.mean(0)
+    U_, _, Vt = np.linalg.svd((A - ca).T @ (B - cb))
+    R = Vt.T @ np.diag([1.0, 1.0, np.sign(np.linalg.det(Vt.T @ U_.T))]) @ U_.T
+    t = cb - R @ ca
+    return R, t
+
+
+def _mass(V, F):
+    """volume, centre and inertia (about the centre) of a closed mesh"""
+    O = V.mean(0)
+    P_ = V[F] - O
+    d = np.einsum('ij,ij->i', P_[:, 0], np.cross(P_[:, 1], P_[:, 2]))
+    vol = d.sum() / 6
+    if abs(vol) < 1e-9:
+        return 0.0, O, np.eye(3)
+    s = P_.sum(1)
+    c = (d[:, None] * s).sum(0) / 24 / vol
+    C = (np.einsum('i,ij,ik->jk', d, s, s) + np.einsum('i,inj,ink->jk', d, P_, P_)) / 120 - vol * np.outer(c, c)
+    return vol, O + c, np.trace(C) * np.eye(3) - C
+
+
+def surface_gap(X, F, B, G, stop=np.inf):
+    """the largest distance from the vertices of either mesh to the other's surface (0: one body, whatever its triangles)"""
+    from scipy.spatial import cKDTree
+    import trimesh
+    out = 0.0
+    for P_, Q, H in ((X, B, G), (B, X, F)):
+        far = np.nonzero(cKDTree(Q).query(P_)[0] > 1e-3)[0]
+        if len(far):
+            T = trimesh.Trimesh(Q, H, process=False)
+            few = far[::max(1, len(far) // 40)]                  # a wrong pose shows on a few of them
+            for k in ((few, far) if len(few) < len(far) else (far,)):
+                out = max(out, float(trimesh.proximity.closest_point(T, P_[k])[1].max()))
+                if out > stop:
+                    break
+        if out > stop:
+            break
+    return out
+
+
+POSE_TOL = 2e-3       # mm: the surfaces of a rigid part in two states meet this closely
+
+
+def rigid_pose(A, F, B, G, hints=()):
+    """(R, t, gap) taking the mesh A, F onto B, G -- the same part in another state -- or None if its shape differs.
+    Every boolean sorts the vertices anew by their place, so the vertices of a turned part correspond only by luck:
+    the order is tried first, then the hints (the poses of parts that move with it), then the axes of inertia (for a
+    body of revolution, turns about its axis), each finished on the nearest vertices and judged by the surfaces."""
+    from scipy.spatial import cKDTree
+    A = np.asarray(A, float); B = np.asarray(B, float)
+    if A.shape == B.shape:
+        R, t = _kabsch(A, B)
+        g = float(np.abs(A @ R.T + t - B).max())
+        if g < POSE_TOL:
+            return R, t, g
+    va, ca, Ia = _mass(A, F); vb, cb, Ib = _mass(B, G)
+    if va <= 0 or abs(vb / va - 1) > 1e-3:
+        return None
+    ea, Ea = np.linalg.eigh(Ia); eb, Eb = np.linalg.eigh(Ib)
+    if np.abs(eb / ea - 1).max() > 2e-3:
+        return None
+    tree = cKDTree(B)
+
+    def finish(R, t):
+        for _ in range(30):
+            d, j = tree.query(A @ R.T + t)
+            k = d <= max(0.05, 1.5 * float(np.median(d)))
+            if k.sum() < 4:
+                break
+            R2, t2 = _kabsch(A[k], B[j[k]])
+            same = np.abs(R2 - R).max() < 1e-10 and np.abs(t2 - t).max() < 1e-9
+            R, t = R2, t2
+            if same:
+                break
+        return R, t
+
+    def judge(cands):
+        """the best by the vertices first (a facet's symmetry fits the surface as well, the part's own turn fits both), of
+        equal ones the least turn"""
+        rank = sorted(((round(float(np.mean(tree.query(A @ R.T + t)[0])), 4), round(3.0 - float(np.trace(R)), 6), i)
+                       for i, (R, t) in enumerate(cands)))[:6]
+        best = None
+        for _, _, i in rank:
+            R, t = finish(*cands[i])
+            X = A @ R.T + t
+            g = surface_gap(X, F, B, G, POSE_TOL)
+            if g <= POSE_TOL:
+                m = float(np.mean(tree.query(X)[0]))
+                if m < 1e-4:                                     # vertex on vertex: no other can be better
+                    return R, t, g
+                if best is None or m < best[0] - 1e-6:
+                    best = (m, R, t, g)
+        return None if best is None else best[1:]
+
+    r = judge([(np.asarray(h[0], float), np.asarray(h[1], float)) for h in hints]) if len(hints) else None
+    if r is not None:
+        return r
+    import itertools
+    cands = [np.eye(3)]
+    for s in itertools.product((1.0, -1.0), repeat=3):
+        R = Eb @ np.diag(s) @ Ea.T
+        if np.linalg.det(R) > 0:
+            cands.append(R)
+    lone = [k for k in range(3) if min(abs(ea[k] - ea[j]) for j in range(3) if j != k) > 2e-3 * ea[2]]
+    if len(lone) < 3:                                   # two moments alike: the turn about the third axis is open
+        k = lone[0] if len(lone) == 1 else 0
+        a = Eb[:, k]
+        K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+        turn = [np.eye(3) + np.sin(w) * K + (1 - np.cos(w)) * K @ K for w in np.radians(np.arange(0, 360, 4.0))]
+        cands = [np.eye(3)] + [T @ R for R in cands[1:] for T in turn]
+    return judge([(R, cb - R @ ca) for R in cands])
+
+
+def revolved(V, F):
+    """a body whose turn about its axis its own shape does not tell (two moments of inertia alike): a rod, a disc"""
+    _, _, I = _mass(np.asarray(V, float), F)
+    e = np.linalg.eigvalsh(I)
+    return bool(min(e[1] - e[0], e[2] - e[1]) < 2e-3 * e[2])

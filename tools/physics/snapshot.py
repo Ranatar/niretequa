@@ -47,12 +47,21 @@ def icp(A, B, iters=40):
     return R, t, float(max(d1.max(), d2.max()))
 
 
-def fit(A, V):
-    """the pose (4x4), residual and method (1 kabsch, 2 icp) of rest vertices A onto state vertices V"""
+def by_order(A, V):
     if V.shape == A.shape:
         R, t, r = kabsch(A, V)
         if r < 1e-3:
             return T44(R, t), r, 1
+    return None
+
+
+def fit(A, FA, V, FV, hints=()):
+    """the pose (4x4), residual and method (1 rigid, 2 icp of a part that changed its shape) of the mesh at rest onto the
+    state's. rev. 0.18g: geo.rigid_pose (the vertices of a turned part come in another order, and icp from the pose at
+    rest stuck in a wrong turn: the cams, the shuttle, the combs passed for deformable)"""
+    r = geo.rigid_pose(A, FA, V, FV, [(h[:3, :3], h[:3, 3]) for h in hints])
+    if r is not None:
+        return T44(r[0], r[1]), r[2], 1
     R, t, r = icp(A, V)
     return T44(R, t), r, 2
 
@@ -181,21 +190,44 @@ def main():
     # rev. 0.18d: a part's pose is kept by its vertices at rest and in the state (tools/rcache.py): only what moved
     # differently since the last run is fitted again
     RK = [RC.array_key(a) for a in RV]
-    POSE = RC.store('snapshot_pose', [os.path.abspath(__file__)], 'kabsch / icp pose, v1')
+    POSE = RC.store('snapshot_pose', [os.path.abspath(__file__), os.path.abspath(geo.__file__)], 'rigid pose by hints, v2')
+    ROUND = [p.mov != 'fixed' and geo.revolved(RV[i], RF[i]) for i, p in enumerate(rest)]
     for s, (tag, scen, st) in enumerate(states):
         ps = PT.build(st)
         seen = np.zeros(N, bool)
+        todo, turns = [], {}
         for p in ps:
             i = idx.get(p.name)
             if i is None:
                 continue
             seen[i] = True
-            V, _ = geo.to_arrays(p.mesh); V = np.asarray(V, float)
+            V, F = geo.to_arrays(p.mesh); V = np.asarray(V, float)
             A = RV[i]
-            if V.shape == A.shape and np.abs(V - A).max() < 1e-9:
+            same = V.shape == A.shape and np.abs(V - A).max() < 1e-9
+            if same and p.mov == 'fixed':
                 poses[s, i] = np.eye(4); resid[s, i] = 0.0; method[s, i] = 0
                 continue
-            poses[s, i], resid[s, i], method[s, i] = POSE.get((RK[i], RC.array_key(V)), lambda: fit(A, V))
+            r = (np.eye(4), 0.0, 0) if same else by_order(A, V)
+            if r is not None and not ROUND[i]:
+                poses[s, i], resid[s, i], method[s, i] = r
+                h = turns.setdefault(p.mov, [])
+                if len(h) < 16 and not any(np.abs(r[0] - q).max() < 1e-4 for q in h):
+                    h.append(r[0])
+            else:
+                todo.append((ROUND[i], i, p, V, F, r))
+        # what the order of the vertices does not tell: by the parts of the same motion; the bodies of revolution last
+        for rnd, i, p, V, F, r in sorted(todo, key=lambda x: (x[0], x[1])):
+            h = turns.setdefault(p.mov, [])
+            if rnd and r is not None and (not h or all(np.abs(q - r[0]).max() < 1e-4 for q in h)):
+                poses[s, i], resid[s, i], method[s, i] = r
+                continue
+            hk = RC.array_key(np.round(np.array(h), 5)) if rnd and h else ''
+            v = POSE.get((RK[i], RC.array_key(V), hk), lambda: fit(RV[i], RF[i], V, F, h))
+            if v[2] == 2 and r is not None:
+                v = r
+            poses[s, i], resid[s, i], method[s, i] = v
+            if not rnd and v[2] == 1 and len(h) < 16 and not any(np.abs(v[0] - q).max() < 1e-4 for q in h):
+                h.append(v[0])
         method[s, ~seen] = -1
         smeta.append(dict(tag=tag, scen=scen, state=state_dict(st)))
         progress.count("Положения", s + 1, len(states), f"{scen} · {tag} · отсутствует деталей {(~seen).sum()}", every=25)

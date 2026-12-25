@@ -318,6 +318,9 @@ def motion(p):
         return dict(t='gov')
     if n in TRAIN:
         return TRAIN[n]
+    import fasteners as FA_
+    if FA_.HOST.get(n) in TRAIN:                    # rev. 0.18g: the barrel's screws turn with it
+        return TRAIN[FA_.HOST[n]]
     return dict(t='fixed')
 
 

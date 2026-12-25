@@ -896,10 +896,12 @@ def w_latch(st, yh, zs):
     post = box(xp0, xp1, yh - 7.0, yh - 1.0, zs + 8.0, zp + 3.0) + box(xp0, xp1, yh - 7.0, yp + WL['stop_dy'] + 2.0, zp + 1.0, zp + 3.0) + \
         box(xp0, xp1, yp + WL['stop_dy'], yp + WL['stop_dy'] + 2.0, zp + 3.0, zp + WL['tail'] + 3.0) + \
         box(x0 - 0.5, xp1, yp + WL['stop_dy'], yp + WL['stop_dy'] + 2.0, zp + WL['tail'] - 2.0, zp + WL['tail'] + 3.0)
-    post = post - cyl((xp0 - 1, yp, zp), (xp1 + 1, yp, zp), 1.05, 12)
+    # rev. 0.18g: the axle is pressed in (the bore was 2.1 mm for a 2 mm rod, and nothing held it along its axis)
+    post = post - cyl((xp0 - 1, yp, zp), (xp1 + 1, yp, zp), 0.95, 12)
     WL['post'] = post                                  # printed with the W wire bracket (escape_link)
-    parts.append(Part('W latch axle', 'sectors', 'buy', cyl((x0 - 0.3, yp, zp), (xp1 + 0.3, yp, zp), 1.0, 12), COL['steel'], 'rod2x9',
-                      'сталь', 'ось собачки тяги Y (ред. 0.17)'))
+    parts.append(Part('W latch axle', 'sectors', 'buy', cyl((x0 - 0.3, yp, zp), (xp1 + 0.3, yp, zp), 1.0, 12) +
+                      cyl((x0 - 1.0, yp, zp), (x0 - 0.2, yp, zp), 1.9, 20), COL['steel'], 'rivet2x9',
+                      'сталь', 'ось собачки тяги Y: штифт 2×9 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)'))
     parts.append(spring('W latch spring', 'sectors', (x1 + 0.05, yp, zp), (xp0 - 0.05, yp, zp), 1.6, 'spring_t_3_2',
                         'пружина кручения 3,2×0,3 мм на оси собачки тяги Y: опускает её на планку, 0,1 Н на зубе (ред. 0.17)', 'wlatch',
                         a='W wire bracket', b='W latch pawl', st=st, wire=0.3))
@@ -1611,9 +1613,11 @@ def selection_unit(st, T):
                           COL['steel'], 'pin2x16', 'сталь', 'ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)', mov='uframe'))
         if s < 0:
             # rev. 0.9c: the link runs at x < xa - 6, outside the lane of the cam rod's long pin (x 128..144)
-            link = box(xa - 8.0, xa - 6.2, yp - 3.0, yb0 + s * 2.0, zp + L - 0.3, zp + L + 2.7) + \
-                cyl((xa - 8.0, yp, zp + L), (xa + 2.2, yp, zp + L), 1.2, 12)
-            parts.append(Part(f'{name} drive link', 'uframe', 'cut', T(link.translate((0, -S_STROKE * f, 0))), COL['steel'], 'strip3x1_5', 'сталь',
+            # rev. 0.18g: 1.1 mm thick (was 1.8): latch pin r8, in for columns 9..11, stood 0.5 mm in it (no scenario looked at
+            # two parts of one motion group)
+            link = box(xa - 7.3, xa - 6.2, yp - 3.0, yb0 + s * 2.0, zp + L - 0.3, zp + L + 2.7) + \
+                cyl((xa - 7.3, yp, zp + L), (xa + 2.2, yp, zp + L), 1.2, 12)
+            parts.append(Part(f'{name} drive link', 'uframe', 'cut', T(link.translate((0, -S_STROKE * f, 0))), COL['steel'], 'strip3x1', 'сталь',
                               'тяга от качалки к ведущей планке, палец в пазу качалки', mov='wtree'))
         if name == 'lift':
             # output slider at x_out moving along +Y, the 1:1 bellcrank (axis along X) and the push rod to the fork yoke
@@ -3629,16 +3633,22 @@ def winding_click(yb, zb):
     return out
 
 
+BARREL_RIM = 1.0        # rev. 0.18g: mm the barrel's wall is thicker under the lid
+
+
 def drive(st):
     parts = []
     ax = train_axes()
     yb, zb = ax['barrel']; X0, X1, R = BARREL['x0'], BARREL['x1'], BARREL['r']
     bore = cyl((X0 - 1, yb, zb), (X1 + 1, yb, zb), 5.1, 32)
-    barrel = cyl((X0, yb, zb), (X1 - 2.5, yb, zb), R, 96) - cyl((X0 + 2.5, yb, zb), (X1, yb, zb), R - 2.5, 96) - bore
+    # rev. 0.18g: the lid's screws had no room in the 2.5 mm wall: it is 3.5 mm thick under the lid (a cone leads to it;
+    # no more, for the head of the cheek's M5)
+    barrel = cyl((X0, yb, zb), (X1 - 2.5, yb, zb), R, 96) + cyl((X1 - 12.0, yb, zb), (X1 - 2.5, yb, zb), R + BARREL_RIM, 96) + \
+        cyl((X1 - 15.0, yb, zb), (X1 - 12.0, yb, zb), R, 96, r1=R + BARREL_RIM) - cyl((X0 + 2.5, yb, zb), (X1, yb, zb), R - 2.5, 96) - bore
     parts.append(Part('spring barrel', 'drive', 'print', barrel, (150, 120, 90), 'barrel', 'PETG',
-                      note='барабан Ø120×38 мм: стакан с дном; крышка отдельно, на винтах'))
-    lid = cyl((X1 - 2.5, yb, zb), (X1, yb, zb), R, 96) - bore
-    parts.append(Part('spring barrel lid', 'drive', 'print', lid, (150, 120, 90), 'barrel_lid', 'PETG', note='крышка барабана, на шести винтах М3'))
+                      note='барабан Ø120×38 мм: стакан с дном; под крышкой стенка 3,5 мм; крышка отдельно, на винтах; дно привинчено к шестерне (ред. 0.18g)'))
+    lid = cyl((X1 - 2.5, yb, zb), (X1, yb, zb), R + BARREL_RIM, 96) - bore
+    parts.append(Part('spring barrel lid', 'drive', 'print', lid, (150, 120, 90), 'barrel_lid', 'PETG', note='крышка барабана, на шести потайных винтах М2×10 в стенку (ред. 0.18g)'))
     parts.append(Part('mainspring', 'drive', 'buy', cyl((X0 + 3, yb, zb), (X1 - 3, yb, zb), R - 3, 64) -
                       cyl((X0 + 2, yb, zb), (X1 - 2, yb, zb), 9, 32), (90, 90, 100), 'mainspring', 'сталь',
                       f'заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба {P.SPRING_SIG:.0f} МПа (ред. 0.14)'))
@@ -3677,8 +3687,8 @@ def drive(st):
     # sized for it: the pinions bought, steel; the printed wheels wider (stage 1: 8 -> 9.8 mm toward the barrel (the motor
     # cheek is on the other side), 18 MPa; stage 2: 5 -> 8 mm,
     # 15 MPa at 6.8 N m on the barrel; PETG creeps under a standing load)
-    parts.append(Part('barrel gear', 'drive', 'print', gear_x(ZG['barrel'], ZG['m1'], yb, zb, gx, 9.8), (150, 120, 90), 'gear_barrel', 'PETG',
-                      note='m = 1,5; ширина 9,8 мм (ред. 0.14; было 8)'))
+    parts.append(Part('barrel gear', 'drive', 'print', gear_x(ZG['barrel'], ZG['m1'], yb, zb, gx, 10.0), (150, 120, 90), 'gear_barrel', 'PETG',
+                      note='m = 1,5; ширина 10 мм, вплотную к дну барабана, шесть винтов М3 из барабана (ред. 0.18g)'))
     parts.append(Part('int1 shaft', 'drive', 'buy', cyl((gx - 22, y1, z1), (P.FRAME_X - 18, y1, z1), 3.0, 16), COL['steel'], 'rod6x60', 'сталь'))
     parts.append(Part('int1 pinion', 'drive', 'buy', gear_x(ZG['pin'], ZG['m1'], y1, z1, gx, 9.8, mesh_phase(ZG['barrel'], 0.0, (yb, zb), ZG['pin'], (y1, z1))), COL['steel'], 'pinion12_m15_steel',
                       'сталь', 'шестерня 12 зубьев m 1,5, ширина 10 мм, сталь, покупная (ред. 0.14)'))
@@ -3741,8 +3751,12 @@ def drive(st):
                           note='обратный кулачок: сталь 45 5 мм, закалка; профиль — основной через коромысло, в выстое отступ 0,5 мм (ред. 0.14)', mov='cycle'))
     gs = 178.5
     # rev. 0.15: a hub round the shaft (the 6 mm arm was narrower than the 8 mm shaft it sat on), set screw M3
-    stop = box(gs - 2, gs + 2, yC - 3, yC + 3, zC, zC + 14) + cyl((gs - 2, yC, zC), (gs + 2, yC, zC), 6.5, 32)
-    stop = rotx(stop - cyl((gs - 3, yC, zC), (gs + 3, yC, zC), 4.0, 24), rot, yC, zC)
+    stop = box(gs - 2, gs + 2, yC - 3, yC + 3, zC, zC + 14) + cyl((gs - 2, yC, zC), (gs + 4, yC, zC), 7.2, 32)
+    # rev. 0.18g: the set screw the note spoke of was never built, and the arm takes the whole stop of the cycle: a 2 mm
+    # pin through the hub (6 mm wide now) and the shaft
+    stop = rotx(stop - cyl((gs - 3, yC, zC), (gs + 5, yC, zC), 4.0, 24), rot, yC, zC)
+    parts.append(Part('cycle stop arm pin', 'drive', 'buy', rotx(cyl((gs + 1, yC - 7.0, zC), (gs + 1, yC + 7.0, zC), 1.0, 16), rot, yC, zC), COL['steel'],
+                      'pin2x14', 'сталь', 'штифт 2×14 сквозь ступицу рычага останова и цикловой вал (ред. 0.18g)', mov='cycle'))
     parts.append(Part('cycle stop arm', 'drive', 'print', stop, (200, 120, 60), 'stop_arm', 'PETG', mov='cycle'))
     parts.append(Part('cycle stop latch', 'drive', 'print', box(gs - 3, gs + 3, yC - 18, yC - 10, zC + 10, zC + 22),
                       (110, 112, 120), 'stop_latch', 'PETG', note='защёлка цикла; спускается последней точкой хода клавиши; упорная грань с накладкой из полиуретана 2 мм (ред. 0.14)'))

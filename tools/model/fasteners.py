@@ -42,7 +42,42 @@ CASE_SEAM = 'шов панелей'
 RAILS_RE = 'rail MGN12'
 import re
 ROD = re.compile(r'(axle|shaft|\bpin\b|\brod\b|\baxis\b|arbor|spindle)')
+def _cam_grub(cam, x, ang, r_out, li, L, r=3.2):
+    """a set screw through a boss of a cam onto the cycle shaft (y 3, z 22.5, r 4), its insert's mouth r_out from the axis"""
+    u = [0.0, math.cos(math.radians(ang)), math.sin(math.radians(ang))]
+    at = lambda r: [x, 3.0 + r * u[1], 22.5 + r * u[2]]
+    return dict(type='grub', size='M3', p=at(4.0 + L), d=[0.0, -u[1], -u[2]], L=L, a=cam, b='cycle shaft',
+                ears=[(cam, ['col', at(4.02), at(r_out - 0.02), r])], q=at(r_out), li=li)
+
+
+def _ring(r, k, n, y0=-265.0, z0=65.0):
+    """the k-th of n points round the barrel's axis"""
+    w = 2 * math.pi * (k + 0.5) / n
+    return [y0 + r * math.cos(w), z0 + r * math.sin(w)]
+
+
 MANUAL = {
+    # rev. 0.18g: the brake plate of the governor: the plan's boss stood in the way of the flying weights (their motion was in
+    # no scenario): 5.5 mm lower
+    ('selector post +1', 'governor brake plate'): [dict(type='insert', size='M3', p=[163.0, 23.9124, 6.3], d=[1.0, 0.0, 0.0], L=8, q=[167.5, 23.9124, 6.3], li=5.0,
+                                                        tA=4.5, tB=1.3, csk=False, a='selector post +1', b='governor brake plate',
+                                                        ears=[('selector post +1', ['col', [163.0, 23.9124, 6.3], [167.48, 23.9124, 6.3], 2.5]),
+                                                              ('governor brake plate', ['col', [167.52, 23.9124, 6.3], [173.3, 23.9124, 6.3], 3.2])])],
+    # rev. 0.18g: set screws the document named and nobody had built (the registry took these cams for deformable): as
+    # escG's, each where the rim is high over the boss; the ribbon's under its low rim, an M3 x 4
+    ('cam read', 'cycle shaft'): [_cam_grub('cam read', 60.0, 180.0, 12.9, 5.0, 8)],
+    ('cam escR', 'cycle shaft'): [_cam_grub('cam escR', 34.0, 330.0, 12.9, 5.0, 8)],
+    ('cam ribbon', 'cycle shaft'): [_cam_grub('cam ribbon', 160.0, 180.0, 8.6, 4.0, 4, 2.6)],
+    # the detent's and the hammer's cams lie face to face with the steel cam of the rotation: two M2 x 14 through both into
+    # its thread (their phases are locked with it)
+    ('cam hammer', 'cam rotate'): [dict(type='tap', size='M2', p=[152.5, 3.0, 22.5 + s_ * 6.5], d=[-1.0, 0.0, 0.0], L=14, tA=10.0, tB=4.0, csk=True, ears=[],
+                                        a='cam hammer', b='cam rotate', through=['cam detent']) for s_ in (-1, 1)],
+    # the barrel's bottom to its gear (28 N on a screw at the spring's full 6.8 N m), heads sunk flush inside; its lid
+    ('spring barrel', 'barrel gear'): [dict(type='insert', size='M3', p=[190.5] + _ring(40.0, k_, 6), d=[-1.0, 0.0, 0.0], L=8,
+                                            q=[188.0] + _ring(40.0, k_, 6), li=5.0, tA=2.5, tB=10.0, csk=True, ears=[],
+                                            a='spring barrel', b='barrel gear') for k_ in range(6)],
+    ('spring barrel lid', 'spring barrel'): [dict(type='pt', size='M2', p=[226.0] + _ring(59.0, k_, 6), d=[-1.0, 0.0, 0.0], L=10, tA=2.5, csk=True, ears=[],
+                                                  a='spring barrel lid', b='spring barrel') for k_ in range(6)],
     # rev. 0.16g: the carriage motor's bracket on its post: two M5 into T-nuts in the post's slot, one above the other on
     # the bracket's web (the plan found room for one; with one the bracket is held from turning by friction alone)
     ('carriage motor bracket', 'carriage post lo -1'): [
@@ -265,10 +300,11 @@ SKIN_THROUGH = 1.0    # a floor thinner than this in a part inside the machine i
 
 def pocket_mesh(e):
     """rev. 0.18f: the pocket of an insert, cut out of its part: a plain cylinder (cut in the insert's own shape, a tube,
-    it left a core that the screw then took off up to its tip), as deep as entry['pocket'] says (pocket_sync)"""
+    it left a core that the screw then took off up to its tip), as deep as entry['pocket'] says (pocket_sync); 'mouth'
+    (rev. 0.18g): mm of the part's own material outside the insert, open too, or it could not be put in (a cam's rim)"""
     from geo import cyl
     S = SIZE[e['size']]; q = np.asarray(e['q'], float); d = np.asarray(e['d'], float)
-    return cyl(tuple(q), tuple(q + e.get('pocket', e.get('li', S['li'])) * d), S['ri'], 24)
+    return cyl(tuple(q - e.get('mouth', 0.0) * d), tuple(q + e.get('pocket', e.get('li', S['li'])) * d), S['ri'], 24)
 
 
 def pocket_sync(res, by):
@@ -280,6 +316,14 @@ def pocket_sync(res, by):
     from geo import cyl
     out = []
     for i, e in enumerate(res):
+        if e['type'] == 'grub' and 'q' in e:
+            e.pop('mouth', None)
+            S = SIZE[e['size']]; q = np.array(e['q'], float); d = np.array(e['d'], float); h = by.get(e['a'])
+            t = [k for k in range(1, 30) if h is not None and
+                 ((cyl(tuple(q - 0.1 * k * d), tuple(q - (0.1 * k - 0.1) * d), S['ri'], 24) - cyl(tuple(q - 4 * d), tuple(q + d), S['d'] / 2 + 0.2, 24)) ^ h.mesh).volume() > 1e-3]
+            if t:
+                e['mouth'] = round(0.1 * max(t) + 0.2, 2)
+            continue
         if e['type'] not in ('insert', 'csk') or 'q' not in e:
             continue
         e.pop('pocket', None)
@@ -454,7 +498,7 @@ def _lay(m, w):
     return m2
 
 
-_REST = {}        # host name -> its vertices at rest (before the bosses): the poses of moving hosts in other states
+_REST = {}        # host name -> its vertices, faces and key at rest (before the bosses): the poses of moving hosts in other states
 _DONE = {}        # (host, id(mesh), pose key) -> the host's mesh with its bosses
 _JOINED = {}      # a moving host's mesh at rest with its bosses
 _PARTS = None     # [(fastener index, name, suffix, bom, mesh at rest, note)]
@@ -464,22 +508,77 @@ def _verts(m):
     return np.asarray(m.to_mesh().vert_properties)[:, :3].astype(float)
 
 
-def _pose(name, m):
-    """the rigid motion (R, t) of a part from rest to its mesh m (Kabsch on the same vertices); None if it is not rigid"""
-    A = _REST.get(name)
-    if A is None:
+_ROUND = {}
+
+
+def _round(name):
+    if name not in _ROUND:
+        import geo
+        _ROUND[name] = geo.revolved(*_REST[name][:2])
+    return _ROUND[name]
+
+
+def _by_order(name, m):
+    """the pose by the vertices in their order, None if they do not correspond"""
+    import geo
+    A = _REST[name][0]; B = _verts(m)
+    if A.shape != B.shape:
         return None
-    B = _verts(m)
-    if len(A) != len(B):
+    R, t = geo._kabsch(A, B)
+    return (R, t) if np.abs(A @ R.T + t - B).max() <= 2e-3 else None
+
+
+def _fit(name, m, hints):
+    import geo, rcache as RC
+    A, F, k = _REST[name]
+    B, G = geo.to_arrays(m)
+    B = np.asarray(B, float)
+    r = RC.store('rigid_pose', [os.path.join(HERE, 'geo.py')], 'geo.rigid_pose by hints of the motion, v2').get(
+        (k, RC.array_key(B)) + ((RC.array_key(np.round([np.c_[h] for h in hints], 6)),) if hints and _round(name) else ()),
+        lambda: geo.rigid_pose(A, F, B, G, hints))
+    return None if r is None else r[:2]
+
+
+_SOFT = ('spring', 'cord', 'tail', 'tape')
+
+
+def _turns(mov, parts, turns):
+    """the distinct poses, in this state, of the parts of one motion whose shape tells their turn"""
+    if mov not in turns:
+        turns[mov] = out = []
+        own = [p for p in parts if p.mov == mov and p.name in _REST and p.kind != 'ref' and not p.name.endswith(_SOFT)
+               and not p.name.startswith(PREFIX) and not _round(p.name)]
+        for p in own:
+            _add_turn(out, _by_order(p.name, getattr(p, '_pre', p.mesh)))      # (before its bosses: they may be on already)
+        if not out:
+            for p in sorted(own, key=lambda p: len(_REST[p.name][0]))[:3]:
+                _add_turn(out, _fit(p.name, getattr(p, '_pre', p.mesh), []))
+    return turns[mov]
+
+
+def _add_turn(out, Rt):
+    if Rt is not None and len(out) < 16 and not any(np.abs(Rt[0] - h[0]).max() < 1e-6 and np.abs(Rt[1] - h[1]).max() < 1e-3 for h in out):
+        out.append(Rt)
+
+
+def _pose(name, q, parts, turns):
+    """the rigid motion (R, t) of a part from rest to its state's mesh; None if it is not rigid. rev. 0.18g: a boolean
+    sorts the vertices anew, and a part whose vertices came in another order silently lost its screws and bosses in
+    that state; now geo.rigid_pose finds it, helped by the poses of the parts of the same motion (turns). A body of
+    revolution takes its turn from them always: by its own vertices a shaft turned by one facet has not moved."""
+    if name not in _REST:
         return None
-    ca, cb = A.mean(0), B.mean(0)
-    U_, _, Vt = np.linalg.svd((A - ca).T @ (B - cb))
-    dd = np.sign(np.linalg.det(Vt.T @ U_.T))
-    R = Vt.T @ np.diag([1.0, 1.0, dd]) @ U_.T
-    t = cb - R @ ca
-    if np.abs(A @ R.T + t - B).max() > 0.02:
-        return None
-    return R, t
+    r = _by_order(name, q.mesh)
+    if q.kind == 'ref' or q.name.endswith(_SOFT):
+        return r
+    if _round(name):
+        hints = _turns(q.mov, parts, turns)
+        return (_fit(name, q.mesh, hints) if hints else None) or r or _fit(name, q.mesh, [])
+    if r is None:
+        r = _fit(name, q.mesh, _turns(q.mov, parts, turns))
+        if q.mov in turns:
+            _add_turn(turns[q.mov], r)
+    return r
 
 
 def _moved(m, Rt):
@@ -518,7 +617,9 @@ def apply(parts, st=None):
     if rest:
         for p in parts:
             if p.mov != 'fixed' and p.name not in _REST:
-                _REST[p.name] = _verts(p.mesh)
+                import geo, rcache
+                V_, F_ = geo.to_arrays(p.mesh)
+                _REST[p.name] = (np.asarray(V_, float), F_, rcache.array_key(np.asarray(V_, float)))
     elif not _REST:
         PT.build(PT.State())
     if _PARTS is None:
@@ -545,12 +646,12 @@ def apply(parts, st=None):
             for nm in names:
                 checks.EXTRA[nm] = near | set(names) - {nm}
     # the poses of the hosts in this state
-    poses = {}
+    poses, turns = {}, {}
 
     def pose_of(n):
         if n not in poses:
             q = by.get(n)
-            poses[n] = None if q is None else ((np.eye(3), np.zeros(3)) if q.mov == 'fixed' or rest else _pose(n, q.mesh))
+            poses[n] = None if q is None else ((np.eye(3), np.zeros(3)) if q.mov == 'fixed' or rest else _pose(n, q, parts, turns))
         return poses[n]
     # the bosses and lugs
     ears = {}
@@ -571,8 +672,9 @@ def apply(parts, st=None):
             q.mesh = _DONE[key]
         else:
             m = q.mesh
-            for sp in sps:
-                m = m + _moved(ear_mesh(sp), Rt)
+            if q.mov == 'fixed' or rest or key not in _JOINED:
+                for sp in sps:
+                    m = m + _moved(ear_mesh(sp), Rt)
             if q.mov == 'fixed':                 # the same mesh in every state (the builders' memo): kept
                 _DONE[key] = m
             # rev. 0.18f: a moving part keeps the vertices it has at rest: the boss joined in another pose, its face in the
@@ -580,7 +682,7 @@ def apply(parts, st=None):
             # its shape (reading cord frame)
             elif rest:
                 _JOINED[key] = m
-            elif key in _JOINED and m.num_vert() != _JOINED[key].num_vert():
+            elif key in _JOINED:
                 m = _moved(_JOINED[key], Rt)
             q.mesh = m
         pr = q.printable
@@ -2145,7 +2247,7 @@ if __name__ == '__main__':
         n_ = 0
         for (a_, b_), es in MANUAL.items():
             if frozenset((a_, b_)) not in have:
-                D_['fasteners'] += [dict(e) for e in es]; n_ += len(es)
+                D_['fasteners'] += [dict(e, ears=[[x[0], *x[1]] if len(x) == 2 else list(x) for x in e.get('ears', [])]) for e in es]; n_ += len(es)
         import trimesh as _T
         names_ = {pl['name'] for pl in D_['plates']}
         for pl in MANUAL_PLATES:

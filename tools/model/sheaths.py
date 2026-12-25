@@ -151,7 +151,12 @@ def tube(pts, r=R_OUT):
     return geo.sweep_tube(pts, r, 10)          # rev. 0.18f: one mesh, was a union of short cylinders
 
 
+_REST_F = {}       # and their faces
 _REST = {}         # the rest pose of the parts the housings' ends ride on (vertices), for the moved poses
+
+
+def _faces(m):
+    return np.asarray(m.to_mesh().tri_verts)
 
 
 def _kabsch(A, B):
@@ -243,8 +248,16 @@ def parts(st, out, Part, COL):
                 V = _verts(by[ref].mesh)
                 if rest:
                     _REST[ref] = V
-                elif ref in _REST and len(_REST[ref]) == len(V) and np.abs(V - _REST[ref]).max() > 1e-4:
-                    R_, t_ = _kabsch(_REST[ref], V)
+                    _REST_F[ref] = _faces(by[ref].mesh)
+                elif ref in _REST and (len(_REST[ref]) != len(V) or np.abs(V - _REST[ref]).max() > 1e-4):
+                    import geo
+                    Rt_ = geo.rigid_pose(_REST[ref], _REST_F[ref], V, _faces(by[ref].mesh))      # rev. 0.18g: in any order of vertices
+                    if Rt_ is None:                    # a wire's end whose wire changed its length: its own vertices tell the way
+                        Rt_ = _kabsch(_REST[ref], V) if len(_REST[ref]) == len(V) else None
+                    if Rt_ is None:
+                        fs.append(None); rots.append((None, None)); Ls.append(FADE)
+                        continue
+                    R_, t_ = Rt_[:2]
                     p0 = np.asarray(rec['p'], float)
                     f = R_ @ p0 + t_ - p0                      # the stop's own displacement
             fs.append(f)

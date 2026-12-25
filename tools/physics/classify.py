@@ -36,7 +36,8 @@ def deformable(S):
     frac = bad.mean(0)
     dfm = {S.names[i] for i in np.nonzero(frac > RESHAPE_STATES)[0]}
     for i, p in enumerate(S.parts):
-        if (p['kind'] == 'ref' or 'spring' in p['name'] or p['name'] == 'mainspring') and not p['name'].startswith('governor leaf spring'):
+        if (p['kind'] == 'ref' or 'spring' in p['name'] or p['name'] == 'mainspring') and not p['name'].startswith('governor leaf spring') \
+                and p['name'] not in U.RIGID_NAMES:
             dfm.add(p['name'])
         if p['name'].startswith(('sheath ', 'read cord ', 'read slide cord ', 'H slide cord')):     # rev. 0.17a: housings, cords
             dfm.add(p['name'])
@@ -180,6 +181,11 @@ def shaft_override(S, pa, pb, rec):
     if (o['name'].startswith('cam ') and not o['name'].startswith('cam rod')) or o['name'] == 'cycle stop arm':
         rec.update(type='rigid', fastener='setscrew M3', status='described', source='manual:rule', axis=None,
                    basis='на лыске вала, установочный винт М3 (ред. 0.14)', note='', doc='main.tex §«Цикловой вал» (ред. 0.14)')
+        # rev. 0.18g: the two printed cams face to face with the steel one, and the stop arm
+        if o['name'] in ('cam detent', 'cam hammer'):
+            rec.update(fastener='screw M2', basis='сидит на валу, привинчен к кулачку поворота двумя винтами М2 (ред. 0.18g)')
+        elif o['name'] == 'cycle stop arm':
+            rec.update(fastener='pin', status='modeled', basis='штифт 2 мм сквозь ступицу и вал (ред. 0.18g)')
     elif o['name'].startswith('cycle bearing block'):
         V = S.V[S.idx['cycle shaft']]; c = V.mean(0)
         rec.update(type='revolute', fastener=None, status='modeled', source='manual:rule', axis=dict(p=c.tolist(), d=[1.0, 0.0, 0.0]),
@@ -330,7 +336,7 @@ def main():
         if rec.get('type') == 'rigid' and rec.get('status') == 'modeled':
             par_[root_(rec['a'])] = root_(rec['b'])
     for rec in joints:
-        if rec.get('type') == 'rigid' and rec.get('status') in ('described', 'missing') and str(rec.get('fastener') or 'screw').startswith('screw') \
+        if rec.get('type') == 'rigid' and rec.get('status') in ('described', 'missing') and str(rec.get('fastener') or 'screw').startswith(('screw', 'setscrew')) \
                 and root_(rec['a']) == root_(rec['b']):
             rec.update(status='modeled', built=True, fastener='via',
                        basis='детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)')

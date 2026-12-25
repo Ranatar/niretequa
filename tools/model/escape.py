@@ -210,10 +210,11 @@ def parts(st, Part, COL, cached):
         for r_g, a_g in SW.GUARD['rods']:                                # rev. 0.17: the guard's rods go in from above
             cg = P2(r_g, a_g)
             br = br - zcyl(cg[0], cg[1], 97, 103, 1.95, 20)
+        br = br + SW.mcord_post()                                      # rev. 0.18g: the post of M's return spring
         r_, a_, hw = SW.SECTOR['stem']; c = P2(r_, a_)                 # rev. 0.17: the sector's stem slides in the top plate
         return br - box(c[0] - hw - 0.15, c[0] + hw + 0.15, c[1] - hw - 0.15, c[1] + hw + 0.15, 97, 103)
-    add('escapement bracket', 'print', cached('escBR17b', bracket), (110, 112, 120), 'esc_bracket', 'PETG',
-        'кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм')
+    add('escapement bracket', 'print', cached('escBR18g', bracket), (110, 112, 120), 'esc_bracket', 'PETG',
+        'кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм; с ним одной деталью стойка пружины возврата M (ред. 0.18g)')
     # ---- holding dog
     lift = dog_lift(rot % PITCH if abs((rot % PITCH) - PITCH) > 1e-6 else 0.0)
     lift = max(lift, REL_LIFT * st.car_release, REL_LIFT * st.dog_out)   # rev. 0.11: the release wire; 0.17: the cycle's

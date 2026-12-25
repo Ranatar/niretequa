@@ -378,7 +378,7 @@ def rule(pa, pb):
     if any(n.endswith((' wire end', ' wire anchor')) for n in both):
         return dict(type='contact_only', fastener=None, status='described', doc=R17S,
                     note='наконечник троса в гнезде или под ушком детали: прижат натяжением троса (ред. 0.17)')
-    if any(n.endswith('sheath stop') for n in both):
+    if any(n.endswith('sheath stop') for n in both) and 'finger guard rod 1' not in both:
         return dict(type='rigid', fastener='press', status='described', doc=R17S,
                     note='втулка-упор оболочки запрессована в плиту или колодку (ред. 0.17)')
     AX17 = {'M coupling fork rod': 'escapement bracket', 'M coupling lever pin': 'memory lever M', 'back switch axle': 'rocker bracket',

@@ -26,7 +26,7 @@ def check_moving(state, movers, others_filter=None):
     for i, a in enumerate(mov):
         for j in range(i + 1, len(mov)):
             b = mov[j]
-            if a.mov == b.mov or checks.allowed(a.name, b.name):
+            if checks.allowed(a.name, b.name):         # rev. 0.18g: a group's parts among themselves too (the levers of 'wtree')
                 continue
             if np.all(bb_m[j, :3] < bb_m[i, 3:] - 0.05) and np.all(bb_m[j, 3:] > bb_m[i, :3] + 0.05):
                 v = RC.pair_volume(a.mesh, b.mesh)     # rev. 0.18d: kept by the meshes' keys
@@ -186,7 +186,7 @@ def run(verbose=True, progress=None):
         for pos_t, row_t in ((0, 0), (10, 7), (0, 7), (10, 0)):
             st = cycle_state(float(a), pos_t, row_t)
             for r in check_moving(st, ['cycle', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'detent', 'hammer', 'ribbon', 'wtree', 'bit', 'cock', 'lock',
-                                       'feel', 'slide', 'readrocker', 'followB', 'followC', 'followW']):
+                                       'feel', 'slide', 'readrocker', 'followB', 'followC', 'followW', 'gov', 'train']):
                 out.append((f'cycle {a} target {pos_t}/{row_t}',) + r)
     report['cycle'] = out
     finished("Рабочий цикл", out)
@@ -194,7 +194,7 @@ def run(verbose=True, progress=None):
     # shuttle stays at position 5 and drops to row 1 (bits r1 + r4, rev. 0.11); both locks in, the hammer held, the lip on its tail)
     out = []
     MOVI = ['cycle', 'shuttle', 'drum', 'tape', 'lift', 'collar', 'detent', 'hammer', 'ribbon', 'wtree', 'bit', 'cock', 'lock',
-            'feel', 'slide', 'readrocker', 'readlock', 'hammerlock', 'uframe', 'followB', 'followC', 'followW']
+            'feel', 'slide', 'readrocker', 'readlock', 'hammerlock', 'uframe', 'followB', 'followC', 'followW', 'gov', 'train']      # rev. 0.18g: the governor and the train
     for a in states("Холостые циклы", range(0, 360, 10)):
         for lab, pos_t, row_t, kw in (('mark a', 6, 0, dict(slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0})),
                                       ('mark y', 10, 0, dict(slide_u=float(P.MARK_REF_U + 9), frames={'O': 16.0, 'N': 16.0})),

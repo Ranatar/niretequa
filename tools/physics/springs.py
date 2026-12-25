@@ -129,7 +129,7 @@ def build():
                   part='bksp link spring', note='«остаток забирает пружина в тяге»; числа нет; подбор по стенду Э2; ред. 0.16e: деталь в модели'))
     out.append(sp('back link spring', 'back link', 'back lever B', 'compression (в тяге)', source='note back link; main.tex', status='missing',
                   part='back link spring', note='подбор по стенду Э2; ред. 0.16e: деталь в модели'))
-    out.append(sp('memory lever M return spring', 'M return cord', 'M return spring post', 'extension (шнур на ступице M)', k=0.0024, preload=0.12, travel=16.7,
+    out.append(sp('memory lever M return spring', 'M return cord', 'escapement bracket', 'extension (шнур на ступице M)', k=0.0024, preload=0.12, travel=16.7,
                   source='ред. 0.17: escsw.MCORD — 0,12 Н в нуле, 0,16 Н при w = 17 на радиусе 9,4 мм (1,1–1,5 Н·мм)', status='decided',
                   part='memory lever M return spring', note='ред. 0.17: растяжения на стойке средней плиты, шнур в канавке ступицы M (была кручения над ступицей: там теперь втулка клина)'))
     out.append(sp('memory holding pawl spring', 'memory holding pawl', 'memory lever M', 'flat', source='main.tex: собачка M в храповом секторе', status='missing',
