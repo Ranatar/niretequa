@@ -1963,6 +1963,12 @@
    "vol": 193.88
   },
   {
+   "host": "U-frame base",
+   "guest": "slide return spring pin",
+   "scope": "all",
+   "vol": 18.0
+  },
+  {
    "host": "stop feeler",
    "guest": "screw M2 0189",
    "scope": "all",
@@ -1985,6 +1991,12 @@
    "guest": "screw M2 0359",
    "scope": "all",
    "vol": 9.18
+  },
+  {
+   "host": "stop selector lever",
+   "guest": "wire cord N lever",
+   "scope": "all",
+   "vol": 0.09
   },
   {
    "host": "motor cheek 175",
@@ -4642,7 +4654,7 @@
    "host": "H bracket",
    "guest": "reset wire noodle",
    "scope": "all",
-   "vol": 0.31
+   "vol": 0.32
   },
   {
    "host": "H bracket",
@@ -4660,7 +4672,7 @@
    "host": "sheath reset",
    "guest": "reset wire noodle",
    "scope": "all",
-   "vol": 0.05
+   "vol": 0.06
   },
   {
    "host": "shift cable bracket",
@@ -9070,22 +9082,10 @@
    "why": "движутся друг против друга (followW / wlatch)"
   },
   {
-   "a": "escapement bracket",
-   "b": "memory lever M return spring",
-   "vol": 1.93,
-   "why": "движутся друг против друга (fixed / escM)"
-  },
-  {
    "a": "M coupling lever",
    "b": "M coupling lever spring",
    "vol": 0.11,
    "why": "движутся друг против друга (mlever / escM)"
-  },
-  {
-   "a": "H bracket",
-   "b": "H slide cord tail",
-   "vol": 0.78,
-   "why": "движутся друг против друга (fixed / hslideH)"
   }
  ],
  "split": [

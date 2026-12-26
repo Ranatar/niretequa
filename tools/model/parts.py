@@ -117,6 +117,22 @@ def spring(name, group, p0, p1, r, bom, note, mov, a=None, b=None, st=None, wire
     return Part(name, group, 'buy', m, COL['steel'], bom, mat, note, mov=mov)
 
 
+def wire_cord(name, group, p0, p1, note, mov, a, b, st):
+    """rev. 0.18i: the bare end of a Bowden cable's cord, from the housing's end p0 (on part a) to the part it pulls (b,
+    at p1). Until 0.18i the housings ended in the air short of the levers: a spring in a wire hung by one end, and nobody
+    saw that the wire R ran through a screw"""
+    if st == State():
+        SPRING_ENDS[name] = (a, b, [float(v) for v in p0], [float(v) for v in p1])
+    return Part(name, group, 'buy', geo.sweep_tube([p0, p1], 0.25, 8), (235, 235, 225), 'cord_dyneema_0_5', 'СВМПЭ',
+                'открытый конец троса: шнур Dyneema 0,5 мм, ' + note + ' (ред. 0.18i)', mov=mov)
+
+
+def turn_yz(p, deg, y, z):
+    """the point p turned about the X axis through (y, z), as geo.rotx turns a mesh"""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return p[0], y + c * (p[1] - y) - s * (p[2] - z), z + s * (p[1] - y) + c * (p[2] - z)
+
+
 def with_rebuild(fn, rebuild):
     """rev. 0.15: a printable that can be made again from the part's mesh at rest after bores.py took the parts sitting
     in it (pins, axles, inserts) out of it."""
@@ -994,6 +1010,8 @@ def escape_link(st):
     parts.append(Part('W latch rack', 'sectors', 'print', rack.translate((0, -s, 0)), COL['esc'], 'w_latch_rack', 'PETG',
                       note='храповая планка на площадке тяги Y, шаг 1 мм, с зажимом троса W (трос зажат винтом нуля М2 в латунной '
                            'вставке зажима); ушко на винте М2 сквозь ухо площадки, гайка за ним (ред. 0.16d)', mov='followW'))
+    parts.append(wire_cord('wire cord W', 'sectors', (ESC_ROD_X + 1.0, yh - 7.0, zw), (ESC_ROD_X + 1.0, yf - 4.0 - s, zw),
+                           'от оболочки троса W к зажиму на храповой планке', 'followW', 'W wire bracket', 'W latch rack', st))
     parts += w_latch(st, yh, zs)
     for i_, q_ in enumerate(parts):                     # rev. 0.17: the pawl's post is printed with the W wire bracket
         if q_.name == 'W wire bracket':
@@ -3215,7 +3233,7 @@ def carriage_release(st):
     for x0, x1 in ((-224.0, -222.0), (-208.0, -206.0)):
         br = br + box(x0, x1, ys, y - 3.5 + 0.01, z + 3.5 - 0.01, z + 6.0)
     br = br - cyl((-225.0, y, z), (-205.0, y, z), 1.05, 12)
-    br = br - cyl((-215.0, y - 7.0, z + g['h']), (-215.0, y - 3.0, z + g['h']), 0.8, 12)
+    br = br - cyl((-215.0, ys - 1.0, z + g['h']), (-215.0, ys + 3.0, z + g['h']), 0.8, 12)          # rev. 0.18i: through the bar (it was bored behind it)
     parts = [Part('carriage release bracket', 'frame', 'print', br, (110, 112, 120), 'release_bracket', 'PETG',
                   note='кронштейн клавиши освобождения каретки на передней раме, с упором оболочки троса')]
     x0, x1 = g['x']
@@ -3236,6 +3254,8 @@ def carriage_release(st):
                       note='клавиша освобождения каретки: рычажок 14/14 мм, нажим 3 мм выводит собачку спуска', mov='release'))
     parts.append(Part('carriage release axle', 'frame', 'buy', cyl((-227.5, y, z), (-205.5, y, z), 1.0, 12), COL['steel'], 'rod2x22', 'сталь',
                       'ось клавиши (ред. 0.16e: на 3 мм длиннее — снаружи щеки пружина)'))
+    parts.append(wire_cord('wire cord release', 'frame', (-215.0, ys, z + g['h']), turn_yz((-215.0, y - 1.5, z + g['h']), phi, y, z),
+                           'от оболочки троса освобождения каретки к плечу клавиши', 'release', 'carriage release bracket', 'carriage release key', st))
     # rev. 0.16e (springs): a torsion coil on the axle outside the left cheek, its leg over the cheek onto the key's arm:
     # it holds the key up on its rest when the wire is slack (the dog's spring alone pulls the wire)
     parts.append(spring('carriage release key spring', 'frame', (-227.3, y, z), (-224.6, y, z), 1.6, 'spring_t_3_2',
@@ -3874,7 +3894,8 @@ def reading(st):
                       note='коромысло чтения 11/33 мм: ролик на кулачке, нижнее плечо тянет трос отвода щупов', mov='readrocker'))
     brk = box(x0 + 3.5, x0 + 6.5, py - 4.0, py + 4.0, 0.0, pz + 4.0) - cyl((x0 + 3, py, pz), (x0 + 7, py, pz), 1.05, 12)
     brk = brk - cyl((x0 + 3, READ_LOCK['y'], READ_LOCK['z']), (x0 + 7, READ_LOCK['y'], READ_LOCK['z']), 1.6, 16)   # rev. 0.11: bore of the read lock
-    brk = brk + box(x0 - 2.0, x0 + 6.5, py - 36.0, py - 28.0, 0.0, 6.0) + box(x0 + 3.5, x0 + 6.5, py - 30.0, py - 3.0, 0.0, 6.0)
+    # rev. 0.18i: the bore of the cord (none until now, and the M3 stood across it: the screw is 4 mm to the right)
+    brk = brk + box(x0 - 2.0, x0 + 8.9, py - 36.0, py - 28.0, 0.0, 6.0) - cyl((x0 + 1.5, py - 37.0, pz - 32.25), (x0 + 1.5, py - 27.0, pz - 32.25), 0.5, 12) + box(x0 + 3.5, x0 + 6.5, py - 30.0, py - 3.0, 0.0, 6.0)
     _GUIDE.clear()
     lock = read_lock(st)
     brk = brk + _GUIDE[0]
@@ -3883,6 +3904,8 @@ def reading(st):
     parts.append(Part('read rocker axle', 'drive', 'buy', cyl((x0 - 0.5, py, pz), (x0 + 7.0, py, pz), 1.0, 12), COL['steel'], 'rod2x10',
                       'сталь', 'ось коромысла 2 мм'))
     parts += lock
+    parts.append(wire_cord('wire cord R', 'drive', (x0 + 1.5, py - 36.0, pz - 32.25), turn_yz((x0 + 1.5, py - 1.5, pz - 32.25), read_rocker_angle(st), py, pz),
+                           'от оболочки троса R к нижнему плечу коромысла чтения', 'readrocker', 'read rocker bracket', 'read rocker', st))
     parts += pointer(st)
     return parts
 
@@ -4235,8 +4258,13 @@ def mark_stops(st):
     parts.append(Part('zero stop', 'frame', 'print', blk - cyl((150, -150, 106), (161, -150, 106), 1.3, 12), (110, 112, 120), 'zero_stop', 'PETG',
                       note='нулевой упор узла: колодка на переднем брусе'))
     parts.append(Part('zero stop screw', 'frame', 'buy', cyl((140.05, -150, 106), (158, -150, 106), 1.5, 12), COL['steel'], 'grubM3x20', 'сталь'))
-    parts.append(Part('slide return spring', 'frame', 'buy', cyl((141.5, -146, 101), (151, -146, 101), 2.0, 12), COL['steel'], 'spring_ret',
-                      'сталь', 'пружина растяжения возврата узла, около 1 Н'))
+    # rev. 0.18i: its other end hung in the air under the plate: a pin pressed into the plate takes it (and moves with it)
+    px = 138.0
+    parts.append(Part('slide return spring pin', 'uframe', 'buy', zcyl(px - d, -146, 99.3, P.UF_Z + P.UF_T, 1.0, 12), COL['steel'], 'pin2x10', 'сталь',
+                      'штифт 2×10 в плите узла: зацеп пружины возврата узла (ред. 0.18i)', mov='uframe'))
+    parts.append(spring('slide return spring', 'frame', (px + 1.0 - d, -146, 101), (151, -146, 101), 1.6, 'spring_ret',
+                        'пружина растяжения возврата узла, около 1 Н: от штифта в плите до нулевого упора', 'uframe', a='slide return spring pin', b='zero stop',
+                        st=st, wire=0.4))
     # feeler: a steel strip under the base, along the right side to the bellcrank (moves with the unit)
     fe = box(136, 140, -165, -161, 92, 103) + box(136, 160, -165, -161, 92, 96) + box(156, 160, -284, -161, 92, 96)
     parts.append(Part('stop feeler', 'uframe', 'cut', fe.translate((-d, 0, 0)), COL['steel'], 'strip4x4', 'сталь',
@@ -4347,8 +4375,11 @@ def o_link(st):
         cyl((x - 1.5, ys, zs - LK.O_ARM), (PIN_X1, ys, zs - LK.O_ARM), 1.2, 12)
     # rev. 0.15: second arm, 13 mm up, at the tube's right end: pulls the O wire of the H block (heightblock.py)
     import heightblock as HB
-    xa = -114.5
-    m = m + box(xa - 1.5, xa + 1.5, ys - 1.5, ys + 1.5, zs, zs + HB.O_ARM2) + cyl((xa - 1.5, ys, zs + HB.O_ARM2), (xa + 1.5, ys, zs + HB.O_ARM2), 1.2, 12)
+    # rev. 0.18i: in line with its housing's stop (x -126); it stood 11.5 mm to the right of it, at the tube's other end
+    xa = -126.0
+    m = m + box(xa - 1.5, xa + 1.5, ys - 1.5, ys + 1.5, zs, zs + HB.O_ARM2 - 3.0) + \
+        box(xa - 1.5, xa + 1.5, ys - 1.5, ys + HB.O_ARM2_F, zs + HB.O_ARM2 - 3.1, zs + HB.O_ARM2 + 1.5)       # thinner at the housing's end
+    m = m - cyl((xa, ys - 2.0, zs + HB.O_ARM2), (xa, ys + 2.0, zs + HB.O_ARM2), 0.45, 12)                      # the cord's hole
     m = m - cyl((-129, ys, zs), (-112, ys, zs), 2.05, 16)        # rev. 0.15: the arms reached the axis
     parts.append(Part('O follower', 'sectors', 'print', rotx(m, dO, ys, zs), COL['sector'], 'o_follower', 'PETG',
                       note='повторитель O: ролик на балке O, плечо 12 мм вниз к тяге A', mov='followO'))

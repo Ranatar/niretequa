@@ -1,7 +1,7 @@
 # tools/physics/snapshot.py
-# exit 0, ran 5 min 26 s
-rest built 3.6 s 2258
-done 324.3 s
+# exit 0, ran 7 min 5 s
+rest built 4.3 s 2269
+done 423.7 s
   non-rigid key return spring k00 4 states, max 6.717
   non-rigid key return spring k01 1 states, max 6.717
   non-rigid key return spring k02 1 states, max 6.717
@@ -56,9 +56,11 @@ done 324.3 s
   non-rigid bail O spring +1 45 states, max 8.0
   non-rigid bail N spring -1 13 states, max 8.0
   non-rigid bail N spring +1 13 states, max 8.0
+  non-rigid wire cord W 134 states, max 6.0
   non-rigid W latch wire end 220 states, max 1.155
   non-rigid pm-u eccentric 43 states, max 0.879
   non-rigid escapement rod X 43 states, max 0.5
+  non-rigid slide return spring 60 states, max 4.498
   non-rigid stop carrier spring 60 states, max 4.498
   non-rigid stop selector lever 13 states, max 0.921
   non-rigid O rod A spring 60 states, max 4.332
@@ -112,6 +114,7 @@ done 324.3 s
   non-rigid read slide cord B tail 28 states, max 4.0
   non-rigid read slide cord C tail 28 states, max 4.0
   non-rigid read lock spring 16 states, max 2.5
+  non-rigid wire cord R 40 states, max 6.597
   non-rigid margin lock wire end 4 states, max 1.385
   non-rigid return lever spring 3 states, max 8.935
   non-rigid paper 23 states, max 138.006
@@ -140,12 +143,19 @@ done 324.3 s
   non-rigid A wire anchor 159 states, max 0.896
   non-rigid D wire anchor 72 states, max 2.72
   non-rigid R wire anchor 61 states, max 1.28
+  non-rigid wire cord release 13 states, max 1.499
   non-rigid ribbon 164 states, max 35.56
   non-rigid ribbon vibrator spring 96 states, max 5.0
   non-rigid H slide cord tail 6 states, max 5.0
   non-rigid H carrier spring 45 states, max 5.25
-  non-rigid shift drive spring 45 states, max 5.312
+  non-rigid shift drive spring 45 states, max 5.636
+  non-rigid wire cord O block 45 states, max 5.562
+  non-rigid wire cord S block 45 states, max 5.25
+  non-rigid wire cord N block 13 states, max 2.5
   non-rigid shift rocker spring 4 states, max 4.811
+  non-rigid wire cord S rocker 4 states, max 4.811
+  non-rigid wire cord O follower 45 states, max 6.198
+  non-rigid wire cord N lever 13 states, max 2.501
   non-rigid carriage motor cord 133 states, max 85.0
   non-rigid sheath shift 133 states, max 60.883
   non-rigid sheath N 45 states, max 3.898

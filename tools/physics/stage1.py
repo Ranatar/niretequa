@@ -36,7 +36,7 @@ REST_GAP = 0.25     # mm: a pair farther apart at rest is no support (the audit-
 def is_flex(name):
     if name in STIFF_SPRINGS or name in U.RIGID_NAMES:
         return False
-    return name in FLEX_NAMES or name.startswith(('read cord ', 'sheath ', 'read slide cord ', 'H slide cord')) or 'spring' in name.split() or name.endswith(' spring')
+    return name in FLEX_NAMES or name.startswith(('read cord ', 'sheath ', 'read slide cord ', 'H slide cord', 'wire cord ')) or 'spring' in name.split() or name.endswith(' spring')
 
 
 class UF:

@@ -294,7 +294,10 @@ def mcord_parts(st, m_ang, x, y):
     cord = cyl((S[0], S[1], z), (T[0], T[1], z), cr, 8) + E.sec(r - cr, r + cr, th, th + wrap, z - cr, z + cr)
     out.append(('part', 'M return cord', 'buy', cord, (60, 60, 70), 'cord_0_5', 'полиэфир',
                 'шнур возврата M 0,5 мм: в канавке ступицы M (закреплён в ней узлом), от неё к пружине (ред. 0.17)', 'escM'))
-    out.append(('spring', 'memory lever M return spring', 'esc', (H[0], H[1], z), (S[0], S[1], z), 1.2, 'spring_e_2_4x0_2',
+    uh = (S - H) / np.linalg.norm(S - H)              # rev. 0.18i: the coil from the post's side on (it began in the post's middle)
+    h0 = H + uh * 1.55 / max(abs(uh[0]), abs(uh[1]))
+    h0 = h0 + uh * 1.2 * min(abs(uh[0]), abs(uh[1])) / max(abs(uh[0]), abs(uh[1]))
+    out.append(('spring', 'memory lever M return spring', 'esc', (h0[0], h0[1], z), (S[0], S[1], z), 1.2, 'spring_e_2_4x0_2',
                 'пружина растяжения 2,4×0,2 мм: от стойки на средней плите к шнуру на ступице M; 0,12 Н в нуле, 0,16 Н при w = 17 '
                 '(1,1–1,5 Н·мм) (ред. 0.17: была пружиной кручения над ступицей M, там теперь втулка)', 'escM',
                 'escapement bracket', 'M return cord', st, 0.2))

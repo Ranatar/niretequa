@@ -99,6 +99,7 @@ def o_pull(s_o):
 
 
 O_ARM2 = 13.0
+O_ARM2_F = 0.3                  # rev. 0.18i: the arm's front face at the cord (y from its axis)
 
 
 def n_gate(st):
@@ -198,7 +199,7 @@ def bracket_mesh():
     # through the shelf to a pulley in the web and on along -Y to its housing's stop in the web's front face (until
     # 0.17a a housing end in a pocket under the shelf, its housing to go nowhere)
     cx, cy, cz = h_pulley_c()
-    m = m - zcyl(X_FH, yc, SHELF_Z[0] - 1.0, SHELF_Z[1] + 1.0, 0.5, 8)
+    m = m - zcyl(X_FH, yc, cz, SHELF_Z[1] + 1.0, 0.5, 12)               # rev. 0.18i: down to the pulley (it stopped 4.4 mm over it)
     m = m - box(X_FH - 0.9, X_FH + 0.9, cy - 2.5, cy + 2.5, cz - 2.6, cz + 2.6)
     m = m - box(X_FH - 0.4, X_FH + 0.4, H_STOP_Y[1] - 0.5, cy, cz - 2.0, cz - 1.0)
     m = m - cyl((X_FH, H_STOP_Y[0] - 1, cz - 1.5), (X_FH, H_STOP_Y[1], cz - 1.5), 1.23, 12)
@@ -246,11 +247,7 @@ def noodle_pts():
 
 def noodle_mesh(grow=0.0):
     pts = noodle_pts()
-    m = None
-    for p, q in zip(pts[:-1], pts[1:]):
-        c = cyl(p, q, NOODLE['ro'] + grow, 12)
-        m = c if m is None else m + c
-    return m
+    return geo.sweep_tube(pts, NOODLE['ro'] + grow, 16)          # rev. 0.18i: one tube (was a union of short cylinders, and so its seat)
 
 
 def n_sheath_end():
@@ -385,9 +382,19 @@ def h_block(st, Part, COL):
                       COL['buy'], 'bowden_end', 'сталь', 'упор оболочки троса N в ушке каретки сдвига: трос тянет палец к −X (ред. 0.17a)', mov='hcar'))
     parts.append(Part('reset wire noodle', 'height', 'buy', noodle_mesh(), COL['steel'], 'noodle_2x12', 'сталь',
                       'гнутая трубка 2×1 мм над хвостом подъёмника собачки H: трос сброса из неё вверх, оболочка — от её конца вдоль −Y (ред. 0.18)'))
-    parts.append(PT.spring('shift drive spring', 'height', (x + 4.5, ya - 0.1, z), (x + 4.5, ya - 9.0 - max(0.0, pull - c), z), 1.2,
+    yf_ = ya - 9.0 - max(0.0, pull - c)              # the spring's front end
+    parts.append(PT.spring('shift drive spring', 'height', (x + 4.5, ya - 0.1, z), (x + 4.5, yf_, z), 1.2,
                            'spring_e_2_4x0_4', 'пружина растяжения 2,4×0,4 мм в тросе O перед его зажимом на каретке сдвига: 2,5 Н + 0,05 Н/мм (ред. 0.16e)',
                            'hcar', wire=0.4))
+    # rev. 0.18i: its end loops (closed coils the anchor and the cord take), and the bare cords of the block's wires
+    loops = [cyl((x + 4.5, y0_, z), (x + 4.5, y0_ - 0.5, z), 1.2, 16) for y0_ in (ya - 0.1, yf_ + 0.5)]
+    parts[-1].mesh = parts[-1].mesh + loops[0] + loops[1]
+    parts.append(PT.wire_cord('wire cord O block', 'height', (x + 4.5, ROD_Y[0] - 1.0, z), (x + 4.5, yf_, z),
+                              'от оболочки троса O к пружине каретки сдвига', 'hcar', 'H cable end O', 'shift drive spring', st))
+    parts.append(PT.wire_cord('wire cord S block', 'height', (x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, CAR_Y[1] - c, z),
+                              'от каретки сдвига к оболочке троса сдвига листа', 'hcar', 'H cable end S', 'H carrier', st))
+    parts.append(PT.wire_cord('wire cord N block', 'height', (N_LUG[0] + 3.0, ny - c, nz), (X_SEC - 2.5 - g, ny - c, nz),
+                              'от оболочки троса N к пальцу сдвига', 'hfin', 'H cable end N', 'H finger', st))
     parts.append(Part('H cable end S', 'height', 'buy', cyl((x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, ROD_Y[1] + 6.0, z), 1.8, 12), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса сдвига к каретке в заднем блоке'))
     return parts
@@ -491,9 +498,11 @@ def rocker_parts(st, Part, COL):
     # return spring: a compression spring on the shift wire between the arm's end and the cable end; it pushes the arm
     # forward, and the wire holds the rocker (and the carrier on its rest stop) -- no post in front (the shuttle's room)
     ya = ry + 2.0 * math.cos(math.radians(phi)) + L_ROCK * math.sin(math.radians(phi))
-    sp = cyl((xm, ya, za), (xm, yb0, za), 1.2, 12)
+    sp = cyl((xm, ya, za), (xm, yb0, za), 1.2, 16) - cyl((xm, ya - 1, za), (xm, yb0 + 1, za), 0.8, 12)       # rev. 0.18i: a coil, the cord goes through it
     parts.append(Part('shift rocker spring', 'carriage', 'buy', sp, COL['steel'], 'comp_spring_2_4', 'сталь',
                       'пружина сжатия на тросе сдвига между плечом и упором оболочки, около 0,3 Н', mov='rockS'))
+    parts.append(PT.wire_cord('wire cord S rocker', 'carriage', (xm, yb0, za), (xm, ya - 1.5, za),
+                              'от оболочки троса сдвига сквозь пружину к плечу качалки', 'rocker', 'shift cable end', 'shift rocker', st))
     return parts
 
 
@@ -510,6 +519,9 @@ def wire_ends(st, Part, COL):
     clip = clip - cyl((xa, ys + 3.0, zs + O_ARM2), (xa, ys + 9.0, zs + O_ARM2), 1.85, 12)
     parts.append(Part('O wire clip', 'height', 'print', clip, (110, 112, 120), 'o_wire_clip', 'PETG',
                       note='хомут на оси повторителей W и O: упор оболочки троса O за пальцем второго плеча'))
+    dO = LK.follower_angle(min(st.frames.get('O', 0.0), LK.O_CLAMP)) - LK.THETA0
+    parts.append(PT.wire_cord('wire cord O follower', 'height', (xa, ys + 1.5, zs + O_ARM2), PT.turn_yz((xa, ys - 1.4, zs + O_ARM2), dO, ys, zs),
+                              'от второго плеча повторителя O к оболочке', 'followO', 'O wire clip', 'O follower', st))
     # N: an eyelet on the N lever's top bar (it moves -X by up to 5 mm); the housing end on the motor cheek
     nx, ny, nz = PT.NSEL
     a = -math.degrees(math.asin(LK.n_shift(st.frames.get('N', 0.0)) / LK.N_OUT))
@@ -522,15 +534,21 @@ def wire_ends(st, Part, COL):
     hb = box(N_BLOCK_X0, 173.0, -301.5, -296.5, zt - 2.0, zt + 3.0) - cyl((N_BLOCK_X0 - 1.0, -299.0, zt), (174.0, -299.0, zt), 0.9, 12)   # over the stop carrier
     parts.append(Part('N wire housing block', 'height', 'print', hb, (110, 112, 120), 'n_wire_block', 'PETG',
                       note='упор оболочки троса N на щеке двигателя'))
+    ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))              # (the eyelet's face turned about Y with the lever)
+    parts.append(PT.wire_cord('wire cord N lever', 'height', (N_BLOCK_X0, -299.0, zt), (nx - 0.5 * ca + LK.N_OUT * sa, -299.0, nz + 0.5 * sa + LK.N_OUT * ca),
+                              'от ушка рычага N к оболочке', 'nsel', 'N wire housing block', 'stop selector lever', st))
     # reset: an eyelet on the front bar of the pawl lifter of B and C; the housing end on a clip on the pawl shaft
     ax_y, ax_z = ys + 9.0, zs + 42.0 + 3.0 + 3.0
     pz = zs + 42.0 + 3.0
     xe = 163.8
-    eye2 = box(xe - 0.8, xe + 0.8, ys + 2.0, ys + 4.0, pz - 1.3, pz - 0.3)
+    eye2 = box(xe - 0.8, xe + 0.8, ys + 1.0, ys + 4.0, pz - 1.3, pz - 0.3)
     parts.append(Part('reset wire eyelet', 'height', 'print', eye2, COL['sector'], 'reset_eyelet', 'PETG',
                       note='ушко троса сброса на передней планке подъёмника собачек B и C'))
     rc = cyl((xe - 0.9, ax_y, ax_z), (xe + 0.9, ax_y, ax_z), 3.0, 20) - cyl((xe - 2, ax_y, ax_z), (xe + 2, ax_y, ax_z), 1.55, 12)
     rc = rc + box(xe - 0.9, xe + 0.9, ys - 1.0, ax_y - 1.5, ax_z + 1.5, ax_z + 4.0) + box(xe - 0.9, xe + 0.9, ys - 1.0, ys + 2.5, pz + 4.5, ax_z + 4.0)
+    rc = rc - zcyl(xe, ys + 2.0, pz + 3.0, ax_z + 5.0, 0.45, 12)             # rev. 0.18i: the cord's hole
+    parts.append(PT.wire_cord('wire cord reset', 'height', (xe, ys + 2.0, ax_z + 4.0), (xe, ys + 2.0, pz - 0.3),
+                              'от оболочки троса сброса к ушку подъёмника собачек B и C', 'fixed', 'reset wire clip', 'memory pawl lifter', st))
     parts.append(Part('reset wire clip', 'height', 'print', rc, (110, 112, 120), 'reset_clip', 'PETG',
                       note='хомут на оси собачек: упор оболочки троса сброса над ушком'))
     return parts

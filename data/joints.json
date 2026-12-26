@@ -201,8 +201,19 @@
   "shift drive spring",
   "shift rocker spring",
   "slide return spring",
+  "slide return spring pin",
   "stop carrier spring",
-  "winding click spring"
+  "winding click spring",
+  "wire cord N block",
+  "wire cord N lever",
+  "wire cord O block",
+  "wire cord O follower",
+  "wire cord R",
+  "wire cord S block",
+  "wire cord S rocker",
+  "wire cord W",
+  "wire cord release",
+  "wire cord reset"
  ],
  "bodies_override": {},
  "joints": [
@@ -21095,8 +21106,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 58.82893618565764,
-    "spread": 879.2340204351374
+    "ang": 58.82892551488878,
+    "spread": 4.802121343130027
    },
    "type": "contact_only",
    "fastener": null,
@@ -22281,6 +22292,19 @@
    "fastener": null
   },
   {
+   "a": "memory pawl lifter",
+   "b": "wire cord reset",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "sector bracket",
    "b": "stop carrier rod bracket",
    "gap": 0.0,
@@ -22477,22 +22501,22 @@
    "note": "",
    "range": {
     "ang": [
-     -58.82893618634373,
-     58.82893618634373
+     -58.82892551557489,
+     58.82892551557489
     ],
-    "axis_spread": 2.0997608324936007e-05
+    "axis_spread": 1.4316502832121677e-05
    },
    "type": "revolute",
    "axis": {
     "p": [
-     1.0557474675678308e-06,
-     -321.99999815413616,
-     47.000003665224384
+     3.7797454560674998e-06,
+     -322.0000000256094,
+     46.999994974890605
     ],
     "d": [
-     0.9999999999999998,
-     6.7914401741845905e-09,
-     2.4065875910142512e-08
+     0.9999999999999989,
+     4.77180715309904e-09,
+     -4.772816579758842e-08
     ]
    },
    "fastener": null,
@@ -22738,6 +22762,19 @@
   },
   {
    "a": "W latch rack",
+   "b": "wire cord W",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "W latch rack",
    "b": "W latch pawl",
    "gap": 0.0,
    "overlap": 6.532,
@@ -22768,6 +22805,19 @@
    "source": "auto:fastener",
    "range": {},
    "basis": "крепёж в модели: винт M2×6 с цилиндрической головкой"
+  },
+  {
+   "a": "wire cord W",
+   "b": "sheath read W",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "W latch pawl",
@@ -23134,7 +23184,7 @@
    "a": "zero stop",
    "b": "slide return spring",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -23183,6 +23233,32 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "slide return spring pin",
+   "b": "slide return spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "slide return spring pin",
+   "b": "U-frame base",
+   "gap": 0.0,
+   "overlap": 18.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "stop feeler",
@@ -23526,6 +23602,19 @@
    "cover_deg": 0.0
   },
   {
+   "a": "stop selector lever",
+   "b": "wire cord N lever",
+   "gap": 0.0,
+   "overlap": 0.088,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "stop selector pin",
    "b": "motor cheek 175",
    "gap": 0.0,
@@ -23549,13 +23638,26 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 61.55856820057346,
-    "spread": 283744.8624363972
+    "ang": 61.558557529804645,
+    "spread": 68290.14301846245
    },
    "type": "contact_only",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "O follower",
+   "b": "wire cord O follower",
+   "gap": 0.1847,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "O rod A rear",
@@ -36459,6 +36561,19 @@
    "source": "auto:pose"
   },
   {
+   "a": "read rocker",
+   "b": "wire cord R",
+   "gap": 0.0,
+   "overlap": 0.002,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "read rocker bracket",
    "b": "read rocker axle",
    "gap": 0.0483,
@@ -36574,6 +36689,19 @@
     ]
    },
    "rod": "read lock axle"
+  },
+  {
+   "a": "read rocker bracket",
+   "b": "wire cord R",
+   "gap": 0.1711,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "read rocker bracket",
@@ -36759,6 +36887,19 @@
    "status": "modeled",
    "source": "auto:geom",
    "basis": "read lock axle в отверстии с натягом (пересечение 0.511 мм³)"
+  },
+  {
+   "a": "wire cord R",
+   "b": "sheath read R",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "carriage end plate -1",
@@ -40012,19 +40153,6 @@
   },
   {
    "a": "escapement bracket",
-   "b": "memory lever M return spring",
-   "gap": 0.0,
-   "overlap": 1.934,
-   "allow": true,
-   "doc": "",
-   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
-   "type": "flex",
-   "source": "auto:pose",
-   "status": "modeled",
-   "fastener": null
-  },
-  {
-   "a": "escapement bracket",
    "b": "back link",
    "gap": 0.1,
    "overlap": 0.0,
@@ -42637,6 +42765,32 @@
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "carriage release key",
+   "b": "wire cord release",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "wire cord release",
+   "b": "sheath release",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "ribbon spool -1",
@@ -46758,8 +46912,8 @@
   {
    "a": "H bracket",
    "b": "H slide cord tail",
-   "gap": 0.0,
-   "overlap": 0.778,
+   "gap": 0.233,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -46900,7 +47054,7 @@
    "a": "H bracket",
    "b": "reset wire noodle",
    "gap": 0.0,
-   "overlap": 0.311,
+   "overlap": 0.321,
    "allow": true,
    "doc": "",
    "note": "",
@@ -46909,7 +47063,33 @@
    "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "пересечение 0.311 мм³ (запрессовка или вклейка по замыслу)"
+   "basis": "пересечение 0.321 мм³ (запрессовка или вклейка по замыслу)"
+  },
+  {
+   "a": "H bracket",
+   "b": "wire cord O block",
+   "gap": 0.25,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H bracket",
+   "b": "wire cord S block",
+   "gap": 0.25,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "H bracket",
@@ -47356,9 +47536,61 @@
   },
   {
    "a": "H carrier",
+   "b": "wire cord S block",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H carrier",
+   "b": "wire cord N block",
+   "gap": 0.2255,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H carrier",
    "b": "sheath N",
    "gap": 0.0,
    "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H finger",
+   "b": "wire cord N block",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H cable end O",
+   "b": "wire cord O block",
+   "gap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -47372,6 +47604,19 @@
    "b": "sheath O",
    "gap": 0.0,
    "overlap": -0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H cable end N",
+   "b": "wire cord N block",
+   "gap": 0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -47397,7 +47642,33 @@
    "a": "reset wire noodle",
    "b": "sheath reset",
    "gap": 0.0,
-   "overlap": 0.054,
+   "overlap": 0.056,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "shift drive spring",
+   "b": "wire cord O block",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "wire cord S block",
+   "b": "H cable end S",
+   "gap": 0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -47541,7 +47812,20 @@
    "a": "shift cable end",
    "b": "shift rocker spring",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "shift cable end",
+   "b": "wire cord S rocker",
+   "gap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -47594,6 +47878,19 @@
    "fastener": null
   },
   {
+   "a": "wire cord O follower",
+   "b": "sheath O",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "N wire housing block",
    "b": "screw M3 0425",
    "gap": 0.0,
@@ -47637,10 +47934,49 @@
    "fastener": null
   },
   {
-   "a": "reset wire clip",
+   "a": "wire cord N lever",
+   "b": "sheath N",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "wire cord reset",
+   "b": "reset wire clip",
+   "gap": 0.1847,
+   "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "wire cord reset",
    "b": "sheath reset",
    "gap": 0.0,
    "overlap": 0.0,
+   "allow": true,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "reset wire clip",
+   "b": "sheath reset",
+   "gap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
