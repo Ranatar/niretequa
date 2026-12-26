@@ -148,19 +148,15 @@ def relax(bands, d, fixed_head, iters=600):
     return bands
 
 
-def stops(ps, rest):
-    """each housing's stop: the exit point and the way out, moved with the stop part (Kabsch of its vertices)"""
-    out = {}
-    for nm in NAMES:
-        ch = nm.split()[1]
-        V = np.asarray(ps[f'read sheath stop {ch}'].mesh.to_mesh().vert_properties)[:, :3]
-        V0 = rest[ch]
-        ca, cb = V0.mean(0), V.mean(0)
-        U, S, Vt = np.linalg.svd((V0 - ca).T @ (V - cb))
-        dd = np.sign(np.linalg.det(Vt.T @ U.T))
-        R = Vt.T @ np.diag([1, 1, dd]) @ U.T
-        out[nm] = (R, cb - R @ ca)
-    return out
+def stops(f):
+    """each housing's stop: the motion (R, t) of the arm it sits in. rev. 0.18h: from the swing itself; it was fitted to
+    the stop's vertices in their order, which manifold changes when the part turns (the housings stood up to 4 deg askew)"""
+    import reader as RD
+    up, a = RD.swing_at(f)
+    c, s = math.cos(math.radians(a)), math.sin(math.radians(a))
+    R = np.array([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
+    o = np.array([*RD.PIVOT, 0.0])
+    return {nm: (R, o - R @ o + np.array([0.0, 0.0, up])) for nm in NAMES}
 
 
 def main():
@@ -168,8 +164,6 @@ def main():
     import sheaths as SH
     t0 = time.time()
     D = SH.load()
-    ps0 = {p.name: p for p in PT.build(PT.State())}
-    rest = {nm.split()[1]: np.asarray(ps0[f'read sheath stop {nm.split()[1]}'].mesh.to_mesh().vert_properties)[:, :3] for nm in NAMES}
     routes, heads, L0 = {}, {}, {}
     for nm in NAMES:
         P = resample(np.asarray(D[nm]['pts'], float))
@@ -187,7 +181,7 @@ def main():
         ps = {p.name: p for p in PT.build(st)}
         obst = [p for n, p in ps.items() if not n.startswith(('sheath read', 'read sheath stop')) and p.kind != 'ref']
         d = field(obst)
-        T = stops(ps, rest)
+        T = stops(f)
         for nm in NAMES:
             R, t = T[nm]
             P0 = routes[nm]
@@ -206,7 +200,8 @@ def main():
             dh = min(np.linalg.norm(P[heads[nm]:, None, :] - Q[None, :, :], axis=2).min() for Q in others)
             r_ = bend_min(P)
             ex = length(P) - L0[nm]
-            res[nm]['poses'][f'{f:.2f}'] = dict(pts=np.round(P[::2], 2).tolist() + ([np.round(P[-1], 2).tolist()] if (len(P) - 1) % 2 else []),
+            res[nm]['poses'][f'{f:.2f}'] = dict(pts=np.round(P[:4:2], 5).tolist() + np.round(P[4::2], 2).tolist() +      # the end in the stop exactly (rev. 0.18h)
+                                                 ([np.round(P[-1], 2).tolist()] if (len(P) - 1) % 2 else []),
                                                 parts=round(float(dist.min()) - 1.25, 2), housings=round(float(dh) - 2.5, 2),
                                                 bend=round(r_, 1), extra=round(ex, 1))
             worst['parts'] = min(worst['parts'], float(dist.min()) - 1.25)

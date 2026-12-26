@@ -118,6 +118,9 @@ def groups():
     out.append(('read', 'кольцо шрифта и кронштейн головки', [('покой кольца', PT.State())],
                 [('font ring', 'shuttle', 'кольцо шрифта на спицах'), ('font ring screws', 'font ring', 'головки винтов на ушках кольца'),
                  ('reading stem and arm', 'reading post', 'кронштейн головки на крышке стойки'), ('reading arm nut', 'reading stem and arm', 'гайка на кронштейне')]))
+    # rev. 0.18h: the head swung out for a change of the ring stands on its rest by itself
+    out.append(('read', 'головка отведена для смены шрифта', [('отведена', PT.State(head_swing=1.0))],
+                [('reading stem and arm', 'reading arm rest', 'кронштейн пазом на опоре')]))
     am, ar = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] == 'mark:a')
     out.append(('read', 'чтение техты (нулевые зубцы)', [('техта 148°', SC.cycle_state(148.0, am, ar, slide_u=float(P.MARK_REF_U + 4), frames={'O': 16.0}))],
                 [('feeler W', f'code comb {am}', 'щуп W на нулевом зубце'), ('feeler B', f'code comb {am}', '—'), ('feeler C', f'code comb {am}', '—'),

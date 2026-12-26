@@ -163,12 +163,12 @@ true
 [
 "f",
 "tools/model/reader.py",
-"f1d0700aff95322e16466eca4b91ba63"
+"85b067598241a69d2b262a634bdfce91"
 ],
 [
 "f",
 "tools/model/checks.py",
-"d2be08387c0297f6fa858aa6ef69a18a"
+"079f6e4604d63ea466c1de0d7e1d91ce"
 ],
 [
 "f",
@@ -218,7 +218,7 @@ true
 [
 "f",
 "tools/model/contacts.py",
-"6a1239ec2a86ebcc8b68f6c24baef998"
+"fe6f2cb0ea823125770236660520ac2a"
 ],
 [
 "f",
@@ -458,7 +458,7 @@ true
 [
 "f",
 "data/sheaths.json",
-"878250fa3949366fcea2af15c8d8a683"
+"eda799ccbb32860cec48970cad03c96b"
 ],
 [
 "e",
@@ -2908,7 +2908,7 @@ true
 [
 "l",
 "gen/model/stl_buy",
-"ca93fef1fa48ba9e8c6bb2c3eede6f64"
+"d71613d95e9d2614f999d9a6554b5603"
 ],
 [
 "e",
@@ -3432,11 +3432,6 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/nutM4_knurl__reading_arm_nut.stl",
-true
-],
-[
-"e",
 "gen/model/stl_buy/pin1_5x5__line_space_pawl_pin.stl",
 true
 ],
@@ -3668,6 +3663,11 @@ true
 [
 "e",
 "gen/model/stl_buy/pin3x26__carriage_motor_pulley_pin.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin3x28__reading_arm_rest.stl",
 true
 ],
 [
@@ -4163,6 +4163,11 @@ true
 [
 "e",
 "gen/model/stl_buy/shim4x11x0_3__escapement_shim_B-wheel.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/spacerM4x30_FF__reading_arm_nut.stl",
 true
 ],
 [
@@ -5178,16 +5183,16 @@ true
 ],
 "outputs": {
 "docs/src/gen/height_num.tex": "0f223e3ac46497018c0ea0df3f99f488",
-"docs/src/gen/tab_contacts.tex": "566df757088e04ebade60cb2fb6ee2d9",
+"docs/src/gen/tab_contacts.tex": "4714bd1d4860a11fb964d7740e8086de",
 "docs/src/gen/tab_height.tex": "a06f553a33c2893324675656de5c5eb7",
 "docs/src/gen/tab_part_numbers.tex": "8b69ae8ef3df431c8e58e5c8853de77e",
 "docs/src/gen/tab_strike.tex": "6982736f41fef91637ccbfcc0fb9bfa9",
 "gen/model/assembly.json": "576edba6645cf55e17b350a4a62e0dd0",
-"gen/model/bores.json": "184953a27952988dcec6695b9c9ba4ac",
-"gen/model/contacts.json": "05ad6c6a65f682a6e1a7fddab5a77bca",
+"gen/model/bores.json": "539d7aca80ab76aeb6681ca179fbc61a",
+"gen/model/contacts.json": "d7a2c994de2ede6cfe8b0be0f6efafd9",
 "gen/model/height.json": "7d86416d7531d2d96d5ee114bb12f52d",
-"gen/model/model.json": "8e660dea2d82fb4003ec86a0d2baa1e9",
-"gen/model/printable.json": "98c6602a566393ed0e79f7a0cee69d17",
+"gen/model/model.json": "5b9568b0667d416a3fe4237c51479199",
+"gen/model/printable.json": "d7b54a181c9c642d8684079f1180d24a",
 "gen/model/renders/asm_bails.png": "745debc256716a01c65bfde61865124f",
 "gen/model/renders/asm_carriage.png": "bc859ef08d01c9569cb93b5eb4882d50",
 "gen/model/renders/asm_case.png": "754ba2e46289e4073ee568a2537ffd23",
@@ -5418,8 +5423,8 @@ true
 "gen/model/stl/0801_read_slide_stop__read_slide_stops.stl": "c325d9e41a13282779af4724f16ae5c0",
 "gen/model/stl/0802_read_slide_B__read_slide_B.stl": "767a02edfeeba19acb359f40ee13eca5",
 "gen/model/stl/0803_read_slide_C__read_slide_C.stl": "78d7252d2f9872c8cd2c1442ca63141d",
-"gen/model/stl/0804_read_post__reading_post.stl": "cd66dfae1c6c6b65076ab8bf0485e758",
-"gen/model/stl/0805_read_stem__reading_stem_and_arm.stl": "1a8a275d5171800907d4eac6d7916e88",
+"gen/model/stl/0804_read_post__reading_post.stl": "4a7f9d42fdf6979f979b06c323039415",
+"gen/model/stl/0805_read_stem__reading_stem_and_arm.stl": "bcb0b782020456de33ec46f9b8968d32",
 "gen/model/stl/0806_read_head__reading_head.stl": "e9e07d2d411ec7a2b3b263656a756e92",
 "gen/model/stl/0807_read_head_stop__reading_head_back_stop_-1_x2.stl": "984fc4268ee1e13fb356dd60369fbd03",
 "gen/model/stl/0808_read_cord_frame__reading_cord_frame.stl": "b8eb55749598bc44e4423d0177b589a3",
@@ -5752,7 +5757,6 @@ true
 "gen/model/stl_buy/leaf_detent__shift_detent_spring.stl": "5c6135fa55803deed943628f824e9640",
 "gen/model/stl_buy/mainspring__mainspring.stl": "c388445668e75d3b3d48716acd68ca4e",
 "gen/model/stl_buy/noodle_2x12__reset_wire_noodle.stl": "b2c3a0a491d1de654d672460e638406b",
-"gen/model/stl_buy/nutM4_knurl__reading_arm_nut.stl": "67ace17c6c974f9bf1880b91917ea3b8",
 "gen/model/stl_buy/pin1_5x5_5__escapement_stop_finger_pin.stl": "fe7d291788227f175a1c4fe58c6f4853",
 "gen/model/stl_buy/pin1_5x5__line_space_pawl_pin.stl": "ce78b1beb007d45dcca614159c5fb1f5",
 "gen/model/stl_buy/pin1_8x4_5__O_rod_A_pin.stl": "b044457a4ad30918337b51a08e934d59",
@@ -5800,11 +5804,12 @@ true
 "gen/model/stl_buy/pin3x18__read_lock_pin.stl": "4e7e42b670f4fd5383bf4d49f92e282c",
 "gen/model/stl_buy/pin3x22__hammer_lock_pin.stl": "8ea7989c2a876cfba03ac533dbfab495",
 "gen/model/stl_buy/pin3x26__carriage_motor_pulley_pin.stl": "675981bf70d8b2d63c38a6ba44903c46",
+"gen/model/stl_buy/pin3x28__reading_arm_rest.stl": "7325cafc5f92034ff19250db53efe7eb",
 "gen/model/stl_buy/pin3x8__case_deck_rest_-120_pin_x4.stl": "05a2e36c22e4f2925d235dcebe13f6eb",
 "gen/model/stl_buy/pin3x8__font_ring_dowels.stl": "99a61adc0fd2be5ad1fa22106afea7c9",
 "gen/model/stl_buy/pin3x8__reading_arm_dowel.stl": "9915a3989896cfe4b366b6b175045668",
 "gen/model/stl_buy/pin3x9__ribbon_vibrator_peg.stl": "a21291d6ffa616c9b585479d41734c66",
-"gen/model/stl_buy/pin4x30_M4__reading_arm_pin.stl": "aa06570a8c8fb17c1a64da0c1f146e26",
+"gen/model/stl_buy/pin4x30_M4__reading_arm_pin.stl": "ed3716ba6f19052510424eae64844f1e",
 "gen/model/stl_buy/pin5x21__ribbon_spindle_-1_x2.stl": "71949f8b14903e039132c408f27f7c6f",
 "gen/model/stl_buy/pinch7__pinch_roller_-1_x2.stl": "11f563d5503a21dec243e937b5c567e3",
 "gen/model/stl_buy/pinion12_m15_steel__int1_pinion.stl": "4ad654bb1ee98f7e5e202d299224f6b0",
@@ -5899,6 +5904,7 @@ true
 "gen/model/stl_buy/shim12x18x0_4__escapement_shim_wheel-U.stl": "3828df19eb17cd02c7ff74cd6c323f94",
 "gen/model/stl_buy/shim4x10x0_3__escapement_shim_K-B.stl": "1757e40ff711638160206de2ff9f598e",
 "gen/model/stl_buy/shim4x11x0_3__escapement_shim_B-wheel.stl": "5f606cd8e8133d82f7549f167991f799",
+"gen/model/stl_buy/spacerM4x30_FF__reading_arm_nut.stl": "82d04e85a351de43e12bf7d7ec7ebee0",
 "gen/model/stl_buy/spool__ribbon_spool_+1.stl": "4dcf81bc4744be6a35198b19fcd59f96",
 "gen/model/stl_buy/spool__ribbon_spool_-1.stl": "65c983e1107c00b24d86f05c3926ec3e",
 "gen/model/stl_buy/spring_c_2_1x0.16_107__feeler_spring_B_-1_x2.stl": "ce11c058f6cb04520616b535de3772ec",
@@ -6056,9 +6062,9 @@ true
 "gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x81.stl": "244e6850dd1df6e9a281d201e7338faa",
 "gen/model/stl_fast/washerM3_DIN9021__washer_M3_0352_x2.stl": "ea66f4ba4bc3568e992a519280eb9354",
 "gen/model/stl_fast/washerM4_DIN9021__washer_M4_0441_x4.stl": "e1688d0a1964d04a21c8737d197b0f14",
-"gen/model/stock_parts.json": "499e2773a9ff4488158a70d0ffb9cd21",
+"gen/model/stock_parts.json": "676d7a55d8fc80d333a2dc07fa74f28a",
 "gen/model/strike.json": "a2a7c3c5b4ef6e5f7f40c855bef4ce86",
-"gen/model/tpm2_assembly.glb": "853478e44277a535694f16cb8362df65"
+"gen/model/tpm2_assembly.glb": "296b8d9d546a0eb97634e01c2a4b85ae"
 },
-"time": 1798242778.4079897
+"time": 1798260165.441199
 }

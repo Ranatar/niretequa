@@ -10,7 +10,7 @@ ALLOW = [
     # blocks, combs and pins in the ring; the reading arm on the post's pin and dowel, its nut on the pin
     ('font ring dowels', 'shuttle'), ('font ring dowels', 'font ring'), ('font ring screws', 'font ring inserts'), ('font ring screws', 'font ring'),
     ('font ring inserts', 'shuttle'), ('font ring screws', 'shuttle'), ('type block', 'font ring'), ('code comb', 'font ring'), ('comb pin', 'font ring'),
-    ('reading arm pin', 'reading post'), ('reading arm dowel', 'reading post'), ('reading arm pin', 'reading stem and arm'),
+    ('reading arm pin', 'reading post'), ('reading arm dowel', 'reading post'), ('reading arm rest', 'reading post'), ('reading arm pin', 'reading stem and arm'),
     ('reading arm dowel', 'reading stem and arm'), ('reading arm nut', 'reading arm pin'), ('reading arm nut', 'reading stem and arm'),
     ('ribbon spindle', 'ribbon post'), ('ribbon spindle', 'ribbon spool'), ('winding pinion axle', 'motor cheek'), ('winding pinion axle', 'winding'),     # rev. 0.15
     # rev. 0.15: the H block -- axle in the bracket and the sleeve, slides on their guides and the rollers, the carrier on

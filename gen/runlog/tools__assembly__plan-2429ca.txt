@@ -1,12 +1,11 @@
 # tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# exit 0, ran 24 min 55 s
-plan: phase 1 122 s, 1175 units
+# exit 0, ran 19 min 12 s
+plan: phase 1 96 s, 1176 units
 plan: held by nothing but touch (14): rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift slider return spring l1, lift slider return spring l2, lift slider return spring l4, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, carriage motor cord A
-plan: warm start: parts changed since the last order 1: cycle stop arm
-plan: warm order not used: step 502 (cycle shaft) cannot go in
+plan: warm order not used: parts differ (1)
 plan: cold start (phase 2 from nothing)
-plan: held in the air 162 -> 74
+plan: held in the air 158 -> 74
 plan: bench fix? screw M2 0456 -- cam ribbon 5.0 · units 0
 plan: bench fix? screw M2 0457 -- cam ribbon 5.0 · units 0
 plan: bench stack: screw M2 0456 (blocked by cam ribbon): put in with its parts as one unit
-plan: 1835 steps, 1486 s
+plan: 1838 steps, 1145 s

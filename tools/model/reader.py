@@ -15,6 +15,7 @@ import data as D
 import geo
 import typeblocks as TB
 from geo import box, cyl, zcyl, rotz, union
+from manifold3d import Manifold
 
 # ---------------------------------------------------------------------------------------------- geometry
 Z_READ = P.BLOCK_TOP - (P.HOME_ROW + 0.5) * P.RH      # centre of the printed row at the line (= ZP - 0.04)
@@ -220,14 +221,30 @@ def retract_bar_mesh(t):
 # ring. Back: turn, down onto the dowel, the nut. The wires take the turn in a loop of slack inside the post.
 PIVOT = ((POST_X[0] + POST_X[1]) / 2, STEM_XY[1])       # the arm's pin
 ARM_DOWEL = (POST_X[0] - 4.5, STEM_XY[1])
+# rev. 0.18h: the pin ended 4 mm under the lifted arm: there was nothing to turn it about, and nothing to leave it on
+# (both hands are wanted for the ring); the nut, 4 mm high, stood between the walls of the cords' frame (0.17a), out of
+# the fingers' reach. Now the pin is longer (the arm, SWING_OVER up, is still 4.5 mm deep on it), a rest stands on an
+# ear of the post's cap beside the arm: turned, the arm comes down 1.5 mm onto it, a notch in its underside over the
+# rest's tip, and stays there by itself; the nut is a hexagon spacer M4 x 30, its top 12 mm over the frame
 SWING_UP, SWING_DEG = 15.0, 90.0
+SWING_OVER = 16.5
 CAP_Z = (ARM_Z[0] - 4.0, ARM_Z[0])
+ARM_PIN_Z = (316.0, 346.0)
+ARM_NUT_H, ARM_NUT_R = 30.0, 3.5 / math.cos(math.pi / 6)
+ARM_REST = (PIVOT[0] + 6.9, PIVOT[1] - 2.6)               # the rest pin; under the turned arm, beside the arm at work
+ARM_REST_NOTCH = 1.0
+ARM_REST_Z = (313.0, ARM_Z[0] + SWING_UP + ARM_REST_NOTCH)
+
+
+def swing_at(f):
+    """how far up (mm) and round (deg) the arm is at f of the change pose"""
+    up = SWING_OVER * min(1.0, 4.0 * f) - (SWING_OVER - SWING_UP) * max(0.0, (f - 0.95) / 0.05)
+    return up, SWING_DEG * min(1.0, max(0.0, (f - 0.25) / 0.70))
 
 
 def swing_tf(m, f):
-    """The arm, stem and head at f of the change pose (0 at work; up first, then the turn)."""
-    up = SWING_UP * min(1.0, 4.0 * f)
-    a = SWING_DEG * max(0.0, (f - 0.25) / 0.75)
+    """The arm, stem and head at f of the change pose (0 at work; up first, then the turn, then down on the rest)."""
+    up, a = swing_at(f)
     m = m.translate((0, 0, up))
     return rotz(m, a, *PIVOT) if a else m
 
@@ -239,20 +256,30 @@ def stem_mesh():
     import readcords as RC                                # rev. 0.17a: wider at the cords' stops
     arm = arm + RC.arm_add() - RC.arm_cuts()
     arm = arm - zcyl(*PIVOT, ARM_Z[0] - 1, ARM_Z[1] + 1, 2.05, 16) - zcyl(*ARM_DOWEL, ARM_Z[0] - 1, ARM_Z[0] + 4.0, 1.55, 12)
+    # rev. 0.18h: the notch that sits on the rest's tip when the arm is turned (ARM_REST turned back by SWING_DEG = 90)
+    rx, ry = ARM_REST[0] - PIVOT[0], ARM_REST[1] - PIVOT[1]
+    nx, ny = PIVOT[0] + ry, PIVOT[1] - rx
+    arm = arm - box(nx - 1.6, nx + 1.6, ny - 3.0, ny + 1.6, ARM_Z[0] - 1.0, ARM_Z[0] + ARM_REST_NOTCH)
     return s + arm
 
 
 def post_mesh():
     z0 = P.UF_Z + P.UF_T
     p = box(*POST_X, *POST_Y, z0, CAP_Z[0])
-    p = p - box(POST_X[0] + 1.5, POST_X[1] - 1.5, POST_Y[0] + 1.5, POST_Y[1] - 1.5, z0 + 8.0, CAP_Z[0] + 1.0)   # hollow: the cables
+    p = p - box(POST_X[0] + 1.5, POST_X[1] - 1.5, POST_Y[0] + 1.5, POST_Y[1] - 1.5, z0 + 8.0, ARM_PIN_Z[0] - 3.0)   # hollow; solid round the arm's pin (rev. 0.18h)
     p = p - box(POST_X[0] - 1.0, POST_X[0] + 2.0, POST_Y[0] + 1.5, POST_Y[1] - 1.5, z0 + 8.0, z0 + 20.0)       # their window at the foot
     # rev. 0.16: the cap: the arm's pin and dowel; the wires leave the post through a window under it, with slack
     cap = box(ARM_DOWEL[0] - 3.0, POST_X[1], POST_Y[0], POST_Y[1], *CAP_Z)
-    cap = cap - zcyl(*PIVOT, CAP_Z[0] - 1, CAP_Z[1] + 1, 1.98, 16) - zcyl(*ARM_DOWEL, CAP_Z[0] - 1, CAP_Z[1] + 1, 1.48, 12)
-    p = p - box(POST_X[0] - 1.0, POST_X[0] + 2.0, POST_Y[0] + 1.5, POST_Y[1] - 1.5, CAP_Z[0] - 12.0, CAP_Z[0] - 2.0)
+    cap = cap - zcyl(*ARM_DOWEL, CAP_Z[0] - 1, CAP_Z[1] + 1, 1.48, 12)
+    # rev. 0.18h: the ear of the rest, a wedge down to the post's side (printed standing, without supports); the wires'
+    # window under the cap is gone (the housings go down outside since 0.17a)
+    x1, ya, yb = ARM_REST[0] + 3.0, ARM_REST[1] - 3.0, ARM_REST[1] + 3.0
+    zl = ARM_REST_Z[0] - 1.0
+    ear = box(POST_X[1] - 1.0, x1, ya, yb, zl, CAP_Z[1]) + \
+        Manifold.hull_points([(x, y, z) for y in (ya, yb) for x, z in ((POST_X[1] - 1.0, zl), (x1, zl), (POST_X[1] - 1.0, zl - (x1 - POST_X[1])))])
+    cap = cap + ear
     foot = box(POST_X[0] - 8.0, POST_X[1] + 8.0, POST_Y[0] - 6.0, POST_Y[1] + 6.0, z0, z0 + 4.0)
-    return p + cap + foot
+    return p + cap + foot - zcyl(*PIVOT, ARM_PIN_Z[0], CAP_Z[1] + 1, 1.98, 16) - zcyl(*ARM_REST, ARM_REST_Z[0], CAP_Z[1] + 1, 1.48, 12)
 
 
 def travels(st):
@@ -307,13 +334,15 @@ def reader_parts(st, Part, COL):
                       'тяга отвода щупов (полоса 1,5 мм)', mov='feelbar'))
     parts.append(Part('reading stem and arm', 'reader', 'print', TH(_cached('stem', stem_mesh)), (120, 140, 190), 'read_stem', 'PETG',
                       note='стойка головки внутри кольца и кронштейн над челноком на оси стойки: поднять на 15 мм и повернуть — головка выходит из кольца (ред. 0.16); на кронштейне — рамка роликов тросов и упоры их оболочек (ред. 0.17a)', mov='uframe'))
-    parts.append(Part('reading arm pin', 'reader', 'buy', TU(zcyl(*PIVOT, CAP_Z[0], ARM_Z[1] + 5.0 + 15.0 * 0, 2.0, 16)), COL['steel'], 'pin4x30_M4', 'сталь',
+    parts.append(Part('reading arm pin', 'reader', 'buy', TU(zcyl(*PIVOT, *ARM_PIN_Z, 2.0, 16)), COL['steel'], 'pin4x30_M4', 'сталь',
                       'ось кронштейна головки Ø4, запрессована в крышку стойки; сверху резьба М4 (ред. 0.16)', mov='uframe'))
     parts.append(Part('reading arm dowel', 'reader', 'buy', TU(zcyl(*ARM_DOWEL, CAP_Z[0], ARM_Z[0] + 3.5, 1.5, 12)), COL['steel'], 'pin3x8', 'сталь',
                       'фиксирующий штифт кронштейна: рабочее положение головки (ред. 0.16)', mov='uframe'))
-    nut = zcyl(*PIVOT, ARM_Z[1], ARM_Z[1] + 4.0, 4.5, 24) - zcyl(*PIVOT, ARM_Z[1] - 1, ARM_Z[1] + 5, 2.0, 16)
-    parts.append(Part('reading arm nut', 'reader', 'buy', TH(nut), COL['steel'], 'nutM4_knurl', 'сталь',
-                      'гайка М4 с накаткой: держит кронштейн на штифте (ред. 0.16)', mov='uframe'))
+    parts.append(Part('reading arm rest', 'reader', 'buy', TU(zcyl(*ARM_REST, *ARM_REST_Z, 1.5, 12)), COL['steel'], 'pin3x28', 'сталь',
+                      'опора поднятой и повёрнутой головки: на её конец кронштейн ложится пазом (смена шрифта, ред. 0.18h)', mov='uframe'))
+    nut = zcyl(*PIVOT, ARM_Z[1], ARM_Z[1] + ARM_NUT_H, ARM_NUT_R, 6) - zcyl(*PIVOT, ARM_Z[1] - 1, ARM_Z[1] + ARM_NUT_H + 1, 2.0, 16)
+    parts.append(Part('reading arm nut', 'reader', 'buy', TH(nut), COL['steel'], 'spacerM4x30_FF', 'алюминий',
+                      'гайка кронштейна: шестигранная стойка М4×30 с внутренней резьбой, SW 7; верх на 12 мм выше рамки тросов — берут пальцами (ред. 0.18h; была гайка с накаткой 4 мм)', mov='uframe'))
     parts.append(Part('reading post', 'reader', 'print', TU(_cached('post', post_mesh)), (120, 140, 190), 'read_post', 'PETG',
                       note='стойка на плите узла, справа от точки печати; внутри — оболочки тросов', mov='uframe'))
     return parts
