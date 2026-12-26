@@ -1,6 +1,6 @@
 {
  "numbers": {
-  "parts": 2310,
+  "parts": 2312,
   "unique_print": 446,
   "rest_interferences": 0,
   "contacts": 121,
@@ -8,12 +8,12 @@
   "strike": 88,
   "strike_failed": 0,
   "scen": {
-   "shuttle": 0,
+   "shuttle": 78,
    "slide": 0,
    "carriage": 0,
    "keys": 0,
    "marks": 0,
-   "cycle": 0,
+   "cycle": 8,
    "idle": 0,
    "read": 0,
    "height": 0,
@@ -71,19 +71,19 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 6898.0,
+  "print_mass_g": 6899.0,
   "not_fit": [],
   "fast": {
-   "entries": 488,
-   "parts": 900,
-   "screws": 488,
+   "entries": 490,
+   "parts": 902,
+   "screws": 490,
    "inserts": 254,
    "tnuts": 111,
    "nuts": 9,
    "brackets": 16,
    "grubs": 16,
    "plates": 65,
-   "ears": 254,
+   "ears": 286,
    "pressed": 24,
    "redundant": 23,
    "fails": 0
@@ -152,7 +152,7 @@
    "mat": "сталь",
    "note": "линейная направляющая MGN12, 300 мм",
    "qty": 2,
-   "vol": 55148.407842504224,
+   "vol": 54863.44186218927,
    "names": [
     "rail MGN12 -150",
     "rail MGN12 -20"
@@ -204,7 +204,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 2,
-   "vol": 16750.69829833015,
+   "vol": 17355.023362868124,
    "names": [
     "ribbon post -1",
     "ribbon post +1"
@@ -608,7 +608,7 @@
    "mat": "сталь",
    "note": "упор оболочки троса собачки тяги Y у запорной тяги (ред. 0.17)",
    "qty": 15,
-   "vol": 677.4006479939551,
+   "vol": 687.9740842309837,
    "names": [
     "W latch cam sheath stop",
     "margin lock cam sheath stop",
@@ -1502,7 +1502,7 @@
    "mat": "PETG",
    "note": "нулевой упор узла: колодка на переднем брусе",
    "qty": 1,
-   "vol": 3330.995712082221,
+   "vol": 3412.594076743644,
    "names": [
     "zero stop"
    ]
@@ -1808,7 +1808,7 @@
    "mat": "PETG",
    "note": "к основанию — 2 винта М3×8 потайных снизу сквозь основание во вставки М3×4 в лапках (ред. 0.16b)",
    "qty": 2,
-   "vol": 16152.946975201841,
+   "vol": 16115.43472004449,
    "names": [
     "selector post -1",
     "selector post +1"
@@ -1952,7 +1952,7 @@
    "mat": "сталь",
    "note": "каретка MGN12H",
    "qty": 4,
-   "vol": 37931.41471810133,
+   "vol": 38004.63178742023,
    "names": [
     "MGN12H block -150 -60",
     "MGN12H block -150 +60",
@@ -1992,7 +1992,7 @@
    "mat": "сталь",
    "note": "линейная направляющая MGN7, 75 мм",
    "qty": 1,
-   "vol": 2470.0190452366983,
+   "vol": 2452.5953471203966,
    "names": [
     "tape rail MGN7"
    ]
@@ -2004,7 +2004,7 @@
    "mat": "сталь",
    "note": "каретка MGN7C (ред. 0.16d: была MGN7H)",
    "qty": 1,
-   "vol": 1922.754130164316,
+   "vol": 1926.2388697875765,
    "names": [
     "tape slider MGN7C"
    ]
@@ -2925,7 +2925,7 @@
    "mat": "PETG",
    "note": "челнок: ступица, диск и три спицы; на спицах — сменное кольцо шрифта (ред. 0.16)",
    "qty": 1,
-   "vol": 18369.07631351186,
+   "vol": 17946.31401867028,
    "names": [
     "shuttle"
    ]
@@ -3181,9 +3181,9 @@
    "kind": "print",
    "group": "shuttle",
    "mat": "PETG",
-   "note": "держатель: две лапки под воротник подъёма (ред. 0.14)",
+   "note": "держатель: две лапки под воротник подъёма; проходит сверху в пазы ступицы, на двух винтах М2 (ред. 0.14, 0.20)",
    "qty": 1,
-   "vol": 904.6199152160676,
+   "vol": 724.7228171960186,
    "names": [
     "lift collar keeper"
    ]
@@ -4008,7 +4008,7 @@
    "mat": "сталь",
    "note": "пружина кручения 3,6×0,3 мм на оси рычажка: выдвигает штырь, когда упор уходит (ред. 0.17)",
    "qty": 3,
-   "vol": 24.58029722657252,
+   "vol": 24.580411513558293,
    "names": [
     "margin lock spring",
     "bell spring",
@@ -4106,7 +4106,7 @@
    "mat": "PETG",
    "note": "кронштейн звонка на заднем профиле рамы: стойка оси рычага и стойка чашки (ред. 0.17)",
    "qty": 1,
-   "vol": 3074.6180127759726,
+   "vol": 3426.6283538370217,
    "names": [
     "bell bracket"
    ]
@@ -4312,7 +4312,7 @@
    "mat": "PETG",
    "note": "грибок рычага возврата на конце руки: винт М3 сверху сквозь руку во вставку М3×4 в грибке (ред. 0.16b)",
    "qty": 1,
-   "vol": 1612.1963942481489,
+   "vol": 1611.0185097522258,
    "names": [
     "return lever grip"
    ]
@@ -4436,7 +4436,7 @@
    "mat": "PETG",
    "note": "кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм; с ним одной деталью стойка пружины возврата M (ред. 0.18g)",
    "qty": 1,
-   "vol": 38805.61556787844,
+   "vol": 38677.030031268085,
    "names": [
     "escapement bracket"
    ]
@@ -4630,7 +4630,7 @@
    "mat": "PETG",
    "note": "стойка пружины возврата упора U на заднем профиле рамы (ред. 0.16f)",
    "qty": 1,
-   "vol": 3426.451922639352,
+   "vol": 3825.4628353655817,
    "names": [
     "escapement stop return post"
    ]
@@ -6963,7 +6963,7 @@
    "mat": "алюминий",
    "note": "уголок 20×20 для профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
    "qty": 16,
-   "vol": 32327.012081283785,
+   "vol": 34410.97462482357,
    "names": [
     "bracket M5 0001",
     "bracket M5 0002",
@@ -6990,7 +6990,7 @@
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
    "qty": 52,
-   "vol": 20402.7564962446,
+   "vol": 20744.229840074782,
    "names": [
     "screw M5 0001/1",
     "screw M5 0001/2",
@@ -7192,7 +7192,7 @@
    "mat": "сталь",
    "note": "винт M5×10 с цилиндрической головкой: pm-u bracket — frame back (ред. 0.16b, fasteners.py)",
    "qty": 15,
-   "vol": 6557.937602415351,
+   "vol": 6557.937602415353,
    "names": [
     "screw M5 0020",
     "screw M5 0026",
@@ -8376,6 +8376,19 @@
    ]
   },
   {
+   "id": "screwPTM2x4csk",
+   "kind": "buy",
+   "group": "shuttle",
+   "mat": "сталь",
+   "note": "винт для пластика M2×4 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): lift collar keeper — shuttle (ред. 0.16b, fasteners.py)",
+   "qty": 2,
+   "vol": 22.810264129414016,
+   "names": [
+    "screw M2 0489",
+    "screw M2 0490"
+   ]
+  },
+  {
    "id": "bowden_housing_2_5",
    "kind": "buy",
    "group": "sheath",
@@ -8407,12 +8420,530 @@
  ],
  "rest": [],
  "scen": {
-  "shuttle": [],
+  "shuttle": [
+   [
+    "pos 1.5 row 2",
+    "lift fork",
+    "screw M2 0490",
+    0.05
+   ],
+   [
+    "pos 2.0 row 2",
+    "lift fork",
+    "screw M2 0490",
+    0.47
+   ],
+   [
+    "pos 2.5 row 2",
+    "lift fork",
+    "screw M2 0490",
+    0.52
+   ],
+   [
+    "pos 3.0 row 2",
+    "lift fork",
+    "screw M2 0490",
+    0.17
+   ],
+   [
+    "pos 7.0 row 2",
+    "lift fork",
+    "screw M2 0489",
+    0.17
+   ],
+   [
+    "pos 7.5 row 2",
+    "lift fork",
+    "screw M2 0489",
+    0.52
+   ],
+   [
+    "pos 8.0 row 2",
+    "lift fork",
+    "screw M2 0489",
+    0.47
+   ],
+   [
+    "pos 8.5 row 2",
+    "lift fork",
+    "screw M2 0489",
+    0.05
+   ],
+   [
+    "pos 1.5 row 3",
+    "lift fork",
+    "screw M2 0490",
+    0.07
+   ],
+   [
+    "pos 2.0 row 3",
+    "lift fork",
+    "screw M2 0490",
+    0.86
+   ],
+   [
+    "pos 2.5 row 3",
+    "lift fork",
+    "screw M2 0490",
+    1.26
+   ],
+   [
+    "pos 3.0 row 3",
+    "lift fork",
+    "screw M2 0490",
+    0.9
+   ],
+   [
+    "pos 3.5 row 3",
+    "lift fork",
+    "screw M2 0490",
+    0.26
+   ],
+   [
+    "pos 6.5 row 3",
+    "lift fork",
+    "screw M2 0489",
+    0.26
+   ],
+   [
+    "pos 7.0 row 3",
+    "lift fork",
+    "screw M2 0489",
+    0.9
+   ],
+   [
+    "pos 7.5 row 3",
+    "lift fork",
+    "screw M2 0489",
+    1.26
+   ],
+   [
+    "pos 8.0 row 3",
+    "lift fork",
+    "screw M2 0489",
+    0.86
+   ],
+   [
+    "pos 8.5 row 3",
+    "lift fork",
+    "screw M2 0489",
+    0.07
+   ],
+   [
+    "pos 1.5 row 3.5",
+    "lift fork",
+    "screw M2 0490",
+    0.07
+   ],
+   [
+    "pos 2.0 row 3.5",
+    "lift fork",
+    "screw M2 0490",
+    0.9
+   ],
+   [
+    "pos 2.5 row 3.5",
+    "lift fork",
+    "screw M2 0490",
+    1.57
+   ],
+   [
+    "pos 3.0 row 3.5",
+    "lift fork",
+    "screw M2 0490",
+    1.28
+   ],
+   [
+    "pos 3.5 row 3.5",
+    "lift fork",
+    "screw M2 0490",
+    0.54
+   ],
+   [
+    "pos 6.5 row 3.5",
+    "lift fork",
+    "screw M2 0489",
+    0.54
+   ],
+   [
+    "pos 7.0 row 3.5",
+    "lift fork",
+    "screw M2 0489",
+    1.28
+   ],
+   [
+    "pos 7.5 row 3.5",
+    "lift fork",
+    "screw M2 0489",
+    1.57
+   ],
+   [
+    "pos 8.0 row 3.5",
+    "lift fork",
+    "screw M2 0489",
+    0.9
+   ],
+   [
+    "pos 8.5 row 3.5",
+    "lift fork",
+    "screw M2 0489",
+    0.07
+   ],
+   [
+    "pos 1.5 row 4",
+    "lift fork",
+    "screw M2 0490",
+    0.07
+   ],
+   [
+    "pos 2.0 row 4",
+    "lift fork",
+    "screw M2 0490",
+    0.91
+   ],
+   [
+    "pos 2.5 row 4",
+    "lift fork",
+    "screw M2 0490",
+    1.72
+   ],
+   [
+    "pos 3.0 row 4",
+    "lift fork",
+    "screw M2 0490",
+    1.66
+   ],
+   [
+    "pos 3.5 row 4",
+    "lift fork",
+    "screw M2 0490",
+    0.85
+   ],
+   [
+    "pos 4.0 row 4",
+    "lift fork",
+    "screw M2 0490",
+    0.13
+   ],
+   [
+    "pos 6.0 row 4",
+    "lift fork",
+    "screw M2 0489",
+    0.13
+   ],
+   [
+    "pos 6.5 row 4",
+    "lift fork",
+    "screw M2 0489",
+    0.85
+   ],
+   [
+    "pos 7.0 row 4",
+    "lift fork",
+    "screw M2 0489",
+    1.66
+   ],
+   [
+    "pos 7.5 row 4",
+    "lift fork",
+    "screw M2 0489",
+    1.72
+   ],
+   [
+    "pos 8.0 row 4",
+    "lift fork",
+    "screw M2 0489",
+    0.91
+   ],
+   [
+    "pos 8.5 row 4",
+    "lift fork",
+    "screw M2 0489",
+    0.07
+   ],
+   [
+    "pos 1.5 row 5",
+    "lift fork",
+    "screw M2 0490",
+    0.07
+   ],
+   [
+    "pos 2.0 row 5",
+    "lift fork",
+    "screw M2 0490",
+    0.93
+   ],
+   [
+    "pos 2.5 row 5",
+    "lift fork",
+    "screw M2 0490",
+    1.78
+   ],
+   [
+    "pos 3.0 row 5",
+    "lift fork",
+    "screw M2 0490",
+    2.11
+   ],
+   [
+    "pos 3.5 row 5",
+    "lift fork",
+    "screw M2 0490",
+    1.47
+   ],
+   [
+    "pos 4.0 row 5",
+    "lift fork",
+    "screw M2 0490",
+    0.48
+   ],
+   [
+    "pos 6.0 row 5",
+    "lift fork",
+    "screw M2 0489",
+    0.48
+   ],
+   [
+    "pos 6.5 row 5",
+    "lift fork",
+    "screw M2 0489",
+    1.47
+   ],
+   [
+    "pos 7.0 row 5",
+    "lift fork",
+    "screw M2 0489",
+    2.11
+   ],
+   [
+    "pos 7.5 row 5",
+    "lift fork",
+    "screw M2 0489",
+    1.78
+   ],
+   [
+    "pos 8.0 row 5",
+    "lift fork",
+    "screw M2 0489",
+    0.93
+   ],
+   [
+    "pos 8.5 row 5",
+    "lift fork",
+    "screw M2 0489",
+    0.07
+   ],
+   [
+    "pos 1.0 row 6",
+    "lift fork",
+    "screw M2 0490",
+    0.08
+   ],
+   [
+    "pos 1.5 row 6",
+    "lift fork",
+    "screw M2 0490",
+    0.31
+   ],
+   [
+    "pos 2.0 row 6",
+    "lift fork",
+    "screw M2 0490",
+    0.99
+   ],
+   [
+    "pos 2.5 row 6",
+    "lift fork",
+    "screw M2 0490",
+    1.83
+   ],
+   [
+    "pos 3.0 row 6",
+    "lift fork",
+    "screw M2 0490",
+    2.22
+   ],
+   [
+    "pos 3.5 row 6",
+    "lift fork",
+    "screw M2 0490",
+    1.98
+   ],
+   [
+    "pos 4.0 row 6",
+    "lift fork",
+    "screw M2 0490",
+    0.94
+   ],
+   [
+    "pos 4.5 row 6",
+    "lift fork",
+    "screw M2 0490",
+    0.08
+   ],
+   [
+    "pos 5.5 row 6",
+    "lift fork",
+    "screw M2 0489",
+    0.08
+   ],
+   [
+    "pos 6.0 row 6",
+    "lift fork",
+    "screw M2 0489",
+    0.94
+   ],
+   [
+    "pos 6.5 row 6",
+    "lift fork",
+    "screw M2 0489",
+    1.98
+   ],
+   [
+    "pos 7.0 row 6",
+    "lift fork",
+    "screw M2 0489",
+    2.22
+   ],
+   [
+    "pos 7.5 row 6",
+    "lift fork",
+    "screw M2 0489",
+    1.83
+   ],
+   [
+    "pos 8.0 row 6",
+    "lift fork",
+    "screw M2 0489",
+    0.99
+   ],
+   [
+    "pos 8.5 row 6",
+    "lift fork",
+    "screw M2 0489",
+    0.31
+   ],
+   [
+    "pos 9.0 row 6",
+    "lift fork",
+    "screw M2 0489",
+    0.08
+   ],
+   [
+    "pos 2.5 row 7",
+    "lift fork",
+    "screw M2 0490",
+    0.53
+   ],
+   [
+    "pos 3.0 row 7",
+    "lift fork",
+    "screw M2 0490",
+    3.05
+   ],
+   [
+    "pos 3.5 row 7",
+    "lift fork",
+    "screw M2 0490",
+    2.76
+   ],
+   [
+    "pos 4.0 row 7",
+    "lift fork",
+    "screw M2 0490",
+    1.43
+   ],
+   [
+    "pos 4.5 row 7",
+    "lift fork",
+    "screw M2 0490",
+    0.24
+   ],
+   [
+    "pos 5.5 row 7",
+    "lift fork",
+    "screw M2 0489",
+    0.24
+   ],
+   [
+    "pos 6.0 row 7",
+    "lift fork",
+    "screw M2 0489",
+    1.43
+   ],
+   [
+    "pos 6.5 row 7",
+    "lift fork",
+    "screw M2 0489",
+    2.76
+   ],
+   [
+    "pos 7.0 row 7",
+    "lift fork",
+    "screw M2 0489",
+    3.05
+   ],
+   [
+    "pos 7.5 row 7",
+    "lift fork",
+    "screw M2 0489",
+    0.53
+   ]
+  ],
   "slide": [],
   "carriage": [],
   "keys": [],
   "marks": [],
-  "cycle": [],
+  "cycle": [
+   [
+    "cycle 60 target 10/7",
+    "lift fork",
+    "screw M2 0489",
+    0.41
+   ],
+   [
+    "cycle 60 target 0/7",
+    "lift fork",
+    "screw M2 0490",
+    0.41
+   ],
+   [
+    "cycle 70 target 10/7",
+    "lift fork",
+    "screw M2 0489",
+    0.99
+   ],
+   [
+    "cycle 70 target 0/7",
+    "lift fork",
+    "screw M2 0490",
+    0.99
+   ],
+   [
+    "cycle 250 target 10/7",
+    "lift fork",
+    "screw M2 0489",
+    0.99
+   ],
+   [
+    "cycle 250 target 0/7",
+    "lift fork",
+    "screw M2 0490",
+    0.99
+   ],
+   [
+    "cycle 260 target 10/7",
+    "lift fork",
+    "screw M2 0489",
+    0.41
+   ],
+   [
+    "cycle 260 target 0/7",
+    "lift fork",
+    "screw M2 0490",
+    0.41
+   ]
+  ],
   "idle": [],
   "read": [],
   "height": [],

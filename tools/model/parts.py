@@ -2363,7 +2363,14 @@ def ring_mesh():
         m = m - _pt(a, r, z0 - 3.5, z0 + 0.5, RING_DOWEL_R - 0.02)          # pressed in
     for a, r in scr:
         m = m - _pt(a, r, z0 - 3.5, z0 + 0.5, 1.75)                          # the insert's hole (M3 x 3, OD 3.6)
+    # rev. 0.20: the keeper's way in from above: two grooves down the hub and two windows through the web, as wide as its
+    # hooks (keeper_mesh). Until then only the hooks' stems had slots, cut to their own shape: the hooks could not pass
+    for a0 in (90.0, 270.0):
+        m = m - geo.sector_xy(0, P.AXIS_Y, KEEP_R - 0.12, 12.12, a0 - 25.6, a0 + 25.6, HUB_Z0 - 1.0, HUB_Z0 + 15.0)
     return m
+
+
+KEEP_R = 9.6                    # rev. 0.20: the keeper's hooks reach in to here under the collar (its radius is 11)
 
 
 def ring_fixings():
@@ -2422,7 +2429,7 @@ def shuttle(st):
     # rev. 0.14 (physics checks, node B): the shuttle could leave its lift collar (up to 6.2 mm at the lift's reversal);
     # a keeper on the hub hooks under the collar, so the collar drives the shuttle both up and down
     parts.append(Part('lift collar keeper', 'shuttle', 'print', T(cached('keeper', keeper_mesh)), COL['shuttle'],
-                      'collar_keeper', 'PETG', note='держатель: две лапки под воротник подъёма (ред. 0.14)', mov='shuttle'))
+                      'collar_keeper', 'PETG', note='держатель: две лапки под воротник подъёма; проходит сверху в пазы ступицы, на двух винтах М2 (ред. 0.14, 0.20)', mov='shuttle'))
     return parts
 
 
@@ -2433,8 +2440,9 @@ def keeper_mesh():
     # two arc slots of the web (bores.py cuts them)
     m = zcyl(0, P.AXIS_Y, HUB_Z0 + 3.0, HUB_Z0 + 4.5, 16.0, 48) - zcyl(0, P.AXIS_Y, HUB_Z0 + 2, HUB_Z0 + 5.5, 11.15, 48)
     for a0 in (90.0, 270.0):            # clear of the collar's fork pins (along Y)
-        m = m + geo.sector_xy(0, P.AXIS_Y, 11.3, 12.0, a0 - 25, a0 + 25, z_cb - 1.7, HUB_Z0 + 3.0 + 0.01)
-        m = m + geo.sector_xy(0, P.AXIS_Y, 5.0, 12.0, a0 - 25, a0 + 25, z_cb - 1.7, z_cb - 0.05)   # rev. 0.15: 0.05 under the collar (was 0.2; the ring had touched its top)
+        # rev. 0.20: the stems +-10 deg (were +-25): the collar goes in between them from the side, over the hooks
+        m = m + geo.sector_xy(0, P.AXIS_Y, 11.3, 12.0, a0 - 10, a0 + 10, z_cb - 1.7, HUB_Z0 + 3.0 + 0.01)
+        m = m + geo.sector_xy(0, P.AXIS_Y, KEEP_R, 12.0, a0 - 25, a0 + 25, z_cb - 1.7, z_cb - 0.05)   # rev. 0.15: 0.05 under the collar (was 0.2; the ring had touched its top)
     return m
 
 

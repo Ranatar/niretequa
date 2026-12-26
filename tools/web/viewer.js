@@ -1223,7 +1223,60 @@ async function loadModel() {
   function deformKey(u) {
     if (u.d && u.d.t === 'yband') return st.pos;
     if (u.d && u.d.t === 'arc') return Math.max(st.frames.W || 0, st.frames.Wr || 0);
+    if (u.d && u.d.t === 'chain') return chainRun(u.d);
     return u.m._d ? u.m._d.join(',') : '';
+  }
+  // rev. 0.20: the winding chain. How far it has run, in pitches, by the turn of the arbors (as 'rot' above); its
+  // links alternate, so the run is taken modulo two pitches
+  function chainRun(d) {
+    const turn = -((st.ncyc * 360 + st.phi) * d.k + st.wind * 360 * d.kw) / 360;
+    return (((turn * d.z) % 2) + 2) % 2;
+  }
+  // pin t (a real number) of the loop, [y, z]: tools/model/parts.py chain_points
+  function chainPin(d, t) {
+    const L = Math.hypot(d.b[0] - d.a[0], d.b[1] - d.a[1]),
+      u = [(d.b[0] - d.a[0]) / L, (d.b[1] - d.a[1]) / L],
+      v = [-u[1], u[0]],
+      s = (2 * Math.PI) / d.z,
+      h = d.z / 2,
+      l = (d.n - d.z) / 2,
+      on = (c, w) => [c[0] + d.R * (Math.cos(w) * u[0] + Math.sin(w) * v[0]), c[1] + d.R * (Math.cos(w) * u[1] + Math.sin(w) * v[1])];
+    t = ((t % d.n) + d.n) % d.n;
+    if (t <= h) return on(d.a, Math.PI / 2 + t * s);
+    if (t <= h + l) return [0, 1].map((i) => d.a[i] - d.R * v[i] + ((d.b[i] - d.a[i]) * (t - h)) / l);
+    if (t <= 2 * h + l) return on(d.b, -Math.PI / 2 + (t - h - l) * s);
+    return [0, 1].map((i) => d.b[i] + d.R * v[i] + ((d.a[i] - d.b[i]) * (t - 2 * h - l)) / l);
+  }
+  // each vertex on its link (the inner plates on the odd links, the outer on the even) or on its pin, with its place there
+  function chainBind(d, r) {
+    const P0 = [],
+      out = new Float32Array((r.length / 3) * 4); // link, 1 plate / 0 pin, along, across
+    for (let k = 0; k < d.n; k++) P0.push(chainPin(d, k));
+    for (let i = 0, j = 0; i < r.length; i += 3, j += 4) {
+      const w = Math.abs(r[i] - d.x),
+        odd = w > 1.47 && w < 2.33 ? 1 : w > 2.47 && w < 3.33 ? 0 : -1;
+      let best = 1e9;
+      for (let k = 0; k < d.n; k++) {
+        const p = P0[k],
+          dy = r[i + 1] - p[0],
+          dz = r[i + 2] - p[1];
+        if (odd < 0) {
+          const e = dy * dy + dz * dz;
+          if (e < best) ((best = e), out.set([k, 0, dy, dz], j));
+        } else if (k % 2 === odd) {
+          const q = P0[(k + 1) % d.n],
+            ey = q[0] - p[0],
+            ez = q[1] - p[1],
+            L = Math.hypot(ey, ez),
+            a = (dy * ey + dz * ez) / L,
+            b = (dz * ey - dy * ez) / L,
+            o = Math.max(0, -a, a - L),
+            e = o * o + b * b;
+          if (e < best) ((best = e), out.set([k, 1, a, b], j));
+        }
+      }
+    }
+    return out;
   }
   function deformParts() {
     for (const df of deformed) {
@@ -1241,6 +1294,25 @@ async function loadModel() {
           a[i] = r[i];
           a[i + 2] = r[i + 2];
           a[i + 1] = r[i] >= d.x && r[i + 1] >= d.y0 ? d.y0 + (r[i + 1] - d.y0) * k : r[i + 1];
+        }
+      } else if (u.d && u.d.t === 'chain') {
+        const d = u.d,
+          B = df.bind || (df.bind = chainBind(d, r)),
+          at = [],
+          dir = [];
+        for (let k = 0; k <= d.n; k++) at.push(chainPin(d, k + key));
+        for (let k = 0; k < d.n; k++) {
+          const ey = at[k + 1][0] - at[k][0],
+            ez = at[k + 1][1] - at[k][1],
+            L = Math.hypot(ey, ez);
+          dir.push([ey / L, ez / L]);
+        }
+        for (let i = 0, j = 0; i < r.length; i += 3, j += 4) {
+          const k = B[j],
+            [cy, cz] = B[j + 1] ? dir[k] : [1, 0];
+          a[i] = r[i];
+          a[i + 1] = at[k][0] + B[j + 2] * cy - B[j + 3] * cz;
+          a[i + 2] = at[k][1] + B[j + 2] * cz + B[j + 3] * cy;
         }
       } else if (u.d && u.d.t === 'arc') {
         const d = u.d,

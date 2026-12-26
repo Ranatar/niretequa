@@ -1,3 +1,11 @@
 # tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json
-# exit 0, ran 1 min 44 s
-verify: 2309 parts; swept clear 1827, bent in 482, base 0, not possible as modelled 0; failures 0
+# exit 1, ran 2 min 26 s
+verify: 2311 parts; swept clear 1821, bent in 482, base 0, not possible as modelled 0; failures 8
+   screw M3 0151: путь [-0.0, -0.0, 1.0] упирается в MGN12H block -150 +60 через 0.2 мм
+   screw M3 0152: путь [-0.0, -0.0, 1.0] упирается в MGN12H block -150 +60 через 0.2 мм
+   screw M3 0159: путь [-0.0, -0.0, 1.0] упирается в MGN12H block -20 -60 через 0.2 мм
+   screw M3 0160: путь [-0.0, -0.0, 1.0] упирается в MGN12H block -20 -60 через 0.2 мм
+   screw M3 0163: путь [-0.0, -0.0, 1.0] упирается в MGN12H block -20 +60 через 0.2 мм
+   screw M3 0164: путь [-0.0, -0.0, 1.0] упирается в MGN12H block -20 +60 через 0.2 мм
+   screw M2 0379: путь [-0.0, -0.0, 1.0] упирается в rotate tape tensioner через 0.7 мм
+   screw M2 0380: путь [-0.0, -0.0, 1.0] упирается в tape slider MGN7C через 0.2 мм

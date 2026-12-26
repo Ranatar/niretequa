@@ -4623,6 +4623,18 @@
 ]
 },
 {
+"t": "sub",
+"parts": [
+7,
+602
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
 "t": "part",
 "i": 7,
 "how": "path",
@@ -4630,6 +4642,18 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 602,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "frame"
 },
@@ -5579,7 +5603,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 309,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -5681,18 +5717,6 @@
 }
 ],
 "node": "plates"
-},
-{
-"t": "part",
-"i": 309,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
 },
 {
 "t": "part",
@@ -5956,6 +5980,30 @@
 "node": "plates"
 },
 {
+"t": "part",
+"i": 308,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
+},
+{
+"t": "part",
+"i": 276,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
+},
+{
 "t": "sub",
 "parts": [
 194,
@@ -6032,18 +6080,6 @@
 ]
 }
 ],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 308,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
 "node": "levers"
 },
 {
@@ -6059,21 +6095,11 @@
 "node": "levers"
 },
 {
-"t": "part",
-"i": 276,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
 "t": "sub",
 "parts": [
 161,
+162,
+163,
 374,
 375,
 376
@@ -6089,9 +6115,9 @@
 "i": 161,
 "how": "path",
 "d": [
-0.0,
-1.0,
-0.0
+-1.0,
+-0.0,
+-0.0
 ]
 },
 {
@@ -6102,6 +6128,26 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 163,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 162,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
 ]
 },
 {
@@ -6137,28 +6183,6 @@
 1.0
 ],
 "flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 163,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
-"i": 162,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
 "node": "levers"
 },
 {
@@ -6320,6 +6344,30 @@
 "node": "plates"
 },
 {
+"t": "part",
+"i": 307,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
+},
+{
+"t": "part",
+"i": 275,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
+},
+{
 "t": "sub",
 "parts": [
 191,
@@ -6396,18 +6444,6 @@
 ]
 }
 ],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 307,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
 "node": "levers"
 },
 {
@@ -6423,21 +6459,11 @@
 "node": "levers"
 },
 {
-"t": "part",
-"i": 275,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
 "t": "sub",
 "parts": [
 158,
+159,
+160,
 371,
 372,
 373
@@ -6453,9 +6479,9 @@
 "i": 158,
 "how": "path",
 "d": [
-0.0,
-1.0,
-0.0
+-1.0,
+-0.0,
+-0.0
 ]
 },
 {
@@ -6466,6 +6492,26 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 160,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 159,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
 ]
 },
 {
@@ -6501,28 +6547,6 @@
 1.0
 ],
 "flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 160,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
-"i": 159,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
 "node": "levers"
 },
 {
@@ -6592,6 +6616,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 274,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -6670,7 +6706,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 306,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -6749,18 +6797,6 @@
 ]
 }
 ],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 306,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
 "node": "levers"
 },
 {
@@ -6777,70 +6813,12 @@
 },
 {
 "t": "part",
-"i": 274,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "sub",
-"parts": [
-155,
-368,
-369,
-370
-],
-"d": [
--1.0,
--0.0,
--0.0
-],
-"steps": [
-{
-"t": "part",
 "i": 155,
 "how": "path",
 "d": [
 0.0,
 1.0,
 0.0
-]
-},
-{
-"t": "part",
-"i": 370,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 368,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-]
-},
-{
-"t": "part",
-"i": 369,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
 ],
 "node": "levers"
 },
@@ -6925,6 +6903,65 @@
 {
 "t": "part",
 "i": 334,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+368,
+369
+],
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"steps": [
+{
+"t": "part",
+"i": 368,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 369,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+370
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 370,
 "how": "path",
 "d": [
 0.0,
@@ -7115,7 +7152,7 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
 },
 {
 "t": "part",
@@ -7133,6 +7170,8 @@
 "t": "sub",
 "parts": [
 152,
+153,
+154,
 365,
 366,
 367
@@ -7148,9 +7187,9 @@
 "i": 152,
 "how": "path",
 "d": [
-0.0,
-1.0,
-0.0
+-1.0,
+-0.0,
+-0.0
 ]
 },
 {
@@ -7161,6 +7200,26 @@
 0.0,
 0.0,
 1.0
+]
+},
+{
+"t": "part",
+"i": 154,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 153,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
 ]
 },
 {
@@ -7196,28 +7255,6 @@
 1.0
 ],
 "flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 154,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
-"i": 153,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
 "node": "levers"
 },
 {
@@ -7276,6 +7313,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 272,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7354,7 +7403,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 304,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7433,7 +7494,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 293,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7512,7 +7585,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 282,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7570,6 +7655,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 271,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7648,7 +7745,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 303,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7727,7 +7836,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 292,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7806,7 +7927,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 281,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7864,6 +7997,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 270,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -7942,7 +8087,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 302,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8021,7 +8178,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 291,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8100,7 +8269,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 280,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8158,6 +8339,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 269,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8236,7 +8429,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 301,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8315,7 +8520,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 290,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8394,7 +8611,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 279,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8452,6 +8681,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 268,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8530,7 +8771,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 300,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8609,7 +8862,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 289,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8688,7 +8953,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 278,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8746,6 +9023,18 @@
 }
 ],
 "node": "plates"
+},
+{
+"t": "part",
+"i": 267,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8824,7 +9113,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 299,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8903,7 +9204,19 @@
 ]
 }
 ],
-"node": "plates"
+"node": "levers"
+},
+{
+"t": "part",
+"i": 288,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "sub",
@@ -8982,52 +9295,122 @@
 ]
 }
 ],
-"node": "plates"
-},
-{
-"t": "sub",
-"parts": [
-123,
-312,
-314
-],
-"d": [
--1.0,
--0.0,
--0.0
-],
-"steps": [
-{
-"t": "part",
-"i": 123,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-]
+"node": "levers"
 },
 {
 "t": "part",
-"i": 314,
-"how": "path",
+"i": 277,
+"how": "flex",
 "d": [
 0.0,
 0.0,
 1.0
-]
+],
+"flex": "пружина",
+"node": "levers"
 },
 {
 "t": "part",
-"i": 312,
+"i": 248,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "levers"
+},
+{
+"t": "part",
+"i": 1572,
+"how": "bench",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "levers",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 7",
+"lock bail guide -1"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1574,
+"how": "bench",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "levers",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 4",
+"lock bail guide -1"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1571,
 "how": "path",
 "d": [
 -0.0,
 -0.0,
 -1.0
-]
-}
 ],
+"node": "levers",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 7",
+"lock bail guide -1"
+]
+},
+{
+"t": "part",
+"i": 1573,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "levers",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 4",
+"lock bail guide -1"
+]
+},
+{
+"t": "part",
+"i": 123,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "levers"
+},
+{
+"t": "part",
+"i": 266,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
 "node": "levers"
 },
 {
@@ -9512,411 +9895,6 @@
 },
 {
 "t": "part",
-"i": 304,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 303,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 302,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 301,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 300,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 299,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 293,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 292,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 291,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 290,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 289,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 288,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 282,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 281,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 280,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 279,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 278,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 277,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 272,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 271,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 270,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 269,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 268,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 267,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
-"i": 248,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "levers"
-},
-{
-"t": "part",
-"i": 1572,
-"how": "bench",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "levers",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 7",
-"lock bail guide -1"
-],
-"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
-},
-{
-"t": "part",
-"i": 1574,
-"how": "bench",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "levers",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 4",
-"lock bail guide -1"
-],
-"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
-},
-{
-"t": "part",
-"i": 1571,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "levers",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 7",
-"lock bail guide -1"
-]
-},
-{
-"t": "part",
-"i": 1573,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "levers",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 4",
-"lock bail guide -1"
-]
-},
-{
-"t": "sub",
-"parts": [
-313
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 313,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
-],
-"node": "plates"
-},
-{
-"t": "part",
-"i": 266,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "levers"
-},
-{
-"t": "part",
 "i": 233,
 "how": "path",
 "d": [
@@ -10122,6 +10100,52 @@
 0.0,
 0.0,
 1.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 312,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "plates"
+},
+{
+"t": "part",
+"i": 314,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "plates"
+},
+{
+"t": "sub",
+"parts": [
+313
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 313,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "plates"
 },
@@ -12765,7 +12789,6 @@
 "t": "sub",
 "parts": [
 10,
-11,
 21,
 22
 ],
@@ -12803,16 +12826,6 @@
 0.0,
 0.0,
 1.0
-]
-},
-{
-"t": "part",
-"i": 11,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
 ]
 }
 ],
@@ -12874,222 +12887,6 @@
 },
 {
 "t": "part",
-"i": 1726,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1728,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1730,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1732,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1734,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1736,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1738,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1740,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1742,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1744,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1746,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1748,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
 "i": 2281,
 "how": "bend",
 "d": [
@@ -13120,210 +12917,6 @@
 "reach": 12.0,
 "own": [
 "ribbon post +1",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1725,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1727,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1729,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1731,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1733,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1735,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1737,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1739,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1741,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1743,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1745,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 1747,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"rail MGN12 -20",
 "beam -20"
 ]
 },
@@ -14308,19 +13901,6 @@
 },
 {
 "t": "part",
-"i": 961,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc",
-"loose": true,
-"held_by": "G wire end"
-},
-{
-"t": "part",
 "i": 1099,
 "how": "path",
 "d": [
@@ -15241,6 +14821,222 @@
 },
 {
 "t": "part",
+"i": 1726,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1728,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1730,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1732,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1734,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1736,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1738,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1740,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1742,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1744,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1746,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1748,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
 "i": 1518,
 "how": "path",
 "d": [
@@ -15274,15 +15070,27 @@
 ]
 },
 {
+"t": "sub",
+"parts": [
+11,
+603,
+604
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
 "t": "part",
-"i": 603,
+"i": 11,
 "how": "path",
 "d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
+-1.0,
+-0.0,
+-0.0
+]
 },
 {
 "t": "part",
@@ -15292,19 +15100,224 @@
 0.0,
 0.0,
 1.0
-],
-"node": "uframe"
+]
 },
 {
 "t": "part",
-"i": 602,
+"i": 603,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
+]
+}
 ],
 "node": "uframe"
+},
+{
+"t": "part",
+"i": 1725,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1727,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1729,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1731,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1733,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1735,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1737,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1739,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1741,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1743,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1745,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 1747,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"rail MGN12 -20",
+"beam -20"
+]
 },
 {
 "t": "part",
@@ -16659,6 +16672,19 @@
 "node": "esc"
 },
 {
+"t": "part",
+"i": 961,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc",
+"loose": true,
+"held_by": "finger guard rod 1"
+},
+{
 "t": "sub",
 "parts": [
 953,
@@ -17701,51 +17727,6 @@
 }
 ],
 "node": "uframe"
-},
-{
-"t": "part",
-"i": 609,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 2182,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 6.0,
-"own": [
-"tape clamp",
-"tape slider MGN7C"
-]
-},
-{
-"t": "part",
-"i": 2183,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 6.0,
-"own": [
-"tape clamp",
-"tape slider MGN7C"
-]
 },
 {
 "t": "part",
@@ -20026,6 +20007,17 @@
 },
 {
 "t": "part",
+"i": 962,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
 "i": 966,
 "how": "bend",
 "d": [
@@ -20072,17 +20064,6 @@
 {
 "t": "part",
 "i": 946,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 962,
 "how": "path",
 "d": [
 0.0,
@@ -20332,29 +20313,6 @@
 },
 {
 "t": "part",
-"i": 952,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 951,
-"how": "bend",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
-"node": "esc"
-},
-{
-"t": "part",
 "i": 907,
 "how": "path",
 "d": [
@@ -20386,6 +20344,29 @@
 1.0
 ],
 "flex": "стопорное кольцо: надевается с разжимом",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 952,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 951,
+"how": "bend",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "пружина",
 "node": "esc"
 },
 {
@@ -20789,6 +20770,18 @@
 "node": "uframe"
 },
 {
+"t": "sub",
+"parts": [
+608,
+609
+],
+"d": [
+0.0,
+1.0,
+0.0
+],
+"steps": [
+{
 "t": "part",
 "i": 608,
 "how": "path",
@@ -20796,6 +20789,18 @@
 0.0,
 1.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 609,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
 ],
 "node": "uframe"
 },
@@ -20882,6 +20887,40 @@
 "own": [
 "tape rail MGN7",
 "U-frame base"
+]
+},
+{
+"t": "part",
+"i": 2182,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"tape clamp",
+"tape slider MGN7C"
+]
+},
+{
+"t": "part",
+"i": 2183,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"tape clamp",
+"tape slider MGN7C"
 ]
 },
 {
@@ -22049,6 +22088,40 @@
 "own": [
 "font ring",
 "type block 7"
+]
+},
+{
+"t": "part",
+"i": 2292,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "shuttle",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"lift collar keeper",
+"shuttle"
+]
+},
+{
+"t": "part",
+"i": 2293,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "shuttle",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"lift collar keeper",
+"shuttle"
 ]
 },
 {
@@ -32791,36 +32864,12 @@
 },
 {
 "t": "part",
-"i": 2303,
+"i": 2305,
 "how": "bend",
 "d": [
 0.0,
 0.0,
 1.0
-],
-"flex": "оболочка троса: укладывается по трассе",
-"node": "sheath"
-},
-{
-"t": "part",
-"i": 2307,
-"how": "bend",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "оболочка троса: укладывается по трассе",
-"node": "sheath"
-},
-{
-"t": "part",
-"i": 2306,
-"how": "bend",
-"d": [
--0.146254,
-0.707288,
-0.691631
 ],
 "flex": "оболочка троса: укладывается по трассе",
 "node": "sheath"
@@ -32839,21 +32888,33 @@
 },
 {
 "t": "part",
-"i": 2305,
-"how": "bend",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"flex": "оболочка троса: укладывается по трассе",
-"node": "sheath"
-},
-{
-"t": "part",
 "i": 2308,
 "how": "bend",
 "d": [
+-0.146254,
+0.707288,
+0.691631
+],
+"flex": "оболочка троса: укладывается по трассе",
+"node": "sheath"
+},
+{
+"t": "part",
+"i": 2311,
+"how": "bend",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "оболочка троса: укладывается по трассе",
+"node": "sheath"
+},
+{
+"t": "part",
+"i": 2307,
+"how": "bend",
+"d": [
 -1.0,
 -0.0,
 -0.0
@@ -32863,7 +32924,19 @@
 },
 {
 "t": "part",
-"i": 2292,
+"i": 2310,
+"how": "bend",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"flex": "оболочка троса: укладывается по трассе",
+"node": "sheath"
+},
+{
+"t": "part",
+"i": 2294,
 "how": "bend",
 "d": [
 0.0,
@@ -32875,7 +32948,19 @@
 },
 {
 "t": "part",
-"i": 2298,
+"i": 2300,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"flex": "оболочка троса: укладывается по трассе",
+"node": "sheath"
+},
+{
+"t": "part",
+"i": 2301,
 "how": "bend",
 "d": [
 -0.0,
@@ -32899,19 +32984,7 @@
 },
 {
 "t": "part",
-"i": 2297,
-"how": "bend",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"flex": "оболочка троса: укладывается по трассе",
-"node": "sheath"
-},
-{
-"t": "part",
-"i": 2300,
+"i": 2302,
 "how": "bend",
 "d": [
 0.0,
@@ -32923,7 +32996,7 @@
 },
 {
 "t": "part",
-"i": 2295,
+"i": 2297,
 "how": "bend",
 "d": [
 -0.704298,
@@ -32935,7 +33008,7 @@
 },
 {
 "t": "part",
-"i": 2293,
+"i": 2295,
 "how": "bend",
 "d": [
 0.0,
@@ -32947,7 +33020,7 @@
 },
 {
 "t": "part",
-"i": 2294,
+"i": 2296,
 "how": "bend",
 "d": [
 0.0,
@@ -32959,7 +33032,7 @@
 },
 {
 "t": "part",
-"i": 2301,
+"i": 2303,
 "how": "bend",
 "d": [
 -0.595736,
@@ -32971,7 +33044,7 @@
 },
 {
 "t": "part",
-"i": 2304,
+"i": 2306,
 "how": "bend",
 "d": [
 0.012846,
@@ -32983,7 +33056,7 @@
 },
 {
 "t": "part",
-"i": 2302,
+"i": 2304,
 "how": "bend",
 "d": [
 -1.0,
@@ -32995,7 +33068,7 @@
 },
 {
 "t": "part",
-"i": 2296,
+"i": 2298,
 "how": "bend",
 "d": [
 0.0,
@@ -33044,6 +33117,7 @@
 "поворот: selector rod l1 на 15°",
 "поворот: selector rod l2 на 15°",
 "подузел (2): selector comb keeper l4, selector rod l4",
+"подузел (2): tape rail MGN7, tape slider MGN7C",
 "подузел (2): rotate amplifier, tape clamp",
 "подузел (2): font ring inserts, shuttle",
 "подузел (2): int1 gear, int2 pinion",
@@ -33051,8 +33125,10 @@
 "поворот: lever lap pin space6 1 на 15°",
 "подузел (1): grub k00 R0",
 "подузел (2): O bellcrank, O rod B",
+"подузел (2): MGN12H block -150 +60, rail MGN12 -150",
 "подузел (2): return rocker post rotate, return rod rotate",
 "подузел (2): lock bail guide +1, lock link",
+"подузел (3): MGN12H block -20 +60, MGN12H block -20 -60, rail MGN12 -20",
 "подузел (3): grub space4 W0, grub space4 W1, plate space4",
 "подузел (3): stop carrier, stop finger, stop selector lever",
 "  поворот: stop finger на -90°",
@@ -33062,8 +33138,40 @@
 "  поворот: return rocker lift на -15°",
 "подузел (4): lift collar, lift collar keeper, lift collar pin +1, lift fork",
 "подузел (4): font ring, type block 1, type block 2, type block 8",
-"начало от прежнего порядка: путей исправлено 0"
+"на верстаке: 2 шагов — на case back wall 2",
+"на верстаке: 46 шагов — на reading stem and arm",
+"на верстаке: 42 шагов — на shuttle",
+"на верстаке: ribbon link rivet — на ribbon link",
+"на верстаке: 16 шагов — на carriage end plate -1",
+"на верстаке: 10 шагов — на carriage post lo -1",
+"на верстаке: 3 шагов — на lift drive bellcrank post",
+"на верстаке: 2 шагов — на hammer sear pin",
+"на верстаке: bearing 608 z80 — на bearing 608 z102",
+"на верстаке: memory holding pawl — на memory lever M",
+"на верстаке: 3 шагов — на escapement stop",
+"на верстаке: 6 шагов — на escapement bracket",
+"на верстаке: 11 шагов — на H bracket",
+"на верстаке: cam rod ribbon — на cam rod guide",
+"на верстаке: cam rod hammer — на cam rod ribbon",
+"на верстаке: 2 шагов — на tier carriage -1",
+"на верстаке: 2 шагов — на key comb",
+"на верстаке: 2 шагов — на escapement rod Y",
+"на верстаке: 4 шагов — на O rocker",
+"на верстаке: 3 шагов — на space comb",
+"на верстаке: 2 шагов — на lever shift",
+"на верстаке: 4 шагов — на lever k16",
+"на верстаке: 2 шагов — на lever k36",
+"на верстаке: 4 шагов — на lever k18",
+"на верстаке: 4 шагов — на lever k19",
+"на верстаке: 2 шагов — на lever k110",
+"на верстаке: 7 шагов — на lever space6",
+"на верстаке: 6 шагов — на motor cheek 175",
+"на верстаке: 2 шагов — на pusher guide",
+"на верстаке: 2 шагов — на cycle stop latch post",
+"на верстаке: 2 шагов — на beam -20",
+"на верстаке: 5 шагов — на frame front",
+"на верстаке: 3 шагов — на beam post -150 +1"
 ],
-"time": 906,
-"warm": true
+"time": 1892,
+"warm": false
 }

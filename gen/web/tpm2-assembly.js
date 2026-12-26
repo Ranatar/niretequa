@@ -314,15 +314,18 @@
     return I18N.t('a.gap.later');
   }
   function opHow(op) {
-    if (op.k === 's') return I18N.t('a.how.sub', { d: fromWhere(op.d) });
+    const way = () => (op.d0 ? I18N.t('a.how.then', { a: fromWhere(op.d0), b: fromWhere(op.d) }) : fromWhere(op.d));
+    if (op.k === 's') return I18N.t('a.how.sub', { d: way() });
     const t = [];
     if (op.how === 'captive') {
       t.push(I18N.t('a.how.captive', { l: (op.stop || []).map((j) => P[j].n).join(', ') }));
       return t.join('; ');
     }
-    if (op.how === 'bend') t.push(op.flex ? I18N.d(op.flex) : I18N.t('a.how.bend'));
+    if (op.place === 'inlay') t.push(I18N.t('a.how.inlay'));
+    else if (op.place === 'bench') t.push(I18N.t('a.how.bench'));
+    else if (op.how === 'bend') t.push(op.flex ? I18N.d(op.flex) : I18N.t('a.how.bend'));
     else if (op.turn) t.push(I18N.t('a.how.turn', { d: fromWhere(op.d), a: Math.abs(op.turn.deg) }));
-    else t.push(fromWhere(op.d) + (op.flex ? ' · ' + I18N.d(op.flex) : ''));
+    else t.push(way() + (op.flex ? ' · ' + I18N.d(op.flex) : ''));
     if (op.loose) t.push(op.held_by ? I18N.t('a.how.hold', { p: op.held_by, g: heldGap(op) }) : I18N.t('a.how.holdnext'));
     if (op.base) t.push(I18N.t('a.how.base'));
     return t.join('; ');
@@ -342,6 +345,23 @@
     for (let k = 0; k < NOPS; k++) if (mode === 'all' || opNodes[k].has(mode)) seq.push(k);
   }
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  // rev. 0.20: the way in as a line of offsets, from far to home (tools/assembly/ways.py), a = 1 far .. 0 home
+  function wayAt(o, a) {
+    const W = o.way;
+    if (!W) return [a * o.L * o.d[0], a * o.L * o.d[1], a * o.L * o.d[2]];
+    let left = (1 - a) * o.L;
+    for (let i = 0; i + 1 < W.length; i++) {
+      const p = W[i],
+        q = W[i + 1],
+        l = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]);
+      if (left <= l || i + 2 === W.length) {
+        const s = l ? Math.min(1, left / l) : 1;
+        return [0, 1, 2].map((j) => p[j] + (q[j] - p[j]) * s);
+      }
+      left -= l;
+    }
+    return [0, 0, 0];
+  }
   const tmp = new THREE.Matrix4(),
     tmp2 = new THREE.Matrix4(),
     axisV = new THREE.Vector3();
@@ -357,9 +377,11 @@
       let a = 0;
       if (ins > k) a = 1;
       else if (ins === k) a = 1 - ease(fr);
-      x += a * S.L * S.d[0];
-      y += a * S.L * S.d[1];
-      w += a * S.L * S.d[2];
+      if (!a) continue;
+      const o = wayAt(S, a);
+      x += o[0];
+      y += o[1];
+      w += o[2];
     }
     out.identity();
     if (placeOp[i] === k) {
@@ -378,9 +400,10 @@
         w += tr * op.L * op.d[2];
       } else {
         const a = 1 - ease(fr);
-        x += a * op.L * op.d[0];
-        y += a * op.L * op.d[1];
-        w += a * op.L * op.d[2];
+        const o = wayAt(op, a);
+        x += o[0];
+        y += o[1];
+        w += o[2];
       }
     }
     if (x || y || w) out.premultiply(tmp.makeTranslation(x, y, w));

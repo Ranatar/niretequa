@@ -1,20 +1,47 @@
 # tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# exit 0, ran 15 min 18 s
-plan: phase 1 164 s, 1202 units
+# exit 0, ran 31 min 42 s
+plan: phase 1 151 s, 1198 units
 plan: held by nothing but touch (18): wire cord W, rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift slider return spring l1, lift slider return spring l2, lift slider return spring l4, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, memory lever M return spring, wire cord O block, wire cord S block, carriage motor cord A
-plan: warm start: parts changed since the last order 0:
-plan: warm start from /home/claude/niretequa/gen/assembly/plan_warm.json: 999 steps, ways changed 0
-plan: held in the air 84 -> 84
+plan: warm start: parts changed since the last order 21: G sheath stop, MGN12H block -150 +60, MGN12H block -150 -60, MGN12H block -20 +60, MGN12H block -20 -60, bell bracket, bell spring, escapement bracket, escapement stop return post, lift collar keeper, margin lock spring, rail MGN12 -150, rail MGN12 -20, return lever grip, ribbon post +1, ribbon post
+plan: warm order not used: step 711 (tape rail MGN7) cannot go in
+plan: cold start (phase 2 from nothing)
+plan: held in the air 157 -> 84
 plan: bench fix? screw M3 0476 -- rear mainspring 0.5 · units 0
 plan: bench fix? screw M3 0477 -- rear mainspring 0.5 · units 0
 plan: bench fix? screw M3 0478 -- rear mainspring 0.5 · units 0
 plan: bench fix? screw M3 0479 -- rear mainspring 0.5 · units 0
 plan: bench fix? screw M3 0480 -- rear mainspring 0.5 · units 0
 plan: bench fix? screw M3 0481 -- rear mainspring 0.5 · units 0
+plan: bench fix? screw M3 0151 -- MGN12H block -150 +60 0.2 · units 0
+plan: bench fix? screw M3 0152 -- MGN12H block -150 +60 0.2 · units 0
 plan: bench fix? screw M2 0456 -- cam ribbon 5.0 · units 0
 plan: bench fix? screw M2 0457 -- cam ribbon 5.0 · units 0
+plan: bench fix? screw M3 0159 -- MGN12H block -20 -60 0.2 · units 0
+plan: bench fix? screw M3 0160 -- MGN12H block -20 -60 0.2 · units 0
+plan: bench fix? screw M3 0163 -- MGN12H block -20 +60 0.2 · units 0
+plan: bench fix? screw M3 0164 -- MGN12H block -20 +60 0.2 · units 0
+plan: bench fix? screw M2 0379 -- rotate tape tensioner 0.7 · units 0
+plan: bench fix? screw M2 0380 -- tape slider MGN7C 0.2 · units 0
 plan: bench fix? screw M3 0329 -- rear barrel 2.8 · units 0
 plan: bench stack: screw M3 0476 (blocked by rear mainspring): put in with its parts as one unit
+plan: bench stack: screw M3 0151 (blocked by MGN12H block -150 +60): no room
+plan: bench stack: screw M3 0152 (blocked by MGN12H block -150 +60): no room
 plan: bench stack: screw M2 0456 (blocked by cam ribbon): put in with its parts as one unit
+plan: bench stack: screw M3 0151 (blocked by MGN12H block -150 +60): no room
+plan: bench stack: screw M3 0152 (blocked by MGN12H block -150 +60): no room
+plan: bench stack: screw M3 0159 (blocked by MGN12H block -20 -60): no room
+plan: bench stack: screw M3 0160 (blocked by MGN12H block -20 -60): no room
+plan: bench stack: screw M3 0163 (blocked by MGN12H block -20 +60): no room
+plan: bench stack: screw M3 0164 (blocked by MGN12H block -20 +60): no room
+plan: bench stack: screw M2 0379 (blocked by rotate tape tensioner): no room
+plan: bench stack: screw M2 0380 (blocked by tape slider MGN7C): no room
 plan: bench stack: screw M3 0329 (blocked by rear barrel): put in with its parts as one unit
-plan: 1879 steps, 906 s
+plan: bench stack: screw M3 0151 (blocked by MGN12H block -150 +60): no room
+plan: bench stack: screw M3 0152 (blocked by MGN12H block -150 +60): no room
+plan: bench stack: screw M3 0159 (blocked by MGN12H block -20 -60): no room
+plan: bench stack: screw M3 0160 (blocked by MGN12H block -20 -60): no room
+plan: bench stack: screw M3 0163 (blocked by MGN12H block -20 +60): no room
+plan: bench stack: screw M3 0164 (blocked by MGN12H block -20 +60): no room
+plan: bench stack: screw M2 0379 (blocked by rotate tape tensioner): no room
+plan: bench stack: screw M2 0380 (blocked by tape slider MGN7C): no room
+plan: 1876 steps, 1892 s

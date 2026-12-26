@@ -4581,6 +4581,26 @@
    ]
   },
   {
+   "file": "sheath_ferrule__A_sheath_stop_x6.stl",
+   "bom": "sheath_ferrule",
+   "qty": 6,
+   "names": [
+    "A sheath stop",
+    "Ab sheath stop",
+    "R sheath stop",
+    "Rb sheath stop",
+    "Ab key sheath stop",
+    "Rb key sheath stop"
+   ],
+   "mat": "сталь",
+   "note": "упор оболочки троса A: втулка, запрессованная сверху в верхнюю плиту кронштейна спуска (ред. 0.17)",
+   "dims": [
+    3.2,
+    3.2,
+    6.0
+   ]
+  },
+  {
    "file": "sheath_ferrule__G_cam_sheath_stop_x4.stl",
    "bom": "sheath_ferrule",
    "qty": 4,
@@ -4599,24 +4619,18 @@
    ]
   },
   {
-   "file": "sheath_ferrule__G_sheath_stop_x7.stl",
+   "file": "sheath_ferrule__G_sheath_stop.stl",
    "bom": "sheath_ferrule",
-   "qty": 7,
+   "qty": 1,
    "names": [
-    "G sheath stop",
-    "A sheath stop",
-    "Ab sheath stop",
-    "R sheath stop",
-    "Rb sheath stop",
-    "Ab key sheath stop",
-    "Rb key sheath stop"
+    "G sheath stop"
    ],
    "mat": "сталь",
    "note": "упор оболочки троса G: втулка, запрессованная снизу сквозь среднюю плиту кронштейна спуска (ред. 0.17)",
    "dims": [
     3.2,
     3.2,
-    6.0
+    9.0
    ]
   },
   {
@@ -5442,7 +5456,7 @@
    "note": "пружина кручения 3,6×0,3 мм на оси рычага звонка: бросает молоточек на чашку, 0,3 Н на пальце (ред. 0.17)",
    "dims": [
     3.6,
-    5.0,
+    5.3,
     5.5
    ]
   },
@@ -7077,45 +7091,40 @@
    ]
   },
   {
-   "file": "screwM5x8__screw_M5_0001_1_x6.stl",
+   "file": "screwM5x8__screw_M5_0001_1_x49.stl",
    "bom": "screwM5x8",
-   "qty": 6,
+   "qty": 49,
    "names": [
     "screw M5 0001/1",
-    "screw M5 0002/1",
-    "screw M5 0003/1",
-    "screw M5 0007/2",
-    "screw M5 0011/2",
-    "screw M5 0355/1"
-   ],
-   "mat": "сталь",
-   "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
-   "dims": [
-    13.0,
-    8.5,
-    8.5
-   ]
-  },
-  {
-   "file": "screwM5x8__screw_M5_0001_2_x33.stl",
-   "bom": "screwM5x8",
-   "qty": 33,
-   "names": [
     "screw M5 0001/2",
+    "screw M5 0002/1",
     "screw M5 0002/2",
+    "screw M5 0003/1",
     "screw M5 0003/2",
+    "screw M5 0004/1",
     "screw M5 0004/2",
+    "screw M5 0005/1",
     "screw M5 0005/2",
+    "screw M5 0006/1",
     "screw M5 0006/2",
     "screw M5 0007/1",
+    "screw M5 0007/2",
+    "screw M5 0008/1",
     "screw M5 0008/2",
+    "screw M5 0009/1",
     "screw M5 0009/2",
+    "screw M5 0010/1",
     "screw M5 0010/2",
     "screw M5 0011/1",
+    "screw M5 0011/2",
     "screw M5 0012/1",
+    "screw M5 0012/2",
     "screw M5 0013/1",
+    "screw M5 0013/2",
     "screw M5 0014/1",
+    "screw M5 0014/2",
     "screw M5 0015/1",
+    "screw M5 0015/2",
     "screw M5 0021",
     "screw M5 0023",
     "screw M5 0024",
@@ -7131,6 +7140,7 @@
     "screw M5 0067",
     "screw M5 0068",
     "screw M5 0069",
+    "screw M5 0355/1",
     "screw M5 0355/2",
     "screw M5 0384",
     "screw M5 0385"
@@ -7138,32 +7148,8 @@
    "mat": "сталь",
    "note": "винт M5×8 с цилиндрической головкой: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
    "dims": [
-    8.5,
     13.0,
-    8.5
-   ]
-  },
-  {
-   "file": "screwM5x8__screw_M5_0004_1_x10.stl",
-   "bom": "screwM5x8",
-   "qty": 10,
-   "names": [
-    "screw M5 0004/1",
-    "screw M5 0005/1",
-    "screw M5 0006/1",
-    "screw M5 0008/1",
-    "screw M5 0009/1",
-    "screw M5 0010/1",
-    "screw M5 0012/2",
-    "screw M5 0013/2",
-    "screw M5 0014/2",
-    "screw M5 0015/2"
-   ],
-   "mat": "сталь",
-   "note": "винт M5×8 с цилиндрической головкой: beam post -150 -1 — frame side -1 (ред. 0.16b, fasteners.py)",
-   "dims": [
     8.5,
-    13.0,
     8.5
    ]
   },
@@ -7294,6 +7280,22 @@
     3.8,
     3.8,
     6.0
+   ]
+  },
+  {
+   "file": "screwPTM2x4csk__screw_M2_0489_x2.stl",
+   "bom": "screwPTM2x4csk",
+   "qty": 2,
+   "names": [
+    "screw M2 0489",
+    "screw M2 0490"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M2×4 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): lift collar keeper — shuttle (ред. 0.16b, fasteners.py)",
+   "dims": [
+    3.8,
+    3.7,
+    4.0
    ]
   },
   {

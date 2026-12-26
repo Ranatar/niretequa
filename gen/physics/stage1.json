@@ -2,12 +2,12 @@
  "baseline": {
   "rest_interferences": 0,
   "scen": {
-   "shuttle": 0,
+   "shuttle": 78,
    "slide": 0,
    "carriage": 0,
    "keys": 0,
    "marks": 0,
-   "cycle": 0,
+   "cycle": 8,
    "idle": 0,
    "read": 0,
    "height": 0,
@@ -15,7 +15,7 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 2310
+  "parts": 2312
  },
  "readings": {
   "design": {
@@ -3229,15 +3229,6 @@
        "mass_g": 9.56
       },
       {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
-      },
-      {
        "body": 344,
        "parts": [
         "read pulley A W"
@@ -6027,15 +6018,6 @@
         "hammer cocking rod"
        ],
        "mass_g": 9.56
-      },
-      {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
       },
       {
        "body": 344,
@@ -8914,15 +8896,6 @@
        "mass_g": 9.56
       },
       {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
-      },
-      {
        "body": 344,
        "parts": [
         "read pulley A W"
@@ -9581,15 +9554,6 @@
         "hammer cocking rod"
        ],
        "mass_g": 9.56
-      },
-      {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
       },
       {
        "body": 344,
@@ -14659,15 +14623,6 @@
        "mass_g": 9.56
       },
       {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
-      },
-      {
        "body": 344,
        "parts": [
         "read pulley A W"
@@ -17427,15 +17382,6 @@
         "hammer cocking rod"
        ],
        "mass_g": 9.56
-      },
-      {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
       },
       {
        "body": 344,
@@ -20229,15 +20175,6 @@
        "mass_g": 9.56
       },
       {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
-      },
-      {
        "body": 344,
        "parts": [
         "read pulley A W"
@@ -20896,15 +20833,6 @@
         "hammer cocking rod"
        ],
        "mass_g": 9.56
-      },
-      {
-       "body": 329,
-       "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
-       ],
-       "mass_g": 2.34
       },
       {
        "body": 344,
@@ -29323,18 +29251,8 @@
    "mov": [
     "collar"
    ],
-   "dof": 1,
-   "twists": [
-    {
-     "kind": "сдвиг",
-     "d": [
-      -1.0,
-      0.0,
-      0.0
-     ],
-     "harmless": false
-    }
-   ],
+   "dof": 0,
+   "twists": [],
    "fixed": false,
    "extra": 0
   },
@@ -29451,7 +29369,7 @@
     "type block 1",
     "type block 2"
    ],
-   "nparts": 62,
+   "nparts": 64,
    "mov": [
     "shuttle"
    ],
@@ -32887,7 +32805,7 @@
    "to": "margin abutment",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32898,7 +32816,7 @@
    "to": "margin lock axle",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32909,7 +32827,7 @@
    "to": "margin lock wire end",
    "fastener": "seat",
    "status": "described",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -32920,7 +32838,7 @@
    "to": "margin lock block",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -32931,7 +32849,7 @@
    "to": "margin lock sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32942,7 +32860,7 @@
    "to": "dog release sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32953,7 +32871,7 @@
    "to": "finger guard rod 1",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32964,7 +32882,7 @@
    "to": "finger guard rod 2",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32975,7 +32893,7 @@
    "to": "G sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -32986,7 +32904,7 @@
    "to": "back pawl guard",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -32997,7 +32915,7 @@
    "to": "M coupling fork rod",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -33008,7 +32926,7 @@
    "to": "A sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -33019,7 +32937,7 @@
    "to": "Ab sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -33030,7 +32948,7 @@
    "to": "R sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -33041,7 +32959,7 @@
    "to": "Rb sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -33052,7 +32970,7 @@
    "to": "zero stop M bridge",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -33063,7 +32981,7 @@
    "to": "screw M5 0021",
    "fastener": "screwM5x8",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -33074,7 +32992,7 @@
    "to": "screw M5 0022",
    "fastener": "screwM5x8",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -33085,7 +33003,7 @@
    "to": "screw M3 0050",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -33096,7 +33014,7 @@
    "to": "insert M3 0050",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -33107,7 +33025,7 @@
    "to": "screw M3 0405",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -33118,7 +33036,7 @@
    "to": "insert M3 0405",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 24.9,
+   "mass_g": 24.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36286,7 +36204,7 @@
    "to": "screw M3 0144",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36297,7 +36215,7 @@
    "to": "screw M3 0145",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36308,7 +36226,7 @@
    "to": "screw M3 0146",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36319,7 +36237,7 @@
    "to": "screw M3 0147",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36330,7 +36248,7 @@
    "to": "screw M3 0148",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36341,7 +36259,7 @@
    "to": "screw M3 0149",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36352,7 +36270,7 @@
    "to": "screw M3 0150",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36363,7 +36281,7 @@
    "to": "screw M3 0151",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36374,7 +36292,7 @@
    "to": "screw M3 0152",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36385,7 +36303,7 @@
    "to": "screw M3 0153",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36396,7 +36314,7 @@
    "to": "screw M3 0154",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36407,7 +36325,7 @@
    "to": "screw M3 0155",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36704,7 +36622,7 @@
    "to": "screw M3 0156",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36715,7 +36633,7 @@
    "to": "screw M3 0157",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36726,7 +36644,7 @@
    "to": "screw M3 0158",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36737,7 +36655,7 @@
    "to": "screw M3 0159",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36748,7 +36666,7 @@
    "to": "screw M3 0160",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36759,7 +36677,7 @@
    "to": "screw M3 0161",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36770,7 +36688,7 @@
    "to": "screw M3 0162",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36781,7 +36699,7 @@
    "to": "screw M3 0163",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36792,7 +36710,7 @@
    "to": "screw M3 0164",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36803,7 +36721,7 @@
    "to": "screw M3 0165",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36814,7 +36732,7 @@
    "to": "screw M3 0166",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36825,7 +36743,7 @@
    "to": "screw M3 0167",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 226.1,
+   "mass_g": 224.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38585,7 +38503,7 @@
    "to": "screw M2 0378",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 20.6,
+   "mass_g": 20.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38596,7 +38514,7 @@
    "to": "screw M2 0379",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 20.6,
+   "mass_g": 20.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38607,7 +38525,7 @@
    "to": "screw M2 0380",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 20.6,
+   "mass_g": 20.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38618,7 +38536,7 @@
    "to": "screw M2 0381",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 20.6,
+   "mass_g": 20.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38629,7 +38547,7 @@
    "to": "screw M2 0382",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 20.6,
+   "mass_g": 20.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38651,7 +38569,7 @@
    "to": "font ring",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 24.0,
+   "mass_g": 23.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -38662,7 +38580,7 @@
    "to": "font ring dowels",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.0,
+   "mass_g": 23.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -38673,7 +38591,7 @@
    "to": "font ring inserts",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.0,
+   "mass_g": 23.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -38684,7 +38602,7 @@
    "to": "shuttle bushing",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 24.0,
+   "mass_g": 23.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -38693,12 +38611,34 @@
   {
    "part": "shuttle",
    "to": "lift collar keeper",
-   "fastener": "press",
+   "fastener": "screw M2 thread-forming",
    "status": "modeled",
-   "mass_g": 24.0,
+   "mass_g": 23.4,
    "load_N": 0.0,
    "attitude": "",
-   "allow_N": 5.0,
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "shuttle",
+   "to": "screw M2 0489",
+   "fastener": "screwPTM2x4csk",
+   "status": "modeled",
+   "mass_g": 23.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "shuttle",
+   "to": "screw M2 0490",
+   "fastener": "screwPTM2x4csk",
+   "status": "modeled",
+   "mass_g": 23.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
    "margin": null
   },
   {
@@ -48365,5 +48305,5 @@
  },
  "n_missing": 0,
  "n_nonscrew": 131,
- "time_s": 435.8
+ "time_s": 426.9
 }

@@ -123,6 +123,9 @@ def _deform_data():
         e1 = (e1[1], e1[0])
     out['row detent wedge spring'] = dict(t='unit', s='wspring', a0=[float(v) for v in e0[0]], b0=[float(v) for v in e0[1]],
                                           a1=[float(v) for v in e1[0]], b1=[float(v) for v in e1[1]])
+    # rev. 0.20: the winding chain runs with its wheels: parts.chain_points with a running start (k, kw: see TRAIN)
+    c_ = PT.CHAIN
+    out['winding chain'] = dict(t='chain', a=[PT.BARREL['y'], PT.BARREL['z']], b=[PT.REAR['y'], PT.REAR['z']], R=c_['R'], z=c_['z'], n=c_['n'], x=c_['x'])
     return out
 
 
@@ -477,6 +480,8 @@ for p in progress.track("Экспорт геометрии", ps, describe=lambda
         rec['ho'] = [round(float(v), 3) for v in ho]
     if p.name in _DEFORM and _DEFORM[p.name]['t'] != 'unit':
         rec['d'] = _DEFORM[p.name]
+        if rec['d']['t'] == 'chain':
+            rec['d'].update({q: TRAIN['barrel arbor'][q] for q in ('k', 'kw')})
     out_parts.append(rec)
 progress.note(f"Запись геометрии · форм {len(geoms)}, {len(blob) / 1e6:.1f} МБ · подготовка раскладки и контуров")
 open(os.path.splitext(sys.argv[1])[0] + '.bin', 'wb').write(bytes(blob))

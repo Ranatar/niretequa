@@ -23,6 +23,7 @@ names = [p['n'] for p in parts]
 N = len(parts)
 plan = json.load(open(plan_path, encoding='utf-8'))
 ver = json.load(open(verify_path, encoding='utf-8'))
+ver.update(plan.get('counts', {}))            # rev. 0.20: ways.py: the way in of every step, tried by volume
 model = json.load(open(os.path.join(gen, 'model', 'model.json'), encoding='utf-8'))
 printable = json.load(open(os.path.join(gen, 'model', 'printable.json'), encoding='utf-8'))
 asm = json.load(open(os.path.join(gen, 'model', 'assembly.json'), encoding='utf-8'))
@@ -79,6 +80,29 @@ def flex_words(i):
 ops, subs = [], []
 
 
+def true_way(op, st):
+    """rev. 0.20: the way of ways.py: way -- the offsets from far to home, L -- its length, d -- the last piece's
+    direction (into the seat), d0 -- the first one's, if it is another; no way: the part appears in its place"""
+    if 'way' not in st:
+        return
+    w = [np.array(p, float) for p in st['way']]
+    if st.get('place'):
+        op['place'] = st['place']
+        if st['place'] == 'bend':
+            op['how'] = 'bend'
+    if len(w) < 2:
+        op['L'] = 0.0; return
+    seg = [a - b for a, b in zip(w[:-1], w[1:])]
+    u = lambda v: [round(float(x), 5) for x in v / (np.linalg.norm(v) or 1.0)]
+    op['way'] = [[round(float(x), 2) for x in p] for p in w]
+    op['L'] = round(float(sum(np.linalg.norm(x) for x in seg)), 1)
+    op['d'] = u(seg[-1])
+    if len(seg) > 1:
+        op['d0'] = u(seg[0])
+    if op.get('how') == 'bend' and st.get('how') != 'captive':
+        op['how'] = 'flex'                      # it bends to be hooked, but there is a free way to its place
+
+
 def lay(steps, sub):
     for st in steps:
         if st['t'] == 'part':
@@ -86,6 +110,7 @@ def lay(steps, sub):
             d = st.get('d') or [0, 0, 1]
             op = dict(k='p', p=[i], d=[round(x, 5) for x in d], how=st.get('how') or 'path', node=st.get('node', parts[i]['g']),
                       sub=sub, L=round(approach([i], d), 1))
+            true_way(op, st)
             for key in ('turn', 'loose', 'held_by', 'flex', 'base'):
                 if key in st:
                     op[key] = st[key]
@@ -95,20 +120,24 @@ def lay(steps, sub):
                 op['stop'] = st['stop']
             if op['how'] == 'bench':              # rev. 0.16b: a heat-set insert (shown as put in with its part)
                 op['how'] = 'bend'; op['flex'] = flex_words(i)
-            if op['how'] == 'bend' or (op['how'] == 'flex' and 'd' not in st):
+            if 'way' in st:
+                pass
+            elif op['how'] == 'bend' or (op['how'] == 'flex' and 'd' not in st):
                 op['L'] = 35.0
-            if st.get('fastener'):
+            if st.get('fastener') and 'way' not in st:
                 op['L'] = min(op['L'], 30.0)
             ops.append(op)
         else:
             sid = len(subs)
             d = st['d']
-            subs.append(dict(parent=sub, d=[round(x, 5) for x in d], L=round(approach(st['parts'], d) + 40, 1),
+            w_ = {'d': d, 'L': 0.0}; true_way(w_, st); d = w_['d']
+            subs.append(dict(parent=sub, d=[round(x, 5) for x in d], L=w_['L'] or round(approach(st['parts'], d) + 40, 1), **({'way': w_['way']} if 'way' in w_ else {}),
                              parts=st['parts'], node=st.get('node', parts[st['parts'][0]]['g']), begin=len(ops)))
+            subs[sid].update({'d0': w_['d0']} if 'd0' in w_ else {})
             lay(st['steps'], sid)
             subs[sid]['end'] = len(ops)
             ops.append(dict(k='s', p=st['parts'], d=subs[sid]['d'], node=subs[sid]['node'], sub=sub, s=sid, L=subs[sid]['L'],
-                            how='sub'))
+                            how='sub', **{q: w_[q] for q in ('way', 'd0') if q in w_}))
             if st.get('loose'):
                 ops[-1]['loose'] = True
                 ops[-1]['held_by'] = st.get('held_by')

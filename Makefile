@@ -4,7 +4,7 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.19
+VERSION=0.20
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -184,14 +184,19 @@ gen/assembly/seats.json: gen/assembly/facts.json tools/assembly/seats.py
 	$(PY) tools/assembly/seats.py gen/web gen/assembly/facts.json gen/assembly/seats.json
 gen/assembly/plan.json: gen/assembly/facts.json gen/assembly/seats.json data/joints.json $(ASM_SRC) tools/assembly/plan.py gen/model/bores.json
 	$(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# rev. 0.18d: an order started from the last one (plan.py: warm) that fails the check is made again from nothing
-gen/assembly/verify.json: gen/assembly/plan.json tools/assembly/verify.py
-	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json || \
+# rev. 0.20: the way in of every step as the page shows it, tried by volume; steps put earlier where a way was closed
+# (ways.py); the check of that order (verify.py); then every operation of the finished page played and measured again
+# (pathaudit.py). An order started from the last one (plan.py: warm) in which a way is closed is made again from nothing
+gen/assembly/order.json: gen/assembly/plan.json gen/model/bores.json tools/assembly/ways.py
+	$(PY) tools/assembly/ways.py gen/assembly/plan.json gen/assembly/order.json || \
 	  { grep -q '"warm": true' gen/assembly/plan.json && \
 	    TPM_COLD=1 $(PY) tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json && \
-	    $(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/plan.json gen/assembly/verify.json; }
-gen/web/tpm2-assembly-data.js: gen/assembly/verify.json gen/assembly/facts.json tools/assembly/webdata.py tools/web/assembly.html tools/web/assembly.js gen/model/printable.json gen/model/assembly.json
-	$(PY) tools/assembly/webdata.py gen/web gen/assembly/plan.json gen/assembly/verify.json tools/web
+	    $(PY) tools/assembly/ways.py gen/assembly/plan.json gen/assembly/order.json; }
+gen/assembly/verify.json: gen/assembly/order.json tools/assembly/verify.py
+	$(PY) tools/assembly/verify.py gen/web gen/assembly/facts.json gen/assembly/order.json gen/assembly/verify.json
+gen/web/tpm2-assembly-data.js: gen/assembly/order.json gen/assembly/verify.json gen/assembly/facts.json tools/assembly/webdata.py tools/assembly/pathaudit.py tools/web/assembly.html tools/web/assembly.js gen/model/printable.json gen/model/assembly.json
+	$(PY) tools/assembly/webdata.py gen/web gen/assembly/order.json gen/assembly/verify.json tools/web
+	$(PY) tools/assembly/pathaudit.py gen/web
 assembly: gen/web/tpm2-assembly-data.js
 $(T)/asm_num.tex: gen/web/tpm2-assembly-data.js
 	@test -f $@
@@ -208,5 +213,5 @@ model: $(T)/tab_model_buy.tex
 pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
-	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
+	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json gen/assembly/order.json $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
 .PHONY: all doc pages web web-single web-plain stl model physics pack clean assembly

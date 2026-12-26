@@ -83,7 +83,7 @@ false
 [
 "f",
 "tools/model/parts.py",
-"bf86c7eac341a08ce7de6aac4cbd8c5d"
+"765e27d483d7bb5881ed0161c33a8216"
 ],
 [
 "f",
@@ -168,7 +168,7 @@ true
 [
 "f",
 "tools/model/checks.py",
-"13396ec7d923332a3f890d5a61760cad"
+"e9dec73a89529fe32993fd6fa00f51ac"
 ],
 [
 "f",
@@ -378,7 +378,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"6adb6a913db94c7bf8a729382b81886c"
+"b130a7de9d173c02767635368df833ca"
 ],
 [
 "e",
@@ -408,7 +408,7 @@ true
 [
 "f",
 "data/fasteners.json",
-"1cf1c4b6fa189ef7bad6599fc41d7e8f"
+"69a96f1a592bdb0c4ecf5fba8655088f"
 ],
 [
 "f",
@@ -2948,7 +2948,7 @@ true
 [
 "l",
 "gen/model/stl_buy",
-"56f534295c2b08af10fc7bbbd3224c63"
+"9fe7a67ea9b2cb259cf4b78a171b9b3f"
 ],
 [
 "e",
@@ -4242,12 +4242,17 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/sheath_ferrule__A_sheath_stop_x6.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/sheath_ferrule__G_cam_sheath_stop_x4.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/sheath_ferrule__G_sheath_stop_x7.stl",
+"gen/model/stl_buy/sheath_ferrule__G_sheath_stop.stl",
 true
 ],
 [
@@ -4673,7 +4678,7 @@ true
 [
 "l",
 "gen/model/stl_fast",
-"195f4178c98f0a824aed6b15b68ba470"
+"4ffc0f296658bec77459f514280d9ff3"
 ],
 [
 "e",
@@ -4847,17 +4852,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/screwM5x8__screw_M5_0001_1_x6.stl",
-true
-],
-[
-"e",
-"gen/model/stl_fast/screwM5x8__screw_M5_0001_2_x33.stl",
-true
-],
-[
-"e",
-"gen/model/stl_fast/screwM5x8__screw_M5_0004_1_x10.stl",
+"gen/model/stl_fast/screwM5x8__screw_M5_0001_1_x49.stl",
 true
 ],
 [
@@ -4888,6 +4883,11 @@ true
 [
 "e",
 "gen/model/stl_fast/screwPTM2x4__screw_M2_0445_x4.stl",
+true
+],
+[
+"e",
+"gen/model/stl_fast/screwPTM2x4csk__screw_M2_0489_x2.stl",
 true
 ],
 [
@@ -5325,20 +5325,20 @@ true
 "docs/src/gen/height_num.tex": "0f223e3ac46497018c0ea0df3f99f488",
 "docs/src/gen/tab_contacts.tex": "4714bd1d4860a11fb964d7740e8086de",
 "docs/src/gen/tab_height.tex": "a06f553a33c2893324675656de5c5eb7",
-"docs/src/gen/tab_part_numbers.tex": "75abb58a0b0f926bd5dc7a50ec2cccfd",
+"docs/src/gen/tab_part_numbers.tex": "ab43cfdcbe47bef4ad9ea1ff08ffcaf7",
 "docs/src/gen/tab_strike.tex": "6982736f41fef91637ccbfcc0fb9bfa9",
-"gen/model/assembly.json": "0485cd0b86b8103dc39f49977d77e66b",
-"gen/model/bores.json": "e2be8d1e7f3ea7d767716904020402e7",
+"gen/model/assembly.json": "c0cee13ca7fadb04aa2bf74a36dba0dd",
+"gen/model/bores.json": "3aef718b5412802026d6790f222d7132",
 "gen/model/contacts.json": "d7a2c994de2ede6cfe8b0be0f6efafd9",
 "gen/model/height.json": "7d86416d7531d2d96d5ee114bb12f52d",
-"gen/model/model.json": "efc2edd840b28fbb0160718fe5d06b7b",
-"gen/model/printable.json": "b77a271ae9e04d54b43dea2d9a386678",
+"gen/model/model.json": "4b846220b82cfb1aa29eb6613c6c556c",
+"gen/model/printable.json": "9c4ceb37e2c96ff7555aa3b5c4df9000",
 "gen/model/renders/asm_bails.png": "745debc256716a01c65bfde61865124f",
-"gen/model/renders/asm_carriage.png": "9ae8f1942fab8cdc7f31d12a79ceef85",
+"gen/model/renders/asm_carriage.png": "cdf9ddc3621a0dc45aa56c959e92aa42",
 "gen/model/renders/asm_case.png": "8d007b85e7e5a84ef3fd09eacb1e71be",
 "gen/model/renders/asm_drive.png": "e9ae86a39701ff23e7ad5dcf06d12704",
-"gen/model/renders/asm_esc.png": "41aa2cec29146ff339a5d31699c7fe4c",
-"gen/model/renders/asm_frame.png": "ddded976699193288d072ce54cc97d27",
+"gen/model/renders/asm_esc.png": "d623321011721bc903235f37d47e5152",
+"gen/model/renders/asm_frame.png": "707d9e0d620d339dc5e053d8823bf329",
 "gen/model/renders/asm_hammer.png": "24d76ba5723ecf940f65ed602af91702",
 "gen/model/renders/asm_height.png": "57f7620da340e651c620f18812dea69c",
 "gen/model/renders/asm_keys.png": "95959f664442919144fcc5a8e38108a1",
@@ -5346,17 +5346,17 @@ true
 "gen/model/renders/asm_plates.png": "4e094966bb504893ed97ea091a1e1f5f",
 "gen/model/renders/asm_ribbon.png": "f73dfb10ebda9f852c5b7e74d9ebee60",
 "gen/model/renders/asm_sectors.png": "a1b3a99f7e5436d682e6142675f03e83",
-"gen/model/renders/asm_select.png": "7da37ae8bac3b05eb44313c5b2a82a3e",
-"gen/model/renders/asm_shuttle.png": "3ae7b0a06764dcbc42560fdc438b8eb1",
-"gen/model/renders/asm_uframe.png": "d345a2c06d52b16172c5387b940fa061",
+"gen/model/renders/asm_select.png": "a5a0a0e932a2494fb91e81aa1182494f",
+"gen/model/renders/asm_shuttle.png": "7762a2b54c74373130f2c45c7f154dc9",
+"gen/model/renders/asm_uframe.png": "63769e7f7e871149230d1a89142d792c",
 "gen/model/renders/height_compare.png": "f64f915195628a78cf97c84cc7f820ef",
 "gen/model/renders/strike.png": "263428baa47a18f5ff27c9fb32da6bfe",
 "gen/model/stl/0101_o_bc_br__O_bellcrank_bracket.stl": "fb3918e73a76e9b86373a0c5083e46ff",
-"gen/model/stl/0102_ribbon_post__ribbon_post_+1.stl": "6485a6ae132a47e74bf91fe37b69f927",
-"gen/model/stl/0103_zero_stop__zero_stop.stl": "73aaa02d7046606536f187ce6b8d73cb",
+"gen/model/stl/0102_ribbon_post__ribbon_post_+1.stl": "9dcc3063ed2b5ea9cfd41de740ae8674",
+"gen/model/stl/0103_zero_stop__zero_stop.stl": "ce7df93b199335ef2c844840acab8117",
 "gen/model/stl/0104_release_bracket__carriage_release_bracket.stl": "c819cc1acd617f153de12eb2c6aee992",
 "gen/model/stl/0105_release_key__carriage_release_key.stl": "7e4fc672c9784e0e9e76d4fe1d716621",
-"gen/model/stl/0106_ribbon_post__ribbon_post_-1.stl": "8f82dfe4410a81136bdb9cd1232cc0d1",
+"gen/model/stl/0106_ribbon_post__ribbon_post_-1.stl": "b03a1b96ec253100c51d6b854e2932bd",
 "gen/model/stl/0107_car_motor_barrel__carriage_motor_barrel.stl": "faaf835bbea980a4b1c342ca4249005d",
 "gen/model/stl/0108_car_motor_bracket__carriage_motor_bracket.stl": "4e3514761ab28f0396a32ef956abc2ac",
 "gen/model/stl/0110_car_motor_ratchet__carriage_motor_ratchet.stl": "3ad39a98a95215745416bec92c7e2b0a",
@@ -5536,7 +5536,7 @@ true
 "gen/model/stl/0604_bail_plate_W__bail_W_plate_-1_x2.stl": "a2ba2a5508e8849403c7319ab8cd7349",
 "gen/model/stl/0605_tier_carriage__tier_carriage_+1.stl": "d575c89973ddb668b11d72ece2649680",
 "gen/model/stl/0606_tier_carriage__tier_carriage_-1.stl": "bb3f8fe4079c54e61a7cde2a6e63a5e0",
-"gen/model/stl/0701_sel_post__selector_post_+1.stl": "0d77cc16cf7f8fa29cbc512e7fa8a630",
+"gen/model/stl/0701_sel_post__selector_post_+1.stl": "d42176b9d3489a56add85e2d57639641",
 "gen/model/stl/0702_sel_comb_keeper__selector_comb_keeper_l4.stl": "e3dc3d448e82f6b55e3c08dac31fa445",
 "gen/model/stl/0703_pusher_guide__pusher_guide.stl": "67ca75cf8ef7733ed3aa373dd79b3917",
 "gen/model/stl/0704_col_pusher__column_pusher_0.stl": "5a62b25a01ee4dc0112b33cb40561702",
@@ -5586,17 +5586,17 @@ true
 "gen/model/stl/0910_esc_mpawl__memory_holding_pawl.stl": "07335d19d1c3fe29488f4c7fe92b109d",
 "gen/model/stl/0911_esc_finger__escapement_stop_finger.stl": "4956f268f24216699d480c71727128ef",
 "gen/model/stl/0912_esc_back_pawl__back_pawl.stl": "05cf62bc7dc6fe6a730a0aab7c36c9f1",
-"gen/model/stl/0913_esc_bracket__escapement_bracket.stl": "8885b3892d790c45a3362ca800782729",
+"gen/model/stl/0913_esc_bracket__escapement_bracket.stl": "4fd7a3a0e6a3d079185ba11e3444c874",
 "gen/model/stl/0914_esc_guard__back_pawl_guard.stl": "8eb6db65e2996f41d465b18a1fd6fd20",
 "gen/model/stl/0915_esc_dog__escapement_dog.stl": "07834bef09b7476a109cb3b5c11aaedf",
 "gen/model/stl/0916_esc_wedge__memory_coupling_wedge.stl": "848ae5c109d05e2a176575a5f91e68b1",
 "gen/model/stl/0917_margin_ab__margin_abutment.stl": "e96ae1465963c74305bb9fb1f4ea454a",
 "gen/model/stl/0918_zero_m_bridge__zero_stop_M_bridge.stl": "4ccb179b115f114e051e0118f8274796",
 "gen/model/stl/0919_release_stop__dog_release_sheath_stop.stl": "32b20570fbe0e8740446747a4f8f0eef",
-"gen/model/stl/0921_esc_ret_post__escapement_stop_return_post.stl": "b04516af2d43cd6b52f91f39ad21729f",
+"gen/model/stl/0921_esc_ret_post__escapement_stop_return_post.stl": "a0372bf0d506f411cc9d2fa11993a946",
 "gen/model/stl/0923_back_switch_block__back_switch_block.stl": "8a1fe070b621083506223e9dd1fc1d0d",
 "gen/model/stl/0924_back_switch_rocker__back_switch_rocker.stl": "d6bb034dba9b8fe430e7b5109c7f6694",
-"gen/model/stl/0925_bell_bracket__bell_bracket.stl": "85e3c116ca706eea6c756e46cc6fa75d",
+"gen/model/stl/0925_bell_bracket__bell_bracket.stl": "be70d3782d460238c3051ccbd4b5ba02",
 "gen/model/stl/0926_bell_finger__bell_finger.stl": "221db0a0c1e457741b0ba2a8fc77f489",
 "gen/model/stl/0927_bell_lever__bell_lever.stl": "07e753d125b54feb06b22a61fc1189b3",
 "gen/model/stl/0928_esc_finger_guard__finger_guard.stl": "c94b22f7d92b1ca67cec7f6177467ab7",
@@ -5687,7 +5687,7 @@ true
 "gen/model/stl/1210_h_sleeve__H_sleeve.stl": "75dfe3cbda159dfcde131bc79b900e79",
 "gen/model/stl/1211_n_wire_block__N_wire_housing_block.stl": "18ae42fff82f92bf608fe574c2a30e58",
 "gen/model/stl/1301_shaft_hub__pulley_and_detent_wheel.stl": "6cca56bebb2a462cce1df94c50a02050",
-"gen/model/stl/1302_collar_keeper__lift_collar_keeper.stl": "3c715af5436c4661c786f616ad6ed644",
+"gen/model/stl/1302_collar_keeper__lift_collar_keeper.stl": "f2a45dd526eeffcb0d4fa4657721e39f",
 "gen/model/stl/1303_font_ring__font_ring.stl": "7ff57c2294d1ff89cc92e313592df075",
 "gen/model/stl/1304_code_comb_10__code_comb_10.stl": "478ce08151957cc1a6a4133703f31ba5",
 "gen/model/stl/1305_code_comb_09__code_comb_9.stl": "6073a57ef5fdb43178592811f67344b7",
@@ -5711,7 +5711,7 @@ true
 "gen/model/stl/1323_type_block_02__type_block_2.stl": "76bdc4bd5bb927256107e3bd7d494832",
 "gen/model/stl/1324_type_block_01__type_block_1.stl": "160436d331f76330e0409ff2c96d93cd",
 "gen/model/stl/1325_type_block_00__type_block_0.stl": "4fba975e64752d2bf0d070f19c070e10",
-"gen/model/stl/1326_shuttle__shuttle.stl": "f5717f931757d82376138b44767f0308",
+"gen/model/stl/1326_shuttle__shuttle.stl": "8ad48bbd86b7bd956a46fed58fccb075",
 "gen/model/stl/1401_rack__carriage_rack.stl": "6f702747e8eaec90d5d979576cd5e48a",
 "gen/model/stl/1402_margin_stop__margin_stop_L.stl": "36a3261ae7292a00cdcee27f8d4b43da",
 "gen/model/stl/1403_margin_strip__margin_strip.stl": "4905dcb5e7bb02a82659b97585ec6a9e",
@@ -5729,7 +5729,7 @@ true
 "gen/model/stl/1419_ls_rack__line_space_rack.stl": "a1a1cdfb987387b55db9e91ce4eeaba8",
 "gen/model/stl/1420_ls_pinion__line_space_pinion.stl": "7e9c0eb7a3f02211694ea008243b8d20",
 "gen/model/stl/1421_roller_knob__roller_knob_-1.stl": "6e8c66388853290c44f5bfb5952aece3",
-"gen/model/stl/1422_ret_grip__return_lever_grip.stl": "6ce2bafd885ab29d60ecfc5058e04ae6",
+"gen/model/stl/1422_ret_grip__return_lever_grip.stl": "6ce2f7be4de96da752d77677b27f81fb",
 "gen/model/stl/1423_paper_rest__paper_rest.stl": "217b6ae85755a4028b29bb81c428eda5",
 "gen/model/stl/1424_car_end__carriage_end_plate_+1.stl": "ef17f750706da47d2a7a0b1ae72c4ff4",
 "gen/model/stl/1425_roller_knob__roller_knob_+1.stl": "34643e6647aed5763460ea900f6e1385",
@@ -5799,13 +5799,13 @@ true
 "gen/model/stl/1761_case_deck_rest__case_deck_rest_-120_x4.stl": "02a97af15be75e2142cc0ef554d33709",
 "gen/model/stl_buy/608__bearing_608_z80_x2.stl": "ec5ed7fabfd5d528fecda069df6c008a",
 "gen/model/stl_buy/LM8UU__carriage_bushing_-1_92_x4.stl": "1aeb5378b7a94e6659dafbbc000af045",
-"gen/model/stl_buy/MGN12H__MGN12H_block_-150_+60.stl": "d560c1ed3e9cf9a92843196af71ad10e",
-"gen/model/stl_buy/MGN12H__MGN12H_block_-150_-60.stl": "a445c5f91e767b8ecc46d438f82381c1",
-"gen/model/stl_buy/MGN12H__MGN12H_block_-20_+60.stl": "d6f6c5404c698bc92d642906cb34d536",
-"gen/model/stl_buy/MGN12H__MGN12H_block_-20_-60.stl": "4572827968dfaecbdcd86fe01afbf27f",
-"gen/model/stl_buy/MGN12_300__rail_MGN12_-150_x2.stl": "09c64519ad9e456d99cbda079d366a02",
-"gen/model/stl_buy/MGN7C__tape_slider_MGN7C.stl": "e36319510ae0065f9d7c77a9e781f7c4",
-"gen/model/stl_buy/MGN7_75__tape_rail_MGN7.stl": "2f008a2eb7e5a07f5542e44e302f0f18",
+"gen/model/stl_buy/MGN12H__MGN12H_block_-150_+60.stl": "f4c214b7fe880d401e4ab8e6eb541248",
+"gen/model/stl_buy/MGN12H__MGN12H_block_-150_-60.stl": "117336f6a7a7961ca9c01405fb2f558a",
+"gen/model/stl_buy/MGN12H__MGN12H_block_-20_+60.stl": "094a59e2f728498aab8f9f6e0b981c03",
+"gen/model/stl_buy/MGN12H__MGN12H_block_-20_-60.stl": "6ab9848a582a133e85453523b7880359",
+"gen/model/stl_buy/MGN12_300__rail_MGN12_-150_x2.stl": "c9f6e24a573f31078fc188792b8245f9",
+"gen/model/stl_buy/MGN7C__tape_slider_MGN7C.stl": "d2a924e91ea3bd14f3892f13cf1ca99d",
+"gen/model/stl_buy/MGN7_75__tape_rail_MGN7.stl": "68df9ec411ef643f0b3253ba6788d7e9",
 "gen/model/stl_buy/ball_link__back_link.stl": "39c92987f97c583e587cf2eb7e56f0cb",
 "gen/model/stl_buy/ball_link__bksp_link.stl": "51e0373d70aa3180e03c2e5625adb949",
 "gen/model/stl_buy/bell_cup_10__bell_cup.stl": "2e7353925ea5dffc5bb3419b2330ca10",
@@ -6055,8 +6055,9 @@ true
 "gen/model/stl_buy/screw_m2_stud__bell_stud.stl": "c07384253168f9060ba0de50f1df7b53",
 "gen/model/stl_buy/sector_stem__M_sector_stem.stl": "0c2a9741331b08f4e3f736bd8501a36d",
 "gen/model/stl_buy/shaft8x160__shaft.stl": "1d55ac21d8f90a6af24c9346b3dff58e",
+"gen/model/stl_buy/sheath_ferrule__A_sheath_stop_x6.stl": "c1482a00d3e58e80fdf053430a0d79df",
 "gen/model/stl_buy/sheath_ferrule__G_cam_sheath_stop_x4.stl": "548de6b8b82b23a89117306d9e775bf9",
-"gen/model/stl_buy/sheath_ferrule__G_sheath_stop_x7.stl": "28cad7c3058ecd5060f6ecd55a2aaaac",
+"gen/model/stl_buy/sheath_ferrule__G_sheath_stop.stl": "4f7463de03f7efb16ccdeb7b9f1a09ec",
 "gen/model/stl_buy/sheath_ferrule__W_latch_cam_sheath_stop_x2.stl": "fbc7dd1754fccbef7fed4e35675a35fc",
 "gen/model/stl_buy/sheath_ferrule__W_latch_sheath_stop.stl": "1cf63f88172eefb487ee4d9d90e98aeb",
 "gen/model/stl_buy/sheath_ferrule__margin_lock_sheath_stop.stl": "4d1b030ab045a22840c742d829ccc4f9",
@@ -6105,8 +6106,8 @@ true
 "gen/model/stl_buy/spring_t_3_2__cycle_stop_latch_spring.stl": "eda3cc099d94901d084514566bfb7bc8",
 "gen/model/stl_buy/spring_t_3_4__hammer_sear_spring.stl": "12c0a4b94c5a1ce326bd377cf299d309",
 "gen/model/stl_buy/spring_t_3_6__back_pawl_spring.stl": "7cf67ae84426341f315e118abed27045",
-"gen/model/stl_buy/spring_t_3_6__bell_spring.stl": "7084abb45954503f8f45f71418d3c1b2",
-"gen/model/stl_buy/spring_t_3_6__margin_lock_spring.stl": "85c9fa89557c8beeeaef63126545d48e",
+"gen/model/stl_buy/spring_t_3_6__bell_spring.stl": "f0503be4441bd2009c1f66543779d927",
+"gen/model/stl_buy/spring_t_3_6__margin_lock_spring.stl": "970baf745fe1c5fcff1c34856e0ef03e",
 "gen/model/stl_buy/spring_t_5_4__sector_return_spring_H.stl": "faa6b6cc7975b55cbb79e6b998ebb500",
 "gen/model/stl_buy/spring_t_5__memory_pawl_spring_B.stl": "dfca5893513a311ee0affdb5c150ddae",
 "gen/model/stl_buy/spring_t_5__memory_pawl_spring_C.stl": "17a13f4332bee6bae21177e72bfdf5f6",
@@ -6169,7 +6170,7 @@ true
 "gen/model/stl_cut/strip3x3__ribbon_link.stl": "6dfac5079ef5e33c52ab8f09106e9c3f",
 "gen/model/stl_cut/strip4x4__stop_feeler.stl": "f52caae00f5b5c34173b7a91de8f4d38",
 "gen/model/stl_cut/uframe_plate__U-frame_base.stl": "f060bc10b0d06df58c52250e37fa0384",
-"gen/model/stl_fast/corner2020__bracket_M5_0001_x16.stl": "bc3d2ca4fc91f68ef6b76d3ab2864ff1",
+"gen/model/stl_fast/corner2020__bracket_M5_0001_x16.stl": "647f8d91d2b1269b928594432ac48a05",
 "gen/model/stl_fast/grubM2x5__grub_M2_0037_x4.stl": "576e2e2032b600a56890cbabc196add2",
 "gen/model/stl_fast/grubM3x12__grub_M3_0051_x2.stl": "93cd98f8bcec6bed76afccea9bb71db7",
 "gen/model/stl_fast/grubM3x20__grub_M3_0202_x2.stl": "d457294eb5739e73f4d893d3d807171d",
@@ -6203,15 +6204,14 @@ true
 "gen/model/stl_fast/screwM5x14__screw_M5_0032.stl": "5e2806e879f50d66cede2c2440c358ca",
 "gen/model/stl_fast/screwM5x14csk__screw_M5_0016.stl": "a8e68edc39a5adcb3595ded14b0019e0",
 "gen/model/stl_fast/screwM5x35csk__screw_M5_0356_x2.stl": "911f69148e237be33788fa21ab5a8394",
-"gen/model/stl_fast/screwM5x8__screw_M5_0001_1_x6.stl": "d43919f6b8438eb52bf169b22c34889b",
-"gen/model/stl_fast/screwM5x8__screw_M5_0001_2_x33.stl": "61c22f5fe7b603aab1eb228f8ffe4274",
-"gen/model/stl_fast/screwM5x8__screw_M5_0004_1_x10.stl": "367e273fcb79cbafd2ecfbbed32cbc8d",
+"gen/model/stl_fast/screwM5x8__screw_M5_0001_1_x49.stl": "07bb02628a7dba0238b792fb3e5a4e2f",
 "gen/model/stl_fast/screwM5x8__screw_M5_0022_x3.stl": "4cfeb6a969657b9cf5f8d05f11a11273",
 "gen/model/stl_fast/screwM5x8csk__screw_M5_0017_x18.stl": "b357d1b885e3879b91c1a790118f9b02",
 "gen/model/stl_fast/screwPTM2x10__screw_M2_0349_x5.stl": "58e68cd921cca765a7c3c76b06ae5ed5",
 "gen/model/stl_fast/screwPTM2x10csk__screw_M2_0464_x12.stl": "aebfbae8c7fc1a5f9778c91d71d97125",
 "gen/model/stl_fast/screwPTM2x18__screw_M2_0362_x3.stl": "6829ba920a4a37c7727ee1889c62fb3b",
 "gen/model/stl_fast/screwPTM2x4__screw_M2_0445_x4.stl": "332788aa3f931acdb039ee47bd362e05",
+"gen/model/stl_fast/screwPTM2x4csk__screw_M2_0489_x2.stl": "81c218d681e44ead3bf545ee2343da3b",
 "gen/model/stl_fast/screwPTM2x5__screw_M2_0371_x3.stl": "0d953c65692b0c3351bf1d73a74c060c",
 "gen/model/stl_fast/screwPTM2x6__screw_M2_0043_x16.stl": "670c6d30a60b547751e657a6e7f2046a",
 "gen/model/stl_fast/screwPTM2x8__screw_M2_0389.stl": "dadc8a34e3855fd8551891f8da5cf241",
@@ -6226,9 +6226,9 @@ true
 "gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x87.stl": "244e6850dd1df6e9a281d201e7338faa",
 "gen/model/stl_fast/washerM3_DIN9021__washer_M3_0352_x2.stl": "ea66f4ba4bc3568e992a519280eb9354",
 "gen/model/stl_fast/washerM4_DIN9021__washer_M4_0441_x4.stl": "e1688d0a1964d04a21c8737d197b0f14",
-"gen/model/stock_parts.json": "554e3a005a758c6abfaa200018b192f6",
+"gen/model/stock_parts.json": "07f0d9b02dc3c2d2b42287e2a0402a55",
 "gen/model/strike.json": "a2a7c3c5b4ef6e5f7f40c855bef4ce86",
-"gen/model/tpm2_assembly.glb": "36c70d7256fbe4f6c0b44b04996eed86"
+"gen/model/tpm2_assembly.glb": "4fd6e8c4aa1088a290c1a5dd974141c4"
 },
-"time": 1798306961.474873
+"time": 1798317690.1919098
 }

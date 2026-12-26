@@ -45,7 +45,6 @@ ALLOW = [
     ('key return spring', 'lever '), ('key return spring', 'key return bar'), ('key return bar post', 'key return bar'),
     ('key return bar post', 'base plate'),
     # rev. 0.14 (physics checks): the clips on the lever pivot rod (in their grooves, against the brackets)
-    ('lift collar keeper', 'shuttle'),
     # rev. 0.14: supports of stage 1
     ('cycle trip post', 'base plate'), ('cycle trip pin', 'cycle trip post'), ('cycle trip pin', 'cycle trip lever'), ('cycle trip post', 'cycle trip lever'),
     ('cycle stop latch post', 'base plate'), ('cycle stop latch pin', 'cycle stop latch'), ('cycle stop latch pin', 'cycle stop latch post'),

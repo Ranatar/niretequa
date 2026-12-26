@@ -77,7 +77,7 @@
 "mat": "сталь",
 "note": "линейная направляющая MGN12, 300 мм",
 "mov": "fixed",
-"nv": 8
+"nv": 584
 },
 {
 "name": "beam post -20 -1",
@@ -117,7 +117,7 @@
 "mat": "сталь",
 "note": "линейная направляющая MGN12, 300 мм",
 "mov": "fixed",
-"nv": 8
+"nv": 584
 },
 {
 "name": "carriage post lo -1",
@@ -197,7 +197,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 164
+"nv": 174
 },
 {
 "name": "ribbon spindle -1",
@@ -217,7 +217,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "fixed",
-"nv": 150
+"nv": 160
 },
 {
 "name": "ribbon spindle +1",
@@ -5277,7 +5277,7 @@
 "mat": "PETG",
 "note": "нулевой упор узла: колодка на переднем брусе",
 "mov": "fixed",
-"nv": 82
+"nv": 74
 },
 {
 "name": "zero stop screw",
@@ -5687,7 +5687,7 @@
 "mat": "PETG",
 "note": "к основанию — 1 винт М3×8 потайных снизу сквозь основание во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 132
+"nv": 152
 },
 {
 "name": "selector bar l1",
@@ -6087,7 +6087,7 @@
 "mat": "сталь",
 "note": "линейная направляющая MGN7, 75 мм",
 "mov": "uframe",
-"nv": 8
+"nv": 248
 },
 {
 "name": "tape slider MGN7C",
@@ -7167,7 +7167,7 @@
 "mat": "PETG",
 "note": "челнок: ступица, диск и три спицы; на спицах — сменное кольцо шрифта (ред. 0.16)",
 "mov": "shuttle",
-"nv": 614
+"nv": 818
 },
 {
 "name": "font ring",
@@ -7365,9 +7365,9 @@
 "kind": "print",
 "bom": "collar_keeper",
 "mat": "PETG",
-"note": "держатель: две лапки под воротник подъёма (ред. 0.14)",
+"note": "держатель: две лапки под воротник подъёма; проходит сверху в пазы ступицы, на двух винтах М2 (ред. 0.14, 0.20)",
 "mov": "shuttle",
-"nv": 663
+"nv": 675
 },
 {
 "name": "code comb 0",
@@ -9147,7 +9147,7 @@
 "mat": "PETG",
 "note": "кронштейн звонка на заднем профиле рамы: стойка оси рычага и стойка чашки (ред. 0.17)",
 "mov": "fixed",
-"nv": 163
+"nv": 162
 },
 {
 "name": "bell axle",
@@ -9347,7 +9347,7 @@
 "mat": "PETG",
 "note": "грибок рычага возврата на конце руки: винт М3 сверху сквозь руку во вставку М3×4 в грибке (ред. 0.16b)",
 "mov": "retlever",
-"nv": 172
+"nv": 190
 },
 {
 "name": "return lever pivot",
@@ -9477,7 +9477,7 @@
 "mat": "PETG",
 "note": "кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм; с ним одной деталью стойка пружины возврата M (ред. 0.18g)",
 "mov": "fixed",
-"nv": 476
+"nv": 508
 },
 {
 "name": "escapement dog",
@@ -13927,7 +13927,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: frame side +1 — frame front (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 101
+"nv": 89
 },
 {
 "name": "screw M5 0001/1",
@@ -13977,7 +13977,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: frame side -1 — frame back (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 104
+"nv": 92
 },
 {
 "name": "screw M5 0002/1",
@@ -14027,7 +14027,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: frame side +1 — frame back (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 101
+"nv": 90
 },
 {
 "name": "screw M5 0003/1",
@@ -14077,7 +14077,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam post -150 -1 — frame side -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 90
 },
 {
 "name": "screw M5 0004/1",
@@ -14127,7 +14127,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam post -20 -1 — frame side -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 90
 },
 {
 "name": "screw M5 0005/1",
@@ -14177,7 +14177,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: carriage post lo -1 — frame side -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 90
 },
 {
 "name": "screw M5 0006/1",
@@ -14227,7 +14227,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: frame cross pivot — frame side -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 88
 },
 {
 "name": "screw M5 0007/1",
@@ -14277,7 +14277,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam post -150 +1 — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 90
 },
 {
 "name": "screw M5 0008/1",
@@ -14327,7 +14327,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam post -20 +1 — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 90
 },
 {
 "name": "screw M5 0009/1",
@@ -14377,7 +14377,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: carriage post lo +1 — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 90
 },
 {
 "name": "screw M5 0010/1",
@@ -14427,7 +14427,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: frame cross pivot — frame side +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 103
+"nv": 88
 },
 {
 "name": "screw M5 0011/1",
@@ -14477,7 +14477,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam -150 — beam post -150 -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 88
 },
 {
 "name": "screw M5 0012/1",
@@ -14527,7 +14527,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam -150 — beam post -150 +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 88
 },
 {
 "name": "screw M5 0013/1",
@@ -14577,7 +14577,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam -20 — beam post -20 -1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 88
 },
 {
 "name": "screw M5 0014/1",
@@ -14627,7 +14627,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: beam -20 — beam post -20 +1 (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 100
+"nv": 88
 },
 {
 "name": "screw M5 0015/1",
@@ -20767,7 +20767,7 @@
 "mat": "алюминий",
 "note": "уголок 20×20 для профиля 2020: frame side -1 — frame front (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
-"nv": 107
+"nv": 91
 },
 {
 "name": "screw M5 0355/1",
@@ -22918,6 +22918,26 @@
 "note": "резьбовая вставка M3 под установочный винт: winding crank — winding crank axle (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
+},
+{
+"name": "screw M2 0489",
+"group": "shuttle",
+"kind": "buy",
+"bom": "screwPTM2x4csk",
+"mat": "сталь",
+"note": "винт для пластика M2×4 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): lift collar keeper — shuttle (ред. 0.16b, fasteners.py)",
+"mov": "shuttle",
+"nv": 124
+},
+{
+"name": "screw M2 0490",
+"group": "shuttle",
+"kind": "buy",
+"bom": "screwPTM2x4csk",
+"mat": "сталь",
+"note": "винт для пластика M2×4 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): lift collar keeper — shuttle (ред. 0.16b, fasteners.py)",
+"mov": "shuttle",
+"nv": 124
 },
 {
 "name": "sheath G",

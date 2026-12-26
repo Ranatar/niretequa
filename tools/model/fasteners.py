@@ -56,6 +56,13 @@ def _ring(r, k, n, y0=-265.0, z0=65.0):
     return [y0 + r * math.cos(w), z0 + r * math.sin(w)]
 
 
+def _keeper_screws():
+    import params as P
+    z = 135.3                                            # the keeper's top at rest
+    return [dict(type='pt', size='M2', p=[0.0, P.AXIS_Y + s_ * 13.6, z], d=[0.0, 0.0, -1.0], L=4, tA=1.5, csk=True, ears=[],
+                 a='lift collar keeper', b='shuttle') for s_ in (-1, 1)]
+
+
 REAR_C, CRANK_C = (-85.4371, 77.537), (-115.0, 111.464)          # rev. 0.19: parts.REAR, parts.WINDG
 
 
@@ -81,6 +88,8 @@ MANUAL = {
                                             a='spring barrel', b='barrel gear') for k_ in range(6)],
     ('spring barrel lid', 'spring barrel'): [dict(type='pt', size='M2', p=[226.0] + _ring(59.0, k_, 6), d=[-1.0, 0.0, 0.0], L=10, tA=2.5, csk=True, ears=[],
                                                   a='spring barrel lid', b='spring barrel') for k_ in range(6)],
+    # rev. 0.20: the lift collar's keeper on the shuttle's web
+    ('lift collar keeper', 'shuttle'): _keeper_screws(),
     # rev. 0.19: the rear barrel (parts.REAR): its lid; its bottom to the winding gear, heads flush inside, threads in the
     # gear; its cheeks to the beams and to their posts, M5 into T-nuts; the crank on its axle
     ('rear barrel lid', 'rear barrel'): [dict(type='pt', size='M2', p=[178.0] + _ring(47.0, k_, 6, *REAR_C), d=[1.0, 0.0, 0.0], L=10, tA=2.5, csk=True, ears=[],
@@ -395,6 +404,9 @@ def tnut_mesh(c_face, d, ax_vec, side_vec, size='M5'):
     return body - geo.cyl(tuple(c), tuple(c + 6 * d), SIZE[size]['d'] / 2, 16)
 
 
+CORNER_HOLE = 12.5
+
+
 def corner_mesh(o, n, m, j):
     """an angle bracket 20x20x20 (die-cast, for 2020): its corner at o, one leg along -n on the face with normal m
     (thickness along m), the other along m on the face with normal -n (thickness along -n); width 18 along j; two
@@ -410,11 +422,14 @@ def corner_mesh(o, n, m, j):
         return geo.Manifold.hull_points(pts)
     leg1 = slab(-n, j, m, 20.0, 18.0, 3.0)
     leg2 = slab(m, j, -n, 20.0, 18.0, 3.0)
-    gus = geo.Manifold.hull_points([tuple(o + 3 * m - 3 * n + b * j) for b in (-1.5, 1.5)] +
-                                   [tuple(o + 3 * m - 17 * n + b * j) for b in (-1.5, 1.5)] +
-                                   [tuple(o + 17 * m - 3 * n + b * j) for b in (-1.5, 1.5)])
-    body = leg1 + leg2 + gus
-    for c, d in ((o - 10 * n, m), (o + 10 * m, -n)):
+    # rev. 0.20: the ribs at the two sides, as such brackets have them, and the holes 12.5 from the corner: with one rib in
+    # the middle and the holes at 10 neither head could be put in (the rib and the other head stood in its way)
+    body = leg1 + leg2
+    for bb in ((-9.0, -7.4), (7.4, 9.0)):
+        body = body + geo.Manifold.hull_points([tuple(o + 2.5 * m - 2.5 * n + b * j) for b in bb] +
+                                               [tuple(o + 2.5 * m - 17 * n + b * j) for b in bb] +
+                                               [tuple(o + 17 * m - 2.5 * n + b * j) for b in bb])
+    for c, d in ((o - CORNER_HOLE * n, m), (o + CORNER_HOLE * m, -n)):
         body = body - geo.cyl(tuple(c - d), tuple(c + 4 * d), 2.75, 16)
     return body
 
@@ -424,7 +439,7 @@ def ear_mesh(sp):
     the contact plane back along -n, round pa and pb (hull)"""
     from geo import cyl
     import geo
-    if sp[0] == 'col':
+    if sp[0] in ('col', 'cut'):              # rev. 0.20: 'cut' -- the way of a screw's head through its own part
         return cyl(tuple(sp[1]), tuple(sp[2]), sp[3], 24)
     pa, pb, n, r, t = np.array(sp[1]), np.array(sp[2]), np.array(sp[3]), sp[4], sp[5]
     return geo.Manifold.batch_hull([cyl(tuple(q - t * n), tuple(q), r, 24) for q in (pa, pb)])
@@ -691,7 +706,7 @@ def apply(parts, st=None):
             m = q.mesh
             if q.mov == 'fixed' or rest or key not in _JOINED:
                 for sp in sps:
-                    m = m + _moved(ear_mesh(sp), Rt)
+                    m = (m - _moved(ear_mesh(sp), Rt)) if sp[0] == 'cut' else (m + _moved(ear_mesh(sp), Rt))
             if q.mov == 'fixed':                 # the same mesh in every state (the builders' memo): kept
                 _DONE[key] = m
             # rev. 0.18f: a moving part keeps the vertices it has at rest: the boss joined in another pose, its face in the

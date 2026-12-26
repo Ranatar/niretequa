@@ -29,9 +29,27 @@ SW = geom.Sweeper(G, [v for v, f in PM], F['overlap'])
 res = dict(ok=0, bend=0, captive=0, base=0, bad=[])
 
 
+def check_way(i, way, pr):
+    """rev. 0.20: the way of ways.py, piece by piece out of the seat: the first hit on it or None"""
+    w = [np.array(p, float) for p in way]
+    for far, near in zip(w[::-1][1:], w[::-1][:-1]):
+        L = float(np.linalg.norm(far - near))
+        if L < 1e-6:
+            continue
+        h = SW.sweep(i, (far - near) / L, pr, pose=(np.eye(3), near))
+        # what lies beyond the end of the piece is not on it; a screw's own parts it leaves are measured in ways.py
+        # (a spring gives way: how much of it may be brushed is in ways.World.hit)
+        h = [x for x in h if x[0] < L - 1.0 and x[0] > 0.6 and not ('spring' in names[x[1]] and 'barrel' not in names[x[1]])]
+        if h:
+            return h[0]
+    return None
+
+
 def check_part(st, present):
     i = st['i']
     how = st.get('how')
+    if st.get('place') and how != 'captive':
+        res['bend'] += 1; return
     if how == 'base':
         res['base'] += 1; return
     if how == 'bend' or (how == 'flex' and 'd' not in st):
@@ -41,6 +59,13 @@ def check_part(st, present):
     if how == 'bench':                    # rev. 0.16b: a heat-set insert, put into its part before (not swept)
         res['bend'] += 1; return
     pr = np.zeros(N, bool); pr[list(present)] = True
+    if 'way' in st and 'turn' not in st and how != 'captive':
+        h = check_way(i, st['way'], pr)
+        if h:
+            res['bad'].append(f"{names[i]}: путь упирается в {names[h[1]]} через {h[0]:.1f} мм")
+        else:
+            res['ok'] += 1
+        return
     if 'turn' in st:
         t = st['turn']
         hit, pose = geom.turn(SW, i, t['c'], t['a'], math.radians(t['deg']), pr)
@@ -71,7 +96,7 @@ def run(steps, present, seen):
             C = set(st['parts'])
             pr = np.zeros(N, bool); pr[list(present)] = True
             for j in C:
-                h = SW.sweep(j, st['d'], pr)
+                h = SW.sweep(j, st['d'], pr) if 'way' not in st else ([(0, check_way(j, st['way'], pr)[1])] if check_way(j, st['way'], pr) else [])
                 if h:
                     res['bad'].append(f"подузел с {names[j]}: путь упирается в {names[h[0][1]]}")
             run(st['steps'], set(), seen)

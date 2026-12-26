@@ -1,17 +1,17 @@
 # tools/model/build.py gen/model gen
-# exit 0, ran 25 min 41 s
+# exit 0, ran 24 min 4 s
 contacts 121 failed 0
 strike 88 failed 0
 height {'hkbar': '5', 'hkbarmm': '1{,}32', 'hbarfont': '4', 'hbarclear': '5', 'hbarbadold': '48', 'hbarbadnew': '0', 'hbarletters': '48', 'hbarmin': '0{,}39', 'haudit': '11', 'hauditn': '11', 'hlraised': '3', 'hlmax': '10', 'hu': '0{,}265', 'hmax': '10', 'hmaxmm': '2{,}65', 'hrock': '26{,}5', 'hgclear': '0{,}10'}
-rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 1418
-bores: cut 1536 left 2 split 55 printables not rebuilt ['type block 0', 'type block 1', 'type block 2', 'type block 3', 'type block 4', 'type block 5', 'type block 6', 'type block 7', 'type block 8', 'type block 9', 'type block 10']
+rest interferences 0 {'shuttle': 78, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 8, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 1311
+bores: cut 1491 left 2 split 23 printables not rebuilt ['type block 0', 'type block 1', 'type block 2', 'type block 3', 'type block 4', 'type block 5', 'type block 6', 'type block 7', 'type block 8', 'type block 9', 'type block 10']
 unique printable shapes 446
 base tiles: labels without room: none
-stl of stock parts: cut 29 buy 343 fasteners 57
-assembly sheets 16 1528
-stl written 1528
+stl of stock parts: cut 29 buy 344 fasteners 56
+assembly sheets 16 1431
+stl written 1431
 {
- "parts": 2310,
+ "parts": 2312,
  "unique_print": 446,
  "rest_interferences": 0,
  "contacts": 121,
@@ -19,12 +19,12 @@ stl written 1528
  "strike": 88,
  "strike_failed": 0,
  "scen": {
-  "shuttle": 0,
+  "shuttle": 78,
   "slide": 0,
   "carriage": 0,
   "keys": 0,
   "marks": 0,
-  "cycle": 0,
+  "cycle": 8,
   "idle": 0,
   "read": 0,
   "height": 0,
@@ -82,19 +82,19 @@ stl written 1528
   "height": 13.0,
   "scale": 1.55
  },
- "print_mass_g": 6898.0,
+ "print_mass_g": 6899.0,
  "not_fit": [],
  "fast": {
-  "entries": 488,
-  "parts": 900,
-  "screws": 488,
+  "entries": 490,
+  "parts": 902,
+  "screws": 490,
   "inserts": 254,
   "tnuts": 111,
   "nuts": 9,
   "brackets": 16,
   "grubs": 16,
   "plates": 65,
-  "ears": 254,
+  "ears": 286,
   "pressed": 24,
   "redundant": 23,
   "fails": 0
