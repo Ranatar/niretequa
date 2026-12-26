@@ -3754,7 +3754,8 @@ def drive(st):
     stop = box(gs - 2, gs + 2, yC - 3, yC + 3, zC, zC + 14) + cyl((gs - 2, yC, zC), (gs + 4, yC, zC), 7.2, 32)
     # rev. 0.18g: the set screw the note spoke of was never built, and the arm takes the whole stop of the cycle: a 2 mm
     # pin through the hub (6 mm wide now) and the shaft
-    stop = rotx(stop - cyl((gs - 3, yC, zC), (gs + 5, yC, zC), 4.0, 24), rot, yC, zC)
+    # (its hole runs out of the hub on both sides: the pin is 0.4 mm shorter than the hub is wide)
+    stop = rotx(stop - cyl((gs - 3, yC, zC), (gs + 5, yC, zC), 4.0, 24) - cyl((gs + 1, yC - 8.0, zC), (gs + 1, yC + 8.0, zC), 1.0, 16), rot, yC, zC)
     parts.append(Part('cycle stop arm pin', 'drive', 'buy', rotx(cyl((gs + 1, yC - 7.0, zC), (gs + 1, yC + 7.0, zC), 1.0, 16), rot, yC, zC), COL['steel'],
                       'pin2x14', 'сталь', 'штифт 2×14 сквозь ступицу рычага останова и цикловой вал (ред. 0.18g)', mov='cycle'))
     parts.append(Part('cycle stop arm', 'drive', 'print', stop, (200, 120, 60), 'stop_arm', 'PETG', mov='cycle'))

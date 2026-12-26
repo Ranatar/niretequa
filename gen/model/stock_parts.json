@@ -355,8 +355,8 @@
    ]
   },
   {
-   "file": "strip3x1_5__rotate_drive_link.stl",
-   "bom": "strip3x1_5",
+   "file": "strip3x1__rotate_drive_link.stl",
+   "bom": "strip3x1",
    "qty": 1,
    "names": [
     "rotate drive link"
@@ -364,7 +364,7 @@
    "mat": "сталь",
    "note": "тяга от качалки к ведущей планке, палец в пазу качалки",
    "dims": [
-    10.2,
+    9.5,
     41.8,
     3.9
    ]
@@ -2529,6 +2529,21 @@
    ]
   },
   {
+   "file": "pin2x14__cycle_stop_arm_pin.stl",
+   "bom": "pin2x14",
+   "qty": 1,
+   "names": [
+    "cycle stop arm pin"
+   ],
+   "mat": "сталь",
+   "note": "штифт 2×14 сквозь ступицу рычага останова и цикловой вал (ред. 0.18g)",
+   "dims": [
+    2.0,
+    14.0,
+    2.0
+   ]
+  },
+  {
    "file": "pin2x14__cycle_stop_latch_pin.stl",
    "bom": "pin2x14",
    "qty": 1,
@@ -3163,6 +3178,21 @@
    ]
   },
   {
+   "file": "rivet2x9__W_latch_axle.stl",
+   "bom": "rivet2x9",
+   "qty": 1,
+   "names": [
+    "W latch axle"
+   ],
+   "mat": "сталь",
+   "note": "ось собачки тяги Y: штифт 2×9 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)",
+   "dims": [
+    9.8,
+    3.8,
+    3.8
+   ]
+  },
+  {
    "file": "rod10x100__barrel_arbor.stl",
    "bom": "rod10x100",
    "qty": 1,
@@ -3379,21 +3409,6 @@
     2.0,
     2.0,
     5.6
-   ]
-  },
-  {
-   "file": "rod2x9__W_latch_axle.stl",
-   "bom": "rod2x9",
-   "qty": 1,
-   "names": [
-    "W latch axle"
-   ],
-   "mat": "сталь",
-   "note": "ось собачки тяги Y (ред. 0.17)",
-   "dims": [
-    9.1,
-    2.0,
-    2.0
    ]
   },
   {
@@ -5731,11 +5746,12 @@
    ]
   },
   {
-   "file": "grubM3x4__grub_M3_0053.stl",
+   "file": "grubM3x4__grub_M3_0053_x2.stl",
    "bom": "grubM3x4",
-   "qty": 1,
+   "qty": 2,
    "names": [
-    "grub M3 0053"
+    "grub M3 0053",
+    "grub M3 0455"
    ],
    "mat": "сталь",
    "note": "установочный винт M3×4 с плоским концом: cam rotate return — cycle shaft (ред. 0.16b, fasteners.py)",
@@ -5746,13 +5762,15 @@
    ]
   },
   {
-   "file": "grubM3x8__grub_M3_0054_x3.stl",
+   "file": "grubM3x8__grub_M3_0054_x5.stl",
    "bom": "grubM3x8",
-   "qty": 3,
+   "qty": 5,
    "names": [
     "grub M3 0054",
     "grub M3 0406",
-    "grub M3 0407"
+    "grub M3 0407",
+    "grub M3 0453",
+    "grub M3 0454"
    ],
    "mat": "сталь",
    "note": "установочный винт M3×8 с плоским концом: cam lift return — cycle shaft (ред. 0.16b, fasteners.py)",
@@ -5888,9 +5906,9 @@
    ]
   },
   {
-   "file": "insertM3x5__insert_M3_0034_x161.stl",
+   "file": "insertM3x5__insert_M3_0034_x169.stl",
    "bom": "insertM3x5",
-   "qty": 161,
+   "qty": 169,
    "names": [
     "insert M3 0034",
     "insert M3 0035",
@@ -6052,7 +6070,15 @@
     "insert M3 0449",
     "insert M3 0450",
     "insert M3 0451",
-    "insert M3 0452"
+    "insert M3 0452",
+    "insert M3 0453",
+    "insert M3 0454",
+    "insert M3 0458",
+    "insert M3 0459",
+    "insert M3 0460",
+    "insert M3 0461",
+    "insert M3 0462",
+    "insert M3 0463"
    ],
    "mat": "латунь",
    "note": "резьбовая вставка M3: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
@@ -6060,6 +6086,21 @@
     4.0,
     4.0,
     5.0
+   ]
+  },
+  {
+   "file": "insertM3x5__insert_M3_0455.stl",
+   "bom": "insertM3x5",
+   "qty": 1,
+   "names": [
+    "insert M3 0455"
+   ],
+   "mat": "латунь",
+   "note": "резьбовая вставка M3 под установочный винт: cam ribbon — cycle shaft (ред. 0.16b, fasteners.py)",
+   "dims": [
+    4.0,
+    4.0,
+    4.0
    ]
   },
   {
@@ -6143,6 +6184,22 @@
     3.8,
     3.8,
     16.0
+   ]
+  },
+  {
+   "file": "screwM2x14csk__screw_M2_0456_x2.stl",
+   "bom": "screwM2x14csk",
+   "qty": 2,
+   "names": [
+    "screw M2 0456",
+    "screw M2 0457"
+   ],
+   "mat": "сталь",
+   "note": "винт M2×14 потайной: cam hammer — cam rotate (ред. 0.16b, fasteners.py)",
+   "dims": [
+    14.0,
+    3.8,
+    3.7
    ]
   },
   {
@@ -6522,9 +6579,9 @@
    ]
   },
   {
-   "file": "screwM3x8csk__screw_M3_0035_x60.stl",
+   "file": "screwM3x8csk__screw_M3_0035_x66.stl",
    "bom": "screwM3x8csk",
-   "qty": 60,
+   "qty": 66,
    "names": [
     "screw M3 0035",
     "screw M3 0036",
@@ -6585,7 +6642,13 @@
     "screw M3 0437",
     "screw M3 0438",
     "screw M3 0439",
-    "screw M3 0440"
+    "screw M3 0440",
+    "screw M3 0458",
+    "screw M3 0459",
+    "screw M3 0460",
+    "screw M3 0461",
+    "screw M3 0462",
+    "screw M3 0463"
    ],
    "mat": "сталь",
    "note": "винт M3×8 потайной: space comb — key comb tab 0 (ред. 0.16b, fasteners.py)",
@@ -6839,6 +6902,26 @@
     3.8,
     12.0,
     3.8
+   ]
+  },
+  {
+   "file": "screwPTM2x10csk__screw_M2_0464_x6.stl",
+   "bom": "screwPTM2x10csk",
+   "qty": 6,
+   "names": [
+    "screw M2 0464",
+    "screw M2 0465",
+    "screw M2 0466",
+    "screw M2 0467",
+    "screw M2 0468",
+    "screw M2 0469"
+   ],
+   "mat": "сталь",
+   "note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+   "dims": [
+    10.0,
+    3.8,
+    3.7
    ]
   },
   {

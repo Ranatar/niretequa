@@ -8,6 +8,9 @@ VERSION=0.18g
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
+# a step that fails leaves no result behind: the next make must not take it for a fresh one
+.DELETE_ON_ERROR:
+
 all: $(DOC).pdf $(DOC).html web gen/model/base_check.json
 
 data/codes.json: tools/font/measure.py tools/font/inventory.py tools/font/measure_helpers.py $(FONT)

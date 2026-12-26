@@ -802,8 +802,29 @@ def mask(S):
 
 def clear(M, d, present):
     """every part of M moves together along d without going into a part of present (swept, not from the lists)"""
-    pr = mask(set(present) - set(M))
-    return all(not SW.sweep(j, d, pr) for j in M)
+    pr = np.asarray(mask(set(present) - set(M)), bool)
+    return all(_clear1(j, d, pr) for j in M)
+
+
+_met = {}                                                         # (part, way) -> per obstacle: 1 passed, 2 hit
+
+
+def _clear1(i, d, pr):
+    """part i goes along d past the parts of pr. Whether it goes into one obstacle does not depend on the others,
+    so what each pair gave is kept: the search for supports asks the same pairs over and over"""
+    d = np.asarray(d, float)
+    met = _met.setdefault((i, d.tobytes()), np.zeros(len(pr), np.int8))
+    if np.any(met[pr] == 2):
+        return False
+    ask = pr & (met == 0)
+    if not ask.any():
+        return True
+    h = SW.sweep(i, d, ask)
+    if h:
+        met[h[0][1]] = 2
+        return False
+    met[ask] = 1
+    return True
 
 
 def free_way(st, present):
@@ -1158,6 +1179,80 @@ def bench_fix(out):
     return out
 
 
+def bench_stack(out, k):
+    """rev. 0.18g: the fastener of step k, the parts it goes through and the other fasteners of the same two parts put
+    together at the bench, the whole then put in as one (the cams bolted to the rotate cam: the bearing block leaves
+    no room for a driver once they are on the shaft); None if some way is not free"""
+    st = out[k]
+    own = {_ix[n] for n in st.get('own', ()) if n in _ix}
+    plates = own | {j for j in touch[st['i']] if not any(t.get('i') == j and t.get('fastener') for t in out)}
+    fast = [t for t in out if t.get('fastener') and t['t'] == 'part' and set(t.get('own', ())) == set(st['own'])]
+    unit = plates | {t['i'] for t in fast}
+    at = [q for q, t in enumerate(out) if set(members(t)) & unit]
+    if any(out[q]['t'] != 'part' for q in at) or any('turn' in t or t.get('how') not in ('path', 'bench') for t in fast):
+        return None
+    inner, have = [], set()
+    for t in [out[q] for q in at if out[q]['i'] in plates] + fast:
+        x = {a: b for a, b in t.items() if a not in ('loose', 'held_by', 'node')}
+        if t in fast:
+            if _hits(x, have):
+                return None
+        elif have:
+            w = free_way(x, have)
+            if w is None:
+                return None
+            x['d'] = w[1]
+        inner.append(x); have.add(x['i'])
+    rest = [t for t in out if t['t'] != 'part' or t['i'] not in unit]
+    ways = [out[q]['d'] for q in at if out[q]['i'] in plates] + [[0, 0, 1], [0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0]]
+    end = k - len([q for q in at if q < k])
+    for p in range(at[0], end + 1):
+        before = set().union(*[set(members(t)) for t in rest[:p]])
+        d = next((d for d in ways if clear(unit, np.asarray(d, float), before)), None)
+        if d is None:
+            continue
+        for t in rest[p:end]:                             # what was put in between: past the whole unit now
+            if t['t'] == 'part' and t.get('how') in ('bend', 'bench', 'base', 'captive', 'flex'):
+                continue
+            if 'turn' in t:
+                if not step_ok(t, before | unit):
+                    break
+            elif t.get('fastener'):
+                if _hits(t, before | unit):
+                    break
+            elif not clear(members(t), np.asarray(t['d'], float), unit):
+                break
+            before |= set(members(t))
+        else:
+            sub = dict(t='sub', parts=sorted(unit), d=[float(v) for v in d], steps=inner, node=out[at[0]]['node'])
+            return rest[:p] + [sub] + rest[p:]
+    return None
+
+
+def before_blocker(out):
+    """a fastener still blocked after the repairs by a part put in earlier on its own: see bench_stack"""
+    present, k = set(), 0
+    while k < len(out):
+        st = out[k]
+        h = _hits(st, present) if st.get('fastener') and 'turn' not in st else []
+        if h:
+            new = bench_stack(out, k)
+            print(f"plan: bench stack: {names[st['i']]} (blocked by {names[h[0][1]]}): "
+                  + ('no room' if new is None else 'put in with its parts as one unit'))
+            if new is not None:
+                when = grounding(new)
+                for q, t in enumerate(new):
+                    t.pop('loose', None); t.pop('held_by', None)
+                    if when[q] is not None and when[q] > q:
+                        t['loose'] = True
+                        t['held_by'] = names[members(new[when[q]])[0]]
+                out, present, k = new, set(), 0
+                continue
+        present |= set(members(st))
+        k += 1
+    return out
+
+
 def sub_repair(steps):
     """rev. 0.16e: the steps inside a bench unit swept again in their order: a part whose way an earlier part of the
     same unit blocks takes another free way, else the blocking part goes in just after it (if it then has a way of
@@ -1464,6 +1559,7 @@ def main():
     progress.note("Перепроверка и поправка шагов внутри подузлов")
     steps = sub_repair(steps)
     steps = bench_fix(steps)                # rev. 0.17
+    steps = before_blocker(steps)           # rev. 0.18g
     steps = sub_reorder(steps)              # rev. 0.18
     for i in sorted(ribbon):
         steps.append(dict(t='part', i=i, how='bend', flex=flex.get(i), d=[0, 0, 1], node=grp[i]))

@@ -2056,7 +2056,7 @@
    "host": "selector post +1",
    "guest": "screw M3 0042",
    "scope": "all",
-   "vol": 30.99
+   "vol": 47.49
   },
   {
    "host": "selector comb keeper l1",
@@ -2632,7 +2632,7 @@
    "host": "rotate drive bail",
    "guest": "rotate drive link",
    "scope": "all",
-   "vol": 7.2
+   "vol": 4.4
   },
   {
    "host": "rotate drive bellcrank post",
@@ -3313,6 +3313,18 @@
    "vol": 184.14
   },
   {
+   "host": "cam read",
+   "guest": "grub M3 0453",
+   "scope": "all",
+   "vol": 52.38
+  },
+  {
+   "host": "cam read",
+   "guest": "insert M3 0453",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
    "host": "read lock axle",
    "guest": "read lock axle clip",
    "scope": "all",
@@ -3937,6 +3949,18 @@
    "vol": 184.14
   },
   {
+   "host": "cam escR",
+   "guest": "grub M3 0454",
+   "scope": "all",
+   "vol": 52.38
+  },
+  {
+   "host": "cam escR",
+   "guest": "insert M3 0454",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
    "host": "escR follower",
    "guest": "R wire anchor",
    "scope": "all",
@@ -3991,6 +4015,114 @@
    "vol": 28.57
   },
   {
+   "host": "spring barrel",
+   "guest": "screw M3 0458",
+   "scope": "all",
+   "vol": 24.32
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M3 0459",
+   "scope": "all",
+   "vol": 24.32
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M3 0460",
+   "scope": "all",
+   "vol": 24.32
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M3 0461",
+   "scope": "all",
+   "vol": 24.32
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M3 0462",
+   "scope": "all",
+   "vol": 24.32
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M3 0463",
+   "scope": "all",
+   "vol": 24.32
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M2 0464",
+   "scope": "all",
+   "vol": 14.7
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M2 0465",
+   "scope": "all",
+   "vol": 14.7
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M2 0466",
+   "scope": "all",
+   "vol": 14.7
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M2 0467",
+   "scope": "all",
+   "vol": 14.7
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M2 0468",
+   "scope": "all",
+   "vol": 14.7
+  },
+  {
+   "host": "spring barrel",
+   "guest": "screw M2 0469",
+   "scope": "all",
+   "vol": 14.7
+  },
+  {
+   "host": "spring barrel lid",
+   "guest": "screw M2 0464",
+   "scope": "all",
+   "vol": 8.45
+  },
+  {
+   "host": "spring barrel lid",
+   "guest": "screw M2 0465",
+   "scope": "all",
+   "vol": 8.45
+  },
+  {
+   "host": "spring barrel lid",
+   "guest": "screw M2 0466",
+   "scope": "all",
+   "vol": 8.45
+  },
+  {
+   "host": "spring barrel lid",
+   "guest": "screw M2 0467",
+   "scope": "all",
+   "vol": 8.45
+  },
+  {
+   "host": "spring barrel lid",
+   "guest": "screw M2 0468",
+   "scope": "all",
+   "vol": 8.45
+  },
+  {
+   "host": "spring barrel lid",
+   "guest": "screw M2 0469",
+   "scope": "all",
+   "vol": 8.45
+  },
+  {
    "host": "winding gear",
    "guest": "barrel arbor",
    "scope": "all",
@@ -4000,7 +4132,7 @@
    "host": "barrel gear",
    "guest": "barrel arbor",
    "scope": "all",
-   "vol": 760.93
+   "vol": 776.46
   },
   {
    "host": "winding gear",
@@ -4043,6 +4175,78 @@
    "guest": "winding pinion axle",
    "scope": "all",
    "vol": 97.83
+  },
+  {
+   "host": "barrel gear",
+   "guest": "screw M3 0458",
+   "scope": "all",
+   "vol": 37.89
+  },
+  {
+   "host": "barrel gear",
+   "guest": "insert M3 0458",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
+   "host": "barrel gear",
+   "guest": "screw M3 0459",
+   "scope": "all",
+   "vol": 37.89
+  },
+  {
+   "host": "barrel gear",
+   "guest": "insert M3 0459",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
+   "host": "barrel gear",
+   "guest": "screw M3 0460",
+   "scope": "all",
+   "vol": 37.89
+  },
+  {
+   "host": "barrel gear",
+   "guest": "insert M3 0460",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
+   "host": "barrel gear",
+   "guest": "screw M3 0461",
+   "scope": "all",
+   "vol": 37.89
+  },
+  {
+   "host": "barrel gear",
+   "guest": "insert M3 0461",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
+   "host": "barrel gear",
+   "guest": "screw M3 0462",
+   "scope": "all",
+   "vol": 37.89
+  },
+  {
+   "host": "barrel gear",
+   "guest": "insert M3 0462",
+   "scope": "all",
+   "vol": 27.68
+  },
+  {
+   "host": "barrel gear",
+   "guest": "screw M3 0463",
+   "scope": "all",
+   "vol": 37.89
+  },
+  {
+   "host": "barrel gear",
+   "guest": "insert M3 0463",
+   "scope": "all",
+   "vol": 27.68
   },
   {
    "host": "int1 pinion",
@@ -4213,6 +4417,12 @@
    "vol": 184.14
   },
   {
+   "host": "cycle shaft",
+   "guest": "cycle stop arm pin",
+   "scope": "all",
+   "vol": 24.15
+  },
+  {
    "host": "cam lift",
    "guest": "grub M3 0051",
    "scope": "all",
@@ -4223,6 +4433,54 @@
    "guest": "grub M3 0052",
    "scope": "all",
    "vol": 79.93
+  },
+  {
+   "host": "cam rotate",
+   "guest": "screw M2 0456",
+   "scope": "all",
+   "vol": 12.25
+  },
+  {
+   "host": "cam rotate",
+   "guest": "screw M2 0457",
+   "scope": "all",
+   "vol": 12.25
+  },
+  {
+   "host": "cam detent",
+   "guest": "screw M2 0456",
+   "scope": "all",
+   "vol": 15.31
+  },
+  {
+   "host": "cam detent",
+   "guest": "screw M2 0457",
+   "scope": "all",
+   "vol": 15.31
+  },
+  {
+   "host": "cam hammer",
+   "guest": "screw M2 0456",
+   "scope": "all",
+   "vol": 17.87
+  },
+  {
+   "host": "cam hammer",
+   "guest": "screw M2 0457",
+   "scope": "all",
+   "vol": 17.87
+  },
+  {
+   "host": "cam ribbon",
+   "guest": "grub M3 0455",
+   "scope": "all",
+   "vol": 24.83
+  },
+  {
+   "host": "cam ribbon",
+   "guest": "insert M3 0455",
+   "scope": "all",
+   "vol": 22.14
   },
   {
    "host": "cam rotate return",
@@ -8327,6 +8585,475 @@
    "guest": "screw M5 0355/2",
    "scope": "all",
    "vol": 21.57
+  },
+  {
+   "host": "memory sleeve R",
+   "guest": "sector axis",
+   "scope": "all",
+   "vol": 10.081,
+   "ream": 0.05
+  },
+  {
+   "host": "memory pawl C",
+   "guest": "memory pawl shaft",
+   "scope": "all",
+   "vol": 0.02,
+   "ream": 0.0
+  },
+  {
+   "host": "memory pawl B",
+   "guest": "memory pawl shaft",
+   "scope": "all",
+   "vol": 0.02,
+   "ream": 0.0
+  },
+  {
+   "host": "W follower",
+   "guest": "W follower axis",
+   "scope": "all",
+   "vol": 16.358,
+   "ream": 0.05
+  },
+  {
+   "host": "O follower",
+   "guest": "W follower axis",
+   "scope": "all",
+   "vol": 5.334,
+   "ream": 0.05
+  },
+  {
+   "host": "stop bellcrank",
+   "guest": "stop bellcrank pin",
+   "scope": "all",
+   "vol": 2.106,
+   "ream": 0.05
+  },
+  {
+   "host": "stop carrier",
+   "guest": "stop carrier rod",
+   "scope": "all",
+   "vol": 0.231,
+   "ream": 0.05
+  },
+  {
+   "host": "stop selector lever",
+   "guest": "stop selector pin",
+   "scope": "all",
+   "vol": 2.106,
+   "ream": 0.05
+  },
+  {
+   "host": "O rocker",
+   "guest": "O rocker pin",
+   "scope": "all",
+   "vol": 1.685,
+   "ream": 0.05
+  },
+  {
+   "host": "O bellcrank",
+   "guest": "O bellcrank pin",
+   "scope": "all",
+   "vol": 1.404,
+   "ream": 0.05
+  },
+  {
+   "host": "rotate drive bellcrank",
+   "guest": "rotate drive bellcrank axle",
+   "scope": "all",
+   "vol": 1.772,
+   "ream": 0.05
+  },
+  {
+   "host": "lift drive bellcrank",
+   "guest": "lift drive bellcrank axle",
+   "scope": "all",
+   "vol": 1.772,
+   "ream": 0.05
+  },
+  {
+   "host": "lift fork",
+   "guest": "lift push rod pin",
+   "scope": "all",
+   "vol": 0.289,
+   "ream": 0.05
+  },
+  {
+   "host": "lift bellcrank",
+   "guest": "lift bellcrank axle",
+   "scope": "all",
+   "vol": 1.289,
+   "ream": 0.05
+  },
+  {
+   "host": "hammer sear",
+   "guest": "hammer sear pin",
+   "scope": "all",
+   "vol": 0.322,
+   "ream": 0.05
+  },
+  {
+   "host": "lift fork",
+   "guest": "lift collar pin -1",
+   "scope": "all",
+   "vol": 0.176,
+   "ream": 0.05
+  },
+  {
+   "host": "lift fork",
+   "guest": "lift collar pin +1",
+   "scope": "all",
+   "vol": 0.176,
+   "ream": 0.05
+  },
+  {
+   "host": "lift fork",
+   "guest": "lift fork pin",
+   "scope": "all",
+   "vol": 4.267,
+   "ream": 0.05
+  },
+  {
+   "host": "U-frame arm and hammer post",
+   "guest": "hammer axle",
+   "scope": "all",
+   "vol": 1.778,
+   "ream": 0.05
+  },
+  {
+   "host": "hammer cocking lever",
+   "guest": "hammer axle",
+   "scope": "all",
+   "vol": 1.174,
+   "ream": 0.05
+  },
+  {
+   "host": "hammer lock lever",
+   "guest": "hammer lock axle",
+   "scope": "all",
+   "vol": 0.58,
+   "ream": 0.05
+  },
+  {
+   "host": "pulley and detent wheel",
+   "guest": "shaft",
+   "scope": "all",
+   "vol": 2.706,
+   "ream": 0.0
+  },
+  {
+   "host": "pulley and detent wheel",
+   "guest": "guide rod",
+   "scope": "all",
+   "vol": 0.299,
+   "ream": 0.0
+  },
+  {
+   "host": "read rocker",
+   "guest": "read rocker axle",
+   "scope": "all",
+   "vol": 0.523,
+   "ream": 0.05
+  },
+  {
+   "host": "read lock lever",
+   "guest": "read lock axle",
+   "scope": "all",
+   "vol": 0.926,
+   "ream": 0.05
+  },
+  {
+   "host": "margin abutment",
+   "guest": "margin lock pin",
+   "scope": "all",
+   "vol": 0.488,
+   "ream": 0.05
+  },
+  {
+   "host": "margin lock bellcrank",
+   "guest": "margin lock axle",
+   "scope": "all",
+   "vol": 0.274,
+   "ream": 0.05
+  },
+  {
+   "host": "bell lever",
+   "guest": "bell axle",
+   "scope": "all",
+   "vol": 0.242,
+   "ream": 0.05
+  },
+  {
+   "host": "carriage end plate +1",
+   "guest": "feed roller shaft right",
+   "scope": "all",
+   "vol": 3.122,
+   "ream": 0.05
+  },
+  {
+   "host": "return lever",
+   "guest": "return lever pivot",
+   "scope": "all",
+   "vol": 0.407,
+   "ream": 0.05
+  },
+  {
+   "host": "escapement wheel and pinion",
+   "guest": "escapement shaft",
+   "scope": "all",
+   "vol": 10.668,
+   "ream": 0.05
+  },
+  {
+   "host": "back lever B",
+   "guest": "escapement shaft",
+   "scope": "all",
+   "vol": 0.996,
+   "ream": 0.05
+  },
+  {
+   "host": "backspace arm K",
+   "guest": "escapement shaft",
+   "scope": "all",
+   "vol": 0.996,
+   "ream": 0.05
+  },
+  {
+   "host": "M coupling lever",
+   "guest": "M coupling lever pin",
+   "scope": "all",
+   "vol": 0.145,
+   "ream": 0.05
+  },
+  {
+   "host": "memory lever M",
+   "guest": "memory zero stop",
+   "scope": "all",
+   "vol": 0.076,
+   "ream": 0.05
+  },
+  {
+   "host": "bksp rocker",
+   "guest": "bksp tail pin",
+   "scope": "all",
+   "vol": 0.096,
+   "ream": 0.05
+  },
+  {
+   "host": "back rocker",
+   "guest": "back tail pin",
+   "scope": "all",
+   "vol": 0.096,
+   "ream": 0.05
+  },
+  {
+   "host": "back switch rocker",
+   "guest": "back tail pin",
+   "scope": "all",
+   "vol": 0.013,
+   "ream": 0.05
+  },
+  {
+   "host": "bksp rocker",
+   "guest": "bksp rocker axle",
+   "scope": "all",
+   "vol": 2.808,
+   "ream": 0.05
+  },
+  {
+   "host": "back rocker",
+   "guest": "back rocker axle",
+   "scope": "all",
+   "vol": 1.755,
+   "ream": 0.05
+  },
+  {
+   "host": "back switch rocker",
+   "guest": "back switch axle",
+   "scope": "all",
+   "vol": 0.419,
+   "ream": 0.05
+  },
+  {
+   "host": "escG follower",
+   "guest": "esc follower axle",
+   "scope": "all",
+   "vol": 0.841,
+   "ream": 0.05
+  },
+  {
+   "host": "escD follower",
+   "guest": "esc follower axle",
+   "scope": "all",
+   "vol": 0.841,
+   "ream": 0.05
+  },
+  {
+   "host": "escR follower",
+   "guest": "esc follower axle",
+   "scope": "all",
+   "vol": 0.841,
+   "ream": 0.05
+  },
+  {
+   "host": "carriage release key",
+   "guest": "carriage release axle",
+   "scope": "all",
+   "vol": 2.239,
+   "ream": 0.05
+  },
+  {
+   "host": "barrel gear",
+   "guest": "barrel arbor",
+   "scope": "all",
+   "vol": 802.33,
+   "ream": 0.05
+  },
+  {
+   "host": "motor cheek 175",
+   "guest": "int1 shaft",
+   "scope": "all",
+   "vol": 0.289,
+   "ream": 0.05
+  },
+  {
+   "host": "motor cheek 228",
+   "guest": "int1 shaft",
+   "scope": "all",
+   "vol": 0.289,
+   "ream": 0.05
+  },
+  {
+   "host": "cam read",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam escG",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam escD",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam escR",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam lift",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam rotate",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam detent",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam hammer",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam ribbon",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam rotate return",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cam lift return",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 187.358,
+   "ream": 0.0
+  },
+  {
+   "host": "cycle stop arm",
+   "guest": "cycle shaft",
+   "scope": "all",
+   "vol": 3.698,
+   "ream": 0.0
+  },
+  {
+   "host": "return rocker rotate",
+   "guest": "return rocker pin rotate",
+   "scope": "all",
+   "vol": 1.073,
+   "ream": 0.05
+  },
+  {
+   "host": "return rocker lift",
+   "guest": "return rocker pin lift",
+   "scope": "all",
+   "vol": 0.983,
+   "ream": 0.05
+  },
+  {
+   "host": "H sleeve",
+   "guest": "H axle",
+   "scope": "all",
+   "vol": 9.068,
+   "ream": 0.05
+  },
+  {
+   "host": "H pawl",
+   "guest": "H pawl axle",
+   "scope": "all",
+   "vol": 1.053,
+   "ream": 0.05
+  },
+  {
+   "host": "H pawl lifter",
+   "guest": "H pawl axle",
+   "scope": "all",
+   "vol": 0.702,
+   "ream": 0.05
+  },
+  {
+   "host": "carriage end plate -1",
+   "guest": "feed roller shaft end",
+   "scope": "all",
+   "vol": 3.122,
+   "ream": 0.05
+  },
+  {
+   "host": "shift rocker",
+   "guest": "feed roller shaft end",
+   "scope": "all",
+   "vol": 0.188,
+   "ream": 0.05
   }
  ],
  "left": [
@@ -8337,16 +9064,16 @@
    "why": "движутся друг против друга (followW / wlatch)"
   },
   {
+   "a": "escapement bracket",
+   "b": "memory lever M return spring",
+   "vol": 1.93,
+   "why": "движутся друг против друга (fixed / escM)"
+  },
+  {
    "a": "M coupling lever",
    "b": "M coupling lever spring",
    "vol": 0.11,
    "why": "движутся друг против друга (mlever / escM)"
-  },
-  {
-   "a": "M return spring post",
-   "b": "memory lever M return spring",
-   "vol": 1.93,
-   "why": "движутся друг против друга (fixed / escM)"
   },
   {
    "a": "H bracket",

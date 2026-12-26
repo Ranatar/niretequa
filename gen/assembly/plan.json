@@ -854,6 +854,24 @@
 },
 {
 "t": "part",
+"i": 2214,
+"how": "bench",
+"d": [
+-0.0,
+-1.0,
+0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"cam read",
+"cycle shaft"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
 "i": 1119,
 "how": "path",
 "d": [
@@ -935,7 +953,7 @@
 },
 {
 "t": "part",
-"i": 1036,
+"i": 1035,
 "how": "path",
 "d": [
 0.0,
@@ -1016,40 +1034,7 @@
 },
 {
 "t": "part",
-"i": 1025,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1031,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1035,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1027,
+"i": 1024,
 "how": "path",
 "d": [
 0.0,
@@ -1061,49 +1046,6 @@
 {
 "t": "part",
 "i": 1030,
-"how": "flex",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1028,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true,
-"held_by": "cycle shaft"
-},
-{
-"t": "part",
-"i": 2134,
-"how": "bench",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "drive",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"cam escD",
-"cycle shaft"
-],
-"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
-},
-{
-"t": "part",
-"i": 1029,
 "how": "path",
 "d": [
 0.0,
@@ -1114,7 +1056,29 @@
 },
 {
 "t": "part",
-"i": 1100,
+"i": 1034,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1026,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1099,
 "how": "path",
 "d": [
 0.0,
@@ -1516,7 +1480,7 @@
 },
 {
 "t": "part",
-"i": 1077,
+"i": 1076,
 "how": "path",
 "d": [
 0.0,
@@ -1529,7 +1493,7 @@
 },
 {
 "t": "part",
-"i": 1076,
+"i": 1075,
 "how": "path",
 "d": [
 0.0,
@@ -1540,7 +1504,7 @@
 },
 {
 "t": "part",
-"i": 1078,
+"i": 1077,
 "how": "path",
 "d": [
 0.0,
@@ -1551,7 +1515,7 @@
 },
 {
 "t": "part",
-"i": 1024,
+"i": 1023,
 "how": "flex",
 "d": [
 -0.0,
@@ -1563,7 +1527,7 @@
 },
 {
 "t": "part",
-"i": 1022,
+"i": 1021,
 "how": "path",
 "d": [
 0.0,
@@ -1594,7 +1558,7 @@
 },
 {
 "t": "part",
-"i": 1023,
+"i": 1022,
 "how": "path",
 "d": [
 0.0,
@@ -1605,7 +1569,7 @@
 },
 {
 "t": "part",
-"i": 1026,
+"i": 1025,
 "how": "flex",
 "d": [
 -0.0,
@@ -1617,7 +1581,19 @@
 },
 {
 "t": "part",
-"i": 1032,
+"i": 1029,
+"how": "flex",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"flex": "наконечник троса: заводится вместе с тросом",
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1027,
 "how": "path",
 "d": [
 0.0,
@@ -1630,7 +1606,67 @@
 },
 {
 "t": "part",
-"i": 1033,
+"i": 2134,
+"how": "bench",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"cam escD",
+"cycle shaft"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1028,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1031,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 2216,
+"how": "bench",
+"d": [
+-0.0,
+0.866025,
+-0.5
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"cam escR",
+"cycle shaft"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1032,
 "how": "path",
 "d": [
 0.0,
@@ -1643,7 +1679,7 @@
 },
 {
 "t": "part",
-"i": 1037,
+"i": 1036,
 "how": "path",
 "d": [
 1.0,
@@ -1654,7 +1690,7 @@
 },
 {
 "t": "part",
-"i": 1034,
+"i": 1033,
 "how": "flex",
 "d": [
 -0.0,
@@ -2885,10 +2921,10 @@
 "parts": [
 509,
 535,
-1057,
-1069,
-1071,
-1073,
+1056,
+1068,
+1070,
+1072,
 1122
 ],
 "d": [
@@ -2909,7 +2945,7 @@
 },
 {
 "t": "part",
-"i": 1069,
+"i": 1068,
 "how": "path",
 "d": [
 1.0,
@@ -2919,7 +2955,7 @@
 },
 {
 "t": "part",
-"i": 1057,
+"i": 1056,
 "how": "path",
 "d": [
 1.0,
@@ -2929,7 +2965,7 @@
 },
 {
 "t": "part",
-"i": 1073,
+"i": 1072,
 "how": "path",
 "d": [
 0.0,
@@ -2939,7 +2975,7 @@
 },
 {
 "t": "part",
-"i": 1071,
+"i": 1070,
 "how": "path",
 "d": [
 -1.0,
@@ -3113,7 +3149,7 @@
 },
 {
 "t": "part",
-"i": 1075,
+"i": 1074,
 "how": "path",
 "d": [
 -0.0,
@@ -3124,7 +3160,7 @@
 },
 {
 "t": "part",
-"i": 1074,
+"i": 1073,
 "how": "path",
 "d": [
 0.0,
@@ -3135,7 +3171,7 @@
 },
 {
 "t": "part",
-"i": 1072,
+"i": 1071,
 "how": "path",
 "d": [
 1.0,
@@ -3146,7 +3182,7 @@
 },
 {
 "t": "part",
-"i": 1070,
+"i": 1069,
 "how": "path",
 "d": [
 1.0,
@@ -3157,13 +3193,246 @@
 },
 {
 "t": "part",
-"i": 1068,
+"i": 1067,
 "how": "path",
 "d": [
 1.0,
 0.0,
 0.0
 ],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 2222,
+"how": "bench",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 2224,
+"how": "bench",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 2226,
+"how": "bench",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 2228,
+"how": "bench",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 2230,
+"how": "bench",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 2232,
+"how": "bench",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1053,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 2221,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+]
+},
+{
+"t": "part",
+"i": 2223,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+]
+},
+{
+"t": "part",
+"i": 2225,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+]
+},
+{
+"t": "part",
+"i": 2227,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+]
+},
+{
+"t": "part",
+"i": 2229,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+]
+},
+{
+"t": "part",
+"i": 2231,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"spring barrel",
+"barrel gear"
+]
+},
+{
+"t": "part",
+"i": 1055,
+"how": "flex",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "заводная пружина: навивается в барабан",
 "node": "drive"
 },
 {
@@ -3179,26 +3448,105 @@
 },
 {
 "t": "part",
-"i": 1056,
-"how": "flex",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "заводная пружина: навивается в барабан",
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1055,
+"i": 2233,
 "how": "path",
 "d": [
 1.0,
-0.0,
-0.0
+-0.0,
+-0.0
 ],
-"node": "drive"
+"node": "drive",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"spring barrel lid",
+"spring barrel"
+]
+},
+{
+"t": "part",
+"i": 2234,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"spring barrel lid",
+"spring barrel"
+]
+},
+{
+"t": "part",
+"i": 2235,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"spring barrel lid",
+"spring barrel"
+]
+},
+{
+"t": "part",
+"i": 2236,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"spring barrel lid",
+"spring barrel"
+]
+},
+{
+"t": "part",
+"i": 2237,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"spring barrel lid",
+"spring barrel"
+]
+},
+{
+"t": "part",
+"i": 2238,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"spring barrel lid",
+"spring barrel"
+]
 },
 {
 "t": "part",
@@ -3283,52 +3631,7 @@
 },
 {
 "t": "part",
-"i": 1062,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1066,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
 "i": 1061,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1063,
-"how": "bend",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"flex": "пружина",
-"node": "drive"
-},
-{
-"t": "part",
-"i": 1060,
 "how": "path",
 "d": [
 1.0,
@@ -3350,6 +3653,40 @@
 },
 {
 "t": "part",
+"i": 1060,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1062,
+"how": "bend",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"flex": "пружина",
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1059,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
 "i": 1064,
 "how": "path",
 "d": [
@@ -3361,7 +3698,7 @@
 },
 {
 "t": "part",
-"i": 1058,
+"i": 1063,
 "how": "path",
 "d": [
 1.0,
@@ -3372,7 +3709,18 @@
 },
 {
 "t": "part",
-"i": 1059,
+"i": 1057,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "drive"
+},
+{
+"t": "part",
+"i": 1058,
 "how": "path",
 "d": [
 1.0,
@@ -7749,7 +8097,7 @@
 },
 {
 "t": "part",
-"i": 1101,
+"i": 1100,
 "how": "path",
 "d": [
 0.0,
@@ -7903,26 +8251,82 @@
 "held_by": "cycle shaft"
 },
 {
-"t": "part",
-"i": 1096,
-"how": "path",
-"d": [
--0.000242,
-0.965917,
-0.258852
+"t": "sub",
+"parts": [
+1095,
+1096,
+1097,
+2219,
+2220
 ],
-"node": "drive",
-"loose": true,
-"held_by": "cycle shaft"
-},
+"d": [
+-0.000375,
+0.963271,
+0.268532
+],
+"steps": [
 {
 "t": "part",
 "i": 1095,
 "how": "path",
 "d": [
--0.000242,
-0.965917,
-0.258852
+-0.000375,
+0.963271,
+0.268532
+]
+},
+{
+"t": "part",
+"i": 1096,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 1097,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 2219,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"fastener": true,
+"reach": 16.0,
+"own": [
+"cam hammer",
+"cam rotate"
+]
+},
+{
+"t": "part",
+"i": 2220,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"fastener": true,
+"reach": 16.0,
+"own": [
+"cam hammer",
+"cam rotate"
+]
+}
 ],
 "node": "drive",
 "loose": true,
@@ -7930,7 +8334,20 @@
 },
 {
 "t": "part",
-"i": 1099,
+"i": 1094,
+"how": "path",
+"d": [
+-0.000242,
+0.966584,
+0.25635
+],
+"node": "drive",
+"loose": true,
+"held_by": "cycle shaft"
+},
+{
+"t": "part",
+"i": 1098,
 "how": "path",
 "d": [
 0.0,
@@ -7943,7 +8360,25 @@
 },
 {
 "t": "part",
-"i": 1079,
+"i": 2218,
+"how": "bench",
+"d": [
+-0.0,
+-1.0,
+0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"cam ribbon",
+"cycle shaft"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1078,
 "how": "path",
 "d": [
 -0.0,
@@ -7956,7 +8391,7 @@
 },
 {
 "t": "part",
-"i": 1094,
+"i": 1093,
 "how": "path",
 "d": [
 1.0,
@@ -8069,23 +8504,63 @@
 },
 {
 "t": "part",
-"i": 1097,
+"i": 2213,
 "how": "path",
 "d": [
 -0.0,
-0.887021,
-0.461728
+-1.0,
+0.0
 ],
-"node": "drive"
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"cam read",
+"cycle shaft"
+]
 },
 {
 "t": "part",
-"i": 1098,
+"i": 2215,
+"how": "path",
+"d": [
+-0.0,
+0.866025,
+-0.5
+],
+"node": "drive",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"cam escR",
+"cycle shaft"
+]
+},
+{
+"t": "part",
+"i": 2217,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+0.0
+],
+"node": "drive",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"cam ribbon",
+"cycle shaft"
+]
+},
+{
+"t": "part",
+"i": 1101,
 "how": "path",
 "d": [
 0.0,
-0.0,
-1.0
+1.0,
+0.0
 ],
 "node": "drive"
 },
@@ -8167,7 +8642,7 @@
 },
 {
 "t": "part",
-"i": 1004,
+"i": 1003,
 "how": "path",
 "d": [
 0.0,
@@ -8178,7 +8653,7 @@
 },
 {
 "t": "part",
-"i": 1008,
+"i": 1007,
 "how": "path",
 "d": [
 0.0,
@@ -10913,10 +11388,10 @@
 "t": "sub",
 "parts": [
 0,
+1037,
 1038,
 1039,
 1040,
-1041,
 1440
 ],
 "d": [
@@ -10937,7 +11412,7 @@
 },
 {
 "t": "part",
-"i": 1041,
+"i": 1040,
 "how": "flex",
 "d": [
 0.0,
@@ -10948,7 +11423,7 @@
 },
 {
 "t": "part",
-"i": 1038,
+"i": 1037,
 "how": "path",
 "d": [
 0.0,
@@ -10975,7 +11450,7 @@
 },
 {
 "t": "part",
-"i": 1039,
+"i": 1038,
 "how": "path",
 "d": [
 0.0,
@@ -10985,7 +11460,7 @@
 },
 {
 "t": "part",
-"i": 1040,
+"i": 1039,
 "how": "path",
 "d": [
 -1.0,
@@ -12170,9 +12645,9 @@
 "i": 512,
 "how": "path",
 "d": [
--0.979178,
-0.120961,
-0.163031
+-0.988411,
+0.089595,
+0.12254
 ],
 "node": "sectors",
 "loose": true,
@@ -12220,7 +12695,7 @@
 },
 {
 "t": "part",
-"i": 1014,
+"i": 1013,
 "how": "path",
 "d": [
 0.0,
@@ -12231,7 +12706,7 @@
 },
 {
 "t": "part",
-"i": 1018,
+"i": 1017,
 "how": "bend",
 "d": [
 -0.0,
@@ -12243,7 +12718,7 @@
 },
 {
 "t": "part",
-"i": 1016,
+"i": 1015,
 "how": "bend",
 "d": [
 -0.0,
@@ -12251,6 +12726,28 @@
 -1.0
 ],
 "flex": "наконечник троса: заводится вместе с тросом",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 1018,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 1016,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
 "node": "esc"
 },
 {
@@ -12266,51 +12763,29 @@
 },
 {
 "t": "part",
-"i": 1017,
+"i": 1004,
 "how": "path",
 "d": [
 0.0,
+1.0,
+0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 1008,
+"how": "path",
+"d": [
 0.0,
-1.0
+1.0,
+0.0
 ],
 "node": "esc"
 },
 {
 "t": "part",
 "i": 1020,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1005,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1009,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1021,
 "how": "path",
 "d": [
 1.0,
@@ -12426,18 +12901,7 @@
 },
 {
 "t": "part",
-"i": 1015,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1013,
+"i": 1014,
 "how": "path",
 "d": [
 0.0,
@@ -12449,6 +12913,17 @@
 {
 "t": "part",
 "i": 1012,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 1011,
 "how": "path",
 "d": [
 0.0,
@@ -12505,7 +12980,7 @@
 },
 {
 "t": "part",
-"i": 1007,
+"i": 1006,
 "how": "flex",
 "d": [
 0.0,
@@ -12532,7 +13007,7 @@
 },
 {
 "t": "part",
-"i": 1006,
+"i": 1005,
 "how": "bend",
 "d": [
 -0.864753,
@@ -12556,12 +13031,25 @@
 {
 "t": "part",
 "i": 968,
-"how": "path",
+"how": "turn",
 "d": [
-0.004559,
--0.750814,
-0.660499
+0.0,
+0.0,
+1.0
 ],
+"turn": {
+"c": [
+0.0,
+116.05000000000001,
+60.0
+],
+"a": [
+-0.0,
+0.0,
+-1.0
+],
+"deg": -15
+},
 "node": "esc"
 },
 {
@@ -12625,7 +13113,7 @@
 },
 {
 "t": "part",
-"i": 1080,
+"i": 1079,
 "how": "path",
 "d": [
 1.0,
@@ -13896,7 +14384,7 @@
 },
 {
 "t": "part",
-"i": 1083,
+"i": 1082,
 "how": "path",
 "d": [
 0.0,
@@ -13995,6 +14483,17 @@
 },
 {
 "t": "part",
+"i": 1083,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive"
+},
+{
+"t": "part",
 "i": 1084,
 "how": "path",
 "d": [
@@ -14006,18 +14505,33 @@
 },
 {
 "t": "part",
-"i": 1085,
+"i": 1092,
 "how": "path",
 "d": [
 0.0,
 0.0,
 1.0
 ],
-"node": "drive"
+"node": "drive",
+"loose": true,
+"held_by": "governor arbor"
 },
 {
 "t": "part",
-"i": 1093,
+"i": 1080,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "drive",
+"loose": true,
+"held_by": "governor arbor"
+},
+{
+"t": "part",
+"i": 1085,
 "how": "path",
 "d": [
 0.0,
@@ -14033,32 +14547,6 @@
 "i": 1081,
 "how": "path",
 "d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true,
-"held_by": "governor arbor"
-},
-{
-"t": "part",
-"i": 1086,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "drive",
-"loose": true,
-"held_by": "governor arbor"
-},
-{
-"t": "part",
-"i": 1082,
-"how": "path",
-"d": [
 1.0,
 0.0,
 0.0
@@ -14067,7 +14555,7 @@
 },
 {
 "t": "part",
-"i": 1092,
+"i": 1091,
 "how": "path",
 "d": [
 0.0,
@@ -14080,7 +14568,7 @@
 },
 {
 "t": "part",
-"i": 1091,
+"i": 1090,
 "how": "bend",
 "d": [
 0.000672,
@@ -14092,7 +14580,7 @@
 },
 {
 "t": "part",
-"i": 1089,
+"i": 1088,
 "how": "flex",
 "d": [
 0.0,
@@ -14104,7 +14592,7 @@
 },
 {
 "t": "part",
-"i": 1090,
+"i": 1089,
 "how": "path",
 "d": [
 0.0,
@@ -14115,7 +14603,7 @@
 },
 {
 "t": "part",
-"i": 1088,
+"i": 1087,
 "how": "path",
 "d": [
 0.0,
@@ -14128,7 +14616,7 @@
 },
 {
 "t": "part",
-"i": 1087,
+"i": 1086,
 "how": "bend",
 "d": [
 0.0,
@@ -15137,265 +15625,6 @@
 },
 {
 "t": "part",
-"i": 521,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "sectors"
-},
-{
-"t": "sub",
-"parts": [
-513,
-1200
-],
-"d": [
--1.0,
--0.0,
--0.0
-],
-"steps": [
-{
-"t": "part",
-"i": 1200,
-"how": "path",
-"d": [
-0.134512,
-0.033394,
-0.990349
-]
-},
-{
-"t": "part",
-"i": 513,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-]
-}
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 1625,
-"how": "bench",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 7",
-"Y rod eye"
-],
-"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
-},
-{
-"t": "part",
-"i": 1627,
-"how": "bench",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 7",
-"Y rod eye"
-],
-"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
-},
-{
-"t": "part",
-"i": 1624,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 7",
-"Y rod eye"
-]
-},
-{
-"t": "part",
-"i": 1626,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"base plate 7",
-"Y rod eye"
-]
-},
-{
-"t": "part",
-"i": 515,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 2076,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 8.0,
-"own": [
-"W latch rack",
-"escapement rod Y"
-]
-},
-{
-"t": "part",
-"i": 2077,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 8.0,
-"own": [
-"W latch rack",
-"escapement rod Y"
-]
-},
-{
-"t": "sub",
-"parts": [
-514,
-517,
-520
-],
-"d": [
--1.0,
--0.0,
--0.0
-],
-"steps": [
-{
-"t": "part",
-"i": 514,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-]
-},
-{
-"t": "part",
-"i": 517,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-]
-},
-{
-"t": "part",
-"i": 520,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 2074,
-"how": "path",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"node": "sectors",
-"fastener": true,
-"reach": 8.0,
-"own": [
-"W wire bracket",
-"W follower bracket"
-]
-},
-{
-"t": "part",
-"i": 516,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 518,
-"how": "bend",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"flex": "пружина",
-"node": "sectors"
-},
-{
-"t": "part",
-"i": 519,
-"how": "bend",
-"d": [
--0.0,
--1.0,
--0.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "sectors"
-},
-{
-"t": "part",
 "i": 530,
 "how": "path",
 "d": [
@@ -15417,222 +15646,6 @@
 1.0
 ],
 "node": "sectors"
-},
-{
-"t": "part",
-"i": 8,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 1387,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam post -20 -1",
-"frame side -1"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1434,
-"how": "bend",
-"d": [
-1.0,
--0.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -20",
-"beam post -20 -1"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1430,
-"how": "path",
-"d": [
-0.707107,
-0.0,
--0.707107
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -20",
-"beam post -20 -1"
-]
-},
-{
-"t": "part",
-"i": 1431,
-"how": "path",
-"d": [
-0.0,
-0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -20",
-"beam post -20 -1"
-],
-"corner": {
-"host": 10,
-"bracket": 1430,
-"tnut": 1432
-}
-},
-{
-"t": "part",
-"i": 1433,
-"how": "path",
-"d": [
-1.0,
--0.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -20",
-"beam post -20 -1"
-],
-"corner": {
-"host": 8,
-"bracket": 1430,
-"tnut": 1434
-}
-},
-{
-"t": "part",
-"i": 4,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 1382,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam post -150 -1",
-"frame side -1"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1424,
-"how": "bend",
-"d": [
-1.0,
--0.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -150",
-"beam post -150 -1"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 1420,
-"how": "path",
-"d": [
-0.707107,
-0.0,
--0.707107
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -150",
-"beam post -150 -1"
-]
-},
-{
-"t": "part",
-"i": 1421,
-"how": "path",
-"d": [
-0.0,
-0.0,
--1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -150",
-"beam post -150 -1"
-],
-"corner": {
-"host": 6,
-"bracket": 1420,
-"tnut": 1422
-}
-},
-{
-"t": "part",
-"i": 1423,
-"how": "path",
-"d": [
-1.0,
--0.0,
--0.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 10.0,
-"own": [
-"beam -150",
-"beam post -150 -1"
-],
-"corner": {
-"host": 4,
-"bracket": 1420,
-"tnut": 1424
-}
 },
 {
 "t": "part",
@@ -15959,7 +15972,7 @@
 },
 {
 "t": "part",
-"i": 1011,
+"i": 1010,
 "how": "flex",
 "d": [
 0.0,
@@ -15973,7 +15986,7 @@
 },
 {
 "t": "part",
-"i": 1010,
+"i": 1009,
 "how": "bend",
 "d": [
 0.870912,
@@ -16044,6 +16057,1820 @@
 "pusher guide hanger -1",
 "pusher guide"
 ]
+},
+{
+"t": "part",
+"i": 966,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 941,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 950,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "sub",
+"parts": [
+949,
+952,
+954,
+955
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 949,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 955,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 952,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 954,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 965,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "стальная лента: заводится изгибом",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 956,
+"how": "flex",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "пружина",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 953,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 951,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "sub",
+"parts": [
+977,
+998
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 977,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 998,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+}
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 999,
+"how": "flex",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"flex": "головка оси: расклёпывается горячим инструментом на месте",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 1000,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 982,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 990,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 995,
+"how": "flex",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 993,
+"how": "flex",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"flex": "наконечник троса: заводится вместе с тросом",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 1001,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 978,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 979,
+"how": "path",
+"d": [
+-0.488538,
+-0.829304,
+0.271267
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 980,
+"how": "path",
+"d": [
+-0.861532,
+0.507704,
+-0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 981,
+"how": "flex",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "пружина",
+"node": "esc"
+},
+{
+"t": "part",
+"i": 550,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 1750,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame base",
+"O post"
+]
+},
+{
+"t": "part",
+"i": 678,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 2098,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame base",
+"detent pawl guide"
+]
+},
+{
+"t": "part",
+"i": 2099,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame base",
+"detent pawl guide"
+]
+},
+{
+"t": "part",
+"i": 645,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 1752,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"U-frame base",
+"lift guide plate"
+]
+},
+{
+"t": "part",
+"i": 1753,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"U-frame base",
+"lift guide plate"
+]
+},
+{
+"t": "part",
+"i": 658,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 612,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 611,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 682,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 2100,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame base",
+"detent link guide"
+]
+},
+{
+"t": "part",
+"i": 629,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 625,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 621,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 617,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 651,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 647,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 655,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 628,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 630,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 631,
+"how": "bend",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 624,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 626,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 627,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 620,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 622,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 623,
+"how": "bend",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 616,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 619,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 618,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 650,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 652,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 653,
+"how": "bend",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 646,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 648,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 649,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 654,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 656,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 657,
+"how": "bend",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "sub",
+"parts": [
+635,
+636,
+637
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 636,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 635,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+]
+},
+{
+"t": "part",
+"i": 637,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 660,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 661,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 598,
+"how": "path",
+"d": [
+-0.976982,
+0.20554,
+-0.057092
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 1503,
+"how": "path",
+"d": [
+-0.0,
+1.0,
+-0.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame arm and hammer post",
+"U-frame base"
+]
+},
+{
+"t": "part",
+"i": 686,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "sub",
+"parts": [
+688,
+689,
+690
+],
+"d": [
+1.0,
+0.0,
+0.0
+],
+"steps": [
+{
+"t": "part",
+"i": 689,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 688,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 690,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 692,
+"how": "bend",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 691,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"flex": "стопорное кольцо: надевается с разжимом",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 684,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 685,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 687,
+"how": "flex",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 683,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 679,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 644,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "uframe"
+},
+{
+"t": "sub",
+"parts": [
+608,
+638
+],
+"d": [
+0.0,
+0.0,
+1.0
+],
+"steps": [
+{
+"t": "part",
+"i": 608,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 638,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+}
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 607,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 2155,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"tape clamp",
+"tape slider MGN7C"
+]
+},
+{
+"t": "part",
+"i": 2156,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 6.0,
+"own": [
+"tape clamp",
+"tape slider MGN7C"
+]
+},
+{
+"t": "part",
+"i": 614,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 613,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 640,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 639,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 669,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe",
+"loose": true,
+"held_by": "lift bellcrank axle"
+},
+{
+"t": "part",
+"i": 675,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "uframe"
+},
+{
+"t": "sub",
+"parts": [
+664,
+665,
+666,
+667
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
+"t": "part",
+"i": 667,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 664,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+]
+},
+{
+"t": "part",
+"i": 665,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+},
+{
+"t": "part",
+"i": 666,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+]
+}
+],
+"node": "uframe"
+},
+{
+"t": "part",
+"i": 1465,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"ribbon post -1",
+"beam -20"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 2082,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame base",
+"lift drive bellcrank post"
+]
+},
+{
+"t": "part",
+"i": 2083,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "uframe",
+"fastener": true,
+"reach": 14.0,
+"own": [
+"U-frame base",
+"lift drive bellcrank post"
+]
+},
+{
+"t": "part",
+"i": 19,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "frame"
+},
+{
+"t": "part",
+"i": 1464,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 12.0,
+"own": [
+"ribbon post -1",
+"beam -20"
+]
+},
+{
+"t": "part",
+"i": 20,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "frame"
+},
+{
+"t": "part",
+"i": 521,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 525,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "sectors"
+},
+{
+"t": "sub",
+"parts": [
+513,
+1200
+],
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"steps": [
+{
+"t": "part",
+"i": 1200,
+"how": "path",
+"d": [
+0.134512,
+0.033394,
+0.990349
+]
+},
+{
+"t": "part",
+"i": 513,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+]
+}
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 1625,
+"how": "bench",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 7",
+"Y rod eye"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1627,
+"how": "bench",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 7",
+"Y rod eye"
+],
+"flex": "резьбовая вставка: вплавляется в деталь паяльником до того, как деталь ставят"
+},
+{
+"t": "part",
+"i": 1624,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 7",
+"Y rod eye"
+]
+},
+{
+"t": "part",
+"i": 1626,
+"how": "path",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"base plate 7",
+"Y rod eye"
+]
+},
+{
+"t": "part",
+"i": 515,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 2076,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 8.0,
+"own": [
+"W latch rack",
+"escapement rod Y"
+]
+},
+{
+"t": "part",
+"i": 2077,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 8.0,
+"own": [
+"W latch rack",
+"escapement rod Y"
+]
+},
+{
+"t": "part",
+"i": 514,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 2074,
+"how": "path",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"node": "sectors",
+"fastener": true,
+"reach": 8.0,
+"own": [
+"W wire bracket",
+"W follower bracket"
+]
+},
+{
+"t": "part",
+"i": 520,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 516,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 517,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 518,
+"how": "bend",
+"d": [
+-0.0,
+-0.0,
+-1.0
+],
+"flex": "пружина",
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 519,
+"how": "bend",
+"d": [
+-0.0,
+-1.0,
+-0.0
+],
+"flex": "наконечник троса: заводится вместе с тросом",
+"node": "sectors"
+},
+{
+"t": "part",
+"i": 8,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "frame"
+},
+{
+"t": "part",
+"i": 1387,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam post -20 -1",
+"frame side -1"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1434,
+"how": "bend",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -20",
+"beam post -20 -1"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1430,
+"how": "path",
+"d": [
+0.707107,
+0.0,
+-0.707107
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -20",
+"beam post -20 -1"
+]
+},
+{
+"t": "part",
+"i": 1431,
+"how": "path",
+"d": [
+0.0,
+0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -20",
+"beam post -20 -1"
+],
+"corner": {
+"host": 10,
+"bracket": 1430,
+"tnut": 1432
+}
+},
+{
+"t": "part",
+"i": 1433,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -20",
+"beam post -20 -1"
+],
+"corner": {
+"host": 8,
+"bracket": 1430,
+"tnut": 1434
+}
+},
+{
+"t": "part",
+"i": 4,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "frame"
+},
+{
+"t": "part",
+"i": 1382,
+"how": "bend",
+"d": [
+0.0,
+1.0,
+0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam post -150 -1",
+"frame side -1"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1424,
+"how": "bend",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -150",
+"beam post -150 -1"
+],
+"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
+},
+{
+"t": "part",
+"i": 1420,
+"how": "path",
+"d": [
+0.707107,
+0.0,
+-0.707107
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -150",
+"beam post -150 -1"
+]
+},
+{
+"t": "part",
+"i": 1421,
+"how": "path",
+"d": [
+0.0,
+0.0,
+-1.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -150",
+"beam post -150 -1"
+],
+"corner": {
+"host": 6,
+"bracket": 1420,
+"tnut": 1422
+}
+},
+{
+"t": "part",
+"i": 1423,
+"how": "path",
+"d": [
+1.0,
+-0.0,
+-0.0
+],
+"node": "frame",
+"fastener": true,
+"reach": 10.0,
+"own": [
+"beam -150",
+"beam post -150 -1"
+],
+"corner": {
+"host": 4,
+"bracket": 1420,
+"tnut": 1424
+}
 },
 {
 "t": "sub",
@@ -16992,363 +18819,6 @@
 },
 {
 "t": "part",
-"i": 966,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "esc"
-},
-{
-"t": "sub",
-"parts": [
-941,
-944,
-945,
-946
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 941,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 944,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 945,
-"how": "bend",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"flex": "наконечник троса: заводится вместе с тросом"
-},
-{
-"t": "part",
-"i": 946,
-"how": "bend",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"flex": "наконечник троса: заводится вместе с тросом"
-}
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 950,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "sub",
-"parts": [
-949,
-952,
-954,
-955
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 949,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 955,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 952,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 954,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 965,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "стальная лента: заводится изгибом",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 956,
-"how": "flex",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 953,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 951,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "sub",
-"parts": [
-977,
-998
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 977,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 998,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-]
-}
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 999,
-"how": "bend",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"flex": "головка оси: расклёпывается горячим инструментом на месте",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1000,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 982,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 990,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 995,
-"how": "flex",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 993,
-"how": "flex",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"flex": "наконечник троса: заводится вместе с тросом",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1001,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 978,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 979,
-"how": "path",
-"d": [
--0.488545,
--0.829297,
-0.271275
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 980,
-"how": "path",
-"d": [
--0.861532,
-0.507704,
--0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 981,
-"how": "flex",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 525,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "sectors"
-},
-{
-"t": "part",
 "i": 964,
 "how": "bend",
 "d": [
@@ -17358,1036 +18828,6 @@
 ],
 "flex": "стальная лента: заводится изгибом",
 "node": "esc"
-},
-{
-"t": "part",
-"i": 550,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 1750,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame base",
-"O post"
-]
-},
-{
-"t": "part",
-"i": 678,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 2098,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame base",
-"detent pawl guide"
-]
-},
-{
-"t": "part",
-"i": 2099,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame base",
-"detent pawl guide"
-]
-},
-{
-"t": "part",
-"i": 645,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 1752,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"U-frame base",
-"lift guide plate"
-]
-},
-{
-"t": "part",
-"i": 1753,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"U-frame base",
-"lift guide plate"
-]
-},
-{
-"t": "part",
-"i": 658,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 612,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 611,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 682,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 2100,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame base",
-"detent link guide"
-]
-},
-{
-"t": "part",
-"i": 629,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 625,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 621,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 617,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 651,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 647,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 655,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 628,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 630,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 631,
-"how": "bend",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 624,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 626,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 627,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 620,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 622,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 623,
-"how": "bend",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 616,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 619,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 618,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 650,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 652,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 653,
-"how": "bend",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 646,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 648,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 649,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 654,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 656,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 657,
-"how": "bend",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "sub",
-"parts": [
-635,
-636,
-637
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 636,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 635,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-]
-},
-{
-"t": "part",
-"i": 637,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 660,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 661,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 679,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 644,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "uframe"
-},
-{
-"t": "sub",
-"parts": [
-608,
-638
-],
-"d": [
-0.0,
-0.0,
-1.0
-],
-"steps": [
-{
-"t": "part",
-"i": 608,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
-"i": 638,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-}
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 607,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 2155,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 6.0,
-"own": [
-"tape clamp",
-"tape slider MGN7C"
-]
-},
-{
-"t": "part",
-"i": 2156,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 6.0,
-"own": [
-"tape clamp",
-"tape slider MGN7C"
-]
-},
-{
-"t": "part",
-"i": 614,
-"how": "flex",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 613,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 640,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 639,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 598,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 1503,
-"how": "path",
-"d": [
--0.0,
-1.0,
--0.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame arm and hammer post",
-"U-frame base"
-]
-},
-{
-"t": "part",
-"i": 689,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 683,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 686,
-"how": "path",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 684,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 685,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 687,
-"how": "flex",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 690,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 688,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 692,
-"how": "bend",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"flex": "пружина",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 691,
-"how": "bend",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"flex": "стопорное кольцо: надевается с разжимом",
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 669,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"loose": true,
-"held_by": "lift bellcrank axle"
-},
-{
-"t": "part",
-"i": 675,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "uframe"
-},
-{
-"t": "sub",
-"parts": [
-664,
-665,
-667
-],
-"d": [
--1.0,
--0.0,
--0.0
-],
-"steps": [
-{
-"t": "part",
-"i": 665,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-]
-},
-{
-"t": "part",
-"i": 667,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-]
-},
-{
-"t": "part",
-"i": 664,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-]
-}
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 666,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "uframe"
-},
-{
-"t": "part",
-"i": 1465,
-"how": "bend",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"ribbon post -1",
-"beam -20"
-],
-"flex": "Т-гайка: заводится в паз профиля и встаёт поворотом"
-},
-{
-"t": "part",
-"i": 2082,
-"how": "path",
-"d": [
--0.0,
--0.0,
--1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame base",
-"lift drive bellcrank post"
-]
-},
-{
-"t": "part",
-"i": 2083,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "uframe",
-"fastener": true,
-"reach": 14.0,
-"own": [
-"U-frame base",
-"lift drive bellcrank post"
-]
-},
-{
-"t": "part",
-"i": 19,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame"
-},
-{
-"t": "part",
-"i": 1464,
-"how": "path",
-"d": [
--0.0,
--0.0,
-1.0
-],
-"node": "frame",
-"fastener": true,
-"reach": 12.0,
-"own": [
-"ribbon post -1",
-"beam -20"
-]
-},
-{
-"t": "part",
-"i": 20,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "frame"
 },
 {
 "t": "part",
@@ -18635,6 +19075,9 @@
 "t": "sub",
 "parts": [
 943,
+944,
+945,
+946,
 963,
 969,
 976
@@ -18684,6 +19127,38 @@
 1.0,
 0.0
 ]
+},
+{
+"t": "part",
+"i": 944,
+"how": "path",
+"d": [
+0.0,
+1.0,
+0.0
+]
+},
+{
+"t": "part",
+"i": 945,
+"how": "bend",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
+},
+{
+"t": "part",
+"i": 946,
+"how": "bend",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"flex": "наконечник троса: заводится вместе с тросом"
 }
 ],
 "node": "esc"
@@ -18902,6 +19377,18 @@
 },
 {
 "t": "part",
+"i": 1002,
+"how": "flex",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"flex": "пружина",
+"node": "esc"
+},
+{
+"t": "part",
 "i": 895,
 "how": "path",
 "d": [
@@ -19082,6 +19569,29 @@
 },
 {
 "t": "part",
+"i": 948,
+"how": "path",
+"d": [
+-1.0,
+-0.0,
+-0.0
+],
+"node": "esc"
+},
+{
+"t": "part",
+"i": 947,
+"how": "bend",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"flex": "пружина",
+"node": "esc"
+},
+{
+"t": "part",
 "i": 903,
 "how": "path",
 "d": [
@@ -19113,52 +19623,6 @@
 1.0
 ],
 "flex": "стопорное кольцо: надевается с разжимом",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1002,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 1003,
-"how": "flex",
-"d": [
-0.0,
-1.0,
-0.0
-],
-"flex": "пружина",
-"node": "esc"
-},
-{
-"t": "part",
-"i": 948,
-"how": "path",
-"d": [
--1.0,
--0.0,
--0.0
-],
-"node": "esc"
-},
-{
-"t": "part",
-"i": 947,
-"how": "bend",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"flex": "пружина",
 "node": "esc"
 },
 {
@@ -19232,6 +19696,17 @@
 },
 {
 "t": "part",
+"i": 1048,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
+],
+"node": "ribbon"
+},
+{
+"t": "part",
 "i": 1049,
 "how": "path",
 "d": [
@@ -19243,18 +19718,7 @@
 },
 {
 "t": "part",
-"i": 1050,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "ribbon"
-},
-{
-"t": "part",
-"i": 1043,
+"i": 1042,
 "how": "path",
 "d": [
 0.0,
@@ -19282,7 +19746,7 @@
 },
 {
 "t": "part",
-"i": 1042,
+"i": 1041,
 "how": "path",
 "d": [
 0.0,
@@ -19310,7 +19774,7 @@
 },
 {
 "t": "part",
-"i": 1052,
+"i": 1051,
 "how": "path",
 "d": [
 0.0,
@@ -19321,7 +19785,7 @@
 },
 {
 "t": "part",
-"i": 1045,
+"i": 1044,
 "how": "path",
 "d": [
 0.0,
@@ -19350,8 +19814,8 @@
 {
 "t": "sub",
 "parts": [
-1047,
-1048
+1046,
+1047
 ],
 "d": [
 0.0,
@@ -19361,7 +19825,7 @@
 "steps": [
 {
 "t": "part",
-"i": 1047,
+"i": 1046,
 "how": "path",
 "d": [
 0.0,
@@ -19371,7 +19835,7 @@
 },
 {
 "t": "part",
-"i": 1048,
+"i": 1047,
 "how": "path",
 "d": [
 -0.0,
@@ -19384,7 +19848,7 @@
 },
 {
 "t": "part",
-"i": 1051,
+"i": 1050,
 "how": "path",
 "d": [
 0.0,
@@ -19395,7 +19859,7 @@
 },
 {
 "t": "part",
-"i": 1053,
+"i": 1052,
 "how": "bend",
 "d": [
 0.0,
@@ -19407,7 +19871,7 @@
 },
 {
 "t": "part",
-"i": 1046,
+"i": 1045,
 "how": "path",
 "d": [
 0.0,
@@ -21925,22 +22389,22 @@
 "steps": [
 {
 "t": "part",
-"i": 1171,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-]
-},
-{
-"t": "part",
 "i": 14,
 "how": "path",
 "d": [
 1.0,
 0.0,
 0.0
+]
+},
+{
+"t": "part",
+"i": 1171,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ]
 },
 {
@@ -22238,28 +22702,6 @@
 },
 {
 "t": "part",
-"i": 883,
-"how": "path",
-"d": [
-1.0,
-0.0,
-0.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
-"i": 916,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
 "i": 876,
 "how": "path",
 "d": [
@@ -22330,6 +22772,28 @@
 "carriage end plate +1",
 "paper rest arm +1"
 ]
+},
+{
+"t": "part",
+"i": 883,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
+"i": 916,
+"how": "path",
+"d": [
+1.0,
+0.0,
+0.0
+],
+"node": "carriage"
 },
 {
 "t": "part",
@@ -22741,17 +23205,6 @@
 },
 {
 "t": "part",
-"i": 937,
-"how": "path",
-"d": [
-0.0,
-0.0,
-1.0
-],
-"node": "carriage"
-},
-{
-"t": "part",
 "i": 919,
 "how": "path",
 "d": [
@@ -22769,6 +23222,17 @@
 -1.0,
 -0.0,
 -0.0
+],
+"node": "carriage"
+},
+{
+"t": "part",
+"i": 937,
+"how": "path",
+"d": [
+0.0,
+0.0,
+1.0
 ],
 "node": "carriage"
 },
@@ -31440,7 +31904,7 @@
 },
 {
 "t": "part",
-"i": 1067,
+"i": 1066,
 "how": "path",
 "d": [
 1.0,
@@ -31495,7 +31959,7 @@
 },
 {
 "t": "part",
-"i": 2224,
+"i": 2250,
 "how": "bend",
 "d": [
 0.0,
@@ -31507,7 +31971,7 @@
 },
 {
 "t": "part",
-"i": 2228,
+"i": 2254,
 "how": "bend",
 "d": [
 1.0,
@@ -31519,7 +31983,7 @@
 },
 {
 "t": "part",
-"i": 2227,
+"i": 2253,
 "how": "bend",
 "d": [
 0.0,
@@ -31531,7 +31995,7 @@
 },
 {
 "t": "part",
-"i": 2230,
+"i": 2256,
 "how": "bend",
 "d": [
 1.0,
@@ -31543,7 +32007,7 @@
 },
 {
 "t": "part",
-"i": 2229,
+"i": 2255,
 "how": "bend",
 "d": [
 -1.0,
@@ -31555,7 +32019,7 @@
 },
 {
 "t": "part",
-"i": 2213,
+"i": 2239,
 "how": "bend",
 "d": [
 0.0,
@@ -31567,7 +32031,7 @@
 },
 {
 "t": "part",
-"i": 2219,
+"i": 2245,
 "how": "bend",
 "d": [
 -0.0,
@@ -31579,7 +32043,7 @@
 },
 {
 "t": "part",
-"i": 2220,
+"i": 2246,
 "how": "bend",
 "d": [
 -0.0,
@@ -31591,7 +32055,7 @@
 },
 {
 "t": "part",
-"i": 2218,
+"i": 2244,
 "how": "bend",
 "d": [
 -0.0,
@@ -31603,7 +32067,7 @@
 },
 {
 "t": "part",
-"i": 2221,
+"i": 2247,
 "how": "bend",
 "d": [
 0.0,
@@ -31615,19 +32079,19 @@
 },
 {
 "t": "part",
-"i": 2216,
+"i": 2242,
 "how": "bend",
 "d": [
-0.0,
-1.0,
-0.0
+-0.704298,
+0.589073,
+0.396178
 ],
 "flex": "оболочка троса: укладывается по трассе",
 "node": "sheath"
 },
 {
 "t": "part",
-"i": 2214,
+"i": 2240,
 "how": "bend",
 "d": [
 0.0,
@@ -31639,7 +32103,7 @@
 },
 {
 "t": "part",
-"i": 2215,
+"i": 2241,
 "how": "bend",
 "d": [
 0.0,
@@ -31651,7 +32115,7 @@
 },
 {
 "t": "part",
-"i": 2222,
+"i": 2248,
 "how": "bend",
 "d": [
 -0.595736,
@@ -31663,7 +32127,7 @@
 },
 {
 "t": "part",
-"i": 2225,
+"i": 2251,
 "how": "bend",
 "d": [
 0.013935,
@@ -31675,7 +32139,7 @@
 },
 {
 "t": "part",
-"i": 2226,
+"i": 2252,
 "how": "bend",
 "d": [
 -1.0,
@@ -31687,7 +32151,7 @@
 },
 {
 "t": "part",
-"i": 2223,
+"i": 2249,
 "how": "bend",
 "d": [
 -1.0,
@@ -31699,7 +32163,7 @@
 },
 {
 "t": "part",
-"i": 2217,
+"i": 2243,
 "how": "bend",
 "d": [
 0.0,
@@ -31711,7 +32175,7 @@
 },
 {
 "t": "part",
-"i": 1044,
+"i": 1043,
 "how": "bend",
 "flex": "лента пишущая: расходный материал, заправляется последней",
 "d": [
@@ -31736,7 +32200,7 @@
 "подузел (2): grub k17 R0, plate k17",
 "подузел (2): grub k18 R0, plate k18",
 "подузел (2): grub k19 R0, plate k19",
-"поворот: back lever B на 30°",
+"поворот: back lever B на -15°",
 "подузел (2): grub k110 R0, plate k110",
 "подузел (2): grub k36 R0, plate k36",
 "подузел (2): Y rod eye, escapement rod Y",
@@ -31771,13 +32235,13 @@
 "на верстаке: 42 шагов — на shuttle",
 "на верстаке: ribbon link rivet — на ribbon link",
 "на верстаке: 15 шагов — на carriage end plate -1",
-"на верстаке: 2 шагов — на lift drive bellcrank",
 "на верстаке: 10 шагов — на carriage post lo -1",
+"на верстаке: 3 шагов — на lift drive bellcrank post",
+"на верстаке: 2 шагов — на hammer sear pin",
 "на верстаке: bearing 608 z80 — на bearing 608 z102",
 "на верстаке: memory holding pawl — на memory lever M",
 "на верстаке: 3 шагов — на escapement stop",
-"на верстаке: 3 шагов — на escapement wheel and pinion",
-"на верстаке: 3 шагов — на escapement bracket",
+"на верстаке: 6 шагов — на escapement bracket",
 "на верстаке: 6 шагов — на H bracket",
 "на верстаке: cam rod ribbon — на cam rod guide",
 "на верстаке: cam rod hammer — на cam rod ribbon",
@@ -31794,11 +32258,10 @@
 "на верстаке: 2 шагов — на lever k110",
 "на верстаке: 7 шагов — на lever space6",
 "на верстаке: 2 шагов — на pusher guide",
-"на верстаке: 2 шагов — на W wire bracket",
 "на верстаке: 5 шагов — на motor cheek 175",
 "на верстаке: 3 шагов — на cycle stop latch post",
 "на верстаке: 4 шагов — на frame front"
 ],
-"time": 5443,
+"time": 1485,
 "warm": false
 }

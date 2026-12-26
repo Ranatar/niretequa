@@ -5147,7 +5147,7 @@
 "mat": "PETG",
 "note": "кронштейн оболочки троса W и собачки тяги Y на стойке повторителя W; стенка вдоль площадки тяги — от проворота (ред. 0.14); с ним одной деталью — стойка собачки тяги Y с осью и упором оболочки (ред. 0.17)",
 "mov": "fixed",
-"nv": 140
+"nv": 134
 },
 {
 "name": "W latch rack",
@@ -5173,11 +5173,11 @@
 "name": "W latch axle",
 "group": "sectors",
 "kind": "buy",
-"bom": "rod2x9",
+"bom": "rivet2x9",
 "mat": "сталь",
-"note": "ось собачки тяги Y (ред. 0.17)",
+"note": "ось собачки тяги Y: штифт 2×9 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)",
 "mov": "fixed",
-"nv": 24
+"nv": 64
 },
 {
 "name": "W latch spring",
@@ -5667,7 +5667,7 @@
 "mat": "PETG",
 "note": "к основанию — 1 винт М3×8 потайных снизу сквозь основание во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 137
+"nv": 132
 },
 {
 "name": "selector bar l1",
@@ -6443,7 +6443,7 @@
 "name": "rotate drive link",
 "group": "uframe",
 "kind": "cut",
-"bom": "strip3x1_5",
+"bom": "strip3x1",
 "mat": "сталь",
 "note": "тяга от качалки к ведущей планке, палец в пазу качалки",
 "mov": "wtree",
@@ -8647,7 +8647,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "cycle",
-"nv": 1566
+"nv": 1594
 },
 {
 "name": "read rocker",
@@ -9435,9 +9435,9 @@
 "kind": "print",
 "bom": "esc_bracket",
 "mat": "PETG",
-"note": "кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм",
+"note": "кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм; с ним одной деталью стойка пружины возврата M (ред. 0.18g)",
 "mov": "fixed",
-"nv": 440
+"nv": 476
 },
 {
 "name": "escapement dog",
@@ -10020,16 +10020,6 @@
 "nv": 72
 },
 {
-"name": "M return spring post",
-"group": "esc",
-"kind": "print",
-"bom": "esc_mret_post",
-"mat": "PETG",
-"note": "стойка пружины возврата M на средней плите кронштейна спуска (ред. 0.17)",
-"mov": "fixed",
-"nv": 24
-},
-{
 "name": "memory lever M return spring",
 "group": "esc",
 "kind": "buy",
@@ -10327,7 +10317,7 @@
 "mat": "PETG",
 "note": "кулачок включателя спуска на цикловом валу (ред. 0.17)",
 "mov": "cycle",
-"nv": 1542
+"nv": 1570
 },
 {
 "name": "escR follower",
@@ -10545,9 +10535,9 @@
 "kind": "print",
 "bom": "barrel",
 "mat": "PETG",
-"note": "барабан Ø120×38 мм: стакан с дном; крышка отдельно, на винтах",
+"note": "барабан Ø120×38 мм: стакан с дном; под крышкой стенка 3,5 мм; крышка отдельно, на винтах; дно привинчено к шестерне (ред. 0.18g)",
 "mov": "train",
-"nv": 448
+"nv": 779
 },
 {
 "name": "spring barrel lid",
@@ -10555,7 +10545,7 @@
 "kind": "print",
 "bom": "barrel_lid",
 "mat": "PETG",
-"note": "крышка барабана, на шести винтах М3",
+"note": "крышка барабана, на шести потайных винтах М2×10 в стенку (ред. 0.18g)",
 "mov": "train",
 "nv": 256
 },
@@ -10685,7 +10675,7 @@
 "kind": "print",
 "bom": "gear_barrel",
 "mat": "PETG",
-"note": "m = 1,5; ширина 9,8 мм (ред. 0.14; было 8)",
+"note": "m = 1,5; ширина 10 мм, вплотную к дну барабана, шесть винтов М3 из барабана (ред. 0.18g)",
 "mov": "train",
 "nv": 3840
 },
@@ -10837,7 +10827,7 @@
 "mat": "PETG",
 "note": "тормозная шайба регулятора на стойке (два самореза в основание); левая опора оси; винт уставки скорости; к основанию — 2 винта М3×8 потайных снизу сквозь основание во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 347
+"nv": 359
 },
 {
 "name": "governor brake pad",
@@ -10997,7 +10987,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "cycle",
-"nv": 1644
+"nv": 1664
 },
 {
 "name": "cam rotate return",
@@ -11020,6 +11010,16 @@
 "nv": 1472
 },
 {
+"name": "cycle stop arm pin",
+"group": "drive",
+"kind": "buy",
+"bom": "pin2x14",
+"mat": "сталь",
+"note": "штифт 2×14 сквозь ступицу рычага останова и цикловой вал (ред. 0.18g)",
+"mov": "cycle",
+"nv": 32
+},
+{
 "name": "cycle stop arm",
 "group": "drive",
 "kind": "print",
@@ -11027,7 +11027,7 @@
 "mat": "PETG",
 "note": "",
 "mov": "cycle",
-"nv": 120
+"nv": 189
 },
 {
 "name": "cycle stop latch",
@@ -22128,6 +22128,266 @@
 "note": "резьбовая вставка M3: case seam plate 071 — case bay hood (ред. 0.16b, fasteners.py)",
 "mov": "fixed",
 "nv": 80
+},
+{
+"name": "grub M3 0453",
+"group": "drive",
+"kind": "buy",
+"bom": "grubM3x8",
+"mat": "сталь",
+"note": "установочный винт M3×8 с плоским концом: cam read — cycle shaft (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 44
+},
+{
+"name": "insert M3 0453",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3 под установочный винт: cam read — cycle shaft (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 80
+},
+{
+"name": "grub M3 0454",
+"group": "drive",
+"kind": "buy",
+"bom": "grubM3x8",
+"mat": "сталь",
+"note": "установочный винт M3×8 с плоским концом: cam escR — cycle shaft (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 44
+},
+{
+"name": "insert M3 0454",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3 под установочный винт: cam escR — cycle shaft (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 80
+},
+{
+"name": "grub M3 0455",
+"group": "drive",
+"kind": "buy",
+"bom": "grubM3x4",
+"mat": "сталь",
+"note": "установочный винт M3×4 с плоским концом: cam ribbon — cycle shaft (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 44
+},
+{
+"name": "insert M3 0455",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3 под установочный винт: cam ribbon — cycle shaft (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 80
+},
+{
+"name": "screw M2 0456",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM2x14csk",
+"mat": "сталь",
+"note": "винт M2×14 потайной: cam hammer — cam rotate (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 132
+},
+{
+"name": "screw M2 0457",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM2x14csk",
+"mat": "сталь",
+"note": "винт M2×14 потайной: cam hammer — cam rotate (ред. 0.16b, fasteners.py)",
+"mov": "cycle",
+"nv": 132
+},
+{
+"name": "screw M3 0458",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 132
+},
+{
+"name": "insert M3 0458",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 80
+},
+{
+"name": "screw M3 0459",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 132
+},
+{
+"name": "insert M3 0459",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 80
+},
+{
+"name": "screw M3 0460",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 132
+},
+{
+"name": "insert M3 0460",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 80
+},
+{
+"name": "screw M3 0461",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 132
+},
+{
+"name": "insert M3 0461",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 80
+},
+{
+"name": "screw M3 0462",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 132
+},
+{
+"name": "insert M3 0462",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 80
+},
+{
+"name": "screw M3 0463",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 132
+},
+{
+"name": "insert M3 0463",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3: spring barrel — barrel gear (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 80
+},
+{
+"name": "screw M2 0464",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 124
+},
+{
+"name": "screw M2 0465",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 124
+},
+{
+"name": "screw M2 0466",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 124
+},
+{
+"name": "screw M2 0467",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 124
+},
+{
+"name": "screw M2 0468",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 124
+},
+{
+"name": "screw M2 0469",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
+"mov": "train",
+"nv": 124
 },
 {
 "name": "sheath G",
