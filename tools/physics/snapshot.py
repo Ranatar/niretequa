@@ -15,6 +15,8 @@ import rcache as RC
 import numpy as np
 from scipy.spatial import cKDTree
 import parts as PT, params as P, scenarios as SC, contacts as CT, geo, escape as E
+import springlegs
+springlegs.OFF[0] = True             # rev. 0.19: without the torsion springs' legs and their holes (see there)
 
 
 def kabsch(A, B):

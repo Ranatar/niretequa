@@ -39,7 +39,7 @@ def deformable(S):
         if (p['kind'] == 'ref' or 'spring' in p['name'] or p['name'] == 'mainspring') and not p['name'].startswith('governor leaf spring') \
                 and p['name'] not in U.RIGID_NAMES:
             dfm.add(p['name'])
-        if p['name'].startswith(('sheath ', 'read cord ', 'read slide cord ', 'H slide cord', 'wire cord ')):     # rev. 0.17a: housings, cords
+        if p['name'].startswith(('winding chain', 'sheath ', 'read cord ', 'read slide cord ', 'H slide cord', 'wire cord ')):     # rev. 0.17a: housings, cords
             dfm.add(p['name'])
     return dfm, bad
 

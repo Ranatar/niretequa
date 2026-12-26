@@ -52,6 +52,15 @@ def props(S, f_big=FILL_BIG, f_small=1.0):
             m = 7850.0 * mj['b'] * mj['t'] * mj['L'] * 1e-9
             tm.density = m / max(vol, 1e-12)
             how = 'strip 32x0.8, L motor.json'
+        elif p['name'] == 'rear mainspring':     # rev. 0.19
+            mj = json.load(open(os.path.join(paths.MODEL, 'motor.json')))['spring']
+            m = 7850.0 * mj['b2'] * mj['t2'] * mj['L2'] * 1e-9
+            tm.density = m / max(vol, 1e-12)
+            how = 'strip, L motor.json'
+        elif p['name'] == 'winding chain':       # rev. 0.19: 05B-1, catalogue
+            m = 0.18 * 62 * 0.008
+            tm.density = m / max(vol, 1e-12)
+            how = 'chain 0.18 kg/m'
         elif (p['bom'] or '') in CATALOG_KG:   # rev. 0.16d: a carriage of a linear guide is not solid steel (catalogue mass)
             m = CATALOG_KG[p['bom']]
             tm.density = m / max(vol, 1e-12)

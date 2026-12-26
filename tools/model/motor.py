@@ -263,13 +263,23 @@ chars_turns = N_turns * ratio
 # rev. 0.14 stage 2b: with the brake every character takes one turn of the shaft whatever the spring's torque, so the
 # characters per wind are the barrel's turns above M_need times the ratio; the spring's torque taken linear over its
 # turns from M_max (fully wound) to nothing (an assumption: the curve of a spiral spring in its barrel is to be measured)
-turns_usable = N_turns * max(0.0, 1.0 - M_need / M_max)
+# rev. 0.19: the second spring, in series (the rear arbor drives the front one by a chain 1 : 1): the torque is the same in
+# both, the turns add up; wound until the first of the two is full
+R2 = PT.REAR; Rb2, Ra2, t2, b2 = R2['r'] - 2.5, R2['Ra'], R2['t'], R2['b']
+L2 = math.pi * (Rb2 ** 2 - Ra2 ** 2) / 2 / t2
+N2 = (math.sqrt(L2 * t2 / math.pi + Ra2 ** 2) - Ra2) / t2 - (Rb2 - math.sqrt(Rb2 ** 2 - L2 * t2 / math.pi)) / t2
+M_max2 = SIG * b2 * t2 ** 2 / 6 / 1000.0
+M_top = min(M_max, M_max2)
+turns_front = N_turns * max(0.0, M_top - M_need) / M_max
+turns_rear = N2 * max(0.0, M_top - M_need) / M_max2
+turns_usable = turns_front + turns_rear
+chars_front = turns_front * ratio             # what the front spring alone gave (rev. 0.18i)
 chars_usable = turns_usable * ratio
 M_need_old = TAU_FAN * ratio / ETA_TRAIN           # rev. 0.14 before stage 2b: 18.5 mN m at the shaft
 chars_usable_old = N_turns * (1.0 - M_need_old / M_max) * ratio
-WIND = 3.0                                  # crank gear reduction
-crank_turns = N_turns * WIND
-crank_force = M_max / WIND / 0.085          # N at the 85 mm handle
+WIND = PT.WINDG['ratio']                    # crank gear reduction
+crank_turns = turns_usable * WIND            # rev. 0.19: from the last full character to full
+crank_force = M_top / WIND / 0.085          # N at the 85 mm handle
 
 _w = np.array([weight(it) for _, _, it in chars])
 E_read_avg = float(np.sum(_w * np.array([e_read(it) for _, _, it in chars])) / _w.sum())
@@ -279,7 +289,9 @@ res = dict(rot={k: round(v, 1) for k, v in rot.items()}, lift={k: round(v, 1) fo
            I_rot=I_rot * 1e6, m_lift=m_lift * 1000,
            table=[{k: float(v) for k, v in r.items()} for r in table], pick={k: float(v) for k, v in pick.items()},
            tau_C=tau_C, E_char=E_char, ratio=ratio, tau_barrel=tau_barrel, eta=ETA, E_hammer=E_HAMMER,
-           spring=dict(Rb=Rb, Ra=Ra, L=Lsp, b=bsp, t=tsp, turns=N_turns, U_theory=U_theory, U_use=U_use, M_max=M_max, M_avg=M_avg),
+           spring=dict(Rb=Rb, Ra=Ra, L=Lsp, b=bsp, t=tsp, turns=N_turns, U_theory=U_theory, U_use=U_use, M_max=M_max, M_avg=M_avg,
+                       Rb2=Rb2, Ra2=Ra2, L2=L2, b2=b2, t2=t2, turns2=N2, M_max2=M_max2, M_top=M_top, chain_N=1000 * M_top / PT.CHAIN['R'],
+                       turns_front=turns_front, turns_rear=turns_rear, chars_front=chars_front),
            chars_energy=chars_energy, M_need=M_need, chars_turns=chars_turns, crank_turns=crank_turns, crank_force=crank_force,
            I_old=2174.0, cps_avg=1 / pick['avg'], cps_worst=1 / pick['worst'], cps_light=1 / pick['light'],
            compare=compare, worst_k=WORST_K, J0=J0, pick_old={k: float(v) for k, v in pick_old.items()},

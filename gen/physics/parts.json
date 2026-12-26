@@ -10613,9 +10613,69 @@
 "name": "barrel arbor",
 "group": "drive",
 "kind": "buy",
-"bom": "rod10x100",
+"bom": "rod10x90",
 "mat": "сталь",
-"note": "вал 10 мм — ось барабана",
+"note": "вал 10 мм — ось переднего барабана; её вращает цепь от заднего (ред. 0.19)",
+"mov": "fixed",
+"nv": 48
+},
+{
+"name": "rear barrel",
+"group": "drive",
+"kind": "print",
+"bom": "barrel2",
+"mat": "PETG",
+"note": "задний барабан Ø96×50 мм: стакан, дно справа привинчено к колесу завода; ручка вращает сам барабан (ред. 0.19)",
+"mov": "fixed",
+"nv": 800
+},
+{
+"name": "rear barrel lid",
+"group": "drive",
+"kind": "print",
+"bom": "barrel2_lid",
+"mat": "PETG",
+"note": "крышка заднего барабана, на шести потайных винтах М2×10 в стенку (ред. 0.19)",
+"mov": "fixed",
+"nv": 256
+},
+{
+"name": "rear mainspring",
+"group": "drive",
+"kind": "buy",
+"bom": "mainspring2",
+"mat": "сталь",
+"note": "вторая заводная пружина 44×0,7 мм, около 4,6 м; сталь 2000 МПа (ред. 0.19)",
+"mov": "fixed",
+"nv": 192
+},
+{
+"name": "barrel arbor clip front",
+"group": "drive",
+"kind": "buy",
+"bom": "eclip8",
+"mat": "сталь",
+"note": "шайба стопорная 8 мм на оси барабана, снаружи левой щеки (ред. 0.19)",
+"mov": "fixed",
+"nv": 112
+},
+{
+"name": "barrel arbor clip rear",
+"group": "drive",
+"kind": "buy",
+"bom": "eclip8",
+"mat": "сталь",
+"note": "шайба стопорная 8 мм на оси барабана, снаружи левой щеки (ред. 0.19)",
+"mov": "fixed",
+"nv": 112
+},
+{
+"name": "rear arbor",
+"group": "drive",
+"kind": "buy",
+"bom": "rod10x90",
+"mat": "сталь",
+"note": "вал 10 мм — ось заднего барабана: внутренний конец пружины вращает его, звёздочка на нём ведёт цепь (ред. 0.19)",
 "mov": "fixed",
 "nv": 48
 },
@@ -10623,21 +10683,21 @@
 "name": "winding gear",
 "group": "drive",
 "kind": "buy",
-"bom": "gear54_m15_steel",
+"bom": "gear45_m15_steel",
 "mat": "сталь",
-"note": "колесо 54 зуба m 1,5, ширина 6 мм, сталь, покупное (ред. 0.14)",
+"note": "колесо завода 45 зубьев m 1,5, ширина 6 мм, сталь, на шести винтах М3 на дне заднего барабана (ред. 0.19; было 54 на оси)",
 "mov": "fixed",
-"nv": 2592
+"nv": 2224
 },
 {
 "name": "winding pinion",
 "group": "drive",
 "kind": "buy",
-"bom": "pinion18_m15_steel",
+"bom": "pinion15_m15_steel",
 "mat": "сталь",
-"note": "шестерня 18 зубьев m 1,5, ширина 6 мм, сталь, покупная (ред. 0.14)",
+"note": "шестерня завода 15 зубьев m 1,5, сталь, напрессована на ось ручки (ред. 0.19)",
 "mov": "fixed",
-"nv": 936
+"nv": 828
 },
 {
 "name": "winding ratchet",
@@ -10645,7 +10705,7 @@
 "kind": "cut",
 "bom": "ratchet20_3mm",
 "mat": "сталь",
-"note": "храповик завода: 20 зубьев, Ø42, сталь 3 мм, на оси барабана, двумя штифтами к колесу завода (ред. 0.17)",
+"note": "храповик завода: 20 зубьев, Ø42, сталь 3 мм, двумя штифтами к колесу завода; ось заднего барабана проходит сквозь него свободно (ред. 0.17, 0.19)",
 "mov": "fixed",
 "nv": 192
 },
@@ -10663,9 +10723,9 @@
 "name": "winding click pin",
 "group": "drive",
 "kind": "buy",
-"bom": "rod4x27",
+"bom": "rod4x15",
 "mat": "сталь",
-"note": "ось собачки 4 мм, запрессована в щёку двигателя; вдоль оси собачку держат пружина и торец колеса завода (ред. 0.17)",
+"note": "ось собачки 4 мм, запрессована в правую щёку заднего барабана; вдоль оси собачку держат пружина и торец колеса завода (ред. 0.17)",
 "mov": "fixed",
 "nv": 32
 },
@@ -10700,14 +10760,24 @@
 "nv": 24
 },
 {
-"name": "winding pinion axle",
+"name": "winding crank axle",
 "group": "drive",
 "kind": "buy",
-"bom": "rod6x40",
+"bom": "rod8x48",
 "mat": "сталь",
-"note": "ось шестерни завода 6 мм, запрессована в щёку двигателя (ред. 0.15)",
+"note": "ось ручки завода 8 мм: вращается в правой щеке заднего барабана, выходит из стенки в сердцевине кроны (ред. 0.19)",
 "mov": "fixed",
 "nv": 48
+},
+{
+"name": "winding crank clip",
+"group": "drive",
+"kind": "buy",
+"bom": "eclip7",
+"mat": "сталь",
+"note": "шайба стопорная 7 мм на оси ручки, снаружи щеки (ред. 0.19)",
+"mov": "fixed",
+"nv": 80
 },
 {
 "name": "winding crank",
@@ -10715,9 +10785,89 @@
 "kind": "print",
 "bom": "crank",
 "mat": "PETG",
-"note": "ручка завода R 85 мм; храповик с собачкой на оси барабана",
+"note": "ручка завода R 85 мм, на оси винтом М3 (ред. 0.19)",
 "mov": "fixed",
-"nv": 158
+"nv": 187
+},
+{
+"name": "rear cheek left",
+"group": "drive",
+"kind": "print",
+"bom": "rear_cheek_l",
+"mat": "PETG",
+"note": "левая щека заднего барабана: между брусьями рамы, винты М5 в пазы (ред. 0.19)",
+"mov": "fixed",
+"nv": 140
+},
+{
+"name": "rear cheek right",
+"group": "drive",
+"kind": "print",
+"bom": "rear_cheek_r",
+"mat": "PETG",
+"note": "правая щека заднего барабана: между стойками брусьев, винты М5 в пазы; в ней ось барабана, ось ручки и ось собачки завода (ред. 0.19)",
+"mov": "fixed",
+"nv": 362
+},
+{
+"name": "chain wheel front",
+"group": "drive",
+"kind": "buy",
+"bom": "sprocket05B_17",
+"mat": "сталь",
+"note": "звёздочка 05B, 17 зубьев, ступица Ø32, отверстие 10 мм (ред. 0.19)",
+"mov": "fixed",
+"nv": 748
+},
+{
+"name": "chain wheel pin front",
+"group": "drive",
+"kind": "buy",
+"bom": "pin3x32",
+"mat": "сталь",
+"note": "штифт 3×32 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)",
+"mov": "fixed",
+"nv": 32
+},
+{
+"name": "chain wheel rear",
+"group": "drive",
+"kind": "buy",
+"bom": "sprocket05B_17",
+"mat": "сталь",
+"note": "звёздочка 05B, 17 зубьев, ступица Ø32, отверстие 10 мм (ред. 0.19)",
+"mov": "fixed",
+"nv": 748
+},
+{
+"name": "chain wheel pin rear",
+"group": "drive",
+"kind": "buy",
+"bom": "pin3x32",
+"mat": "сталь",
+"note": "штифт 3×32 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)",
+"mov": "fixed",
+"nv": 32
+},
+{
+"name": "barrel arbor sleeve",
+"group": "drive",
+"kind": "buy",
+"bom": "tube14x10x15.6",
+"mat": "сталь",
+"note": "втулка на оси переднего барабана между щекой и звёздочкой (ред. 0.19)",
+"mov": "fixed",
+"nv": 96
+},
+{
+"name": "winding chain",
+"group": "drive",
+"kind": "buy",
+"bom": "chain05B_62",
+"mat": "сталь",
+"note": "роликовая цепь 05B-1, шаг 8 мм, 62 звена, с замком: ось заднего барабана вращает ось переднего (ред. 0.19)",
+"mov": "fixed",
+"nv": 12896
 },
 {
 "name": "barrel gear",
@@ -11287,7 +11437,7 @@
 "mat": "PETG",
 "note": "щёка двигателя; печатается плашмя целиком (ред. 0.16b: была из двух частей встык); к основанию — 2 винта М3×8 потайных снизу сквозь основание во вставки М3×4 в лапках (ред. 0.16b)",
 "mov": "fixed",
-"nv": 269
+"nv": 375
 },
 {
 "name": "lay shaft bearing",
@@ -12207,7 +12357,7 @@
 "mat": "PETG",
 "note": "стенка корпуса; орнамент — серебром, сменой прутка на высоте лица",
 "mov": "fixed",
-"nv": 1108
+"nv": 650
 },
 {
 "name": "case right wall 1 inlay",
@@ -12217,7 +12367,7 @@
 "mat": "PETG серебристый",
 "note": "",
 "mov": "fixed",
-"nv": 2859
+"nv": 2922
 },
 {
 "name": "case right wall 2",
@@ -12227,7 +12377,7 @@
 "mat": "PETG",
 "note": "стенка корпуса; орнамент — серебром, сменой прутка на высоте лица",
 "mov": "fixed",
-"nv": 944
+"nv": 1124
 },
 {
 "name": "case right wall 2 inlay",
@@ -12237,7 +12387,7 @@
 "mat": "PETG серебристый",
 "note": "",
 "mov": "fixed",
-"nv": 5680
+"nv": 19930
 },
 {
 "name": "case right wall 3",
@@ -12287,7 +12437,7 @@
 "mat": "PETG",
 "note": "стенка корпуса; орнамент — серебром, сменой прутка на высоте лица",
 "mov": "fixed",
-"nv": 1040
+"nv": 836
 },
 {
 "name": "case left wall 2 inlay",
@@ -12297,7 +12447,7 @@
 "mat": "PETG серебристый",
 "note": "",
 "mov": "fixed",
-"nv": 5680
+"nv": 18823
 },
 {
 "name": "case left wall 3",
@@ -22508,6 +22658,266 @@
 "note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): spring barrel lid — spring barrel (ред. 0.16b, fasteners.py)",
 "mov": "train",
 "nv": 124
+},
+{
+"name": "screw M2 0470",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): rear barrel lid — rear barrel (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 124
+},
+{
+"name": "screw M2 0471",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): rear barrel lid — rear barrel (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 124
+},
+{
+"name": "screw M2 0472",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): rear barrel lid — rear barrel (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 124
+},
+{
+"name": "screw M2 0473",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): rear barrel lid — rear barrel (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 124
+},
+{
+"name": "screw M2 0474",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): rear barrel lid — rear barrel (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 124
+},
+{
+"name": "screw M2 0475",
+"group": "drive",
+"kind": "buy",
+"bom": "screwPTM2x10csk",
+"mat": "сталь",
+"note": "винт для пластика M2×10 потайной (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): rear barrel lid — rear barrel (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 124
+},
+{
+"name": "screw M3 0476",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: rear barrel — winding gear (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "screw M3 0477",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: rear barrel — winding gear (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "screw M3 0478",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: rear barrel — winding gear (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "screw M3 0479",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: rear barrel — winding gear (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "screw M3 0480",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: rear barrel — winding gear (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "screw M3 0481",
+"group": "drive",
+"kind": "buy",
+"bom": "screwM3x8csk",
+"mat": "сталь",
+"note": "винт M3×8 потайной: rear barrel — winding gear (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 132
+},
+{
+"name": "screw M5 0482",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: rear cheek left — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0482",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: rear cheek left — beam -150 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0483",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: rear cheek left — beam -20 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0483",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: rear cheek left — beam -20 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0484",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: rear cheek right — beam post -150 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0484",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: rear cheek right — beam post -150 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0485",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: rear cheek right — beam post -150 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0485",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: rear cheek right — beam post -150 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0486",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: rear cheek right — beam post -20 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0486",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: rear cheek right — beam post -20 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "screw M5 0487",
+"group": "frame",
+"kind": "buy",
+"bom": "screwM5x10",
+"mat": "сталь",
+"note": "винт M5×10 с цилиндрической головкой: rear cheek right — beam post -20 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 92
+},
+{
+"name": "T-nut M5 0487",
+"group": "frame",
+"kind": "buy",
+"bom": "tnutM5_2020",
+"mat": "сталь",
+"note": "Т-гайка M5 для паза 6 профиля 2020: rear cheek right — beam post -20 +1 (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 40
+},
+{
+"name": "grub M3 0488",
+"group": "drive",
+"kind": "buy",
+"bom": "grubM3x4",
+"mat": "сталь",
+"note": "установочный винт M3×4 с плоским концом: winding crank — winding crank axle (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 44
+},
+{
+"name": "insert M3 0488",
+"group": "drive",
+"kind": "buy",
+"bom": "insertM3x5",
+"mat": "латунь",
+"note": "резьбовая вставка M3 под установочный винт: winding crank — winding crank axle (ред. 0.16b, fasteners.py)",
+"mov": "fixed",
+"nv": 80
 },
 {
 "name": "sheath G",

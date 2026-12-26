@@ -56,10 +56,36 @@ def rule(pa, pb):
                     note='ось повторителей проходит сквозь хомут; хомут привинчен к гребёнке клавиш винтом М2 (ред. 0.18e)')
     if both == {'memory pawl lifter', 'memory pawl shaft'}:
         return dict(type='revolute', fastener=None, status='described', doc=R18E, override=True,
-                    note='подъёмник свободно на оси собачек: на нём ножки пружин собачек, его поворачивает трос сброса (ред. 0.18e)')
-    if both == {'winding ratchet', 'barrel arbor'}:
-        return dict(type='rigid', fastener='pin', status='described', doc=R18E, override=True,
-                    note='храповик на оси барабана; от поворота его держат два штифта в колесо завода, напрессованное на ось (ред. 0.18e)')
+                    note='подъёмник свободно на оси собачек: его поворачивает трос сброса (ред. 0.18e)')
+    # rev. 0.19: the rear barrel, the chain between the arbors, the crank's pair
+    R19 = 'main.tex §«Двигатель», второй барабан (ред. 0.19)'
+    if 'winding chain' in both:
+        return dict(type='flex', fastener=None, status='described', doc=R19, override=True, note='роликовая цепь 05B на звёздочках осей двух барабанов (ред. 0.19)')
+    if any(n.startswith('chain wheel pin') for n in both) and any(n.endswith('arbor') or n in ('chain wheel front', 'chain wheel rear') for n in both):
+        return dict(type='rigid', fastener='pin', status='described', doc=R19, override=True, note='штифт 3×32 сквозь ступицу звёздочки и ось (ред. 0.19)')
+    if any(n in ('chain wheel front', 'chain wheel rear') for n in both) and any(n in ('barrel arbor', 'rear arbor') for n in both):
+        return dict(type='rigid', fastener='pin', status='described', doc=R19, override=True, note='звёздочка на оси барабана, сквозной штифт 3 мм (ред. 0.19)')
+    if both & {'rear arbor', 'barrel arbor'} and any(n.startswith('barrel arbor clip') for n in both):
+        return dict(type='rigid', fastener='E-clip', status='described', doc=R19, override=True, note='стопорная шайба в канавке оси барабана (ред. 0.19)')
+    if both == {'winding crank clip', 'winding crank axle'}:
+        return dict(type='rigid', fastener='E-clip', status='described', doc=R19, override=True, note='стопорная шайба в канавке оси ручки (ред. 0.19)')
+    if both == {'winding pinion', 'winding crank axle'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R19, override=True, note='шестерня завода напрессована на ось ручки (ред. 0.19)')
+    if both == {'winding crank', 'winding crank axle'}:
+        return dict(type='rigid', fastener='screw M3 + insert', status='described', doc=R19, override=True, note='ручка на оси, установочный винт М3 (ред. 0.19)')
+    if 'rear arbor' in both and both & {'rear cheek left', 'rear cheek right', 'rear barrel', 'rear barrel lid', 'winding gear', 'winding ratchet'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R19, override=True,
+                    note='ось заднего барабана вращается в щеках, барабан с колесом завода — на ней (ред. 0.19)')
+    if 'barrel arbor sleeve' in both:
+        return dict(type='contact_only', fastener=None, status='described', doc=R19, override=True, note='втулка свободно на оси между щекой и звёздочкой (ред. 0.19)')
+    if 'winding crank axle' in both and both & {'rear cheek right', 'case right wall 2', 'case right wall 2 inlay'}:
+        return dict(type='revolute', fastener=None, status='described', doc=R19, override=True, note='ось ручки вращается в правой щеке заднего барабана; стенка корпуса её не касается (ред. 0.19)')
+    if any(n.startswith('rear cheek') for n in both) and any(n.startswith('beam') for n in both):
+        return dict(type='rigid', fastener='screw M5 + T-nut', status='described', doc=R19, override=True, note='щека заднего барабана на балке или её стойке: М5 в паз (ред. 0.19)')
+    if both == {'rear barrel', 'winding gear'}:
+        return dict(type='rigid', fastener='screw M3', status='described', doc=R19, override=True, note='дно барабана к колесу завода: шесть винтов М3 изнутри в резьбу колеса (ред. 0.19)')
+    if both == {'rear barrel', 'rear barrel lid'}:
+        return dict(type='rigid', fastener='screw M2', status='described', doc=R19, override=True, note='крышка заднего барабана: шесть саморезов М2 (ред. 0.19)')
     if any(n.startswith('carriage post ') for n in both) and any(n.startswith('carriage rod ') for n in both):
         return dict(type='rigid', fastener='screw M4', status='described', doc=R18E, override=True,
                     note='пруток каретки торцом в стойку: винт М4 с низкой головкой снаружи сквозь стойку в резьбу торца прутка, '
@@ -96,7 +122,7 @@ def rule(pa, pb):
                     note='головка — расклёпанный конец печатной оси рычага M (ред. 0.18)')
     if 'winding click' in both and both & {'winding ratchet', 'winding gear'}:
         return dict(type='contact_only', fastener=None, status='described', doc=R18,
-                    note='собачка завода на своей оси заходит в зубья храповика; колесо завода вращается рядом (ред. 0.18: было «неподвижный стык»)')
+                    note='собачка завода на своей оси заходит в зубья храповика; колесо завода вращается рядом (ред. 0.18)')
     if both == {'backspace arm K', 'bksp link'}:
         return dict(type='revolute', fastener=None, status='described', doc=R18,
                     note='шаровой наконечник тяги на шаровом пальце рычага K (ред. 0.18)')
@@ -179,7 +205,7 @@ def rule(pa, pb):
         return dict(type='rigid', fastener='press', status='described', doc=R14, note='LM8UU запрессован в торцевую стенку (ред. 0.14)')
     if 'barrel arbor' in both and any(n.startswith('motor cheek') for n in both):
         return dict(type='revolute', fastener=None, status='described', doc=R16F,
-                    note='заводной вал вращается в щеке, когда машинку заводят; назад его держит собачка храповика (ред. 0.16b)')
+                    note='ось переднего барабана вращается в щеках: её ведёт цепь от заднего (ред. 0.16b, 0.19)')
     # rev. 0.16f: the carriage motor (parts.carriage_motor): the barrel and its snail turn on the arbor as the carriage
     # moves; the arbor turns only to set the preload (the ratchet on its spline, the click on the bracket holds it)
     CMR = 'main.tex §«Что нового в редакции 0.16f», двигатель каретки'
@@ -370,9 +396,9 @@ def rule(pa, pb):
     if both == {'winding gear', 'winding ratchet'}:
         return dict(type='rigid', fastener='pin', status='described', doc=R17,
                     note='храповик завода на двух штифтах в колесе завода (ред. 0.17)')
-    if 'winding click pin' in both and any(n.startswith('motor cheek') for n in both):
+    if both == {'winding click pin', 'rear cheek right'}:
         return dict(type='rigid', fastener='press', status='described', doc=R17,
-                    note='ось собачки завода в натяг в щёку двигателя (ред. 0.17)')
+                    note='ось собачки завода в натяг в правую щёку заднего барабана (ред. 0.17, 0.19)')
     # --- rev. 0.17: the escapement's switches, the W latch, the right margin's lock, the bell (main.tex, «Включатели спуска»)
     R17S = 'main.tex §«Спуск», «Включатели спуска» (ред. 0.17)'
     if any(n.endswith((' wire end', ' wire anchor')) for n in both):

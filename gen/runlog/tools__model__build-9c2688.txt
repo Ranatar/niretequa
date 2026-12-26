@@ -1,18 +1,18 @@
 # tools/model/build.py gen/model gen
-# exit 0, ran 23 min 37 s
+# exit 0, ran 25 min 41 s
 contacts 121 failed 0
 strike 88 failed 0
 height {'hkbar': '5', 'hkbarmm': '1{,}32', 'hbarfont': '4', 'hbarclear': '5', 'hbarbadold': '48', 'hbarbadnew': '0', 'hbarletters': '48', 'hbarmin': '0{,}39', 'haudit': '11', 'hauditn': '11', 'hlraised': '3', 'hlmax': '10', 'hu': '0{,}265', 'hmax': '10', 'hmaxmm': '2{,}65', 'hrock': '26{,}5', 'hgclear': '0{,}10'}
-rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 1318
-bores: cut 1501 left 2 split 55 printables not rebuilt ['type block 0', 'type block 1', 'type block 2', 'type block 3', 'type block 4', 'type block 5', 'type block 6', 'type block 7', 'type block 8', 'type block 9', 'type block 10']
-unique printable shapes 442
+rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 1418
+bores: cut 1536 left 2 split 55 printables not rebuilt ['type block 0', 'type block 1', 'type block 2', 'type block 3', 'type block 4', 'type block 5', 'type block 6', 'type block 7', 'type block 8', 'type block 9', 'type block 10']
+unique printable shapes 446
 base tiles: labels without room: none
-stl of stock parts: cut 29 buy 335 fasteners 56
-assembly sheets 16 1407
-stl written 1407
+stl of stock parts: cut 29 buy 343 fasteners 57
+assembly sheets 16 1528
+stl written 1528
 {
- "parts": 2269,
- "unique_print": 442,
+ "parts": 2310,
+ "unique_print": 446,
  "rest_interferences": 0,
  "contacts": 121,
  "contacts_failed": 0,
@@ -54,14 +54,14 @@ stl written 1407
    -4.0
   ],
   [
-   299.0,
+   301.0,
    165.8,
    371.7
   ]
  ],
  "case_parts": 126,
  "case_inlays": 33,
- "case_mass_g": 2620.0,
+ "case_mass_g": 2630.0,
  "case_extent": [
   [
    -265.8,
@@ -82,17 +82,17 @@ stl written 1407
   "height": 13.0,
   "scale": 1.55
  },
- "print_mass_g": 6744.0,
+ "print_mass_g": 6898.0,
  "not_fit": [],
  "fast": {
-  "entries": 469,
-  "parts": 874,
-  "screws": 470,
-  "inserts": 253,
-  "tnuts": 105,
+  "entries": 488,
+  "parts": 900,
+  "screws": 488,
+  "inserts": 254,
+  "tnuts": 111,
   "nuts": 9,
   "brackets": 16,
-  "grubs": 15,
+  "grubs": 16,
   "plates": 65,
   "ears": 254,
   "pressed": 24,

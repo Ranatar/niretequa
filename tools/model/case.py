@@ -5,7 +5,8 @@ keys, a top deck around the print unit (the court over the shuttle and the pit o
 sees the shuttle and the sheet as before) and two pillars over the carriage posts. Ornament (all geometric, after
 the Noldorin devices: eight- and sixteen-rayed stars, round-headed niches, lozenge chains):
   * walls: a silver plinth band and cornice, an arcade of niches with a star in each (one niche takes the carriage
-    release key, one the winding crank's shaft);
+    release key); rev. 0.19: in the middle of each side wall one wide niche with a tree, Laurelin on the right (the
+    winding crank's axle is in its Sun), Telperion on the left (trees.py);
   * fascia behind the keys: the inscription in tengwar, set as the machine itself types it (Alcarin, the page's
     transcriber, the machine's own advances), enlarged 1.55 times;
   * the left tower: a raised plaque for the owner's device (Mirë Nolmeo, v12; a decal, a texture on the page); the
@@ -207,6 +208,8 @@ def parts():
 
 def _build():
     from parts import Part
+    import parts as PT_
+    import trees as trees_
     out = []
 
     def add(name, mesh, bom, color=BODY, kind='print', note='', printable=None, mat=None):
@@ -216,13 +219,13 @@ def _build():
         out.append(Part(name, 'case', kind, mesh, color, bom, mat, note, printable=printable))
 
     # ---------------------------------------------------------------- walls: panels with niches, plinth, cornice
-    def wall(face, name, u0, u1, prof, niches, holes=(), medallions=(), cuts=(), bom='case_wall'):
+    def wall(face, name, u0, u1, prof, niches, holes=(), medallions=(), cuts=(), bom='case_wall', trees=()):
         """prof: list of (u0, u1, v_top) spans; niches: list of (u_centre, v0, w, h); holes: 2D shapes cut through;
-        cuts: u positions where the wall is split into printed pieces."""
+        cuts: u positions where the wall is split into printed pieces; trees: (the tree, its niche), placed."""
         O, U, V, N = face
         outline = unary_union([sbox(a, 0.0, b, top) for a, b, top in prof])
         through = unary_union(list(holes)) if holes else None
-        sunk = unary_union([niche(*n) for n in niches]) if niches else None
+        sunk = unary_union([niche(*n) for n in niches] + [n for _, n in trees]) if niches else None
         # silver: plinth band, cornice band (following the top), stars in the niches, medallions
         bands = [sbox(u0, 0.0, u1, 9.0)]
         for a, b, top in prof:
@@ -232,6 +235,8 @@ def _build():
         for (cu, v0, w, h) in niches:
             orn.append(star(cu, v0 + h - w / 2, 0.36 * w, 0.12 * w, 8))
             orn.append(frame_rule(niche(cu, v0, w, h).buffer(2.2), 1.0))
+        for t_, n_ in trees:
+            orn += [t_, frame_rule(n_.buffer(2.2), 1.0)]
         for m_ in medallions:
             orn.append(m_)
         orn = unary_union(orn).intersection(outline)
@@ -252,7 +257,7 @@ def _build():
             inl = on_plane(orn.intersection(cell), face, 0.0, H_IN)
             # niche stars stand on the niche floor and rise to the same silver level
             if sunk is not None:
-                st = unary_union([star(cu, v0 + h - w / 2, 0.36 * w, 0.12 * w, 8) for (cu, v0, w, h) in niches]).intersection(cell)
+                st = unary_union([star(cu, v0 + h - w / 2, 0.36 * w, 0.12 * w, 8) for (cu, v0, w, h) in niches] + [t for t, _ in trees]).intersection(cell)
                 if through is not None:
                     st = st.difference(through.buffer(1.0))
                 stem = on_plane(st, face, -NICHE_D, 0.0)
@@ -273,14 +278,17 @@ def _build():
         face = FACES[side]
         sg = 1.0 if side == 'right' else -1.0           # u = y on the right, u = -y on the left
         prof = [(min(sg * YFI, sg * YT), max(sg * YFI, sg * YT), ZK), (min(sg * YT, sg * YB0), max(sg * YT, sg * YB0), ZT)]
-        nis = [(sg * (-315.0 + 50.0 * i), 16.0, 30.0, 108.0) for i in range(9)]
+        nis = [(sg * (-315.0 + 50.0 * i), 16.0, 30.0, 108.0) for i in range(9) if i not in (3, 4, 5)]
+        tree, tn, lum = trees_.scaled('laurelin' if side == 'right' else 'telperion', 108.0)
+        assert abs(PT_.WINDG['z'] - 16.0 - lum) < 0.1, 'the crank is not in the Sun of the tree'
+        tr = [tuple(affinity.translate(g, sg * PT_.WINDG['y'], 16.0) for g in (tree, tn))]
         holes = []
         if side == 'right':
-            holes = [Point(-265.0, 65.0).buffer(7.0, 32), Point(-265.0, 119.0).buffer(7.5, 32)]
+            holes = [Point(PT_.WINDG['y'], PT_.WINDG['z']).buffer(4.6, 48)]          # rev. 0.19: the crank's axle only (were two holes)
         med = [feanor(sg * (YFI + YT) / 2, 40.0, 12.0)]
         cuts = sorted([sg * -240.0, sg * -40.0])
         wall(face, f'{side} wall', min(sg * YFI, sg * YB0), max(sg * YFI, sg * YB0), prof, nis, holes, med, cuts,
-             bom='case_side')
+             bom='case_side', trees=tr)
     # back wall: with the opening of the bay over the escapement
     bk_n = [(c, 16.0, 30.0, 108.0) for c in (-230.0, -180.0, -130.0, -80.0, 80.0, 130.0, 180.0, 230.0)]
     wall(FACES['back'], 'back wall', -XO, XO, [(-XO, -BAY, ZT), (BAY, XO, ZT)], bk_n, cuts=[-155.0, -BAY, BAY, 155.0], bom='case_back')

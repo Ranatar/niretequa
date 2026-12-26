@@ -49,6 +49,7 @@ FLEX_BOM = {'ball_link': 'шаровой наконечник: защёлкив�
             # rev. 0.17a: the cords and the housings are laid along their ways, after every part they touch
             'cord_dyneema_0_5': 'шнур троса: заводится по роликам и в оболочку',
             'bowden_housing_2_5': 'оболочка троса: укладывается по трассе', 'noodle_2x12': 'гнутая трубка: вставляется в направляющую',
+            'chain05B_62': 'роликовая цепь: надевается на звёздочки, замыкается замком',        # rev. 0.19
             # rev. 0.18
             'stake': 'головка оси: расклёпывается горячим инструментом на месте', 'eclip1_5': 'стопорное кольцо: надевается с разжимом',
             'spring_t_2_0': 'пружина'}
@@ -70,7 +71,7 @@ def flex_kind(i):
         return 'Т-гайка: заводится в паз профиля сверху и встаёт поворотом (ред. 0.16b)'
     if b == 'tape':
         return 'стальная лента: заводится изгибом'
-    if b == 'mainspring':
+    if b in ('mainspring', 'mainspring2'):
         return 'заводная пружина: навивается в барабан'
     if 'spring' in b or b.startswith(('gov_leaf', 'leaf_')):
         return 'пружина'

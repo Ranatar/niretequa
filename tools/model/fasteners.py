@@ -56,6 +56,9 @@ def _ring(r, k, n, y0=-265.0, z0=65.0):
     return [y0 + r * math.cos(w), z0 + r * math.sin(w)]
 
 
+REAR_C, CRANK_C = (-85.4371, 77.537), (-115.0, 111.464)          # rev. 0.19: parts.REAR, parts.WINDG
+
+
 MANUAL = {
     # rev. 0.18g: the brake plate of the governor: the plan's boss stood in the way of the flying weights (their motion was in
     # no scenario): 5.5 mm lower
@@ -78,6 +81,20 @@ MANUAL = {
                                             a='spring barrel', b='barrel gear') for k_ in range(6)],
     ('spring barrel lid', 'spring barrel'): [dict(type='pt', size='M2', p=[226.0] + _ring(59.0, k_, 6), d=[-1.0, 0.0, 0.0], L=10, tA=2.5, csk=True, ears=[],
                                                   a='spring barrel lid', b='spring barrel') for k_ in range(6)],
+    # rev. 0.19: the rear barrel (parts.REAR): its lid; its bottom to the winding gear, heads flush inside, threads in the
+    # gear; its cheeks to the beams and to their posts, M5 into T-nuts; the crank on its axle
+    ('rear barrel lid', 'rear barrel'): [dict(type='pt', size='M2', p=[178.0] + _ring(47.0, k_, 6, *REAR_C), d=[1.0, 0.0, 0.0], L=10, tA=2.5, csk=True, ears=[],
+                                              a='rear barrel lid', b='rear barrel') for k_ in range(6)],
+    ('rear barrel', 'winding gear'): [dict(type='tap', size='M3', p=[225.5] + _ring(27.0, k_, 6, *REAR_C), d=[1.0, 0.0, 0.0], L=8, tA=2.5, tB=6.0, csk=True, ears=[],
+                                           a='rear barrel', b='winding gear') for k_ in range(6)],
+    **{(b_, 'rear cheek left'): [dict(type='tnut', size='M5', p=[163.5, y_ - s_ * 5.0, 80.0], d=[0.0, s_, 0.0], L=10, q=[163.5, y_, 80.0], ax=[1.0, 0.0, 0.0],
+                                      side=[0.0, 0.0, 1.0], tA=5.0, csk=False, ears=[], a='rear cheek left', b=b_)]
+       for b_, y_, s_ in (('beam -150', -140.0, -1.0), ('beam -20', -30.0, 1.0))},
+    **{(b_, 'rear cheek right'): [dict(type='tnut', size='M5', p=[240.0, y_ - s_ * 5.0, z_], d=[0.0, s_, 0.0], L=10, q=[240.0, y_, z_], ax=[0.0, 0.0, 1.0],
+                                       side=[1.0, 0.0, 0.0], tA=5.0, csk=False, ears=[], a='rear cheek right', b=b_) for z_ in (54.0, 80.0)]
+       for b_, y_, s_ in (('beam post -150 +1', -140.0, -1.0), ('beam post -20 +1', -30.0, 1.0))},
+    ('winding crank', 'winding crank axle'): [dict(type='grub', size='M3', p=[271.0, CRANK_C[0], CRANK_C[1] - 8.0], d=[0.0, 0.0, 1.0], L=4, a='winding crank',
+                                                   b='winding crank axle', ears=[], q=[271.0, CRANK_C[0], CRANK_C[1] - 7.98], li=3.0)],
     # rev. 0.16g: the carriage motor's bracket on its post: two M5 into T-nuts in the post's slot, one above the other on
     # the bracket's web (the plan found room for one; with one the bracket is held from turning by friction alone)
     ('carriage motor bracket', 'carriage post lo -1'): [

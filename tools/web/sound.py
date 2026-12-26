@@ -17,7 +17,7 @@ body (base plate, frame, case) to that:
   the shaft's angle against time, the blow, the feelers' arrival and bounce, the feed, the dog, the latch. The page
   turns the cycle by the same table, so what is seen and what is heard keep together;
 * the governor's whirr and the gears' mesh follow the shaft's speed from that table.
-Not modelled: the winding ratchet's teeth (12 to a turn of the arbor assumed), the rubber of the roller and of the
+Not modelled: the rubber of the roller and of the
 hammer's face beyond the contact's length, air in the case."""
 import sys, os, json, math
 import numpy as np
@@ -264,7 +264,7 @@ def main(out):
         modes={n: v for n, v in pm.items() if v}, src=SRC, K=K, body=body,
         winds=[winds[w] for w in WIND], wind_names=WIND, cyc=cyc,
         gov=dict(ratio=P.CYCLE and (32 / 8), blades=4, mesh=[[32, 1.0], [8, 4.0]]),
-        ls_teeth=39, esc_u=1, wind_teeth=12,
+        ls_teeth=39, esc_u=1, wind_teeth=20,
     )
     json.dump(res, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f'sound: {len(res["modes"])} parts with modes, body {len(res["body"])} modes, {len(cyc)} signs x {len(WIND)} winds, '

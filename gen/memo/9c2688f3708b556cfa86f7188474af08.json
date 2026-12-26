@@ -33,7 +33,7 @@ false
 [
 "l",
 "tools/model",
-"34885f5ed479b1f2b5103706450f3c80"
+"22bd131459ed84adbba88f6cb5781d87"
 ],
 [
 "l",
@@ -83,7 +83,7 @@ false
 [
 "f",
 "tools/model/parts.py",
-"35a00a476c2b13b7060cc408f7d2774e"
+"bf86c7eac341a08ce7de6aac4cbd8c5d"
 ],
 [
 "f",
@@ -168,7 +168,7 @@ true
 [
 "f",
 "tools/model/checks.py",
-"f212f4b335e030d8281d07829d2cb259"
+"13396ec7d923332a3f890d5a61760cad"
 ],
 [
 "f",
@@ -253,7 +253,7 @@ true
 [
 "l",
 "gen/model/stl",
-"f71f8babcdf45b7562c09cfe467a9245"
+"eff97be8ebda8f92f61b25fc59853e0d"
 ],
 [
 "e",
@@ -378,7 +378,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"05cc7d7e7b57229f103485b3c57fc9ea"
+"6adb6a913db94c7bf8a729382b81886c"
 ],
 [
 "e",
@@ -408,7 +408,7 @@ true
 [
 "f",
 "data/fasteners.json",
-"16d82075f1b251458a13108fec8ee17f"
+"1cf1c4b6fa189ef7bad6599fc41d7e8f"
 ],
 [
 "f",
@@ -423,7 +423,12 @@ true
 [
 "f",
 "tools/model/case.py",
-"9eefbaa5781c112c5370ca8e466e9d81"
+"f4a45d7607b753a523470db1a9fe3b93"
+],
+[
+"f",
+"tools/model/trees.py",
+"76282468b41709fbefe60600a2378dfb"
 ],
 [
 "f",
@@ -457,8 +462,23 @@ true
 ],
 [
 "f",
+"tools/model/springlegs.py",
+"084a00f7df5e49aed67a585f4c1b40d8"
+],
+[
+"f",
 "data/sheaths.json",
 "eda799ccbb32860cec48970cad03c96b"
+],
+[
+"e",
+"data/spring_legs.json",
+true
+],
+[
+"f",
+"data/spring_legs.json",
+"7f139dbef42648a9e9d3d34a0662dfd7"
 ],
 [
 "e",
@@ -528,7 +548,7 @@ true
 [
 "f",
 "data/numbers.json",
-"1c256d2e75d82aef989363d29bc83b58"
+"87051805d3e66b923d03aaba43897d26"
 ],
 [
 "e",
@@ -833,6 +853,26 @@ true
 [
 "e",
 "gen/model/stl/0242_esc_follower__escR_follower.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0243_barrel2_lid__rear_barrel_lid.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0244_barrel2__rear_barrel.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0245_rear_cheek_l__rear_cheek_left.stl",
+true
+],
+[
+"e",
+"gen/model/stl/0246_rear_cheek_r__rear_cheek_right.stl",
 true
 ],
 [
@@ -2908,7 +2948,7 @@ true
 [
 "l",
 "gen/model/stl_buy",
-"c77261c509d4c621ef2df386e5c11dad"
+"56f534295c2b08af10fc7bbbd3224c63"
 ],
 [
 "e",
@@ -3177,6 +3217,11 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/chain05B_62__winding_chain.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/comp_spring_2_4__shift_rocker_spring.stl",
 true
 ],
@@ -3372,6 +3417,16 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/eclip7__winding_crank_clip.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/eclip8__barrel_arbor_clip_front_x2.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/ext_spring_1_8__pinch_spring_-1_x2.stl",
 true
 ],
@@ -3407,7 +3462,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/gear54_m15_steel__winding_gear.stl",
+"gen/model/stl_buy/gear45_m15_steel__winding_gear.stl",
 true
 ],
 [
@@ -3473,6 +3528,11 @@ true
 [
 "e",
 "gen/model/stl_buy/mainspring__mainspring.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/mainspring2__rear_mainspring.stl",
 true
 ],
 [
@@ -3727,6 +3787,11 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/pin3x32__chain_wheel_pin_front_x2.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/pin3x8__case_deck_rest_-120_pin_x4.stl",
 true
 ],
@@ -3772,7 +3837,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pinion18_m15_steel__winding_pinion.stl",
+"gen/model/stl_buy/pinion15_m15_steel__winding_pinion.stl",
 true
 ],
 [
@@ -3802,7 +3867,12 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod10x100__barrel_arbor.stl",
+"gen/model/stl_buy/rod10x90__barrel_arbor.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod10x90__rear_arbor.stl",
 true
 ],
 [
@@ -4022,6 +4092,11 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/rod4x15__winding_click_pin.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/rod4x200__lay_shaft.stl",
 true
 ],
@@ -4033,11 +4108,6 @@ true
 [
 "e",
 "gen/model/stl_buy/rod4x25__hammer_axle.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod4x27__winding_click_pin.stl",
 true
 ],
 [
@@ -4112,11 +4182,6 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod6x40__winding_pinion_axle.stl",
-true
-],
-[
-"e",
 "gen/model/stl_buy/rod6x41__feed_roller_shaft_end.stl",
 true
 ],
@@ -4138,6 +4203,11 @@ true
 [
 "e",
 "gen/model/stl_buy/rod8x460__carriage_rod_lo.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod8x48__winding_crank_axle.stl",
 true
 ],
 [
@@ -4467,6 +4537,11 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/sprocket05B_17__chain_wheel_front_x2.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/stake__memory_holding_pawl_stake.stl",
 true
 ],
@@ -4552,6 +4627,11 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/tube14x10x15.6__barrel_arbor_sleeve.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/tube2_7x2_1x1_9__hammer_sear_spacer.stl",
 true
 ],
@@ -4593,7 +4673,7 @@ true
 [
 "l",
 "gen/model/stl_fast",
-"46d3edf6541591155092d8ec9687a3c1"
+"195f4178c98f0a824aed6b15b68ba470"
 ],
 [
 "e",
@@ -4617,7 +4697,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/grubM3x4__grub_M3_0053_x2.stl",
+"gen/model/stl_fast/grubM3x4__grub_M3_0053_x3.stl",
 true
 ],
 [
@@ -4648,6 +4728,11 @@ true
 [
 "e",
 "gen/model/stl_fast/insertM3x5__insert_M3_0455.stl",
+true
+],
+[
+"e",
+"gen/model/stl_fast/insertM3x5__insert_M3_0488.stl",
 true
 ],
 [
@@ -4732,7 +4817,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x66.stl",
+"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x72.stl",
 true
 ],
 [
@@ -4742,7 +4827,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/screwM5x10__screw_M5_0020_x9.stl",
+"gen/model/stl_fast/screwM5x10__screw_M5_0020_x15.stl",
 true
 ],
 [
@@ -4792,7 +4877,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/screwPTM2x10csk__screw_M2_0464_x6.stl",
+"gen/model/stl_fast/screwPTM2x10csk__screw_M2_0464_x12.stl",
 true
 ],
 [
@@ -4862,7 +4947,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x81.stl",
+"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x87.stl",
 true
 ],
 [
@@ -5240,37 +5325,37 @@ true
 "docs/src/gen/height_num.tex": "0f223e3ac46497018c0ea0df3f99f488",
 "docs/src/gen/tab_contacts.tex": "4714bd1d4860a11fb964d7740e8086de",
 "docs/src/gen/tab_height.tex": "a06f553a33c2893324675656de5c5eb7",
-"docs/src/gen/tab_part_numbers.tex": "8b69ae8ef3df431c8e58e5c8853de77e",
+"docs/src/gen/tab_part_numbers.tex": "75abb58a0b0f926bd5dc7a50ec2cccfd",
 "docs/src/gen/tab_strike.tex": "6982736f41fef91637ccbfcc0fb9bfa9",
-"gen/model/assembly.json": "72cc1317b76e8636404e5196b35fc7da",
-"gen/model/bores.json": "4b8b57e8d073324bc50cccbf5787480e",
+"gen/model/assembly.json": "0485cd0b86b8103dc39f49977d77e66b",
+"gen/model/bores.json": "e2be8d1e7f3ea7d767716904020402e7",
 "gen/model/contacts.json": "d7a2c994de2ede6cfe8b0be0f6efafd9",
 "gen/model/height.json": "7d86416d7531d2d96d5ee114bb12f52d",
-"gen/model/model.json": "ae5d38fa1925c92305ed083e0a3f4bc9",
-"gen/model/printable.json": "b7e967582cd1c8cecbdf859c423f803c",
+"gen/model/model.json": "efc2edd840b28fbb0160718fe5d06b7b",
+"gen/model/printable.json": "b77a271ae9e04d54b43dea2d9a386678",
 "gen/model/renders/asm_bails.png": "745debc256716a01c65bfde61865124f",
 "gen/model/renders/asm_carriage.png": "9ae8f1942fab8cdc7f31d12a79ceef85",
-"gen/model/renders/asm_case.png": "754ba2e46289e4073ee568a2537ffd23",
-"gen/model/renders/asm_drive.png": "d88c5f5661874473a0f780ac149ccfdd",
-"gen/model/renders/asm_esc.png": "5cc2229065d043b24432d60ea18e80df",
-"gen/model/renders/asm_frame.png": "d15e51e0c4e10ebcb7778d8291577bec",
-"gen/model/renders/asm_hammer.png": "7828a0949dc8b8e3621de3a2449bdf91",
-"gen/model/renders/asm_height.png": "c934600bbb8c7e42f64f3e353a61770b",
+"gen/model/renders/asm_case.png": "8d007b85e7e5a84ef3fd09eacb1e71be",
+"gen/model/renders/asm_drive.png": "e9ae86a39701ff23e7ad5dcf06d12704",
+"gen/model/renders/asm_esc.png": "41aa2cec29146ff339a5d31699c7fe4c",
+"gen/model/renders/asm_frame.png": "ddded976699193288d072ce54cc97d27",
+"gen/model/renders/asm_hammer.png": "24d76ba5723ecf940f65ed602af91702",
+"gen/model/renders/asm_height.png": "57f7620da340e651c620f18812dea69c",
 "gen/model/renders/asm_keys.png": "95959f664442919144fcc5a8e38108a1",
 "gen/model/renders/asm_levers.png": "b52bd2a5b63add5b79cae9ac0531ec83",
 "gen/model/renders/asm_plates.png": "4e094966bb504893ed97ea091a1e1f5f",
 "gen/model/renders/asm_ribbon.png": "f73dfb10ebda9f852c5b7e74d9ebee60",
-"gen/model/renders/asm_sectors.png": "f71aa05cd8571fb30d32ba0bf32c5987",
+"gen/model/renders/asm_sectors.png": "a1b3a99f7e5436d682e6142675f03e83",
 "gen/model/renders/asm_select.png": "7da37ae8bac3b05eb44313c5b2a82a3e",
 "gen/model/renders/asm_shuttle.png": "3ae7b0a06764dcbc42560fdc438b8eb1",
-"gen/model/renders/asm_uframe.png": "703080490e9b2312a1f23c727aeb7145",
+"gen/model/renders/asm_uframe.png": "d345a2c06d52b16172c5387b940fa061",
 "gen/model/renders/height_compare.png": "f64f915195628a78cf97c84cc7f820ef",
 "gen/model/renders/strike.png": "263428baa47a18f5ff27c9fb32da6bfe",
 "gen/model/stl/0101_o_bc_br__O_bellcrank_bracket.stl": "fb3918e73a76e9b86373a0c5083e46ff",
 "gen/model/stl/0102_ribbon_post__ribbon_post_+1.stl": "6485a6ae132a47e74bf91fe37b69f927",
 "gen/model/stl/0103_zero_stop__zero_stop.stl": "73aaa02d7046606536f187ce6b8d73cb",
-"gen/model/stl/0104_release_bracket__carriage_release_bracket.stl": "3abf565c15e59f3e84eba8c6a69c0edc",
-"gen/model/stl/0105_release_key__carriage_release_key.stl": "05e32c20d8cc6baba2c8fcc9789c507a",
+"gen/model/stl/0104_release_bracket__carriage_release_bracket.stl": "c819cc1acd617f153de12eb2c6aee992",
+"gen/model/stl/0105_release_key__carriage_release_key.stl": "7e4fc672c9784e0e9e76d4fe1d716621",
 "gen/model/stl/0106_ribbon_post__ribbon_post_-1.stl": "8f82dfe4410a81136bdb9cd1232cc0d1",
 "gen/model/stl/0107_car_motor_barrel__carriage_motor_barrel.stl": "faaf835bbea980a4b1c342ca4249005d",
 "gen/model/stl/0108_car_motor_bracket__carriage_motor_bracket.stl": "4e3514761ab28f0396a32ef956abc2ac",
@@ -5307,8 +5392,8 @@ true
 "gen/model/stl/0220_gov_brake_plate__governor_brake_plate.stl": "f999d9a86f815a7bcab0f61d3ea660d3",
 "gen/model/stl/0221_camrod_guide_cap__cam_rod_guide_cap.stl": "67a922068bfd92a98d1cdbc3b901ec7d",
 "gen/model/stl/0222_governor__governor_fan.stl": "8dac08569a4032b18860dd7c0432850d",
-"gen/model/stl/0223_latch_post__cycle_stop_latch_post.stl": "798d64bf8b91db8371a7920276c3bae6",
-"gen/model/stl/0224_stop_latch__cycle_stop_latch.stl": "fccca2a51fb831e165d2ddc62fc0c8ad",
+"gen/model/stl/0223_latch_post__cycle_stop_latch_post.stl": "151d0fba677f51c3e14e3944b52cf81d",
+"gen/model/stl/0224_stop_latch__cycle_stop_latch.stl": "5fb62ce22b6ff163f04c2253f966db45",
 "gen/model/stl/0225_lay_bearing__lay_shaft_bearing.stl": "934f5308e8440349e29daaea6a8dfcf4",
 "gen/model/stl/0226_bevel20__bevel_lay_1_1.stl": "64d6e4e73c875ac4cb3e3e1b01e2f346",
 "gen/model/stl/0227_bevel12__bevel_pinion_12.stl": "d2ce376913b9303adaf67e5c6365f54a",
@@ -5318,8 +5403,8 @@ true
 "gen/model/stl/0231_gear_barrel__barrel_gear.stl": "cc29a0d386aef37d7e50b51d9376d262",
 "gen/model/stl/0232_barrel__spring_barrel.stl": "119ec4511491750b2e26d6873f0a6e8a",
 "gen/model/stl/0233_barrel_lid__spring_barrel_lid.stl": "5999bf5694390bf7b059f4a0ec67d4a8",
-"gen/model/stl/0234_motor_cheek__motor_cheek_228.stl": "a1fce1eb6044e0068fd8ee7564fa2e53",
-"gen/model/stl/0235_crank__winding_crank.stl": "e2530b09634ca45f5240f16eae26a0e8",
+"gen/model/stl/0234_motor_cheek__motor_cheek_228.stl": "290d76c9693f976ca21f29658fc470da",
+"gen/model/stl/0235_crank__winding_crank.stl": "2a512ccb7bcfb0d9e8bf5afdcd982367",
 "gen/model/stl/0236_cam_escD__cam_escD.stl": "fa469a8ddac8d577c6899425129d8afb",
 "gen/model/stl/0237_cam_escG__cam_escG.stl": "d9f99ad61f32fc1dc93c9061bc638830",
 "gen/model/stl/0238_cam_escR__cam_escR.stl": "efd810157fc9c9138876d8d0bbb094f5",
@@ -5327,6 +5412,10 @@ true
 "gen/model/stl/0240_esc_follower__escD_follower.stl": "efac099cc8431d68185e82a292f46f81",
 "gen/model/stl/0241_esc_follower__escG_follower.stl": "c81e082f760739cb243e067ccb88e2a0",
 "gen/model/stl/0242_esc_follower__escR_follower.stl": "2b46b0112e8383b8d5ea9d9c8dba1f7b",
+"gen/model/stl/0243_barrel2_lid__rear_barrel_lid.stl": "93738008e189f42a8f7031a13e5f715a",
+"gen/model/stl/0244_barrel2__rear_barrel.stl": "db5b936f96d6dca8c37ef35da43bab0e",
+"gen/model/stl/0245_rear_cheek_l__rear_cheek_left.stl": "714b1972e37d29cae48112dcb9015a4c",
+"gen/model/stl/0246_rear_cheek_r__rear_cheek_right.stl": "607cddfa4bb5584363c4c439990a6062",
 "gen/model/stl/0301_trip_post__cycle_trip_post.stl": "821428b7e0723255f4150d081ac2ce12",
 "gen/model/stl/0302_krs_post__key_return_bar_post_+1.stl": "135d642a2cc2af2d76b71e0302f5d7c5",
 "gen/model/stl/0303_krs_post__key_return_bar_post_-1.stl": "e83d80b1334584534191ce86db69f876",
@@ -5419,12 +5508,12 @@ true
 "gen/model/stl/0504_o_follower__O_follower.stl": "58e6b3761d69a438079d9c521d243b92",
 "gen/model/stl/0505_sleeve_B__memory_sleeve_B.stl": "93aad00cd71232b5f826422584e072f6",
 "gen/model/stl/0506_sleeve_R__memory_sleeve_R.stl": "ef82749689adea5d777bc467335e48bf",
-"gen/model/stl/0507_sleeve_C__memory_sleeve_C.stl": "c4db5adc11fd449f6166cb94c3b4c5bc",
-"gen/model/stl/0508_memory_pawl__H_pawl.stl": "ebebd7fe4f250900c3cb1832758b8e15",
+"gen/model/stl/0507_sleeve_C__memory_sleeve_C.stl": "694d016276d4581577be41e5b65378ae",
+"gen/model/stl/0508_memory_pawl__H_pawl.stl": "ccddb22d20c7eea78e2f2b87a4d46730",
 "gen/model/stl/0509_pawl_lifter__memory_pawl_lifter.stl": "156500154e0455468ebe78a76f84b1ea",
-"gen/model/stl/0510_sector_hub_B__memory_sector_B.stl": "b749736dd325340b117cf785688f3cf6",
+"gen/model/stl/0510_sector_hub_B__memory_sector_B.stl": "e10f774acd276581bbd5380136793d32",
 "gen/model/stl/0511_trip_hub_R__memory_trip_hub_R.stl": "5803fba3b4333ebb8a9a5761b57e95f0",
-"gen/model/stl/0512_sector_bracket__sector_bracket.stl": "b17ebdfc7d1d2a367dda4da62e3e8c86",
+"gen/model/stl/0512_sector_bracket__sector_bracket.stl": "303742a7efda6a7fb811a6d20877e618",
 "gen/model/stl/0513_stop_carrier__stop_carrier.stl": "bf4a6d91583be503eaf0204ebe69af5d",
 "gen/model/stl/0514_stop_finger__stop_finger.stl": "42bf8129808ee6e047e55c8bc8e8d1e2",
 "gen/model/stl/0515_nsel_lever__stop_selector_lever.stl": "ea818dee13287bee415f83827c232678",
@@ -5434,13 +5523,13 @@ true
 "gen/model/stl/0521_pmu_detent__pm-u_detent.stl": "33be8e4c2fc76a7aa2b309526b885488",
 "gen/model/stl/0522_pmu_eccentric__pm-u_eccentric.stl": "c8f9bc453a19033706a03734517d1a9f",
 "gen/model/stl/0523_esc_bellcrank__escapement_bellcrank.stl": "196006c05936892f18e0f394facf2fe3",
-"gen/model/stl/0524_w_wire_bracket__W_wire_bracket.stl": "402aa2ad0b983aad1443d18abaa597bd",
-"gen/model/stl/0525_w_latch_pawl__W_latch_pawl.stl": "cf07966a4932a299e2973d672d2afd2e",
+"gen/model/stl/0524_w_wire_bracket__W_wire_bracket.stl": "e48d52dd14081e1eefacd5337f7b66ce",
+"gen/model/stl/0525_w_latch_pawl__W_latch_pawl.stl": "d2a895aa556edccee2147c3a44a9031a",
 "gen/model/stl/0526_w_latch_rack__W_latch_rack.stl": "eadb3634b07bd44b88905774e1530fca",
 "gen/model/stl/0527_stop_bc__stop_bellcrank.stl": "5ae2eb8196eb7e7d711490744328ac33",
 "gen/model/stl/0528_wfol_bracket__W_follower_bracket.stl": "950d8f65658a831a8432dbf53cf5fcfb",
-"gen/model/stl/0529_memory_pawl__memory_pawl_B.stl": "b19147c9c6584eb29e238276e48b67a9",
-"gen/model/stl/0530_memory_pawl__memory_pawl_C.stl": "b05d538ad080f519d40984dc72a5d40b",
+"gen/model/stl/0529_memory_pawl__memory_pawl_B.stl": "ac5d0d28194ad6b5b51dd9aced951ab0",
+"gen/model/stl/0530_memory_pawl__memory_pawl_C.stl": "4e7ec1cfc2437e4215d5d9991b9624e1",
 "gen/model/stl/0601_bail_plate_O__bail_O_plate_-1_x2.stl": "0faca1911e68153b97ef590e9194e66c",
 "gen/model/stl/0602_bail_plate_R__bail_R_plate_-1_x2.stl": "b32478ba445b3460c73cab0db2a49f4f",
 "gen/model/stl/0603_bail_plate_N__bail_N_plate_-1_x2.stl": "173ba6802c6d7d14c29bbdd56d416ea3",
@@ -5489,15 +5578,15 @@ true
 "gen/model/stl/0902_rocker_bksp__bksp_rocker.stl": "f5bd2adb76147211c3d05e4e0b79821c",
 "gen/model/stl/0903_rocker_back__back_rocker.stl": "d1aa5e16413825b3d16be884c5824d03",
 "gen/model/stl/0904_esc_bksp_arm__backspace_arm_K.stl": "980a12e87bb2b25b90b02d21d67fe8c2",
-"gen/model/stl/0905_esc_back_lever__back_lever_B.stl": "4fef198d3db529256483d7390b4715ad",
+"gen/model/stl/0905_esc_back_lever__back_lever_B.stl": "c04f93e64fb62e5d347a8f03ecac50df",
 "gen/model/stl/0906_esc_msector__memory_ratchet_sector.stl": "a8201fc5e87b086b2376c94a36352d75",
 "gen/model/stl/0907_esc_wheel__escapement_wheel_and_pinion.stl": "caad56a6bafdda8d4b50bfe1f9812737",
 "gen/model/stl/0908_esc_stop__escapement_stop.stl": "a08e7bb63f0db54bf18db2829c2db587",
 "gen/model/stl/0909_esc_memory__memory_lever_M.stl": "16f8001d48cdfdf3aafc905c20a605fa",
 "gen/model/stl/0910_esc_mpawl__memory_holding_pawl.stl": "07335d19d1c3fe29488f4c7fe92b109d",
 "gen/model/stl/0911_esc_finger__escapement_stop_finger.stl": "4956f268f24216699d480c71727128ef",
-"gen/model/stl/0912_esc_back_pawl__back_pawl.stl": "c7235ee26902b3fe2168269c9e885ca0",
-"gen/model/stl/0913_esc_bracket__escapement_bracket.stl": "8a237c15c9c6559b1ef3edde8f044bd8",
+"gen/model/stl/0912_esc_back_pawl__back_pawl.stl": "05cf62bc7dc6fe6a730a0aab7c36c9f1",
+"gen/model/stl/0913_esc_bracket__escapement_bracket.stl": "8885b3892d790c45a3362ca800782729",
 "gen/model/stl/0914_esc_guard__back_pawl_guard.stl": "8eb6db65e2996f41d465b18a1fd6fd20",
 "gen/model/stl/0915_esc_dog__escapement_dog.stl": "07834bef09b7476a109cb3b5c11aaedf",
 "gen/model/stl/0916_esc_wedge__memory_coupling_wedge.stl": "848ae5c109d05e2a176575a5f91e68b1",
@@ -5507,14 +5596,14 @@ true
 "gen/model/stl/0921_esc_ret_post__escapement_stop_return_post.stl": "b04516af2d43cd6b52f91f39ad21729f",
 "gen/model/stl/0923_back_switch_block__back_switch_block.stl": "8a1fe070b621083506223e9dd1fc1d0d",
 "gen/model/stl/0924_back_switch_rocker__back_switch_rocker.stl": "d6bb034dba9b8fe430e7b5109c7f6694",
-"gen/model/stl/0925_bell_bracket__bell_bracket.stl": "18e477d865d5c3c74298108b0018393b",
+"gen/model/stl/0925_bell_bracket__bell_bracket.stl": "85e3c116ca706eea6c756e46cc6fa75d",
 "gen/model/stl/0926_bell_finger__bell_finger.stl": "221db0a0c1e457741b0ba2a8fc77f489",
-"gen/model/stl/0927_bell_lever__bell_lever.stl": "60d8b31b07c3b6dfbdb3befdb9eb06c6",
+"gen/model/stl/0927_bell_lever__bell_lever.stl": "07e753d125b54feb06b22a61fc1189b3",
 "gen/model/stl/0928_esc_finger_guard__finger_guard.stl": "c94b22f7d92b1ca67cec7f6177467ab7",
 "gen/model/stl/0929_esc_mfork__M_coupling_fork.stl": "c01a73c659a2ee71c15f640665934dc1",
 "gen/model/stl/0931_esc_msleeve__M_coupling_sleeve.stl": "16d80b512aeeb9e5602db2c46ec62fe1",
 "gen/model/stl/0932_esc_wedge_lever__M_coupling_lever.stl": "d46f143ebce22629299b395312a374cb",
-"gen/model/stl/0933_mlock_bellcrank__margin_lock_bellcrank.stl": "7fbb0c564937b7d5fc9a828aa30db041",
+"gen/model/stl/0933_mlock_bellcrank__margin_lock_bellcrank.stl": "4754eb060899501658ffdfb705be7b24",
 "gen/model/stl/0934_mlock_block__margin_lock_block.stl": "fef094d0d2eac960d6dac40bc771a70f",
 "gen/model/stl/0935_bell_finger_tab__bell_finger_tab.stl": "5bc57147419c043169da22edc3d08446",
 "gen/model/stl/1001_code_plate__plate_k25.stl": "7e8bc2a67184b3f798680f5fce50c263",
@@ -5580,22 +5669,22 @@ true
 "gen/model/stl/1127_row_post__row_detent_post.stl": "91a00c7e8710e970f28491f05b087d65",
 "gen/model/stl/1128_row_lug__row_detent_wedge_lug.stl": "ec9ae73afcd0d4d0ba705707974d14d7",
 "gen/model/stl/1129_lift_collar__lift_collar.stl": "58c8b2c33760274d0d8cf9947ea61c13",
-"gen/model/stl/1130_uframe_arm__U-frame_arm_and_hammer_post.stl": "3d45e603fcdf58950d5a6a96a91945e6",
+"gen/model/stl/1130_uframe_arm__U-frame_arm_and_hammer_post.stl": "7e71d63059b59e7fad242d2477324874",
 "gen/model/stl/1131_hammer_link__hammer_trip_link.stl": "388dc5a147f1cc027eeb9001d6037091",
-"gen/model/stl/1132_cock_lever__hammer_cocking_lever.stl": "dc92115b7af138f0e27cad207512ef38",
+"gen/model/stl/1132_cock_lever__hammer_cocking_lever.stl": "b860821e51f4d9b68fa8f19ac60e3d71",
 "gen/model/stl/1133_hammer_lock_guide__hammer_lock_guide.stl": "6ed748c6f83e1975551bca0e82f9a3f9",
 "gen/model/stl/1134_lock_lever__hammer_lock_lever.stl": "f338b6077cacc1c78bd0202b4330624f",
-"gen/model/stl/1136_hammer_sear__hammer_sear.stl": "361be534c54e7de996848a760395db9e",
+"gen/model/stl/1136_hammer_sear__hammer_sear.stl": "4559353c3f457426611edfdf5a3cd5d9",
 "gen/model/stl/1137_detent_guide__detent_pawl_guide.stl": "5eca9002dc750d4ddc88c841b1d235a2",
 "gen/model/stl/1138_detent_link_guide__detent_link_guide.stl": "5b872474492a570d2fa11c684c6de1d0",
 "gen/model/stl/1201_reset_clip__reset_wire_clip.stl": "5ffa9a0994d285d9fdedc9eae9a1ea74",
 "gen/model/stl/1204_o_wire_clip__O_wire_clip.stl": "5d4b25ca932532510175632bdc707018",
-"gen/model/stl/1205_h_bracket__H_bracket.stl": "2ad798b7e9aa8e84a8067c8416869afa",
+"gen/model/stl/1205_h_bracket__H_bracket.stl": "0824f21b3c8143ffdeeba06bce15f33e",
 "gen/model/stl/1206_h_finger__H_finger.stl": "9be4f6de332eec46fb97cef902c37ef8",
 "gen/model/stl/1207_h_carrier__H_carrier.stl": "6434585098a9964262309fc1c04910fa",
 "gen/model/stl/1208_h_lifter__H_pawl_lifter.stl": "ccff75fc44a85a09f7b18be098310c36",
 "gen/model/stl/1209_h_slide_H__H_slide_H.stl": "c5716f7c8bee8898b11113a0e0f3099c",
-"gen/model/stl/1210_h_sleeve__H_sleeve.stl": "6901ca72400662c1f3211ffd382a3d77",
+"gen/model/stl/1210_h_sleeve__H_sleeve.stl": "75dfe3cbda159dfcde131bc79b900e79",
 "gen/model/stl/1211_n_wire_block__N_wire_housing_block.stl": "18ae42fff82f92bf608fe574c2a30e58",
 "gen/model/stl/1301_shaft_hub__pulley_and_detent_wheel.stl": "6cca56bebb2a462cce1df94c50a02050",
 "gen/model/stl/1302_collar_keeper__lift_collar_keeper.stl": "3c715af5436c4661c786f616ad6ed644",
@@ -5636,9 +5725,9 @@ true
 "gen/model/stl/1413_ls_guide__line_space_guide.stl": "e9fda0a7445f4a4e3f9998092170655e",
 "gen/model/stl/1415_paper_guide__paper_guide.stl": "396119734e3629c38c57f660cbb00acc",
 "gen/model/stl/1417_ls_ratchet__line_space_ratchet.stl": "f84297663b258582a29daa896e9e357a",
-"gen/model/stl/1418_ls_pawl__line_space_pawl.stl": "222ffb4acce3d43e699da614eae4b92b",
+"gen/model/stl/1418_ls_pawl__line_space_pawl.stl": "0b1c6afe1bd45b8dc4c4da29216681f0",
 "gen/model/stl/1419_ls_rack__line_space_rack.stl": "a1a1cdfb987387b55db9e91ce4eeaba8",
-"gen/model/stl/1420_ls_pinion__line_space_pinion.stl": "d60a10b8a074ca5fc3b09fbf226c290c",
+"gen/model/stl/1420_ls_pinion__line_space_pinion.stl": "7e9c0eb7a3f02211694ea008243b8d20",
 "gen/model/stl/1421_roller_knob__roller_knob_-1.stl": "6e8c66388853290c44f5bfb5952aece3",
 "gen/model/stl/1422_ret_grip__return_lever_grip.stl": "6ce2bafd885ab29d60ecfc5058e04ae6",
 "gen/model/stl/1423_paper_rest__paper_rest.stl": "217b6ae85755a4028b29bb81c428eda5",
@@ -5651,17 +5740,17 @@ true
 "gen/model/stl/1501_vibrator__ribbon_vibrator.stl": "f7e69fa6cdcbfd14ae1b436a353dd9d8",
 "gen/model/stl/1502_ribbon_guide__ribbon_guide_+1.stl": "7741b959260c92547fcec87ecb19f8f1",
 "gen/model/stl/1503_ribbon_guide__ribbon_guide_-1.stl": "7c8fc21b5b9823c7d4fd75803db39860",
-"gen/model/stl/1601_hammer_collar__hammer_collar.stl": "d67eb516eec639f020b58d5a21b25515",
+"gen/model/stl/1601_hammer_collar__hammer_collar.stl": "a77917a97360a36ea6453df012efac8e",
 "gen/model/stl/1602_hammer__hammer.stl": "8fc1e31760afed5ff3f52d8da0b79945",
 "gen/model/stl/1701_case_standoff__case_standoff_back_-200_x4.stl": "bb35e9c5d3d005953f3bdd84f05b7ed8",
 "gen/model/stl/1704_case_front__case_front_wall_2.stl": "8979419df24f320641e4b2128b42bf81",
 "gen/model/stl/1705_case_front__case_front_wall_3.stl": "c21f96d34c2662d54fee74f90e571834",
 "gen/model/stl/1706_case_front__case_front_wall_1.stl": "cdafdc7a46bbad427f3160ead2b39ca5",
-"gen/model/stl/1707_case_side__case_right_wall_1.stl": "24ba29cfc4408a9695eae8e840ecf774",
+"gen/model/stl/1707_case_side__case_right_wall_1.stl": "03742d8047597ea633bcb034f1ba4e62",
 "gen/model/stl/1708_case_kbd_strip__case_keyboard_strip_2.stl": "22b95a294c1d5bada013fb4b2502ae2a",
 "gen/model/stl/1709_case_kbd_strip__case_keyboard_strip_1.stl": "79c41f02cf0010d25d25056cf6f791c2",
 "gen/model/stl/1710_case_side__case_left_wall_3.stl": "d9c7821122213bb1883cb7b3afe93884",
-"gen/model/stl/1711_case_side__case_right_wall_2.stl": "68423b37e3037d97790387cc9b3ff6d9",
+"gen/model/stl/1711_case_side__case_right_wall_2.stl": "ffceeaa3d056dec2f77acd8d47cc4d23",
 "gen/model/stl/1712_case_side__case_right_wall_3.stl": "3110b7628f4309691dea938b653142c5",
 "gen/model/stl/1713_case_back__case_back_wall_1.stl": "9d6b516d5224100a6c2edab7d93c8e37",
 "gen/model/stl/1714_case_back__case_back_wall_2.stl": "aa6393b9f8b921a4f766a328e3796705",
@@ -5670,7 +5759,7 @@ true
 "gen/model/stl/1717_case_back__case_back_wall_4.stl": "a75d40ddd6eadb7635cea7f561bbec26",
 "gen/model/stl/1718_case_top__case_top_back_-1.stl": "83a84cf4a549570284a9e165cd61d937",
 "gen/model/stl/1719_case_back__case_back_wall_5.stl": "ef8c102f5a24feb02652518ea70d602e",
-"gen/model/stl/1720_case_side__case_left_wall_2.stl": "4c602272bab349cd088a4df7760a729d",
+"gen/model/stl/1720_case_side__case_left_wall_2.stl": "7ef955c1f0e5d39c35823842d594c823",
 "gen/model/stl/1721_case_kbd_deck__case_keyboard_deck_2.stl": "6afe2b604f7de2e5f53c0e3a6906df7e",
 "gen/model/stl/1722_case_kbd_deck__case_keyboard_deck_1.stl": "f3cb84fb085ac710d202b260fea4c725",
 "gen/model/stl/1725_case_top__case_top_tower_-1.stl": "577e8637c50d50db8a2b85af24e505d9",
@@ -5761,6 +5850,7 @@ true
 "gen/model/stl_buy/cable_end__margin_lock_wire_end.stl": "947c29d5fc36da5144138ce7fccb970f",
 "gen/model/stl_buy/cfrod2x160__escapement_rod_X.stl": "2ff1355ee1a048f32e6a936940913fa8",
 "gen/model/stl_buy/cfrod2x430__escapement_rod_Y.stl": "8939247fb8698a71128033a046a1f6f0",
+"gen/model/stl_buy/chain05B_62__winding_chain.stl": "93aaa9e4d86928bccd3bfc4920fcb170",
 "gen/model/stl_buy/comp_spring_2_4__shift_rocker_spring.stl": "9ef152f4cb068e15dad43057a66e53b0",
 "gen/model/stl_buy/comp_spring_2_6x24__return_lever_spring.stl": "503ac7bdce068e876ec4316ae33bfca6",
 "gen/model/stl_buy/cord_0_5__M_return_cord.stl": "dc84cc3520ef8599758d9f3342ba4f4d",
@@ -5800,6 +5890,8 @@ true
 "gen/model/stl_buy/eclip2_3__stop_carrier_rod_clip_0.stl": "0948cdefc1d5ce2a71e745f9f6927268",
 "gen/model/stl_buy/eclip3_2__lever_pivot_clip_-1_x2.stl": "bc72bb0df7a1f51299b7a6cff35ddfe8",
 "gen/model/stl_buy/eclip5__carriage_motor_arbor_clip.stl": "fb7a3159b6667b1eb27154f306fb4277",
+"gen/model/stl_buy/eclip7__winding_crank_clip.stl": "e92c65044f8598bd2f2b319c7ed6e4ae",
+"gen/model/stl_buy/eclip8__barrel_arbor_clip_front_x2.stl": "4c5808ad5699b867ffd7ef1bd3081451",
 "gen/model/stl_buy/ext_spring_1_8__pinch_spring_-1_x2.stl": "0927e5f6cfc3f5b91a4b7238078fc25e",
 "gen/model/stl_buy/feeler_strip__feeler_B.stl": "269ed2ccf05ffa567b68933690864f18",
 "gen/model/stl_buy/feeler_strip__feeler_C.stl": "b18c093a3cdd2a5cecef807163e7bb1f",
@@ -5807,7 +5899,7 @@ true
 "gen/model/stl_buy/feeler_strip__feeler_W.stl": "4b3f5ba984cd2cdf0dd29129b6fff329",
 "gen/model/stl_buy/felt13__governor_brake_pad.stl": "7547623071d41dc2f6955f3557e75dc5",
 "gen/model/stl_buy/flat_spring_13x0_2x1470__carriage_drive_spring.stl": "0986a2564aaa53227aaaf23cd2d6763e",
-"gen/model/stl_buy/gear54_m15_steel__winding_gear.stl": "23dfc52b3d560421f719da6a0ef1dd64",
+"gen/model/stl_buy/gear45_m15_steel__winding_gear.stl": "779d4edbdbf87268b00c946dedb1c82a",
 "gen/model/stl_buy/gov_collar__governor_sliding_collar.stl": "643596200341e8b588e8e5662bc3b71b",
 "gen/model/stl_buy/gov_collar_fix__governor_fixed_collar.stl": "f830c955f5d661483f5f2c710426acd4",
 "gen/model/stl_buy/gov_leaf__governor_leaf_spring_1_x3.stl": "5d6be471cef6d8a4c454fae920a0a24c",
@@ -5820,6 +5912,7 @@ true
 "gen/model/stl_buy/idler8x3__rotate_tape_idler.stl": "b8f7e10fb65879d64be0ef3894adf89a",
 "gen/model/stl_buy/insertM3x3__font_ring_inserts.stl": "59aaead9a718f818f19276fd4b59718c",
 "gen/model/stl_buy/leaf_detent__shift_detent_spring.stl": "5c6135fa55803deed943628f824e9640",
+"gen/model/stl_buy/mainspring2__rear_mainspring.stl": "81396d2181e45cf43d6c81162f50bf9a",
 "gen/model/stl_buy/mainspring__mainspring.stl": "c388445668e75d3b3d48716acd68ca4e",
 "gen/model/stl_buy/noodle_2x12__reset_wire_noodle.stl": "2a06de99b3498489c0e16b3a1225e6a4",
 "gen/model/stl_buy/pin1_5x5_5__escapement_stop_finger_pin.stl": "fe7d291788227f175a1c4fe58c6f4853",
@@ -5855,7 +5948,7 @@ true
 "gen/model/stl_buy/pin2x5_5__margin_lock_pin.stl": "5e28b18cb2b3cae9098f43194ee2f876",
 "gen/model/stl_buy/pin2x5__comb_pin_0_0_x22.stl": "db725183cf632ebeadb70ba1229840f3",
 "gen/model/stl_buy/pin2x6__hammer_sear_pin.stl": "3688727bd2d24c31ddf54938b8e4b5eb",
-"gen/model/stl_buy/pin2x6__winding_ratchet_pin_-1_x2.stl": "1a5012253843f2944032101ca377d4ac",
+"gen/model/stl_buy/pin2x6__winding_ratchet_pin_-1_x2.stl": "7c38912e6f715db0a1e52407a6e40b4b",
 "gen/model/stl_buy/pin2x8__back_tail_pin.stl": "3a8a150fde9494fc357660b79e73a692",
 "gen/model/stl_buy/pin2x8__bksp_tail_pin.stl": "afecd0e6994f55ec21487573ce602741",
 "gen/model/stl_buy/pin2x8__cycle_trip_pin.stl": "c39334b66dee0744297e46826df07e04",
@@ -5871,6 +5964,7 @@ true
 "gen/model/stl_buy/pin3x22__hammer_lock_pin.stl": "8ea7989c2a876cfba03ac533dbfab495",
 "gen/model/stl_buy/pin3x26__carriage_motor_pulley_pin.stl": "675981bf70d8b2d63c38a6ba44903c46",
 "gen/model/stl_buy/pin3x28__reading_arm_rest.stl": "7325cafc5f92034ff19250db53efe7eb",
+"gen/model/stl_buy/pin3x32__chain_wheel_pin_front_x2.stl": "a3c851b203358b374178fc33c7c0ae8a",
 "gen/model/stl_buy/pin3x8__case_deck_rest_-120_pin_x4.stl": "05a2e36c22e4f2925d235dcebe13f6eb",
 "gen/model/stl_buy/pin3x8__font_ring_dowels.stl": "99a61adc0fd2be5ad1fa22106afea7c9",
 "gen/model/stl_buy/pin3x8__reading_arm_dowel.stl": "9915a3989896cfe4b366b6b175045668",
@@ -5880,13 +5974,14 @@ true
 "gen/model/stl_buy/pinch7__pinch_roller_-1_x2.stl": "11f563d5503a21dec243e937b5c567e3",
 "gen/model/stl_buy/pinion12_m15_steel__int1_pinion.stl": "4ad654bb1ee98f7e5e202d299224f6b0",
 "gen/model/stl_buy/pinion12_m1_steel__int2_pinion.stl": "d601f8341662cf4f9864ad6fc905eb8f",
-"gen/model/stl_buy/pinion18_m15_steel__winding_pinion.stl": "aeb0889393623b49016c093bebaa8147",
+"gen/model/stl_buy/pinion15_m15_steel__winding_pinion.stl": "a62dc342f1210d5af9f5e9b554430588",
 "gen/model/stl_buy/pointer__print_point_indicator.stl": "8552b15595393ae834e99bb6fbbd9604",
 "gen/model/stl_buy/pulley10x4_bearing__carriage_motor_pulley.stl": "7eb5d48c80e2dc12bc98174f79e02744",
 "gen/model/stl_buy/rivet1_2x6__ribbon_link_rivet.stl": "de110de1adacbb4c0de810319c810dd2",
 "gen/model/stl_buy/rivet1_5x8__row_detent_roller_axle.stl": "a745cd53d9894b573a5461ec0fa1a862",
 "gen/model/stl_buy/rivet2x9__W_latch_axle.stl": "2a9a193ea780f624cf04c72be3528492",
-"gen/model/stl_buy/rod10x100__barrel_arbor.stl": "8d8cdad00e4b7b1c6dd0b1f438fc4d90",
+"gen/model/stl_buy/rod10x90__barrel_arbor.stl": "12047fb1bf957e803fd4d7a2fb96772d",
+"gen/model/stl_buy/rod10x90__rear_arbor.stl": "6928575b08fcd3c098468578fa05cd1f",
 "gen/model/stl_buy/rod1x46__feeler_guide_rod_W_-1_x8.stl": "48ddc1d41e70c913ea0d6fd0ead9f334",
 "gen/model/stl_buy/rod2x10__hammer_lock_axle.stl": "d4276e1c4d10eded53e749b6748c8f44",
 "gen/model/stl_buy/rod2x10__read_lock_axle.stl": "1d982918138aea80344a38f436a50279",
@@ -5930,10 +6025,10 @@ true
 "gen/model/stl_buy/rod3x80__cam_rod_ribbon.stl": "b0f2890ed238537a0a532927b6818f56",
 "gen/model/stl_buy/rod3x80__cam_rod_rotate.stl": "f0e2af0a936b31c1b9dbb5e182f6dd3a",
 "gen/model/stl_buy/rod3x80__hammer_cocking_rod.stl": "efad08ec2db358ce721443fec560f58f",
+"gen/model/stl_buy/rod4x15__winding_click_pin.stl": "0ae3cfda3b156c916600a3e712737cfa",
 "gen/model/stl_buy/rod4x200__lay_shaft.stl": "519e1bc5693ae71902fce52a7a324725",
 "gen/model/stl_buy/rod4x24__lift_fork_pin.stl": "4bc745138e2edf09241ea092ed7b4657",
 "gen/model/stl_buy/rod4x25__hammer_axle.stl": "57db9c7721e5c7c9eb77a619c581dd36",
-"gen/model/stl_buy/rod4x27__winding_click_pin.stl": "de0835ac27999bc3c17e1bae0e5e7230",
 "gen/model/stl_buy/rod4x315__lever_pivot_rod.stl": "daa5b0dd44169cfb1962cc17aa2a396d",
 "gen/model/stl_buy/rod4x35__H_axle.stl": "19d44a0e57834d75f64d999e896eea08",
 "gen/model/stl_buy/rod4x40__lift_push_rod.stl": "81b2d317a5bc16cd69df5fd7daefc9b0",
@@ -5948,12 +6043,12 @@ true
 "gen/model/stl_buy/rod6x120__guide_rod.stl": "1adc2e584f3b04e64ea76fb2c836be26",
 "gen/model/stl_buy/rod6x24__feed_roller_shaft_right.stl": "784f11aff7ece22e7ec1b0bc8cbdce59",
 "gen/model/stl_buy/rod6x33__carriage_motor_arbor.stl": "0ff02003c2edc457ca62a13e54f766c6",
-"gen/model/stl_buy/rod6x40__winding_pinion_axle.stl": "c6a2727103398a25feaab302f4840f70",
 "gen/model/stl_buy/rod6x41__feed_roller_shaft_end.stl": "32fbdb660557e0810466a11fbde150fb",
 "gen/model/stl_buy/rod6x60__int1_shaft.stl": "f080036d14e37f85ab22804c20721388",
 "gen/model/stl_buy/rod8x380__cycle_shaft.stl": "d310bc3820087c533d571f8f57f7e03e",
 "gen/model/stl_buy/rod8x460__carriage_rod_hi.stl": "a8a241467773e38cbfc05b324826f5b4",
 "gen/model/stl_buy/rod8x460__carriage_rod_lo.stl": "a8a241467773e38cbfc05b324826f5b4",
+"gen/model/stl_buy/rod8x48__winding_crank_axle.stl": "e56cfc7103ffbefb2f4aa3eabb9ff92f",
 "gen/model/stl_buy/roller14__feed_roller.stl": "93a3fae23c3a780f7b21e654a6025c5e",
 "gen/model/stl_buy/roller4x3_5__row_detent_roller.stl": "5ab2026600b93e51d0180aafb46495d2",
 "gen/model/stl_buy/screwM3x11_knurl__font_ring_screws.stl": "29ab614f520ae317fa3a8a1631692d62",
@@ -6004,21 +6099,22 @@ true
 "gen/model/stl_buy/spring_oA__O_rod_A_spring.stl": "437c0d64afc6bf2dfe4c4ee7ef8b8715",
 "gen/model/stl_buy/spring_ret__slide_return_spring.stl": "86cade04744db7397a2892e4d87c1d0a",
 "gen/model/stl_buy/spring_t_2_0__bell_finger_spring.stl": "c3a47969f97a0df2507bc859e41e9753",
-"gen/model/stl_buy/spring_t_2_1__line_space_pawl_spring.stl": "42e5308ae0def079bb0ddab946e2c2da",
-"gen/model/stl_buy/spring_t_3_2__W_latch_spring.stl": "72a9c89222ddf04c7375673cd24ffb72",
-"gen/model/stl_buy/spring_t_3_2__carriage_release_key_spring.stl": "1d1138f6a277eb45d9c5b2ae6d03c82c",
-"gen/model/stl_buy/spring_t_3_2__cycle_stop_latch_spring.stl": "e65b05e2847e776721ad6dd359385445",
-"gen/model/stl_buy/spring_t_3_4__hammer_sear_spring.stl": "ccd2b6a8ea53712c2db2a2a64bd314aa",
-"gen/model/stl_buy/spring_t_3_6__back_pawl_spring.stl": "c6e941e7751cfacc381e63c108fead30",
-"gen/model/stl_buy/spring_t_3_6__bell_spring.stl": "1a9095a23f0009a94e45fbe074caf7b5",
-"gen/model/stl_buy/spring_t_3_6__margin_lock_spring.stl": "9753b6140d07f4acccb230de98165b63",
-"gen/model/stl_buy/spring_t_5_4__sector_return_spring_H.stl": "2cddd6c4ac50d68394944dfafa1f1adc",
-"gen/model/stl_buy/spring_t_5__memory_pawl_spring_B.stl": "645f5f73dfa857366242005089efa450",
-"gen/model/stl_buy/spring_t_5__memory_pawl_spring_C.stl": "1ae88124600203dceb16d0faad110375",
-"gen/model/stl_buy/spring_t_5__memory_pawl_spring_H.stl": "0260a5a5df8bb87ce02975c4d70422e9",
-"gen/model/stl_buy/spring_t_6_8__winding_click_spring.stl": "864c5fc276ddc7c6bab979002929e37c",
-"gen/model/stl_buy/spring_t_7_4__sector_return_spring_B.stl": "efce329caffe15a1df68ed6a15978d9e",
-"gen/model/stl_buy/spring_t_8_6__sector_return_spring_C.stl": "0071cb233fddaf02f0b0f79a8872f519",
+"gen/model/stl_buy/spring_t_2_1__line_space_pawl_spring.stl": "e238caba17bad0e3601f0f602bafe308",
+"gen/model/stl_buy/spring_t_3_2__W_latch_spring.stl": "07823dd32e5bc4a548a7525d9b7d01b3",
+"gen/model/stl_buy/spring_t_3_2__carriage_release_key_spring.stl": "db9d8d4ac10eed638949cb8fc4c42dc0",
+"gen/model/stl_buy/spring_t_3_2__cycle_stop_latch_spring.stl": "eda3cc099d94901d084514566bfb7bc8",
+"gen/model/stl_buy/spring_t_3_4__hammer_sear_spring.stl": "12c0a4b94c5a1ce326bd377cf299d309",
+"gen/model/stl_buy/spring_t_3_6__back_pawl_spring.stl": "7cf67ae84426341f315e118abed27045",
+"gen/model/stl_buy/spring_t_3_6__bell_spring.stl": "7084abb45954503f8f45f71418d3c1b2",
+"gen/model/stl_buy/spring_t_3_6__margin_lock_spring.stl": "85c9fa89557c8beeeaef63126545d48e",
+"gen/model/stl_buy/spring_t_5_4__sector_return_spring_H.stl": "faa6b6cc7975b55cbb79e6b998ebb500",
+"gen/model/stl_buy/spring_t_5__memory_pawl_spring_B.stl": "dfca5893513a311ee0affdb5c150ddae",
+"gen/model/stl_buy/spring_t_5__memory_pawl_spring_C.stl": "17a13f4332bee6bae21177e72bfdf5f6",
+"gen/model/stl_buy/spring_t_5__memory_pawl_spring_H.stl": "26a8edd00826a1b2865991446c219d8e",
+"gen/model/stl_buy/spring_t_6_8__winding_click_spring.stl": "c80d50c212593f7df77c120e59219201",
+"gen/model/stl_buy/spring_t_7_4__sector_return_spring_B.stl": "b7e9a20e03bc3e0061bf8f757b83ea5a",
+"gen/model/stl_buy/spring_t_8_6__sector_return_spring_C.stl": "db0700080ed1d85eb17534d3e07de4f3",
+"gen/model/stl_buy/sprocket05B_17__chain_wheel_front_x2.stl": "626fcac1f1760a3a0eec9a5947f69a21",
 "gen/model/stl_buy/stake__memory_holding_pawl_stake.stl": "559cedc05a6d7fcd3eaefe4f56fa06ff",
 "gen/model/stl_buy/strip3x4__O_rod_A_front.stl": "9b87a03e00e6363133501ff40eec5b27",
 "gen/model/stl_buy/strip3x4__O_rod_A_rear.stl": "474954e89ee614db3da535029a817795",
@@ -6034,8 +6130,9 @@ true
 "gen/model/stl_buy/tape__escapement_tape.stl": "f418c5167d315e3bb3b2cd4dc3b8381c",
 "gen/model/stl_buy/tape__rotate_tape.stl": "5efca6ab317813ae0108b6f4c5ecf5e3",
 "gen/model/stl_buy/tape__rotate_tape_return.stl": "66b29fc517a6f4541b4da88909079091",
-"gen/model/stl_buy/torsion_spring__hammer_spring.stl": "6db4c4a2c416621a4bd722f52f8dcb2c",
+"gen/model/stl_buy/torsion_spring__hammer_spring.stl": "c07881fe24a70da8c75b2423cd2e1014",
 "gen/model/stl_buy/tube10x4_1x5_55__escapement_shaft_spacer.stl": "56b0d679ac5fbc4bb279aea041bfb7d3",
+"gen/model/stl_buy/tube14x10x15.6__barrel_arbor_sleeve.stl": "9f474b341f26a569763f5e2949798581",
 "gen/model/stl_buy/tube2_7x2_1x1_9__hammer_sear_spacer.stl": "f66f8e1ae444c2ec42fad121a7cc2ae1",
 "gen/model/stl_buy/tube6x3_1x1_4__return_lever_spacer.stl": "23212377e2df74dc0428b8449dfcf3dd",
 "gen/model/stl_buy/tube6x3x17_5__carriage_motor_pulley_spacer.stl": "5a8c254ad6ee78105ffa3fb6ae80207a",
@@ -6057,11 +6154,11 @@ true
 "gen/model/stl_cut/cam_lift_return__cam_lift_return.stl": "aae7aac3422ce52a64157b3c72c079e3",
 "gen/model/stl_cut/cam_rotate__cam_rotate.stl": "ef590776242831d6eec24fe86daeee8f",
 "gen/model/stl_cut/cam_rotate_return__cam_rotate_return.stl": "6a56f304475630d062e2fe5b179b6a3e",
-"gen/model/stl_cut/click_3mm__winding_click.stl": "8f9c6774741ff1e883c0e4bd78bfa826",
+"gen/model/stl_cut/click_3mm__winding_click.stl": "7f623994b313f6cb57a1ae703e84faa6",
 "gen/model/stl_cut/comb_plate__lock_bail.stl": "f6368837c35a62a24ab1f6b943ce4ea3",
 "gen/model/stl_cut/esc_finger_cap__escapement_stop_finger_cap.stl": "bb8e9fb33d8e42ad47e780e2698ddc93",
 "gen/model/stl_cut/pipe32x230__paper_tube.stl": "a2af0c6b0d513701edc121649ee112ee",
-"gen/model/stl_cut/ratchet20_3mm__winding_ratchet.stl": "9140e697b428995a8c8073d23dd69768",
+"gen/model/stl_cut/ratchet20_3mm__winding_ratchet.stl": "e44b57e0ab6f280e00298958239f6c93",
 "gen/model/stl_cut/return_lever__return_lever.stl": "fc09229f458db20d36a10bfe56000ad0",
 "gen/model/stl_cut/row_wedge__row_detent_wedge.stl": "c3a957aa3403b39d9dc5fdb49eafdefe",
 "gen/model/stl_cut/sel_comb_splice__selector_comb_splice.stl": "d2dc3df3116b5a26633135ae250f0a9f",
@@ -6076,13 +6173,14 @@ true
 "gen/model/stl_fast/grubM2x5__grub_M2_0037_x4.stl": "576e2e2032b600a56890cbabc196add2",
 "gen/model/stl_fast/grubM3x12__grub_M3_0051_x2.stl": "93cd98f8bcec6bed76afccea9bb71db7",
 "gen/model/stl_fast/grubM3x20__grub_M3_0202_x2.stl": "d457294eb5739e73f4d893d3d807171d",
-"gen/model/stl_fast/grubM3x4__grub_M3_0053_x2.stl": "ea51f76195567d47a2f4865b0e498947",
+"gen/model/stl_fast/grubM3x4__grub_M3_0053_x3.stl": "ea51f76195567d47a2f4865b0e498947",
 "gen/model/stl_fast/grubM3x8__grub_M3_0054_x5.stl": "6dae1bcbad76aa6a82135bdb681556ad",
 "gen/model/stl_fast/insertM2x4__insert_M2_0037_x14.stl": "0da3e75402c2cd2d6955b707d544fe6b",
 "gen/model/stl_fast/insertM3x3__insert_M3_0136_x13.stl": "0b758522dcbbf0df35a9a55abbcf935b",
 "gen/model/stl_fast/insertM3x4__insert_M3_0076_x56.stl": "4a15e9889ceffc1eb51e517c2c1aa5ee",
 "gen/model/stl_fast/insertM3x5__insert_M3_0034_x169.stl": "038951868b690f57ff66340f4b49b728",
 "gen/model/stl_fast/insertM3x5__insert_M3_0455.stl": "eaba7ea0e968aff423dff640686b8a0b",
+"gen/model/stl_fast/insertM3x5__insert_M3_0488.stl": "436c50f5eb29c4c8f452ed8b2e4a352a",
 "gen/model/stl_fast/nutM2__nut_M2_0045_x6.stl": "553011522b88723a813214db65063244",
 "gen/model/stl_fast/nutM3__nut_M3_0168_x3.stl": "894a410945234072beed1caa7677d187",
 "gen/model/stl_fast/screwM2x10__screw_M2_0423.stl": "0a84844a5bbc20f227f9b63e35eda88f",
@@ -6099,9 +6197,9 @@ true
 "gen/model/stl_fast/screwM3x14__screw_M3_0168_x2.stl": "695d075610e90e1fcf13aaf463e9bcad",
 "gen/model/stl_fast/screwM3x6__screw_M3_0034_x17.stl": "e26239ce804bdc8efe3fc834e94160fe",
 "gen/model/stl_fast/screwM3x8__screw_M3_0040_x163.stl": "f186efc2cc8e16471e0cd06f0c8141ac",
-"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x66.stl": "4d26a0adac5f4f3a58ddf8c66d0cb76c",
+"gen/model/stl_fast/screwM3x8csk__screw_M3_0035_x72.stl": "4d26a0adac5f4f3a58ddf8c66d0cb76c",
 "gen/model/stl_fast/screwM4x30__screw_M4_0441_x4.stl": "b4836975337b61b2c494ebfd6cf70732",
-"gen/model/stl_fast/screwM5x10__screw_M5_0020_x9.stl": "9b2f5856761cd527606fa9c3b2c6cc87",
+"gen/model/stl_fast/screwM5x10__screw_M5_0020_x15.stl": "9b2f5856761cd527606fa9c3b2c6cc87",
 "gen/model/stl_fast/screwM5x14__screw_M5_0032.stl": "5e2806e879f50d66cede2c2440c358ca",
 "gen/model/stl_fast/screwM5x14csk__screw_M5_0016.stl": "a8e68edc39a5adcb3595ded14b0019e0",
 "gen/model/stl_fast/screwM5x35csk__screw_M5_0356_x2.stl": "911f69148e237be33788fa21ab5a8394",
@@ -6111,7 +6209,7 @@ true
 "gen/model/stl_fast/screwM5x8__screw_M5_0022_x3.stl": "4cfeb6a969657b9cf5f8d05f11a11273",
 "gen/model/stl_fast/screwM5x8csk__screw_M5_0017_x18.stl": "b357d1b885e3879b91c1a790118f9b02",
 "gen/model/stl_fast/screwPTM2x10__screw_M2_0349_x5.stl": "58e68cd921cca765a7c3c76b06ae5ed5",
-"gen/model/stl_fast/screwPTM2x10csk__screw_M2_0464_x6.stl": "aebfbae8c7fc1a5f9778c91d71d97125",
+"gen/model/stl_fast/screwPTM2x10csk__screw_M2_0464_x12.stl": "aebfbae8c7fc1a5f9778c91d71d97125",
 "gen/model/stl_fast/screwPTM2x18__screw_M2_0362_x3.stl": "6829ba920a4a37c7727ee1889c62fb3b",
 "gen/model/stl_fast/screwPTM2x4__screw_M2_0445_x4.stl": "332788aa3f931acdb039ee47bd362e05",
 "gen/model/stl_fast/screwPTM2x5__screw_M2_0371_x3.stl": "0d953c65692b0c3351bf1d73a74c060c",
@@ -6125,12 +6223,12 @@ true
 "gen/model/stl_fast/screwPTM3x8csk__screw_M3_0048_x2.stl": "e90bc8cf6017a95283d51938d5ee382f",
 "gen/model/stl_fast/screwST2.2x8csk__screw_2.2_0113_x2.stl": "73a9d8b7047e0c891f28ca9cf91e0897",
 "gen/model/stl_fast/tnutM3_2020__T-nut_M3_0144_x24.stl": "a9f7fecbff82d394f006270cdf1fe5b4",
-"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x81.stl": "244e6850dd1df6e9a281d201e7338faa",
+"gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x87.stl": "244e6850dd1df6e9a281d201e7338faa",
 "gen/model/stl_fast/washerM3_DIN9021__washer_M3_0352_x2.stl": "ea66f4ba4bc3568e992a519280eb9354",
 "gen/model/stl_fast/washerM4_DIN9021__washer_M4_0441_x4.stl": "e1688d0a1964d04a21c8737d197b0f14",
-"gen/model/stock_parts.json": "e73744a32d3ad794a45440c54dd96ff5",
+"gen/model/stock_parts.json": "554e3a005a758c6abfaa200018b192f6",
 "gen/model/strike.json": "a2a7c3c5b4ef6e5f7f40c855bef4ce86",
-"gen/model/tpm2_assembly.glb": "8c0b35789d665e02ba567a9559a90c76"
+"gen/model/tpm2_assembly.glb": "36c70d7256fbe4f6c0b44b04996eed86"
 },
-"time": 1798272568.4731064
+"time": 1798306961.474873
 }

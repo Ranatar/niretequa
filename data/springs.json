@@ -395,6 +395,21 @@
    "note": "момент по заводу — motor.py; в цикле — на валу tau_C = 17 мН·м"
   },
   {
+   "name": "rear mainspring",
+   "a": "rear barrel",
+   "b": "rear arbor",
+   "kind": "spiral (заводная)",
+   "k": null,
+   "k_unit": "N*m",
+   "preload": 7.186666666666665,
+   "travel": null,
+   "points": null,
+   "part": "rear mainspring",
+   "source": "motor.json spring (M_max 7.19 Н·м, 44×0.7 мм, 4.5 м; сталь 2000 МПа)",
+   "status": "modeled",
+   "note": "вторая пружина, последовательно с первой: цепь 1:1 между осями барабанов (ред. 0.19)"
+  },
+  {
    "name": "latch pin spring r1",
    "a": "rotate latch pin r1",
    "b": "rotate bit slider r1",
@@ -1893,7 +1908,7 @@
   {
    "name": "winding click spring",
    "a": "winding click",
-   "b": "motor cheek 228",
+   "b": "rear cheek right",
    "kind": "torsion",
    "k": null,
    "k_unit": "N*mm",

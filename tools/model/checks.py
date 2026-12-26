@@ -12,7 +12,9 @@ ALLOW = [
     ('font ring inserts', 'shuttle'), ('font ring screws', 'shuttle'), ('type block', 'font ring'), ('code comb', 'font ring'), ('comb pin', 'font ring'),
     ('reading arm pin', 'reading post'), ('reading arm dowel', 'reading post'), ('reading arm rest', 'reading post'), ('reading arm pin', 'reading stem and arm'),
     ('reading arm dowel', 'reading stem and arm'), ('reading arm nut', 'reading arm pin'), ('reading arm nut', 'reading stem and arm'),
-    ('ribbon spindle', 'ribbon post'), ('ribbon spindle', 'ribbon spool'), ('winding pinion axle', 'motor cheek'), ('winding pinion axle', 'winding'),     # rev. 0.15
+    ('ribbon spindle', 'ribbon post'), ('ribbon spindle', 'ribbon spool'),     # rev. 0.15
+    # rev. 0.19: the rear barrel, the chain between the arbors, the crank's pair: what is pressed or meshes
+    ('chain wheel pin', 'arbor'), ('chain wheel', 'winding chain'), ('barrel arbor clip', 'arbor'), ('winding crank clip', 'winding crank axle'), ('winding click pin', 'rear cheek right'),
     # rev. 0.15: the H block -- axle in the bracket and the sleeve, slides on their guides and the rollers, the carrier on
     # its rod with the finger in its slot and the springs, the pawl on its axle; the rocker
     # on its drum (friction) and the roller's shaft; the wires' clips and blocks on what carries them
@@ -180,13 +182,13 @@ ALLOW = [
     ('detent pawl', 'U-frame base'), ('detent pawl', 'pulley and detent'), ('detent pawl', 'detent link'), ('detent link', 'cam rod'),
     ('hammer trip link', 'U-frame'), ('hammer trip link', 'cam rod'), ('pulley and detent', 'shaft'), ('pulley and detent', 'guide rod'),
     ('pulley and detent', 'bearing'), ('lift fork', 'lift whiffletree'),
-    ('winding gear', 'barrel arbor'), ('winding gear', 'winding pinion'), ('winding pinion', 'winding crank'),
+    ('winding gear', 'winding pinion'),
     ('int1 shaft', 'int1 pinion'), ('int1 shaft', 'int1 gear'), ('int1 pinion', 'barrel gear'), ('int1 gear', 'int2 pinion'),
     ('int2 shaft', 'int2 pinion'), ('int2 shaft', 'bevel gear 24'), ('bevel gear 24', 'bevel pinion 12'), ('bevel pinion 12', 'lay shaft'),
     ('lay shaft', 'bevel lay'), ('bevel lay', 'bevel cycle'), ('bevel cycle', 'cycle shaft'), ('lay shaft', 'lay shaft bearing'),
     ('lay shaft bearing', 'frame'), ('motor cheek', 'shaft'), ('motor cheek', 'arbor'), ('motor cheek', 'frame'),
     ('spring barrel', 'mainspring'), ('spring barrel', 'barrel arbor'), ('mainspring', 'barrel arbor'), ('barrel arbor', 'motor plate'),
-    ('barrel arbor', 'frame side'), ('barrel arbor', 'winding crank'), ('barrel gear', 'barrel arbor'), ('barrel gear', 'pinion A'),
+    ('barrel arbor', 'frame side'), ('barrel gear', 'barrel arbor'), ('barrel gear', 'pinion A'),
     ('arbor A', 'pinion A'), ('arbor A', 'gear A'), ('gear A', 'pinion B'), ('arbor B', 'pinion B'), ('arbor B', 'gear B'),
     ('gear B', 'pinion C'), ('pinion C', 'cycle shaft'), ('governor gear', 'cycle shaft'), ('governor gear', 'governor pinion'),
     ('governor pinion', 'governor arbor'), ('governor fan', 'governor arbor'), ('motor plate', 'frame'), ('arbor A', 'motor plate'),

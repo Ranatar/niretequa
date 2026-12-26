@@ -64,6 +64,9 @@ def build():
     out.append(sp('mainspring', 'spring barrel', 'barrel arbor', 'spiral (заводная)', k=None, preload=s['M_max'], unit='N*m',
                   source=f"motor.json spring (M_max {s['M_max']:.2f} Н·м, M_avg {s['M_avg']:.2f} Н·м, 32×0,8 мм, ~6,3 м; сталь {P.SPRING_SIG:.0f} МПа)", status='modeled', part='mainspring',
                   note='момент по заводу — motor.py; в цикле — на валу tau_C = 17 мН·м'))
+    out.append(sp('rear mainspring', 'rear barrel', 'rear arbor', 'spiral (заводная)', k=None, preload=s['M_max2'], unit='N*m',
+                  source=f"motor.json spring (M_max {s['M_max2']:.2f} Н·м, {s['b2']:.0f}×{s['t2']:.1f} мм, {s['L2'] / 1000:.1f} м; сталь {P.SPRING_SIG:.0f} МПа)", status='modeled', part='rear mainspring',
+                  note='вторая пружина, последовательно с первой: цепь 1:1 между осями барабанов (ред. 0.19)'))
     lt = LJ['selection']['latch']
     for b in ('r1', 'r2', 'r4', 'r8'):
         out.append(sp(f'latch pin spring {b}', f'rotate latch pin {b}', 'rotate bit slider ' + b, 'compression', preload=lt['spring_N'],
@@ -173,7 +176,7 @@ def build():
     out.append(sp('detent pawl return', 'detent pawl', 'detent pawl peg', 'extension', source='фиксатор позиции: клин уводит тяга; обратно?', status='missing',
                   part='detent pawl spring', note='ред. 0.16e: деталь в модели: растяжения от ползуна к штырю на основании П-рамы'))
     # rev. 0.17: springs of the parts built in 0.17
-    out.append(sp('winding click spring', 'winding click', 'motor cheek 228', 'torsion', preload=2.0, unit='N*mm',
+    out.append(sp('winding click spring', 'winding click', 'rear cheek right', 'torsion', preload=2.0, unit='N*mm',
                   source='ред. 0.17: собачка храповика завода', status='decided', part='winding click spring',
                   note='держит нос собачки в зубьях храповика'))
     # rev. 0.17: the escapement's switches (tools/model/escsw.py)

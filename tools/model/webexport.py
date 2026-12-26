@@ -332,7 +332,13 @@ _k2 = _ZG['bevpin'] / _ZG['bevel']                  # int2 shaft
 _k1 = _k2 * _ZG['pin'] / _ZG['int1']                 # int1 shaft
 _kb = _k1 * _ZG['pin'] / _ZG['barrel']               # barrel
 _zlay = _ax['int2'][1]
-_yw, _zw = _ax['barrel'][0], _ax['barrel'][1] + 1.5 * (54 + 18) / 2
+# rev. 0.19: two springs in series: the arbors and the chain's wheels stand where the two torques are equal, between the
+# front barrel (turned by the machine) and the rear one (turned by the crank): arbor = _w1 front + (1 - _w1) rear
+_yw, _zw = PT.WINDG['y'], PT.WINDG['z']
+_MS = json.load(open(_MOTOR_JSON))['spring']
+_s1, _s2 = _MS['M_max'] / _MS['turns'], _MS['M_max2'] / _MS['turns2']
+_w1 = _s1 / (_s1 + _s2)
+_rear = (PT.REAR['y'], PT.REAR['z'])
 TRAIN = {
     'bevel cycle 1:1': dict(t='rot', a='x', p=list(PT.CYC), k=-1.0),
     'bevel lay 1:1': dict(t='rot', a='y', p=[PT.X_LAY, _zlay], k=1.0),
@@ -347,10 +353,12 @@ TRAIN = {
     'barrel gear': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     'spring barrel': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     'spring barrel lid': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
-    'barrel arbor': dict(t='wind', a='x', p=list(_ax['barrel']), k=1.0),
-    'winding gear': dict(t='wind', a='x', p=list(_ax['barrel']), k=1.0),
-    'winding pinion': dict(t='wind', a='x', p=[_yw, _zw], k=-3.0),
-    'winding crank': dict(t='wind', a='x', p=[_yw, _zw], k=-3.0),
+    **{n: dict(t='rot', a='x', p=list(q), k=_kb * _w1, kw=1.0 - _w1)
+       for q, ns in ((_ax['barrel'], ('barrel arbor', 'barrel arbor clip front', 'chain wheel front', 'chain wheel pin front')),
+                     (_rear, ('rear arbor', 'barrel arbor clip rear', 'chain wheel rear', 'chain wheel pin rear'))) for n in ns},
+    **{n: dict(t='wind', a='x', p=list(_rear), k=1.0)
+       for n in ('rear barrel', 'rear barrel lid', 'winding gear', 'winding ratchet', 'winding ratchet pin -1', 'winding ratchet pin +1')},
+    **{n: dict(t='wind', a='x', p=[_yw, _zw], k=-PT.WINDG['ratio']) for n in ('winding pinion', 'winding crank', 'winding crank axle', 'winding crank clip')},
 }
 
 
@@ -360,11 +368,12 @@ TRAIN = {
 # space they take); a tube drawn plain could not be told from a rod. The coils are schematic: no more than 14, the
 # pitch at least 2.2 wires (a close-wound spring would be a tube again), the wire as it is
 import re as _re
-_SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring|carriage drive spring)')
+_SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring|rear mainspring|carriage drive spring)')
 
 
-def _helix(V):
-    """a helix mesh for a spring drawn as a tube (V: its vertices); None if V is not a tube"""
+def _helix(V, legs=None):
+    """a helix mesh for a spring drawn as a tube (V: its vertices); None if V is not a tube. legs (rev. 0.19): the two
+    points where a torsion spring's legs leave the coil: the wire begins at one and ends at the other"""
     c = V.mean(0)
     best = None
     for u in np.linalg.svd(V - c, full_matrices=False)[2]:
@@ -388,10 +397,18 @@ def _helix(V):
     nseg, nrad = int(np.ceil(turns * 12)), 5
     e1 = np.cross(u, [1.0, 0, 0] if abs(u[0]) < 0.9 else [0, 1.0, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1)
     R0, rw = r - w / 2, w / 2
+    ph0 = 0.0
+    if legs is not None:
+        q = sorted(legs, key=lambda p: (p - c) @ u)
+        an = [np.arctan2((p - c) @ e2, (p - c) @ e1) for p in q]
+        ph0 = an[0]; turns = max(1, round(turns - (an[1] - an[0]) / (2 * np.pi))) + (an[1] - an[0]) / (2 * np.pi)
+        nseg = int(np.ceil(turns * 12))
     s_ = np.linspace(0, 1, nseg + 1)
-    ph = 2 * np.pi * turns * s_
+    ph = ph0 + 2 * np.pi * turns * s_
     # the wire runs from end to end (the first and last points on the ends' planes, rw inside)
     ax = rw + (L - 2 * rw) * s_
+    if legs is not None:
+        ax = (q[0] - a) @ u + ((q[1] - q[0]) @ u) * s_
     P_ = a + np.outer(ax, u) + R0 * (np.outer(np.cos(ph), e1) + np.outer(np.sin(ph), e2))
     Tn = np.gradient(P_, axis=0); Tn /= np.linalg.norm(Tn, axis=1)[:, None]
     N1 = np.cos(ph)[:, None] * e1 + np.sin(ph)[:, None] * e2            # radial
@@ -414,12 +431,20 @@ def _helix(V):
 
 out_parts, geoms, blob, seen = [], [], bytearray(), {}
 import case as CASE_
+import springlegs as _SL
+_LEGS = {n: e['legs'] for n, e in _SL.load().items()}
 n_helix = 0
 for p in progress.track("Экспорт геометрии", ps, describe=lambda p: p.name):
     V, F = geo.to_arrays(p.mesh)
     hel = None
     if p.kind == 'buy' and 'spring' in p.name and not _SPRING_SKIP.match(p.name) and (p.name not in _DEFORM or _DEFORM[p.name]['t'] == 'unit'):
-        hel = _helix(np.asarray(V, float))
+        if getattr(p, 'legs', None):             # rev. 0.19: a torsion spring: the coil and its legs, one wire
+            w_ = _LEGS[p.name]
+            hel = _helix(np.asarray(geo.to_arrays(p.coil)[0], float), [np.array(g['pts'][0]) for g in w_])
+            Vl, Fl = geo.to_arrays(geo.union(list(p.legs)))
+            hel = (np.vstack([hel[0], Vl]).astype(np.float32), np.vstack([hel[1], np.asarray(Fl, np.int32) + len(hel[0])]))
+        else:
+            hel = _helix(np.asarray(V, float))
         n_helix += hel is not None
     if p.name == 'case device relief':           # rev. 0.14: the page takes the relief's lighter copy (20k triangles)
         bb = p.mesh.bounding_box()
@@ -622,7 +647,7 @@ MJ = json.load(open(_MOTOR_JSON))
 # rev. 0.15: the usable reserve (motor.py: the turns until the spring's torque falls to the end-of-wind torque
 # TAU_END, since rev. 0.14), not the whole energy of the spring
 C.update(MOTOR=dict(chars=round(MJ.get('chars_usable', min(MJ['chars_energy'], MJ['chars_turns']))), crank=MJ['crank_turns'], ratio=MJ['ratio'],
-                    E_char=MJ['E_char'], U_use=MJ['spring']['U_use'], turns=MJ['spring']['turns'], t_avg=MJ['pick']['avg']))
+                    E_char=MJ['E_char'], U_use=MJ['spring']['U_use'], turns=MJ['turns_usable'], t_avg=MJ['pick']['avg']))
 res = dict(Q=Q, C=C, demo=demo, geoms=geoms, parts=out_parts, keys=kj, paths=paths, bbox=bbox, legends=D.LEGENDS)
 json.dump(res, open(sys.argv[1], 'w'), ensure_ascii=False, separators=(',', ':'))
 print(len(out_parts), 'parts,', len(geoms), 'shapes,', len(blob) / 1e6, 'MB of geometry;', n_helix, 'springs as helices')

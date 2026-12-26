@@ -850,7 +850,7 @@
    6.1
   ],
   "fits": true,
-  "vol": 585.0,
+  "vol": 584.0,
   "mass": 0.7,
   "first": "cycle stop latch",
   "names": [
@@ -1047,16 +1047,16 @@
   "dims": [
    129.0,
    176.8,
-   11.5
+   15.5
   ],
   "fits": true,
-  "vol": 82613.0,
-  "mass": 104.9,
+  "vol": 83442.0,
+  "mass": 106.0,
   "first": "motor cheek 228",
   "names": [
    "motor cheek 228"
   ],
-  "number_on": "bottom",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -1065,13 +1065,13 @@
   "bom": "crank",
   "qty": 1,
   "dims": [
-   86.1,
-   85.8,
-   12.0
+   83.5,
+   84.6,
+   16.0
   ],
   "fits": true,
-  "vol": 7098.0,
-  "mass": 9.0,
+  "vol": 9052.0,
+  "mass": 11.5,
   "first": "winding crank",
   "names": [
    "winding crank"
@@ -1217,6 +1217,86 @@
    "escR follower"
   ],
   "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0243",
+  "file": "0243_barrel2_lid__rear_barrel_lid.stl",
+  "bom": "barrel2_lid",
+  "qty": 1,
+  "dims": [
+   98.0,
+   98.0,
+   2.5
+  ],
+  "fits": true,
+  "vol": 18586.0,
+  "mass": 23.6,
+  "first": "rear barrel lid",
+  "names": [
+   "rear barrel lid"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0244",
+  "file": "0244_barrel2__rear_barrel.stl",
+  "bom": "barrel2",
+  "qty": 1,
+  "dims": [
+   98.0,
+   98.0,
+   47.5
+  ],
+  "fits": true,
+  "vol": 54002.0,
+  "mass": 68.6,
+  "first": "rear barrel",
+  "names": [
+   "rear barrel"
+  ],
+  "number_on": "bottom",
+  "bodies": 1
+ },
+ {
+  "num": "0245",
+  "file": "0245_rear_cheek_l__rear_cheek_left.stl",
+  "bom": "rear_cheek_l",
+  "qty": 1,
+  "dims": [
+   89.1,
+   89.1,
+   21.2
+  ],
+  "fits": true,
+  "vol": 13068.0,
+  "mass": 16.6,
+  "first": "rear cheek left",
+  "names": [
+   "rear cheek left"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0246",
+  "file": "0246_rear_cheek_r__rear_cheek_right.stl",
+  "bom": "rear_cheek_r",
+  "qty": 1,
+  "dims": [
+   76.5,
+   110.0,
+   18.5
+  ],
+  "fits": true,
+  "vol": 37739.0,
+  "mass": 47.9,
+  "first": "rear cheek right",
+  "names": [
+   "rear cheek right"
+  ],
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -3210,7 +3290,7 @@
   ],
   "fits": true,
   "vol": 118.0,
-  "mass": 0.2,
+  "mass": 0.1,
   "first": "H pawl",
   "names": [
    "H pawl"
@@ -3289,7 +3369,7 @@
    5.8
   ],
   "fits": true,
-  "vol": 2003.0,
+  "vol": 2001.0,
   "mass": 2.5,
   "first": "sector bracket",
   "names": [
@@ -6431,7 +6511,7 @@
    28.0
   ],
   "fits": true,
-  "vol": 38697.0,
+  "vol": 38696.0,
   "mass": 49.1,
   "first": "U-frame arm and hammer post",
   "names": [
@@ -6471,7 +6551,7 @@
    9.0
   ],
   "fits": true,
-  "vol": 394.0,
+  "vol": 393.0,
   "mass": 0.5,
   "first": "hammer cocking lever",
   "names": [
@@ -6631,7 +6711,7 @@
    40.0
   ],
   "fits": true,
-  "vol": 54502.0,
+  "vol": 54501.0,
   "mass": 69.2,
   "first": "H bracket",
   "names": [
@@ -6731,7 +6811,7 @@
    25.5
   ],
   "fits": true,
-  "vol": 2458.0,
+  "vol": 2457.0,
   "mass": 3.1,
   "first": "H sleeve",
   "names": [
@@ -7851,7 +7931,7 @@
    2.0
   ],
   "fits": true,
-  "vol": 150.0,
+  "vol": 149.0,
   "mass": 0.2,
   "first": "hammer collar",
   "names": [
@@ -7974,8 +8054,8 @@
    10.8
   ],
   "fits": true,
-  "vol": 75338.0,
-  "mass": 95.7,
+  "vol": 76376.0,
+  "mass": 97.0,
   "first": "case right wall 1",
   "names": [
    "case right wall 1"
@@ -8054,8 +8134,8 @@
    10.8
   ],
   "fits": true,
-  "vol": 102035.0,
-  "mass": 129.6,
+  "vol": 106560.0,
+  "mass": 135.3,
   "first": "case right wall 2",
   "names": [
    "case right wall 2"
@@ -8234,8 +8314,8 @@
    10.8
   ],
   "fits": true,
-  "vol": 102330.0,
-  "mass": 130.0,
+  "vol": 105106.0,
+  "mass": 133.5,
   "first": "case left wall 2",
   "names": [
    "case left wall 2"

@@ -1,11 +1,20 @@
 # tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# exit 0, ran 22 min 30 s
-plan: phase 1 114 s, 1187 units
+# exit 0, ran 15 min 18 s
+plan: phase 1 164 s, 1202 units
 plan: held by nothing but touch (18): wire cord W, rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift slider return spring l1, lift slider return spring l2, lift slider return spring l4, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, memory lever M return spring, wire cord O block, wire cord S block, carriage motor cord A
-plan: warm order not used: parts differ (11)
-plan: cold start (phase 2 from nothing)
-plan: held in the air 163 -> 73
+plan: warm start: parts changed since the last order 0:
+plan: warm start from /home/claude/niretequa/gen/assembly/plan_warm.json: 999 steps, ways changed 0
+plan: held in the air 84 -> 84
+plan: bench fix? screw M3 0476 -- rear mainspring 0.5 · units 0
+plan: bench fix? screw M3 0477 -- rear mainspring 0.5 · units 0
+plan: bench fix? screw M3 0478 -- rear mainspring 0.5 · units 0
+plan: bench fix? screw M3 0479 -- rear mainspring 0.5 · units 0
+plan: bench fix? screw M3 0480 -- rear mainspring 0.5 · units 0
+plan: bench fix? screw M3 0481 -- rear mainspring 0.5 · units 0
 plan: bench fix? screw M2 0456 -- cam ribbon 5.0 · units 0
 plan: bench fix? screw M2 0457 -- cam ribbon 5.0 · units 0
+plan: bench fix? screw M3 0329 -- rear barrel 2.8 · units 0
+plan: bench stack: screw M3 0476 (blocked by rear mainspring): put in with its parts as one unit
 plan: bench stack: screw M2 0456 (blocked by cam ribbon): put in with its parts as one unit
-plan: 1839 steps, 1343 s
+plan: bench stack: screw M3 0329 (blocked by rear barrel): put in with its parts as one unit
+plan: 1879 steps, 906 s

@@ -3361,6 +3361,22 @@ def ribbon(st):
 CYC = (CAM_Y, 22.5)                       # cycle shaft axis along X: (y, z)
 BARREL = dict(x0=188.0, x1=226.0, y=-265.0, z=65.0, r=60.0)
 X_LAY = 214.0                             # lay shaft along Y
+# rev. 0.19: the second barrel, behind the first, between the beams at y -150 and y -20, and the chain between the two.
+# The springs work in series: the crank turns the rear barrel (its shell), the rear spring turns the rear arbor, a chain
+# 1:1 turns the front arbor, the front spring turns the front barrel and the train as before. The torque is the same
+# all along, the turns add up. The chain runs between the frame and the case's wall (x 251..260), where the winding
+# gears stood: no post of the frame is in its way. Nothing outside changes but the crank's place
+CHAIN = dict(p=8.0, z=17, n=62, x=255.4, hub=(250.0, 257.4), r_hub=16.0)                    # 05B-1, 17 : 17 teeth, 62 links
+CHAIN['R'] = CHAIN['p'] / 2 / math.sin(math.pi / CHAIN['z'])
+CHAIN['C'] = CHAIN['p'] * (CHAIN['n'] - CHAIN['z']) / 2                                     # the axles' distance, 180
+REAR = dict(x0=178.0, x1=228.0, z=77.537, r=48.0, t=0.7, Ra=8.0)
+REAR['y'] = BARREL['y'] + math.sqrt(CHAIN['C'] ** 2 - (REAR['z'] - BARREL['z']) ** 2)
+REAR['b'] = REAR['x1'] - REAR['x0'] - 6.0
+# the crank's axle comes out in the middle of the side wall's middle panel, in the crown of the tree (case.py)
+WINDG = dict(gear=45, pin=15, m=1.5, x0=228.0, y=-115.0)
+WINDG['d'] = WINDG['m'] * (WINDG['gear'] + WINDG['pin']) / 2
+WINDG['z'] = REAR['z'] + math.sqrt(WINDG['d'] ** 2 - (WINDG['y'] - REAR['y']) ** 2)
+WINDG['ratio'] = WINDG['gear'] / WINDG['pin']
 # gear train: barrel 80 (m 1.5) -> 12; int1 48 (m 1) -> 12; bevel 24 -> 12 on the lay shaft; lay -> cycle shaft bevel 1:1
 ZG = dict(barrel=80, m1=1.5, int1=48, pin=12, bevel=24, bevpin=12, gov=32, govpin=8)
 
@@ -3609,7 +3625,7 @@ def ret_rocker_parts(kind, st):
                     COL['steel'], 'pin3x12', 'сталь', 'ось коромысла (ред. 0.14)'))
     return out
 
-WCLICK_X = (251.0, 254.0)        # rev. 0.17: the winding ratchet (against the winding gear's face) and its click
+WCLICK_X = (234.0, 237.0)        # rev. 0.17: the winding ratchet (against the winding gear's face) and its click; rev. 0.19: on the rear barrel
 WCLICK_N, WCLICK_R = 20, (17.0, 21.0)
 WCLICK_FACE = -101.0             # deg: a steep face of the ratchet (the click's nose sits just past it)
 
@@ -3621,11 +3637,11 @@ def winding_click(yb, zb):
     # ratchet_profile: tooth k rises from the root at a0 to the tip at a1, the steep face at a1 (radial)
     ph = math.radians(WCLICK_FACE) - 2 * math.pi / WCLICK_N
     rt = geo.ratchet_profile(WCLICK_N, WCLICK_R[0], WCLICK_R[1]).rotate(math.degrees(ph))
-    rt = to_x(rt, x1 - x0) - cyl((x0 - 1, yb, zb), (x1 + 1, yb, zb), 5.05, 32)
+    rt = to_x(rt, x1 - x0) - cyl((x0 - 1, yb, zb), (x1 + 1, yb, zb), 5.3, 32)
     for sg in (-1, 1):
         rt = rt - cyl((x0 - 1, yb + sg * 11.0, zb), (x1 + 1, yb + sg * 11.0, zb), 1.0, 12)
     out.append(Part('winding ratchet', 'drive', 'cut', rt, COL['steel'], 'ratchet20_3mm', 'сталь',
-                    'храповик завода: 20 зубьев, Ø42, сталь 3 мм, на оси барабана, двумя штифтами к колесу завода (ред. 0.17)'))
+                    'храповик завода: 20 зубьев, Ø42, сталь 3 мм, двумя штифтами к колесу завода; ось заднего барабана проходит сквозь него свободно (ред. 0.17, 0.19)'))
     # the nose: a circle r 1.2 touching the steep face on its root side; the click pushes along the tangent
     th = math.radians(WCLICK_FACE) + math.asin(1.25 / 19.0)
     tip = (19.0 * math.cos(th), 19.0 * math.sin(th))
@@ -3642,15 +3658,135 @@ def winding_click(yb, zb):
     out.append(Part('winding click', 'drive', 'cut', to_x(cs, x1 - x0 - 0.2), COL['steel'], 'click_3mm', 'сталь',
                     'собачка храповика завода, сталь 3 мм (ред. 0.17)'))
     py, pz = yb + piv[0], zb + piv[1]
-    out.append(Part('winding click pin', 'drive', 'buy', cyl((226.5, py, pz), (x1 - 0.2, py, pz), 2.0, 16), COL['steel'], 'rod4x27',
-                    'сталь', 'ось собачки 4 мм, запрессована в щёку двигателя; вдоль оси собачку держат пружина и торец колеса завода (ред. 0.17)'))
-    out.append(spring('winding click spring', 'drive', (x0 - 3.2, py, pz), (x0 - 0.05, py, pz), 3.4,
+    out.append(Part('winding click pin', 'drive', 'buy', cyl((x0 + 0.2, py, pz), (RCHEEK_X[1], py, pz), 2.0, 16), COL['steel'], 'rod4x15',
+                    'сталь', 'ось собачки 4 мм, запрессована в правую щёку заднего барабана; вдоль оси собачку держат пружина и торец колеса завода (ред. 0.17)'))
+    out.append(spring('winding click spring', 'drive', (x1 - 0.15, py, pz), (x1 + 3.0, py, pz), 3.4,
                       'spring_t_6_8', 'пружина кручения 6,8×0,6 мм на оси собачки, ножки на собачке и щёке, 2 Н·мм (ред. 0.17)', 'fixed',
-                      a='winding click', b='motor cheek 228'))
+                      a='winding click', b='rear cheek right'))
     for sg in (-1, 1):
-        out.append(Part(f'winding ratchet pin {sg:+d}', 'drive', 'buy', cyl((x0 - 0.3, yb + sg * 11.0, zb), (x1 + 3.0, yb + sg * 11.0, zb), 1.0, 12),
+        out.append(Part(f'winding ratchet pin {sg:+d}', 'drive', 'buy', cyl((x0 - 3.0, yb + sg * 11.0, zb), (x1 + 0.3, yb + sg * 11.0, zb), 1.0, 12),
                         COL['steel'], 'pin2x6', 'сталь', 'штифт храповика в колесо завода (ред. 0.17)'))
     return out
+
+
+RCHEEK_X = (244.5, 249.5)       # the rear barrel's right cheek (between the posts of the beams)
+LCHEEK_X = (171.5, 176.0)       # its left cheek (between the beams)
+
+
+def sprocket(x_hub, y, z, ph=0.0):
+    """a chain wheel 05B, z teeth: a disc 2.8 mm with the rollers' seats, a hub toward the frame"""
+    n, R, xc = CHAIN['z'], CHAIN['R'], CHAIN['x']
+    ra = CHAIN['p'] * (0.6 + 1 / math.tan(math.pi / n)) / 2
+    seats = geo.CrossSection.circle(ra, 96)
+    for k in range(n):
+        a = ph + 2 * math.pi * (k + 0.5) / n
+        c = (R * math.cos(a), R * math.sin(a))
+        o = ((R + 6.0) * math.cos(a), (R + 6.0) * math.sin(a))
+        seats = seats - geo.CrossSection.hull(geo.CrossSection.circle(2.55, 20).translate(c) + geo.CrossSection.circle(4.2, 20).translate(o))
+    d = seats.extrude(2.8).transform(np.array([[0, 0, 1, xc - 1.4], [1, 0, 0, y], [0, 1, 0, z]], float))
+    return d + cyl((x_hub[0], y, z), (x_hub[1], y, z), CHAIN['r_hub'], 48) - cyl((x_hub[0] - 1, y, z), (x_hub[1] + 1, y, z), 5.0, 24)
+
+
+def chain_points():
+    """the pins of the chain's 62 links in (y, z), one pitch apart along the loop of the two equal wheels: 8.5 pitches on
+    a wheel, 22.5 on a strand. The first pin is at the upper strand's end on the front wheel"""
+    a, b = np.array([BARREL['y'], BARREL['z']]), np.array([REAR['y'], REAR['z']])
+    u = (b - a) / np.linalg.norm(b - a); v = np.array([-u[1], u[0]]); R, st = CHAIN['R'], 2 * math.pi / CHAIN['z']
+    h, l = CHAIN['z'] / 2, (CHAIN['n'] - CHAIN['z']) / 2
+    out = []
+    for k in range(CHAIN['n']):
+        if k <= h:
+            q = a + R * (math.cos(math.pi / 2 + k * st) * u + math.sin(math.pi / 2 + k * st) * v)
+        elif k <= h + l:
+            q = a - R * v + (b - a) * (k - h) / l
+        elif k <= 2 * h + l:
+            t = -math.pi / 2 + (k - h - l) * st
+            q = b + R * (math.cos(t) * u + math.sin(t) * v)
+        else:
+            q = b + R * v + (a - b) * (k - 2 * h - l) / l
+        out.append(q)
+    return out
+
+
+def chain_mesh():
+    """05B-1: rollers 5 mm, plates 7.1 mm high, 8.6 mm over the pins"""
+    pts, xc = chain_points(), CHAIN['x']
+    L = []
+    for k, q in enumerate(pts):
+        q2 = pts[(k + 1) % len(pts)]
+        L.append(cyl((xc - 1.45, *q), (xc + 1.45, *q), 2.5, 12)); L.append(cyl((xc - 4.3, *q), (xc + 4.3, *q), 1.15, 10))
+        x0 = 1.5 if k % 2 else 2.5
+        for sg in (-1, 1):
+            a, b = sorted((xc + sg * x0, xc + sg * (x0 + 0.8)))
+            L.append(geo.Manifold.batch_hull([cyl((a, *q), (b, *q), 3.4, 14), cyl((a, *q2), (b, *q2), 3.4, 14)]))
+    return geo.union(L)
+
+
+def rear_barrel():
+    """rev. 0.19: the second barrel with its spring, arbor, cheeks, the winding pair and the crank, and the chain"""
+    parts = []
+    y, z, R, X0, X1 = REAR['y'], REAR['z'], REAR['r'], REAR['x0'], REAR['x1']
+    bore = cyl((X0 - 1, y, z), (X1 + 1, y, z), 5.1, 32)
+    sh = cyl((X0 + 2.5, y, z), (X1, y, z), R, 96) + cyl((X0 + 2.5, y, z), (X0 + 12.0, y, z), R + BARREL_RIM, 96) + \
+        cyl((X0 + 12.0, y, z), (X0 + 15.0, y, z), R + BARREL_RIM, 96, r1=R) - cyl((X0, y, z), (X1 - 2.5, y, z), R - 2.5, 96) - bore
+    parts.append(Part('rear barrel', 'drive', 'print', sh, (150, 120, 90), 'barrel2', 'PETG',
+                      note='задний барабан Ø96×50 мм: стакан, дно справа привинчено к колесу завода; ручка вращает сам барабан (ред. 0.19)'))
+    lid = cyl((X0, y, z), (X0 + 2.5, y, z), R + BARREL_RIM, 96) - bore
+    parts.append(Part('rear barrel lid', 'drive', 'print', lid, (150, 120, 90), 'barrel2_lid', 'PETG', note='крышка заднего барабана, на шести потайных винтах М2×10 в стенку (ред. 0.19)'))
+    parts.append(Part('rear mainspring', 'drive', 'buy', cyl((X0 + 3, y, z), (X1 - 3, y, z), R - 3, 64) - cyl((X0 + 2, y, z), (X1 - 2, y, z), REAR['Ra'], 32),
+                      (90, 90, 100), 'mainspring2', 'сталь', f'вторая заводная пружина {REAR["b"]:.0f}×0,7 мм, около 4,6 м; сталь {P.SPRING_SIG:.0f} МПа (ред. 0.19)'))
+    x_end = CHAIN['hub'][1] + 2.0
+    for nm, xc, (yy, zz) in (('front', BARREL['x0'] - 15.0, (BARREL['y'], BARREL['z'])), ('rear', LCHEEK_X[0], (y, z))):
+        parts.append(Part(f'barrel arbor clip {nm}', 'drive', 'buy', cyl((xc - 1.1, yy, zz), (xc - 0.1, yy, zz), 9.0, 32) - cyl((xc - 2, yy, zz), (xc, yy, zz), 4.5, 24),
+                          COL['steel'], 'eclip8', 'сталь', 'шайба стопорная 8 мм на оси барабана, снаружи левой щеки (ред. 0.19)'))
+    parts.append(Part('rear arbor', 'drive', 'buy', cyl((169.4, y, z), (x_end, y, z), 5.0, 24), COL['steel'], 'rod10x90', 'сталь',
+                      'вал 10 мм — ось заднего барабана: внутренний конец пружины вращает его, звёздочка на нём ведёт цепь (ред. 0.19)'))
+    # the winding pair: the wheel on the barrel's bottom, the pinion on the crank's axle in the right cheek
+    gx, w = WINDG['x0'], 6.0
+    yw, zw = WINDG['y'], WINDG['z']
+    parts.append(Part('winding gear', 'drive', 'buy', gear_x(WINDG['gear'], WINDG['m'], y, z, gx, w) - cyl((gx - 1, y, z), (gx + w + 1, y, z), 5.3, 32), COL['steel'], 'gear45_m15_steel', 'сталь',
+                      'колесо завода 45 зубьев m 1,5, ширина 6 мм, сталь, на шести винтах М3 на дне заднего барабана (ред. 0.19; было 54 на оси)'))
+    parts.append(Part('winding pinion', 'drive', 'buy', gear_x(WINDG['pin'], WINDG['m'], yw, zw, gx + 1.0, w - 1.0, mesh_phase(WINDG['gear'], 0.0, (y, z), WINDG['pin'], (yw, zw))) -
+                      cyl((gx - 1, yw, zw), (gx + w + 1, yw, zw), 4.0, 24), COL['steel'], 'pinion15_m15_steel', 'сталь',
+                      'шестерня завода 15 зубьев m 1,5, сталь, напрессована на ось ручки (ред. 0.19)'))
+    for q in winding_click(y, z):
+        parts.append(q)
+    parts.append(Part('winding crank axle', 'drive', 'buy', cyl((gx + 1.0, yw, zw), (274.5, yw, zw), 4.0, 24), COL['steel'], 'rod8x48', 'сталь',
+                      'ось ручки завода 8 мм: вращается в правой щеке заднего барабана, выходит из стенки в сердцевине кроны (ред. 0.19)'))
+    parts.append(Part('winding crank clip', 'drive', 'buy', cyl((RCHEEK_X[1] + 0.2, yw, zw), (RCHEEK_X[1] + 1.0, yw, zw), 7.0, 24) - cyl((RCHEEK_X[1], yw, zw), (RCHEEK_X[1] + 2, yw, zw), 3.5, 16),
+                      COL['steel'], 'eclip7', 'сталь', 'шайба стопорная 7 мм на оси ручки, снаружи щеки (ред. 0.19)'))
+    crank = cyl((267.0, yw, zw), (275.0, yw, zw), 8.0, 32) + box(269.0, 275.0, yw - 5, yw + 5, zw, zw + 90) + cyl((274.0, yw, zw + 85), (301.0, yw, zw + 85), 6, 24)
+    crank = crank - cyl((266.0, yw, zw), (274.5, yw, zw), 4.0, 24)
+    parts.append(Part('winding crank', 'drive', 'print', crank, (60, 62, 70), 'crank', 'PETG', note='ручка завода R 85 мм, на оси винтом М3 (ред. 0.19)'))
+    # the cheeks: plates between the beams (left) and between their posts (right), a flange at each end with M5 in the slots
+    ya, yb = P.RAIL_Y[0] + P.EXT / 2, P.RAIL_Y[1] - P.EXT / 2
+    if ya > yb:
+        ya, yb = P.RAIL_Y[1] + P.EXT / 2, P.RAIL_Y[0] - P.EXT / 2
+    x0, x1 = LCHEEK_X
+    pl = geo.Manifold.batch_hull([box(x0, x1, ya, ya + 4, 72, 88), box(x0, x1, yb - 4, yb, 72, 88), cyl((x0, y, z), (x1, y, z), 14.0, 48)])
+    pl = pl + box(x0 - 15.0, x1, ya, ya + 5, 72, 88) + box(x0 - 15.0, x1, yb - 5, yb, 72, 88)
+    pl = pl + cyl((x1 - 1, y, z), (X0 - 0.3, y, z), 9.0, 32) - cyl((x0 - 1, y, z), (x1 + 3, y, z), 5.1, 24)
+    parts.append(Part('rear cheek left', 'drive', 'print', pl, (110, 112, 120), 'rear_cheek_l', 'PETG', note='левая щека заднего барабана: между брусьями рамы, винты М5 в пазы (ред. 0.19)'))
+    x0, x1 = RCHEEK_X
+    pr = geo.Manifold.batch_hull([box(x0, x1, ya, ya + 4, 44, 90), box(x0, x1, yb - 4, yb, 44, 90), cyl((x0, y, z), (x1, y, z), 14.0, 48), cyl((x0, y + 17.5, z - 21.0), (x1, y + 17.5, z - 21.0), 9.0, 32)])
+    pr = pr + geo.Manifold.batch_hull([cyl((x0, yw, zw), (x1, yw, zw), 9.0, 32), box(x0, x1, ya + 6, y + 6, 70, 89)]) + cyl((WCLICK_X[1] + 0.3, y, z), (x1, y, z), 9.0, 32) + cyl((235.0, yw, zw), (x1, yw, zw), 7.5, 32)
+    pr = pr + box(231.0, x1, ya, ya + 5, 44, 90) + box(231.0, x1, yb - 5, yb, 44, 90)
+    pr = pr - cyl((234, y, z), (x1 + 2, y, z), 5.1, 24) - cyl((234, yw, zw), (x1 + 2, yw, zw), 4.1, 24)
+    parts.append(Part('rear cheek right', 'drive', 'print', pr, (110, 112, 120), 'rear_cheek_r', 'PETG',
+                      note='правая щека заднего барабана: между стойками брусьев, винты М5 в пазы; в ней ось барабана, ось ручки и ось собачки завода (ред. 0.19)'))
+    for nm, (yy, zz) in (('front', (BARREL['y'], BARREL['z'])), ('rear', (y, z))):
+        # a tooth's seat of each wheel is at a pin of the chain on it (chain_points: pin 0 and pin 31)
+        q = chain_points()[0 if nm == 'front' else 31]
+        ph = math.atan2(q[1] - zz, q[0] - yy) - math.pi / CHAIN['z']
+        parts.append(Part(f'chain wheel {nm}', 'drive', 'buy', sprocket(CHAIN['hub'], yy, zz, ph) - cyl((252.0, yy - 17, zz), (252.0, yy + 17, zz), 1.5, 16), COL['steel'], 'sprocket05B_17', 'сталь',
+                          'звёздочка 05B, 17 зубьев, ступица Ø32, отверстие 10 мм (ред. 0.19)'))
+        parts.append(Part(f'chain wheel pin {nm}', 'drive', 'buy', cyl((252.0, yy - 15.8, zz), (252.0, yy + 15.8, zz), 1.5, 16), COL['steel'], 'pin3x32', 'сталь',
+                          'штифт 3×32 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)'))
+    parts.append(Part('barrel arbor sleeve', 'drive', 'buy', cyl((234.2, BARREL['y'], BARREL['z']), (249.8, BARREL['y'], BARREL['z']), 7.0, 24) - cyl((234, BARREL['y'], BARREL['z']), (250, BARREL['y'], BARREL['z']), 5.05, 24),
+                      COL['steel'], 'tube14x10x15.6', 'сталь', 'втулка на оси переднего барабана между щекой и звёздочкой (ред. 0.19)'))
+    parts.append(Part('winding chain', 'drive', 'buy', cached('chain05B19', chain_mesh), (120, 122, 128), 'chain05B_62', 'сталь',
+                      'роликовая цепь 05B-1, шаг 8 мм, 62 звена, с замком: ось заднего барабана вращает ось переднего (ред. 0.19)'))
+    return parts
 
 
 BARREL_RIM = 1.0        # rev. 0.18g: mm the barrel's wall is thicker under the lid
@@ -3672,34 +3808,11 @@ def drive(st):
     parts.append(Part('mainspring', 'drive', 'buy', cyl((X0 + 3, yb, zb), (X1 - 3, yb, zb), R - 3, 64) -
                       cyl((X0 + 2, yb, zb), (X1 - 2, yb, zb), 9, 32), (90, 90, 100), 'mainspring', 'сталь',
                       f'заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба {P.SPRING_SIG:.0f} МПа (ред. 0.14)'))
-    parts.append(Part('barrel arbor', 'drive', 'buy', cyl((X0 - 16, yb, zb), (P.FRAME_X + 14, yb, zb), 5.0, 24), COL['steel'],
-                      'rod10x100', 'сталь', 'вал 10 мм — ось барабана'))
-    # winding: crank on a pinion outside the frame, 1:3 to a gear on the arbor
-    xc = P.FRAME_X + 4
-    # rev. 0.14: the winding pair carries the spring's full torque while winding (6.8 N m with the better steel: 60 MPa
-    # in a 6 mm printed tooth); between the frame and the case's wall there is no room to widen it, so both wheels are
-    # bought, steel (were printed)
-    parts.append(Part('winding gear', 'drive', 'buy', gear_x(54, 1.5, yb, zb, xc, 6), COL['steel'], 'gear54_m15_steel', 'сталь',
-                      'колесо 54 зуба m 1,5, ширина 6 мм, сталь, покупное (ред. 0.14)'))
-    yw, zw = yb, zb + 1.5 * (54 + 18) / 2
-    parts.append(Part('winding pinion', 'drive', 'buy', gear_x(18, 1.5, yw, zw, xc, 6, mesh_phase(54, 0.0, (yb, zb), 18, (yw, zw))), COL['steel'], 'pinion18_m15_steel', 'сталь',
-                      'шестерня 18 зубьев m 1,5, ширина 6 мм, сталь, покупная (ред. 0.14)'))
-    # rev. 0.17: the winding click (the crank's note had 'a ratchet and a click on the barrel's arbor', and none was built:
-    # let go of the crank, the spring ran back through the gears). A steel ratchet (20 teeth, 3 mm) on the arbor, pinned
-    # to the winding gear's inner face (the gear is fixed on the arbor); a steel click on a 4 mm pin pressed into the motor cheek, a
-    # torsion spring on the pin holds its nose in the teeth. The arbor winds turning back about +X (clockwise seen from
-    # the right), the click stops it turning forward; at 6.8 N m (the spring wound full) the steep face takes 360 N at
-    # R 19: 3 mm steel, 120 MPa in the click's neck
-    for q in winding_click(yb, zb):
-        parts.append(q)
-    # rev. 0.15: the pinion and the crank had no axle (they hung on the gear's teeth); a 6 mm stub pressed into the motor
-    # cheek carries them
-    parts.append(Part('winding pinion axle', 'drive', 'buy', cyl((226.5, yw, zw), (xc + 20.5, yw, zw), 3.0, 24), COL['steel'],
-                      'rod6x40', 'сталь', 'ось шестерни завода 6 мм, запрессована в щёку двигателя (ред. 0.15)'))
-    crank = cyl((xc - 2, yw, zw), (xc + 20, yw, zw), 4, 24) + box(xc + 14, xc + 18, yw - 5, yw + 5, zw - 5, zw + 90) + \
-        cyl((xc + 18, yw, zw + 85), (xc + 45, yw, zw + 85), 6, 24)
-    parts.append(Part('winding crank', 'drive', 'print', crank, (60, 62, 70), 'crank', 'PETG',
-                      note='ручка завода R 85 мм; храповик с собачкой на оси барабана'))
+    # rev. 0.19: the arbor is no longer held by the crank's click: the chain from the rear barrel's arbor turns it (the
+    # winding pair, the ratchet and the crank are on the rear barrel: rear_barrel)
+    parts.append(Part('barrel arbor', 'drive', 'buy', cyl((X0 - 17.1, yb, zb), (CHAIN['hub'][1] + 2.0, yb, zb), 5.0, 24), COL['steel'],
+                      'rod10x90', 'сталь', 'вал 10 мм — ось переднего барабана; её вращает цепь от заднего (ред. 0.19)'))
+    parts += rear_barrel()
     # stage 1 (m 1.5) and stage 2 (m 1)
     y1, z1 = ax['int1']; y2, z2 = ax['int2']
     gx = X0 - 10.0
@@ -3834,6 +3947,8 @@ def drive(st):
         plate = box(xp - 2, xp + 2, yb - 63, y2 + 9, 0, zb + 64)
         plate = plate - cyl((xp - 3, yb, zb), (xp + 3, yb, zb), 5.1, 24) - cyl((xp - 3, y1, z1), (xp + 3, y1, z1), 3.1, 16)
         plate = plate - cyl((xp - 3, y2, z2), (xp + 3, y2, z2), 2.1, 16)
+        if xp > 200.0:                  # rev. 0.19: the chain's pull on the arbor beyond it: a longer bearing
+            plate = plate + cyl((xp + 1, yb, zb), (xp + 6, yb, zb), 9.0, 32) - cyl((xp - 3, yb, zb), (xp + 7, yb, zb), 5.1, 24)
         parts.append(Part(f'motor cheek {xp:.0f}', 'drive', 'print', plate, (110, 112, 120), 'motor_cheek', 'PETG',
                           note='щёка двигателя; печатается плашмя целиком (ред. 0.16b: была из двух частей встык)'))
     # rev. 0.16b: the bearing stood in the cross profile (y -80..-60): the model cut a pocket 10 x 10 x 20 for it in the
@@ -4172,7 +4287,8 @@ def build(st):
     import fasteners as FAST
     out = FAST.apply(press_all(drive_motion(out, st), st), st)      # rev. 0.16b: every screw, nut and insert (data/fasteners.json)
     import sheaths as SH
-    return out + SH.parts(st, out, Part, COL)                       # rev. 0.17a: the Bowden housings (data/sheaths.json)
+    import springlegs as SLEG
+    return SLEG.apply(out + SH.parts(st, out, Part, COL))           # rev. 0.17a: the Bowden housings (data/sheaths.json); 0.19: the torsion springs' legs
 
 
 def height(st):

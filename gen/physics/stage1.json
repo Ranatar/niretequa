@@ -15,11 +15,11 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 2269
+  "parts": 2310
  },
  "readings": {
   "design": {
-   "nbodies": 464,
+   "nbodies": 465,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -141,6 +141,7 @@
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
+    "rear mainspring",
     "escapement stop return spring",
     "sector return spring B",
     "sector return spring C",
@@ -598,7 +599,7 @@
        "mass_g": 0.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -608,7 +609,7 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -1382,7 +1383,7 @@
        "mass_g": 0.41
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -1392,14 +1393,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -2020,7 +2021,7 @@
        "mass_g": 0.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -2030,14 +2031,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -2662,14 +2663,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -2678,7 +2682,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -2687,7 +2691,7 @@
        "mass_g": 14.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -2697,35 +2701,35 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -3361,7 +3365,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -3371,21 +3382,21 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -4152,14 +4163,14 @@
        "mass_g": 0.41
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -4795,7 +4806,7 @@
        "mass_g": 0.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -4805,14 +4816,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -5452,14 +5463,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -5468,7 +5482,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -5477,7 +5491,7 @@
        "mass_g": 14.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -5487,35 +5501,35 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -6151,7 +6165,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -6161,21 +6182,21 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -6935,14 +6956,14 @@
        "mass_g": 0.41
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -7586,7 +7607,7 @@
        "mass_g": 1.82
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -7596,14 +7617,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -8257,14 +8278,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -8273,7 +8297,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -8282,35 +8306,35 @@
        "mass_g": 14.07
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -9019,7 +9043,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -9029,21 +9060,21 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -9315,14 +9346,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -9331,7 +9365,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -9340,28 +9374,28 @@
        "mass_g": 14.07
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -9650,7 +9684,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -9660,14 +9701,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -10393,7 +10434,7 @@
        "mass_g": 0.41
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
@@ -10883,7 +10924,7 @@
        "mass_g": 1.82
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -10893,7 +10934,7 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
@@ -11385,7 +11426,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -11395,7 +11436,7 @@
        "mass_g": 24.25
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "carriage motor arbor",
         "carriage motor arbor clip",
@@ -11408,7 +11449,7 @@
    }
   },
   "declared": {
-   "nbodies": 464,
+   "nbodies": 465,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -11530,6 +11571,7 @@
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
+    "rear mainspring",
     "escapement stop return spring",
     "sector return spring B",
     "sector return spring C",
@@ -11987,7 +12029,7 @@
        "mass_g": 0.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -11997,7 +12039,7 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -12771,7 +12813,7 @@
        "mass_g": 0.41
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -12781,14 +12823,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -13409,7 +13451,7 @@
        "mass_g": 0.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -13419,14 +13461,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -14051,14 +14093,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -14067,7 +14112,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -14076,7 +14121,7 @@
        "mass_g": 14.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -14086,35 +14131,35 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -14750,7 +14795,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -14760,21 +14812,21 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -15541,14 +15593,14 @@
        "mass_g": 0.41
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -16169,7 +16221,7 @@
        "mass_g": 0.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -16179,14 +16231,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -16811,14 +16863,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -16827,7 +16882,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -16836,7 +16891,7 @@
        "mass_g": 14.07
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -16846,35 +16901,35 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -17510,7 +17565,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -17520,21 +17582,21 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -18294,14 +18356,14 @@
        "mass_g": 0.41
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -18930,7 +18992,7 @@
        "mass_g": 1.82
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -18940,14 +19002,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
        "mass_g": 0.48
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
@@ -19586,14 +19648,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -19602,7 +19667,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -19611,35 +19676,35 @@
        "mass_g": 14.07
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -20293,7 +20358,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -20303,21 +20375,21 @@
        "mass_g": 24.25
       },
       {
-       "body": 450,
+       "body": 451,
        "parts": [
         "H slide H"
        ],
        "mass_g": 1.09
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -20589,14 +20661,17 @@
        "mass_g": 0.29
       },
       {
-       "body": 433,
+       "body": 432,
        "parts": [
-        "winding click"
+        "rear barrel",
+        "rear barrel lid",
+        "winding gear",
+        "winding ratchet"
        ],
-       "mass_g": 2.3
+       "mass_g": 247.69
       },
       {
-       "body": 434,
+       "body": 435,
        "parts": [
         "int1 shaft",
         "int1 pinion",
@@ -20605,7 +20680,7 @@
        "mass_g": 52.51
       },
       {
-       "body": 435,
+       "body": 436,
        "parts": [
         "int2 shaft",
         "int2 pinion",
@@ -20614,28 +20689,28 @@
        "mass_g": 14.07
       },
       {
-       "body": 451,
+       "body": 452,
        "parts": [
         "H slide pulley"
        ],
        "mass_g": 0.05
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 457,
+       "body": 458,
        "parts": [
         "H finger"
        ],
        "mass_g": 0.23
       },
       {
-       "body": 458,
+       "body": 459,
        "parts": [
         "shift detent wheel"
        ],
@@ -20924,7 +20999,14 @@
        "mass_g": 0.29
       },
       {
-       "body": 437,
+       "body": 433,
+       "parts": [
+        "winding click"
+       ],
+       "mass_g": 2.3
+      },
+      {
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -20934,14 +21016,14 @@
        "mass_g": 24.25
       },
       {
-       "body": 454,
+       "body": 455,
        "parts": [
         "H pawl lifter"
        ],
        "mass_g": 0.19
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift rocker"
        ],
@@ -21667,7 +21749,7 @@
        "mass_g": 0.41
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
@@ -22157,7 +22239,7 @@
        "mass_g": 1.82
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -22167,7 +22249,7 @@
        "mass_g": 24.25
       },
       {
-       "body": 446,
+       "body": 447,
        "parts": [
         "return rocker lift"
        ],
@@ -22604,7 +22686,7 @@
        "mass_g": 0.06
       },
       {
-       "body": 437,
+       "body": 438,
        "parts": [
         "governor pinion",
         "governor fan",
@@ -22614,7 +22696,7 @@
        "mass_g": 24.25
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "carriage motor arbor",
         "carriage motor arbor clip",
@@ -22627,7 +22709,7 @@
    }
   },
   "model": {
-   "nbodies": 566,
+   "nbodies": 578,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -22749,6 +22831,7 @@
     "governor leaf spring 2",
     "governor leaf spring 3",
     "mainspring",
+    "rear mainspring",
     "escapement stop return spring",
     "sector return spring B",
     "sector return spring C",
@@ -31062,13 +31145,16 @@
   {
    "body": 432,
    "parts": [
-    "barrel arbor",
+    "rear barrel",
+    "rear barrel lid",
     "winding gear",
     "winding ratchet",
     "winding ratchet pin -1",
-    "winding ratchet pin +1"
+    "winding ratchet pin +1",
+    "screw M2 0470",
+    "screw M2 0471"
    ],
-   "nparts": 5,
+   "nparts": 18,
    "mov": [
     "fixed"
    ],
@@ -31094,6 +31180,20 @@
   {
    "body": 434,
    "parts": [
+    "barrel arbor sleeve"
+   ],
+   "nparts": 1,
+   "mov": [
+    "fixed"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": true,
+   "extra": 0
+  },
+  {
+   "body": 435,
+   "parts": [
     "int1 shaft",
     "int1 pinion",
     "int1 gear"
@@ -31108,7 +31208,7 @@
    "extra": 0
   },
   {
-   "body": 435,
+   "body": 436,
    "parts": [
     "int2 shaft",
     "int2 pinion",
@@ -31124,7 +31224,7 @@
    "extra": 0
   },
   {
-   "body": 436,
+   "body": 437,
    "parts": [
     "bevel pinion 12",
     "lay shaft",
@@ -31140,7 +31240,7 @@
    "extra": 0
   },
   {
-   "body": 437,
+   "body": 438,
    "parts": [
     "governor pinion",
     "governor fan",
@@ -31161,7 +31261,7 @@
    "extra": 0
   },
   {
-   "body": 438,
+   "body": 439,
    "parts": [
     "cycle stop arm pin"
    ],
@@ -31175,7 +31275,7 @@
    "extra": 0
   },
   {
-   "body": 439,
+   "body": 440,
    "parts": [
     "cam rod lift"
    ],
@@ -31189,7 +31289,7 @@
    "extra": 0
   },
   {
-   "body": 440,
+   "body": 441,
    "parts": [
     "cam rod rotate"
    ],
@@ -31203,7 +31303,7 @@
    "extra": 0
   },
   {
-   "body": 441,
+   "body": 442,
    "parts": [
     "cam rod detent"
    ],
@@ -31217,7 +31317,7 @@
    "extra": 0
   },
   {
-   "body": 442,
+   "body": 443,
    "parts": [
     "cam rod hammer"
    ],
@@ -31231,7 +31331,7 @@
    "extra": 0
   },
   {
-   "body": 443,
+   "body": 444,
    "parts": [
     "cam rod ribbon"
    ],
@@ -31245,7 +31345,7 @@
    "extra": 0
   },
   {
-   "body": 444,
+   "body": 445,
    "parts": [
     "return rocker rotate"
    ],
@@ -31259,7 +31359,7 @@
    "extra": 0
   },
   {
-   "body": 445,
+   "body": 446,
    "parts": [
     "return rod rotate"
    ],
@@ -31273,7 +31373,7 @@
    "extra": 0
   },
   {
-   "body": 446,
+   "body": 447,
    "parts": [
     "return rocker lift"
    ],
@@ -31297,7 +31397,7 @@
    "extra": 0
   },
   {
-   "body": 447,
+   "body": 448,
    "parts": [
     "return rod lift"
    ],
@@ -31311,7 +31411,7 @@
    "extra": 0
   },
   {
-   "body": 448,
+   "body": 449,
    "parts": [
     "H axle"
    ],
@@ -31325,7 +31425,7 @@
    "extra": 0
   },
   {
-   "body": 449,
+   "body": 450,
    "parts": [
     "H sleeve"
    ],
@@ -31339,7 +31439,7 @@
    "extra": 0
   },
   {
-   "body": 450,
+   "body": 451,
    "parts": [
     "H slide H"
    ],
@@ -31353,7 +31453,7 @@
    "extra": 0
   },
   {
-   "body": 451,
+   "body": 452,
    "parts": [
     "H slide pulley"
    ],
@@ -31367,7 +31467,7 @@
    "extra": 0
   },
   {
-   "body": 452,
+   "body": 453,
    "parts": [
     "H pawl axle"
    ],
@@ -31381,7 +31481,7 @@
    "extra": 0
   },
   {
-   "body": 453,
+   "body": 454,
    "parts": [
     "H pawl"
    ],
@@ -31395,7 +31495,7 @@
    "extra": 0
   },
   {
-   "body": 454,
+   "body": 455,
    "parts": [
     "H pawl lifter"
    ],
@@ -31419,7 +31519,7 @@
    "extra": 0
   },
   {
-   "body": 455,
+   "body": 456,
    "parts": [
     "H carrier rod"
    ],
@@ -31433,7 +31533,7 @@
    "extra": 0
   },
   {
-   "body": 456,
+   "body": 457,
    "parts": [
     "H carrier",
     "H cable end N"
@@ -31448,7 +31548,7 @@
    "extra": 0
   },
   {
-   "body": 457,
+   "body": 458,
    "parts": [
     "H finger"
    ],
@@ -31462,7 +31562,7 @@
    "extra": 0
   },
   {
-   "body": 458,
+   "body": 459,
    "parts": [
     "shift detent wheel"
    ],
@@ -31476,7 +31576,7 @@
    "extra": 0
   },
   {
-   "body": 459,
+   "body": 460,
    "parts": [
     "shift rocker"
    ],
@@ -31490,7 +31590,7 @@
    "extra": 0
   },
   {
-   "body": 460,
+   "body": 461,
    "parts": [
     "carriage motor arbor",
     "carriage motor arbor clip",
@@ -31506,7 +31606,7 @@
    "extra": 0
   },
   {
-   "body": 461,
+   "body": 462,
    "parts": [
     "carriage motor barrel",
     "carriage motor snail"
@@ -31521,7 +31621,7 @@
    "extra": 0
   },
   {
-   "body": 462,
+   "body": 463,
    "parts": [
     "carriage motor pulley spacer"
    ],
@@ -31535,7 +31635,7 @@
    "extra": 0
   },
   {
-   "body": 463,
+   "body": 464,
    "parts": [
     "carriage motor pulley"
    ],
@@ -35259,6 +35359,17 @@
   },
   {
    "part": "beam post -150 +1",
+   "to": "rear cheek right",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "mass_g": 35.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 500.0,
+   "margin": null
+  },
+  {
+   "part": "beam post -150 +1",
    "to": "bracket M5 0008",
    "fastener": "corner2020",
    "status": "modeled",
@@ -35302,6 +35413,28 @@
    "margin": null
   },
   {
+   "part": "beam post -150 +1",
+   "to": "T-nut M5 0484",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 35.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "beam post -150 +1",
+   "to": "T-nut M5 0485",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 35.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
    "part": "beam post -20 +1",
    "to": "beam -20",
    "fastener": "corner bracket + 2 screw M5 + T-nut",
@@ -35310,6 +35443,17 @@
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "beam post -20 +1",
+   "to": "rear cheek right",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "mass_g": 35.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 500.0,
    "margin": null
   },
   {
@@ -35348,6 +35492,28 @@
   {
    "part": "beam post -20 +1",
    "to": "T-nut M5 0015/2",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 35.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "beam post -20 +1",
+   "to": "T-nut M5 0486",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 35.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "beam post -20 +1",
+   "to": "T-nut M5 0487",
    "fastener": "tnutM5_2020",
    "status": "modeled",
    "mass_g": 35.0,
@@ -35468,32 +35634,10 @@
   },
   {
    "part": "motor cheek 228",
-   "to": "winding click pin",
-   "fastener": "press",
-   "status": "modeled",
-   "mass_g": 52.6,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": 5.0,
-   "margin": null
-  },
-  {
-   "part": "motor cheek 228",
-   "to": "winding pinion axle",
-   "fastener": "press",
-   "status": "modeled",
-   "mass_g": 52.6,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": 5.0,
-   "margin": null
-  },
-  {
-   "part": "motor cheek 228",
    "to": "base plate 6",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -35504,7 +35648,7 @@
    "to": "screw M5 0024",
    "fastener": "screwM5x8",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35515,7 +35659,7 @@
    "to": "screw M5 0025",
    "fastener": "screwM5x8",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35526,7 +35670,7 @@
    "to": "insert M3 0107",
    "fastener": "insertM3x4",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35537,7 +35681,7 @@
    "to": "insert M3 0108",
    "fastener": "insertM3x4",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35548,7 +35692,7 @@
    "to": "screw M2 0464",
    "fastener": "screwPTM2x10csk",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35559,7 +35703,7 @@
    "to": "screw M2 0465",
    "fastener": "screwPTM2x10csk",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35570,7 +35714,7 @@
    "to": "screw M2 0466",
    "fastener": "screwPTM2x10csk",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35581,7 +35725,7 @@
    "to": "screw M2 0467",
    "fastener": "screwPTM2x10csk",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35592,7 +35736,7 @@
    "to": "screw M2 0468",
    "fastener": "screwPTM2x10csk",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35603,7 +35747,7 @@
    "to": "screw M2 0469",
    "fastener": "screwPTM2x10csk",
    "status": "modeled",
-   "mass_g": 52.6,
+   "mass_g": 53.1,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -35853,6 +35997,17 @@
   },
   {
    "part": "beam -150",
+   "to": "rear cheek left",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "mass_g": 230.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 500.0,
+   "margin": null
+  },
+  {
+   "part": "beam -150",
    "to": "bracket M5 0012",
    "fastener": "corner2020",
    "status": "modeled",
@@ -36050,6 +36205,83 @@
    "margin": null
   },
   {
+   "part": "beam -150",
+   "to": "T-nut M5 0482",
+   "fastener": "tnutM5_2020",
+   "status": "modeled",
+   "mass_g": 230.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek right",
+   "to": "winding click pin",
+   "fastener": "press",
+   "status": "modeled",
+   "mass_g": 24.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 5.0,
+   "margin": null
+  },
+  {
+   "part": "rear cheek right",
+   "to": "winding crank clip",
+   "fastener": "E-clip",
+   "status": "described",
+   "mass_g": 24.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek right",
+   "to": "screw M5 0484",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "mass_g": 24.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek right",
+   "to": "screw M5 0485",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "mass_g": 24.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek right",
+   "to": "screw M5 0486",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "mass_g": 24.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek right",
+   "to": "screw M5 0487",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "mass_g": 24.2,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
    "part": "rail MGN12 -150",
    "to": "screw M3 0144",
    "fastener": "screwM3x10",
@@ -36176,6 +36408,50 @@
    "fastener": "screwM3x10",
    "status": "modeled",
    "mass_g": 226.1,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek left",
+   "to": "beam -20",
+   "fastener": "screw M5 + T-nut",
+   "status": "modeled",
+   "mass_g": 16.8,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 500.0,
+   "margin": null
+  },
+  {
+   "part": "rear cheek left",
+   "to": "barrel arbor clip rear",
+   "fastener": "E-clip",
+   "status": "described",
+   "mass_g": 16.8,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek left",
+   "to": "screw M5 0482",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "mass_g": 16.8,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear cheek left",
+   "to": "screw M5 0483",
+   "fastener": "screwM5x10",
+   "status": "modeled",
+   "mass_g": 16.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -36405,6 +36681,17 @@
    "part": "beam -20",
    "to": "T-nut M3 0167",
    "fastener": "tnutM3_2020",
+   "status": "modeled",
+   "mass_g": 230.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "beam -20",
+   "to": "T-nut M5 0483",
+   "fastener": "tnutM5_2020",
    "status": "modeled",
    "mass_g": 230.0,
    "load_N": 0.0,
@@ -36982,6 +37269,17 @@
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
+   "margin": null
+  },
+  {
+   "part": "motor cheek 175",
+   "to": "barrel arbor clip front",
+   "fastener": "E-clip",
+   "status": "described",
+   "mass_g": 53.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
    "margin": null
   },
   {
@@ -39923,21 +40221,263 @@
   },
   {
    "part": "barrel arbor",
-   "to": "winding gear",
-   "fastener": "press",
-   "status": "modeled",
-   "mass_g": 56.1,
+   "to": "barrel arbor clip front",
+   "fastener": "E-clip",
+   "status": "described",
+   "mass_g": 53.9,
    "load_N": 0.0,
    "attitude": "",
-   "allow_N": 5.0,
+   "allow_N": null,
    "margin": null
   },
   {
    "part": "barrel arbor",
-   "to": "winding ratchet",
+   "to": "chain wheel front",
    "fastener": "pin",
    "status": "described",
-   "mass_g": 56.1,
+   "mass_g": 53.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "barrel arbor",
+   "to": "chain wheel pin front",
+   "fastener": "pin",
+   "status": "described",
+   "mass_g": 53.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "chain wheel front",
+   "to": "chain wheel pin front",
+   "fastener": "pin",
+   "status": "described",
+   "mass_g": 54.3,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "rear barrel lid",
+   "fastener": "screw M2 thread-forming",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "winding gear",
+   "fastener": "screw M3",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": 20.0,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M2 0470",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M2 0471",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M2 0472",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M2 0473",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M2 0474",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M2 0475",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M3 0476",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M3 0477",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M3 0478",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M3 0479",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M3 0480",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel",
+   "to": "screw M3 0481",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 34.4,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel lid",
+   "to": "screw M2 0470",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 23.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel lid",
+   "to": "screw M2 0471",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 23.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel lid",
+   "to": "screw M2 0472",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 23.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel lid",
+   "to": "screw M2 0473",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 23.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel lid",
+   "to": "screw M2 0474",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 23.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear barrel lid",
+   "to": "screw M2 0475",
+   "fastener": "screwPTM2x10csk",
+   "status": "modeled",
+   "mass_g": 23.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -39948,7 +40488,7 @@
    "to": "winding ratchet",
    "fastener": "pin",
    "status": "described",
-   "mass_g": 239.3,
+   "mass_g": 161.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -39959,7 +40499,7 @@
    "to": "winding ratchet pin -1",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 239.3,
+   "mass_g": 161.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -39970,10 +40510,120 @@
    "to": "winding ratchet pin +1",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 239.3,
+   "mass_g": 161.5,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
+   "margin": null
+  },
+  {
+   "part": "winding gear",
+   "to": "screw M3 0476",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 161.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding gear",
+   "to": "screw M3 0477",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 161.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding gear",
+   "to": "screw M3 0478",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 161.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding gear",
+   "to": "screw M3 0479",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 161.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding gear",
+   "to": "screw M3 0480",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 161.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding gear",
+   "to": "screw M3 0481",
+   "fastener": "screwM3x8csk",
+   "status": "modeled",
+   "mass_g": 161.5,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear arbor",
+   "to": "barrel arbor clip rear",
+   "fastener": "E-clip",
+   "status": "described",
+   "mass_g": 54.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear arbor",
+   "to": "chain wheel rear",
+   "fastener": "pin",
+   "status": "described",
+   "mass_g": 54.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "rear arbor",
+   "to": "chain wheel pin rear",
+   "fastener": "pin",
+   "status": "described",
+   "mass_g": 54.9,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "chain wheel rear",
+   "to": "chain wheel pin rear",
+   "fastener": "pin",
+   "status": "described",
+   "mass_g": 54.3,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
    "margin": null
   },
   {
@@ -39981,7 +40631,7 @@
    "to": "winding ratchet pin -1",
    "fastener": "press",
    "status": "described",
-   "mass_g": 24.0,
+   "mass_g": 23.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -39992,32 +40642,54 @@
    "to": "winding ratchet pin +1",
    "fastener": "press",
    "status": "described",
-   "mass_g": 24.0,
+   "mass_g": 23.8,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
    "margin": null
   },
   {
-   "part": "winding pinion",
-   "to": "winding pinion axle",
+   "part": "winding crank axle",
+   "to": "winding pinion",
    "fastener": "press",
-   "status": "modeled",
-   "mass_g": 25.5,
+   "status": "described",
+   "mass_g": 17.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
    "margin": null
   },
   {
-   "part": "winding pinion",
+   "part": "winding crank axle",
+   "to": "winding crank clip",
+   "fastener": "E-clip",
+   "status": "described",
+   "mass_g": 17.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding crank axle",
    "to": "winding crank",
-   "fastener": "press",
+   "fastener": "setscrew M3",
    "status": "modeled",
-   "mass_g": 25.5,
+   "mass_g": 17.7,
    "load_N": 0.0,
    "attitude": "",
-   "allow_N": 5.0,
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "winding crank axle",
+   "to": "grub M3 0488",
+   "fastener": "grubM3x4",
+   "status": "modeled",
+   "mass_g": 17.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
    "margin": null
   },
   {
@@ -41829,7 +42501,7 @@
    "to": "case right wall 2",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41840,7 +42512,7 @@
    "to": "case right wall 2 inlay",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41851,7 +42523,7 @@
    "to": "case standoff side +1 -360",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -41862,7 +42534,7 @@
    "to": "case tower front +1",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41873,7 +42545,7 @@
    "to": "case tower front +1 inlay",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41884,7 +42556,7 @@
    "to": "case top tower +1",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41895,7 +42567,7 @@
    "to": "case seam plate 010",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41906,7 +42578,7 @@
    "to": "case seam plate 011",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41917,7 +42589,7 @@
    "to": "case seam plate 013",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41928,7 +42600,7 @@
    "to": "case seam plate 014",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41939,7 +42611,7 @@
    "to": "case seam plate 015",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41950,7 +42622,7 @@
    "to": "screw M3 0137",
    "fastener": "screwM3x6",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41961,7 +42633,7 @@
    "to": "insert M3 0137",
    "fastener": "insertM3x3",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41972,7 +42644,7 @@
    "to": "screw M3 0222",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41983,7 +42655,7 @@
    "to": "insert M3 0222",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41994,7 +42666,7 @@
    "to": "screw M3 0224",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42005,7 +42677,7 @@
    "to": "insert M3 0224",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42016,7 +42688,7 @@
    "to": "screw M3 0227",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42027,7 +42699,7 @@
    "to": "insert M3 0227",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42038,7 +42710,7 @@
    "to": "screw M3 0229",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42049,7 +42721,7 @@
    "to": "insert M3 0229",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42060,7 +42732,7 @@
    "to": "screw M3 0231",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42071,7 +42743,7 @@
    "to": "insert M3 0231",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 46.1,
+   "mass_g": 46.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42082,7 +42754,7 @@
    "to": "case right wall 1 inlay",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42093,7 +42765,7 @@
    "to": "case right wall 3",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42104,7 +42776,7 @@
    "to": "case right wall 3 inlay",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42115,7 +42787,7 @@
    "to": "case standoff side +1 -80",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -42126,7 +42798,7 @@
    "to": "case top tower +1",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42137,7 +42809,7 @@
    "to": "case top side +1",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42148,7 +42820,7 @@
    "to": "case seam plate 016",
    "fastener": "case_seam_strip",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42159,7 +42831,7 @@
    "to": "case seam plate 017",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42170,7 +42842,7 @@
    "to": "case seam plate 018",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42181,7 +42853,7 @@
    "to": "screw M3 0138",
    "fastener": "screwM3x6",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42192,7 +42864,7 @@
    "to": "insert M3 0138",
    "fastener": "insertM3x3",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42203,7 +42875,7 @@
    "to": "screw M3 0233",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42214,7 +42886,7 @@
    "to": "insert M3 0233",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42225,7 +42897,7 @@
    "to": "screw M3 0235",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42236,7 +42908,7 @@
    "to": "insert M3 0235",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42247,7 +42919,7 @@
    "to": "screw M3 0237",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42258,7 +42930,40 @@
    "to": "insert M3 0237",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 61.9,
+   "mass_g": 60.0,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case right wall 2 inlay",
+   "to": "case right wall 1 inlay",
+   "fastener": "via",
+   "status": "modeled",
+   "mass_g": 15.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case right wall 2 inlay",
+   "to": "case right wall 3",
+   "fastener": "seam plate",
+   "status": "modeled",
+   "mass_g": 15.7,
+   "load_N": 0.0,
+   "attitude": "",
+   "allow_N": null,
+   "margin": null
+  },
+  {
+   "part": "case right wall 2 inlay",
+   "to": "case right wall 3 inlay",
+   "fastener": "seam plate",
+   "status": "modeled",
+   "mass_g": 15.7,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -42732,17 +43437,6 @@
    "fastener": "insertM3x5",
    "status": "modeled",
    "mass_g": 20.7,
-   "load_N": 0.0,
-   "attitude": "",
-   "allow_N": null,
-   "margin": null
-  },
-  {
-   "part": "case right wall 3",
-   "to": "case right wall 2 inlay",
-   "fastener": "seam plate",
-   "status": "modeled",
-   "mass_g": 54.3,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44205,7 +44899,7 @@
    "to": "case left wall 1 inlay",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44216,7 +44910,7 @@
    "to": "case left wall 3 inlay",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44227,7 +44921,7 @@
    "to": "case standoff side -1 -80",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -44238,7 +44932,7 @@
    "to": "case top tower -1",
    "fastener": "via",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44249,7 +44943,7 @@
    "to": "case top side -1",
    "fastener": "seam plate",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44260,7 +44954,7 @@
    "to": "case seam plate 023",
    "fastener": "case_seam_strip",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44271,7 +44965,7 @@
    "to": "case seam plate 028",
    "fastener": "case_seam_strip",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44282,7 +44976,7 @@
    "to": "case seam plate 029",
    "fastener": "case_seam_strip",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44293,7 +44987,7 @@
    "to": "case seam plate 030",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44304,7 +44998,7 @@
    "to": "case seam plate 031",
    "fastener": "case_seam_angle",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44315,7 +45009,7 @@
    "to": "screw M3 0141",
    "fastener": "screwM3x6",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44326,7 +45020,7 @@
    "to": "insert M3 0141",
    "fastener": "insertM3x3",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44337,7 +45031,7 @@
    "to": "screw M3 0247",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44348,7 +45042,7 @@
    "to": "insert M3 0247",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44359,7 +45053,7 @@
    "to": "screw M3 0258",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44370,7 +45064,7 @@
    "to": "insert M3 0258",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44381,7 +45075,7 @@
    "to": "screw M3 0260",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44392,7 +45086,7 @@
    "to": "insert M3 0260",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44403,7 +45097,7 @@
    "to": "screw M3 0261",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44414,7 +45108,7 @@
    "to": "insert M3 0261",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44425,7 +45119,7 @@
    "to": "screw M3 0263",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -44436,7 +45130,7 @@
    "to": "insert M3 0263",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 62.2,
+   "mass_g": 60.4,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -47401,17 +48095,6 @@
     ]
    },
    {
-    "a": "case right wall 1 inlay",
-    "b": "case right wall 2",
-    "status": "modeled",
-    "fastener": "via",
-    "kind": "line",
-    "ext_mm": [
-     140.0,
-     0.06
-    ]
-   },
-   {
     "a": "case left wall 3",
     "b": "case top tower -1 ledge",
     "status": "modeled",
@@ -47681,6 +48364,6 @@
   ]
  },
  "n_missing": 0,
- "n_nonscrew": 119,
- "time_s": 350.6
+ "n_nonscrew": 131,
+ "time_s": 435.8
 }
