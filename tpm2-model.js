@@ -1762,7 +1762,8 @@ async function loadModel() {
       case 'wind': {
         // motor train: turns with the cycle shaft; winding side with the crank
         // rev. 0.9.3: the whole train turned the other way (with the cycle shaft, which turned backwards)
-        const a = -(m.t === 'rot' ? st.ncyc * 360 + st.phi : st.wind * 360) * m.k * deg;
+        // rev. 0.19: the arbors between the two springs in series turn with both (kw: the crank's part)
+        const a = -(m.t === 'rot' ? (st.ncyc * 360 + st.phi) * m.k + st.wind * 360 * (m.kw || 0) : st.wind * 360 * m.k) * deg;
         return m.a === 'x' ? rX(a, m.p[0], m.p[1]) : rY(a, m.p[0], m.p[1]);
       }
       default:
@@ -2394,7 +2395,7 @@ async function loadModel() {
     enqueue(() => press(n, tier));
   }
 
-  // winding: the crank turns the arbor; the barrel stays put
+  // winding: the crank turns the rear barrel (rev. 0.19)
   async function wind() {
     const need = 1 - st.reserve / MOTOR.chars;
     if (need <= 0.001) return;
@@ -2402,7 +2403,7 @@ async function loadModel() {
       w0 = st.wind,
       arbor = need * MOTOR.turns;
     if (SND) {
-      // the crank's ratchet on the barrel's arbor (its teeth are not modelled: 12 to a turn assumed)
+      // the crank's ratchet on the barrel's arbor (20 teeth)
       const dur = Math.min(3000, 400 + 2600 * need),
         nc = Math.round(arbor * SND.teeth.wind);
       SND.train('wind_click', clickTimes(nc, dur), 1);
