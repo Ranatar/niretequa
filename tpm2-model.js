@@ -1757,7 +1757,7 @@ async function loadModel() {
       case 'esc':
         return rZ((st.car - C.CAR0) / 5.053, C.ESC[0], C.ESC[1]);
       case 'gov':
-        return rX(C.GOV * st.phi * deg, C.YD, C.CYC[1]);
+        return rX(-C.GOV * st.phi * deg, C.YD, C.CYC[1]); // rev. 0.21a: against its gear
       case 'rot':
       case 'wind': {
         // motor train: turns with the cycle shaft; winding side with the crank
