@@ -301,7 +301,7 @@ def reader_parts(st, Part, COL):
                           mov='shuttle', printable=lambda m=m: comb_print_bed(m)))
         for k in PIN_ROWS:
             parts.append(Part(f'comb pin {m} {k}', 'shuttle', 'buy', TS(_cached(f'cpin{m}{k}', lambda m=m, k=k: pin_home(m, k))), COL['steel'],
-                              'pin2x5', 'сталь', 'штифт 2×5 мм (гребёнка на кольце)', mov='shuttle'))
+                              'pin2x5', 'сталь', 'штифт 2×5,8 мм (гребёнка на кольце)', mov='shuttle'))
     parts.append(Part('reading head', 'reader', 'print', TH(_cached('head', head_mesh)), (120, 140, 190), 'read_head', 'PETG',
                       note='головка чтения: четыре паза щупов, пружины, тяга отвода; в крыше — отверстия тросов и ушко ролика тяги (ред. 0.17a)', mov='uframe'))
     for sx in (-1, 1):       # rev. 0.16f
@@ -529,7 +529,7 @@ def receivers(st, Part, COL, LK=None):
         parts.append(Part(f'read slide pulley {name}', 'reader', 'buy', RC.sheave_mesh(dict(c=np.array([cx, cy, cz]), ax=np.array([1.0, 0, 0]))),
                           COL['steel'], 'sheave_3x8', 'сталь', 'ролик троса у ползунка: шкив с канавкой Ø3 (ред. 0.17a)'))
         parts.append(Part(f'read slide pulley pin {name}', 'reader', 'buy', pin, COL['steel'], 'pin1x12' if sg < 0 else 'pin1x6', 'сталь',
-                          'ось ролика Ø1×12: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)' if sg < 0 else 'ось ролика Ø1 (ред. 0.17a)'))
+                          'ось ролика Ø1×11,8: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)' if sg < 0 else 'ось ролика Ø1 (ред. 0.17a)'))
         parts.append(Part(f'read slide cord {name}', 'reader', 'buy', RC.tube(arc + [(xc, RCV_STOP_Y[1] + 0.5, 1.5)]), (235, 235, 225),
                           'cord_dyneema_0_5', 'СВМПЭ', f'трос канала {name} у ползунка: шнур Dyneema 0,5 мм через ролик в упор оболочки (ред. 0.17a)'))
         nm = f'read slide cord {name} tail'

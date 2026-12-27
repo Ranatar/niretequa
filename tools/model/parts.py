@@ -921,7 +921,7 @@ def w_latch(st, yh, zs):
     WL['post'] = post                                  # printed with the W wire bracket (escape_link)
     parts.append(Part('W latch axle', 'sectors', 'buy', cyl((x0 - 0.3, yp, zp), (xp1 + 0.3, yp, zp), 1.0, 12) +
                       cyl((x0 - 1.0, yp, zp), (x0 - 0.2, yp, zp), 1.9, 20), COL['steel'], 'rivet2x9',
-                      'сталь', 'ось собачки тяги Y: штифт 2×9 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)'))
+                      'сталь', 'ось собачки тяги Y: штифт 2×9,8 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)'))
     parts.append(spring('W latch spring', 'sectors', (x1 + 0.05, yp, zp), (xp0 - 0.05, yp, zp), 1.6, 'spring_t_3_2',
                         'пружина кручения 3,2×0,3 мм на оси собачки тяги Y: опускает её на планку, 0,1 Н на зубе (ред. 0.17)', 'wlatch',
                         a='W wire bracket', b='W latch pawl', st=st, wire=0.3))
@@ -980,7 +980,7 @@ def escape_link(st):
     flat = flat + box(ESC_ROD_X - 4.5, ESC_ROD_X - 1.0, yf - 1.5, yf, zs + 9.0, zs + r + 2.0)
     rod1 = flat + cyl((ESC_ROD_X, yf, z_r), (ESC_ROD_X, yb, z_r), 1.0, 12)
     parts.append(Part('escapement rod Y', 'sectors', 'buy', rod1.translate((0, -s, 0)), (40, 40, 44), 'cfrod2x430', 'углепластик',
-                      'тяга 2 мм, 430 мм, углепластиковый пруток (работает на растяжение; ред. 0.14: вместо стали — щупу W вчетверо легче)', mov='followW'))
+                      'тяга 2 мм, 416 мм, углепластиковый пруток (работает на растяжение; ред. 0.14: вместо стали — щупу W вчетверо легче)', mov='followW'))
     # rev. 0.10: the W wire of the reading head is clamped to the front of the flat and leaves forward along the rod into
     # its housing, held by a bracket on the W follower's upright; a ratchet strip on the flat and a pawl hold the rod
     # from the reading to the feed (the pawl is lifted when the keyboard lock lets go, at 345 deg)
@@ -1633,7 +1633,7 @@ def selection_unit(st, T):
         parts.append(Part(f'{name} drive bellcrank post', 'uframe', 'print', T(post_), (110, 112, 120), 'bellcrank_post', 'PETG',
                           note='стойка оси качалки на плите рамы U с лапкой 3 мм, винты М2 сверху в резьбу плиты (ред. 0.16d)', mov='uframe'))
         parts.append(Part(f'{name} drive bellcrank axle', 'uframe', 'buy', T(cyl((xl - 4.5, yp, zp), (xr + 1.0, yp, zp), 1.0, 12)),
-                          COL['steel'], 'pin2x16', 'сталь', 'ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)', mov='uframe'))
+                          COL['steel'], 'pin2x16', 'сталь', 'ось качалки, штифт 2×16,5 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)', mov='uframe'))
         if s < 0:
             # rev. 0.9c: the link runs at x < xa - 6, outside the lane of the cam rod's long pin (x 128..144)
             # rev. 0.18g: 1.1 mm thick (was 1.8): latch pin r8, in for columns 9..11, stood 0.5 mm in it (no scenario looked at
@@ -1682,7 +1682,7 @@ def selection_unit(st, T):
                               'толкатель вилки с вилкой-серьгой', mov='wtree'))
             parts.append(Part('lift push rod pin', 'uframe', 'buy', T(fork_pose(cyl((xp_f, P.AXIS_Y - 5.2, zf), (xp_f, P.AXIS_Y + 5.2, zf), 1.2, 32), st)),
                               COL['steel'], 'pin2_4x10', 'сталь',
-                              'палец вилки 2,4×10 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)', mov='lift'))
+                              'палец вилки 2,4×10,4 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)', mov='lift'))
             parts.append(Part('lift push rod cross pin', 'uframe', 'buy',
                               T(cyl((xo - 2.0, P.AXIS_Y, zb_p), (xb1 + 0.5, P.AXIS_Y, zb_p), 1.2, 12).translate((0, 0, yo))),
                               COL['steel'], 'pin2_4x8', 'сталь',
@@ -1944,7 +1944,7 @@ def uframe(st):
                           note='плечо вилки: сталь 2 мм, лазерная резка; под челноком высота 4 мм, до него 6,5 (ред. 0.21; было PETG 4×4 и гнулось)', mov='lift'))
         ya, yb = sorted((P.AXIS_Y + s_ * (GROOVE_Y[0] + 0.2), P.AXIS_Y + s_ * FORK_Y[1]))
         parts.append(Part(f'lift fork arm pin {s_:+d}', 'uframe', 'buy', fT(cyl((FORK_TIP, ya, FORK_Z + 2), (FORK_TIP, yb, FORK_Z + 2), 1.0, 32)), COL['steel'],
-                          'pin2x4', 'сталь', 'палец плеча вилки 2×4: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)', mov='lift'))
+                          'pin2x4', 'сталь', 'палец плеча вилки 2×3,7: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)', mov='lift'))
         parts.append(Part(f'lift collar half {s_:+d}', 'uframe', 'print', T(cached(f'collar_half{s_}', lambda s_=s_: collar_half_mesh(s_)).translate((0, 0, st.lift() - LIFT_MIN))), COL['uframe'],
                           'lift_collar_half', 'PETG', note='половина муфты подъёма: заводится сбоку между диском челнока и лапками держателя, канавка под палец плеча вилки; '
                           'половины держат вал и плечи вилки, винтов нет (ред. 0.21)', mov='collar'))
@@ -2471,7 +2471,7 @@ def shuttle(st):
                       mov='shuttle', printable=with_rebuild(lambda: cached('fring', font_ring_mesh),
                                                             lambda m: rotz(m.translate((-dx, 0, -lz)), -th, 0, P.AXIS_Y))))
     fd, fs, fi = cached('rfix', ring_fixings)
-    parts.append(Part('font ring dowels', 'shuttle', 'buy', T(fd), COL['steel'], 'pin3x8', 'сталь', 'штифты 3×8 мм в спицах: место кольца шрифта (ред. 0.16)', mov='shuttle'))
+    parts.append(Part('font ring dowels', 'shuttle', 'buy', T(fd), COL['steel'], 'pin3x8', 'сталь', 'штифты 3×5,4 мм в спицах: место кольца шрифта (ред. 0.16)', mov='shuttle'))
     parts.append(Part('font ring screws', 'shuttle', 'buy', T(fs), COL['steel'], 'screwM3x11_knurl', 'сталь',
                       'винты М3×11 с накатанной головкой Ø7: кольцо шрифта к спицам, без инструмента (ред. 0.16)', mov='shuttle'))
     parts.append(Part('font ring inserts', 'shuttle', 'buy', T(fi), COL['buy'], 'insertM3x3', 'латунь', 'резьбовые втулки М3×3 (Ø3,6) в спицах (ред. 0.16)', mov='shuttle'))
@@ -3237,7 +3237,7 @@ def bell_parts(st):
     # 0.18 the finger lay loose on a pin loose in both: nothing held it up, nothing brought it back after a fold
     zt = (z1 + 0.05, z1 + 1.1)
     parts.append(Part('bell finger pin', 'esc', 'buy', rotz(zcyl(hx, hy, fz0 + 0.3, z1 + 3.0, 0.5, 12), ang, ax, ay), COL['steel'], 'pin1x8',
-                      'сталь', 'штифт пальца звонка 1×8: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)', mov='bell'))
+                      'сталь', 'штифт пальца звонка 1×7,7: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)', mov='bell'))
     tab = zcyl(hx, hy, *zt, 1.2, 16) + box(hx - 0.6, hx + 0.5, hy - 2.1, hy, *zt)
     tab = tab - zcyl(hx, hy, zt[0] - 1, zt[1] + 1, 0.47, 12)
     parts.append(Part('bell finger tab', 'esc', 'print', rotz(tab, ang, ax, ay), (200, 120, 60), 'bell_finger_tab', 'PETG',
@@ -3855,7 +3855,7 @@ def rear_barrel():
         parts.append(Part(f'chain wheel {nm}', 'drive', 'buy', sprocket(CHAIN['hub'], yy, zz, ph) - cyl((252.0, yy - 17, zz), (252.0, yy + 17, zz), 1.5, 16), COL['steel'], 'sprocket05B_17', 'сталь',
                           'звёздочка 05B, 17 зубьев, ступица Ø32, отверстие 10 мм (ред. 0.19)'))
         parts.append(Part(f'chain wheel pin {nm}', 'drive', 'buy', cyl((252.0, yy - 15.8, zz), (252.0, yy + 15.8, zz), 1.5, 16), COL['steel'], 'pin3x32', 'сталь',
-                          'штифт 3×32 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)'))
+                          'штифт 3×31,6 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)'))
     parts.append(Part('barrel arbor sleeve', 'drive', 'buy', cyl((234.2, BARREL['y'], BARREL['z']), (249.8, BARREL['y'], BARREL['z']), 7.0, 24) - cyl((234, BARREL['y'], BARREL['z']), (250, BARREL['y'], BARREL['z']), 5.05, 24),
                       COL['steel'], 'tube14x10x15.6', 'сталь', 'втулка на оси переднего барабана между щекой и звёздочкой (ред. 0.19)'))
     parts.append(Part('winding chain', 'drive', 'buy', cached('chain05B19', chain_mesh), (120, 122, 128), 'chain05B_62', 'сталь',
@@ -3917,7 +3917,7 @@ def drive(st):
                                                                              math.pi / ZG['bevpin']),
                       (150, 120, 90), 'bevel12', 'PETG', note='коническая z 12, m 1, угол конуса 26,6° (ред. 0.16j)'))
     parts.append(Part('lay shaft', 'drive', 'buy', cyl((X_LAY, y2 + rb - 2, z2), (X_LAY, CYC[0] - 8, z2), 2.0, 16), COL['steel'], 'rod4x200', 'сталь',
-                      'пруток 4 мм, около 200 мм'))
+                      'пруток 4 мм, 162 мм'))
     apx2 = (X_LAY, CYC[0], z2)
     parts.append(Part('bevel lay 1:1', 'drive', 'print', geo.bevel_gear(20, 1.0, apx2, (0, -1, 0), (-1, 0, 0), 45.0, 4.5, 3.0, 5.0, 3.0),
                       (150, 120, 90), 'bevel20', 'PETG', note='коническая z 20, m 1, 45° (ред. 0.16j)'))
@@ -3934,7 +3934,7 @@ def drive(st):
     parts.append(Part('governor fan', 'drive', 'print', fan, (180, 160, 120), 'governor', 'PETG',
                       note='воздушный регулятор: 4 лопасти 30 мм, раствор подгоняется'))
     parts.append(Part('governor arbor', 'drive', 'buy', cyl((GB_X0 + 0.1, yD, zC), (gxg + 13.6, yD, zC), 1.5, 16), COL['steel'], 'rod3x30', 'сталь',
-                      'ось регулятора 3 мм, 30 мм (ред. 0.14, ступень 2б: левым концом — в тормозной шайбе)'))
+                      'ось регулятора 3 мм, 29,9 мм (ред. 0.14, ступень 2б: левым концом — в тормозной шайбе)'))
     parts += governor_brake(yD, zC)
     # rev. 0.14 (physics checks, node E): the flywheel the comment above promised. The cycle shaft with its cams is light
     # (4.8e-6 kg m2 by the meshes), and the reading's retraction (up to 23 mJ in some 20 deg) would stall it; motor.py
@@ -3943,7 +3943,7 @@ def drive(st):
                       cyl((gxg + 9, yD, zC), (gxg + 13.4, yD, zC), 1.5, 16), COL['steel'], 'disc31x3', 'сталь',
                       'маховик регулятора: стальной диск 31×3,2 мм на оси регулятора (ред. 0.14)'))
     parts.append(Part('cycle shaft', 'drive', 'buy', cyl((-160, yC, zC), (X_LAY - 8, yC, zC), 4.0, 24), COL['steel'], 'rod8x380', 'сталь',
-                      'вал 8 мм, 380 мм — цикловой вал'))
+                      'вал 8 мм, 366 мм — цикловой вал'))
     rot = st.cycle
     for kind, x in CAM_X.items():
         cm = rotx(cam_mesh(kind, x, lift=CAM_LIFT[kind]), rot, yC, zC)
@@ -4366,7 +4366,8 @@ def build(st):
     out = FAST.apply(press_all(drive_motion(out, st), st), st)      # rev. 0.16b: every screw, nut and insert (data/fasteners.json)
     import sheaths as SH
     import springlegs as SLEG
-    return SLEG.apply(out + SH.parts(st, out, Part, COL))           # rev. 0.17a: the Bowden housings (data/sheaths.json); 0.19: the torsion springs' legs
+    import stock                                                     # rev. 0.21a: the names of the rods and pins by their real sizes
+    return stock.apply(SLEG.apply(out + SH.parts(st, out, Part, COL)))           # rev. 0.17a: the Bowden housings (data/sheaths.json); 0.19: the torsion springs' legs
 
 
 def height(st):
@@ -4402,7 +4403,7 @@ def drive_axes():
     for n in ('governor pinion', 'governor fan', 'governor arbor', 'governor flywheel', 'governor sliding collar', 'governor fixed collar',
               'governor leaf spring 1', 'governor leaf spring 2', 'governor leaf spring 3', 'governor weight 1', 'governor weight 2',
               'governor weight 3'):
-        rot[n] = ('x', (yd, CYC[1]), -gov, 'gov')
+        rot[n] = ('x', (yd, CYC[1]), gov, 'gov')       # rev. 0.21a: against its gear (it turned with it: the teeth ran through)
     return rot
 
 
@@ -4455,7 +4456,7 @@ def mark_stops(st):
     # rev. 0.18i: its other end hung in the air under the plate: a pin pressed into the plate takes it (and moves with it)
     px = 138.0
     parts.append(Part('slide return spring pin', 'uframe', 'buy', zcyl(px - d, -146, 99.3, P.UF_Z + P.UF_T, 1.0, 12), COL['steel'], 'pin2x10', 'сталь',
-                      'штифт 2×10 в плите узла: зацеп пружины возврата узла (ред. 0.18i)', mov='uframe'))
+                      'штифт 2×9,7 в плите узла: зацеп пружины возврата узла (ред. 0.18i)', mov='uframe'))
     parts.append(spring('slide return spring', 'frame', (px + 1.0 - d, -146, 101), (151, -146, 101), 1.6, 'spring_ret',
                         'пружина растяжения возврата узла, около 1 Н: от штифта в плите до нулевого упора', 'uframe', a='slide return spring pin', b='zero stop',
                         st=st, wire=0.4))

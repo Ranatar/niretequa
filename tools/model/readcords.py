@@ -247,7 +247,7 @@ def parts(st, Part, COL, TH, t, bar_t):
         sd = '-1' if sx < 0 else '+1'
         for k_, pin in enumerate(hanger_pins(sx)):
             out.append(Part(f'reading cord hanger pin {sd} {k_}', 'reader', 'buy', TH(pin), COL['steel'], 'pin1x3', 'сталь',
-                            'штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)', mov='uframe'))
+                            'штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)', mov='uframe'))
     out.append(Part('reading cord frame', 'reader', 'print', TH(R._cached('cframe', frame_mesh)), (120, 140, 190), 'read_cord_frame', 'PETG',
                     note='рамка роликов тросов на кронштейне головки: две щёки по полосам, верх и основание на кронштейне (ред. 0.17a)', mov='uframe'))
     for ch in ('W', 'B', 'C', 'H', 'R'):

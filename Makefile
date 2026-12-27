@@ -4,14 +4,14 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.21
+VERSION=0.21a
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
 # a step that fails leaves no result behind: the next make must not take it for a fresh one
 .DELETE_ON_ERROR:
 
-all: $(DOC).pdf $(DOC).html web gen/model/base_check.json
+all: $(DOC).pdf $(DOC).html web gen/model/base_check.json gen/model/hidden.txt
 
 data/codes.json: tools/font/measure.py tools/font/inventory.py tools/font/measure_helpers.py $(FONT)
 	$(PY) tools/font/measure.py $(FONT) data
@@ -48,6 +48,9 @@ gen/model/base_check.json: data/feet.json data/fasteners.json tools/model/fasten
 	$(PYRAW) tools/inspect/basecheck.py $@
 gen/model/model.json: $(MODEL_DEPS)
 	$(PY) tools/model/build.py gen/model gen
+# rev. 0.21a: what the list of allowed overlaps hides (tools/inspect/hidden.py): nothing may overlap more in motion than at rest
+gen/model/hidden.txt: gen/model/model.json tools/inspect/hidden.py
+	$(PY) tools/inspect/hidden.py > $@.tmp && mv $@.tmp $@ || { cat $@.tmp; rm -f $@.tmp; exit 1; }
 # rev. 0.11: font sets of the shuttle (tools/font/fontsets.py): blocks, combs, checks, page data for every font
 FONTSETS=alcarin hanno nenya miriel miriel-bold miriel-italic miriel-bolditalic racina pixel comixanesse annatar annatar-bold parmaite reformalized sindarin elfica eldamar telcontar telcontar-bold formal freemono miue hereno caslon noldor optime optime-diagon greifswalder tengwar3 tengwar4 mazarbul
 FONT_REPORTS=$(foreach f,$(FONTSETS),gen/fonts/$(f)/report.json)

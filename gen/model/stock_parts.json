@@ -1257,8 +1257,8 @@
    ]
   },
   {
-   "file": "cfrod2x160__escapement_rod_X.stl",
-   "bom": "cfrod2x160",
+   "file": "cfrod2x151_4__escapement_rod_X.stl",
+   "bom": "cfrod2x151_4",
    "qty": 1,
    "names": [
     "escapement rod X"
@@ -1272,14 +1272,14 @@
    ]
   },
   {
-   "file": "cfrod2x430__escapement_rod_Y.stl",
-   "bom": "cfrod2x430",
+   "file": "cfrod2x416_1_finger__escapement_rod_Y.stl",
+   "bom": "cfrod2x416_1_finger",
    "qty": 1,
    "names": [
     "escapement rod Y"
    ],
    "mat": "углепластик",
-   "note": "тяга 2 мм, 430 мм, углепластиковый пруток (работает на растяжение; ред. 0.14: вместо стали — щупу W вчетверо легче)",
+   "note": "тяга 2 мм, 416 мм, углепластиковый пруток (работает на растяжение; ред. 0.14: вместо стали — щупу W вчетверо легче)",
    "dims": [
     9.5,
     416.1,
@@ -2389,8 +2389,8 @@
    ]
   },
   {
-   "file": "pin1_5x5__line_space_pawl_pin.stl",
-   "bom": "pin1_5x5",
+   "file": "pin1_5x5_3__line_space_pawl_pin.stl",
+   "bom": "pin1_5x5_3",
    "qty": 1,
    "names": [
     "line space pawl pin"
@@ -2404,8 +2404,8 @@
    ]
   },
   {
-   "file": "pin1_5x5_5__escapement_stop_finger_pin.stl",
-   "bom": "pin1_5x5_5",
+   "file": "pin1_5x5_4__escapement_stop_finger_pin.stl",
+   "bom": "pin1_5x5_4",
    "qty": 1,
    "names": [
     "escapement stop finger pin"
@@ -2419,8 +2419,8 @@
    ]
   },
   {
-   "file": "pin1_8x4_5__O_rod_A_pin.stl",
-   "bom": "pin1_8x4_5",
+   "file": "pin1_8x4_3__O_rod_A_pin.stl",
+   "bom": "pin1_8x4_3",
    "qty": 1,
    "names": [
     "O rod A pin"
@@ -2434,14 +2434,14 @@
    ]
   },
   {
-   "file": "pin1x12__read_slide_pulley_pin_B.stl",
-   "bom": "pin1x12",
+   "file": "pin1x11_8__read_slide_pulley_pin_B.stl",
+   "bom": "pin1x11_8",
    "qty": 1,
    "names": [
     "read slide pulley pin B"
    ],
    "mat": "сталь",
-   "note": "ось ролика Ø1×12: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)",
+   "note": "ось ролика Ø1×11,8: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)",
    "dims": [
     11.8,
     1.0,
@@ -2464,15 +2464,75 @@
    ]
   },
   {
-   "file": "pin1x3__reading_cord_hanger_pin_+1_0_x2.stl",
-   "bom": "pin1x3",
+   "file": "pin1x2_2__read_pulley_pin_A_W.stl",
+   "bom": "pin1x2_2",
+   "qty": 1,
+   "names": [
+    "read pulley pin A W"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    2.3,
+    1.0,
+    1.2
+   ]
+  },
+  {
+   "file": "pin1x2_3__read_pulley_pin_A_C.stl",
+   "bom": "pin1x2_3",
+   "qty": 1,
+   "names": [
+    "read pulley pin A C"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    2.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "pin1x2_4__read_pulley_pin_A_H.stl",
+   "bom": "pin1x2_4",
+   "qty": 1,
+   "names": [
+    "read pulley pin A H"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    2.3,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "pin1x2_5__read_pulley_pin_A_B.stl",
+   "bom": "pin1x2_5",
+   "qty": 1,
+   "names": [
+    "read pulley pin A B"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    2.6,
+    1.0,
+    1.3
+   ]
+  },
+  {
+   "file": "pin1x2_6__reading_cord_hanger_pin_+1_0_x2.stl",
+   "bom": "pin1x2_6",
    "qty": 2,
    "names": [
     "reading cord hanger pin +1 0",
     "reading cord hanger pin +1 1"
    ],
    "mat": "сталь",
-   "note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+   "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
    "dims": [
     1.0,
     1.0,
@@ -2480,14 +2540,14 @@
    ]
   },
   {
-   "file": "pin1x3__reading_cord_hanger_pin_-1_0.stl",
-   "bom": "pin1x3",
+   "file": "pin1x2_6__reading_cord_hanger_pin_-1_0.stl",
+   "bom": "pin1x2_6",
    "qty": 1,
    "names": [
     "reading cord hanger pin -1 0"
    ],
    "mat": "сталь",
-   "note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+   "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
    "dims": [
     1.0,
     1.0,
@@ -2495,18 +2555,142 @@
    ]
   },
   {
-   "file": "pin1x3__reading_cord_hanger_pin_-1_1.stl",
-   "bom": "pin1x3",
+   "file": "pin1x2_6__reading_cord_hanger_pin_-1_1.stl",
+   "bom": "pin1x2_6",
    "qty": 1,
    "names": [
     "reading cord hanger pin -1 1"
    ],
    "mat": "сталь",
-   "note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+   "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
    "dims": [
     1.0,
     1.0,
     2.6
+   ]
+  },
+  {
+   "file": "pin1x2_8__read_pulley_pin_A_R.stl",
+   "bom": "pin1x2_8",
+   "qty": 1,
+   "names": [
+    "read pulley pin A R"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    2.8,
+    1.0,
+    1.2
+   ]
+  },
+  {
+   "file": "pin1x3_1__read_pulley_pin_C_C.stl",
+   "bom": "pin1x3_1",
+   "qty": 1,
+   "names": [
+    "read pulley pin C C"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.2,
+    1.2
+   ]
+  },
+  {
+   "file": "pin1x3_1__read_pulley_pin_C_H.stl",
+   "bom": "pin1x3_1",
+   "qty": 1,
+   "names": [
+    "read pulley pin C H"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.2,
+    1.2
+   ]
+  },
+  {
+   "file": "pin1x3_2__read_pulley_pin_D_W_x5.stl",
+   "bom": "pin1x3_2",
+   "qty": 5,
+   "names": [
+    "read pulley pin D W",
+    "read pulley pin D B",
+    "read pulley pin D C",
+    "read pulley pin D H",
+    "read pulley pin D R"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.2,
+    1.0
+   ]
+  },
+  {
+   "file": "pin1x3_2__read_slide_pulley_pin_C.stl",
+   "bom": "pin1x3_2",
+   "qty": 1,
+   "names": [
+    "read slide pulley pin C"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    3.2,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "file": "pin1x3_5__read_pulley_pin_C_B.stl",
+   "bom": "pin1x3_5",
+   "qty": 1,
+   "names": [
+    "read pulley pin C B"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.6,
+    1.6
+   ]
+  },
+  {
+   "file": "pin1x3_5__read_pulley_pin_C_W.stl",
+   "bom": "pin1x3_5",
+   "qty": 1,
+   "names": [
+    "read pulley pin C W"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.6,
+    1.6
+   ]
+  },
+  {
+   "file": "pin1x3_6__read_pulley_pin_C_R.stl",
+   "bom": "pin1x3_6",
+   "qty": 1,
+   "names": [
+    "read pulley pin C R"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.7,
+    1.7
    ]
   },
   {
@@ -2525,8 +2709,8 @@
    ]
   },
   {
-   "file": "pin1x5_head__H_slide_pulley_pin.stl",
-   "bom": "pin1x5_head",
+   "file": "pin1x5_6_head__H_slide_pulley_pin.stl",
+   "bom": "pin1x5_6_head",
    "qty": 1,
    "names": [
     "H slide pulley pin"
@@ -2540,184 +2724,14 @@
    ]
   },
   {
-   "file": "pin1x6__read_pulley_pin_A_B.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin A B"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.6,
-    1.0,
-    1.3
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_A_C_x2.stl",
-   "bom": "pin1x6",
-   "qty": 2,
-   "names": [
-    "read pulley pin A C",
-    "read pulley pin A H"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.3,
-    1.0,
-    1.0
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_A_R.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin A R"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.8,
-    1.0,
-    1.2
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_A_W.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin A W"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.3,
-    1.0,
-    1.2
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_C_B.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin C B"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.6,
-    1.6
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_C_C.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin C C"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.2,
-    1.2
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_C_H.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin C H"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.2,
-    1.2
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_C_R.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin C R"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.7,
-    1.7
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_C_W.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read pulley pin C W"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.6,
-    1.6
-   ]
-  },
-  {
-   "file": "pin1x6__read_pulley_pin_D_W_x5.stl",
-   "bom": "pin1x6",
-   "qty": 5,
-   "names": [
-    "read pulley pin D W",
-    "read pulley pin D B",
-    "read pulley pin D C",
-    "read pulley pin D H",
-    "read pulley pin D R"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.2,
-    1.0
-   ]
-  },
-  {
-   "file": "pin1x6__read_slide_pulley_pin_C.stl",
-   "bom": "pin1x6",
-   "qty": 1,
-   "names": [
-    "read slide pulley pin C"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    3.2,
-    1.0,
-    1.0
-   ]
-  },
-  {
-   "file": "pin1x8__bell_finger_pin.stl",
-   "bom": "pin1x8",
+   "file": "pin1x7_7__bell_finger_pin.stl",
+   "bom": "pin1x7_7",
    "qty": 1,
    "names": [
     "bell finger pin"
    ],
    "mat": "сталь",
-   "note": "штифт пальца звонка 1×8: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)",
+   "note": "штифт пальца звонка 1×7,7: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)",
    "dims": [
     1.0,
     1.0,
@@ -2725,14 +2739,14 @@
    ]
   },
   {
-   "file": "pin2_4x10__lift_push_rod_pin.stl",
-   "bom": "pin2_4x10",
+   "file": "pin2_4x10_4__lift_push_rod_pin.stl",
+   "bom": "pin2_4x10_4",
    "qty": 1,
    "names": [
     "lift push rod pin"
    ],
    "mat": "сталь",
-   "note": "палец вилки 2,4×10 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)",
+   "note": "палец вилки 2,4×10,4 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)",
    "dims": [
     2.4,
     10.4,
@@ -2740,8 +2754,38 @@
    ]
   },
   {
-   "file": "pin2_4x8__lift_push_rod_cross_pin.stl",
-   "bom": "pin2_4x8",
+   "file": "pin2_4x5_4__bksp_tail_pin.stl",
+   "bom": "pin2_4x5_4",
+   "qty": 1,
+   "names": [
+    "bksp tail pin"
+   ],
+   "mat": "сталь",
+   "note": "палец в торце хвоста рычага",
+   "dims": [
+    2.4,
+    5.4,
+    2.4
+   ]
+  },
+  {
+   "file": "pin2_4x6_5__lift_output_pin.stl",
+   "bom": "pin2_4x6_5",
+   "qty": 1,
+   "names": [
+    "lift output pin"
+   ],
+   "mat": "сталь",
+   "note": "палец выходного ползуна",
+   "dims": [
+    6.5,
+    2.4,
+    2.4
+   ]
+  },
+  {
+   "file": "pin2_4x7_5__lift_push_rod_cross_pin.stl",
+   "bom": "pin2_4x7_5",
    "qty": 1,
    "names": [
     "lift push rod cross pin"
@@ -2755,18 +2799,18 @@
    ]
   },
   {
-   "file": "pin2x10__slide_return_spring_pin.stl",
-   "bom": "pin2x10",
+   "file": "pin2_4x8_4__back_tail_pin.stl",
+   "bom": "pin2_4x8_4",
    "qty": 1,
    "names": [
-    "slide return spring pin"
+    "back tail pin"
    ],
    "mat": "сталь",
-   "note": "штифт 2×10 в плите узла: зацеп пружины возврата узла (ред. 0.18i)",
+   "note": "палец в торце хвоста рычага",
    "dims": [
-    2.0,
-    2.0,
-    9.7
+    2.4,
+    8.4,
+    2.4
    ]
   },
   {
@@ -2780,6 +2824,21 @@
    "note": "ось угловой качалки подъёма, штифт 2×13 (ред. 0.16b)",
    "dims": [
     13.0,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "pin2x13_7__cycle_stop_latch_pin.stl",
+   "bom": "pin2x13_7",
+   "qty": 1,
+   "names": [
+    "cycle stop latch pin"
+   ],
+   "mat": "сталь",
+   "note": "ось защёлки цикла (ред. 0.14; ред. 0.16e: на 2 мм длиннее — на ней пружина)",
+   "dims": [
+    13.7,
     2.0,
     2.0
    ]
@@ -2800,30 +2859,15 @@
    ]
   },
   {
-   "file": "pin2x14__cycle_stop_latch_pin.stl",
-   "bom": "pin2x14",
-   "qty": 1,
-   "names": [
-    "cycle stop latch pin"
-   ],
-   "mat": "сталь",
-   "note": "ось защёлки цикла (ред. 0.14; ред. 0.16e: на 2 мм длиннее — на ней пружина)",
-   "dims": [
-    13.7,
-    2.0,
-    2.0
-   ]
-  },
-  {
-   "file": "pin2x16__rotate_drive_bellcrank_axle_x2.stl",
-   "bom": "pin2x16",
+   "file": "pin2x16_5__rotate_drive_bellcrank_axle_x2.stl",
+   "bom": "pin2x16_5",
    "qty": 2,
    "names": [
     "rotate drive bellcrank axle",
     "lift drive bellcrank axle"
    ],
    "mat": "сталь",
-   "note": "ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
+   "note": "ось качалки, штифт 2×16,5 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
    "dims": [
     16.5,
     2.0,
@@ -2919,15 +2963,15 @@
    ]
   },
   {
-   "file": "pin2x4__lift_fork_arm_pin_-1_x2.stl",
-   "bom": "pin2x4",
+   "file": "pin2x3_7__lift_fork_arm_pin_-1_x2.stl",
+   "bom": "pin2x3_7",
    "qty": 2,
    "names": [
     "lift fork arm pin -1",
     "lift fork arm pin +1"
    ],
    "mat": "сталь",
-   "note": "палец плеча вилки 2×4: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)",
+   "note": "палец плеча вилки 2×3,7: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)",
    "dims": [
     2.0,
     3.7,
@@ -2935,8 +2979,23 @@
    ]
   },
   {
-   "file": "pin2x5__comb_pin_0_0_x22.stl",
-   "bom": "pin2x5",
+   "file": "pin2x5_5__margin_lock_pin.stl",
+   "bom": "pin2x5_5",
+   "qty": 1,
+   "names": [
+    "margin lock pin"
+   ],
+   "mat": "сталь",
+   "note": "штырь запора клавиш в упоре полей: выступает на 2 мм из правой грани, его вдвигает упор правого поля (ред. 0.17)",
+   "dims": [
+    5.5,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "pin2x5_8__comb_pin_0_0_x22.stl",
+   "bom": "pin2x5_8",
    "qty": 22,
    "names": [
     "comb pin 0 0",
@@ -2963,7 +3022,7 @@
     "comb pin 10 1"
    ],
    "mat": "сталь",
-   "note": "штифт 2×5 мм (гребёнка на кольце)",
+   "note": "штифт 2×5,8 мм (гребёнка на кольце)",
    "dims": [
     5.6,
     5.4,
@@ -2971,23 +3030,8 @@
    ]
   },
   {
-   "file": "pin2x5_5__margin_lock_pin.stl",
-   "bom": "pin2x5_5",
-   "qty": 1,
-   "names": [
-    "margin lock pin"
-   ],
-   "mat": "сталь",
-   "note": "штырь запора клавиш в упоре полей: выступает на 2 мм из правой грани, его вдвигает упор правого поля (ред. 0.17)",
-   "dims": [
-    5.5,
-    2.0,
-    2.0
-   ]
-  },
-  {
-   "file": "pin2x6__hammer_sear_pin.stl",
-   "bom": "pin2x6",
+   "file": "pin2x5_8__hammer_sear_pin.stl",
+   "bom": "pin2x5_8",
    "qty": 1,
    "names": [
     "hammer sear pin"
@@ -3001,8 +3045,8 @@
    ]
   },
   {
-   "file": "pin2x6__winding_ratchet_pin_-1_x2.stl",
-   "bom": "pin2x6",
+   "file": "pin2x6_3__winding_ratchet_pin_-1_x2.stl",
+   "bom": "pin2x6_3",
    "qty": 2,
    "names": [
     "winding ratchet pin -1",
@@ -3017,38 +3061,8 @@
    ]
   },
   {
-   "file": "pin2x8__back_tail_pin.stl",
-   "bom": "pin2x8",
-   "qty": 1,
-   "names": [
-    "back tail pin"
-   ],
-   "mat": "сталь",
-   "note": "палец в торце хвоста рычага",
-   "dims": [
-    2.4,
-    8.4,
-    2.4
-   ]
-  },
-  {
-   "file": "pin2x8__bksp_tail_pin.stl",
-   "bom": "pin2x8",
-   "qty": 1,
-   "names": [
-    "bksp tail pin"
-   ],
-   "mat": "сталь",
-   "note": "палец в торце хвоста рычага",
-   "dims": [
-    2.4,
-    5.4,
-    2.4
-   ]
-  },
-  {
-   "file": "pin2x8__cycle_trip_pin.stl",
-   "bom": "pin2x8",
+   "file": "pin2x6_9__cycle_trip_pin.stl",
+   "bom": "pin2x6_9",
    "qty": 1,
    "names": [
     "cycle trip pin"
@@ -3062,18 +3076,18 @@
    ]
   },
   {
-   "file": "pin2x8__lift_output_pin.stl",
-   "bom": "pin2x8",
+   "file": "pin2x9_7__slide_return_spring_pin.stl",
+   "bom": "pin2x9_7",
    "qty": 1,
    "names": [
-    "lift output pin"
+    "slide return spring pin"
    ],
    "mat": "сталь",
-   "note": "палец выходного ползуна",
+   "note": "штифт 2×9,7 в плите узла: зацеп пружины возврата узла (ред. 0.18i)",
    "dims": [
-    6.5,
-    2.4,
-    2.4
+    2.0,
+    2.0,
+    9.7
    ]
   },
   {
@@ -3092,8 +3106,8 @@
    ]
   },
   {
-   "file": "pin3x12__return_rocker_pin_rotate_x2.stl",
-   "bom": "pin3x12",
+   "file": "pin3x10_9__return_rocker_pin_rotate_x2.stl",
+   "bom": "pin3x10_9",
    "qty": 2,
    "names": [
     "return rocker pin rotate",
@@ -3105,21 +3119,6 @@
     3.0,
     10.9,
     3.0
-   ]
-  },
-  {
-   "file": "pin3x12__rotate_tape_idler_post.stl",
-   "bom": "pin3x12",
-   "qty": 1,
-   "names": [
-    "rotate tape idler post"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика (ред. 0.14)",
-   "dims": [
-    3.0,
-    3.0,
-    4.9
    ]
   },
   {
@@ -3138,23 +3137,8 @@
    ]
   },
   {
-   "file": "pin3x15__return_lever_pivot.stl",
-   "bom": "pin3x15",
-   "qty": 1,
-   "names": [
-    "return lever pivot"
-   ],
-   "mat": "сталь",
-   "note": "ось рычага 3 мм, вертикальная, с канавками под стопорные кольца",
-   "dims": [
-    3.0,
-    3.0,
-    8.7
-   ]
-  },
-  {
-   "file": "pin3x17__rotate_latch_pin_r1_x7.stl",
-   "bom": "pin3x17",
+   "file": "pin3x16_5_head__rotate_latch_pin_r1_x7.stl",
+   "bom": "pin3x16_5_head",
    "qty": 7,
    "names": [
     "rotate latch pin r1",
@@ -3174,8 +3158,8 @@
    ]
   },
   {
-   "file": "pin3x18__read_lock_pin.stl",
-   "bom": "pin3x18",
+   "file": "pin3x18_head__read_lock_pin.stl",
+   "bom": "pin3x18_head",
    "qty": 1,
    "names": [
     "read lock pin"
@@ -3189,8 +3173,8 @@
    ]
   },
   {
-   "file": "pin3x22__hammer_lock_pin.stl",
-   "bom": "pin3x22",
+   "file": "pin3x22_head__hammer_lock_pin.stl",
+   "bom": "pin3x22_head",
    "qty": 1,
    "names": [
     "hammer lock pin"
@@ -3204,8 +3188,8 @@
    ]
   },
   {
-   "file": "pin3x26__carriage_motor_pulley_pin.stl",
-   "bom": "pin3x26",
+   "file": "pin3x26_5__carriage_motor_pulley_pin.stl",
+   "bom": "pin3x26_5",
    "qty": 1,
    "names": [
     "carriage motor pulley pin"
@@ -3234,19 +3218,64 @@
    ]
   },
   {
-   "file": "pin3x32__chain_wheel_pin_front_x2.stl",
-   "bom": "pin3x32",
+   "file": "pin3x31_6__chain_wheel_pin_front_x2.stl",
+   "bom": "pin3x31_6",
    "qty": 2,
    "names": [
     "chain wheel pin front",
     "chain wheel pin rear"
    ],
    "mat": "сталь",
-   "note": "штифт 3×32 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)",
+   "note": "штифт 3×31,6 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)",
    "dims": [
     3.0,
     31.6,
     3.0
+   ]
+  },
+  {
+   "file": "pin3x4_9__rotate_tape_idler_post.stl",
+   "bom": "pin3x4_9",
+   "qty": 1,
+   "names": [
+    "rotate tape idler post"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика (ред. 0.14)",
+   "dims": [
+    3.0,
+    3.0,
+    4.9
+   ]
+  },
+  {
+   "file": "pin3x5_4__font_ring_dowels.stl",
+   "bom": "pin3x5_4",
+   "qty": 1,
+   "names": [
+    "font ring dowels"
+   ],
+   "mat": "сталь",
+   "note": "штифты 3×5,4 мм в спицах: место кольца шрифта (ред. 0.16)",
+   "dims": [
+    89.0,
+    28.9,
+    5.4
+   ]
+  },
+  {
+   "file": "pin3x7_5__reading_arm_dowel.stl",
+   "bom": "pin3x7_5",
+   "qty": 1,
+   "names": [
+    "reading arm dowel"
+   ],
+   "mat": "сталь",
+   "note": "фиксирующий штифт кронштейна: рабочее положение головки (ред. 0.16)",
+   "dims": [
+    3.0,
+    3.0,
+    7.5
    ]
   },
   {
@@ -3268,33 +3297,18 @@
    ]
   },
   {
-   "file": "pin3x8__font_ring_dowels.stl",
-   "bom": "pin3x8",
+   "file": "pin3x8_7__return_lever_pivot.stl",
+   "bom": "pin3x8_7",
    "qty": 1,
    "names": [
-    "font ring dowels"
+    "return lever pivot"
    ],
    "mat": "сталь",
-   "note": "штифты 3×8 мм в спицах: место кольца шрифта (ред. 0.16)",
-   "dims": [
-    89.0,
-    28.9,
-    5.4
-   ]
-  },
-  {
-   "file": "pin3x8__reading_arm_dowel.stl",
-   "bom": "pin3x8",
-   "qty": 1,
-   "names": [
-    "reading arm dowel"
-   ],
-   "mat": "сталь",
-   "note": "фиксирующий штифт кронштейна: рабочее положение головки (ред. 0.16)",
+   "note": "ось рычага 3 мм, вертикальная, с канавками под стопорные кольца",
    "dims": [
     3.0,
     3.0,
-    7.5
+    8.7
    ]
   },
   {
@@ -3435,8 +3449,8 @@
    ]
   },
   {
-   "file": "rivet1_2x6__ribbon_link_rivet.stl",
-   "bom": "rivet1_2x6",
+   "file": "rivet1_2x5_9_head__ribbon_link_rivet.stl",
+   "bom": "rivet1_2x5_9_head",
    "qty": 1,
    "names": [
     "ribbon link rivet"
@@ -3450,8 +3464,8 @@
    ]
   },
   {
-   "file": "rivet1_5x8__row_detent_roller_axle.stl",
-   "bom": "rivet1_5x8",
+   "file": "rivet1_5x7_3_head__row_detent_roller_axle.stl",
+   "bom": "rivet1_5x7_3_head",
    "qty": 1,
    "names": [
     "row detent roller axle"
@@ -3465,14 +3479,14 @@
    ]
   },
   {
-   "file": "rivet2x9__W_latch_axle.stl",
-   "bom": "rivet2x9",
+   "file": "rivet2x9_8_head__W_latch_axle.stl",
+   "bom": "rivet2x9_8_head",
    "qty": 1,
    "names": [
     "W latch axle"
    ],
    "mat": "сталь",
-   "note": "ось собачки тяги Y: штифт 2×9 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)",
+   "note": "ось собачки тяги Y: штифт 2×9,8 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)",
    "dims": [
     9.8,
     3.8,
@@ -3480,8 +3494,8 @@
    ]
   },
   {
-   "file": "rod10x90__barrel_arbor.stl",
-   "bom": "rod10x90",
+   "file": "rod10x88_5__barrel_arbor.stl",
+   "bom": "rod10x88_5",
    "qty": 1,
    "names": [
     "barrel arbor"
@@ -3510,8 +3524,8 @@
    ]
   },
   {
-   "file": "rod1x46__feeler_guide_rod_W_-1_x8.stl",
-   "bom": "rod1x46",
+   "file": "rod1x46_8__feeler_guide_rod_W_-1_x8.stl",
+   "bom": "rod1x46_8",
    "qty": 8,
    "names": [
     "feeler guide rod W -1",
@@ -3532,53 +3546,8 @@
    ]
   },
   {
-   "file": "rod2x10__hammer_lock_axle.stl",
-   "bom": "rod2x10",
-   "qty": 1,
-   "names": [
-    "hammer lock axle"
-   ],
-   "mat": "сталь",
-   "note": "",
-   "dims": [
-    2.0,
-    9.0,
-    2.0
-   ]
-  },
-  {
-   "file": "rod2x10__read_lock_axle.stl",
-   "bom": "rod2x10",
-   "qty": 1,
-   "names": [
-    "read lock axle"
-   ],
-   "mat": "сталь",
-   "note": "ось с канавкой под кольцо (ред. 0.14)",
-   "dims": [
-    2.0,
-    2.0,
-    9.0
-   ]
-  },
-  {
-   "file": "rod2x10__read_rocker_axle.stl",
-   "bom": "rod2x10",
-   "qty": 1,
-   "names": [
-    "read rocker axle"
-   ],
-   "mat": "сталь",
-   "note": "ось коромысла 2 мм",
-   "dims": [
-    7.5,
-    2.0,
-    2.0
-   ]
-  },
-  {
-   "file": "rod2x12__back_switch_axle.stl",
-   "bom": "rod2x12",
+   "file": "rod2x11_3__back_switch_axle.stl",
+   "bom": "rod2x11_3",
    "qty": 1,
    "names": [
     "back switch axle"
@@ -3589,21 +3558,6 @@
     2.0,
     11.3,
     2.0
-   ]
-  },
-  {
-   "file": "rod2x12__bell_axle.stl",
-   "bom": "rod2x12",
-   "qty": 1,
-   "names": [
-    "bell axle"
-   ],
-   "mat": "сталь",
-   "note": "ось рычага звонка: в натяг в стойку кронштейна, канавка под кольцо (ред. 0.18)",
-   "dims": [
-    2.0,
-    2.0,
-    7.5
    ]
   },
   {
@@ -3668,8 +3622,8 @@
    ]
   },
   {
-   "file": "rod2x6__margin_lock_axle.stl",
-   "bom": "rod2x6",
+   "file": "rod2x5_6__margin_lock_axle.stl",
+   "bom": "rod2x5_6",
    "qty": 1,
    "names": [
     "margin lock axle"
@@ -3683,38 +3637,68 @@
    ]
   },
   {
-   "file": "rod3x12__back_rocker_axle.stl",
-   "bom": "rod3x12",
+   "file": "rod2x7_5__bell_axle.stl",
+   "bom": "rod2x7_5",
    "qty": 1,
    "names": [
-    "back rocker axle"
+    "bell axle"
+   ],
+   "mat": "сталь",
+   "note": "ось рычага звонка: в натяг в стойку кронштейна, канавка под кольцо (ред. 0.18)",
+   "dims": [
+    2.0,
+    2.0,
+    7.5
+   ]
+  },
+  {
+   "file": "rod2x7_5__read_rocker_axle.stl",
+   "bom": "rod2x7_5",
+   "qty": 1,
+   "names": [
+    "read rocker axle"
+   ],
+   "mat": "сталь",
+   "note": "ось коромысла 2 мм",
+   "dims": [
+    7.5,
+    2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "rod2x9__hammer_lock_axle.stl",
+   "bom": "rod2x9",
+   "qty": 1,
+   "names": [
+    "hammer lock axle"
    ],
    "mat": "сталь",
    "note": "",
    "dims": [
-    3.0,
-    8.3,
-    3.0
+    2.0,
+    9.0,
+    2.0
    ]
   },
   {
-   "file": "rod3x12__bksp_rocker_axle.stl",
-   "bom": "rod3x12",
+   "file": "rod2x9_1__read_lock_axle.stl",
+   "bom": "rod2x9_1",
    "qty": 1,
    "names": [
-    "bksp rocker axle"
+    "read lock axle"
    ],
    "mat": "сталь",
-   "note": "",
+   "note": "ось с канавкой под кольцо (ред. 0.14)",
    "dims": [
-    3.0,
-    11.3,
-    3.0
+    2.0,
+    2.0,
+    9.0
    ]
   },
   {
-   "file": "rod3x20__O_bellcrank_pin.stl",
-   "bom": "rod3x20",
+   "file": "rod3x11__O_bellcrank_pin.stl",
+   "bom": "rod3x11",
    "qty": 1,
    "names": [
     "O bellcrank pin"
@@ -3728,38 +3712,23 @@
    ]
   },
   {
-   "file": "rod3x20__O_rocker_pin.stl",
-   "bom": "rod3x20",
+   "file": "rod3x11_3__bksp_rocker_axle.stl",
+   "bom": "rod3x11_3",
    "qty": 1,
    "names": [
-    "O rocker pin"
-   ],
-   "mat": "сталь",
-   "note": "ось качалки, в стойке запорной гребёнки",
-   "dims": [
-    8.0,
-    3.0,
-    3.0
-   ]
-  },
-  {
-   "file": "rod3x20__stop_bellcrank_pin.stl",
-   "bom": "rod3x20",
-   "qty": 1,
-   "names": [
-    "stop bellcrank pin"
+    "bksp rocker axle"
    ],
    "mat": "сталь",
    "note": "",
    "dims": [
     3.0,
-    3.0,
-    9.2
+    11.3,
+    3.0
    ]
   },
   {
-   "file": "rod3x20__stop_selector_pin.stl",
-   "bom": "rod3x20",
+   "file": "rod3x16__stop_selector_pin.stl",
+   "bom": "rod3x16",
    "qty": 1,
    "names": [
     "stop selector pin"
@@ -3773,8 +3742,38 @@
    ]
   },
   {
-   "file": "rod3x21__M_coupling_fork_rod.stl",
-   "bom": "rod3x21",
+   "file": "rod3x17_1_finger__return_rod_rotate.stl",
+   "bom": "rod3x17_1_finger",
+   "qty": 1,
+   "names": [
+    "return rod rotate"
+   ],
+   "mat": "сталь",
+   "note": "обратный толкатель с роликом (ред. 0.14)",
+   "dims": [
+    3.0,
+    7.6,
+    17.1
+   ]
+  },
+  {
+   "file": "rod3x17_2_finger__return_rod_lift.stl",
+   "bom": "rod3x17_2_finger",
+   "qty": 1,
+   "names": [
+    "return rod lift"
+   ],
+   "mat": "сталь",
+   "note": "обратный толкатель с роликом (ред. 0.14)",
+   "dims": [
+    3.0,
+    7.6,
+    17.2
+   ]
+  },
+  {
+   "file": "rod3x21_7__M_coupling_fork_rod.stl",
+   "bom": "rod3x21_7",
    "qty": 1,
    "names": [
     "M coupling fork rod"
@@ -3788,8 +3787,8 @@
    ]
   },
   {
-   "file": "rod3x23__memory_pawl_shaft.stl",
-   "bom": "rod3x23",
+   "file": "rod3x22_6__memory_pawl_shaft.stl",
+   "bom": "rod3x22_6",
    "qty": 1,
    "names": [
     "memory pawl shaft"
@@ -3803,8 +3802,8 @@
    ]
   },
   {
-   "file": "rod3x25__memory_zero_stop.stl",
-   "bom": "rod3x25",
+   "file": "rod3x24_4__memory_zero_stop.stl",
+   "bom": "rod3x24_4",
    "qty": 1,
    "names": [
     "memory zero stop"
@@ -3818,8 +3817,23 @@
    ]
   },
   {
-   "file": "rod3x27__ribbon_vibrator_guide_pin_-1_x2.stl",
-   "bom": "rod3x27",
+   "file": "rod3x24_5__H_pawl_axle.stl",
+   "bom": "rod3x24_5",
+   "qty": 1,
+   "names": [
+    "H pawl axle"
+   ],
+   "mat": "сталь",
+   "note": "",
+   "dims": [
+    24.5,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "file": "rod3x26_8__ribbon_vibrator_guide_pin_-1_x2.stl",
+   "bom": "rod3x26_8",
    "qty": 2,
    "names": [
     "ribbon vibrator guide pin -1",
@@ -3834,23 +3848,113 @@
    ]
   },
   {
-   "file": "rod3x30__H_pawl_axle.stl",
-   "bom": "rod3x30",
+   "file": "rod3x29_9__governor_arbor.stl",
+   "bom": "rod3x29_9",
    "qty": 1,
    "names": [
-    "H pawl axle"
+    "governor arbor"
    ],
    "mat": "сталь",
-   "note": "",
+   "note": "ось регулятора 3 мм, 29,9 мм (ред. 0.14, ступень 2б: левым концом — в тормозной шайбе)",
    "dims": [
-    24.5,
+    29.9,
     3.0,
     3.0
    ]
   },
   {
-   "file": "rod3x30__bail_R_guides_-1_x8.stl",
-   "bom": "rod3x30",
+   "file": "rod3x32__stop_carrier_rod.stl",
+   "bom": "rod3x32",
+   "qty": 1,
+   "names": [
+    "stop carrier rod"
+   ],
+   "mat": "сталь",
+   "note": "направляющая каретки щупа, 32 мм: конец не доходит до ролика углового рычага на полном отводе (ред. 0.21; было 42 мм)",
+   "dims": [
+    3.0,
+    32.0,
+    3.0
+   ]
+  },
+  {
+   "file": "rod3x33_7_finger__selector_rod_r1.stl",
+   "bom": "rod3x33_7_finger",
+   "qty": 1,
+   "names": [
+    "selector rod r1"
+   ],
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "dims": [
+    16.5,
+    16.4,
+    33.7
+   ]
+  },
+  {
+   "file": "rod3x33_7_finger__selector_rod_r8.stl",
+   "bom": "rod3x33_7_finger",
+   "qty": 1,
+   "names": [
+    "selector rod r8"
+   ],
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "dims": [
+    16.9,
+    16.4,
+    33.7
+   ]
+  },
+  {
+   "file": "rod3x35_finger__selector_rod_l2.stl",
+   "bom": "rod3x35_finger",
+   "qty": 1,
+   "names": [
+    "selector rod l2"
+   ],
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "dims": [
+    27.9,
+    16.0,
+    35.0
+   ]
+  },
+  {
+   "file": "rod3x39__H_carrier_rod.stl",
+   "bom": "rod3x39",
+   "qty": 1,
+   "names": [
+    "H carrier rod"
+   ],
+   "mat": "сталь",
+   "note": "направляющая каретки сдвига",
+   "dims": [
+    3.0,
+    39.0,
+    3.0
+   ]
+  },
+  {
+   "file": "rod3x45_1_finger__selector_rod_l4.stl",
+   "bom": "rod3x45_1_finger",
+   "qty": 1,
+   "names": [
+    "selector rod l4"
+   ],
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "dims": [
+    28.5,
+    16.0,
+    35.0
+   ]
+  },
+  {
+   "file": "rod3x45_5+29__bail_R_guides_-1_x8.stl",
+   "bom": "rod3x45_5+29",
    "qty": 8,
    "names": [
     "bail R guides -1",
@@ -3871,128 +3975,8 @@
    ]
   },
   {
-   "file": "rod3x30__governor_arbor.stl",
-   "bom": "rod3x30",
-   "qty": 1,
-   "names": [
-    "governor arbor"
-   ],
-   "mat": "сталь",
-   "note": "ось регулятора 3 мм, 30 мм (ред. 0.14, ступень 2б: левым концом — в тормозной шайбе)",
-   "dims": [
-    29.9,
-    3.0,
-    3.0
-   ]
-  },
-  {
-   "file": "rod3x30__return_rod_lift.stl",
-   "bom": "rod3x30",
-   "qty": 1,
-   "names": [
-    "return rod lift"
-   ],
-   "mat": "сталь",
-   "note": "обратный толкатель с роликом (ред. 0.14)",
-   "dims": [
-    3.0,
-    7.6,
-    17.2
-   ]
-  },
-  {
-   "file": "rod3x30__return_rod_rotate.stl",
-   "bom": "rod3x30",
-   "qty": 1,
-   "names": [
-    "return rod rotate"
-   ],
-   "mat": "сталь",
-   "note": "обратный толкатель с роликом (ред. 0.14)",
-   "dims": [
-    3.0,
-    7.6,
-    17.1
-   ]
-  },
-  {
-   "file": "rod3x32__stop_carrier_rod.stl",
-   "bom": "rod3x32",
-   "qty": 1,
-   "names": [
-    "stop carrier rod"
-   ],
-   "mat": "сталь",
-   "note": "направляющая каретки щупа, 32 мм: конец не доходит до ролика углового рычага на полном отводе (ред. 0.21; было 42 мм)",
-   "dims": [
-    3.0,
-    32.0,
-    3.0
-   ]
-  },
-  {
-   "file": "rod3x40__selector_rod_l1.stl",
-   "bom": "rod3x40",
-   "qty": 1,
-   "names": [
-    "selector rod l1"
-   ],
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "dims": [
-    75.9,
-    17.4,
-    35.0
-   ]
-  },
-  {
-   "file": "rod3x40__selector_rod_l2.stl",
-   "bom": "rod3x40",
-   "qty": 1,
-   "names": [
-    "selector rod l2"
-   ],
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "dims": [
-    27.9,
-    16.0,
-    35.0
-   ]
-  },
-  {
-   "file": "rod3x40__selector_rod_l4.stl",
-   "bom": "rod3x40",
-   "qty": 1,
-   "names": [
-    "selector rod l4"
-   ],
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "dims": [
-    28.5,
-    16.0,
-    35.0
-   ]
-  },
-  {
-   "file": "rod3x40__selector_rod_r1.stl",
-   "bom": "rod3x40",
-   "qty": 1,
-   "names": [
-    "selector rod r1"
-   ],
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "dims": [
-    16.5,
-    16.4,
-    33.7
-   ]
-  },
-  {
-   "file": "rod3x40__selector_rod_r2.stl",
-   "bom": "rod3x40",
+   "file": "rod3x56_5_finger__selector_rod_r2.stl",
+   "bom": "rod3x56_5_finger",
    "qty": 1,
    "names": [
     "selector rod r2"
@@ -4006,8 +3990,8 @@
    ]
   },
   {
-   "file": "rod3x40__selector_rod_r4.stl",
-   "bom": "rod3x40",
+   "file": "rod3x78_4_finger__selector_rod_r4.stl",
+   "bom": "rod3x78_4_finger",
    "qty": 1,
    "names": [
     "selector rod r4"
@@ -4021,68 +4005,38 @@
    ]
   },
   {
-   "file": "rod3x40__selector_rod_r8.stl",
-   "bom": "rod3x40",
+   "file": "rod3x8__O_rocker_pin.stl",
+   "bom": "rod3x8",
    "qty": 1,
    "names": [
-    "selector rod r8"
+    "O rocker pin"
    ],
    "mat": "сталь",
-   "note": "пруток 3 мм",
+   "note": "ось качалки, в стойке запорной гребёнки",
    "dims": [
-    16.9,
-    16.4,
-    33.7
-   ]
-  },
-  {
-   "file": "rod3x50__H_carrier_rod.stl",
-   "bom": "rod3x50",
-   "qty": 1,
-   "names": [
-    "H carrier rod"
-   ],
-   "mat": "сталь",
-   "note": "направляющая каретки сдвига",
-   "dims": [
+    8.0,
     3.0,
-    39.0,
     3.0
    ]
   },
   {
-   "file": "rod3x80__cam_rod_detent.stl",
-   "bom": "rod3x80",
+   "file": "rod3x81_2_finger__selector_rod_l1.stl",
+   "bom": "rod3x81_2_finger",
    "qty": 1,
    "names": [
-    "cam rod detent"
+    "selector rod l1"
    ],
    "mat": "сталь",
-   "note": "толкатель с роликом",
+   "note": "пруток 3 мм",
    "dims": [
-    5.0,
-    4.0,
-    96.5
+    75.9,
+    17.4,
+    35.0
    ]
   },
   {
-   "file": "rod3x80__cam_rod_hammer.stl",
-   "bom": "rod3x80",
-   "qty": 1,
-   "names": [
-    "cam rod hammer"
-   ],
-   "mat": "сталь",
-   "note": "толкатель с роликом",
-   "dims": [
-    5.0,
-    20.5,
-    93.0
-   ]
-  },
-  {
-   "file": "rod3x80__cam_rod_lift.stl",
-   "bom": "rod3x80",
+   "file": "rod3x82_finger__cam_rod_lift.stl",
+   "bom": "rod3x82_finger",
    "qty": 1,
    "names": [
     "cam rod lift"
@@ -4096,23 +4050,8 @@
    ]
   },
   {
-   "file": "rod3x80__cam_rod_ribbon.stl",
-   "bom": "rod3x80",
-   "qty": 1,
-   "names": [
-    "cam rod ribbon"
-   ],
-   "mat": "сталь",
-   "note": "толкатель с роликом",
-   "dims": [
-    5.0,
-    7.8,
-    93.3
-   ]
-  },
-  {
-   "file": "rod3x80__cam_rod_rotate.stl",
-   "bom": "rod3x80",
+   "file": "rod3x82_finger__cam_rod_rotate.stl",
+   "bom": "rod3x82_finger",
    "qty": 1,
    "names": [
     "cam rod rotate"
@@ -4126,8 +4065,8 @@
    ]
   },
   {
-   "file": "rod3x80__hammer_cocking_rod.stl",
-   "bom": "rod3x80",
+   "file": "rod3x86_finger__hammer_cocking_rod.stl",
+   "bom": "rod3x86_finger",
    "qty": 1,
    "names": [
     "hammer cocking rod"
@@ -4141,8 +4080,83 @@
    ]
   },
   {
-   "file": "rod4x15__winding_click_pin.stl",
-   "bom": "rod4x15",
+   "file": "rod3x8_3__back_rocker_axle.stl",
+   "bom": "rod3x8_3",
+   "qty": 1,
+   "names": [
+    "back rocker axle"
+   ],
+   "mat": "сталь",
+   "note": "",
+   "dims": [
+    3.0,
+    8.3,
+    3.0
+   ]
+  },
+  {
+   "file": "rod3x93_4_finger__cam_rod_ribbon.stl",
+   "bom": "rod3x93_4_finger",
+   "qty": 1,
+   "names": [
+    "cam rod ribbon"
+   ],
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "dims": [
+    5.0,
+    7.8,
+    93.3
+   ]
+  },
+  {
+   "file": "rod3x93_6_finger__cam_rod_hammer.stl",
+   "bom": "rod3x93_6_finger",
+   "qty": 1,
+   "names": [
+    "cam rod hammer"
+   ],
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "dims": [
+    5.0,
+    20.5,
+    93.0
+   ]
+  },
+  {
+   "file": "rod3x96_5_finger__cam_rod_detent.stl",
+   "bom": "rod3x96_5_finger",
+   "qty": 1,
+   "names": [
+    "cam rod detent"
+   ],
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "dims": [
+    5.0,
+    4.0,
+    96.5
+   ]
+  },
+  {
+   "file": "rod3x9_2__stop_bellcrank_pin.stl",
+   "bom": "rod3x9_2",
+   "qty": 1,
+   "names": [
+    "stop bellcrank pin"
+   ],
+   "mat": "сталь",
+   "note": "",
+   "dims": [
+    3.0,
+    3.0,
+    9.2
+   ]
+  },
+  {
+   "file": "rod4x15_3__winding_click_pin.stl",
+   "bom": "rod4x15_3",
    "qty": 1,
    "names": [
     "winding click pin"
@@ -4156,14 +4170,14 @@
    ]
   },
   {
-   "file": "rod4x200__lay_shaft.stl",
-   "bom": "rod4x200",
+   "file": "rod4x162__lay_shaft.stl",
+   "bom": "rod4x162",
    "qty": 1,
    "names": [
     "lay shaft"
    ],
    "mat": "сталь",
-   "note": "пруток 4 мм, около 200 мм",
+   "note": "пруток 4 мм, 162 мм",
    "dims": [
     4.0,
     162.0,
@@ -4171,8 +4185,8 @@
    ]
   },
   {
-   "file": "rod4x25__hammer_axle.stl",
-   "bom": "rod4x25",
+   "file": "rod4x24_5__hammer_axle.stl",
+   "bom": "rod4x24_5",
    "qty": 1,
    "names": [
     "hammer axle"
@@ -4201,8 +4215,8 @@
    ]
   },
   {
-   "file": "rod4x35__H_axle.stl",
-   "bom": "rod4x35",
+   "file": "rod4x33__H_axle.stl",
+   "bom": "rod4x33",
    "qty": 1,
    "names": [
     "H axle"
@@ -4216,23 +4230,8 @@
    ]
   },
   {
-   "file": "rod4x40__lift_push_rod.stl",
-   "bom": "rod4x40",
-   "qty": 1,
-   "names": [
-    "lift push rod"
-   ],
-   "mat": "сталь",
-   "note": "толкатель вилки с вилкой-серьгой",
-   "dims": [
-    12.9,
-    10.4,
-    45.0
-   ]
-  },
-  {
-   "file": "rod4x41__lift_fork_pin.stl",
-   "bom": "rod4x41",
+   "file": "rod4x41_2__lift_fork_pin.stl",
+   "bom": "rod4x41_2",
    "qty": 1,
    "names": [
     "lift fork pin"
@@ -4246,8 +4245,23 @@
    ]
   },
   {
-   "file": "rod4x60__int2_shaft.stl",
-   "bom": "rod4x60",
+   "file": "rod4x45_finger__lift_push_rod.stl",
+   "bom": "rod4x45_finger",
+   "qty": 1,
+   "names": [
+    "lift push rod"
+   ],
+   "mat": "сталь",
+   "note": "толкатель вилки с вилкой-серьгой",
+   "dims": [
+    12.9,
+    10.4,
+    45.0
+   ]
+  },
+  {
+   "file": "rod4x52__int2_shaft.stl",
+   "bom": "rod4x52",
    "qty": 1,
    "names": [
     "int2 shaft"
@@ -4256,6 +4270,21 @@
    "note": "",
    "dims": [
     52.0,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "file": "rod4x66_5__sector_axis.stl",
+   "bom": "rod4x66_5",
+   "qty": 1,
+   "names": [
+    "sector axis"
+   ],
+   "mat": "сталь",
+   "note": "ось 4 мм, запрессована в правую щёку двигателя",
+   "dims": [
+    66.5,
     4.0,
     4.0
    ]
@@ -4271,21 +4300,6 @@
    "note": "ось 4 мм, 70 мм (повторители W и O слева)",
    "dims": [
     70.0,
-    4.0,
-    4.0
-   ]
-  },
-  {
-   "file": "rod4x70__sector_axis.stl",
-   "bom": "rod4x70",
-   "qty": 1,
-   "names": [
-    "sector axis"
-   ],
-   "mat": "сталь",
-   "note": "ось 4 мм, запрессована в правую щёку двигателя",
-   "dims": [
-    66.5,
     4.0,
     4.0
    ]
@@ -4370,8 +4384,8 @@
    ]
   },
   {
-   "file": "rod6x120__guide_rod.stl",
-   "bom": "rod6x120",
+   "file": "rod6x122_2__guide_rod.stl",
+   "bom": "rod6x122_2",
    "qty": 1,
    "names": [
     "guide rod"
@@ -4400,8 +4414,8 @@
    ]
   },
   {
-   "file": "rod6x33__carriage_motor_arbor.stl",
-   "bom": "rod6x33",
+   "file": "rod6x33_2__carriage_motor_arbor.stl",
+   "bom": "rod6x33_2",
    "qty": 1,
    "names": [
     "carriage motor arbor"
@@ -4415,8 +4429,8 @@
    ]
   },
   {
-   "file": "rod6x41__feed_roller_shaft_end.stl",
-   "bom": "rod6x41",
+   "file": "rod6x43__feed_roller_shaft_end.stl",
+   "bom": "rod6x43",
    "qty": 1,
    "names": [
     "feed roller shaft end"
@@ -4430,8 +4444,8 @@
    ]
   },
   {
-   "file": "rod6x60__int1_shaft.stl",
-   "bom": "rod6x60",
+   "file": "rod6x76__int1_shaft.stl",
+   "bom": "rod6x76",
    "qty": 1,
    "names": [
     "int1 shaft"
@@ -4445,16 +4459,31 @@
    ]
   },
   {
-   "file": "rod8x380__cycle_shaft.stl",
-   "bom": "rod8x380",
+   "file": "rod8x366__cycle_shaft.stl",
+   "bom": "rod8x366",
    "qty": 1,
    "names": [
     "cycle shaft"
    ],
    "mat": "сталь",
-   "note": "вал 8 мм, 380 мм — цикловой вал",
+   "note": "вал 8 мм, 366 мм — цикловой вал",
    "dims": [
     366.0,
+    8.0,
+    8.0
+   ]
+  },
+  {
+   "file": "rod8x45_5__winding_crank_axle.stl",
+   "bom": "rod8x45_5",
+   "qty": 1,
+   "names": [
+    "winding crank axle"
+   ],
+   "mat": "сталь",
+   "note": "ось ручки завода 8 мм: вращается в правой щеке заднего барабана, выходит из стенки в сердцевине кроны (ред. 0.19)",
+   "dims": [
+    45.5,
     8.0,
     8.0
    ]
@@ -4485,21 +4514,6 @@
    "note": "калиброванный пруток 8 мм, 460 мм",
    "dims": [
     460.0,
-    8.0,
-    8.0
-   ]
-  },
-  {
-   "file": "rod8x48__winding_crank_axle.stl",
-   "bom": "rod8x48",
-   "qty": 1,
-   "names": [
-    "winding crank axle"
-   ],
-   "mat": "сталь",
-   "note": "ось ручки завода 8 мм: вращается в правой щеке заднего барабана, выходит из стенки в сердцевине кроны (ред. 0.19)",
-   "dims": [
-    45.5,
     8.0,
     8.0
    ]
@@ -4611,8 +4625,8 @@
    ]
   },
   {
-   "file": "shaft8x160__shaft.stl",
-   "bom": "shaft8x160",
+   "file": "shaft8x160_2__shaft.stl",
+   "bom": "shaft8x160_2",
    "qty": 1,
    "names": [
     "shaft"
@@ -5779,40 +5793,8 @@
    ]
   },
   {
-   "file": "strip4x3x30__lift_node_slider_2.stl",
-   "bom": "strip4x3x30",
-   "qty": 1,
-   "names": [
-    "lift node slider 2"
-   ],
-   "mat": "сталь",
-   "note": "",
-   "dims": [
-    4.0,
-    55.0,
-    3.0
-   ]
-  },
-  {
-   "file": "strip4x3x30__rotate_node_slider_1_x3.stl",
-   "bom": "strip4x3x30",
-   "qty": 3,
-   "names": [
-    "rotate node slider 1",
-    "rotate node slider 2",
-    "lift node slider 1"
-   ],
-   "mat": "сталь",
-   "note": "",
-   "dims": [
-    4.0,
-    8.0,
-    3.0
-   ]
-  },
-  {
-   "file": "strip4x3x30__rotate_node_slider_3.stl",
-   "bom": "strip4x3x30",
+   "file": "strip4x3x22__rotate_node_slider_3.stl",
+   "bom": "strip4x3x22",
    "qty": 1,
    "names": [
     "rotate node slider 3"
@@ -5826,8 +5808,8 @@
    ]
   },
   {
-   "file": "strip4x3x40__rotate_bit_slider_r1_x7.stl",
-   "bom": "strip4x3x40",
+   "file": "strip4x3x23__rotate_bit_slider_r1_x7.stl",
+   "bom": "strip4x3x23",
    "qty": 7,
    "names": [
     "rotate bit slider r1",
@@ -5843,6 +5825,38 @@
    "dims": [
     4.0,
     23.0,
+    3.0
+   ]
+  },
+  {
+   "file": "strip4x3x55__lift_node_slider_2.stl",
+   "bom": "strip4x3x55",
+   "qty": 1,
+   "names": [
+    "lift node slider 2"
+   ],
+   "mat": "сталь",
+   "note": "",
+   "dims": [
+    4.0,
+    55.0,
+    3.0
+   ]
+  },
+  {
+   "file": "strip4x3x8__rotate_node_slider_1_x3.stl",
+   "bom": "strip4x3x8",
+   "qty": 3,
+   "names": [
+    "rotate node slider 1",
+    "rotate node slider 2",
+    "lift node slider 1"
+   ],
+   "mat": "сталь",
+   "note": "",
+   "dims": [
+    4.0,
+    8.0,
     3.0
    ]
   },

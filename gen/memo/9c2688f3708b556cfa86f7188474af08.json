@@ -8,7 +8,7 @@
 [
 "f",
 "tools/model/build.py",
-"f53201f8c773cabc42f827a5aa8ab009"
+"abf1c08b6a6ba12c83aa9ece5e388de2"
 ],
 [
 "f",
@@ -28,12 +28,12 @@ false
 [
 "l",
 "tools",
-"6261998d963b7b868274ee47ccf1c61f"
+"01c4e38548c9a2917b65ec3e41319b5f"
 ],
 [
 "l",
 "tools/model",
-"4cd046052f437a249500334591dab898"
+"3694bf7c3a4d4545893682bfe759efde"
 ],
 [
 "l",
@@ -83,7 +83,7 @@ false
 [
 "f",
 "tools/model/parts.py",
-"9d43007634ba457fdf63e2affdd22833"
+"b68e1ee664448469aa0453fb62dab497"
 ],
 [
 "f",
@@ -163,12 +163,12 @@ true
 [
 "f",
 "tools/model/reader.py",
-"2db06f2d9a2a5191a0270b1af0b3cc44"
+"bc548ed3a185edfda13d5d02b93289c8"
 ],
 [
 "f",
 "tools/model/checks.py",
-"fe6b4a6da65f5ed005accdc5ce2499ac"
+"58c0a025163da64961a0fd34edab21fe"
 ],
 [
 "f",
@@ -193,7 +193,7 @@ true
 [
 "f",
 "tools/model/readcords.py",
-"38c7b9015ea2332340fc12ac3175aa35"
+"a04393ff46c978643d84589b83437d42"
 ],
 [
 "f",
@@ -467,6 +467,11 @@ true
 ],
 [
 "f",
+"tools/model/stock.py",
+"c74f139909e358f4abecfdaa2d8e9b46"
+],
+[
+"f",
 "data/sheaths.json",
 "eda799ccbb32860cec48970cad03c96b"
 ],
@@ -479,6 +484,16 @@ true
 "f",
 "data/spring_legs.json",
 "31fe1dffd5072cb880208dc24aaf91f6"
+],
+[
+"e",
+"data/stock.json",
+true
+],
+[
+"f",
+"data/stock.json",
+"c1cd93cc68bd5846b30d802a9f43b6ef"
 ],
 [
 "e",
@@ -2973,7 +2988,7 @@ true
 [
 "l",
 "gen/model/stl_buy",
-"1a50b4b5d034a968616502b7a2b7f232"
+"cbf037af43997d04883e9f268bca0ae6"
 ],
 [
 "e",
@@ -3232,12 +3247,12 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/cfrod2x160__escapement_rod_X.stl",
+"gen/model/stl_buy/cfrod2x151_4__escapement_rod_X.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/cfrod2x430__escapement_rod_Y.stl",
+"gen/model/stl_buy/cfrod2x416_1_finger__escapement_rod_Y.stl",
 true
 ],
 [
@@ -3572,22 +3587,22 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1_5x5__line_space_pawl_pin.stl",
+"gen/model/stl_buy/pin1_5x5_3__line_space_pawl_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1_5x5_5__escapement_stop_finger_pin.stl",
+"gen/model/stl_buy/pin1_5x5_4__escapement_stop_finger_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1_8x4_5__O_rod_A_pin.stl",
+"gen/model/stl_buy/pin1_8x4_3__O_rod_A_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x12__read_slide_pulley_pin_B.stl",
+"gen/model/stl_buy/pin1x11_8__read_slide_pulley_pin_B.stl",
 true
 ],
 [
@@ -3597,17 +3612,77 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x3__reading_cord_hanger_pin_+1_0_x2.stl",
+"gen/model/stl_buy/pin1x2_2__read_pulley_pin_A_W.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x3__reading_cord_hanger_pin_-1_0.stl",
+"gen/model/stl_buy/pin1x2_3__read_pulley_pin_A_C.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x3__reading_cord_hanger_pin_-1_1.stl",
+"gen/model/stl_buy/pin1x2_4__read_pulley_pin_A_H.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x2_5__read_pulley_pin_A_B.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x2_6__reading_cord_hanger_pin_+1_0_x2.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x2_6__reading_cord_hanger_pin_-1_0.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x2_6__reading_cord_hanger_pin_-1_1.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x2_8__read_pulley_pin_A_R.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_1__read_pulley_pin_C_C.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_1__read_pulley_pin_C_H.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_2__read_pulley_pin_D_W_x5.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_2__read_slide_pulley_pin_C.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_5__read_pulley_pin_C_B.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_5__read_pulley_pin_C_W.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin1x3_6__read_pulley_pin_C_R.stl",
 true
 ],
 [
@@ -3617,82 +3692,37 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x5_head__H_slide_pulley_pin.stl",
+"gen/model/stl_buy/pin1x5_6_head__H_slide_pulley_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_B.stl",
+"gen/model/stl_buy/pin1x7_7__bell_finger_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_C_x2.stl",
+"gen/model/stl_buy/pin2_4x10_4__lift_push_rod_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_R.stl",
+"gen/model/stl_buy/pin2_4x5_4__bksp_tail_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_W.stl",
+"gen/model/stl_buy/pin2_4x6_5__lift_output_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_B.stl",
+"gen/model/stl_buy/pin2_4x7_5__lift_push_rod_cross_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_C.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_H.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_R.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_W.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_D_W_x5.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin1x6__read_slide_pulley_pin_C.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin1x8__bell_finger_pin.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin2_4x10__lift_push_rod_pin.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin2_4x8__lift_push_rod_cross_pin.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin2x10__slide_return_spring_pin.stl",
+"gen/model/stl_buy/pin2_4x8_4__back_tail_pin.stl",
 true
 ],
 [
@@ -3702,17 +3732,17 @@ true
 ],
 [
 "e",
+"gen/model/stl_buy/pin2x13_7__cycle_stop_latch_pin.stl",
+true
+],
+[
+"e",
 "gen/model/stl_buy/pin2x14__cycle_stop_arm_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x14__cycle_stop_latch_pin.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin2x16__rotate_drive_bellcrank_axle_x2.stl",
+"gen/model/stl_buy/pin2x16_5__rotate_drive_bellcrank_axle_x2.stl",
 true
 ],
 [
@@ -3722,12 +3752,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x4__lift_fork_arm_pin_-1_x2.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin2x5__comb_pin_0_0_x22.stl",
+"gen/model/stl_buy/pin2x3_7__lift_fork_arm_pin_-1_x2.stl",
 true
 ],
 [
@@ -3737,32 +3762,27 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x6__hammer_sear_pin.stl",
+"gen/model/stl_buy/pin2x5_8__comb_pin_0_0_x22.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x6__winding_ratchet_pin_-1_x2.stl",
+"gen/model/stl_buy/pin2x5_8__hammer_sear_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x8__back_tail_pin.stl",
+"gen/model/stl_buy/pin2x6_3__winding_ratchet_pin_-1_x2.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x8__bksp_tail_pin.stl",
+"gen/model/stl_buy/pin2x6_9__cycle_trip_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin2x8__cycle_trip_pin.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin2x8__lift_output_pin.stl",
+"gen/model/stl_buy/pin2x9_7__slide_return_spring_pin.stl",
 true
 ],
 [
@@ -3772,12 +3792,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x12__return_rocker_pin_rotate_x2.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin3x12__rotate_tape_idler_post.stl",
+"gen/model/stl_buy/pin3x10_9__return_rocker_pin_rotate_x2.stl",
 true
 ],
 [
@@ -3787,27 +3802,22 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x15__return_lever_pivot.stl",
+"gen/model/stl_buy/pin3x16_5_head__rotate_latch_pin_r1_x7.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x17__rotate_latch_pin_r1_x7.stl",
+"gen/model/stl_buy/pin3x18_head__read_lock_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x18__read_lock_pin.stl",
+"gen/model/stl_buy/pin3x22_head__hammer_lock_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x22__hammer_lock_pin.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin3x26__carriage_motor_pulley_pin.stl",
+"gen/model/stl_buy/pin3x26_5__carriage_motor_pulley_pin.stl",
 true
 ],
 [
@@ -3817,7 +3827,22 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x32__chain_wheel_pin_front_x2.stl",
+"gen/model/stl_buy/pin3x31_6__chain_wheel_pin_front_x2.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin3x4_9__rotate_tape_idler_post.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin3x5_4__font_ring_dowels.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/pin3x7_5__reading_arm_dowel.stl",
 true
 ],
 [
@@ -3827,12 +3852,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/pin3x8__font_ring_dowels.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/pin3x8__reading_arm_dowel.stl",
+"gen/model/stl_buy/pin3x8_7__return_lever_pivot.stl",
 true
 ],
 [
@@ -3882,22 +3902,22 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rivet1_2x6__ribbon_link_rivet.stl",
+"gen/model/stl_buy/rivet1_2x5_9_head__ribbon_link_rivet.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rivet1_5x8__row_detent_roller_axle.stl",
+"gen/model/stl_buy/rivet1_5x7_3_head__row_detent_roller_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rivet2x9__W_latch_axle.stl",
+"gen/model/stl_buy/rivet2x9_8_head__W_latch_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod10x90__barrel_arbor.stl",
+"gen/model/stl_buy/rod10x88_5__barrel_arbor.stl",
 true
 ],
 [
@@ -3907,32 +3927,12 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod1x46__feeler_guide_rod_W_-1_x8.stl",
+"gen/model/stl_buy/rod1x46_8__feeler_guide_rod_W_-1_x8.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod2x10__hammer_lock_axle.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod2x10__read_lock_axle.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod2x10__read_rocker_axle.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod2x12__back_switch_axle.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod2x12__bell_axle.stl",
+"gen/model/stl_buy/rod2x11_3__back_switch_axle.stl",
 true
 ],
 [
@@ -3957,82 +3957,82 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod2x6__margin_lock_axle.stl",
+"gen/model/stl_buy/rod2x5_6__margin_lock_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x12__back_rocker_axle.stl",
+"gen/model/stl_buy/rod2x7_5__bell_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x12__bksp_rocker_axle.stl",
+"gen/model/stl_buy/rod2x7_5__read_rocker_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x20__O_bellcrank_pin.stl",
+"gen/model/stl_buy/rod2x9__hammer_lock_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x20__O_rocker_pin.stl",
+"gen/model/stl_buy/rod2x9_1__read_lock_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x20__stop_bellcrank_pin.stl",
+"gen/model/stl_buy/rod3x11__O_bellcrank_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x20__stop_selector_pin.stl",
+"gen/model/stl_buy/rod3x11_3__bksp_rocker_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x21__M_coupling_fork_rod.stl",
+"gen/model/stl_buy/rod3x16__stop_selector_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x23__memory_pawl_shaft.stl",
+"gen/model/stl_buy/rod3x17_1_finger__return_rod_rotate.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x25__memory_zero_stop.stl",
+"gen/model/stl_buy/rod3x17_2_finger__return_rod_lift.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x27__ribbon_vibrator_guide_pin_-1_x2.stl",
+"gen/model/stl_buy/rod3x21_7__M_coupling_fork_rod.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x30__H_pawl_axle.stl",
+"gen/model/stl_buy/rod3x22_6__memory_pawl_shaft.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x30__bail_R_guides_-1_x8.stl",
+"gen/model/stl_buy/rod3x24_4__memory_zero_stop.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x30__governor_arbor.stl",
+"gen/model/stl_buy/rod3x24_5__H_pawl_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x30__return_rod_lift.stl",
+"gen/model/stl_buy/rod3x26_8__ribbon_vibrator_guide_pin_-1_x2.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x30__return_rod_rotate.stl",
+"gen/model/stl_buy/rod3x29_9__governor_arbor.stl",
 true
 ],
 [
@@ -4042,87 +4042,107 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_l1.stl",
+"gen/model/stl_buy/rod3x33_7_finger__selector_rod_r1.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_l2.stl",
+"gen/model/stl_buy/rod3x33_7_finger__selector_rod_r8.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_l4.stl",
+"gen/model/stl_buy/rod3x35_finger__selector_rod_l2.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_r1.stl",
+"gen/model/stl_buy/rod3x39__H_carrier_rod.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_r2.stl",
+"gen/model/stl_buy/rod3x45_1_finger__selector_rod_l4.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_r4.stl",
+"gen/model/stl_buy/rod3x45_5+29__bail_R_guides_-1_x8.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x40__selector_rod_r8.stl",
+"gen/model/stl_buy/rod3x56_5_finger__selector_rod_r2.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x50__H_carrier_rod.stl",
+"gen/model/stl_buy/rod3x78_4_finger__selector_rod_r4.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x80__cam_rod_detent.stl",
+"gen/model/stl_buy/rod3x8__O_rocker_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x80__cam_rod_hammer.stl",
+"gen/model/stl_buy/rod3x81_2_finger__selector_rod_l1.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x80__cam_rod_lift.stl",
+"gen/model/stl_buy/rod3x82_finger__cam_rod_lift.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x80__cam_rod_ribbon.stl",
+"gen/model/stl_buy/rod3x82_finger__cam_rod_rotate.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x80__cam_rod_rotate.stl",
+"gen/model/stl_buy/rod3x86_finger__hammer_cocking_rod.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod3x80__hammer_cocking_rod.stl",
+"gen/model/stl_buy/rod3x8_3__back_rocker_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x15__winding_click_pin.stl",
+"gen/model/stl_buy/rod3x93_4_finger__cam_rod_ribbon.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x200__lay_shaft.stl",
+"gen/model/stl_buy/rod3x93_6_finger__cam_rod_hammer.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x25__hammer_axle.stl",
+"gen/model/stl_buy/rod3x96_5_finger__cam_rod_detent.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod3x9_2__stop_bellcrank_pin.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod4x15_3__winding_click_pin.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod4x162__lay_shaft.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod4x24_5__hammer_axle.stl",
 true
 ],
 [
@@ -4132,32 +4152,32 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x35__H_axle.stl",
+"gen/model/stl_buy/rod4x33__H_axle.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x40__lift_push_rod.stl",
+"gen/model/stl_buy/rod4x41_2__lift_fork_pin.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x41__lift_fork_pin.stl",
+"gen/model/stl_buy/rod4x45_finger__lift_push_rod.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod4x60__int2_shaft.stl",
+"gen/model/stl_buy/rod4x52__int2_shaft.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod4x66_5__sector_axis.stl",
 true
 ],
 [
 "e",
 "gen/model/stl_buy/rod4x70__W_follower_axis.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod4x70__sector_axis.stl",
 true
 ],
 [
@@ -4187,7 +4207,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod6x120__guide_rod.stl",
+"gen/model/stl_buy/rod6x122_2__guide_rod.stl",
 true
 ],
 [
@@ -4197,22 +4217,27 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/rod6x33__carriage_motor_arbor.stl",
+"gen/model/stl_buy/rod6x33_2__carriage_motor_arbor.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod6x41__feed_roller_shaft_end.stl",
+"gen/model/stl_buy/rod6x43__feed_roller_shaft_end.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod6x60__int1_shaft.stl",
+"gen/model/stl_buy/rod6x76__int1_shaft.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/rod8x380__cycle_shaft.stl",
+"gen/model/stl_buy/rod8x366__cycle_shaft.stl",
+true
+],
+[
+"e",
+"gen/model/stl_buy/rod8x45_5__winding_crank_axle.stl",
 true
 ],
 [
@@ -4223,11 +4248,6 @@ true
 [
 "e",
 "gen/model/stl_buy/rod8x460__carriage_rod_lo.stl",
-true
-],
-[
-"e",
-"gen/model/stl_buy/rod8x48__winding_crank_axle.stl",
 true
 ],
 [
@@ -4267,7 +4287,7 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/shaft8x160__shaft.stl",
+"gen/model/stl_buy/shaft8x160_2__shaft.stl",
 true
 ],
 [
@@ -4622,22 +4642,22 @@ true
 ],
 [
 "e",
-"gen/model/stl_buy/strip4x3x30__lift_node_slider_2.stl",
+"gen/model/stl_buy/strip4x3x22__rotate_node_slider_3.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/strip4x3x30__rotate_node_slider_1_x3.stl",
+"gen/model/stl_buy/strip4x3x23__rotate_bit_slider_r1_x7.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/strip4x3x30__rotate_node_slider_3.stl",
+"gen/model/stl_buy/strip4x3x55__lift_node_slider_2.stl",
 true
 ],
 [
 "e",
-"gen/model/stl_buy/strip4x3x40__rotate_bit_slider_r1_x7.stl",
+"gen/model/stl_buy/strip4x3x8__rotate_node_slider_1_x3.stl",
 true
 ],
 [
@@ -5372,11 +5392,11 @@ true
 "docs/src/gen/tab_height.tex": "a06f553a33c2893324675656de5c5eb7",
 "docs/src/gen/tab_part_numbers.tex": "ebc57ec4fa8fbae471ca194789ba42f0",
 "docs/src/gen/tab_strike.tex": "6982736f41fef91637ccbfcc0fb9bfa9",
-"gen/model/assembly.json": "85c6bdffd71c17d00647359a8516edf0",
+"gen/model/assembly.json": "64872868039ae1ae4e0f034ffd908288",
 "gen/model/bores.json": "4e39edf8f131e7856c68c9dc9f2d1c1e",
 "gen/model/contacts.json": "ab90eb2d65a3767a652c44049ef948bb",
 "gen/model/height.json": "7d86416d7531d2d96d5ee114bb12f52d",
-"gen/model/model.json": "769a8147576bd272cfaf14eaa397ac8c",
+"gen/model/model.json": "44fce96a84612dedc0345e1d9eb12251",
 "gen/model/printable.json": "9c4804b85021a24875c83fde76e4d8ee",
 "gen/model/renders/asm_bails.png": "745debc256716a01c65bfde61865124f",
 "gen/model/renders/asm_carriage.png": "cdf9ddc3621a0dc45aa56c959e92aa42",
@@ -5896,8 +5916,8 @@ true
 "gen/model/stl_buy/cable_end__dog_release_wire_end_x2.stl": "546cdffebdf50211f3410aac892c9f12",
 "gen/model/stl_buy/cable_end__margin_lock_wire_anchor.stl": "65db2266533710fcd70358ba3c49165f",
 "gen/model/stl_buy/cable_end__margin_lock_wire_end.stl": "947c29d5fc36da5144138ce7fccb970f",
-"gen/model/stl_buy/cfrod2x160__escapement_rod_X.stl": "2ff1355ee1a048f32e6a936940913fa8",
-"gen/model/stl_buy/cfrod2x430__escapement_rod_Y.stl": "8939247fb8698a71128033a046a1f6f0",
+"gen/model/stl_buy/cfrod2x151_4__escapement_rod_X.stl": "2ff1355ee1a048f32e6a936940913fa8",
+"gen/model/stl_buy/cfrod2x416_1_finger__escapement_rod_Y.stl": "8939247fb8698a71128033a046a1f6f0",
 "gen/model/stl_buy/chain05B_62__winding_chain.stl": "93aaa9e4d86928bccd3bfc4920fcb170",
 "gen/model/stl_buy/comp_spring_2_4__shift_rocker_spring.stl": "9ef152f4cb068e15dad43057a66e53b0",
 "gen/model/stl_buy/comp_spring_2_6x24__return_lever_spring.stl": "503ac7bdce068e876ec4316ae33bfca6",
@@ -5964,59 +5984,60 @@ true
 "gen/model/stl_buy/mainspring2__rear_mainspring.stl": "81396d2181e45cf43d6c81162f50bf9a",
 "gen/model/stl_buy/mainspring__mainspring.stl": "c388445668e75d3b3d48716acd68ca4e",
 "gen/model/stl_buy/noodle_2x12__reset_wire_noodle.stl": "2a06de99b3498489c0e16b3a1225e6a4",
-"gen/model/stl_buy/pin1_5x5_5__escapement_stop_finger_pin.stl": "fe7d291788227f175a1c4fe58c6f4853",
-"gen/model/stl_buy/pin1_5x5__line_space_pawl_pin.stl": "ce78b1beb007d45dcca614159c5fb1f5",
-"gen/model/stl_buy/pin1_8x4_5__O_rod_A_pin.stl": "b044457a4ad30918337b51a08e934d59",
-"gen/model/stl_buy/pin1x12__read_slide_pulley_pin_B.stl": "8f2b2b17b243370e7322b8a929e88810",
+"gen/model/stl_buy/pin1_5x5_3__line_space_pawl_pin.stl": "ce78b1beb007d45dcca614159c5fb1f5",
+"gen/model/stl_buy/pin1_5x5_4__escapement_stop_finger_pin.stl": "fe7d291788227f175a1c4fe58c6f4853",
+"gen/model/stl_buy/pin1_8x4_3__O_rod_A_pin.stl": "b044457a4ad30918337b51a08e934d59",
+"gen/model/stl_buy/pin1x11_8__read_slide_pulley_pin_B.stl": "8f2b2b17b243370e7322b8a929e88810",
+"gen/model/stl_buy/pin1x2_2__read_pulley_pin_A_W.stl": "ea6c48a1cafda4eddca1e47a76e9c08a",
+"gen/model/stl_buy/pin1x2_3__read_pulley_pin_A_C.stl": "5fc2e8f2c03611ad9c394aadf70921d9",
+"gen/model/stl_buy/pin1x2_4__read_pulley_pin_A_H.stl": "1a8dfbd2e38e9c33c828711a0cd19889",
+"gen/model/stl_buy/pin1x2_5__read_pulley_pin_A_B.stl": "bc47ab60dd0448db7f047a23a5e9d766",
+"gen/model/stl_buy/pin1x2_6__reading_cord_hanger_pin_+1_0_x2.stl": "658e97a41eaff5082db86c5a8ae57522",
+"gen/model/stl_buy/pin1x2_6__reading_cord_hanger_pin_-1_0.stl": "5b33c1e01eda5e2bfeb84038646cd49b",
+"gen/model/stl_buy/pin1x2_6__reading_cord_hanger_pin_-1_1.stl": "08bcc6a9d79c3f22c17c6107bd1fdaaa",
+"gen/model/stl_buy/pin1x2_8__read_pulley_pin_A_R.stl": "8dd88c9194f04867c386595617fa8362",
 "gen/model/stl_buy/pin1x2__escapement_stop_finger_cap_pin.stl": "e6f540a5ed75bcc7e070e01246d8fd11",
-"gen/model/stl_buy/pin1x3__reading_cord_hanger_pin_+1_0_x2.stl": "658e97a41eaff5082db86c5a8ae57522",
-"gen/model/stl_buy/pin1x3__reading_cord_hanger_pin_-1_0.stl": "5b33c1e01eda5e2bfeb84038646cd49b",
-"gen/model/stl_buy/pin1x3__reading_cord_hanger_pin_-1_1.stl": "08bcc6a9d79c3f22c17c6107bd1fdaaa",
+"gen/model/stl_buy/pin1x3_1__read_pulley_pin_C_C.stl": "8bc168b2c248d642fa857ee6a4dcb146",
+"gen/model/stl_buy/pin1x3_1__read_pulley_pin_C_H.stl": "8fbe035bf2a578354d8c04edfdbf4552",
+"gen/model/stl_buy/pin1x3_2__read_pulley_pin_D_W_x5.stl": "3bda58bb0d1490e2312984e65ae92844",
+"gen/model/stl_buy/pin1x3_2__read_slide_pulley_pin_C.stl": "3d03d8889756469750dd5f6c5280249f",
+"gen/model/stl_buy/pin1x3_5__read_pulley_pin_C_B.stl": "a30ae25303ebdc6e11d88415e3b2bcb6",
+"gen/model/stl_buy/pin1x3_5__read_pulley_pin_C_W.stl": "99815b44e510410b088d607117437bcb",
+"gen/model/stl_buy/pin1x3_6__read_pulley_pin_C_R.stl": "10b9812780bb94de7c8d19f24e695d38",
 "gen/model/stl_buy/pin1x4__M_coupling_lever_pin.stl": "2407ad9c9064654e1f14a059690f7860",
-"gen/model/stl_buy/pin1x5_head__H_slide_pulley_pin.stl": "da9ee1cbb86526b470ec0e0c8aa04765",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_B.stl": "bc47ab60dd0448db7f047a23a5e9d766",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_C_x2.stl": "5fc2e8f2c03611ad9c394aadf70921d9",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_R.stl": "8dd88c9194f04867c386595617fa8362",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_A_W.stl": "ea6c48a1cafda4eddca1e47a76e9c08a",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_B.stl": "a30ae25303ebdc6e11d88415e3b2bcb6",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_C.stl": "8bc168b2c248d642fa857ee6a4dcb146",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_H.stl": "8fbe035bf2a578354d8c04edfdbf4552",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_R.stl": "10b9812780bb94de7c8d19f24e695d38",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_C_W.stl": "99815b44e510410b088d607117437bcb",
-"gen/model/stl_buy/pin1x6__read_pulley_pin_D_W_x5.stl": "3bda58bb0d1490e2312984e65ae92844",
-"gen/model/stl_buy/pin1x6__read_slide_pulley_pin_C.stl": "3d03d8889756469750dd5f6c5280249f",
-"gen/model/stl_buy/pin1x8__bell_finger_pin.stl": "f5e5cea2ae65a6c4c60385edf41b8a6a",
-"gen/model/stl_buy/pin2_4x10__lift_push_rod_pin.stl": "4d6df1acd200846efc8618b33a19a5ca",
-"gen/model/stl_buy/pin2_4x8__lift_push_rod_cross_pin.stl": "47c69042322c4c0793d68d356279ac02",
-"gen/model/stl_buy/pin2x10__slide_return_spring_pin.stl": "795b7d255f8a40d26dee8e7fa722f9c1",
+"gen/model/stl_buy/pin1x5_6_head__H_slide_pulley_pin.stl": "da9ee1cbb86526b470ec0e0c8aa04765",
+"gen/model/stl_buy/pin1x7_7__bell_finger_pin.stl": "f5e5cea2ae65a6c4c60385edf41b8a6a",
+"gen/model/stl_buy/pin2_4x10_4__lift_push_rod_pin.stl": "4d6df1acd200846efc8618b33a19a5ca",
+"gen/model/stl_buy/pin2_4x5_4__bksp_tail_pin.stl": "afecd0e6994f55ec21487573ce602741",
+"gen/model/stl_buy/pin2_4x6_5__lift_output_pin.stl": "ff1e99ffb3391254b498d1bcc46caedb",
+"gen/model/stl_buy/pin2_4x7_5__lift_push_rod_cross_pin.stl": "47c69042322c4c0793d68d356279ac02",
+"gen/model/stl_buy/pin2_4x8_4__back_tail_pin.stl": "3a8a150fde9494fc357660b79e73a692",
+"gen/model/stl_buy/pin2x13_7__cycle_stop_latch_pin.stl": "541d1551308f2e2f3cf727b3ed9d1dcd",
 "gen/model/stl_buy/pin2x13__lift_bellcrank_axle.stl": "87236fb126726611093b96a2eb9cde3a",
 "gen/model/stl_buy/pin2x14__cycle_stop_arm_pin.stl": "86e19932928480a644f73adccb91c378",
-"gen/model/stl_buy/pin2x14__cycle_stop_latch_pin.stl": "541d1551308f2e2f3cf727b3ed9d1dcd",
-"gen/model/stl_buy/pin2x16__rotate_drive_bellcrank_axle_x2.stl": "af0896e16c58360258b3a3afa9e8dd1a",
+"gen/model/stl_buy/pin2x16_5__rotate_drive_bellcrank_axle_x2.stl": "af0896e16c58360258b3a3afa9e8dd1a",
+"gen/model/stl_buy/pin2x3_7__lift_fork_arm_pin_-1_x2.stl": "452bc032525577d31128cdb9050d22e1",
 "gen/model/stl_buy/pin2x3__lever_lap_pin_k10_1_x74.stl": "0a0734cefbb4eb6ab33478bbb1ff034d",
-"gen/model/stl_buy/pin2x4__lift_fork_arm_pin_-1_x2.stl": "452bc032525577d31128cdb9050d22e1",
 "gen/model/stl_buy/pin2x5_5__margin_lock_pin.stl": "5e28b18cb2b3cae9098f43194ee2f876",
-"gen/model/stl_buy/pin2x5__comb_pin_0_0_x22.stl": "db725183cf632ebeadb70ba1229840f3",
-"gen/model/stl_buy/pin2x6__hammer_sear_pin.stl": "3688727bd2d24c31ddf54938b8e4b5eb",
-"gen/model/stl_buy/pin2x6__winding_ratchet_pin_-1_x2.stl": "7c38912e6f715db0a1e52407a6e40b4b",
-"gen/model/stl_buy/pin2x8__back_tail_pin.stl": "3a8a150fde9494fc357660b79e73a692",
-"gen/model/stl_buy/pin2x8__bksp_tail_pin.stl": "afecd0e6994f55ec21487573ce602741",
-"gen/model/stl_buy/pin2x8__cycle_trip_pin.stl": "c39334b66dee0744297e46826df07e04",
-"gen/model/stl_buy/pin2x8__lift_output_pin.stl": "ff1e99ffb3391254b498d1bcc46caedb",
+"gen/model/stl_buy/pin2x5_8__comb_pin_0_0_x22.stl": "db725183cf632ebeadb70ba1229840f3",
+"gen/model/stl_buy/pin2x5_8__hammer_sear_pin.stl": "3688727bd2d24c31ddf54938b8e4b5eb",
+"gen/model/stl_buy/pin2x6_3__winding_ratchet_pin_-1_x2.stl": "7c38912e6f715db0a1e52407a6e40b4b",
+"gen/model/stl_buy/pin2x6_9__cycle_trip_pin.stl": "c39334b66dee0744297e46826df07e04",
+"gen/model/stl_buy/pin2x9_7__slide_return_spring_pin.stl": "795b7d255f8a40d26dee8e7fa722f9c1",
 "gen/model/stl_buy/pin3_step__line_space_rack_pin.stl": "bcf3b977ac144ae44e54f4cb95c7e92e",
-"gen/model/stl_buy/pin3x12__return_rocker_pin_rotate_x2.stl": "0ef5b38247cc1ff08c539285475c3f17",
-"gen/model/stl_buy/pin3x12__rotate_tape_idler_post.stl": "13717b5f50451cedacd580c5c66eab02",
+"gen/model/stl_buy/pin3x10_9__return_rocker_pin_rotate_x2.stl": "0ef5b38247cc1ff08c539285475c3f17",
 "gen/model/stl_buy/pin3x14__detent_pawl_peg.stl": "7391a42c6fdf33e3dca76ed95afc0034",
-"gen/model/stl_buy/pin3x15__return_lever_pivot.stl": "1d10dab5ea14bf3aad6ab04c43b07514",
-"gen/model/stl_buy/pin3x17__rotate_latch_pin_r1_x7.stl": "8fa6d974f3e7e9a129c9bc004795a092",
-"gen/model/stl_buy/pin3x18__read_lock_pin.stl": "4e7e42b670f4fd5383bf4d49f92e282c",
-"gen/model/stl_buy/pin3x22__hammer_lock_pin.stl": "8ea7989c2a876cfba03ac533dbfab495",
-"gen/model/stl_buy/pin3x26__carriage_motor_pulley_pin.stl": "675981bf70d8b2d63c38a6ba44903c46",
+"gen/model/stl_buy/pin3x16_5_head__rotate_latch_pin_r1_x7.stl": "8fa6d974f3e7e9a129c9bc004795a092",
+"gen/model/stl_buy/pin3x18_head__read_lock_pin.stl": "4e7e42b670f4fd5383bf4d49f92e282c",
+"gen/model/stl_buy/pin3x22_head__hammer_lock_pin.stl": "8ea7989c2a876cfba03ac533dbfab495",
+"gen/model/stl_buy/pin3x26_5__carriage_motor_pulley_pin.stl": "675981bf70d8b2d63c38a6ba44903c46",
 "gen/model/stl_buy/pin3x28__reading_arm_rest.stl": "7325cafc5f92034ff19250db53efe7eb",
-"gen/model/stl_buy/pin3x32__chain_wheel_pin_front_x2.stl": "a3c851b203358b374178fc33c7c0ae8a",
+"gen/model/stl_buy/pin3x31_6__chain_wheel_pin_front_x2.stl": "a3c851b203358b374178fc33c7c0ae8a",
+"gen/model/stl_buy/pin3x4_9__rotate_tape_idler_post.stl": "13717b5f50451cedacd580c5c66eab02",
+"gen/model/stl_buy/pin3x5_4__font_ring_dowels.stl": "99a61adc0fd2be5ad1fa22106afea7c9",
+"gen/model/stl_buy/pin3x7_5__reading_arm_dowel.stl": "9915a3989896cfe4b366b6b175045668",
+"gen/model/stl_buy/pin3x8_7__return_lever_pivot.stl": "1d10dab5ea14bf3aad6ab04c43b07514",
 "gen/model/stl_buy/pin3x8__case_deck_rest_-120_pin_x4.stl": "05a2e36c22e4f2925d235dcebe13f6eb",
-"gen/model/stl_buy/pin3x8__font_ring_dowels.stl": "99a61adc0fd2be5ad1fa22106afea7c9",
-"gen/model/stl_buy/pin3x8__reading_arm_dowel.stl": "9915a3989896cfe4b366b6b175045668",
 "gen/model/stl_buy/pin3x9__ribbon_vibrator_peg.stl": "a21291d6ffa616c9b585479d41734c66",
 "gen/model/stl_buy/pin4x30_M4__reading_arm_pin.stl": "ed3716ba6f19052510424eae64844f1e",
 "gen/model/stl_buy/pin5x21__ribbon_spindle_-1_x2.stl": "71949f8b14903e039132c408f27f7c6f",
@@ -6026,76 +6047,76 @@ true
 "gen/model/stl_buy/pinion15_m15_steel__winding_pinion.stl": "a62dc342f1210d5af9f5e9b554430588",
 "gen/model/stl_buy/pointer__print_point_indicator.stl": "8552b15595393ae834e99bb6fbbd9604",
 "gen/model/stl_buy/pulley10x4_bearing__carriage_motor_pulley.stl": "7eb5d48c80e2dc12bc98174f79e02744",
-"gen/model/stl_buy/rivet1_2x6__ribbon_link_rivet.stl": "de110de1adacbb4c0de810319c810dd2",
-"gen/model/stl_buy/rivet1_5x8__row_detent_roller_axle.stl": "a745cd53d9894b573a5461ec0fa1a862",
-"gen/model/stl_buy/rivet2x9__W_latch_axle.stl": "2a9a193ea780f624cf04c72be3528492",
-"gen/model/stl_buy/rod10x90__barrel_arbor.stl": "12047fb1bf957e803fd4d7a2fb96772d",
+"gen/model/stl_buy/rivet1_2x5_9_head__ribbon_link_rivet.stl": "de110de1adacbb4c0de810319c810dd2",
+"gen/model/stl_buy/rivet1_5x7_3_head__row_detent_roller_axle.stl": "a745cd53d9894b573a5461ec0fa1a862",
+"gen/model/stl_buy/rivet2x9_8_head__W_latch_axle.stl": "2a9a193ea780f624cf04c72be3528492",
+"gen/model/stl_buy/rod10x88_5__barrel_arbor.stl": "12047fb1bf957e803fd4d7a2fb96772d",
 "gen/model/stl_buy/rod10x90__rear_arbor.stl": "6928575b08fcd3c098468578fa05cd1f",
-"gen/model/stl_buy/rod1x46__feeler_guide_rod_W_-1_x8.stl": "48ddc1d41e70c913ea0d6fd0ead9f334",
-"gen/model/stl_buy/rod2x10__hammer_lock_axle.stl": "d4276e1c4d10eded53e749b6748c8f44",
-"gen/model/stl_buy/rod2x10__read_lock_axle.stl": "1d982918138aea80344a38f436a50279",
-"gen/model/stl_buy/rod2x10__read_rocker_axle.stl": "79ad2b97c21e92f64aa034b7b01f9502",
-"gen/model/stl_buy/rod2x12__back_switch_axle.stl": "f3c278736da017f3f77d51e3e80df1d7",
-"gen/model/stl_buy/rod2x12__bell_axle.stl": "773f651dd9989e218aaa22439f1ce052",
+"gen/model/stl_buy/rod1x46_8__feeler_guide_rod_W_-1_x8.stl": "48ddc1d41e70c913ea0d6fd0ead9f334",
+"gen/model/stl_buy/rod2x11_3__back_switch_axle.stl": "f3c278736da017f3f77d51e3e80df1d7",
 "gen/model/stl_buy/rod2x22__carriage_release_axle.stl": "040d0ef9081f6894c0af04c7e668b650",
 "gen/model/stl_buy/rod2x248__pinch_roller_shaft.stl": "2d197c2992596f6ab82605e5fe602a86",
 "gen/model/stl_buy/rod2x28_head__finger_guard_rod_1_x2.stl": "9d6ae327e232a964bce4a183eed2bb3f",
 "gen/model/stl_buy/rod2x40__esc_follower_axle.stl": "9c0138733f50ffafb46b4b38b5a0a245",
-"gen/model/stl_buy/rod2x6__margin_lock_axle.stl": "d7b64682b14a757b83a405120636d6a9",
-"gen/model/stl_buy/rod3x12__back_rocker_axle.stl": "33d5fbcf41ab08de9a9462791c550502",
-"gen/model/stl_buy/rod3x12__bksp_rocker_axle.stl": "f15e6e322ecea99039e867d995e14c7c",
-"gen/model/stl_buy/rod3x20__O_bellcrank_pin.stl": "8ba7eada640e3d27838ad2ee1bed37a0",
-"gen/model/stl_buy/rod3x20__O_rocker_pin.stl": "bc6cf02781d7f6756b4a079de2fd7478",
-"gen/model/stl_buy/rod3x20__stop_bellcrank_pin.stl": "eacd2358b65bb62df24e0da090555822",
-"gen/model/stl_buy/rod3x20__stop_selector_pin.stl": "19fdee8491bdaea20ee526de85ab4a03",
-"gen/model/stl_buy/rod3x21__M_coupling_fork_rod.stl": "f53d56fe85b620ca676b9024d4c019db",
-"gen/model/stl_buy/rod3x23__memory_pawl_shaft.stl": "e4c6b06c901d22c0b8ff4528f2e5da36",
-"gen/model/stl_buy/rod3x25__memory_zero_stop.stl": "aa50fc875caa84e5252191e75fa45c1b",
-"gen/model/stl_buy/rod3x27__ribbon_vibrator_guide_pin_-1_x2.stl": "aae08cff7869128e5a646fd8c66544dc",
-"gen/model/stl_buy/rod3x30__H_pawl_axle.stl": "04946bb072da3c4954ba2962a7395f5e",
-"gen/model/stl_buy/rod3x30__bail_R_guides_-1_x8.stl": "4842366763f645f902fa15509dcf4dec",
-"gen/model/stl_buy/rod3x30__governor_arbor.stl": "e15a15f2ed2f5bfaf512e82031b01355",
-"gen/model/stl_buy/rod3x30__return_rod_lift.stl": "4cbd16e8d95b62c561877102903fb8cf",
-"gen/model/stl_buy/rod3x30__return_rod_rotate.stl": "0f155093cbb15f6fa1315bf42b5cca6e",
+"gen/model/stl_buy/rod2x5_6__margin_lock_axle.stl": "d7b64682b14a757b83a405120636d6a9",
+"gen/model/stl_buy/rod2x7_5__bell_axle.stl": "773f651dd9989e218aaa22439f1ce052",
+"gen/model/stl_buy/rod2x7_5__read_rocker_axle.stl": "79ad2b97c21e92f64aa034b7b01f9502",
+"gen/model/stl_buy/rod2x9_1__read_lock_axle.stl": "1d982918138aea80344a38f436a50279",
+"gen/model/stl_buy/rod2x9__hammer_lock_axle.stl": "d4276e1c4d10eded53e749b6748c8f44",
+"gen/model/stl_buy/rod3x11_3__bksp_rocker_axle.stl": "f15e6e322ecea99039e867d995e14c7c",
+"gen/model/stl_buy/rod3x11__O_bellcrank_pin.stl": "8ba7eada640e3d27838ad2ee1bed37a0",
+"gen/model/stl_buy/rod3x16__stop_selector_pin.stl": "19fdee8491bdaea20ee526de85ab4a03",
+"gen/model/stl_buy/rod3x17_1_finger__return_rod_rotate.stl": "0f155093cbb15f6fa1315bf42b5cca6e",
+"gen/model/stl_buy/rod3x17_2_finger__return_rod_lift.stl": "4cbd16e8d95b62c561877102903fb8cf",
+"gen/model/stl_buy/rod3x21_7__M_coupling_fork_rod.stl": "f53d56fe85b620ca676b9024d4c019db",
+"gen/model/stl_buy/rod3x22_6__memory_pawl_shaft.stl": "e4c6b06c901d22c0b8ff4528f2e5da36",
+"gen/model/stl_buy/rod3x24_4__memory_zero_stop.stl": "aa50fc875caa84e5252191e75fa45c1b",
+"gen/model/stl_buy/rod3x24_5__H_pawl_axle.stl": "04946bb072da3c4954ba2962a7395f5e",
+"gen/model/stl_buy/rod3x26_8__ribbon_vibrator_guide_pin_-1_x2.stl": "aae08cff7869128e5a646fd8c66544dc",
+"gen/model/stl_buy/rod3x29_9__governor_arbor.stl": "e15a15f2ed2f5bfaf512e82031b01355",
 "gen/model/stl_buy/rod3x32__stop_carrier_rod.stl": "f45c13feb98111bc30f142de24faac93",
-"gen/model/stl_buy/rod3x40__selector_rod_l1.stl": "933a532aa18d3b49478a291fa7e5ba51",
-"gen/model/stl_buy/rod3x40__selector_rod_l2.stl": "c9e35918794bd5c91e587fdf0fc1656c",
-"gen/model/stl_buy/rod3x40__selector_rod_l4.stl": "398e044982e771abd2a374852c07a584",
-"gen/model/stl_buy/rod3x40__selector_rod_r1.stl": "6ed0fe92b22843ab16bb962fce4c8093",
-"gen/model/stl_buy/rod3x40__selector_rod_r2.stl": "61d2f0f88e38f03d44bf7a675fd27e9e",
-"gen/model/stl_buy/rod3x40__selector_rod_r4.stl": "d5ffc5be7f9ea9f512e810e717469f8c",
-"gen/model/stl_buy/rod3x40__selector_rod_r8.stl": "58faa94bf511b0c9e38d8804760d56f7",
-"gen/model/stl_buy/rod3x50__H_carrier_rod.stl": "85f3c0b94d03b7a8e9b9030c57d79d19",
-"gen/model/stl_buy/rod3x80__cam_rod_detent.stl": "73d6d58cadbfd67c1146bef1cc950716",
-"gen/model/stl_buy/rod3x80__cam_rod_hammer.stl": "8f22346b78001734cf950891373b7f46",
-"gen/model/stl_buy/rod3x80__cam_rod_lift.stl": "d03018122766270dcfd111fb20de6deb",
-"gen/model/stl_buy/rod3x80__cam_rod_ribbon.stl": "b0f2890ed238537a0a532927b6818f56",
-"gen/model/stl_buy/rod3x80__cam_rod_rotate.stl": "bb8bafecfe996926fff860ccb6a715d4",
-"gen/model/stl_buy/rod3x80__hammer_cocking_rod.stl": "efad08ec2db358ce721443fec560f58f",
-"gen/model/stl_buy/rod4x15__winding_click_pin.stl": "0ae3cfda3b156c916600a3e712737cfa",
-"gen/model/stl_buy/rod4x200__lay_shaft.stl": "519e1bc5693ae71902fce52a7a324725",
-"gen/model/stl_buy/rod4x25__hammer_axle.stl": "57db9c7721e5c7c9eb77a619c581dd36",
+"gen/model/stl_buy/rod3x33_7_finger__selector_rod_r1.stl": "6ed0fe92b22843ab16bb962fce4c8093",
+"gen/model/stl_buy/rod3x33_7_finger__selector_rod_r8.stl": "58faa94bf511b0c9e38d8804760d56f7",
+"gen/model/stl_buy/rod3x35_finger__selector_rod_l2.stl": "c9e35918794bd5c91e587fdf0fc1656c",
+"gen/model/stl_buy/rod3x39__H_carrier_rod.stl": "85f3c0b94d03b7a8e9b9030c57d79d19",
+"gen/model/stl_buy/rod3x45_1_finger__selector_rod_l4.stl": "398e044982e771abd2a374852c07a584",
+"gen/model/stl_buy/rod3x45_5+29__bail_R_guides_-1_x8.stl": "4842366763f645f902fa15509dcf4dec",
+"gen/model/stl_buy/rod3x56_5_finger__selector_rod_r2.stl": "61d2f0f88e38f03d44bf7a675fd27e9e",
+"gen/model/stl_buy/rod3x78_4_finger__selector_rod_r4.stl": "d5ffc5be7f9ea9f512e810e717469f8c",
+"gen/model/stl_buy/rod3x81_2_finger__selector_rod_l1.stl": "933a532aa18d3b49478a291fa7e5ba51",
+"gen/model/stl_buy/rod3x82_finger__cam_rod_lift.stl": "d03018122766270dcfd111fb20de6deb",
+"gen/model/stl_buy/rod3x82_finger__cam_rod_rotate.stl": "bb8bafecfe996926fff860ccb6a715d4",
+"gen/model/stl_buy/rod3x86_finger__hammer_cocking_rod.stl": "efad08ec2db358ce721443fec560f58f",
+"gen/model/stl_buy/rod3x8_3__back_rocker_axle.stl": "33d5fbcf41ab08de9a9462791c550502",
+"gen/model/stl_buy/rod3x8__O_rocker_pin.stl": "bc6cf02781d7f6756b4a079de2fd7478",
+"gen/model/stl_buy/rod3x93_4_finger__cam_rod_ribbon.stl": "b0f2890ed238537a0a532927b6818f56",
+"gen/model/stl_buy/rod3x93_6_finger__cam_rod_hammer.stl": "8f22346b78001734cf950891373b7f46",
+"gen/model/stl_buy/rod3x96_5_finger__cam_rod_detent.stl": "73d6d58cadbfd67c1146bef1cc950716",
+"gen/model/stl_buy/rod3x9_2__stop_bellcrank_pin.stl": "eacd2358b65bb62df24e0da090555822",
+"gen/model/stl_buy/rod4x15_3__winding_click_pin.stl": "0ae3cfda3b156c916600a3e712737cfa",
+"gen/model/stl_buy/rod4x162__lay_shaft.stl": "519e1bc5693ae71902fce52a7a324725",
+"gen/model/stl_buy/rod4x24_5__hammer_axle.stl": "57db9c7721e5c7c9eb77a619c581dd36",
 "gen/model/stl_buy/rod4x315__lever_pivot_rod.stl": "daa5b0dd44169cfb1962cc17aa2a396d",
-"gen/model/stl_buy/rod4x35__H_axle.stl": "19d44a0e57834d75f64d999e896eea08",
-"gen/model/stl_buy/rod4x40__lift_push_rod.stl": "69e389c1e91156762615bc6993fcbf0a",
-"gen/model/stl_buy/rod4x41__lift_fork_pin.stl": "10a714d2f49d582595ad9a179e52c3af",
-"gen/model/stl_buy/rod4x60__int2_shaft.stl": "99ee7a60a9045723ab1e3cc0b09c7123",
+"gen/model/stl_buy/rod4x33__H_axle.stl": "19d44a0e57834d75f64d999e896eea08",
+"gen/model/stl_buy/rod4x41_2__lift_fork_pin.stl": "10a714d2f49d582595ad9a179e52c3af",
+"gen/model/stl_buy/rod4x45_finger__lift_push_rod.stl": "69e389c1e91156762615bc6993fcbf0a",
+"gen/model/stl_buy/rod4x52__int2_shaft.stl": "99ee7a60a9045723ab1e3cc0b09c7123",
+"gen/model/stl_buy/rod4x66_5__sector_axis.stl": "a8f4a5795dce11a4d72a1e013bab8b97",
 "gen/model/stl_buy/rod4x70__W_follower_axis.stl": "65fac017f324834803e83b78676023d1",
-"gen/model/stl_buy/rod4x70__sector_axis.stl": "a8f4a5795dce11a4d72a1e013bab8b97",
 "gen/model/stl_buy/rod4x80__escapement_shaft.stl": "4b7cbee735e0c2180b2f249d7790b09c",
 "gen/model/stl_buy/rod5x228__bail_R_bar_A_x2.stl": "15cf71ea02718c2e140ece6979c12cae",
 "gen/model/stl_buy/rod5x238__bail_O_bar_A_x2.stl": "7a40e51295517692ee97b44e19476d3f",
 "gen/model/stl_buy/rod5x276__bail_W_bar_A_x2.stl": "b202987e17d54c16817aae537e7a7e33",
 "gen/model/stl_buy/rod5x306__bail_N_bar_A_x2.stl": "efe13f15fe8bf7d5c7296fa115ac749f",
-"gen/model/stl_buy/rod6x120__guide_rod.stl": "1adc2e584f3b04e64ea76fb2c836be26",
+"gen/model/stl_buy/rod6x122_2__guide_rod.stl": "1adc2e584f3b04e64ea76fb2c836be26",
 "gen/model/stl_buy/rod6x24__feed_roller_shaft_right.stl": "784f11aff7ece22e7ec1b0bc8cbdce59",
-"gen/model/stl_buy/rod6x33__carriage_motor_arbor.stl": "0ff02003c2edc457ca62a13e54f766c6",
-"gen/model/stl_buy/rod6x41__feed_roller_shaft_end.stl": "32fbdb660557e0810466a11fbde150fb",
-"gen/model/stl_buy/rod6x60__int1_shaft.stl": "f080036d14e37f85ab22804c20721388",
-"gen/model/stl_buy/rod8x380__cycle_shaft.stl": "d310bc3820087c533d571f8f57f7e03e",
+"gen/model/stl_buy/rod6x33_2__carriage_motor_arbor.stl": "0ff02003c2edc457ca62a13e54f766c6",
+"gen/model/stl_buy/rod6x43__feed_roller_shaft_end.stl": "32fbdb660557e0810466a11fbde150fb",
+"gen/model/stl_buy/rod6x76__int1_shaft.stl": "f080036d14e37f85ab22804c20721388",
+"gen/model/stl_buy/rod8x366__cycle_shaft.stl": "d310bc3820087c533d571f8f57f7e03e",
+"gen/model/stl_buy/rod8x45_5__winding_crank_axle.stl": "e56cfc7103ffbefb2f4aa3eabb9ff92f",
 "gen/model/stl_buy/rod8x460__carriage_rod_hi.stl": "a8a241467773e38cbfc05b324826f5b4",
 "gen/model/stl_buy/rod8x460__carriage_rod_lo.stl": "a8a241467773e38cbfc05b324826f5b4",
-"gen/model/stl_buy/rod8x48__winding_crank_axle.stl": "e56cfc7103ffbefb2f4aa3eabb9ff92f",
 "gen/model/stl_buy/rods2_bc__read_slide_B_guides_x2.stl": "b1a1e89ca7a1b847c6b6fde73f9b401a",
 "gen/model/stl_buy/rods2_h__H_slide_H_guides.stl": "1fed2e71fc003081ebf4b13f94d0d664",
 "gen/model/stl_buy/roller14__feed_roller.stl": "93a3fae23c3a780f7b21e654a6025c5e",
@@ -6103,7 +6124,7 @@ true
 "gen/model/stl_buy/screwM3x11_knurl__font_ring_screws.stl": "29ab614f520ae317fa3a8a1631692d62",
 "gen/model/stl_buy/screw_m2_stud__bell_stud.stl": "c07384253168f9060ba0de50f1df7b53",
 "gen/model/stl_buy/sector_stem__M_sector_stem.stl": "0c2a9741331b08f4e3f736bd8501a36d",
-"gen/model/stl_buy/shaft8x160__shaft.stl": "1d55ac21d8f90a6af24c9346b3dff58e",
+"gen/model/stl_buy/shaft8x160_2__shaft.stl": "1d55ac21d8f90a6af24c9346b3dff58e",
 "gen/model/stl_buy/sheath_ferrule__A_sheath_stop_x6.stl": "c1482a00d3e58e80fdf053430a0d79df",
 "gen/model/stl_buy/sheath_ferrule__G_cam_sheath_stop_x4.stl": "548de6b8b82b23a89117306d9e775bf9",
 "gen/model/stl_buy/sheath_ferrule__G_sheath_stop.stl": "4f7463de03f7efb16ccdeb7b9f1a09ec",
@@ -6174,10 +6195,10 @@ true
 "gen/model/stl_buy/strip3x4__O_rod_B.stl": "33f60a654e3c3e4b18154a8494cdd4a7",
 "gen/model/stl_buy/strip4x3x12__lift_output_slider.stl": "60203a067db3ca32feba8425797fc4d1",
 "gen/model/stl_buy/strip4x3x12__rotate_fulcrum_slide_x2.stl": "7ce77adb80ae7dcc37c6af488e565c9c",
-"gen/model/stl_buy/strip4x3x30__lift_node_slider_2.stl": "d45b7a1bcee6e1643f81652844a768c1",
-"gen/model/stl_buy/strip4x3x30__rotate_node_slider_1_x3.stl": "13277771587ae8ed15a44cb57443da0e",
-"gen/model/stl_buy/strip4x3x30__rotate_node_slider_3.stl": "8ebe50c9ffc303304cac49bca57a53a2",
-"gen/model/stl_buy/strip4x3x40__rotate_bit_slider_r1_x7.stl": "1fc4b8d4f8a48c318818ca66d5e02614",
+"gen/model/stl_buy/strip4x3x22__rotate_node_slider_3.stl": "8ebe50c9ffc303304cac49bca57a53a2",
+"gen/model/stl_buy/strip4x3x23__rotate_bit_slider_r1_x7.stl": "1fc4b8d4f8a48c318818ca66d5e02614",
+"gen/model/stl_buy/strip4x3x55__lift_node_slider_2.stl": "d45b7a1bcee6e1643f81652844a768c1",
+"gen/model/stl_buy/strip4x3x8__rotate_node_slider_1_x3.stl": "13277771587ae8ed15a44cb57443da0e",
 "gen/model/stl_buy/strip_retract__reading_retract_bar.stl": "14a6875d3046d71322da1443a6faa4b6",
 "gen/model/stl_buy/tape__escapement_stop_return_tape.stl": "5eaf0d11b45626a1e6bb2a2157fac948",
 "gen/model/stl_buy/tape__escapement_tape.stl": "f418c5167d315e3bb3b2cd4dc3b8381c",
@@ -6280,9 +6301,9 @@ true
 "gen/model/stl_fast/tnutM5_2020__T-nut_M5_0001_1_x87.stl": "244e6850dd1df6e9a281d201e7338faa",
 "gen/model/stl_fast/washerM3_DIN9021__washer_M3_0352_x2.stl": "ea66f4ba4bc3568e992a519280eb9354",
 "gen/model/stl_fast/washerM4_DIN9021__washer_M4_0441_x4.stl": "e1688d0a1964d04a21c8737d197b0f14",
-"gen/model/stock_parts.json": "8f0a95d1ce403c75f6a12664d7b3afa3",
+"gen/model/stock_parts.json": "d78f2be3d3414448e9e507ed504c7b9f",
 "gen/model/strike.json": "a2a7c3c5b4ef6e5f7f40c855bef4ce86",
 "gen/model/tpm2_assembly.glb": "651fb530f7df60051f32fe40a2ba0f58"
 },
-"time": 1798352289.7226799
+"time": 1798362920.7625458
 }

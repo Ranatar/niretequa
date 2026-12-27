@@ -48,7 +48,9 @@ for lab, st in states():
         d = v - rest.get(k, 0.0)
         if d > worst[k][0]:
             worst[k] = (d, lab)
-rows = sorted(((d, k, lab) for k, (d, lab) in worst.items() if d > LIM), reverse=True)
+RAIL = lambda k: k[0].startswith('rail MGN') and k[1].startswith('MGN')        # the block is drawn without its rail's groove
+rows = sorted(((d, k, lab) for k, (d, lab) in worst.items() if d > LIM and not RAIL(k)), reverse=True)
 print(f'allowed pairs that overlap more in motion than at rest by over {LIM} mm3: {len(rows)}')
 for d, (a, b), lab in rows:
     print(f'  {d:8.1f}  {a} / {b}  (at rest {rest.get((a, b), 0.0):.1f}; {lab})')
+sys.exit(1 if rows else 0)        # rev. 0.21a: the build stops on it (Makefile: gen/model/hidden.txt)

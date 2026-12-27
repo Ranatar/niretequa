@@ -31,30 +31,22 @@ bars = sorted([(int(k[5:]), b['qty']) for k, b in bom.items() if k.startswith('r
 rows.append(('стальной пруток 5 мм (планки рамок)', sum(q for _, q in bars), ', '.join(f'{L} мм ×{q}' for L, q in bars)))
 simple = [('MGN12_300', 'линейная направляющая MGN12, 300 мм', 'опоры ползуна (U-рамы)'),
           ('MGN12H', 'каретка MGN12H', ''), ('MGN7_75', 'линейная направляющая MGN7, 75 мм', 'каретка ленты поворота'),
-          ('MGN7C', 'каретка MGN7C', ''), ('rod8x460', 'калиброванный пруток 8 мм, 460 мм', 'направляющие каретки'),
+          ('MGN7C', 'каретка MGN7C', ''),
           ('LM8UU', 'линейный подшипник LM8UU', 'каретка'), ('608', 'подшипник 608', 'вал челнока'),
           ('mainspring', 'заводная пружина 32×0,8 мм, около 6,3 м', 'граммофонного типа, с концевыми петлями'),
           ('mainspring2', f"заводная пружина 44×0,7 мм, около {f(MO['spring']['L2'] / 1000)} м", 'то же, задний барабан'),
-          ('rod10x90', 'вал 10 мм, 90 мм', 'оси двух барабанов'),
           ('chain05B_62', 'роликовая цепь 05B-1, 62 звена', 'шаг 8 мм, с замком; между осями барабанов'),
           ('sprocket05B_17', 'звёздочка 05B-1, 17 зубьев', 'ступица 32 мм, отверстие 10 мм'),
           ('gear45_m15_steel', 'шестерня m1,5, 45 зубьев', 'сталь, ширина 6 мм, на дне заднего барабана'),
           ('pinion15_m15_steel', 'шестерня m1,5, 15 зубьев', 'сталь, на оси ручки'),
-          ('rod8x48', 'вал 8 мм, 46 мм', 'ось ручки завода'),
-          ('rod8x380', 'вал 8 мм, 380 мм', 'цикловой вал'), ('bushing6', 'бронзовая втулка 6 мм', 'поводок челнока'),
+          ('bushing6', 'бронзовая втулка 6 мм', 'поводок челнока'),
           ('tape', 'стальная лента 5×0,1 мм', 'лента поворота, около 0,15 м'),
-          ('rod3x40', 'пруток 3 мм, 40 мм', 'стержни выбора'), ('rod3x80', 'пруток 3 мм, 80 мм', 'толкатели кулачков'),
-          ('rod4x280', 'пруток 4 мм, 280 мм', 'ось рычагов'), ('rod4x200', 'пруток 4 мм, 200 мм', 'промежуточный вал'),
           ('uframe_plate', 'плита Д16Т 326×188×6', 'основание печатающего узла, сверловка'),
           ('roller14', 'вал 6 мм с резиновой трубкой', 'подающий валик'), ('pinch7', 'прижимной ролик 7 мм', ''),
           ('pipe32x230', 'труба 30 мм, 230 мм', 'кассета бумаги'), ('spool', 'катушка ленты 13 мм', 'красящая лента')]
 for k, name, note in simple:
     if k in bom:
         rows.append((name, bom[k]['qty'], note))
-rods = sum(bom[k]['qty'] for k in bom if k in ('rod4x40', 'rod4x24', 'rod4x80', 'rod4x60', 'rod6x60', 'rod3x20') or k.startswith('rod6x1'))
-rows.append(('пруток 3--6 мм, короткие оси', rods, 'оси секторов, молотка, спуска, передачи, поводок'))
-sh = [k for k in bom if k.startswith('shaft8x')]
-rows.append(('вал 8 мм', sum(bom[k]['qty'] for k in sh), 'вал челнока, ' + ', '.join(k[7:] + ' мм' for k in sh)))
 # rev. 0.18: the housings -- one row with their total cut length (each its route and what the head's swing needs more)
 if 'bowden_housing_2_5' in bom:
     import sheaths as SH_
@@ -64,17 +56,42 @@ if 'bowden_housing_2_5' in bom:
                  f'отрезки 90--650 мм, всего {tot / 1000:.1f} м'.replace('.', '{,}')))
 if 'cord_dyneema_0_5' in bom:
     rows.append(('шнур Dyneema SK78 0,5 мм', bom['cord_dyneema_0_5']['qty'], 'тросы чтения и внутренние тросы оболочек (отрезков)'))
-covered = {k for k, _, _ in simple} | {k for k in bom if k.startswith(('2020x', 'grubM3x', 'rod5x', 'shaft8x', 'rod6x1'))} | \
-    {'rod4x40', 'rod4x24', 'rod4x80', 'rod4x60', 'rod6x60', 'rod3x20', 'bowden_housing_2_5', 'cord_dyneema_0_5', 'stake'}
+covered = {k for k, _, _ in simple} | {k for k in bom if k.startswith(('2020x', 'grubM3x', 'rod5x'))} | {'bowden_housing_2_5', 'cord_dyneema_0_5'}
 NOTE = {'rod4x50': 'ось 4 мм, 50 мм (толкатель рамки W)', 'strip3x2_5': 'тяга запорной гребёнки, полоса 3×2,5 мм',
         'strip4x3x30': 'ползун узла коромысла: полоса 4×3 мм'}
-extra = defaultdict(int)
-for k, b in bom.items():
+# rev. 0.21a: the rods, pins and strips by their real sizes (stock.py); a name of the model's list holds one size, a row here all
+# the parts of one use
+import stock
+SELECT = {'пруток 3 мм': 'стержни выбора: пруток 3 мм'}
+
+
+USE = {'int1 shaft': 'первый промежуточный вал передачи', 'int2 shaft': 'второй промежуточный вал передачи', 'escapement shaft': 'ось спуска',
+       'hammer lock axle': 'ось рычага запора удара', 'O bellcrank pin': 'ось углового рычага тяги O', 'O rocker pin': 'ось качалки тяги O',
+       'bksp rocker axle': 'ось качалки забоя', 'back rocker axle': 'ось качалки «назад на литеру»', 'stop selector pin': 'ось рычага выбора упора N',
+       'H pawl axle': 'ось собачки сектора H', 'stop bellcrank pin': 'ось углового рычага упоров', 'rotate node slider 1': 'ползун узла коромысла: полоса 4×3 мм',
+       'rotate node slider 3': 'ползун узла коромысла: полоса 4×3 мм', 'lift node slider 2': 'ползун узла коромысла: полоса 4×3 мм'}
+
+
+def size(k):
+    """'Ø3×45,5+29 мм' for rod3x45_5+29; '' for a name without a size"""
+    g = stock.ROUND.match(k)
+    if g:
+        return (f"Ø{g[2]}×{g[3]}".replace('_', ',') + ' мм')
+    return ('длина ' + k.split('x')[-1].replace('_', ',') + ' мм') if stock.STRIP.match(k) else ''
+
+
+extra = defaultdict(int); lens = defaultdict(lambda: defaultdict(int))
+for b in [dict(b, id=k) for k, b in bom.items()]:
+    k = b['id']
     if k in covered or b['kind'] == 'print':
         continue
-    extra[b['note'] or NOTE.get(k, k)] += b['qty']
+    note = SELECT.get(b['note'], b['note']) or USE.get(b['names'][0]) or NOTE.get(k, k)
+    extra[note] += b['qty']
+    if size(k):
+        lens[note][size(k)] += b['qty']
 for note, q in sorted(extra.items()):
-    rows.append((note.replace('—', '--').replace('_', '\\_'), q, ''))  # rev. 0.15: notes may hold k_bar
+    L = '; '.join(z + (f' ({n})' if len(lens[note]) > 1 else '') for z, n in sorted(lens[note].items()))
+    rows.append((note.replace('—', '--').replace('_', '\\_'), q, L.replace(',', '{,}')))  # rev. 0.15: notes may hold k_bar
 w('tab_model_buy.tex', ''.join(f'{a} & {b} & {c}\\\\\n' for a, b, c in rows))
 
 # printed parts by group

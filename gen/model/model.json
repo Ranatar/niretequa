@@ -1007,13 +1007,13 @@
    ]
   },
   {
-   "id": "rod3x30",
+   "id": "rod3x45_5+29",
    "kind": "buy",
    "group": "bails",
    "mat": "сталь",
    "note": "направляющие 3 мм",
-   "qty": 12,
-   "vol": 4770.155881081015,
+   "qty": 8,
+   "vol": 4105.427862412706,
    "names": [
     "bail R guides -1",
     "bail R guides +1",
@@ -1022,11 +1022,7 @@
     "bail O guides -1",
     "bail O guides +1",
     "bail N guides -1",
-    "bail N guides +1",
-    "governor arbor",
-    "return rod rotate",
-    "return rod lift",
-    "H pawl axle"
+    "bail N guides +1"
    ]
   },
   {
@@ -1140,16 +1136,15 @@
    ]
   },
   {
-   "id": "rod4x70",
+   "id": "rod4x66_5",
    "kind": "buy",
    "group": "sectors",
    "mat": "сталь",
    "note": "ось 4 мм, запрессована в правую щёку двигателя",
-   "qty": 2,
-   "vol": 1671.5612325707098,
+   "qty": 1,
+   "vol": 814.350344072911,
    "names": [
-    "sector axis",
-    "W follower axis"
+    "sector axis"
    ]
   },
   {
@@ -1213,7 +1208,7 @@
    ]
   },
   {
-   "id": "rod3x23",
+   "id": "rod3x22_6",
    "kind": "buy",
    "group": "sectors",
    "mat": "сталь",
@@ -1313,6 +1308,18 @@
    ]
   },
   {
+   "id": "rod4x70",
+   "kind": "buy",
+   "group": "sectors",
+   "mat": "сталь",
+   "note": "ось 4 мм, 70 мм (повторители W и O слева)",
+   "qty": 1,
+   "vol": 857.2108884977988,
+   "names": [
+    "W follower axis"
+   ]
+  },
+  {
    "id": "w_follower",
    "kind": "print",
    "group": "sectors",
@@ -1325,11 +1332,11 @@
    ]
   },
   {
-   "id": "cfrod2x430",
+   "id": "cfrod2x416_1_finger",
    "kind": "buy",
    "group": "sectors",
    "mat": "углепластик",
-   "note": "тяга 2 мм, 430 мм, углепластиковый пруток (работает на растяжение; ред. 0.14: вместо стали — щупу W вчетверо легче)",
+   "note": "тяга 2 мм, 416 мм, углепластиковый пруток (работает на растяжение; ред. 0.14: вместо стали — щупу W вчетверо легче)",
    "qty": 1,
    "vol": 1430.4599090550826,
    "names": [
@@ -1410,11 +1417,11 @@
    ]
   },
   {
-   "id": "rivet2x9",
+   "id": "rivet2x9_8_head",
    "kind": "buy",
    "group": "sectors",
    "mat": "сталь",
-   "note": "ось собачки тяги Y: штифт 2×9 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)",
+   "note": "ось собачки тяги Y: штифт 2×9,8 с головкой Ø3,8, запрессован в стойку; головка держит собачку (ред. 0.18g)",
    "qty": 1,
    "vol": 35.92441079754837,
    "names": [
@@ -1484,7 +1491,7 @@
    ]
   },
   {
-   "id": "cfrod2x160",
+   "id": "cfrod2x151_4",
    "kind": "buy",
    "group": "sectors",
    "mat": "углепластик",
@@ -1522,11 +1529,11 @@
    ]
   },
   {
-   "id": "pin2x10",
+   "id": "pin2x9_7",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "штифт 2×10 в плите узла: зацеп пружины возврата узла (ред. 0.18i)",
+   "note": "штифт 2×9,7 в плите узла: зацеп пружины возврата узла (ред. 0.18i)",
    "qty": 1,
    "vol": 29.100000000000364,
    "names": [
@@ -1570,18 +1577,15 @@
    ]
   },
   {
-   "id": "rod3x20",
+   "id": "rod3x9_2",
    "kind": "buy",
    "group": "sectors",
    "mat": "сталь",
    "note": "",
-   "qty": 4,
-   "vol": 298.35000000000116,
+   "qty": 1,
+   "vol": 62.10000000000078,
    "names": [
-    "stop bellcrank pin",
-    "stop selector pin",
-    "O rocker pin",
-    "O bellcrank pin"
+    "stop bellcrank pin"
    ]
   },
   {
@@ -1657,6 +1661,18 @@
    ]
   },
   {
+   "id": "rod3x16",
+   "kind": "buy",
+   "group": "sectors",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 108.00000000000024,
+   "names": [
+    "stop selector pin"
+   ]
+  },
+  {
    "id": "o_follower",
    "kind": "print",
    "group": "sectors",
@@ -1683,7 +1699,7 @@
    ]
   },
   {
-   "id": "pin1_8x4_5",
+   "id": "pin1_8x4_3",
    "kind": "buy",
    "group": "sectors",
    "mat": "сталь",
@@ -1719,6 +1735,18 @@
    ]
   },
   {
+   "id": "rod3x8",
+   "kind": "buy",
+   "group": "sectors",
+   "mat": "сталь",
+   "note": "ось качалки, в стойке запорной гребёнки",
+   "qty": 1,
+   "vol": 54.0,
+   "names": [
+    "O rocker pin"
+   ]
+  },
+  {
    "id": "o_bc",
    "kind": "print",
    "group": "sectors",
@@ -1740,6 +1768,18 @@
    "vol": 817.3994361136524,
    "names": [
     "O bellcrank bracket"
+   ]
+  },
+  {
+   "id": "rod3x11",
+   "kind": "buy",
+   "group": "frame",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 74.25000000000016,
+   "names": [
+    "O bellcrank pin"
    ]
   },
   {
@@ -1829,21 +1869,15 @@
    ]
   },
   {
-   "id": "rod3x40",
+   "id": "rod3x81_2_finger",
    "kind": "buy",
    "group": "select",
    "mat": "сталь",
    "note": "пруток 3 мм",
-   "qty": 7,
-   "vol": 6080.084095145206,
+   "qty": 1,
+   "vol": 1145.7759216134898,
    "names": [
-    "selector rod l1",
-    "selector rod l2",
-    "selector rod l4",
-    "selector rod r1",
-    "selector rod r2",
-    "selector rod r4",
-    "selector rod r8"
+    "selector rod l1"
    ]
   },
   {
@@ -1865,6 +1899,30 @@
    ]
   },
   {
+   "id": "rod3x35_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 820.3985168776818,
+   "names": [
+    "selector rod l2"
+   ]
+  },
+  {
+   "id": "rod3x45_1_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 766.3040168776815,
+   "names": [
+    "selector rod l4"
+   ]
+  },
+  {
    "id": "sel_bar_r",
    "kind": "print",
    "group": "select",
@@ -1877,6 +1935,43 @@
     "selector bar r2",
     "selector bar r4",
     "selector bar r8"
+   ]
+  },
+  {
+   "id": "rod3x33_7_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 2,
+   "vol": 1413.858606020989,
+   "names": [
+    "selector rod r1",
+    "selector rod r8"
+   ]
+  },
+  {
+   "id": "rod3x56_5_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 879.1235168776817,
+   "names": [
+    "selector rod r2"
+   ]
+  },
+  {
+   "id": "rod3x78_4_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 1054.6235168776818,
+   "names": [
+    "selector rod r4"
    ]
   },
   {
@@ -2049,17 +2144,15 @@
    ]
   },
   {
-   "id": "pin3x12",
+   "id": "pin3x4_9",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "ось ролика (ред. 0.14)",
-   "qty": 3,
-   "vol": 180.90267873460107,
+   "qty": 1,
+   "vol": 33.75267873460103,
    "names": [
-    "rotate tape idler post",
-    "return rocker pin rotate",
-    "return rocker pin lift"
+    "rotate tape idler post"
    ]
   },
   {
@@ -2099,7 +2192,7 @@
    ]
   },
   {
-   "id": "strip4x3x40",
+   "id": "strip4x3x23",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2117,7 +2210,7 @@
    ]
   },
   {
-   "id": "pin3x17",
+   "id": "pin3x16_5_head",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2168,19 +2261,29 @@
    ]
   },
   {
-   "id": "strip4x3x30",
+   "id": "strip4x3x8",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "",
-   "qty": 5,
-   "vol": 1212.0,
+   "qty": 3,
+   "vol": 288.0,
    "names": [
     "rotate node slider 1",
     "rotate node slider 2",
-    "rotate node slider 3",
-    "lift node slider 1",
-    "lift node slider 2"
+    "lift node slider 1"
+   ]
+  },
+  {
+   "id": "strip4x3x22",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 264.0,
+   "names": [
+    "rotate node slider 3"
    ]
   },
   {
@@ -2284,11 +2387,11 @@
    ]
   },
   {
-   "id": "pin2x16",
+   "id": "pin2x16_5",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "ось качалки, штифт 2×16 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
+   "note": "ось качалки, штифт 2×16,5 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
    "qty": 2,
    "vol": 98.99999999999984,
    "names": [
@@ -2332,6 +2435,18 @@
     "lift slider return spring l1",
     "lift slider return spring l2",
     "lift slider return spring l4"
+   ]
+  },
+  {
+   "id": "strip4x3x55",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 660.0,
+   "names": [
+    "lift node slider 2"
    ]
   },
   {
@@ -2395,22 +2510,19 @@
    ]
   },
   {
-   "id": "pin2x8",
+   "id": "pin2_4x6_5",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "палец выходного ползуна",
-   "qty": 4,
-   "vol": 108.3959999999997,
+   "qty": 1,
+   "vol": 28.07999999999999,
    "names": [
-    "lift output pin",
-    "bksp tail pin",
-    "back tail pin",
-    "cycle trip pin"
+    "lift output pin"
    ]
   },
   {
-   "id": "rod4x40",
+   "id": "rod4x45_finger",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2422,11 +2534,11 @@
    ]
   },
   {
-   "id": "pin2_4x10",
+   "id": "pin2_4x10_4",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "палец вилки 2,4×10 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)",
+   "note": "палец вилки 2,4×10,4 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)",
    "qty": 1,
    "vol": 46.74676260021669,
    "names": [
@@ -2434,7 +2546,7 @@
    ]
   },
   {
-   "id": "pin2_4x8",
+   "id": "pin2_4x7_5",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2566,20 +2678,15 @@
    ]
   },
   {
-   "id": "rod3x80",
+   "id": "rod3x86_finger",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "толкатель взвода; пружина возврата на нём (ред. 0.16e)",
-   "qty": 6,
-   "vol": 4031.858450038993,
+   "qty": 1,
+   "vol": 412.5399999999998,
    "names": [
-    "hammer cocking rod",
-    "cam rod lift",
-    "cam rod rotate",
-    "cam rod detent",
-    "cam rod hammer",
-    "cam rod ribbon"
+    "hammer cocking rod"
    ]
   },
   {
@@ -2631,17 +2738,37 @@
    ]
   },
   {
-   "id": "pin2x6",
+   "id": "pin2x5_8",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "ось шептала (ред. 0.14; 0.16h: на 0,4 мм длиннее — под кольцо)",
-   "qty": 3,
-   "vol": 54.67499999999995,
+   "qty": 23,
+   "vol": 399.67500000000325,
    "names": [
     "hammer sear pin",
-    "winding ratchet pin -1",
-    "winding ratchet pin +1"
+    "comb pin 0 0",
+    "comb pin 0 1",
+    "comb pin 1 0",
+    "comb pin 1 1",
+    "comb pin 2 0",
+    "comb pin 2 1",
+    "comb pin 3 0",
+    "comb pin 3 1",
+    "comb pin 4 0",
+    "comb pin 4 1",
+    "comb pin 5 0",
+    "comb pin 5 1",
+    "comb pin 6 0",
+    "comb pin 6 1",
+    "comb pin 7 0",
+    "comb pin 7 1",
+    "comb pin 8 0",
+    "comb pin 8 1",
+    "comb pin 9 0",
+    "comb pin 9 1",
+    "comb pin 10 0",
+    "comb pin 10 1"
    ]
   },
   {
@@ -2723,11 +2850,11 @@
    ]
   },
   {
-   "id": "pin2x4",
+   "id": "pin2x3_7",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "палец плеча вилки 2×4: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)",
+   "note": "палец плеча вилки 2×3,7: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)",
    "qty": 2,
    "vol": 23.098694126709667,
    "names": [
@@ -2809,7 +2936,7 @@
    ]
   },
   {
-   "id": "rivet1_5x8",
+   "id": "rivet1_5x7_3_head",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2845,7 +2972,7 @@
    ]
   },
   {
-   "id": "rod4x41",
+   "id": "rod4x41_2",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2907,7 +3034,7 @@
    ]
   },
   {
-   "id": "rod4x25",
+   "id": "rod4x24_5",
    "kind": "buy",
    "group": "hammer",
    "mat": "сталь",
@@ -2931,7 +3058,7 @@
    ]
   },
   {
-   "id": "pin3x22",
+   "id": "pin3x22_head",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
@@ -2980,17 +3107,15 @@
    ]
   },
   {
-   "id": "rod2x10",
+   "id": "rod2x9",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "",
-   "qty": 3,
-   "vol": 76.1388543819999,
+   "qty": 1,
+   "vol": 27.000000000000103,
    "names": [
-    "hammer lock axle",
-    "read rocker axle",
-    "read lock axle"
+    "hammer lock axle"
    ]
   },
   {
@@ -3018,20 +3143,15 @@
    ]
   },
   {
-   "id": "pin3x8",
+   "id": "pin3x5_4",
    "kind": "buy",
    "group": "shuttle",
    "mat": "сталь",
-   "note": "штифты 3×8 мм в спицах: место кольца шрифта (ред. 0.16)",
-   "qty": 6,
-   "vol": 382.6411459199531,
+   "note": "штифты 3×5,4 мм в спицах: место кольца шрифта (ред. 0.16)",
+   "qty": 1,
+   "vol": 111.5904888776604,
    "names": [
-    "font ring dowels",
-    "reading arm dowel",
-    "case deck rest -120 pin",
-    "case deck rest -55 pin",
-    "case deck rest +55 pin",
-    "case deck rest +120 pin"
+    "font ring dowels"
    ]
   },
   {
@@ -3216,7 +3336,7 @@
    ]
   },
   {
-   "id": "shaft8x160",
+   "id": "shaft8x160_2",
    "kind": "buy",
    "group": "shuttle",
    "mat": "сталь",
@@ -3228,7 +3348,7 @@
    ]
   },
   {
-   "id": "rod6x120",
+   "id": "rod6x122_2",
    "kind": "buy",
    "group": "shuttle",
    "mat": "сталь",
@@ -3273,39 +3393,6 @@
    "vol": 2958.003468824025,
    "names": [
     "code comb 0"
-   ]
-  },
-  {
-   "id": "pin2x5",
-   "kind": "buy",
-   "group": "shuttle",
-   "mat": "сталь",
-   "note": "штифт 2×5 мм (гребёнка на кольце)",
-   "qty": 22,
-   "vol": 382.80000000000325,
-   "names": [
-    "comb pin 0 0",
-    "comb pin 0 1",
-    "comb pin 1 0",
-    "comb pin 1 1",
-    "comb pin 2 0",
-    "comb pin 2 1",
-    "comb pin 3 0",
-    "comb pin 3 1",
-    "comb pin 4 0",
-    "comb pin 4 1",
-    "comb pin 5 0",
-    "comb pin 5 1",
-    "comb pin 6 0",
-    "comb pin 6 1",
-    "comb pin 7 0",
-    "comb pin 7 1",
-    "comb pin 8 0",
-    "comb pin 8 1",
-    "comb pin 9 0",
-    "comb pin 9 1",
-    "comb pin 10 0",
-    "comb pin 10 1"
    ]
   },
   {
@@ -3469,7 +3556,7 @@
    ]
   },
   {
-   "id": "rod1x46",
+   "id": "rod1x46_8",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
@@ -3553,11 +3640,11 @@
    ]
   },
   {
-   "id": "pin1x3",
+   "id": "pin1x2_6",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
-   "note": "штифт 1×3: подвеска роликов в крыше головки (ред. 0.18)",
+   "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
    "qty": 4,
    "vol": 7.505338494401776,
    "names": [
@@ -3609,28 +3696,43 @@
    ]
   },
   {
-   "id": "pin1x6",
+   "id": "pin1x2_2",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 16,
-   "vol": 36.13662550749121,
+   "qty": 1,
+   "vol": 1.6585186531649776,
    "names": [
-    "read pulley pin A W",
+    "read pulley pin A W"
+   ]
+  },
+  {
+   "id": "pin1x3_5",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 2,
+   "vol": 5.2766316724879125,
+   "names": [
     "read pulley pin C W",
+    "read pulley pin C B"
+   ]
+  },
+  {
+   "id": "pin1x3_2",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 6,
+   "vol": 14.351141009169751,
+   "names": [
     "read pulley pin D W",
-    "read pulley pin A B",
-    "read pulley pin C B",
     "read pulley pin D B",
-    "read pulley pin A C",
-    "read pulley pin C C",
     "read pulley pin D C",
-    "read pulley pin A H",
-    "read pulley pin C H",
     "read pulley pin D H",
-    "read pulley pin A R",
-    "read pulley pin C R",
     "read pulley pin D R",
     "read slide pulley pin C"
    ]
@@ -3656,6 +3758,79 @@
     "H cable end N",
     "H cable end S",
     "shift cable end"
+   ]
+  },
+  {
+   "id": "pin1x2_5",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 1,
+   "vol": 1.8933935465267515,
+   "names": [
+    "read pulley pin A B"
+   ]
+  },
+  {
+   "id": "pin1x2_3",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 1,
+   "vol": 1.7624999999999833,
+   "names": [
+    "read pulley pin A C"
+   ]
+  },
+  {
+   "id": "pin1x3_1",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 2,
+   "vol": 4.688053615963458,
+   "names": [
+    "read pulley pin C C",
+    "read pulley pin C H"
+   ]
+  },
+  {
+   "id": "pin1x2_4",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 1,
+   "vol": 1.7624999999999689,
+   "names": [
+    "read pulley pin A H"
+   ]
+  },
+  {
+   "id": "pin1x2_8",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 1,
+   "vol": 2.0666704348802494,
+   "names": [
+    "read pulley pin A R"
+   ]
+  },
+  {
+   "id": "pin1x3_6",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 1,
+   "vol": 2.6772165752981616,
+   "names": [
+    "read pulley pin C R"
    ]
   },
   {
@@ -3692,6 +3867,18 @@
    "vol": 367.3760950704857,
    "names": [
     "reading arm pin"
+   ]
+  },
+  {
+   "id": "pin3x7_5",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "фиксирующий штифт кронштейна: рабочее положение головки (ред. 0.16)",
+   "qty": 1,
+   "vol": 50.62499999999997,
+   "names": [
+    "reading arm dowel"
    ]
   },
   {
@@ -3782,11 +3969,11 @@
    ]
   },
   {
-   "id": "pin1x12",
+   "id": "pin1x11_8",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
-   "note": "ось ролика Ø1×12: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)",
+   "note": "ось ролика Ø1×11,8: вставляется снаружи сквозь лапку колодки, в натяг в стенки кармана (ред. 0.18a)",
    "qty": 1,
    "vol": 8.66983247131399,
    "names": [
@@ -3842,7 +4029,20 @@
    ]
   },
   {
-   "id": "pin3x18",
+   "id": "rod2x7_5",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "ось коромысла 2 мм",
+   "qty": 2,
+   "vol": 44.999999999999865,
+   "names": [
+    "read rocker axle",
+    "bell axle"
+   ]
+  },
+  {
+   "id": "pin3x18_head",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
@@ -3863,6 +4063,18 @@
    "vol": 37.08377326093938,
    "names": [
     "read lock spring"
+   ]
+  },
+  {
+   "id": "rod2x9_1",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "ось с канавкой под кольцо (ред. 0.14)",
+   "qty": 1,
+   "vol": 26.638854381999767,
+   "names": [
+    "read lock axle"
    ]
   },
   {
@@ -4066,7 +4278,7 @@
    ]
   },
   {
-   "id": "rod2x6",
+   "id": "rod2x5_6",
    "kind": "buy",
    "group": "esc",
    "mat": "сталь",
@@ -4140,11 +4352,11 @@
    ]
   },
   {
-   "id": "pin1x8",
+   "id": "pin1x7_7",
    "kind": "buy",
    "group": "esc",
    "mat": "сталь",
-   "note": "штифт пальца звонка 1×8: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)",
+   "note": "штифт пальца звонка 1×7,7: в натяг в палец и в ушко над рычагом, вращается в рычаге (ред. 0.18)",
    "qty": 1,
    "vol": 5.775000000000048,
    "names": [
@@ -4197,19 +4409,6 @@
    "vol": 3426.6283538370217,
    "names": [
     "bell bracket"
-   ]
-  },
-  {
-   "id": "rod2x12",
-   "kind": "buy",
-   "group": "esc",
-   "mat": "сталь",
-   "note": "ось рычага звонка: в натяг в стойку кронштейна, канавка под кольцо (ред. 0.18)",
-   "qty": 2,
-   "vol": 56.400000000000134,
-   "names": [
-    "bell axle",
-    "back switch axle"
    ]
   },
   {
@@ -4298,7 +4497,7 @@
    ]
   },
   {
-   "id": "pin1_5x5",
+   "id": "pin1_5x5_3",
    "kind": "buy",
    "group": "carriage",
    "mat": "сталь",
@@ -4406,7 +4605,7 @@
    ]
   },
   {
-   "id": "pin3x15",
+   "id": "pin3x8_7",
    "kind": "buy",
    "group": "carriage",
    "mat": "сталь",
@@ -4638,7 +4837,7 @@
    ]
   },
   {
-   "id": "pin1_5x5_5",
+   "id": "pin1_5x5_4",
    "kind": "buy",
    "group": "esc",
    "mat": "сталь",
@@ -4892,7 +5091,7 @@
    ]
   },
   {
-   "id": "rod3x21",
+   "id": "rod3x21_7",
    "kind": "buy",
    "group": "esc",
    "mat": "сталь",
@@ -4952,7 +5151,7 @@
    ]
   },
   {
-   "id": "rod3x25",
+   "id": "rod3x24_4",
    "kind": "buy",
    "group": "esc",
    "mat": "сталь",
@@ -5024,6 +5223,18 @@
    ]
   },
   {
+   "id": "pin2_4x5_4",
+   "kind": "buy",
+   "group": "levers",
+   "mat": "сталь",
+   "note": "палец в торце хвоста рычага",
+   "qty": 1,
+   "vol": 23.32800000000001,
+   "names": [
+    "bksp tail pin"
+   ]
+  },
+  {
    "id": "rocker_bksp",
    "kind": "print",
    "group": "esc",
@@ -5062,6 +5273,18 @@
    ]
   },
   {
+   "id": "pin2_4x8_4",
+   "kind": "buy",
+   "group": "levers",
+   "mat": "сталь",
+   "note": "палец в торце хвоста рычага",
+   "qty": 1,
+   "vol": 36.28799999999974,
+   "names": [
+    "back tail pin"
+   ]
+  },
+  {
    "id": "rocker_back",
    "kind": "print",
    "group": "esc",
@@ -5074,15 +5297,26 @@
    ]
   },
   {
-   "id": "rod3x12",
+   "id": "rod3x11_3",
    "kind": "buy",
    "group": "esc",
    "mat": "сталь",
    "note": "",
-   "qty": 2,
-   "vol": 132.29999999999995,
+   "qty": 1,
+   "vol": 76.275,
    "names": [
-    "bksp rocker axle",
+    "bksp rocker axle"
+   ]
+  },
+  {
+   "id": "rod3x8_3",
+   "kind": "buy",
+   "group": "esc",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 56.024999999999956,
+   "names": [
     "back rocker axle"
    ]
   },
@@ -5096,6 +5330,18 @@
    "vol": 336.9040996838883,
    "names": [
     "back switch rocker"
+   ]
+  },
+  {
+   "id": "rod2x11_3",
+   "kind": "buy",
+   "group": "esc",
+   "mat": "сталь",
+   "note": "ось качалки включателей «назад на литеру»: запрессована в стенку качалок (ред. 0.17)",
+   "qty": 1,
+   "vol": 33.9000000000003,
+   "names": [
+    "back switch axle"
    ]
   },
   {
@@ -5271,7 +5517,7 @@
    ]
   },
   {
-   "id": "rivet1_2x6",
+   "id": "rivet1_2x5_9_head",
    "kind": "buy",
    "group": "ribbon",
    "mat": "сталь",
@@ -5283,7 +5529,7 @@
    ]
   },
   {
-   "id": "rod3x27",
+   "id": "rod3x26_8",
    "kind": "buy",
    "group": "ribbon",
    "mat": "сталь",
@@ -5368,16 +5614,15 @@
    ]
   },
   {
-   "id": "rod10x90",
+   "id": "rod10x88_5",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
    "note": "вал 10 мм — ось переднего барабана; её вращает цепь от заднего (ред. 0.19)",
-   "qty": 2,
-   "vol": 13694.799026129194,
+   "qty": 1,
+   "vol": 6789.165227916529,
    "names": [
-    "barrel arbor",
-    "rear arbor"
+    "barrel arbor"
    ]
   },
   {
@@ -5430,6 +5675,18 @@
    ]
   },
   {
+   "id": "rod10x90",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "вал 10 мм — ось заднего барабана: внутренний конец пружины вращает его, звёздочка на нём ведёт цепь (ред. 0.19)",
+   "qty": 1,
+   "vol": 6905.633798212665,
+   "names": [
+    "rear arbor"
+   ]
+  },
+  {
    "id": "gear45_m15_steel",
    "kind": "buy",
    "group": "drive",
@@ -5478,7 +5735,7 @@
    ]
   },
   {
-   "id": "rod4x15",
+   "id": "rod4x15_3",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
@@ -5502,7 +5759,20 @@
    ]
   },
   {
-   "id": "rod8x48",
+   "id": "pin2x6_3",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "штифт храповика в колесо завода (ред. 0.17)",
+   "qty": 2,
+   "vol": 37.79999999999991,
+   "names": [
+    "winding ratchet pin -1",
+    "winding ratchet pin +1"
+   ]
+  },
+  {
+   "id": "rod8x45_5",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
@@ -5575,11 +5845,11 @@
    ]
   },
   {
-   "id": "pin3x32",
+   "id": "pin3x31_6",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
-   "note": "штифт 3×32 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)",
+   "note": "штифт 3×31,6 сквозь ступицу звёздочки и ось: полный момент пружины 6,8 Н·м (ред. 0.19)",
    "qty": 2,
    "vol": 435.34067265852724,
    "names": [
@@ -5624,7 +5894,7 @@
    ]
   },
   {
-   "id": "rod6x60",
+   "id": "rod6x76",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
@@ -5660,7 +5930,7 @@
    ]
   },
   {
-   "id": "rod4x60",
+   "id": "rod4x52",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
@@ -5708,11 +5978,11 @@
    ]
   },
   {
-   "id": "rod4x200",
+   "id": "rod4x162",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
-   "note": "пруток 4 мм, около 200 мм",
+   "note": "пруток 4 мм, 162 мм",
    "qty": 1,
    "vol": 1984.4388865151595,
    "names": [
@@ -5766,6 +6036,18 @@
    "vol": 301.57418444491776,
    "names": [
     "governor fan"
+   ]
+  },
+  {
+   "id": "rod3x29_9",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "ось регулятора 3 мм, 29,9 мм (ред. 0.14, ступень 2б: левым концом — в тормозной шайбе)",
+   "qty": 1,
+   "vol": 205.96022329889132,
+   "names": [
+    "governor arbor"
    ]
   },
   {
@@ -5857,11 +6139,11 @@
    ]
   },
   {
-   "id": "rod8x380",
+   "id": "rod8x366",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
-   "note": "вал 8 мм, 380 мм — цикловой вал",
+   "note": "вал 8 мм, 366 мм — цикловой вал",
    "qty": 1,
    "vol": 18163.57790916699,
    "names": [
@@ -5958,11 +6240,10 @@
    "group": "drive",
    "mat": "сталь",
    "note": "штифт 2×14 сквозь ступицу рычага останова и цикловой вал (ред. 0.18g)",
-   "qty": 2,
-   "vol": 83.96054442488997,
+   "qty": 1,
+   "vol": 42.86054442488992,
    "names": [
-    "cycle stop arm pin",
-    "cycle stop latch pin"
+    "cycle stop arm pin"
    ]
   },
   {
@@ -5990,6 +6271,55 @@
    ]
   },
   {
+   "id": "rod3x82_finger",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "qty": 2,
+   "vol": 1408.1043660551222,
+   "names": [
+    "cam rod lift",
+    "cam rod rotate"
+   ]
+  },
+  {
+   "id": "rod3x96_5_finger",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "qty": 1,
+   "vol": 690.7130279946234,
+   "names": [
+    "cam rod detent"
+   ]
+  },
+  {
+   "id": "rod3x93_6_finger",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "qty": 1,
+   "vol": 809.8380279946239,
+   "names": [
+    "cam rod hammer"
+   ]
+  },
+  {
+   "id": "rod3x93_4_finger",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "толкатель с роликом",
+   "qty": 1,
+   "vol": 710.6630279946233,
+   "names": [
+    "cam rod ribbon"
+   ]
+  },
+  {
    "id": "ret_rocker_rotate",
    "kind": "print",
    "group": "drive",
@@ -5999,6 +6329,18 @@
    "vol": 332.96117909069574,
    "names": [
     "return rocker rotate"
+   ]
+  },
+  {
+   "id": "rod3x17_1_finger",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "обратный толкатель с роликом (ред. 0.14)",
+   "qty": 1,
+   "vol": 146.30020203253372,
+   "names": [
+    "return rod rotate"
    ]
   },
   {
@@ -6015,6 +6357,19 @@
    ]
   },
   {
+   "id": "pin3x10_9",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "ось коромысла (ред. 0.14)",
+   "qty": 2,
+   "vol": 147.15000000000003,
+   "names": [
+    "return rocker pin rotate",
+    "return rocker pin lift"
+   ]
+  },
+  {
    "id": "ret_rocker_lift",
    "kind": "print",
    "group": "drive",
@@ -6024,6 +6379,18 @@
    "vol": 380.0745723830937,
    "names": [
     "return rocker lift"
+   ]
+  },
+  {
+   "id": "rod3x17_2_finger",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "обратный толкатель с роликом (ред. 0.14)",
+   "qty": 1,
+   "vol": 147.0925933368815,
+   "names": [
+    "return rod lift"
    ]
   },
   {
@@ -6102,7 +6469,7 @@
    ]
   },
   {
-   "id": "rod4x35",
+   "id": "rod4x33",
    "kind": "buy",
    "group": "height",
    "mat": "сталь",
@@ -6150,7 +6517,7 @@
    ]
   },
   {
-   "id": "pin1x5_head",
+   "id": "pin1x5_6_head",
    "kind": "buy",
    "group": "height",
    "mat": "сталь",
@@ -6159,6 +6526,18 @@
    "vol": 4.870604139901021,
    "names": [
     "H slide pulley pin"
+   ]
+  },
+  {
+   "id": "rod3x24_5",
+   "kind": "buy",
+   "group": "height",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 165.37500000000205,
+   "names": [
+    "H pawl axle"
    ]
   },
   {
@@ -6186,7 +6565,7 @@
    ]
   },
   {
-   "id": "rod3x50",
+   "id": "rod3x39",
    "kind": "buy",
    "group": "height",
    "mat": "сталь",
@@ -6258,7 +6637,7 @@
    ]
   },
   {
-   "id": "rod6x41",
+   "id": "rod6x43",
    "kind": "buy",
    "group": "carriage",
    "mat": "сталь",
@@ -6378,7 +6757,7 @@
    ]
   },
   {
-   "id": "rod6x33",
+   "id": "rod6x33_2",
    "kind": "buy",
    "group": "frame",
    "mat": "сталь",
@@ -6450,7 +6829,7 @@
    ]
   },
   {
-   "id": "pin3x26",
+   "id": "pin3x26_5",
    "kind": "buy",
    "group": "frame",
    "mat": "сталь",
@@ -6682,6 +7061,18 @@
    ]
   },
   {
+   "id": "pin2x6_9",
+   "kind": "buy",
+   "group": "levers",
+   "mat": "сталь",
+   "note": "ось качалки спуска (ред. 0.14)",
+   "qty": 1,
+   "vol": 20.699999999999957,
+   "names": [
+    "cycle trip pin"
+   ]
+  },
+  {
    "id": "latch_post",
    "kind": "print",
    "group": "drive",
@@ -6691,6 +7082,18 @@
    "vol": 2263.7068387627996,
    "names": [
     "cycle stop latch post"
+   ]
+  },
+  {
+   "id": "pin2x13_7",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "ось защёлки цикла (ред. 0.14; ред. 0.16e: на 2 мм длиннее — на ней пружина)",
+   "qty": 1,
+   "vol": 41.100000000000044,
+   "names": [
+    "cycle stop latch pin"
    ]
   },
   {
@@ -6863,6 +7266,21 @@
     "case deck rest -55",
     "case deck rest +55",
     "case deck rest +120"
+   ]
+  },
+  {
+   "id": "pin3x8",
+   "kind": "buy",
+   "group": "case",
+   "mat": "сталь",
+   "note": "штифт 3×8 ГОСТ 3128: в натяг в опору и в отверстие Ø3 в бруске гребёнки (ред. 0.17)",
+   "qty": 4,
+   "vol": 220.4256570422927,
+   "names": [
+    "case deck rest -120 pin",
+    "case deck rest -55 pin",
+    "case deck rest +55 pin",
+    "case deck rest +120 pin"
    ]
   },
   {

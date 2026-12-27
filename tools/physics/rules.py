@@ -62,7 +62,7 @@ def rule(pa, pb):
     if 'winding chain' in both:
         return dict(type='flex', fastener=None, status='described', doc=R19, override=True, note='роликовая цепь 05B на звёздочках осей двух барабанов (ред. 0.19)')
     if any(n.startswith('chain wheel pin') for n in both) and any(n.endswith('arbor') or n in ('chain wheel front', 'chain wheel rear') for n in both):
-        return dict(type='rigid', fastener='pin', status='described', doc=R19, override=True, note='штифт 3×32 сквозь ступицу звёздочки и ось (ред. 0.19)')
+        return dict(type='rigid', fastener='pin', status='described', doc=R19, override=True, note='штифт 3×31,6 сквозь ступицу звёздочки и ось (ред. 0.19)')
     if any(n in ('chain wheel front', 'chain wheel rear') for n in both) and any(n in ('barrel arbor', 'rear arbor') for n in both):
         return dict(type='rigid', fastener='pin', status='described', doc=R19, override=True, note='звёздочка на оси барабана, сквозной штифт 3 мм (ред. 0.19)')
     if both & {'rear arbor', 'barrel arbor'} and any(n.startswith('barrel arbor clip') for n in both):

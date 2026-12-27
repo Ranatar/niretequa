@@ -63,6 +63,13 @@ json.dump(dict(letters=_hrows, bars=_hbars, k_bar=_hk, report=_hrep, audit=_haud
 print('height', HR.tex(_hrows, _hbars, _hk, _haud, _hrep))
 HR.figure(os.path.join(out, 'renders', 'height_compare.png'))
 print('rest interferences', len(rest_int), {k: len(v) for k, v in scen.items()}, round(time.time() - t0))
+# rev. 0.21a: an overlap stops the build (it was only counted, and the build went on to its end)
+_over = [('rest',) + tuple(x) for x in rest_int] + [(k,) + tuple(x) for k, v in scen.items() for x in v]
+for x in _over[:40]:
+    print('  overlap:', *x)
+assert not _over, f'{len(_over)} overlaps'
+_nocon = [(r['a'], r['b'], r['title'], r['gap_max'], r['worst']) for r in cont if not r['ok']]
+assert not _nocon, f'working contacts not made: {_nocon}'
 
 # ------------------------------------------------------------------ rev. 0.15: holes for the parts that sit in others
 import bores, dataclasses
@@ -132,6 +139,8 @@ def _stop_on_faults(where):
 print('bores: cut', len(_cuts), 'left', len(_left), 'split', len(_split_s) + len(_split_v), 'printables not rebuilt', _no_rebuild)
 
 # ------------------------------------------------------------------ BOM
+import stock
+stock.check(parts)                  # rev. 0.21a: a bought rod's name is its size
 DENS = 1.27e-3      # g/mm3, PETG
 bom = {}
 for p in stl_parts:
