@@ -38,7 +38,7 @@ import parts as PT                           # noqa: E402
 import stepout                               # noqa: E402
 
 SOFT = ('СВМПЭ', 'войлок', 'полиэфир')
-SKIP = ('spring', 'bowden_housing', 'device_relief')                             # wound, soft, or the relief of the coat of arms
+SKIP = ('spring', 'bowden_housing')                                              # wound or soft
 LIMIT = 900                                  # s for one part
 DV, DA, OFF = (-1e-3, 4e-3), 4e-3, 0.025                    # up to 4e-3 more: what a wire of 64 sides still loses
 JOBS, VIEW, TMP = [], {}, None
@@ -82,8 +82,19 @@ def one(i):
         raise TimeoutError(f'{LIMIT} s')
     signal.signal(signal.SIGALRM, bell); signal.alarm(LIMIT)
     try:
-        s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); r['facets'] = rep
-        r['off'] = stepout.off(s, points(exact.fine(m.t))); r['surf'] = stepout.surfaces(s)
+        if p.bom == 'device_relief':                    # a ready mesh in the model: its parts are drawn anew, and held against that very mesh
+            import case
+            import device_exact
+            whole = p.mesh; lo = np.asarray(whole.bounding_box())[:3]; s = device_exact.build(case.DEV_SINK, lo)
+            for turn in (0.0, 0.7):                     # the exact body in the place of the mesh, then the same cuts for the screws
+                for smooth in (True, False):
+                    whole.t.memo['occ', turn, smooth] = (s, {})
+            s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); pts = device_exact.drawn(points(m, 10 ** 9), case.DEV_SINK, lo)
+            r['cuts'] = [round(whole.volume() - m.volume(), 3), round(exact.props(whole.t.memo['occ', 0.0, True][0])[0] - r['vol'], 3)]
+            assert abs(r['cuts'][0] - r['cuts'][1]) < 0.05 * abs(r['cuts'][0]) + 0.01, r['cuts']
+        else:
+            s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); pts = points(exact.fine(m.t))
+        r['facets'] = rep; r['off'] = stepout.off(s, pts); r['surf'] = stepout.surfaces(s)
         BRepTools.Write_s(s, os.path.join(TMP, f'{i}.brep'))
         quiet(); r['full'], r['back'], r['broken'] = written(s, os.path.join(TMP, f'{i}.step'))
     except Exception as e:
@@ -135,7 +146,7 @@ def main():
     lathe = {n for v in lathe.values() for n in v['names']}
     JOBS = [p for p in ps if re.search(pat, p.name) and p.mat not in SOFT and not any(k in (p.bom or '') for k in SKIP)
             and (p.kind in ('print', 'inlay') or p.kind in ('buy', 'cut') and p.name in lathe)]
-    left = {p.name: 'витая, гибкая или рельеф' for p in ps if p.kind in ('print', 'inlay', 'buy', 'cut') and any(k in (p.bom or '') for k in SKIP)}
+    left = {p.name: 'витая или гибкая' for p in ps if p.kind in ('print', 'inlay', 'buy', 'cut') and any(k in (p.bom or '') for k in SKIP)}
     JOBS.sort(key=lambda p: p.name); got = [None] * len(JOBS); t0 = time.time()
     with tempfile.TemporaryDirectory() as TMP_:
         TMP = TMP_
@@ -163,7 +174,7 @@ def main():
                 c = [x / 255 for x in (p.color or (150, 150, 150))[:3]]
                 paint.SetColor(lab, Quantity_Color(*c, Quantity_TOC_sRGB), XCAFDoc_ColorType.XCAFDoc_ColorGen)
                 row = dict(file=fn, bom=p.bom, kind=p.kind, n=0, names=[], volume=round(r['vol'], 3), dv=round(r['dv'], 6), over_mesh=round(1 / (1 + r['mesh']), 4),
-                           off_mm=round(r['off'], 5), full=r['full'], surfaces=r['surf'], facets=r['facets'])
+                           off_mm=round(r['off'], 5), full=r['full'], surfaces=r['surf'], facets=r['facets'], **({'cuts': r['cuts']} if 'cuts' in r else {}))
                 forms[key] = (lab, o, row); rows.append(row)
             lab, o0, row = forms[key]; row['n'] += 1; row['names'].append(p.name); bodies += r['bodies']; volume += [exact.props(x)[0] for x in exact.solids(s)]
             T = gp_Trsf(); T.SetTranslation(gp_Vec(*map(float, o - o0)))
