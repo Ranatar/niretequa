@@ -739,9 +739,13 @@ def follower_delta(st, name):
     return LK.follower_angle(s) - LK.THETA0
 
 
-def follower_mesh(x, ys, zs):
-    """Arm toward -Y with a roller at r, at its rest angle."""
+def follower_mesh(x, ys, zs, half=False):
+    """Arm toward -Y with a roller at r, at its rest angle. half: rev. 0.21 -- the arm on the +X half of the roller only (a
+    slide's lip lies on the other half)."""
     r = LK.FOLLOW_R
+    if half:
+        arm = box(x + LK.HALF, x + 1.5, ys - r, ys, zs - 1.5, zs + 1.5) + cyl((x - 1.5, ys - r, zs), (x + 1.5, ys - r, zs), LK.ROLLER_R, 16)
+        return rotx(arm, LK.THETA0, ys, zs)
     arm = box(x - 1.5, x + 1.5, ys - r, ys, zs - 1.5, zs + 1.5) + cyl((x - 1.5, ys - r, zs), (x + 1.5, ys - r, zs), LK.ROLLER_R, 16)
     return rotx(arm, LK.THETA0, ys, zs)
 
@@ -797,7 +801,7 @@ def sectors(st):
         od, x0, x1 = SLEEVE[name]
         d = follower_delta(st, name)
         m = cyl((x0, ys, zs), (x1, ys, zs), od / 2, 24) - cyl((x0 - 1, ys, zs), (x1 + 1, ys, zs), od / 2 - 0.5, 24)
-        m = m + follower_mesh(LK.LANES[name], ys, zs)
+        m = m + follower_mesh(LK.LANES[name], ys, zs, half=name != 'R')
         hub = None
         if name == 'C':
             m = m + sector_mesh(name, SECTOR_X[name], ys, zs)
@@ -1412,7 +1416,8 @@ def tree_pose(st, name):
         f = d / (c - h) if abs(c - h) > 1e-9 else (cam_lift('out', st.cycle) if st.cycle else 0.0)
     else:
         d = st.row - P.REST_ROW
-        c = c_bits if any(raised) else (P.NROWS - 1 if d > 1e-9 else 0)
+        # rev. 0.21: in a cycle no bits means row 0 (code 0, the full stroke), not a part of the stroke to row 7
+        c = c_bits if any(raised) or st.cycle else (P.NROWS - 1 if d > 1e-9 else 0)
         f = d / (c - P.REST_ROW)
     f = min(max(f, 0.0), 1.0)
     return [(c >> i) & 1 for i in range(nb)], f
@@ -1500,7 +1505,7 @@ def selection_unit(st, T):
             # the full 17 u (a mark under the line after a wide letter) the plate's end met the lifted finger -- found
             # by the idle-cycle scenario, which is the first to turn the shaft with the unit retracted
             yf_ = drive_bc_geom(t['cam'])['ytip']
-            x_cut = max(x_cut, xc_ + 4.0 + P.SLIDE_MAX + 0.5)
+            x_cut = max(x_cut, xc_ + 5.0 + P.SLIDE_MAX + 0.4)
         g = g - box(xc_ + CAM_FINGER_X[t['cam']][0] - 3, x_cut, min(CAM_Y, yf_) - 3, max(CAM_Y, yf_) + 3, Z_B0 - 1, Z_B0 + 2)
         # rev. 0.16e (springs): the bit sliders' return springs, past the slider's -Y end in the groove's continuation (a
         # tongue of the plate with walls round the spring and an end wall). Rotate (its sliders go -Y): a compression
@@ -1658,23 +1663,26 @@ def selection_unit(st, T):
             spin = cyl((xo - 1.0, yb_p, SL_PIN_Z), (xb1 + 0.5, yb_p, SL_PIN_Z), 1.2, 12).translate((0, yo, 0))
             parts.append(Part('lift output pin', 'uframe', 'buy', T(spin), COL['steel'], 'pin2x8', 'сталь', 'палец выходного ползуна', mov='wtree'))
             zf = FORK_Z + 2.0
+            xp_f = LK.FORK['x_piv'] + LK.FORK['D']
             # rev. 0.16d: the pin in the bellcrank's slot is a pin of its own too (it was one piece with the rod, so the rod could
             # not go through a closed bush, and the bush was a slot closed by a cap the plan could not screw): the rod goes
             # down through the bush, then the pin is pressed in across it through the bellcrank's slot
             push = zcyl(xo, P.AXIS_Y, zb_p - 2.5, FORK_Z - 2.5, 2.0, 16)
-            push = push + box(xo - 2, xo + 2, P.AXIS_Y + 3.2, P.AXIS_Y + 5.2, FORK_Z - 4.0, zf + 2.5) + \
-                box(xo - 2, xo + 2, P.AXIS_Y - 5.2, P.AXIS_Y - 3.2, FORK_Z - 4.0, zf + 2.5) + \
+            # rev. 0.21: slots in the clevis's cheeks, the pin in the fork's tongue (it was the other way round)
+            sx0, sx1 = CLEVIS_SLOT
+            push = push + box(sx0 - 2.0, sx1 + 2.0, P.AXIS_Y + 3.2, P.AXIS_Y + 5.2, FORK_Z - 4.0, zf + 3.2) + \
+                box(sx0 - 2.0, sx1 + 2.0, P.AXIS_Y - 5.2, P.AXIS_Y - 3.2, FORK_Z - 4.0, zf + 3.2) + \
                 box(xo - 2, xo + 2, P.AXIS_Y - 5.2, P.AXIS_Y + 5.2, FORK_Z - 4.0, FORK_Z - 2.5)
+            push = push - box(sx0, sx1, P.AXIS_Y - 6.0, P.AXIS_Y + 6.0, zf - 1.25, zf + 1.25)
             # rev. 0.16b (order of assembly): the clevis pin is a pin of its own (it was one piece with the push rod, and the
             # clevis could not be put over the fork's tongue): it goes in through the hole in the fork's arm (fork_mesh),
             # the clevis's cheeks and the tongue's slot
-            push = push - cyl((xo, P.AXIS_Y - 6.0, zf), (xo, P.AXIS_Y + 6.0, zf), 1.2, 12)
             push = push - cyl((xo - 2.5, P.AXIS_Y, zb_p), (xo + 2.5, P.AXIS_Y, zb_p), 1.2, 12)
             parts.append(Part('lift push rod', 'uframe', 'buy', T(push.translate((0, 0, yo))), COL['steel'], 'rod4x40', 'сталь',
                               'толкатель вилки с вилкой-серьгой', mov='wtree'))
-            parts.append(Part('lift push rod pin', 'uframe', 'buy', T(cyl((xo, P.AXIS_Y - 5.2, zf), (xo, P.AXIS_Y + 5.2, zf), 1.2, 12).translate((0, 0, yo))),
+            parts.append(Part('lift push rod pin', 'uframe', 'buy', T(fork_pose(cyl((xp_f, P.AXIS_Y - 5.2, zf), (xp_f, P.AXIS_Y + 5.2, zf), 1.2, 32), st)),
                               COL['steel'], 'pin2_4x10', 'сталь',
-                              'палец серьги толкателя 2,4×10, вставляется через отверстие в плече вилки, с натягом в щёчках серьги (ред. 0.16b)', mov='wtree'))
+                              'палец вилки 2,4×10 с натягом в языке вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через отверстие в боковине и плече вилки (ред. 0.16b, 0.21)', mov='lift'))
             parts.append(Part('lift push rod cross pin', 'uframe', 'buy',
                               T(cyl((xo - 2.0, P.AXIS_Y, zb_p), (xb1 + 0.5, P.AXIS_Y, zb_p), 1.2, 12).translate((0, 0, yo))),
                               COL['steel'], 'pin2_4x8', 'сталь',
@@ -1741,7 +1749,7 @@ def uframe(st):
     slots.append(box(xo_l - 3, xo_l + 6, P.AXIS_Y - 12, TREE['lift']['y_amp'] + 21, P.UF_Z - 1, Z_B0 + 1))
     for kind, x in CAM_X.items():                                  # cam rod fingers reach the bellcranks and links
         yf = drive_bc_geom(kind)['ytip'] if kind in ('rotate', 'lift') else CAM_FINGER_Y[kind]
-        x_hi = x + 4.2 + P.SLIDE_MAX if kind in ('rotate', 'lift') else x + P.SLIDE_MAX + 2.2   # rev. 0.9c: the riser lane
+        x_hi = x + 5.2 + P.SLIDE_MAX if kind in ('rotate', 'lift') else x + P.SLIDE_MAX + 2.2   # rev. 0.9c: the riser lane
         slots.append(box(x + CAM_FINGER_X[kind][0] - 0.2, x_hi, min(CAM_Y, yf) - 2.2, max(CAM_Y, yf) + 2.2, P.UF_Z - 1, Z_B0 + 1))
     base = base - union(slots)
     # rev. 0.16b: the cam rods' slots cut two corners off the +X pad: islands in a plate cut out of sheet fall out --
@@ -1925,18 +1933,21 @@ def uframe(st):
     brk = box(8.0, 13.6, 74.0, piv[0] + 2.0, 217.6, piv[1] + 2.0) + box(8.0, 13.6, 74.0, 79.5, zp_ + 4.3, 219.0)   # rev. 0.15: over the lever's hub
     parts.append(Part('hammer sear bracket', 'uframe', 'print', T(brk), COL['uframe'], 'sear_bracket', 'PETG',
                       note='кронштейн шептала на стойке молотка (ред. 0.14)', mov='uframe'))
-    # lift fork
-    fork = fork_mesh()
-    ang = math.degrees(math.atan2(st.lift() - LIFT_MIN, 150.0))
-    fork = geo.roty(fork, -ang, -150, FORK_Z + 2)
-    parts.append(Part('lift fork', 'uframe', 'print', T(fork), COL['uframe'], 'lift_fork', 'PETG', mov='lift'))
-    parts.append(Part('lift collar', 'uframe', 'print', T(collar_mesh().translate((0, 0, st.lift() - LIFT_MIN))), COL['uframe'],
-                      'lift_collar', 'PETG', note='муфта подъёма на упорной шайбе; пальцы — отдельные штифты 2 мм в пазах вилки (ред. 0.16b)', mov='collar'))
-    for s_, (y0_, y1_) in ((-1, COLLAR_PIN[::-1]), (1, COLLAR_PIN)):
-        pin_ = cyl((0, P.AXIS_Y + s_ * y0_, FORK_Z + 2), (0, P.AXIS_Y + s_ * y1_, FORK_Z + 2), 1.0, 16)
-        parts.append(Part(f'lift collar pin {s_:+d}', 'uframe', 'buy', T(pin_.translate((0, 0, st.lift() - LIFT_MIN))), COL['steel'],
-                          'pin2x8', 'сталь', 'палец муфты подъёма 2×7,5: запрессовывается в муфту сквозь паз плеча вилки (ред. 0.16b)',
-                          mov='collar'))
+    # lift fork (rev. 0.21: a printed hub, two steel arms with the lifting pins in their ends, the row comb a part of its own)
+    fT = lambda m: T(fork_pose(m, st))
+    parts.append(Part('lift fork', 'uframe', 'print', fT(cached('fork_hub', fork_mesh)), COL['uframe'], 'lift_fork', 'PETG', mov='lift',
+                      note='ступица вилки подъёма: ось, язык с пальцем толкателя, две боковины под стальные плечи (ред. 0.21)'))
+    parts.append(Part('lift fork comb', 'uframe', 'print', fT(cached('fork_comb', fork_comb_mesh)), COL['uframe'], 'lift_fork_comb', 'PETG', mov='lift',
+                      note='гребёнка ряда R 62 с восемью вырезами, на винтах переднего плеча вилки (ред. 0.21: отдельная деталь)'))
+    for s_ in (-1, 1):
+        parts.append(Part(f'lift fork arm {s_:+d}', 'uframe', 'cut', fT(cached(f'fork_arm{s_}', lambda s_=s_: fork_arm_mesh(s_))), COL['steel'], 'lift_fork_arm', 'сталь',
+                          note='плечо вилки: сталь 2 мм, лазерная резка; под челноком высота 4 мм, до него 6,5 (ред. 0.21; было PETG 4×4 и гнулось)', mov='lift'))
+        ya, yb = sorted((P.AXIS_Y + s_ * (GROOVE_Y[0] + 0.2), P.AXIS_Y + s_ * FORK_Y[1]))
+        parts.append(Part(f'lift fork arm pin {s_:+d}', 'uframe', 'buy', fT(cyl((FORK_TIP, ya, FORK_Z + 2), (FORK_TIP, yb, FORK_Z + 2), 1.0, 32)), COL['steel'],
+                          'pin2x4', 'сталь', 'палец плеча вилки 2×4: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)', mov='lift'))
+        parts.append(Part(f'lift collar half {s_:+d}', 'uframe', 'print', T(cached(f'collar_half{s_}', lambda s_=s_: collar_half_mesh(s_)).translate((0, 0, st.lift() - LIFT_MIN))), COL['uframe'],
+                          'lift_collar_half', 'PETG', note='половина муфты подъёма: заводится сбоку между диском челнока и лапками держателя, канавка под палец плеча вилки; '
+                          'половины держат вал и плечи вилки, винтов нет (ред. 0.21)', mov='collar'))
     # row detent: wedge on a post, moved along its fixed direction by the link from the fifth cam
     xp_, zp_ = -150.0, FORK_Z + 2
     ux, uz = math.cos(math.radians(ROWDET_DIR)), math.sin(math.radians(ROWDET_DIR))
@@ -2003,20 +2014,33 @@ def uframe(st):
     tx, tz = -mz, mx
     plate = [(p0x + 6 * tx, p0z + 6 * tz), (p0x - 6 * tx, p0z - 6 * tz), (p0x - 6 * tx - 4 * mx, p0z - 6 * tz - 4 * mz),
              (p0x + 6 * tx - 4 * mx, p0z + 6 * tz - 4 * mz)]
-    pl = CrossSection([geo._ccw(plate)]).extrude(3.5).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yw1 + 0.5], [0, 1, 0, 0]], float))
+    pl = CrossSection([geo._ccw(plate)]).extrude(2.9).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yw1 + 0.5], [0, 1, 0, 0]], float))
     xr_ = p0x - 4 * mx - 1.5
     zt_ = min(p0z + 6 * tz, p0z - 6 * tz)
     link = box(80, 84, -126, P.AXIS_Y - 1.5, zr0, zr1) + box(xr_ - 1.5, 84, -126, -122, zr0, zr1) + \
-        box(xr_ - 1.5, xr_ + 1.5, -126, yw1 + 4.0, zr0, zr1) + box(xr_ - 1.5, xr_ + 1.5, yw1 + 0.5, yw1 + 4.0, zr0, zt_ + 1.0) + pl
+        box(xr_ - 1.5, xr_ + 1.5, -126, yw1 + 3.4, zr0, zr1) + box(xr_ - 1.5, xr_ + 1.5, yw1 + 0.5, yw1 + 3.4, zr0, zt_ + 1.0) + pl      # rev. 0.21: 0.6 narrower, off the fork's arm
     parts.append(Part('row detent link', 'uframe', 'print', T(link.translate((-3.0 * st.detent, 0, 0))), COL['pin'], 'row_link', 'PETG',
                       note='тяга фиксатора ряда: на ползуне фиксатора позиции, наклонная площадка давит на ролик клина', mov='detent'))
     parts.append(Part('lift fork bracket', 'uframe', 'print',
                       T(box(-156, -144, P.AXIS_Y + 6.2, P.AXIS_Y + 10, Z_B0, FORK_Z + 8) + box(-156, -144, P.AXIS_Y - 10, P.AXIS_Y - 6.2, Z_B0, FORK_Z + 8)
                         + box(-156, -144, P.AXIS_Y - 10, P.AXIS_Y + 10, P.UF_Z, Z_B0 + 0.01)
-                        - cyl((-150, P.AXIS_Y - 11, FORK_Z + 2), (-150, P.AXIS_Y + 11, FORK_Z + 2), 2.05, 16)),
+                        + box(-160, -155.9, P.AXIS_Y + 6.2, P.AXIS_Y + 10, Z_B0, Z_B0 + 7.5)        # rev. 0.21: takes the balance spring's fixed leg
+                        - cyl((-150, P.AXIS_Y - 11, FORK_Z + 2), (-150, P.AXIS_Y + 11, FORK_Z + 2), 1.98, 16)),
                       COL['uframe'], 'fork_bracket', 'PETG', mov='uframe'))
-    parts.append(Part('lift fork pin', 'uframe', 'buy', T(cyl((-150, P.AXIS_Y - 10, FORK_Z + 2), (-150, P.AXIS_Y + 10, FORK_Z + 2), 2.0, 16)),
-                      COL['steel'], 'rod4x24', 'сталь', 'ось вилки подъёма', mov='uframe'))
+    # rev. 0.21: the pin runs on behind the bracket and carries the shuttle's balance spring (links.LIFT_BAL): on a bush, an
+    # E-clip behind it; its fixed leg in the bracket, the other through the fork's rear arm into the hub (data/spring_legs.json)
+    parts.append(Part('lift fork pin', 'uframe', 'buy', T(cyl((-150, P.AXIS_Y - 10, FORK_Z + 2), (-150, P.AXIS_Y + 31.2, FORK_Z + 2), 2.0, 16)),
+                      COL['steel'], 'rod4x41', 'сталь', 'ось вилки подъёма: в натяг в кронштейне, сзади несёт пружину веса челнока (ред. 0.21)', mov='uframe'))
+    yb_ = P.AXIS_Y + 10.1
+    sl_ = (LK.LIFT_BAL['n'] + 1) * LK.LIFT_BAL['d']
+    ax4 = lambda a, b, r: cyl((-150, a, FORK_Z + 2), (-150, b, FORK_Z + 2), r, 24)
+    parts.append(Part('lift balance bush', 'uframe', 'print', T(ax4(yb_, yb_ + sl_ + 1.0, 4.8) - ax4(yb_ - 1, yb_ + sl_ + 2, 2.05)), COL['uframe'], 'lift_bal_bush', 'PETG',
+                      note='втулка Ø9,6 на оси вилки под пружину веса челнока (ред. 0.21)', mov='uframe'))
+    parts.append(Part('lift fork pin clip', 'uframe', 'buy', T(ax4(yb_ + sl_ + 1.1, yb_ + sl_ + 1.8, 4.5) - ax4(yb_, yb_ + sl_ + 3, 1.98)), COL['steel'], 'eclip3_2', 'сталь',
+                      'стопорное кольцо DIN 6799 на оси вилки (ред. 0.21)', mov='uframe'))
+    parts.append(spring('lift balance spring', 'uframe', tuple(np.array([-150 + dx, yb_ + 0.5, FORK_Z + 2])), tuple(np.array([-150 + dx, yb_ + 0.5 + sl_, FORK_Z + 2])),
+                        (LK.LIFT_BAL['D'] + LK.LIFT_BAL['d']) / 2, 'spring_t_13_3', 'пружина кручения 13,3×1,3 мм, 13 витков, на оси вилки: несёт вес челнока, 193 Н·мм в покое, 157 Н·мм на верхнем ряду (ред. 0.21)',
+                        'uframe', wire=LK.LIFT_BAL['d']))
     parts += hammer(st, dx)
     parts += hammer_lock(st, dx)
     return parts
@@ -2025,44 +2049,74 @@ def uframe(st):
 FORK_Z = P.BLOCK_BOT - 6.0 + (P.REST_ROW - P.HOME_ROW) * P.RH - 4.5     # fork under the hub at the lowest lift (rest)
 
 
-FORK_Y = (12.0, 16.0)          # fork arms either side of the shaft axis (inside the guide rod's circle, r = 30 - 3)
-FORK_SLOT = (-3.0, 29.0)        # slot along the arm for the collar pins; the pin slides out 150 (1/cos - 1) = 26 mm at 31 deg
+# rev. 0.21. Until then the pins were the collar's and rode in slots along the fork's arms (lift = 150 tan theta): the arms
+# had to reach 32 mm past the axis, and tilted they went up to 7 mm into the shuttle's web; and an arm of PETG 4 x 4 mm
+# and 108 mm long sagged 7 mm under the shuttle's own weight. Now the pins are in the ends of the arms, the slots in the
+# collar: nothing of the fork is above its pin
+FORK_Y = (14.8, 16.8)          # the steel arms, either side of the shaft axis (inside the guide rod's circle, r = 30 - 3)
+FORK_TIP = LK.FORK['x_piv'] + LK.FORK['R']
+FORK_CB = math.cos(math.asin((P.NROWS - 1 - P.REST_ROW) * P.RH / LK.FORK['R']))          # at the top row
+CLEVIS_SLOT = (LK.FORK['x_piv'] + LK.FORK['D'] * FORK_CB - 1.45, LK.FORK['x_piv'] + LK.FORK['D'] + 1.45)
+GROOVE_Y = (12.9, 14.6)        # the collar's groove: its bottom and its mouth
+COLLAR_SLOT = (LK.FORK['x_piv'] + LK.FORK['R'] * FORK_CB - 1.25, FORK_TIP + 1.25)
+FORK_SCREW_X = (-133.0, -108.0)
+
+
+def fork_angle(st):
+    """the fork's turn (deg) at the shuttle's lift"""
+    return math.degrees(math.asin((st.lift() - LIFT_MIN) / LK.FORK['R']))
+
+
+def fork_pose(m, st):
+    return geo.roty(m, -fork_angle(st), LK.FORK['x_piv'], FORK_Z + 2)
 
 
 def fork_mesh():
-    """rev. 0.8: two arms with slots; pins of a non-rotating lift collar ride in the slots, so the lift is
-    150 tan(angle) exactly and the shuttle axis stays put while the fork turns 31 deg."""
-    z0, z1 = FORK_Z, FORK_Z + 4
-    arms = []
+    """rev. 0.21: the fork's hub: the pivot between the bracket's cheeks, the tongue with the push rod's pin at 31 mm (the
+    clevis straddles it), two side pieces the steel arms are screwed to, two cross pieces"""
+    zc, y = FORK_Z + 2, P.AXIS_Y
+    m = box(-154, -131, y - 6, y + 6, zc - 4, zc + 4)
     for s in (-1, 1):
-        y0, y1 = sorted((P.AXIS_Y + s * FORK_Y[0], P.AXIS_Y + s * FORK_Y[1]))
-        a = box(-140, FORK_SLOT[1] + 3, y0, y1, z0, z1) - box(FORK_SLOT[0], FORK_SLOT[1], y0 - 1, y1 + 1, z0 + 1.0, z1 - 1.0)
-        arms.append(a)
-    # rev. 0.9b: the arms are joined behind the bracket cheeks; the push rod's pin rides in a slot of a middle tongue
-    # (its clevis straddles the tongue), at d = 30 from the pivot (fork ratio 5)
-    yoke = box(-140, -132, P.AXIS_Y - FORK_Y[1], P.AXIS_Y + FORK_Y[1], z0, z1) + box(-112, -108, P.AXIS_Y - FORK_Y[1], P.AXIS_Y + FORK_Y[1], z0, z1)
-    tg = box(-126, -108, P.AXIS_Y - 3.0, P.AXIS_Y + 3.0, FORK_Z - 1.0, FORK_Z + 5.0)
-    tg = tg - box(-124.5, -111.0, P.AXIS_Y - 4.0, P.AXIS_Y + 4.0, FORK_Z + 2 - 1.2, FORK_Z + 2 + 1.2)
-    yoke = yoke + tg
-    # rev. 0.8: row detent comb at r = 60 from the pivot, in its own plane beside the arms; notch k faces the fixed wedge
-    # (direction 40 deg above the arm) when the fork stands at row k
-    yc0, yc1 = P.AXIS_Y - ROWDET_Y - 1.5, P.AXIS_Y - ROWDET_Y + 1.5
-    comb = row_comb(yc0, yc1, -150.0, FORK_Z + 2)
-    bridge = box(-122.0, -100.0, yc1, P.AXIS_Y - FORK_Y[1], z0, z1) + box(-122.0, -114.0, yc0, yc1, z0, FORK_Z + 2 + 12)
-    # rev. 0.9b: a spoke from the bridge out to the comb's inner arc (earlier the comb only touched it)
+        a, b = sorted((y + s * 8.0, y + s * FORK_Y[0]))
+        m = m + box(-137, -97, a, b, zc - 4.5, zc + 4.5)
+    m = m + box(-137, -131, y - FORK_Y[0], y + FORK_Y[0], zc - 4.5, zc + 4.5) + box(-104, -97, y - FORK_Y[0], y + FORK_Y[0], zc - 4.5, zc + 4.5)
+    m = m + box(-132, -115.5, y - 3.0, y + 3.0, zc - 3.0, zc + 3.0)
+    xp = LK.FORK['x_piv'] + LK.FORK['D']
+    m = m - cyl((-150, y - 7, zc), (-150, y + 7, zc), 2.05, 16) - cyl((xp, y - 4, zc), (xp, y + 4, zc), 1.2, 12)
+    return m - cyl((xp, y + 7, zc), (xp, y + FORK_Y[0] + 1, zc), 1.4, 12)         # the pin's way in
+
+
+def fork_arm_mesh(s):
+    zc = FORK_Z + 2
+    prof = [(-139.0, zc - 4.5), (-64.0, zc - 4.5), (-60.0, zc - 2.0), (FORK_TIP, zc - 2.0), (FORK_TIP, zc + 2.0), (-139.0, zc + 2.0)]
+    a, b = sorted((P.AXIS_Y + s * FORK_Y[0], P.AXIS_Y + s * FORK_Y[1]))
+    m = CrossSection([geo._ccw(prof)]).extrude(b - a).transform(np.array([[1, 0, 0, 0], [0, 0, 1, a], [0, 1, 0, 0]], float))
+    m = m + cyl((FORK_TIP, a, zc), (FORK_TIP, b, zc), 2.0, 32) - cyl((FORK_TIP, a - 1, zc), (FORK_TIP, b + 1, zc), 1.0, 16)
+    if s > 0:
+        xp = LK.FORK['x_piv'] + LK.FORK['D']
+        m = m - cyl((xp, a - 1, zc), (xp, b + 1, zc), 1.4, 12)
+    else:
+        for x in FORK_SCREW_X:                  # the comb's screws go through this arm
+            m = m - cyl((x, a - 1, zc - 1.25), (x, b + 1, zc - 1.25), 1.6, 16)
+    return m
+
+
+def fork_comb_mesh():
+    """the row detent's comb at r 62 from the fork's pivot, in its own plane beside the front arm; notch k faces the fixed
+    wedge (direction 40 deg above the arm) when the fork stands at row k; its foot lies on the arm, under the same screws"""
+    zc, y = FORK_Z + 2, P.AXIS_Y
+    yc0, yc1 = y - ROWDET_Y - 1.5, y - ROWDET_Y + 1.5
+    comb = row_comb(yc0, yc1, -150.0, zc)
     th = LK.row_detent()['theta']
     am = math.radians(ROWDET_DIR - (th[0] + th[-1]) / 2)
-    xp_, zp_ = -150.0, FORK_Z + 2
     ux, uz = math.cos(am), math.sin(am); vx, vz = -uz, ux
-    sp = [(xp_ + r * ux + w * vx, zp_ + r * uz + w * vz) for r, w in ((26.0, -3.0), (ROWDET_R[0] + 1.0, -3.0), (ROWDET_R[0] + 1.0, 3.0), (26.0, 3.0))]
+    sp = [(-150.0 + r * ux + w * vx, zc + r * uz + w * vz) for r, w in ((20.0, -4.0), (ROWDET_R[0] + 1.0, -4.0), (ROWDET_R[0] + 1.0, 4.0), (20.0, 4.0))]
     spoke = CrossSection([geo._ccw(sp)]).extrude(yc1 - yc0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yc0], [0, 1, 0, 0]], float))
-    bridge = bridge + spoke + box(-130.0, -114.0, yc0, yc1, z0, FORK_Z + 2 + 12)
-    piv = box(-154, -132, P.AXIS_Y - 6, P.AXIS_Y + 6, z0 - 2, z0 + 6) - cyl((-150, P.AXIS_Y - 7, z0 + 2), (-150, P.AXIS_Y + 7, z0 + 2), 2.05, 16)
-    # rev. 0.16b (order of assembly): a hole in the far arm in line with the push rod's clevis pin: the pin goes in
-    # through it (the arms are 24 mm apart, the pin 10.4 mm long and its way out between them 6.8 mm)
-    xp = SEL['lift']['amp']['x_out']
-    hole = cyl((xp, P.AXIS_Y + FORK_Y[0] - 1, z0 + 2), (xp, P.AXIS_Y + FORK_Y[1] + 1, z0 + 2), 1.3, 12)
-    return union(arms) + yoke + piv + comb + bridge - hole
+    foot = box(-137.0, -103.5, yc0, y - FORK_Y[1], zc - 4.5, zc + 2.0) + box(-128.0, -113.0, yc0, yc1, zc - 4.5, zc + 9.0)      # the web between the screws: carries the spoke
+    for x in FORK_SCREW_X:
+        foot = foot - cyl((x, yc0 - 1, zc - 1.25), (x, y - FORK_Y[1] - 3.0, zc - 1.25), 3.0, 24)
+        spoke = spoke - cyl((x, yc0 - 1, zc - 1.25), (x, y - FORK_Y[1] - 3.0, zc - 1.25), 3.0, 24)
+    return comb + spoke + foot
 
 
 ROWDET_Y = 22.0              # comb plane: 22 mm in front of the shaft axis
@@ -2094,17 +2148,28 @@ def row_comb(y0, y1, xp, zp):
     return prof.extrude(y1 - y0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, y0], [0, 1, 0, 0]], float))
 
 
-COLLAR_PIN = (10.0, FORK_Y[1] + 1.5)     # rev. 0.16b: the collar's pins (from the axis, along Y), pressed 1 mm into the ring
+COLLAR_Z = (FORK_Z - 0.2, FORK_Z + 4.45)       # over the detent wheel, 0.05 under the shuttle's web
 
 
-def collar_mesh():
-    """Lift collar: a ring under the hub on a thrust washer; it lifts with the shuttle but does not turn. rev. 0.16b:
-    its two pins into the fork's slots are pins of their own (they were one piece with it, and the collar could not be
-    put between the fork's arms): the ring goes in between the arms, the pins are pressed into it through the slots."""
-    zc = FORK_Z + 2
-    c = zcyl(0, P.AXIS_Y, zc - 2.5, FORK_Z + 4.5, 11.0, 48) - zcyl(0, P.AXIS_Y, zc - 3.5, FORK_Z + 5.5, 4.6, 24)
-    return c - cyl((0, P.AXIS_Y - 11.5, zc), (0, P.AXIS_Y - COLLAR_PIN[0], zc), 1.0, 16) - \
-        cyl((0, P.AXIS_Y + COLLAR_PIN[0], zc), (0, P.AXIS_Y + 11.5, zc), 1.0, 16)
+def collar_half_mesh(s):
+    """rev. 0.21: the lift collar, in two halves that meet at the shaft's plane. It lifts with the shuttle and does not turn:
+    the fork's arms stand along its sides. Its top lies on the shuttle's web over the pins themselves, so the lift is not
+    carried by its lips. The keeper's stems turn round it (+-48 deg) in the window r 11..12.3"""
+    y, zc = P.AXIS_Y, FORK_Z + 2
+    z0, z1 = COLLAR_Z
+    side = box(-60, 60, y + 0.05, y + 60, z0, z1) if s > 0 else box(-60, 60, y - 60, y - 0.05, z0, z1)
+    x0, x1 = COLLAR_SLOT[0] - 1.9, COLLAR_SLOT[1] + 1.9
+    a, b = sorted((y + s * 7.0, y + s * GROOVE_Y[1]))
+    m = zcyl(0, y, z0, z1, 11.0, 64) + box(x0, x1, a, b, z0, z1)
+    win = zcyl(0, y, z0 - 1, z1 + 1, 12.3, 64) - zcyl(0, y, z0 - 2, z1 + 2, 11.0, 64)
+    for a0 in (0.0, 180.0):
+        # +-61 deg about the X axis
+        q = [(0.0, 0.0)] + [(20.0 * math.cos(math.radians(a0 + t)), 20.0 * math.sin(math.radians(a0 + t))) for t in range(-61, 62, 2)]
+        sec = CrossSection([geo._ccw(q)]).extrude(z1 - z0 + 4).translate((0, y, z0 - 2))
+        m = m - (win ^ sec)
+    a, b = sorted((y + s * GROOVE_Y[0], y + s * (GROOVE_Y[1] + 1.0)))
+    m = m - box(COLLAR_SLOT[0], COLLAR_SLOT[1], a, b, zc - 1.05, zc + 1.05) - zcyl(0, y, z0 - 1, z1 + 1, 4.6, 24)
+    return m ^ side
 
 
 PAPER_BACK = 0.1          # back face of the sheet at the line
@@ -2442,7 +2507,7 @@ def keeper_mesh():
     for a0 in (90.0, 270.0):            # clear of the collar's fork pins (along Y)
         # rev. 0.20: the stems +-10 deg (were +-25): the collar goes in between them from the side, over the hooks
         m = m + geo.sector_xy(0, P.AXIS_Y, 11.3, 12.0, a0 - 10, a0 + 10, z_cb - 1.7, HUB_Z0 + 3.0 + 0.01)
-        m = m + geo.sector_xy(0, P.AXIS_Y, KEEP_R, 12.0, a0 - 25, a0 + 25, z_cb - 1.7, z_cb - 0.05)   # rev. 0.15: 0.05 under the collar (was 0.2; the ring had touched its top)
+        m = m + geo.sector_xy(0, P.AXIS_Y, KEEP_R, 12.0, a0 - 25, a0 + 25, z_cb - 1.7, z_cb + 0.25)          # rev. 0.21: up to the halves of the collar   # rev. 0.15: 0.05 under the collar (was 0.2; the ring had touched its top)
     return m
 
 
@@ -3555,7 +3620,8 @@ def ret_roller_z(kind, a):
     return ret_pin_z(kind, a) - RET_PIN_DZ
 
 
-RET_RELIEF = (0.5, 122.0, 196.0, 3.0)    # mm, from, to, ramp (deg): the return cam stands off in the dwell
+RET_RELIEF = (0.5, 123.0, 196.0, 3.0)    # mm, from, to, ramp (deg): the return cam stands off in the dwell; rev. 0.21: from 123 (was 122): it began to give way 1 deg before
+                                         # the lift ended, when the shuttle's weight, now on its spring, no longer held the push rod on its cam
 
 
 def ret_relief(a):
@@ -3918,7 +3984,7 @@ def drive(st):
             # rev. 0.9c: the finger runs low (under the bail and the arms' sweep) in a lane beside the input arm on +X,
             # then rises to the pin; the slide moves the bellcrank toward -X, away from that lane
             top = zpin - 11.5                 # over the U-frame rail (z 98) at rest, under the bail (118.6) at full lift
-            xr0, xr1 = x + 2.6, x + 4.0
+            xr0, xr1 = x + 3.7, x + 5.0         # rev. 0.21: 1.1 mm further +X (the rising rod went 0.9 mm into the end of the bellcrank's axle)
             rod = zcyl(x, yC, zC + h + 0.3, top, 1.5, 12) + box(x - 1.5, xr1, yC - 1.5, yC + 1.5, top - 2.0, top)
             rod = rod + box(xr0, xr1, min(yC, yf) - 1.5, max(yC, yf) + 1.5, top - 2.0, top)
             rod = rod + box(xr0, xr1, yf - 1.5, yf + 1.5, top - 2.0, zpin + 1.5) + \
@@ -3940,10 +4006,14 @@ def drive(st):
     # rods, and a cap with a tongue into each slot closes them; two M2)
     gk = ('detent', 'hammer', 'ribbon')
     grd = box(143.5, 174.0, yC - 3.0, yC + 3.0, 44.0, 48.0) + box(168.0, 174.0, yC - 3.0, yC + 3.0, zC + 8.0, 44.0)
-    grd = grd - union([zcyl(CAM_X[k], yC, 43.0, 49.0, 1.65, 12) + box(CAM_X[k] - 1.65, CAM_X[k] + 1.65, yC - 4.0, yC, 43.0, 49.0) for k in gk])
+    # rev. 0.21: a wall left of the detent's rod (its bore broke through the bar's end), behind the sweep of the rotate
+    # rocker's end (y 0.8); the bar over the ribbon's roller 1.7 mm higher (the roller rises to z 45.5)
+    grd = grd + box(142.65, 143.6, 1.1, yC + 3.0, 44.0, 48.0) + box(156.4, 163.6, yC - 3.0, yC + 3.0, 47.9, 49.7) - box(157.2, 162.8, yC - 4.0, yC + 4.0, 43.0, 45.7)
+    grd = grd - union([zcyl(CAM_X[k], yC, 43.0, 50.0, 1.65, 12) + box(CAM_X[k] - 1.65, CAM_X[k] + 1.65, yC - 4.0, yC, 43.0, 50.0) for k in gk])
     parts.append(Part('cam rod guide', 'drive', 'print', grd, (110, 112, 120), 'camrod_guide', 'PETG',
                       note='направляющая толкателей кулачков фиксатора, молотка и ленты на правом подшипнике цикла; пазы открыты вперёд (ред. 0.16b)'))
     cap = box(143.5, 167.5, yC - 5.0, yC - 3.0, 44.0, 48.0) + union([box(CAM_X[k] - 1.6, CAM_X[k] + 1.6, yC - 3.0, yC - 1.65, 44.0, 48.0) for k in gk])
+    cap = cap - box(143.0, 145.5, yC - 6.0, yC, 43.0, 49.0) - box(157.2, 162.8, yC - 6.0, yC, 43.0, 45.7)      # rev. 0.21: off the rotate rocker's end and the ribbon's roller
     parts.append(Part('cam rod guide cap', 'drive', 'print', cap, (110, 112, 120), 'camrod_guide_cap', 'PETG',
                       note='крышка пазов направляющей толкателей, два винта М2 (ред. 0.16b)'))
     # bearing blocks and motor cheeks
@@ -4415,8 +4485,8 @@ def mark_stops(st):
     car = car - cyl((169.5, -300, 99), (169.5, -260, 99), 1.6, 12)
     parts.append(Part('stop carrier', 'sectors', 'print', car.translate((0, -d, 0)), COL['sector'], 'stop_carrier', 'PETG',
                       note='каретка щупа: ход до 9 мм по Y, пружина к ролику', mov='stopcar'))
-    parts.append(Part('stop carrier rod', 'sectors', 'buy', cyl((169.5, -307.8, 99), (169.5, -265.5, 99), 1.5, 12), COL['steel'], 'rod3x42', 'сталь',
-                      'направляющая каретки щупа (ред. 0.16e: 42 мм, была 30)'))
+    parts.append(Part('stop carrier rod', 'sectors', 'buy', cyl((169.5, -307.8, 99), (169.5, -275.8, 99), 1.5, 12), COL['steel'], 'rod3x32', 'сталь',
+                      'направляющая каретки щупа, 32 мм: конец не доходит до ролика углового рычага на полном отводе (ред. 0.21; было 42 мм)'))
     parts.append(spring('stop carrier spring', 'sectors', (169.5, -302.2, 99), (169.5, -286.1 - d, 99), 2.1, 'spring_c_4_2x18',
                         'пружина сжатия 4,2×0,3 мм на направляющей: от шплинта к бобышке каретки, держит её на ролике, 0,3 Н (ред. 0.16e)',
                         'stopcar', a='stop carrier rod clip 0', b='stop carrier', st=st, wire=0.3))

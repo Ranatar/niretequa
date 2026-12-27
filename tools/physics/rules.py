@@ -370,10 +370,17 @@ def rule(pa, pb):
     if both in ({'memory sleeve B', 'memory sector B'}, {'memory sleeve R', 'memory trip hub R'}):
         return dict(type='rigid', fastener='key', status='described', doc=R16B,
                     note='ступица на торце трубки: шпонка в пазу торца, вдоль оси держат соседняя ступица и накладка на щёке (ред. 0.16b)')
-    if both in ({'lift push rod', 'lift push rod pin'}, {'lift push rod', 'lift push rod cross pin'}, {'lift collar', 'lift collar pin -1'}, {'lift collar', 'lift collar pin +1'},
+    if both in ({'lift fork', 'lift push rod pin'}, {'lift push rod', 'lift push rod cross pin'}, {'lift fork arm -1', 'lift fork arm pin -1'}, {'lift fork arm +1', 'lift fork arm pin +1'},
                 {'line space rack', 'line space rack pin'}):
         return dict(type='rigid', fastener='press', status='described', doc=R16B,
                     note='штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)')
+    # --- rev. 0.21: the lift collar's halves, the bush of the balance spring
+    if both == {'lift collar half -1', 'lift collar half +1'}:
+        return dict(type='contact_only', fastener=None, status='described', doc='main.tex §«Коромысла» (ред. 0.21)',
+                    note='половины муфты сходятся на валу: с боков их держат плечи вилки, сверху диск челнока, снизу лапки держателя')
+    if both == {'lift fork pin', 'lift balance bush'} or both == {'lift fork bracket', 'lift balance bush'}:
+        return dict(type='rigid', fastener='seat', status='described', doc='main.tex §«Вес челнока» (ред. 0.21)',
+                    note='втулка надета на ось вилки между кронштейном и стопорным кольцом')
     # --- rev. 0.17: the keyboard deck (one print with the fascia) on its rests on the comb bridge
     R17 = 'main.tex §«Корпус», «Дека клавиатуры» (ред. 0.17)'
     if any(n.startswith('case deck rest') and n.endswith(' pin') for n in both):

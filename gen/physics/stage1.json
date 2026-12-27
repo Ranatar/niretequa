@@ -2,12 +2,12 @@
  "baseline": {
   "rest_interferences": 0,
   "scen": {
-   "shuttle": 78,
+   "shuttle": 0,
    "slide": 0,
    "carriage": 0,
    "keys": 0,
    "marks": 0,
-   "cycle": 8,
+   "cycle": 0,
    "idle": 0,
    "read": 0,
    "height": 0,
@@ -15,7 +15,7 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 2312
+  "parts": 2330
  },
  "readings": {
   "design": {
@@ -30,6 +30,9 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "read slide return spring B",
+    "read slide return spring C",
+    "H slide return spring",
     "hammer spring",
     "hammer rod return spring",
     "hammer sear spring",
@@ -137,6 +140,7 @@
    ],
    "springs_not_applied": [
     "slide return spring",
+    "lift balance spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
@@ -554,14 +558,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 365,
@@ -613,7 +617,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -1255,7 +1259,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -1316,14 +1320,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 365,
@@ -1404,7 +1408,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -1908,7 +1912,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -1976,14 +1980,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -2042,7 +2046,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -2540,7 +2544,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -2550,11 +2554,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -2582,14 +2584,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -2705,7 +2707,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -3221,12 +3223,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -3261,14 +3270,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -3373,11 +3382,18 @@
        "mass_g": 24.25
       },
       {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
        "body": 451,
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -4033,7 +4049,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -4087,14 +4103,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 365,
@@ -4165,7 +4181,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -4684,7 +4700,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -4752,14 +4768,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -4818,7 +4834,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -5331,7 +5347,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -5341,11 +5357,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -5373,14 +5387,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -5496,7 +5510,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -6012,12 +6026,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -6052,14 +6073,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -6164,11 +6185,18 @@
        "mass_g": 24.25
       },
       {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
        "body": 451,
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -6824,7 +6852,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -6878,14 +6906,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -6949,7 +6977,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -7468,7 +7496,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -7536,14 +7564,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -7610,7 +7638,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -8137,7 +8165,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -8147,11 +8175,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -8179,14 +8205,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -8292,7 +8318,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -8888,12 +8914,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -8928,14 +8961,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -9033,11 +9066,18 @@
        "mass_g": 24.25
       },
       {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
        "body": 451,
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -9216,7 +9256,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -9226,11 +9266,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -9245,6 +9283,20 @@
         "read pulley A H"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -9345,6 +9397,13 @@
         "bevel gear 24"
        ],
        "mass_g": 14.07
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -9548,12 +9607,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -9575,6 +9641,20 @@
         "read pulley A H"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -9663,6 +9743,20 @@
         "governor sliding collar"
        ],
        "mass_g": 24.25
+      },
+      {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -10318,7 +10412,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -10359,6 +10453,20 @@
         "read pulley D R"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
       },
       {
        "body": 380,
@@ -10403,6 +10511,13 @@
         "return rocker lift"
        ],
        "mass_g": 0.48
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       }
      ]
     },
@@ -10801,7 +10916,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -10858,6 +10973,20 @@
        "mass_g": 0.17
       },
       {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
+      },
+      {
        "body": 380,
        "parts": [
         "line space rack",
@@ -10903,6 +11032,13 @@
         "return rocker lift"
        ],
        "mass_g": 0.48
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       }
      ]
     },
@@ -11343,6 +11479,20 @@
        "mass_g": 0.84
       },
       {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
+      },
+      {
        "body": 368,
        "parts": [
         "read lock axle",
@@ -11400,6 +11550,13 @@
        "mass_g": 24.25
       },
       {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
+      },
+      {
        "body": 461,
        "parts": [
         "carriage motor arbor",
@@ -11424,6 +11581,9 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "read slide return spring B",
+    "read slide return spring C",
+    "H slide return spring",
     "hammer spring",
     "hammer rod return spring",
     "hammer sear spring",
@@ -11531,6 +11691,7 @@
    ],
    "springs_not_applied": [
     "slide return spring",
+    "lift balance spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
@@ -11948,14 +12109,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 365,
@@ -12007,7 +12168,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -12649,7 +12810,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -12710,14 +12871,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 365,
@@ -12798,7 +12959,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -13302,7 +13463,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -13370,14 +13531,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -13436,7 +13597,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -13934,7 +14095,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -13944,11 +14105,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -13976,14 +14135,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -14099,7 +14258,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -14615,12 +14774,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -14655,14 +14821,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -14767,11 +14933,18 @@
        "mass_g": 24.25
       },
       {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
        "body": 451,
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -15427,7 +15600,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -15481,14 +15654,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 365,
@@ -15559,7 +15732,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -16063,7 +16236,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -16131,14 +16304,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -16197,7 +16370,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -16695,7 +16868,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -16705,11 +16878,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -16737,14 +16908,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -16860,7 +17031,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -17376,12 +17547,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -17416,14 +17594,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -17528,11 +17706,18 @@
        "mass_g": 24.25
       },
       {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
        "body": 451,
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -18188,7 +18373,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -18242,14 +18427,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -18313,7 +18498,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -18817,7 +19002,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -18885,14 +19070,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 385,
@@ -18959,7 +19144,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       }
      ]
     },
@@ -19471,7 +19656,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -19481,11 +19666,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -19513,14 +19696,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -19626,7 +19809,7 @@
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -20167,12 +20350,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -20207,14 +20397,14 @@
        "parts": [
         "read slide B"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 361,
        "parts": [
         "read slide C"
        ],
-       "mass_g": 1.58
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -20312,11 +20502,18 @@
        "mass_g": 24.25
       },
       {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
        "body": 451,
        "parts": [
         "H slide H"
        ],
-       "mass_g": 1.09
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -20495,7 +20692,7 @@
        "mass_g": 0.78
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -20505,11 +20702,9 @@
       {
        "body": 329,
        "parts": [
-        "lift collar",
-        "lift collar pin -1",
-        "lift collar pin +1"
+        "lift collar half -1"
        ],
-       "mass_g": 2.34
+       "mass_g": 2.06
       },
       {
        "body": 350,
@@ -20524,6 +20719,20 @@
         "read pulley A H"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -20624,6 +20833,13 @@
         "bevel gear 24"
        ],
        "mass_g": 14.07
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       },
       {
        "body": 452,
@@ -20827,12 +21043,19 @@
        "mass_g": 1.05
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
        ],
        "mass_g": 9.56
+      },
+      {
+       "body": 330,
+       "parts": [
+        "lift collar half +1"
+       ],
+       "mass_g": 2.06
       },
       {
        "body": 344,
@@ -20854,6 +21077,20 @@
         "read pulley A H"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
       },
       {
        "body": 362,
@@ -20942,6 +21179,20 @@
         "governor sliding collar"
        ],
        "mass_g": 24.25
+      },
+      {
+       "body": 449,
+       "parts": [
+        "H axle"
+       ],
+       "mass_g": 3.17
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       },
       {
        "body": 455,
@@ -21597,7 +21848,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -21638,6 +21889,20 @@
         "read pulley D R"
        ],
        "mass_g": 0.05
+      },
+      {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
       },
       {
        "body": 380,
@@ -21682,6 +21947,13 @@
         "return rocker lift"
        ],
        "mass_g": 0.48
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       }
      ]
     },
@@ -22080,7 +22352,7 @@
        "mass_g": 1.19
       },
       {
-       "body": 324,
+       "body": 325,
        "parts": [
         "hammer trip link",
         "hammer cocking rod"
@@ -22137,6 +22409,20 @@
        "mass_g": 0.17
       },
       {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
+      },
+      {
        "body": 380,
        "parts": [
         "line space rack",
@@ -22182,6 +22468,13 @@
         "return rocker lift"
        ],
        "mass_g": 0.48
+      },
+      {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
       }
      ]
     },
@@ -22567,6 +22860,20 @@
        "mass_g": 0.84
       },
       {
+       "body": 360,
+       "parts": [
+        "read slide B"
+       ],
+       "mass_g": 1.56
+      },
+      {
+       "body": 361,
+       "parts": [
+        "read slide C"
+       ],
+       "mass_g": 1.56
+      },
+      {
        "body": 368,
        "parts": [
         "read lock axle",
@@ -22624,6 +22931,13 @@
        "mass_g": 24.25
       },
       {
+       "body": 451,
+       "parts": [
+        "H slide H"
+       ],
+       "mass_g": 0.82
+      },
+      {
        "body": 461,
        "parts": [
         "carriage motor arbor",
@@ -22637,7 +22951,7 @@
    }
   },
   "model": {
-   "nbodies": 578,
+   "nbodies": 573,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -22648,6 +22962,9 @@
     "bail N spring -1",
     "bail N spring +1",
     "O rod A spring",
+    "read slide return spring B",
+    "read slide return spring C",
+    "H slide return spring",
     "hammer spring",
     "hammer rod return spring",
     "hammer sear spring",
@@ -22755,6 +23072,7 @@
    ],
    "springs_not_applied": [
     "slide return spring",
+    "lift balance spring",
     "governor leaf spring 1",
     "governor leaf spring 2",
     "governor leaf spring 3",
@@ -28735,7 +29053,7 @@
     {
      "kind": "сдвиг",
      "d": [
-      1.0,
+      -1.0,
       -0.0,
       -0.0
      ],
@@ -28891,9 +29209,9 @@
     {
      "kind": "поворот",
      "d": [
-      -0.0,
-      -0.0,
-      1.0
+      0.0,
+      0.0,
+      -1.0
      ],
      "p_mm": [
       -104.0,
@@ -29118,10 +29436,9 @@
    "body": 321,
    "parts": [
     "lift push rod",
-    "lift push rod pin",
     "lift push rod cross pin"
    ],
-   "nparts": 3,
+   "nparts": 2,
    "mov": [
     "wtree"
    ],
@@ -29132,6 +29449,27 @@
   },
   {
    "body": 322,
+   "parts": [
+    "lift push rod pin",
+    "lift fork",
+    "lift fork comb",
+    "lift fork arm -1",
+    "lift fork arm pin -1",
+    "lift fork arm +1",
+    "lift fork arm pin +1",
+    "screw M3 0491"
+   ],
+   "nparts": 15,
+   "mov": [
+    "lift"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 323,
    "parts": [
     "detent pawl",
     "row detent link"
@@ -29146,7 +29484,7 @@
    "extra": 0
   },
   {
-   "body": 323,
+   "body": 324,
    "parts": [
     "detent link"
    ],
@@ -29160,7 +29498,7 @@
    "extra": 0
   },
   {
-   "body": 324,
+   "body": 325,
    "parts": [
     "hammer trip link",
     "hammer cocking rod"
@@ -29185,7 +29523,7 @@
    "extra": 0
   },
   {
-   "body": 325,
+   "body": 326,
    "parts": [
     "hammer cocking lever"
    ],
@@ -29199,7 +29537,7 @@
    "extra": 0
   },
   {
-   "body": 326,
+   "body": 327,
    "parts": [
     "hammer sear"
    ],
@@ -29213,7 +29551,7 @@
    "extra": 0
   },
   {
-   "body": 327,
+   "body": 328,
    "parts": [
     "hammer sear spacer"
    ],
@@ -29227,27 +29565,11 @@
    "extra": 0
   },
   {
-   "body": 328,
-   "parts": [
-    "lift fork"
-   ],
-   "nparts": 1,
-   "mov": [
-    "lift"
-   ],
-   "dof": 0,
-   "twists": [],
-   "fixed": false,
-   "extra": 0
-  },
-  {
    "body": 329,
    "parts": [
-    "lift collar",
-    "lift collar pin -1",
-    "lift collar pin +1"
+    "lift collar half -1"
    ],
-   "nparts": 3,
+   "nparts": 1,
    "mov": [
     "collar"
    ],
@@ -29258,6 +29580,20 @@
   },
   {
    "body": 330,
+   "parts": [
+    "lift collar half +1"
+   ],
+   "nparts": 1,
+   "mov": [
+    "collar"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 331,
    "parts": [
     "row detent wedge",
     "row detent roller axle"
@@ -29272,7 +29608,7 @@
    "extra": 0
   },
   {
-   "body": 331,
+   "body": 332,
    "parts": [
     "row detent roller"
    ],
@@ -29286,25 +29622,14 @@
    "extra": 0
   },
   {
-   "body": 332,
-   "parts": [
-    "lift fork bracket"
-   ],
-   "nparts": 1,
-   "mov": [
-    "uframe"
-   ],
-   "dof": 0,
-   "twists": [],
-   "fixed": false,
-   "extra": 0
-  },
-  {
    "body": 333,
    "parts": [
-    "lift fork pin"
+    "lift fork bracket",
+    "lift fork pin",
+    "lift balance bush",
+    "lift fork pin clip"
    ],
-   "nparts": 1,
+   "nparts": 4,
    "mov": [
     "uframe"
    ],
@@ -37326,7 +37651,7 @@
    "to": "O post",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37337,7 +37662,7 @@
    "to": "U-frame arm and hammer post",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37348,7 +37673,7 @@
    "to": "MGN12H block -150 -60",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37359,7 +37684,7 @@
    "to": "MGN12H block -150 +60",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37370,7 +37695,7 @@
    "to": "MGN12H block -20 -60",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37381,7 +37706,7 @@
    "to": "MGN12H block -20 +60",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37392,7 +37717,7 @@
    "to": "bearing 608 z102",
    "fastener": "press",
    "status": "described",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -37403,7 +37728,7 @@
    "to": "tape rail MGN7",
    "fastener": "screw M2",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37414,7 +37739,7 @@
    "to": "rotate guide plate",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37425,7 +37750,7 @@
    "to": "rotate drive bellcrank post",
    "fastener": "screw M2",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37436,7 +37761,7 @@
    "to": "lift guide plate",
    "fastener": "screw M3 + nut",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37447,7 +37772,7 @@
    "to": "lift drive bellcrank post",
    "fastener": "screw M2 + nut",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37458,7 +37783,7 @@
    "to": "lift bellcrank bracket",
    "fastener": "screw M2",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37469,7 +37794,7 @@
    "to": "lift output guide",
    "fastener": "screw M3",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 20.0,
@@ -37480,7 +37805,7 @@
    "to": "detent pawl guide",
    "fastener": "screw M2 + nut",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37491,7 +37816,7 @@
    "to": "detent pawl peg",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -37502,7 +37827,7 @@
    "to": "detent link guide",
    "fastener": "screw M3 thread-forming",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37513,7 +37838,7 @@
    "to": "row detent post",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37524,7 +37849,7 @@
    "to": "reading post",
    "fastener": "screw M3 + insert",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 100.0,
@@ -37535,7 +37860,7 @@
    "to": "ribbon vibrator guide pin -1",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -37546,7 +37871,7 @@
    "to": "ribbon vibrator guide pin +1",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -37557,7 +37882,7 @@
    "to": "ribbon vibrator peg",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -37568,7 +37893,7 @@
    "to": "screw M3 0049",
    "fastener": "screwM3x12",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37579,7 +37904,7 @@
    "to": "screw M3 0070",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37590,7 +37915,7 @@
    "to": "screw M3 0071",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37601,7 +37926,7 @@
    "to": "screw M3 0072",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37612,7 +37937,7 @@
    "to": "screw M3 0073",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37623,7 +37948,7 @@
    "to": "screw M3 0074",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37634,7 +37959,7 @@
    "to": "screw M3 0075",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37645,7 +37970,7 @@
    "to": "screw M3 0170",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37656,7 +37981,7 @@
    "to": "insert M3 0170",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37667,7 +37992,7 @@
    "to": "screw M2 0189",
    "fastener": "screwM2x14",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37678,7 +38003,7 @@
    "to": "screw M3 0190",
    "fastener": "screwPTM3x12",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37689,7 +38014,7 @@
    "to": "screw M3 0191",
    "fastener": "screwM3x6",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37700,7 +38025,7 @@
    "to": "screw M3 0192",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37711,7 +38036,7 @@
    "to": "screw M3 0373",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37722,7 +38047,7 @@
    "to": "screw M3 0374",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37733,7 +38058,7 @@
    "to": "screw M2 0375",
    "fastener": "screwM2x12",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37744,7 +38069,7 @@
    "to": "screw M2 0378",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37755,7 +38080,7 @@
    "to": "screw M2 0379",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37766,7 +38091,7 @@
    "to": "screw M2 0380",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37777,7 +38102,7 @@
    "to": "screw M2 0381",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37788,7 +38113,7 @@
    "to": "screw M2 0382",
    "fastener": "screwM2x6",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37799,7 +38124,7 @@
    "to": "screw M2 0386",
    "fastener": "screwM2x12",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37810,7 +38135,7 @@
    "to": "screw M3 0387",
    "fastener": "screwPTM3x12",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37821,7 +38146,7 @@
    "to": "screw M3 0408",
    "fastener": "screwM3x10",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37832,7 +38157,7 @@
    "to": "insert M3 0408",
    "fastener": "insertM3x5",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37843,7 +38168,7 @@
    "to": "screw M3 0416",
    "fastener": "screwM3x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37854,7 +38179,7 @@
    "to": "screw M2 0418",
    "fastener": "screwM2x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37865,7 +38190,7 @@
    "to": "screw M2 0419",
    "fastener": "screwM2x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -37876,7 +38201,7 @@
    "to": "screw M2 0420",
    "fastener": "screwM2x8",
    "status": "modeled",
-   "mass_g": 798.7,
+   "mass_g": 798.6,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -40724,7 +41049,7 @@
    "part": "H bracket",
    "to": "H slide H guides",
    "fastener": "press",
-   "status": "described",
+   "status": "modeled",
    "mass_g": 34.6,
    "load_N": 0.0,
    "attitude": "",
@@ -47914,6 +48239,17 @@
     ]
    },
    {
+    "a": "lift fork pin",
+    "b": "lift balance bush",
+    "status": "described",
+    "fastener": "seat",
+    "kind": "line",
+    "ext_mm": [
+     19.2,
+     0.0
+    ]
+   },
+   {
     "a": "read slide sheath stop B",
     "b": "base plate 9",
     "status": "described",
@@ -48304,6 +48640,6 @@
   ]
  },
  "n_missing": 0,
- "n_nonscrew": 131,
- "time_s": 426.9
+ "n_nonscrew": 128,
+ "time_s": 358.1
 }

@@ -65,10 +65,11 @@ TAB_W = 3.0                      # tab width along the ring (the feeler is 1.6 m
 TAB_H = 2.2                      # tab height (z); rev. 0.15: 2.2 (was 2.6) for the fourth tab H
 READ_DZ = {'W': 3.9, 'B': 1.3, 'C': -1.3, 'H': -3.9}   # tab rows of a cell, mm above the centre of the row (rev. 0.15: four, 2.6 apart)
 READ_CH = ('W', 'B', 'C', 'H')   # rev. 0.15: H -- the height of the tehta over this letter (heights.py)
-READ_F_SPRING = {'W': 0.95, 'B': 0.65, 'C': 0.74, 'H': 0.78}  # rev. 0.16g (were 1.00 / 0.75 / 0.78 from rev. 0.14 stage 2b): the pairs of 0.16f push hardest
+READ_F_SPRING = {'W': 0.95, 'B': 0.73, 'C': 0.82, 'H': 0.86}  # rev. 0.16g (were 1.00 / 0.75 / 0.78 from rev. 0.14 stage 2b): the pairs of 0.16f push hardest
 # at rest, where the read cam ends their retraction -- the least torque on the shaft rose 4 %, the margin to the spring's
 # low point shrank to 3 %; lighter, it is 11 % (35.0 of 39.4 mN m), node F still has 12-14 % over its need for W and C
 # (0.83 / 0.64 N), the feelers arrive by 143.6 deg at worst in the spread of stage 2b (145 needed)
+# rev. 0.21: B, C, H +0.08 N (were 0.65 / 0.74 / 0.78): the slides got return springs, the margin over the load stays
 # rev. 0.16f: the feeler springs are two compression springs either side of each feeler (reader.py); READ_F_SPRING is
 # their force on the average over the full stroke (so the work along it is the old constant spring's: the same speed
 # at the far tab, the same pull on the read cam); at rest READ_F_RATIO times their force at the full stroke (read_f)
@@ -85,7 +86,8 @@ READ_TIP_E = 0.15             # rev. 0.14 stage 2b: elastomer tip on each feeler
 _OLD_READ_F_SPRING = {'W': 0.82, 'B': 0.62, 'C': 0.66}  # N, feeler springs (long, nearly constant over the stroke); rev. 0.14: node F with the carbon rods and the flywheel (a light cycle 0.27 s)
                                                  # (physics checks, node F): 0.6/0.45/0.45 N did not bring the feelers
                                                  # to their tabs in the window; with the carbon rods Y and X they do
-READ_F_LOAD = {'W': 0.35, 'B': 0.3, 'C': 0.3, 'H': 0.3}     # N, what each feeler drags out: the escapement return spring (0.2 N
+READ_F_LOAD = {'W': 0.35, 'B': 0.38, 'C': 0.38, 'H': 0.38}     # rev. 0.21: +0.08 on B, C, H: the slides' return springs (0.04..0.12 N)
+                                                 # N, what each feeler drags out: the escapement return spring (0.2 N
                                                  # in rev. 0.10); on B and C the follower and its pawl (as the old
                                                  # frames: 0.3 N); the wire's friction in its housing
 READ_RAMP = (22.0, 47.0)                          # cam ramps: release before 'read'[0], return after 'read'[1]
@@ -185,4 +187,4 @@ TAPE_PRELOAD_N = 16.0         # closed rotate tape's tensioner (was 10)
 COCK_ROD_N = 3.0              # cocking rod's return spring (was 2.5)
 GOV_T_FREE = 0.25             # s per free turn where the governor's centrifugal brake grips (speed cap)
 GOV_K_BRAKE = 0.08            # N m per rad/s above the cap (the brake's slope at the cycle shaft); rev. 0.14: 0.08 (was 0.05) -- with the 2000 MPa spring the shaft ran faster at the top of the wind
-TAU_END = 0.0394              # N m at the cycle shaft at the end of the wind: the least that turns every character (+5 %)
+TAU_END = 0.0410              # N m at the cycle shaft at the end of the wind: the least that turns every character (+5 %); rev. 0.21: 0.0410 (was 0.0394; +8 %): the shuttle's weight, less its balance spring, is in the balance now

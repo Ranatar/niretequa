@@ -33,6 +33,16 @@ def build():
                   note='жёсткость не задана'))
     out.append(sp('O rod A spring', 'O rod A rear', 'O rod A front', 'compression', k=0.12, preload=st['F_spring'][0], travel=None,
                   source='links.py stops (F_pre 1,5 Н, k_sp 0,12 Н/мм; до 2,26 Н)', status='modeled', part='O rod A spring'))
+    import links as LK_                     # rev. 0.21
+    B_ = LK_.LIFT_BAL
+    out.append(sp('lift balance spring', 'lift fork', 'lift fork bracket', 'torsion', k=B_['k'], unit='N*mm/deg', preload=B_['T0'], travel=36.2,
+                  source='links.LIFT_BAL: момент веса челнока и вилки на оси вилки 198 Н·мм в покое, 160 на верхнем ряду', status='decided', part='lift balance spring',
+                  note='13,3×1,3 мм, 13 витков, закручена на 193° в покое; ножки в кронштейне и в плече вилки (ред. 0.21)'))
+    for n_ in ('B', 'C'):
+        out.append(sp(f'read slide return spring {n_}', f'read slide {n_}', 'read slide stops', 'compression', k=0.0087, preload=0.04, travel=9.0,
+                      source='reader.receivers: 3×0,15 мм, 25 витков', status='decided', part=f'read slide return spring {n_}', note='возвращает ползунок вверх: сектор остаётся на собачке (ред. 0.21)'))
+    out.append(sp('H slide return spring', 'H slide H', 'H bracket', 'compression', k=0.0087, preload=0.04, travel=10.0,
+                  source='heightblock.h_block: 3×0,15 мм, 25 витков', status='decided', part='H slide return spring', note='возвращает ползунок H вверх: сектор остаётся на собачке (ред. 0.21)'))
     h = LJ['hammer']
     # rev. 0.14: the spring sits between the cocking lever and the hammer (preload T0 holds the hammer's tab on the
     # lip; wound 21.4 deg against the sear; 3.4 deg left at the blow)

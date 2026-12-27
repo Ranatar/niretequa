@@ -75,7 +75,7 @@ def groups():
     out.append(('cycle', 'коромысла обратных кулачков', cyc(all_a),
                 [('cam rod rotate', 'return rocker rotate', 'палец толкателя в пазу коромысла'), ('return rod rotate', 'return rocker rotate', '—'),
                  ('cam rod lift', 'return rocker lift', '—'), ('return rod lift', 'return rocker lift', '—')]))
-    out.append(('cycle', 'держатель челнока', cyc((0, 60, 120, 205, 300)), [('lift collar keeper', 'lift collar', 'лапки под воротником')]))
+    out.append(('cycle', 'держатель челнока', cyc((0, 60, 120, 205, 300)), [('lift collar keeper', 'lift collar half +1', 'лапки под муфтой')]))
     out.append(('cycle', 'кулачок взвода', cyc((0, 60, 90, 120, 150, 190, 230, 300)), [('cam rod hammer', 'cam hammer', 'кулачок молотка')]))
     out.append(('cycle', 'привод деревьев', cyc(all_a),
                 [('cam rod rotate', 'rotate drive bellcrank', 'палец толкателя в пазу качалки'), ('cam rod lift', 'lift drive bellcrank', '—'),
@@ -83,8 +83,8 @@ def groups():
                  ('rotate drive bail', 'rotate latch pin r8', 'планка → поднятый палец'), ('rotate drive bail', 'rotate latch pin r1', '—'),
                  ('lift drive bail', 'lift latch pin l2', '—'), ('rotate bit slider r8', 'rotate summing lever 3', 'ползун → рычаг суммы'),
                  ('rotate node slider 3', 'rotate amplifier', 'узел → усилитель'), ('lift output pin', 'lift bellcrank', 'выход → угловой рычаг'),
-                 ('lift bellcrank', 'lift push rod cross pin', 'угловой рычаг → палец толкателя вилки'), ('lift push rod pin', 'lift fork', 'палец серьги толкателя → вилка'),
-                 ('lift fork', 'lift collar pin +1', 'вилка → палец кольца'), ('lift collar', 'shuttle', 'кольцо → челнок')]))
+                 ('lift bellcrank', 'lift push rod cross pin', 'угловой рычаг → палец толкателя вилки'), ('lift push rod pin', 'lift push rod', 'палец в языке вилки → паз серьги толкателя'),
+                 ('lift fork arm pin +1', 'lift collar half +1', 'палец плеча → канавка половины муфты'), ('lift collar half +1', 'shuttle', 'муфта → челнок')]))
     out.append(('cycle', 'фиксаторы и лента', cyc(all_a),
                 [('cam rod detent', 'detent link', 'толкатель → тяга фиксаторов'), ('detent link', 'detent pawl', 'язык тяги → клин собачки'),
                  ('row detent link', 'row detent roller', 'тяга → ролик ряда'), ('row detent roller', 'row detent wedge', 'ролик → клин ряда'),
@@ -100,12 +100,12 @@ def groups():
     out.append(('read', 'кулачок чтения', rc((0, 100, 125, 135, 145, 160, 175, 190, 230)), [('read rocker', 'cam read', 'ролик коромысла на кулачке')]))
     out.append(('read', 'щупы на зубцах', rc((142, 148)),
                 [('feeler W', 'code comb 4', 'щуп W на зубце W'), ('feeler B', 'code comb 4', 'щуп B на зубце B'),
-                 ('feeler C', 'code comb 4', 'щуп C на зубце C'), ('read slide B', 'memory sleeve B', 'ползунок → ролик повторителя B'),
-                 ('read slide C', 'memory sleeve C', 'ползунок → ролик повторителя C'), ('W latch pawl', 'W latch rack', 'собачка на храповой планке W'),
-                 ('feeler H', 'code comb 4', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
+                 ('feeler C', 'code comb 4', 'щуп C на зубце C'), ('read slide B', 'memory sleeve B', 'губа ползунка → ролик повторителя B'),
+                 ('read slide C', 'memory sleeve C', 'губа ползунка → ролик повторителя C'), ('W latch pawl', 'W latch rack', 'собачка на храповой планке W'),
+                 ('feeler H', 'code comb 4', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'губа ползунка H → ролик повторителя H')]))
     out.append(('read', 'щупы втянуты', [('покой', PT.State())],
                 [('reading retract bar', 'feeler W', 'тяга отвода на лапке W'), ('reading retract bar', 'feeler B', '—'),
-                 ('reading retract bar', 'feeler C', '—'), ('read slide B', 'memory sleeve B', 'ползунок в покое под роликом')]))
+                 ('reading retract bar', 'feeler C', '—'), ('read slide B', 'memory sleeve B', 'губа ползунка в покое на ролике')]))
     # rev. 0.15: the height of the tehta (heightblock.py): reading H over silme, reading k_bar (rev. 0.16), an above mark at H = 4 and 10,
     # a mark below (the zero stop), the rest
     import data as D, reader as RD, typeblocks as TB, heightblock as HB
@@ -113,7 +113,7 @@ def groups():
     L = D.shuttle_layout()
     sm, sr = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] == 0xE024)      # silme
     out.append(('height', 'чтение H (silme)', [(f'{a}°', SC.cycle_state(float(a), sm, sr)) for a in (142, 148)],
-                [(f'feeler H', f'code comb {sm}', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
+                [(f'feeler H', f'code comb {sm}', 'щуп H на зубце H'), ('H slide H', 'H sleeve', 'губа ползунка H → ролик повторителя H')]))
     # rev. 0.16: the font ring on the spokes (dowels, screw heads on the tabs), the reading arm on the post's cap; a tehta reads its zero tabs
     out.append(('read', 'кольцо шрифта и кронштейн головки', [('покой кольца', PT.State())],
                 [('font ring', 'shuttle', 'кольцо шрифта на спицах'), ('font ring screws', 'font ring', 'головки винтов на ушках кольца'),
@@ -129,13 +129,13 @@ def groups():
     bm, br = next((m, r) for r in range(P.NROWS) for m in range(P.NPOS) if L[r][m] in ('mark:nas', 'mark:nasW'))
     out.append(('height', 'чтение черты (зубец H на k_bar)', [(f'черта {a}°', SC.cycle_state(float(a), bm, br)) for a in (142, 148)],
                 [('feeler H', f'code comb {bm}', 'щуп H на зубце k_bar'), ('feeler W', f'code comb {bm}', 'щуп W на нулевом зубце'),
-                 ('feeler B', f'code comb {bm}', 'щуп B на нулевом зубце'), ('H slide H', 'H sleeve', 'ползунок H → ролик повторителя H')]))
+                 ('feeler B', f'code comb {bm}', 'щуп B на нулевом зубце'), ('H slide H', 'H sleeve', 'губа ползунка H → ролик повторителя H')]))
     ab = [(f'H = {k}', PT.State(frames={'O': 16.0}, mem={'H': float(k), 'B': 4.0}, slide_u=P.MARK_REF_U + 4)) for k in (0, 4, 10)]
     out.append(('height', 'надстрочный знак', ab, [('H finger', 'H sleeve', 'палец сдвига на ступени k'), ('shift detent spring', 'shift detent wheel', 'фиксатор качалки в вырезе колеса')]))
     out.append(('height', 'подстрочный знак', [('H = 10, N', PT.State(frames={'O': 16.0, 'N': 16.0}, mem={'H': 10.0, 'C': 4.0}, slide_u=P.MARK_REF_U + 4))],
                 [('H finger', 'H bracket', 'палец на нулевом упоре')]))
     out.append(('height', 'покой', [('покой', PT.State())],
-                [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'ползунок под роликом H'),
+                [('H pawl', 'H sleeve', 'собачка H в нуле'), ('H slide H', 'H sleeve', 'губа ползунка на ролике H'),
                  ('H carrier', 'H bracket', 'каретка сдвига на заднем упоре'), ('shift rocker', 'shift rocker spring', 'плечо качалки на пружине троса'),
                  ('line space rack pin', 'line space guide', 'штифт рейки перевода строки на переднем конце паза направляющей'), ('return lever spring', 'line space rack', 'пружина возврата под рейкой'), ('return lever spring', 'line space guide', 'пружина на дне направляющей'), ('line space pawl', 'carriage end plate -1', 'хвост собачки под щитком'),
                  ('return lever', 'line space rack pin', 'паз рычага на штифте рейки'), ('line space rack', 'line space pinion', 'рейка в зацеплении с шестерней')]))

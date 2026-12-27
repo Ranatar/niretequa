@@ -31,12 +31,15 @@ def states():
         for a in (30, 75, 110, 142, 160, 175, 205, 250, 300):
             yield f'cycle {a} {t}', SC.cycle_state(float(a), *t)
     for u in (4.0, 17.0, P.SLIDE_MAX_U):
-        yield f'slide {u}', PT.State(slide_u=u, frames={'O': 16.0, 'N': 8.0})
+        yield f'slide {u}', PT.State(slide_u=u, frames={'O': 16.0, 'N': 8.0}, mem={'C': max(0.0, u - P.MARK_REF_U)})      # rev. 0.21: the value that lets it go so far
     for f in (0.3, 1.0):
         yield f'return {f}', PT.State(ret_lever=f)
         yield f'release {f}', PT.State(car_release=f)
         yield f'back {f}', PT.State(pressed={46: f}); yield f'back letter {f}', PT.State(pressed={47: f}, esc_mem=4)
-        yield f'memory {f}', PT.State(mem={'B': 8 * f, 'C': 9 * f, 'H': 10 * f}, frames={'B': 8 * f, 'C': 8 * f, 'W': 12 * f})
+        # rev. 0.21: as they come in work: the slides with the sectors at the reading, then back up while the pawls hold
+        v = {'B': 8 * f, 'C': 9 * f, 'H': 10 * f}
+        yield f'read {f}', PT.State(mem=v, frames=dict(v, W=12 * f))
+        yield f'held {f}', PT.State(mem=v)
 
 
 rest, worst = overlaps(PT.State()), collections.defaultdict(lambda: (0.0, ''))

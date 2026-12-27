@@ -85,7 +85,7 @@ def run(parts, out):
     img, _ = render.render(objs([p for p in fr if p.group in ('bails', 'sectors')], clip=geo.box(60, 200, -420, -150, -20, 120)),
                            ((520, -700, 260), (140, -300, 40)), W=2000, H=1400); save(img, 'frames')
     rd = PT.build(PT.State(row=5.0, detent=1.0, bits=('l1', 'l4')))
-    img, _ = render.render(objs([p for p in rd if p.name.startswith(('lift fork', 'row detent', 'lift collar', 'lift push', 'lift bellcrank'))]),
+    img, _ = render.render(objs([p for p in rd if p.name.startswith(('lift fork', 'lift balance', 'row detent', 'lift collar', 'lift push', 'lift bellcrank'))]),
                            ((-60, -330, 260), (-110, -70, 140)), W=1600, H=1200); save(img, 'row_detent')
     hm = PT.build(PT.State(cock=1.0))
     img, _ = render.render(objs([p for p in hm if p.name.startswith(('hammer', 'U-frame arm'))]),

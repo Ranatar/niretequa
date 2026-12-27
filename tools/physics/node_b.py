@@ -83,8 +83,8 @@ def chain_masses():
                   'rotate fulcrum slide', 'tape slider MGN7C', 'tape clamp'] + [f'rotate bit slider r{k}' for k in (1, 2, 4, 8)] +
                  [f'rotate latch pin r{k}' for k in (1, 2, 4, 8)] + [f'rotate summing lever {k}' for k in (1, 2, 3)] +
                  [f'rotate node slider {k}' for k in (1, 2, 3)])
-    lift_own = mg(['cam rod lift', 'return rod lift', 'return rocker lift', 'lift collar keeper', 'lift drive bellcrank', 'lift drive bail', 'lift amplifier', 'lift fulcrum slide', 'lift output slider',
-                   'lift output pin', 'lift bellcrank', 'lift push rod', 'lift push rod cross pin', 'lift fork', 'lift collar'] + [f'lift bit slider l{k}' for k in (1, 2, 4)] +
+    lift_own = mg(['cam rod lift', 'return rod lift', 'return rocker lift', 'lift drive bellcrank', 'lift drive bail', 'lift amplifier', 'lift fulcrum slide', 'lift output slider',
+                   'lift output pin', 'lift bellcrank', 'lift push rod', 'lift push rod cross pin'] + [f'lift bit slider l{k}' for k in (1, 2, 4)] +
                   [f'lift latch pin l{k}' for k in (1, 2, 4)] + [f'lift summing lever {k}' for k in (1, 2)] + ['lift node slider 2'])
     return I_rot, m_lift, rot_own, lift_own
 
@@ -121,6 +121,7 @@ def cycle(tau, cg, th, dz, I_rot, m_lift, J0=None, eta=0.8, fric=0.0012, hammer=
         if er[1] and MO.READ_WIN[0] <= phi < MO.READ_WIN[1]:
             u = (phi - MO.READ_WIN[0]) / (MO.READ_WIN[1] - MO.READ_WIN[0])
             drive -= er[1] / math.radians(MO.READ_WIN[1] - MO.READ_WIN[0]) * (1 - math.cos(2 * math.pi * u))
+        drive -= MO.tau_lift(s, d, dz, eta)          # rev. 0.21: the shuttle's weight less the balance spring
         # Lagrange: d/dt (J w) - 1/2 dJ/dphi w^2 = drive  ->  J w' = drive - 1/2 dJ/dphi w^2 ; losses (1 - eta) on the shuttle's
         # kinetic energy transfers as motor.py
         s1, d1, _ = out_shape(phi + dphi)
@@ -149,11 +150,12 @@ def contact_forces(tr, th, dz, I_rot, m_lift, rot_own, lift_own, F_ret_rot, F_re
     m_rot = I_rot * k_rot ** 2 + rot_own
     m_lft = m_lift * k_lift ** 2 + lift_own
     Nr, Nl, acc_z, tape = [], [], [], []
+    MO = motor_module()
     for p, ww, wwd in zip(phi, w, wd):
         s, d, dd = out_shape(p)
         a_f = S * (dd * ww * ww + d * wwd)        # follower acceleration (m/s2), + up
         Nr.append(F_ret_rot + m_rot * a_f)        # cam pushes up with N; the return force pushes down
-        Nl.append(F_ret_lift + m_lift * U.G * k_lift + m_lft * a_f)
+        Nl.append(F_ret_lift + MO.LK.lift_net_N(s * dz * 1e3, MO.m_shuttle) * k_lift + m_lft * a_f)      # rev. 0.21: less the balance spring
         acc_z.append(k_lift * a_f)                # collar acceleration
         tape.append(I_rot * k_rot * a_f / (P.PULLEY_R * U.MM))   # tape tension needed (N), sign: + pulls toward the target
     Nr, Nl, acc_z, tape = map(np.array, (Nr, Nl, acc_z, tape))
@@ -296,7 +298,7 @@ def main():
         a_lft = m_lift * (dz / S_STROKE) ** 2 + lift_own
         dd_max = 2 * math.pi / math.radians(C['out'][1] - C['out'][0]) ** 2
         need_rot = a_rot * S_STROKE * dd_max * w_free ** 2
-        need_lift = a_lft * S_STROKE * dd_max * w_free ** 2 - m_lift * U.G * dz / S_STROKE
+        need_lift = a_lft * S_STROKE * dd_max * w_free ** 2 - min(MO.LK.lift_net_N(x * dz * 1e3, MO.m_shuttle) for x in (0.0, 0.5, 1.0)) * dz / S_STROKE
         import parts as PT
         am_r, ar_r = PT.ret_arms('rotate'); am_l, ar_l = PT.ret_arms('lift')
         fast.append(dict(target=lab, F_ret_rot_needed=need_rot, F_ret_lift_needed=max(0.0, need_lift),

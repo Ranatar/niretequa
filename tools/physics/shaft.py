@@ -189,7 +189,7 @@ def gov_torque(w, cg, gov):
 
 
 def integrate(ch, M=None, tau=None, cg=None, J0=None, eta=0.8, fric=1.0, w0=0.0, dphi=0.1, mode='full', udw='upper',
-              idler='bearing', slot=None, motor_step=False, gov='design'):
+              idler='bearing', slot=None, motor_step=False, gov='design', balance=True):
     """One revolution of the shaft for character ch (dict of characters()). M: spring torque at the barrel (N m) or
     tau: torque at the shaft; cg: governor coefficient; fric: multiplier of TAU_FRIC (and of the known frictions);
     w0: start speed; slot: (phi grid, torque) of the return cams' slot friction from a previous pass."""
@@ -226,7 +226,8 @@ def integrate(ch, M=None, tau=None, cg=None, J0=None, eta=0.8, fric=1.0, w0=0.0,
 
     def load(a, w):
         """Torque the shaft supplies at angle a (+), with the efficiencies applied."""
-        x = 0.0
+        s_, d_ = MO.shape(a)
+        x = MO.tau_lift(s_, d_, dz, eta, balance)         # rev. 0.21: the shuttle's weight less the balance spring
         if full:
             for k in ('cock', 'ribbon', 'detent'):
                 v = float(np.interp(a, GRID, LT[k]))

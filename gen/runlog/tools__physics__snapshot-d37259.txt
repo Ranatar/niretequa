@@ -1,7 +1,7 @@
 # tools/physics/snapshot.py
-# exit 0, ran 6 min 52 s
-rest built 13.3 s 2312
-done 410.7 s
+# exit 0, ran 7 min 23 s
+rest built 12.5 s 2330
+done 441.1 s
   non-rigid key return spring k00 4 states, max 6.717
   non-rigid key return spring k01 1 states, max 6.717
   non-rigid key return spring k02 1 states, max 6.717
@@ -85,15 +85,15 @@ done 410.7 s
   non-rigid rotate summing lever 2 102 states, max 1.065
   non-rigid rotate summing lever 3 100 states, max 0.57
   non-rigid rotate amplifier 132 states, max 3.416
-  non-rigid lift slider return spring l1 147 states, max 6.0
+  non-rigid lift slider return spring l1 101 states, max 6.0
   non-rigid latch pin spring l1 120 states, max 2.0
-  non-rigid lift slider return spring l2 123 states, max 6.0
+  non-rigid lift slider return spring l2 77 states, max 6.0
   non-rigid latch pin spring l2 88 states, max 2.0
-  non-rigid lift slider return spring l4 158 states, max 6.0
+  non-rigid lift slider return spring l4 112 states, max 6.0
   non-rigid latch pin spring l4 96 states, max 2.0
   non-rigid lift summing lever 1 49 states, max 0.83
   non-rigid lift summing lever 2 49 states, max 0.401
-  non-rigid lift amplifier 143 states, max 3.867
+  non-rigid lift amplifier 147 states, max 3.867
   non-rigid detent pawl spring 81 states, max 1.5
   non-rigid hammer rod return spring 134 states, max 3.0
   non-rigid row detent wedge spring 81 states, max 2.5
@@ -111,6 +111,8 @@ done 410.7 s
   non-rigid read cord C tail 54 states, max 4.5
   non-rigid read cord H tail 54 states, max 3.0
   non-rigid read cord R tail 54 states, max 6.75
+  non-rigid read slide return spring B 28 states, max 4.0
+  non-rigid read slide return spring C 28 states, max 4.0
   non-rigid read slide cord B tail 28 states, max 4.0
   non-rigid read slide cord C tail 28 states, max 4.0
   non-rigid read lock spring 16 states, max 2.5
@@ -146,6 +148,7 @@ done 410.7 s
   non-rigid wire cord release 13 states, max 1.499
   non-rigid ribbon 164 states, max 35.56
   non-rigid ribbon vibrator spring 96 states, max 5.0
+  non-rigid H slide return spring 6 states, max 5.0
   non-rigid H slide cord tail 6 states, max 5.0
   non-rigid H carrier spring 45 states, max 5.25
   non-rigid shift drive spring 45 states, max 5.636

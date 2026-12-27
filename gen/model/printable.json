@@ -745,13 +745,13 @@
   "bom": "camrod_guide",
   "qty": 1,
   "dims": [
-   29.2,
-   29.1,
+   29.8,
+   29.7,
    13.6
   ],
   "fits": true,
-  "vol": 1218.0,
-  "mass": 1.5,
+  "vol": 1243.0,
+  "mass": 1.6,
   "first": "cam rod guide",
   "names": [
    "cam rod guide"
@@ -785,13 +785,13 @@
   "bom": "camrod_guide_cap",
   "qty": 1,
   "dims": [
-   19.9,
-   19.9,
+   18.4,
+   18.4,
    6.2
   ],
   "fits": true,
-  "vol": 295.0,
-  "mass": 0.4,
+  "vol": 241.0,
+  "mass": 0.3,
   "first": "cam rod guide cap",
   "names": [
    "cam rod guide cap"
@@ -3229,8 +3229,8 @@
    8.0
   ],
   "fits": true,
-  "vol": 315.0,
-  "mass": 0.4,
+  "vol": 262.0,
+  "mass": 0.3,
   "first": "memory sleeve B",
   "names": [
    "memory sleeve B"
@@ -3269,8 +3269,8 @@
    13.0
   ],
   "fits": true,
-  "vol": 3074.0,
-  "mass": 3.9,
+  "vol": 3022.0,
+  "mass": 3.8,
   "first": "memory sleeve C",
   "names": [
    "memory sleeve C"
@@ -4399,13 +4399,13 @@
    6.0
   ],
   "fits": true,
-  "vol": 1393.0,
-  "mass": 1.8,
+  "vol": 1331.0,
+  "mass": 1.7,
   "first": "read slide stops",
   "names": [
    "read slide stops"
   ],
-  "number_on": "bottom",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -4414,12 +4414,12 @@
   "bom": "read_slide_B",
   "qty": 1,
   "dims": [
-   29.0,
-   29.0,
+   34.2,
+   34.0,
    4.5
   ],
   "fits": true,
-  "vol": 1241.0,
+  "vol": 1225.0,
   "mass": 1.6,
   "first": "read slide B",
   "names": [
@@ -4434,12 +4434,12 @@
   "bom": "read_slide_C",
   "qty": 1,
   "dims": [
-   29.0,
-   29.0,
+   34.2,
+   34.0,
    4.5
   ],
   "fits": true,
-  "vol": 1241.0,
+  "vol": 1225.0,
   "mass": 1.6,
   "first": "read slide C",
   "names": [
@@ -6111,7 +6111,7 @@
    4.0
   ],
   "fits": true,
-  "vol": 3473.0,
+  "vol": 3452.0,
   "mass": 4.4,
   "first": "lift guide plate",
   "names": [
@@ -6351,8 +6351,8 @@
    62.9
   ],
   "fits": true,
-  "vol": 3853.0,
-  "mass": 4.9,
+  "vol": 3725.0,
+  "mass": 4.7,
   "first": "row detent link",
   "names": [
    "row detent link"
@@ -6406,18 +6406,18 @@
   "bom": "lift_fork",
   "qty": 1,
   "dims": [
-   135.8,
-   135.8,
-   39.5
+   55.0,
+   55.0,
+   9.0
   ],
   "fits": true,
-  "vol": 10326.0,
-  "mass": 13.1,
+  "vol": 8527.0,
+  "mass": 10.8,
   "first": "lift fork",
   "names": [
    "lift fork"
   ],
-  "number_on": "bottom",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -6428,16 +6428,16 @@
   "dims": [
    31.3,
    20.0,
-   12.0
+   16.0
   ],
   "fits": true,
-  "vol": 3651.0,
-  "mass": 4.6,
+  "vol": 3766.0,
+  "mass": 4.8,
   "first": "lift fork bracket",
   "names": [
    "lift fork bracket"
   ],
-  "number_on": "top",
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -6478,26 +6478,6 @@
    "row detent wedge lug"
   ],
   "number_on": null,
-  "bodies": 1
- },
- {
-  "num": "1129",
-  "file": "1129_lift_collar__lift_collar.stl",
-  "bom": "lift_collar",
-  "qty": 1,
-  "dims": [
-   22.0,
-   22.0,
-   5.0
-  ],
-  "fits": true,
-  "vol": 1561.0,
-  "mass": 2.0,
-  "first": "lift collar",
-  "names": [
-   "lift collar"
-  ],
-  "number_on": "top",
   "bodies": 1
  },
  {
@@ -6661,6 +6641,86 @@
   "bodies": 1
  },
  {
+  "num": "1139",
+  "file": "1139_lift_bal_bush__lift_balance_bush.stl",
+  "bom": "lift_bal_bush",
+  "qty": 1,
+  "dims": [
+   9.6,
+   19.2,
+   9.6
+  ],
+  "fits": true,
+  "vol": 1123.0,
+  "mass": 1.4,
+  "first": "lift balance bush",
+  "names": [
+   "lift balance bush"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "1140",
+  "file": "1140_lift_collar_half__lift_collar_half_+1.stl",
+  "bom": "lift_collar_half",
+  "qty": 1,
+  "dims": [
+   34.2,
+   33.9,
+   4.7
+  ],
+  "fits": true,
+  "vol": 1622.0,
+  "mass": 2.1,
+  "first": "lift collar half +1",
+  "names": [
+   "lift collar half +1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "1141",
+  "file": "1141_lift_collar_half__lift_collar_half_-1.stl",
+  "bom": "lift_collar_half",
+  "qty": 1,
+  "dims": [
+   34.2,
+   33.9,
+   4.7
+  ],
+  "fits": true,
+  "vol": 1622.0,
+  "mass": 2.1,
+  "first": "lift collar half -1",
+  "names": [
+   "lift collar half -1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "1142",
+  "file": "1142_lift_fork_comb__lift_fork_comb.stl",
+  "bom": "lift_fork_comb",
+  "qty": 1,
+  "dims": [
+   48.8,
+   48.6,
+   6.7
+  ],
+  "fits": true,
+  "vol": 3149.0,
+  "mass": 4.0,
+  "first": "lift fork comb",
+  "names": [
+   "lift fork comb"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
   "num": "1201",
   "file": "1201_reset_clip__reset_wire_clip.stl",
   "bom": "reset_clip",
@@ -6711,7 +6771,7 @@
    40.0
   ],
   "fits": true,
-  "vol": 54501.0,
+  "vol": 54506.0,
   "mass": 69.2,
   "first": "H bracket",
   "names": [
@@ -6786,18 +6846,18 @@
   "bom": "h_slide_H",
   "qty": 1,
   "dims": [
-   20.0,
-   12.0,
+   27.0,
+   14.3,
    4.0
   ],
   "fits": true,
-  "vol": 861.0,
-  "mass": 1.1,
+  "vol": 647.0,
+  "mass": 0.8,
   "first": "H slide H",
   "names": [
    "H slide H"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -6811,7 +6871,7 @@
    25.5
   ],
   "fits": true,
-  "vol": 2457.0,
+  "vol": 2406.0,
   "mass": 3.1,
   "first": "H sleeve",
   "names": [
@@ -6871,7 +6931,7 @@
    11.2
   ],
   "fits": true,
-  "vol": 725.0,
+  "vol": 737.0,
   "mass": 0.9,
   "first": "lift collar keeper",
   "names": [
@@ -8054,7 +8114,7 @@
    10.8
   ],
   "fits": true,
-  "vol": 76376.0,
+  "vol": 76382.0,
   "mass": 97.0,
   "first": "case right wall 1",
   "names": [
@@ -8114,7 +8174,7 @@
    10.8
   ],
   "fits": true,
-  "vol": 76671.0,
+  "vol": 76677.0,
   "mass": 97.4,
   "first": "case left wall 3",
   "names": [
@@ -8134,7 +8194,7 @@
    10.8
   ],
   "fits": true,
-  "vol": 106560.0,
+  "vol": 106564.0,
   "mass": 135.3,
   "first": "case right wall 2",
   "names": [
@@ -8154,7 +8214,7 @@
    10.8
   ],
   "fits": true,
-  "vol": 88985.0,
+  "vol": 88991.0,
   "mass": 113.0,
   "first": "case right wall 3",
   "names": [
@@ -8314,7 +8374,7 @@
    10.8
   ],
   "fits": true,
-  "vol": 105106.0,
+  "vol": 105110.0,
   "mass": 133.5,
   "first": "case left wall 2",
   "names": [
@@ -8434,7 +8494,7 @@
    10.8
   ],
   "fits": true,
-  "vol": 88985.0,
+  "vol": 88991.0,
   "mass": 113.0,
   "first": "case left wall 1",
   "names": [
@@ -8917,7 +8977,7 @@
    16.0
   ],
   "fits": true,
-  "vol": 2695.0,
+  "vol": 2691.0,
   "mass": 3.4,
   "first": "case standoff side +1 -360",
   "names": [
@@ -8937,7 +8997,7 @@
    16.0
   ],
   "fits": true,
-  "vol": 2695.0,
+  "vol": 2691.0,
   "mass": 3.4,
   "first": "case standoff side +1 -80",
   "names": [
@@ -8958,7 +9018,7 @@
    16.0
   ],
   "fits": true,
-  "vol": 2695.0,
+  "vol": 2691.0,
   "mass": 3.4,
   "first": "case standoff side -1 -360",
   "names": [
@@ -8978,7 +9038,7 @@
    16.0
   ],
   "fits": true,
-  "vol": 2695.0,
+  "vol": 2691.0,
   "mass": 3.4,
   "first": "case standoff side -1 -80",
   "names": [

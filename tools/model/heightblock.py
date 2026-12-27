@@ -51,6 +51,13 @@ SL_Y = (Y_H - FOLLOW_R * math.cos(math.radians(THETA0)) - 6.0, Y_H - FOLLOW_R * 
 SL_TOP = Z_H - H0 - LK.ROLLER_R  # slide top at rest (95)
 SL_H = 20.0
 SL_RODS_DY = 3.8
+# rev. 0.21: the slide's window (body top, stem, lip) and its rods: the front one through the body, the rear one through the stem
+SL_BODY_TOP = SL_TOP - HT.H_MAX - 0.7
+SL_BODY_Y0 = SL_Y[0] + 3.1
+SL_STEM_Y = (SL_Y[0] - 0.8, Y_H - FOLLOW_R * math.cos(math.radians(THETA0)) - LK.ROLLER_R - 0.4)
+SL_STEM_Z0 = SL_BODY_TOP - 3.3
+SL_LIP_Y1 = Y_H - 8.2
+SL_RODS_Y = (sum(SL_STEM_Y) / 2, SL_Y[1] - 2.2)
 SHELF_Z = (52.0, 56.0)           # shelf from the bracket: guide rods, the housing end
 CAR_ROD = (-190.0, Z_H + 23.0)   # carrier rod (along Y): x, z -- out of the reach of the steps (radius > 30) and under the pawl
 CAR_Y = (Y_H + F0 + 5.0, Y_H + F0 + 19.0)   # carrier at rest (finger at its front)
@@ -156,7 +163,7 @@ def sector_plate():
 
 def follower(x):
     r = FOLLOW_R
-    arm = box(x - 1.5, x + 1.5, Y_H - r, Y_H, Z_H - 1.5, Z_H + 1.5) + cyl((x - 1.5, Y_H - r, Z_H), (x + 1.5, Y_H - r, Z_H), LK.ROLLER_R, 16)
+    arm = box(x + LK.HALF, x + 1.5, Y_H - r, Y_H, Z_H - 1.5, Z_H + 1.5) + cyl((x - 1.5, Y_H - r, Z_H), (x + 1.5, Y_H - r, Z_H), LK.ROLLER_R, 16)
     return rotx(arm, THETA0, Y_H, Z_H)
 
 
@@ -168,10 +175,14 @@ def sleeve_mesh():
 
 
 def slide_mesh(x):
-    m = box(x - SL_W / 2, x + SL_W / 2, *SL_Y, SL_TOP - SL_H, SL_TOP)
-    yc = (SL_Y[0] + SL_Y[1]) / 2
-    for dy in (-SL_RODS_DY, SL_RODS_DY):
-        m = m - zcyl(x, yc + dy, SL_TOP - SL_H - 1, SL_TOP - 5.0, 1.05, 12)
+    """rev. 0.21: a body under the roller (low enough for the roller of a held value), a stem behind it on the rear rod and a
+    lip over the roller's -X half, which draws it down (links.HALF)"""
+    x0, x1 = x - SL_W / 2, x + SL_W / 2
+    zl = SL_TOP + 2 * LK.ROLLER_R
+    m = box(x0, x1, SL_BODY_Y0, SL_Y[1], SL_TOP - SL_H, SL_BODY_TOP) + box(x0, x1, *SL_STEM_Y, SL_STEM_Z0, zl + 3.0)
+    m = m + box(x0, x1, SL_STEM_Y[0], SL_BODY_Y0 + 0.01, SL_STEM_Z0, SL_BODY_TOP) + box(x0, x - LK.HALF, SL_STEM_Y[0], SL_LIP_Y1, zl, zl + 3.0)
+    for y in SL_RODS_Y:
+        m = m - zcyl(x, y, SL_TOP - SL_H - 1, zl + 4.0, 1.05, 12)
     return m
 
 
@@ -193,8 +204,8 @@ def bracket_mesh():
     # zero stop: the finger, moved aside by N, stops on it at s0 (no shift)
     xz = X_SEC - N_GATE
     m = m + box(XB[1], xz + 1.5, Y_H + F0 - S0 - 4.0, Y_H + F0 - S0, Z_H - 3.0, Z_H + 3.0)
-    for dy in (-SL_RODS_DY, SL_RODS_DY):
-        m = m - zcyl(X_FH, yc + dy, SHELF_Z[0] - 1, SHELF_Z[1] + 1, 1.0, 12)
+    for y in SL_RODS_Y:
+        m = m - zcyl(X_FH, y, SHELF_Z[0] + 0.4, SHELF_Z[1] + 1, 0.98, 12)       # rev. 0.21: the rods stood on the shelf, not in it
     # rev. 0.17a: the H wire cannot go down out of the web (it is solid to the base plate) -- a cord from the slide goes
     # through the shelf to a pulley in the web and on along -Y to its housing's stop in the web's front face (until
     # 0.17a a housing end in a pocket under the shelf, its housing to go nowhere)
@@ -318,13 +329,18 @@ def h_block(st, Part, COL):
     d = sector_turn(st)
     parts.append(Part('H sleeve', 'height', 'print', rotx(sleeve_mesh(), d, Y_H, Z_H), COL['sector'], 'h_sleeve', 'PETG',
                       note='втулка сектора H: повторитель H, сектор с храповиком и ступенями сдвига; пружина к нулю 0,15 Н·мм', mov='followH'))
+    from parts import spring as PT_spring
     # slide H with its guides (rev. 0.16: slide T, its screw and its wire are gone -- k_bar is on the comb)
     yc = (SL_Y[0] + SL_Y[1]) / 2
     x = X_FH
     parts.append(Part('H slide H', 'height', 'print', slide_mesh(x).translate((0, 0, -st.frames.get('H', 0.0))), (120, 140, 190), 'h_slide_H', 'PETG',
-                      note='ползунок H: под роликом повторителя H, тянется тросом щупа H (h литеры, k_bar черты)', mov='hslideH'))
-    rods = union([zcyl(x, yc + dy, SHELF_Z[1], SL_TOP - 5.0 - HT.H_MAX - 1.0, 1.0, 12) for dy in (-SL_RODS_DY, SL_RODS_DY)])
-    parts.append(Part('H slide H guides', 'height', 'buy', rods, COL['steel'], 'rod2x25', 'сталь', 'направляющие ползунка 2 мм'))
+                      note='ползунок H: губой над роликом повторителя H тянет его вниз (ред. 0.21), сам тянется тросом щупа H (h литеры, k_bar черты)', mov='hslideH'))
+    rods = union([zcyl(x, y, SHELF_Z[0] + 0.5, zt, 1.0, 12) for y, zt in zip(SL_RODS_Y, (SL_TOP + 2 * LK.ROLLER_R - 2.0, SL_BODY_TOP - 0.3))])
+    parts.append(Part('H slide H guides', 'height', 'buy', rods, COL['steel'], 'rods2_h', 'сталь',
+                      'направляющие ползунка 2 мм: передняя 25 мм в теле, задняя 38 мм в стойке (ред. 0.21)'))
+    parts.append(PT_spring('H slide return spring', 'height', (x, SL_RODS_Y[0], SHELF_Z[1]), (x, SL_RODS_Y[0], SL_STEM_Z0 - st.frames.get('H', 0.0)), 1.5,
+                           'spring_c_3x20', 'пружина сжатия 3×0,15 мм на задней направляющей: от полки под стойку ползунка, 0,04–0,12 Н (ред. 0.21)',
+                           'hslideH', a='H bracket', b='H slide H', st=st, wire=0.15))
     import readcords as RC, parts as PT_                # rev. 0.17a: the pulley and the stop in the web
     cx, cy, cz = h_pulley_c()
     parts.append(Part('H slide pulley', 'height', 'buy', RC.sheave_mesh(dict(c=np.array([cx, cy, cz]), ax=np.array([1.0, 0, 0]))), COL['steel'],

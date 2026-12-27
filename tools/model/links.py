@@ -74,6 +74,28 @@ def amplifier(step_out, nbits, offset_steps, a):
     return dict(unit=unit, G=G, a=a, b=b, delta=delta, offset_ratio=delta / S)
 
 
+# rev. 0.21: the lift fork: its pivot at x -150, the lifting pins at R, the push rod's pin at D, the push rod's own x
+FORK = dict(R=155.0, D=31.0, x_piv=-150.0, x_rod=-120.0)
+# rev. 0.21: the shuttle is lifted by up to 91 mm (0.11 J on the top row, more than the cycle shaft gives over the lift):
+# until then no torque of the cycle had its weight in it. A torsion spring on the fork's pivot carries most of it: wound
+# at rest, its torque falls along the lift as the weight's does (cos of the fork's turn). T0 in N mm at rest, k in N mm/deg
+LIFT_BAL = dict(d=1.3, D=12.0, n=13, T0=193.0, k=1.0)
+FORK_S = 2640.0                        # g mm: the static moment of the fork (its hub, arms, comb, screws) and the push rod about the pivot
+FORK_I = 8.6                           # g: the fork's inertia brought to its pins (I / R^2)
+
+
+def lift_net_N(h, m_kg, balance=True):
+    """the weight the drive carries at the shuttle (N, + down) at a lift of h mm: the shuttle's m_kg, the fork's own weight,
+    less the balance spring"""
+    th = math.asin(min(1.0, max(0.0, h / FORK['R'])))
+    M = 9.81e-3 * (m_kg * 1e3 * FORK['R'] + FORK_S) * math.cos(th)
+    if balance:
+        M -= LIFT_BAL['T0'] - LIFT_BAL['k'] * math.degrees(th)
+    return M / (FORK['R'] * math.cos(th))
+
+
+
+
 def selection():
     out = {}
     # rotate: output slider (tape) at x = 40; the amplifier lies along X; fulcrum beyond the input
@@ -93,10 +115,12 @@ def selection():
                    slot_out=rot_amp['b'] * (1 / math.cos(math.atan(worst / rot_amp['a'])) - 1))
     out['rotate'] = dict(tree=rot_tree, amp=rot_amp)
     # lift: rest one row under the top row; the output slider turns a 1:1 slotted bellcrank that pushes the fork
-    # at d = 30 from its pivot (fork ratio 5, input stroke 18 mm); the amplifier's fulcrum is on the inner side
-    FORK_R = 150.0; FORK_D = 30.0
+    # at d = 31 from its pivot (fork ratio 5, input stroke 18 mm); the amplifier's fulcrum is on the inner side. rev. 0.21:
+    # the pins are the fork's, at fixed radii, and the slots are in the collar and in the push rod's clevis: h = r sin(theta)
+    # at both ends, so the ratio stays exactly 5 and no part of the fork is ever above its pin
+    FORK_R, FORK_D = FORK['R'], FORK['D']
     lift_amp = amplifier(P.RH * FORK_D / FORK_R, 3, -P.REST_ROW, a=48.0)
-    x_out_l = -FORK_R + FORK_D
+    x_out_l = FORK['x_rod']
     x_F_l = x_out_l + lift_amp['b']
     x_in_l = x_F_l - lift_amp['a']
     lt = ladder(3, -x_in_l, 26.0, 128.0, step=0.5)       # mirror image on the left; clear of the lift cam rod at -145
@@ -109,7 +133,7 @@ def selection():
             worst = max(worst, abs(n[-1] - lift_amp['delta'] * f))
     lift_amp.update(x_F=x_F_l, x_in=x_in_l, x_out=x_out_l, theta_max=math.degrees(math.atan(worst / lift_amp['a'])),
                     fork_r=FORK_R, fork_d=FORK_D, fork_ratio=FORK_R / FORK_D, fork_stroke=(P.NROWS - 1 - P.REST_ROW) * P.RH * FORK_D / FORK_R,
-                    fork_theta_max=math.degrees(math.atan((P.NROWS - 1 - P.REST_ROW) * P.RH / FORK_R)))
+                    fork_theta_max=math.degrees(math.asin((P.NROWS - 1 - P.REST_ROW) * P.RH / FORK_R)))
     out['lift'] = dict(tree=lift_tree, amp=lift_amp)
     # check: outputs equal the wanted steps exactly (linear pins in slots)
     errs = []
@@ -167,6 +191,12 @@ def frames():
 SLEEVE_AXIS = (-322.0, 47.0)          # (y, z) of the nested sleeves, axis along X, above the frame tops
 FOLLOW_R = 16.0                        # follower arm: a roller on the flat top of its frame's beam
 ROLLER_R = 2.0
+# rev. 0.21: a slide that reads for a held sector (B, C, H) pushes its roller from ABOVE. The slides stood under the
+# rollers, as the beams of the frames do: a slide drawn down went away from its roller and could not turn the sector, and
+# the slide of a dead mark, back at rest, stood in the roller of the value held. Now a lip over the roller draws it down;
+# the slide goes back up alone (its own spring) and the pawl keeps the sector. The roller is 3 mm wide, the arm beside
+# the lip half of that.
+HALF = 0.075                           # half the gap between the lip and the arm
 BEAM_TOP = P.BAIL_Z + 20.0             # 42: top of the frame beams at rest
 H0 = SLEEVE_AXIS[1] - (BEAM_TOP + ROLLER_R)   # 3 mm: the roller centre sits 3 mm under the axis at rest
 THETA0 = math.degrees(math.asin(H0 / FOLLOW_R))
@@ -262,12 +292,13 @@ def hammer():
 
 # ------------------------------------------------------------------------------------------- row detent
 def row_detent():
-    """Notches of a comb on the lift fork, at radius rd from the fork pivot; row k printed at tan(theta) = lift / 150."""
+    """Notches of a comb on the lift fork, at radius rd from the fork pivot; row k printed at sin(theta) = lift / FORK_R
+    (rev. 0.21)."""
     rd = 60.0
-    th = [math.degrees(math.atan((k - P.REST_ROW) * P.RH / 150.0)) for k in range(P.NROWS)]
+    th = [math.degrees(math.asin((k - P.REST_ROW) * P.RH / FORK['R'])) for k in range(P.NROWS)]
     pitch = [rd * math.radians(b - a) for a, b in zip(th, th[1:])]
     # capture at the hub: half the smallest notch pitch referred to the hub
-    cap_hub = min(150.0 / math.cos(math.radians(t)) ** 2 * math.radians(b - t) / 2 for t, b in zip(th, th[1:]))
+    cap_hub = min(FORK['R'] * math.cos(math.radians(b)) * math.radians(b - t) / 2 for t, b in zip(th, th[1:]))
     return dict(rd=rd, theta=th, pitch_min=min(pitch), pitch_max=max(pitch), capture_hub=cap_hub, wedge_deg=60.0,
                 stroke=5.0, drive='от тяги фиксатора поворота: поперечная тяга перед челноком и угловой рычаг 1:1,7')
 

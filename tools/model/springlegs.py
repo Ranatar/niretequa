@@ -259,6 +259,7 @@ def plan():
             used = [wire(ok[1], d / 2 + 0.3)]
             print(f'{n}: {ok[2]}, {len(ok[1]) - 1} pieces, {ok[0]:.1f} mm, embed {min(EMBED, ok[3]):.2f}, rad {rad:.1f}', flush=True)
         res[n] = dict(d=d, c=[round(float(x), 4) for x in c], legs=legs)
+    res.update({n: e for n, e in load().items() if e.get('hand')})        # rev. 0.21: laid by hand (balancelegs.py)
     return res
 
 

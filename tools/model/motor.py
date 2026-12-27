@@ -9,6 +9,7 @@ import params as P
 import parts as PT
 import data as D
 import geo
+import links as LK
 
 DENS = 1.27e-3          # g/mm3 PETG
 FILL = 0.5              # large printed parts
@@ -32,7 +33,12 @@ for k in range(P.NPOS):
 rot['11 литерных блоков'] = Ib; lift['11 литерных блоков'] = mb
 m, I = mass_inertia(ps['pulley and detent wheel'].mesh, DENS * FILL); rot['шкив и колесо фиксатора'] = I
 rot['поводок'] = 7.85e-3 * math.pi * 9 * 110 * 1e-3 * P.GUIDE_R ** 2
-rot['втулка поводка'] = 6.0 * 1e-3 * P.GUIDE_R ** 2; lift['втулка и вилка'] = 21.0
+rot['втулка поводка'] = 6.0 * 1e-3 * P.GUIDE_R ** 2
+# rev. 0.21: from the meshes (was 21 g by estimate): the bushing, the collar's halves, the keeper; the fork by its inertia
+for _n, _q in (('shuttle bushing', 8.8e-3), ('lift collar half +1', DENS), ('lift collar half -1', DENS), ('lift collar keeper', DENS)):
+    lift[_n] = mass_inertia(ps[_n].mesh, _q)[0]
+lift = {'втулка, муфта и держатель': sum(lift.pop(_n) for _n in [k for k in lift if k.startswith(('shuttle bushing', 'lift collar'))]), **lift}
+lift['вилка (приведённая)'] = LK.FORK_I
 rot['каретка ленты (приведённая)'] = 12.0 * 1e-3 * P.PULLEY_R ** 2
 # rev. 0.10: the code combs and their pins ride the shuttle (solid PETG); the rod now stands behind the shaft (same radius)
 mc = Ic = 0.0
@@ -41,6 +47,15 @@ for k in range(P.NPOS):
 rot['11 кодовых гребёнок'] = Ic; lift['11 кодовых гребёнок'] = mc + 22 * 0.12
 I_rot = sum(rot.values()) * 1e-6                     # kg m2
 m_lift = sum(lift.values()) * 1e-3                   # kg
+m_shuttle = m_lift - LK.FORK_I * 1e-3                # kg, what the fork's pins carry
+
+
+def tau_lift(s, ds, dz, eta=0.8, balance=True):
+    """rev. 0.21: the weight's torque at the cycle shaft (N m, + the shaft lifts): s the share of the travel dz (m), ds = ds/dphi"""
+    x = LK.lift_net_N(s * dz * 1e3, m_shuttle, balance) * dz * ds
+    return x / eta if x > 0 else x * eta
+
+
 
 # ---------------------------------------------------------------- cycle dynamics
 C = P.CYCLE
@@ -155,6 +170,7 @@ def simulate(tau, c_gov, th, dz, dphi=0.25, er=(0.0, 0.0), cap=True):
         if er[1] and READ_WIN[0] <= phi < READ_WIN[1]:
             u = (phi - READ_WIN[0]) / (READ_WIN[1] - READ_WIN[0])
             drive -= er[1] / math.radians(READ_WIN[1] - READ_WIN[0]) * (1 - math.cos(2 * math.pi * u))
+        drive -= tau_lift(s_prev, 0.5 * (d_prev + d1), dz, ETA)        # rev. 0.21
         dE = drive * math.radians(dphi)
         # shuttle kinetic energy change at constant speed: transfers lose (1 - ETA)
         dKsh = 0.5 * Jsh * (d1 ** 2 - d_prev ** 2) * w_prev ** 2
@@ -165,7 +181,7 @@ def simulate(tau, c_gov, th, dz, dphi=0.25, er=(0.0, 0.0), cap=True):
         t += math.radians(dphi) / max(wm, 1e-3)
         if phi > 20:
             wmax = max(wmax, w1); wmin = min(wmin, w1)
-        phi, d_prev, J_prev = phi1, d1, J1
+        phi, d_prev, J_prev, s_prev = phi1, d1, J1, s1
         if t > 5: break
     return t, wmin, wmax
 
@@ -207,7 +223,7 @@ def run(tau, chs=None):
     return float(np.sum(w * times) / w.sum()), worst, light, cg
 
 
-taus = np.linspace(0.004, 0.05, 93)
+taus = np.linspace(0.004, 0.10, 193)     # rev. 0.21: to 0.10 (the weight)
 table = []
 for tau in taus:
     avg, worst, light, cg = run(tau)

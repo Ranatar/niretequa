@@ -96,7 +96,7 @@ def apply(parts):
                 m = m + box(b[0], b[1], b[2], b[3], 0.0, FOOT_H)
                 if name == 'read slide stops':           # rev. 0.18a: the pulley pin's bore goes through the pad
                     import reader as R_
-                    m = m - R_.b_pin_bore()
+                    m = m - R_.b_pin_bore() - R_.rod_holes()
             small = q['kind'] in ('inner2', 'self')
             if q['kind'] == 'self':
                 m = m - zcyl(x, y, -1.0, 7.0, 0.9, 16)

@@ -130,7 +130,7 @@ SPR_X = 15.5                   # guide rods and springs, either side of the feel
 YOKE_X = 16.7
 SPR_RODS_R = 0.5
 STOP_Y = P.AXIS_Y - 14.0       # the back stops' front face
-SPR_SPEC = {'W': (0.18, 104), 'B': (0.16, 107), 'C': (0.17, 119), 'H': (0.17, 113)}   # wire, active coils (mean dia. 1.9); solid <= 23.2 mm
+SPR_SPEC = {'W': (0.18, 104), 'B': (0.16, 95), 'C': (0.17, 107), 'H': (0.17, 102)}   # wire, active coils (mean dia. 1.9); solid <= 23.2 mm
 # (rev. 0.16g: lighter W, B, C -- params.READ_F_SPRING; the rate goes as d^4 / n, the lengths and so READ_F_RATIO stay)
 
 
@@ -420,7 +420,17 @@ def mass_inertia():
 SLIDE_X = {'B': 141.0, 'C': 146.0}
 SLIDE_Y = (-341.0, -329.0)
 SLIDE_Z = (13.0, 42.0)          # at rest (top = top of the old beams)
-SLIDE_RODS_Y = (-338.8, -331.2)
+# rev. 0.21: the slide has a window for the roller: the body under it (low enough for a held value, SLIDE_MAX_V), a stem behind
+# it and a lip over the roller's -X half (links.HALF); the rear rod goes through the stem and carries the return spring
+SLIDE_MAX_V = 9.0
+SLIDE_BODY_TOP = SLIDE_Z[1] - SLIDE_MAX_V - 0.7
+SLIDE_BODY_Y0 = -340.6
+SLIDE_STEM_Y = (-344.5, -340.1)
+SLIDE_STEM_Z0 = 24.0
+SLIDE_LIP_Z = (SLIDE_Z[1] + 4.0, SLIDE_Z[1] + 7.0)      # its underside on the roller's top (roller 4 mm)
+SLIDE_LIP_Y1 = -331.6
+SLIDE_RODS_Y = (-342.4, -331.2)
+SLIDE_ROD_Z0 = 1.0             # the rods are pressed into the block under the slides (until 0.21 they stood on it)
 STOP_Z = (0.0, 3.0)             # Bowden stops under the slides (C at its 9 units ends 1 mm over it)
 
 
@@ -434,6 +444,11 @@ RCV_STOP_Y = (-342.0, -339.0)  # the stop (ferrule) in the block, along Y
 
 
 RCV_B_FACE = 127.5             # rev. 0.18a: the -X face of the block's pad (data/feet.json)
+
+
+def rod_holes():
+    """rev. 0.21: press holes for the slides' rods (feet.py cuts them again after it adds the pad)"""
+    return union([zcyl(x, y, SLIDE_ROD_Z0 - 0.1, 7.0, 0.98, 12) for x in SLIDE_X.values() for y in SLIDE_RODS_Y])
 
 
 def b_pin_bore():
@@ -452,38 +467,46 @@ def slide_sheath_end(name):
 
 
 def slide_mesh(name):
+    import links as LK_
     x = SLIDE_X[name]
-    m = box(x - 2.0, x + 2.0, *SLIDE_Y, *SLIDE_Z)
+    m = box(x - 2.0, x + 2.0, SLIDE_BODY_Y0, SLIDE_Y[1], SLIDE_Z[0], SLIDE_BODY_TOP) + \
+        box(x - 2.0, x + 2.0, SLIDE_STEM_Y[0], SLIDE_BODY_Y0 + 0.01, SLIDE_STEM_Z0, SLIDE_BODY_TOP) + \
+        box(x - 2.0, x + 2.0, *SLIDE_STEM_Y, SLIDE_STEM_Z0, SLIDE_LIP_Z[1]) + \
+        box(x - 2.0, x - LK_.HALF, SLIDE_STEM_Y[0], SLIDE_LIP_Y1, *SLIDE_LIP_Z)
     xc, sg = RCV[name]['xc'], RCV[name]['s']
     lo, hi = sorted((x + sg * 2.0, xc - sg * 0.9))
     m = m + box(lo, hi, RCV_Y - 1.5, RCV_Y + 1.5, SLIDE_Z[0] + 4.0, SLIDE_Z[0] + 7.0)          # rev. 0.17a: the cord's lug
     m = m - zcyl(xc, RCV_Y, SLIDE_Z[0] + 3.0, SLIDE_Z[0] + 8.0, 0.4, 8)
     for y in SLIDE_RODS_Y:
-        m = m - zcyl(x, y, SLIDE_Z[0] - 1, SLIDE_Z[1] - 5.5, 1.05, 12)     # blind holes on the guide rods
+        m = m - zcyl(x, y, SLIDE_Z[0] - 1, SLIDE_LIP_Z[1] + 1, 1.05, 12)     # on the guide rods (rev. 0.21: through)
     return m
 
 
 def receivers(st, Part, COL, LK=None):
+    from parts import spring as PT_spring
     parts = []
     for name in ('B', 'C'):
         s = st.frames.get(name, 0.0)
         x = SLIDE_X[name]
         parts.append(Part(f'read slide {name}', 'reader', 'print', slide_mesh(name).translate((0, 0, -s)), (120, 140, 190),
-                          f'read_slide_{name}', 'PETG', note=f'ползунок {name}: под роликом повторителя сектора {name}, тянется тросом',
+                          f'read_slide_{name}', 'PETG', note=f'ползунок {name}: губой над роликом повторителя сектора {name} тянет его вниз (ред. 0.21), сам тянется тросом',
                           mov=f'slide{name}'))
-        rods = union([zcyl(x, y, STOP_Z[1], SLIDE_Z[1] - 5.5 - 9.5, 1.0, 12) for y in SLIDE_RODS_Y])
-        parts.append(Part(f'read slide {name} guides', 'reader', 'buy', rods, COL['steel'], 'rod2x25', 'сталь',
-                          'направляющие ползунка 2 мм'))
+        rods = union([zcyl(x, y, SLIDE_ROD_Z0, zt, 1.0, 12) for y, zt in zip(SLIDE_RODS_Y, (SLIDE_LIP_Z[0] - 2.0, SLIDE_BODY_TOP - 0.3))])
+        parts.append(Part(f'read slide {name} guides', 'reader', 'buy', rods, COL['steel'], 'rods2_bc', 'сталь',
+                          'направляющие ползунка 2 мм: передняя 31 мм в теле, задняя 43 мм в стойке (ред. 0.21)'))
+        parts.append(PT_spring(f'read slide return spring {name}', 'reader', (x, SLIDE_RODS_Y[0], 6.0), (x, SLIDE_RODS_Y[0], SLIDE_STEM_Z0 - s), 1.5,
+                               'spring_c_3x20', f'пружина сжатия 3×0,15 мм на задней направляющей ползунка {name}: от колодки под стойку, 0,04–0,12 Н (ред. 0.21)',
+                               f'slide{name}', a='read slide stops', b=f'read slide {name}', st=st, wire=0.15))
     # rev. 0.16b: one block under both slides (were two of 5 mm side by side: the outer one had no room for a screw
     # to the base plate)
     x0, x1 = min(SLIDE_X.values()) - 2.5, max(SLIDE_X.values()) + 2.5
-    stop = box(x0, x1, SLIDE_Y[0] - 1.0, SLIDE_Y[1] + 1.0, *STOP_Z)
+    stop = box(x0, x1, SLIDE_Y[0] - 1.0, SLIDE_Y[1] + 1.0, *STOP_Z) + box(139.1, 148.0, -342.1, SLIDE_BODY_Y0 - 0.2, 0.0, 6.0)
     import readcords as RC, parts as PT
     for name in ('B', 'C'):                          # rev. 0.17a: the pulleys and the cords' stops
         xc, sg = RCV[name]['xc'], RCV[name]['s']
         cx, cy, cz = rcv_pulley_c(name)
         lo, hi = sorted((xc - sg * 2.0, xc + sg * 1.35))
-        stop = stop + box(lo, hi, SLIDE_Y[0] - 1.0, RCV_Y + 2.6, STOP_Z[0], 5.0)
+        stop = stop + box(lo, hi, SLIDE_Y[0] - 1.0, RCV_Y + 2.6, STOP_Z[0], 3.9)       # rev. 0.21: 3.9 (was 5.0: C's slide at 9 units went 1 mm into it)
         stop = stop - box(xc - 0.9, xc + 0.9, cy - 2.5, cy + 2.5, 0.5, 6.0)                       # the pulley's pocket
         stop = stop - box(xc - 0.4, xc + 0.4, RCV_STOP_Y[1] - 0.5, cy, 1.5 - 0.5, 1.5 + 0.5)           # the cord's channel
         stop = stop - cyl((xc, RCV_STOP_Y[0] - 1, 1.5), (xc, RCV_STOP_Y[1], 1.5), 1.23, 12)
@@ -517,6 +540,7 @@ def receivers(st, Part, COL, LK=None):
         parts.append(Part(f'read slide sheath stop {name}', 'reader', 'buy', cyl((xc, RCV_STOP_Y[0], 1.5), (xc, RCV_STOP_Y[1], 1.5), 1.25, 12) -
                           cyl((xc, RCV_STOP_Y[0] - 1, 1.5), (xc, RCV_STOP_Y[1] + 1, 1.5), 0.45, 8), COL['buy'], 'bowden_end', 'латунь',
                           'упор оболочки троса в колодке (ред. 0.17a)'))
+    stop = stop - rod_holes()
     parts.append(Part('read slide stops', 'reader', 'print', stop, (110, 112, 120), 'read_slide_stop', 'PETG',
                       note='колодка под обоими ползунками: ролики и упоры оболочек тросов (ред. 0.17a), основания направляющих (ред. 0.16b: одна вместо двух)'))
     return parts

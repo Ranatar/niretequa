@@ -205,14 +205,14 @@ CAPTIVE = []                     # (the shuttle over its collar's keeper, till 0
 
 
 # the plan put the collar and its keeper together with the fork (it takes a unit out by its hull); really the keeper goes
-# into the shuttle from above, the collar in between its hooks from the side, the three go down the shaft together, and
-# the collar's two pins are pressed in through the fork's slots
+# into the shuttle from above, the three go down the shaft together. Rev. 0.21: the collar is two halves, each put in from
+# its side between the shuttle's web and the keeper's hooks; then the fork's arms with their pins close on them
 def shuttle_unit(W, steps, rep):
     ix = {n: i for i, n in enumerate(W.names)}
-    take = [ix[n] for n in ('lift collar keeper', 'screw M2 0489', 'screw M2 0490', 'lift collar') if n in ix]
-    pins = [ix[n] for n in ('lift collar pin +1', 'lift collar pin -1') if n in ix]
+    take = [ix[n] for n in ('lift collar keeper', 'screw M2 0489', 'screw M2 0490', 'lift collar half +1', 'lift collar half -1') if n in ix]
+    pins = []
     q = next((k for k, s in enumerate(steps) if s['t'] != 'part' and ix['shuttle'] in s['parts']), None)
-    if q is None or ix['lift collar'] in steps[q]['parts']:
+    if q is None or ix['lift collar half +1'] in steps[q]['parts']:
         return steps
     got = {}
 
@@ -231,11 +231,39 @@ def shuttle_unit(W, steps, rep):
                     out.append(s)
         return out
     sub = steps[q]; steps = strip(steps); q = steps.index(sub)
-    for i, d in zip(take, ([0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 1, 0])):
+    for i, d in zip(take, ([0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 1, 0], [0, -1, 0])):
         got[i]['d'] = d; got[i]['how'] = 'path'; sub['steps'].append(got[i]); sub['parts'].append(i)
     for i, d in zip(pins, ([0, 1, 0], [0, -1, 0])):
         got[i]['d'] = d; got[i]['how'] = 'path'; steps.insert(q + 1, got[i])
-    rep['units'].append('shuttle + lift collar keeper + lift collar')
+    rep['units'].append('shuttle + lift collar keeper + lift collar halves')
+    return steps
+
+
+# ways given by hand: the link of the row detent goes in 1 mm off the wedge's corner and then onto the roller
+WAYS = {'row detent link': [[1.0, -45.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0]]}
+
+
+# rev. 0.21: a unit of the plan taken apart: its first part goes in alone, along its slot, behind the named step; the others
+# (the roller and its rivet) after it from the side. The plan took the three out together, which their post does not let
+LOOSE = [('row detent wedge', [-0.766, 0.0, -0.643], (('row detent roller', [0.0, 1.0, 0.0]), ('row detent roller axle', [0.0, 1.0, 0.0])),
+          'row detent wedge lug')]
+
+
+def loose_units(W, steps, rep):
+    ix = {n: i for i, n in enumerate(W.names)}
+    for first, d, rest, behind in LOOSE:
+        want = [ix[n] for n in (first, *[n for n, _ in rest]) if n in ix]
+        q = next((k for k, s in enumerate(steps) if s['t'] != 'part' and set(s['parts']) == set(want)), None)
+        at = next((k for k, s in enumerate(steps) if s['t'] == 'part' and s['i'] == ix.get(behind)), None)
+        if q is None or at is None:
+            continue
+        sub = steps.pop(q); by = {s['i']: s for s in sub['steps']}
+        at = next(k for k, s in enumerate(steps) if s['t'] == 'part' and s['i'] == ix[behind])
+        out = []
+        for n, u in ((first, d), *rest):
+            s = by[ix[n]]; s['d'] = u; s['how'] = 'path'; out.append(s)
+        steps[at + 1:at + 1] = out
+        rep['units'].append('apart: ' + ' + '.join(W.names[i] for i in want))
     return steps
 
 
@@ -293,6 +321,8 @@ def work(W, steps, rep, top=True):
             k += 1; continue
         d0 = st.get('d', [0, 0, 1])
         w = find(W, mem, d0, pres, kind)
+        if len(mem) == 1 and W.names[mem[0]] in WAYS and free_way(W, mem, WAYS[W.names[mem[0]]], pres):
+            w = ([np.array(p, float) for p in WAYS[W.names[mem[0]]]], 45.0)
         if w is None and kind != 'long' and moved.get(mem[0], 0) < 2:
             # earlier: the latest place where it goes in and still has something to sit on
             lay = W.touching(mem[0], list(pres)) if len(mem) == 1 else []
@@ -418,7 +448,7 @@ def main():
     plan = json.load(open(src, encoding='utf-8'))
     W = World(os.path.join(ROOT, 'gen', 'web'))
     rep = dict(earlier=[], later=[], units=[], captive=[], place=[], blocked=[])
-    plan['steps'] = work(W, bench_units(W, shuttle_unit(W, plan['steps'], rep), rep), rep)
+    plan['steps'] = work(W, loose_units(W, bench_units(W, shuttle_unit(W, plan['steps'], rep), rep), rep), rep)
     plan['ways'] = rep
     n = dict(ok=0, bend=0, captive=0, base=0)
 

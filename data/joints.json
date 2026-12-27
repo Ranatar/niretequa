@@ -18,6 +18,7 @@
   "H carrier spring",
   "H slide cord",
   "H slide cord tail",
+  "H slide return spring",
   "M coupling fork spring",
   "M coupling lever spring",
   "M return cord",
@@ -122,6 +123,7 @@
   "latch pin spring r4",
   "latch pin spring r8",
   "lift amplifier",
+  "lift balance spring",
   "lift slider return spring l1",
   "lift slider return spring l2",
   "lift slider return spring l4",
@@ -154,6 +156,8 @@
   "read slide cord B tail",
   "read slide cord C",
   "read slide cord C tail",
+  "read slide return spring B",
+  "read slide return spring C",
   "rear mainspring",
   "return lever spring",
   "ribbon",
@@ -1139,7 +1143,7 @@
    "a": "frame side -1",
    "b": "case standoff side -1 20",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "§«Корпус»: «упоры, привёрнутые в пазы профиля (… винты М5 с Т-гайками — нет)»",
    "note": "винт М5 с Т-гайкой не построен",
@@ -21951,8 +21955,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.62562252121199,
-    "spread": 13479.612435646728
+    "ang": 32.62562275609944,
+    "spread": 38652.72581606822
    },
    "type": "contact_only",
    "fastener": null,
@@ -21985,8 +21989,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.62562252121199,
-    "spread": 15158.620114868658
+    "ang": 32.62562275609944,
+    "spread": 53297.07351096324
    },
    "type": "contact_only",
    "fastener": null,
@@ -22034,8 +22038,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 21.408227967807484,
-    "spread": 69942.13790706813
+    "ang": 21.408228216345027,
+    "spread": 59478.84567948701
    },
    "type": "contact_only",
    "fastener": null,
@@ -22064,14 +22068,14 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.62562252121185,
-    "spread": 29718.041014479317
+    "ang": 32.6256227560993,
+    "spread": 17934.235054449582
    },
    "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "ползунок в покое под роликом"
+   "audit": "губа ползунка в покое на ролике"
   },
   {
    "a": "memory sector B",
@@ -22112,8 +22116,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.625618562209596,
-    "spread": 3246.3671865859433
+    "ang": 32.62561859639014,
+    "spread": 2142.555065801933
    },
    "type": "contact_only",
    "fastener": null,
@@ -22155,14 +22159,14 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.625618562209596,
-    "spread": 11509.064659059899
+    "ang": 32.62561859639018,
+    "spread": 9953.264754690785
    },
    "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "ползунок → ролик повторителя C"
+   "audit": "губа ползунка → ролик повторителя C"
   },
   {
    "a": "memory pawl shaft",
@@ -23379,14 +23383,14 @@
    "range": {
     "travel": [
      0.0,
-     8.9958338447126
+     8.99583384472227
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
      -1.0,
-     -1.6063194159043485e-10,
+     -1.599882277835723e-10,
      -0.0
     ]
    },
@@ -23617,7 +23621,7 @@
    "axis": {
     "p": [
      169.5,
-     -286.6499938964844,
+     -291.79998779296875,
      99.0
     ],
     "d": [
@@ -26437,16 +26441,16 @@
    "note": "",
    "range": {
     "travel": [
-     -12.000000000000076,
-     0.0
+     0.0,
+     12.000000000000036
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     4.5725180751039863e-10,
-     -4.785563167963858e-09,
-     -0.9999999999999999
+     -5.570417530206838e-10,
+     4.622798921438687e-09,
+     1.0
     ]
    },
    "fastener": null,
@@ -27030,7 +27034,7 @@
    "note": "",
    "range": {
     "travel": [
-     -5.508068161958048e-06,
+     -5.5080797002844865e-06,
      2.999999999999996
     ]
    },
@@ -27038,8 +27042,8 @@
    "axis": {
     "d": [
      -0.9999999999999987,
-     -3.2589313066314446e-08,
-     -3.867060652902754e-08
+     -3.258981118043639e-08,
+     -3.867060652990777e-08
     ]
    },
    "fastener": null,
@@ -29267,7 +29271,7 @@
    "note": "",
    "range": {
     "ang": 55.32968021517607,
-    "spread": 298876.35165623063
+    "spread": 2234884.2717276183
    },
    "type": "cam",
    "fastener": null,
@@ -29333,16 +29337,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.872894697079466e-07,
-     12.0000003932395
+     -3.91053323573455e-07,
+     12.000000358189979
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.907467339400266e-09,
+     -5.16238718554236e-09,
      1.0,
-     -2.0001441599187593e-11
+     -7.862115268920185e-11
     ]
    },
    "fastener": null,
@@ -29385,16 +29389,16 @@
    "note": "",
    "range": {
     "travel": [
-     -12.000000393239551,
-     3.872894474399935e-07
+     -12.000000358190018,
+     3.910533185705081e-07
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.0795765426627368e-08,
+     -8.001096157028392e-09,
      -0.9999999999999999,
-     2.592486081945432e-11
+     1.0213348072450902e-10
     ]
    },
    "fastener": null,
@@ -29437,16 +29441,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.8728946783765523e-07,
-     12.000000393239596
+     -3.9105331770418636e-07,
+     12.000000358190059
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.658916848025674e-08,
+     -1.4386161114944392e-08,
      0.9999999999999999,
-     -1.7472714027564096e-11
+     -6.861570689758987e-11
     ]
    },
    "fastener": null,
@@ -29489,16 +29493,16 @@
    "note": "",
    "range": {
     "travel": [
-     -12.000000393239556,
-     3.872894435707143e-07
+     -12.000000358190022,
+     3.910533160656263e-07
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.184778167924762e-08,
-     -1.0,
-     2.845116444747474e-11
+     -8.789192984845626e-09,
+     -0.9999999999999999,
+     1.1219348632787585e-10
     ]
    },
    "fastener": null,
@@ -29515,16 +29519,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.872893479903373e-07,
-     12.000000393239588
+     -3.9105322779189296e-07,
+     12.000000358190036
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -2.6591558274056626e-08,
-     0.9999999999999999,
-     -2.2313707415403744e-11
+     -1.8405640323065808e-08,
+     0.9999999999999997,
+     -8.778688925735452e-11
     ]
    },
    "fastener": null,
@@ -29571,16 +29575,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.000000874514242,
-     2.1931175168479624e-06
+     -4.0000008745142415,
+     2.1862854358382843e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -5.606889164923561e-09,
-     -1.4776778800573709e-08,
-     -1.0
+     -5.606889370759344e-09,
+     -1.4776780909997456e-08,
+     -0.9999999999999998
     ]
    },
    "fastener": null,
@@ -29649,16 +29653,16 @@
    "note": "",
    "range": {
     "travel": [
-     -5.130482489797443e-06,
-     4.000000023684748
+     -5.130482489797446e-06,
+     4.00000002368475
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -8.703579727113558e-08,
-     1.3812235577503884e-08,
-     0.9999999999999959
+     -8.703579729053772e-08,
+     1.3812234689325464e-08,
+     0.9999999999999963
     ]
    },
    "fastener": null,
@@ -29727,16 +29731,16 @@
    "note": "",
    "range": {
     "travel": [
-     -4.00000002368478,
-     6.832166063739674e-09
+     -4.0000000236847795,
+     2.8421708408086148e-14
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.04827040743447e-12,
-     -2.0372183384687048e-08,
-     -1.0
+     -4.047625221321371e-12,
+     -2.037216950689924e-08,
+     -0.9999999999999998
     ]
    },
    "fastener": null,
@@ -29896,7 +29900,7 @@
    "note": "",
    "range": {
     "ang": 55.32968044245851,
-    "spread": 1329260.470033143
+    "spread": 40831.32437657435
    },
    "type": "cam",
    "fastener": null,
@@ -29914,7 +29918,7 @@
    "note": "",
    "range": {
     "ang": 55.3296804424602,
-    "spread": 752115.0442495523
+    "spread": 1181858.5455059395
    },
    "type": "contact_only",
    "fastener": null,
@@ -29930,8 +29934,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 55.3296804424602,
-    "spread": 228651.7332573426
+    "ang": 55.329680442460216,
+    "spread": 44245.10490479928
    },
    "type": "cam",
    "fastener": null,
@@ -30072,8 +30076,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 39.73582250162243,
-    "spread": 3400621.6337209404
+    "ang": 39.7358224315587,
+    "spread": 2442696.437678329
    },
    "type": "contact_only",
    "fastener": null,
@@ -30152,18 +30156,20 @@
   {
    "a": "lift push rod",
    "b": "lift push rod pin",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",
-   "note": "штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 218.4
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 36.15245013045148,
+    "spread": 36998.559183357516
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "палец в языке вилки → паз серьги толкателя"
   },
   {
    "a": "lift push rod",
@@ -30179,7 +30185,7 @@
    "status": "described",
    "source": "doc",
    "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
-   "cover_deg": 255.2
+   "cover_deg": 255.3
   },
   {
    "a": "lift push rod",
@@ -30191,16 +30197,16 @@
    "note": "",
    "range": {
     "travel": [
-     -6.72484122329854e-06,
-     18.28800522802209
+     -18.28800124442998,
+     7.1138090733099435e-06
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.0010795641087253e-08,
-     2.3092158629722803e-08,
-     -1.0000000000000002
+     2.053368212102593e-08,
+     -1.7110352579230437e-08,
+     0.9999999999999997
     ]
    },
    "fastener": null,
@@ -30212,12 +30218,12 @@
    "b": "lift fork",
    "gap": 0.2,
    "overlap": 0.0,
-   "allow": true,
+   "allow": false,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 31.366487166498683,
-    "spread": 675354.7765985896
+    "ang": 36.15243066957856,
+    "spread": 1029289.0650859856
    },
    "type": "contact_only",
    "fastener": null,
@@ -30228,19 +30234,16 @@
    "a": "lift push rod pin",
    "b": "lift fork",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": 1.054,
    "allow": true,
    "doc": "",
    "note": "",
-   "range": {
-    "ang": 31.36648503462376,
-    "spread": 653305.3692951117
-   },
-   "type": "cam",
-   "fastener": null,
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
    "status": "modeled",
-   "source": "auto:pose",
-   "audit": "палец серьги толкателя → вилка"
+   "source": "auto:geom",
+   "basis": "lift push rod pin в отверстии с натягом (пересечение 1.054 мм³)"
   },
   {
    "a": "lift bellcrank bracket",
@@ -30748,50 +30751,47 @@
   },
   {
    "a": "lift fork",
-   "b": "lift collar pin -1",
+   "b": "lift fork arm -1",
    "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 31.366485034511054,
-    "spread": 621920.8144431025
-   },
-   "type": "contact_only",
-   "fastener": null,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "—",
+   "note": "детали одного движения (lift) касаются; чем скреплены — нет",
+   "range": {},
+   "type": "rigid",
+   "fastener": "via",
    "status": "modeled",
-   "source": "auto:pose"
+   "source": "manual:rule",
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
   },
   {
    "a": "lift fork",
-   "b": "lift collar pin +1",
+   "b": "lift fork arm +1",
    "gap": 0.0,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "ang": 31.366485034511054,
-    "spread": 621920.8144431025
-   },
-   "type": "cam",
-   "fastener": null,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "—",
+   "note": "детали одного движения (lift) касаются; чем скреплены — нет",
+   "range": {},
+   "type": "rigid",
+   "fastener": "screw M3 + insert",
    "status": "modeled",
-   "source": "auto:pose",
-   "audit": "вилка → палец кольца"
+   "source": "manual:rule",
+   "basis": "крепёж построен: 2 × screw M3 + insert (fasteners.py)",
+   "built": true
   },
   {
    "a": "lift fork",
    "b": "lift fork bracket",
    "gap": 0.2,
    "overlap": 0.0,
-   "allow": true,
+   "allow": false,
    "doc": "",
    "note": "",
    "range": {
-    "ang": 31.366485034511083,
-    "spread": 1233111.7156991514
+    "ang": 36.15243169857414,
+    "spread": 437564.7490805861
    },
    "type": "contact_only",
    "fastener": null,
@@ -30807,8 +30807,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 31.366485034511054,
-    "spread": 1233192.296318852
+    "ang": 36.15242868625561,
+    "spread": 485274.7813037276
    },
    "type": "contact_only",
    "fastener": null,
@@ -30816,61 +30816,314 @@
    "source": "auto:pose"
   },
   {
-   "a": "lift collar",
-   "b": "lift collar pin -1",
+   "a": "lift fork",
+   "b": "screw M3 0491",
+   "gap": 0.0,
+   "overlap": 27.553,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork",
+   "b": "insert M3 0491",
+   "gap": 0.0,
+   "overlap": 22.14,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork",
+   "b": "screw M3 0492",
+   "gap": 0.0,
+   "overlap": 27.553,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork",
+   "b": "insert M3 0492",
+   "gap": 0.0,
+   "overlap": 22.14,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork",
+   "b": "screw M3 0493",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork",
+   "b": "insert M3 0493",
+   "gap": 0.0,
+   "overlap": 22.14,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork",
+   "b": "screw M3 0494",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork",
+   "b": "insert M3 0494",
+   "gap": 0.0,
+   "overlap": 22.14,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork comb",
+   "b": "lift fork arm -1",
    "gap": 0.0,
    "overlap": 0.0,
+   "allow": false,
+   "doc": "—",
+   "note": "детали одного движения (lift) касаются; чем скреплены — нет",
+   "range": {},
+   "type": "rigid",
+   "fastener": "via",
+   "status": "modeled",
+   "source": "manual:rule",
+   "basis": "детали — одно тело через построенный крепёж и посадки соседних стыков; своего винта стыку не нужно (ред. 0.18e)",
+   "built": true
+  },
+  {
+   "a": "lift fork comb",
+   "b": "screw M3 0493",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork comb",
+   "b": "screw M3 0494",
+   "gap": 0.0,
+   "overlap": 20.665,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork arm -1",
+   "b": "lift fork arm pin -1",
+   "gap": 0.0,
+   "overlap": 0.12,
    "allow": true,
-   "doc": "main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",
-   "note": "штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
    "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "lift collar pin -1 в отверстии lift collar с зазором 0.0 мм (охват 337°); вращение модель не показывает",
-   "cover_deg": 337.5,
-   "axis": null,
-   "rod": "lift collar pin -1"
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "lift fork arm pin -1 в отверстии с натягом (пересечение 0.12 мм³)"
   },
   {
-   "a": "lift collar",
-   "b": "lift collar pin +1",
+   "a": "lift fork arm -1",
+   "b": "lift collar half -1",
+   "gap": 0.2,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 36.15243047313821,
+    "spread": 3446633.9078510846
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "lift fork arm -1",
+   "b": "screw M3 0493",
+   "gap": 0.098,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork arm -1",
+   "b": "insert M3 0493",
    "gap": 0.0,
    "overlap": 0.0,
-   "allow": true,
-   "doc": "main.tex §«Сборочные листы», «Порядок сборки» (ред. 0.16b)",
-   "note": "штифт с натягом, ставится после того, как деталь на месте (ред. 0.16b)",
-   "range": {},
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
    "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "lift collar pin +1 в отверстии lift collar с зазором 0.0 мм (охват 337°); вращение модель не показывает",
-   "cover_deg": 337.5,
-   "axis": null,
-   "rod": "lift collar pin +1"
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
   },
   {
-   "a": "lift collar",
+   "a": "lift fork arm -1",
+   "b": "screw M3 0494",
+   "gap": 0.098,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork arm -1",
+   "b": "insert M3 0494",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork arm pin -1",
+   "b": "lift collar half -1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 36.15248482536759,
+    "spread": 4717406.619616697
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "lift collar half -1",
+   "b": "lift collar half +1",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Коромысла» (ред. 0.21)",
+   "note": "половины муфты сходятся на валу: с боков их держат плечи вилки, сверху диск челнока, снизу лапки держателя",
+   "range": {},
+   "type": "contact_only",
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "basis": "в примечании: «винт»"
+  },
+  {
+   "a": "lift collar half -1",
    "b": "shuttle",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
-   "allow": true,
+   "allow": false,
    "doc": "",
    "note": "",
    "range": {
     "ang": 48.005109797882604,
-    "spread": 113.85228686582076
+    "spread": 29364586.087639507
    },
-   "type": "cam",
+   "type": "contact_only",
    "fastener": null,
    "status": "modeled",
-   "source": "auto:pose",
-   "audit": "кольцо → челнок"
+   "source": "auto:pose"
   },
   {
-   "a": "lift collar",
+   "a": "lift collar half -1",
    "b": "lift collar keeper",
    "gap": 0.05,
    "overlap": 0.0,
@@ -30878,14 +31131,159 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 48.00510955911294,
-    "spread": 19598.840953725005
+    "ang": 48.005109561726485,
+    "spread": 13402063.175850758
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "lift fork arm +1",
+   "b": "lift fork arm pin +1",
+   "gap": 0.0,
+   "overlap": 0.12,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "lift fork arm pin +1 в отверстии с натягом (пересечение 0.12 мм³)"
+  },
+  {
+   "a": "lift fork arm +1",
+   "b": "lift collar half +1",
+   "gap": 0.2,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 36.15243174323207,
+    "spread": 6329084.326942904
+   },
+   "type": "contact_only",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose"
+  },
+  {
+   "a": "lift fork arm +1",
+   "b": "screw M3 0491",
+   "gap": 0.0,
+   "overlap": 13.777,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork arm +1",
+   "b": "insert M3 0491",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork arm +1",
+   "b": "screw M3 0492",
+   "gap": 0.0,
+   "overlap": 13.777,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "lift fork arm +1",
+   "b": "insert M3 0492",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "insertM3x4",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: резьбовая вставка M3"
+  },
+  {
+   "a": "lift fork arm pin +1",
+   "b": "lift collar half +1",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 36.15248482536744,
+    "spread": 3424230.488336397
    },
    "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "лапки под воротником"
+   "audit": "палец плеча → канавка половины муфты"
+  },
+  {
+   "a": "lift collar half +1",
+   "b": "shuttle",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 48.00510980050318,
+    "spread": 7535886.530023241
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "муфта → челнок"
+  },
+  {
+   "a": "lift collar half +1",
+   "b": "lift collar keeper",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "",
+   "range": {
+    "ang": 48.0051095590985,
+    "spread": 2531884.28119341
+   },
+   "type": "cam",
+   "fastener": null,
+   "status": "modeled",
+   "source": "auto:pose",
+   "audit": "лапки под муфтой"
   },
   {
    "a": "row detent wedge",
@@ -31086,16 +31484,16 @@
    "note": "",
    "range": {
     "travel": [
-     -3.3194388830050894,
-     3.180714652312871e-07
+     -3.319438891420713,
+     3.002955135593181e-07
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -0.2501091990361849,
-     5.3798328014664776e-09,
-     -0.9682176349134933
+     -0.25010919844937357,
+     3.881162391472515e-09,
+     -0.9682176350650776
     ]
    },
    "fastener": null,
@@ -31106,31 +31504,79 @@
   {
    "a": "lift fork bracket",
    "b": "lift fork pin",
-   "gap": 0.049,
-   "overlap": 0.0,
+   "gap": 0.0,
+   "overlap": 1.852,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {},
-   "type": "revolute",
-   "fastener": null,
+   "type": "rigid",
+   "fastener": "press",
    "status": "modeled",
    "source": "auto:geom",
-   "basis": "lift fork pin в отверстии lift fork bracket с зазором 0.049 мм (охват 337°); вращение модель не показывает",
-   "cover_deg": 337.5,
-   "axis": {
-    "p": [
-     -150.0,
-     -60.599998474121094,
-     128.3026671409607
-    ],
-    "d": [
-     0.0,
-     -1.0,
-     -1.3877787807814457e-17
-    ]
-   },
-   "rod": "lift fork pin"
+   "basis": "lift fork pin в отверстии с натягом (пересечение 1.852 мм³)"
+  },
+  {
+   "a": "lift fork bracket",
+   "b": "lift balance bush",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Вес челнока» (ред. 0.21)",
+   "note": "втулка надета на ось вилки между кронштейном и стопорным кольцом",
+   "range": {},
+   "type": "rigid",
+   "fastener": "seat",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании"
+  },
+  {
+   "a": "lift fork pin",
+   "b": "lift balance bush",
+   "gap": 0.0325,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Вес челнока» (ред. 0.21)",
+   "note": "втулка надета на ось вилки между кронштейном и стопорным кольцом",
+   "range": {},
+   "type": "rigid",
+   "fastener": "seat",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 0.0
+  },
+  {
+   "a": "lift fork pin",
+   "b": "lift fork pin clip",
+   "gap": 0.0,
+   "overlap": 0.072,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "lift fork pin в отверстии с натягом (пересечение 0.072 мм³)"
+  },
+  {
+   "a": "lift balance bush",
+   "b": "lift fork pin clip",
+   "gap": 0.1,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
+   "note": "стопорное кольцо DIN 6799 в канавке",
+   "range": {},
+   "type": "rigid",
+   "fastener": "E-clip",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "cover_deg": 171.1
   },
   {
    "a": "hammer",
@@ -31399,7 +31845,7 @@
    "b": "lift collar keeper",
    "gap": 0.0,
    "overlap": -0.0,
-   "allow": true,
+   "allow": false,
    "doc": "—",
    "note": "детали одного движения (shuttle) касаются; чем скреплены — нет",
    "range": {},
@@ -32889,15 +33335,15 @@
    "note": "",
    "range": {
     "travel": [
-     -91.43999406640404,
-     3.652904759394473e-07
+     -91.43999215271032,
+     3.7334561473063327e-07
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     7.581154948738104e-10,
-     8.326672684688674e-15,
+     8.188768390859543e-10,
+     4.6251669161279096e-11,
      -1.0000000000000002
     ]
    },
@@ -36355,15 +36801,15 @@
    "note": "",
    "range": {
     "travel": [
-     -7.999999999999988,
+     -8.000000000000034,
      0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -6.14043507382843e-11,
-     -3.3306690738754696e-16,
+     -6.942097812061656e-10,
+     2.2978973168719108e-09,
      -1.0
     ]
    },
@@ -36372,20 +36818,45 @@
    "source": "auto:pose"
   },
   {
+   "a": "read slide B",
+   "b": "read slide return spring B",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "read slide B guides",
+   "b": "read slide stops",
+   "gap": 0.0,
+   "overlap": 0.832,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "read slide B guides в отверстии с натягом (пересечение 0.832 мм³)"
+  },
+  {
+   "a": "read slide return spring B",
    "b": "read slide stops",
    "gap": 0.0,
    "overlap": -0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "прутки направляющих запрессованы в колодку (ред. 0.16b)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»",
-   "cover_deg": 209.5
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "read slide C",
@@ -36398,14 +36869,14 @@
    "range": {
     "travel": [
      0.0,
-     8.00000000000002
+     8.000000000000194
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -5.883712341303465e-11,
-     3.3306690738754696e-16,
+     -8.802499265854193e-09,
+     -6.576568845062525e-09,
      1.0
     ]
    },
@@ -36414,20 +36885,45 @@
    "source": "auto:pose"
   },
   {
+   "a": "read slide C",
+   "b": "read slide return spring C",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "read slide C guides",
+   "b": "read slide stops",
+   "gap": 0.0,
+   "overlap": 0.832,
+   "allow": true,
+   "doc": "",
+   "note": "",
+   "range": {},
+   "type": "rigid",
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "read slide C guides в отверстии с натягом (пересечение 0.832 мм³)"
+  },
+  {
+   "a": "read slide return spring C",
    "b": "read slide stops",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "прутки направляющих запрессованы в колодку (ред. 0.16b)",
-   "range": {},
-   "type": "rigid",
-   "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»",
-   "cover_deg": 209.5
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "read slide pulley B",
@@ -46285,7 +46781,7 @@
    "note": "",
    "range": {
     "ang": 179.99999829245272,
-    "spread": 5.311424899907726
+    "spread": 5.317027208704403
    },
    "type": "cam",
    "fastener": null,
@@ -46319,7 +46815,7 @@
    "note": "",
    "range": {
     "ang": 180.0,
-    "spread": 5.3114248579344
+    "spread": 5.311424866553168
    },
    "type": "cam",
    "fastener": null,
@@ -46400,7 +46896,7 @@
    "note": "",
    "range": {
     "ang": 180.0,
-    "spread": 5.311424873944622
+    "spread": 5.311424882563398
    },
    "type": "contact_only",
    "fastener": null,
@@ -46579,8 +47075,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 179.9999979086902,
-    "spread": 2.257355910799894
+    "ang": 179.99999879258172,
+    "spread": 2.257355916485186
    },
    "type": "cam",
    "fastener": null,
@@ -46612,8 +47108,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 179.99999809090409,
-    "spread": 2.309315846497628
+    "ang": 179.99999879258172,
+    "spread": 2.3093158496264
    },
    "type": "cam",
    "fastener": null,
@@ -46748,22 +47244,22 @@
    "a": "cam rod rotate",
    "b": "cam rod detent",
    "gap": 0.0,
-   "overlap": 1.377,
+   "overlap": 6.75,
    "allow": true,
    "doc": "",
    "note": "",
    "range": {
     "travel": [
-     0.0,
-     11.55545069386272
+     -11.55545070053793,
+     0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     6.668427729952018e-10,
-     -6.3502282321437065e-09,
-     -0.9999999999999998
+     -8.132341570934011e-10,
+     6.096482763062738e-09,
+     0.9999999999999999
     ]
    },
    "fastener": null,
@@ -46779,8 +47275,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 32.7585133305138,
-    "spread": 2901.037321300555
+    "ang": 32.75851333051377,
+    "spread": 1023.9832248200927
    },
    "type": "cam",
    "fastener": null,
@@ -46818,32 +47314,6 @@
    "a": "cam rod detent",
    "b": "cam rod guide",
    "gap": 0.1449,
-   "overlap": 0.0,
-   "allow": true,
-   "doc": "",
-   "note": "",
-   "range": {
-    "travel": [
-     -2.9999999999999853,
-     1.4210854715201704e-14
-    ]
-   },
-   "type": "prismatic",
-   "axis": {
-    "d": [
-     -1.1384394861813493e-15,
-     1.021405182655144e-14,
-     1.0
-    ]
-   },
-   "fastener": null,
-   "status": "modeled",
-   "source": "auto:pose"
-  },
-  {
-   "a": "cam rod detent",
-   "b": "cam rod guide cap",
-   "gap": 0.15,
    "overlap": 0.0,
    "allow": true,
    "doc": "",
@@ -47241,7 +47711,7 @@
    "status": "modeled",
    "source": "doc",
    "basis": "крепёж построен: 1 × screw M2 + insert (fasteners.py)",
-   "cover_deg": 131.1,
+   "cover_deg": 135.9,
    "built": true
   },
   {
@@ -47258,7 +47728,7 @@
    "status": "modeled",
    "source": "doc",
    "basis": "крепёж построен: 1 × screw M3 + insert (fasteners.py)",
-   "cover_deg": 132.8,
+   "cover_deg": 112.4,
    "built": true
   },
   {
@@ -47963,17 +48433,29 @@
    "a": "H bracket",
    "b": "H slide H guides",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": 0.832,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "прутки направляющих запрессованы в кронштейн (ред. 0.16b)",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
    "fastener": "press",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»",
-   "cover_deg": 209.5
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "H slide H guides в отверстии с натягом (пересечение 0.832 мм³)"
+  },
+  {
+   "a": "H bracket",
+   "b": "H slide return spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "H bracket",
@@ -48281,10 +48763,25 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 43.53398737285779,
-    "spread": 308.23921425676207
+    "ang": [
+     -43.53398704601279,
+     43.53398704601279
+    ],
+    "axis_spread": 1.3453673147978408e-05
    },
-   "type": "contact_only",
+   "type": "revolute",
+   "axis": {
+    "p": [
+     9.265684191363491e-07,
+     -317.9999994742526,
+     94.00000611468423
+    ],
+    "d": [
+     0.9999999999999998,
+     7.969233175881665e-09,
+     1.71026341211206e-08
+    ]
+   },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
@@ -48311,14 +48808,14 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 43.533987372857744,
-    "spread": 255.6862432703585
+    "ang": 43.53398704601279,
+    "spread": 1154.6651219648797
    },
    "type": "cam",
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose",
-   "audit": "ползунок под роликом H"
+   "audit": "губа ползунка на ролике H"
   },
   {
    "a": "H sleeve",
@@ -48342,8 +48839,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 43.533987372857744,
-    "spread": 246.190026038563
+    "ang": 43.53398704601279,
+    "spread": 5.40757846179629
    },
    "type": "cam",
    "fastener": null,
@@ -48361,21 +48858,34 @@
    "note": "",
    "range": {
     "travel": [
-     -10.000000000000039,
+     -10.000000000000009,
      0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -4.591768741085533e-15,
-     9.103828801926284e-15,
-     -0.9999999999999999
+     -4.536883229659222e-14,
+     2.731148640577885e-14,
+     -1.0
     ]
    },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "H slide H",
+   "b": "H slide return spring",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
   },
   {
    "a": "H slide H",
@@ -53636,7 +54146,7 @@
    "a": "case right wall 1",
    "b": "case standoff side +1 -360",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
    "note": "панель на упоре: винт М3 во вставку панели (ред. 0.14)",
@@ -53806,7 +54316,7 @@
    "a": "case right wall 1",
    "b": "insert M3 0137",
    "gap": 0.0,
-   "overlap": 16.605,
+   "overlap": 13.837,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -54051,7 +54561,7 @@
    "a": "case right wall 2",
    "b": "case standoff side +1 -80",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
    "note": "панель на упоре: винт М3 во вставку панели (ред. 0.14)",
@@ -54159,7 +54669,7 @@
    "a": "case right wall 2",
    "b": "insert M3 0138",
    "gap": 0.0,
-   "overlap": 15.498,
+   "overlap": 13.838,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -54498,7 +55008,7 @@
    "a": "case right wall 3",
    "b": "insert M3 0139",
    "gap": 0.0,
-   "overlap": 16.605,
+   "overlap": 13.838,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -54913,7 +55423,7 @@
    "a": "case left wall 1",
    "b": "insert M3 0140",
    "gap": 0.0,
-   "overlap": 16.605,
+   "overlap": 13.838,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -55174,7 +55684,7 @@
    "a": "case left wall 2",
    "b": "case standoff side -1 -80",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": true,
    "doc": "main.tex §«Физические проверки», «Крепёж» (ред. 0.14)",
    "note": "панель на упоре: винт М3 во вставку панели (ред. 0.14)",
@@ -55312,7 +55822,7 @@
    "a": "case left wall 2",
    "b": "insert M3 0141",
    "gap": 0.0,
-   "overlap": 15.498,
+   "overlap": 13.838,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -55741,7 +56251,7 @@
    "a": "case left wall 3",
    "b": "insert M3 0142",
    "gap": 0.0,
-   "overlap": 16.605,
+   "overlap": 13.838,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57194,7 +57704,7 @@
    "a": "case standoff side -1 -360",
    "b": "screw M3 0142",
    "gap": 0.0,
-   "overlap": 27.553,
+   "overlap": 23.765,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57208,7 +57718,7 @@
   {
    "a": "case standoff side -1 -360",
    "b": "insert M3 0142",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -57239,7 +57749,7 @@
    "a": "case standoff side +1 -360",
    "b": "screw M3 0137",
    "gap": 0.0,
-   "overlap": 27.553,
+   "overlap": 23.765,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57253,7 +57763,7 @@
   {
    "a": "case standoff side +1 -360",
    "b": "insert M3 0137",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -57284,7 +57794,7 @@
    "a": "case standoff side -1 -80",
    "b": "screw M3 0141",
    "gap": 0.0,
-   "overlap": 27.553,
+   "overlap": 23.765,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57298,7 +57808,7 @@
   {
    "a": "case standoff side -1 -80",
    "b": "insert M3 0141",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -57329,7 +57839,7 @@
    "a": "case standoff side +1 -80",
    "b": "screw M3 0138",
    "gap": 0.0,
-   "overlap": 27.553,
+   "overlap": 23.765,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57343,7 +57853,7 @@
   {
    "a": "case standoff side +1 -80",
    "b": "insert M3 0138",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -57389,7 +57899,7 @@
    "a": "case standoff side -1 20",
    "b": "screw M3 0140",
    "gap": 0.0,
-   "overlap": 27.553,
+   "overlap": 23.765,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57403,7 +57913,7 @@
   {
    "a": "case standoff side -1 20",
    "b": "insert M3 0140",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -57449,7 +57959,7 @@
    "a": "case standoff side +1 20",
    "b": "screw M3 0139",
    "gap": 0.0,
-   "overlap": 27.553,
+   "overlap": 23.765,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -57463,7 +57973,7 @@
   {
    "a": "case standoff side +1 20",
    "b": "insert M3 0139",
-   "gap": 0.0,
+   "gap": 0.05,
    "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
@@ -70727,7 +71237,7 @@
    "a": "screw M3 0139",
    "b": "insert M3 0139",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -70772,7 +71282,7 @@
    "a": "screw M3 0142",
    "b": "insert M3 0142",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": -0.0,
    "allow": false,
    "doc": "tools/model/fasteners.py (ред. 0.16b)",
    "note": "",
@@ -74519,6 +75029,66 @@
    "basis": "крепёж в модели: установочный винт M3×4 с плоским концом"
   },
   {
+   "a": "screw M3 0491",
+   "b": "insert M3 0491",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0492",
+   "b": "insert M3 0492",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x6",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×6 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0493",
+   "b": "insert M3 0493",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
+   "a": "screw M3 0494",
+   "b": "insert M3 0494",
+   "gap": 0.0,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "tools/model/fasteners.py (ред. 0.16b)",
+   "note": "",
+   "type": "rigid",
+   "fastener": "screwM3x8",
+   "status": "modeled",
+   "source": "auto:fastener",
+   "range": {},
+   "basis": "крепёж в модели: винт M3×8 с цилиндрической головкой"
+  },
+  {
    "a": "sheath Ab",
    "b": "sheath Rb",
    "gap": 0.2163,
@@ -74659,7 +75229,7 @@
    "doc": "",
    "note": "",
    "range": {
-    "trans": 12.000000003383974
+    "trans": 12.000000020703467
    },
    "type": "cam",
    "fastener": null,
@@ -74973,8 +75543,8 @@
    "doc": "",
    "note": "",
    "range": {
-    "ang": 43.5339873728578,
-    "spread": 295.302768413717
+    "ang": 43.53398704601281,
+    "spread": 17.08215990298923
    },
    "type": "cam",
    "fastener": null,

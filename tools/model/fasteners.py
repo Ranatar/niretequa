@@ -88,6 +88,11 @@ MANUAL = {
                                             a='spring barrel', b='barrel gear') for k_ in range(6)],
     ('spring barrel lid', 'spring barrel'): [dict(type='pt', size='M2', p=[226.0] + _ring(59.0, k_, 6), d=[-1.0, 0.0, 0.0], L=10, tA=2.5, csk=True, ears=[],
                                                   a='spring barrel lid', b='spring barrel') for k_ in range(6)],
+    # rev. 0.21: the lift fork's steel arms on its hub, inserts in the hub's side pieces; in front through the comb's foot too
+    ('lift fork arm +1', 'lift fork'): [dict(type='insert', size='M3', p=[x_, -43.8, 127.0527], d=[0.0, -1.0, 0.0], L=6, q=[x_, -45.8, 127.0527], li=4.0, tA=2.0, csk=False, ears=[],
+                                             a='lift fork arm +1', b='lift fork') for x_ in (-133.0, -108.0)],
+    ('lift fork comb', 'lift fork'): [dict(type='insert', size='M3', p=[x_, -80.4, 127.0527], d=[0.0, 1.0, 0.0], L=8, q=[x_, -75.4, 127.0527], li=4.0, tA=5.0, csk=False, ears=[],
+                                           a='lift fork comb', b='lift fork') for x_ in (-133.0, -108.0)],
     # rev. 0.20: the lift collar's keeper on the shuttle's web
     ('lift collar keeper', 'shuttle'): _keeper_screws(),
     # rev. 0.19: the rear barrel (parts.REAR): its lid; its bottom to the winding gear, heads flush inside, threads in the
