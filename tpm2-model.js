@@ -1231,7 +1231,7 @@ async function loadModel() {
       f = Math.abs(c - HOMEP) > 1e-9 ? d / (c - HOMEP) : st.phi ? camLift('out', st.phi) : 0; // rev. 0.11: a space (pos 5) still drives the tree
     } else {
       const d = st.row - C.REST_ROW;
-      c = any ? cb : d > 1e-9 ? C.NROWS - 1 : 0;
+      c = any || st.phi ? cb : d > 1e-9 ? C.NROWS - 1 : 0; // rev. 0.21: in a cycle no bits is row 0
       f = d / (c - C.REST_ROW);
     }
     f = Math.min(Math.max(f, 0), 1);
@@ -1560,7 +1560,7 @@ async function loadModel() {
             k = (y1 - (st.pos - HOMEP) * C.TAPE - y0) / (y1 - y0);
           return base.multiply(T(0, y0, 0)).multiply(new M().makeScale(1, k, 1)).multiply(T(0, -y0, 0));
         }
-        if (m.s === 'fork') return base.multiply(rY(-Math.atan((lift - C.LIFT_MIN) / 150), C.FORK[0], C.FORK[1]));
+        if (m.s === 'fork') return base.multiply(rY(-Math.asin(Math.min(1, (lift - C.LIFT_MIN) / C.FORK[2])), C.FORK[0], C.FORK[1]));
         if (m.s === 'collar') return base.multiply(T(0, 0, lift - C.LIFT_MIN));
         if (m.s === 'detent') return base.multiply(T(-3 * st.detent, 0, 0));
         if (m.s === 'detlink') return base.multiply(T(0, 0, C.DET_RISE * st.detent));
