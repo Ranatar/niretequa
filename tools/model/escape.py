@@ -466,12 +466,12 @@ def parts(st, Part, COL, cached):
         s_ = s_ + box(c[0] - hw - 0.8, c[0] + hw + 0.8, c[1] - hw - 0.8, c[1] + hw + 0.8, z1_ - 0.01, SC['boss'])   # over the pawl's top
         s_ = s_ - box(c[0] - hw, c[0] + hw, c[1] - hw, c[1] + hw, z1_ - 0.2, SC['boss'] + 1)
         l0, l1, la0, la1 = SC['lug']
-        s_ = s_ + sec(l0, l1, la0, la1, z0_, z1_)
+        s_ = s_ + sec(l0 - 0.3, l1, la0, la1, z0_, z1_)     # rev. 0.22: into the sector's body: end to end it left a seam of no thickness
         for r_w, a_w in SC['wires']:
             cw = P2(r_w, a_w)
             s_ = s_ - zcyl(cw[0], cw[1], z0_ - 1, z1_ + 1, 0.6, 12)
         return s_
-    add('memory ratchet sector', 'print', cached('escMS17b', msector).translate((0, 0, sd)), (110, 112, 120), 'esc_msector', 'PETG',
+    add('memory ratchet sector', 'print', cached('escMS22', msector).translate((0, 0, sd)), (110, 112, 120), 'esc_msector', 'PETG',
         'храповой сектор M (шаг 6°): висит на квадратном стержне сквозь верхнюю плиту, пружиной прижат головкой к плите; тросы R и Rb '
         'поднимают его на 1,6 мм с собачки M (ред. 0.17)', 'msector')
     r_, a_, hw = SC['stem']; c = P2(r_, a_)

@@ -4,7 +4,7 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.21a
+VERSION=0.22
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -209,9 +209,10 @@ web-single: gen/web/tpm2-model-single.html
 gen/web-plain/tpm2-model.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
 	mkdir -p gen/web-plain && $(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web-plain/tpm2-model.html --plain
 web-plain: gen/web-plain/tpm2-model.html
-# rev. 0.21: the turned metal parts as STEP with true cylinders (needs: pip install cadquery-ocp); not in 'all'
+# rev. 0.21, 0.22: the turned metal, then the printed parts, as STEP with true cylinders and curves (needs: pip install cadquery-ocp); not in 'all'
 step:
 	$(PY) tools/step/stepout.py gen/step
+	$(PY) tools/step/printed.py gen/step
 stl: gen/fdm/stamps/stamps.json
 model: $(T)/tab_model_buy.tex
 

@@ -1,6 +1,6 @@
 """rev. 0.21: the bought and turned metal parts as STEP, their round faces real cylinders and cones (OpenCascade), not the
 facets of the model's meshes. First stage: shafts, axles, rods, pins, tubes, rings, screws, set screws, inserts, washers -- the
-bodies of revolution. Second stage (not here): the printed parts.
+bodies of revolution. Second stage: the printed parts and what is left here (printed.py).
 
 How: a mesh body is taken apart along its axis (tried: x, y, z, its axes of inertia). A half-plane through the axis cuts its
 profile (r, z); a radius cut across a facet is put back on the polygon's vertex (the model draws a circle of radius r as a
@@ -336,7 +336,7 @@ def main():
         c = tool.AddComponent(root, label[k], TopLoc_Location(trsf(R, o))); TDataStd_Name.Set_s(c, TCollection_ExtendedString(name)); n += 1
     tool.UpdateAssemblies()
     w = STEPCAFControl_Writer(); w.SetNameMode(True); w.Transfer(doc, STEPControl_AsIs); w.Write(os.path.join(out, 'hardware.step'))
-    rep = dict(shapes=len(rows), bodies=n, parts=rows, left={k: dict(n=len(v), why=v[0][1], first=v[0][0]) for k, v in sorted(left.items())})
+    rep = dict(shapes=len(rows), bodies=n, parts=rows, left={k: dict(n=len(v), why=v[0][1], first=v[0][0], names=sorted({q[0] for q in v})) for k, v in sorted(left.items())})
     # the file read back: as many solids, as much steel
     from OCP.STEPControl import STEPControl_Reader
     rd = STEPControl_Reader(); rd.ReadFile(os.path.join(out, 'hardware.step')); rd.TransferRoots(); sh = rd.OneShape()
