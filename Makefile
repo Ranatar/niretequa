@@ -206,6 +206,9 @@ web-single: gen/web/tpm2-model-single.html
 gen/web-plain/tpm2-model.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
 	mkdir -p gen/web-plain && $(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web-plain/tpm2-model.html --plain
 web-plain: gen/web-plain/tpm2-model.html
+# rev. 0.21: the turned metal parts as STEP with true cylinders (needs: pip install cadquery-ocp); not in 'all'
+step:
+	$(PY) tools/step/stepout.py gen/step
 stl: gen/fdm/stamps/stamps.json
 model: $(T)/tab_model_buy.tex
 
@@ -214,4 +217,4 @@ pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
 	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json gen/assembly/order.json $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
-.PHONY: all doc pages web web-single web-plain stl model physics pack clean assembly
+.PHONY: all doc pages web web-single web-plain stl step model physics pack clean assembly

@@ -1,0 +1,3878 @@
+{
+ "shapes": 217,
+ "bodies": 1233,
+ "parts": [
+  {
+   "file": "608.step",
+   "bom": "608",
+   "n": 2,
+   "length": 7.0,
+   "diameter": 22.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 2305.543,
+   "over_mesh": 1.0057,
+   "off_mm": 0.0,
+   "first": "bearing 608 z80"
+  },
+  {
+   "file": "LM8UU.step",
+   "bom": "LM8UU",
+   "n": 4,
+   "length": 15.0,
+   "diameter": 14.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 1536.121,
+   "over_mesh": 1.0115,
+   "off_mm": 0.0,
+   "first": "carriage bushing -1 92"
+  },
+  {
+   "file": "bell_cup_10.step",
+   "bom": "bell_cup_10",
+   "n": 1,
+   "length": 8.0,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 190.406,
+   "over_mesh": 1.0065,
+   "off_mm": 4e-05,
+   "first": "bell cup"
+  },
+  {
+   "file": "bowden_end.step",
+   "bom": "bowden_end",
+   "n": 5,
+   "length": 5.55,
+   "diameter": 2.5,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 23.713,
+   "over_mesh": 1.0201,
+   "off_mm": 1e-05,
+   "first": "read sheath stop W"
+  },
+  {
+   "file": "bowden_end_2.step",
+   "bom": "bowden_end",
+   "n": 3,
+   "length": 3.0,
+   "diameter": 2.5,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 12.818,
+   "over_mesh": 1.0384,
+   "off_mm": 0.0,
+   "first": "read slide sheath stop B"
+  },
+  {
+   "file": "bowden_end_3.step",
+   "bom": "bowden_end",
+   "n": 2,
+   "length": 5.0,
+   "diameter": 3.6,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 50.894,
+   "over_mesh": 1.0472,
+   "off_mm": 1e-05,
+   "first": "H cable end O"
+  },
+  {
+   "file": "bowden_end_4.step",
+   "bom": "bowden_end",
+   "n": 1,
+   "length": 3.0,
+   "diameter": 2.5,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 14.726,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "H cable end N"
+  },
+  {
+   "file": "bowden_end_5.step",
+   "bom": "bowden_end",
+   "n": 1,
+   "length": 5.0,
+   "diameter": 3.7,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 53.761,
+   "over_mesh": 1.0262,
+   "off_mm": 1e-05,
+   "first": "shift cable end"
+  },
+  {
+   "file": "bushing6.step",
+   "bom": "bushing6",
+   "n": 1,
+   "length": 14.0,
+   "diameter": 9.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 494.801,
+   "over_mesh": 1.0001,
+   "off_mm": 0.0,
+   "first": "shuttle bushing"
+  },
+  {
+   "file": "cable_end.step",
+   "bom": "cable_end",
+   "n": 2,
+   "length": 6.1,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 7.861,
+   "over_mesh": 1.0594,
+   "off_mm": 0.00012,
+   "first": "dog release wire end"
+  },
+  {
+   "file": "cable_end_2.step",
+   "bom": "cable_end",
+   "n": 2,
+   "length": 13.5,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 10.709,
+   "over_mesh": 1.0595,
+   "off_mm": 3e-05,
+   "first": "A wire end"
+  },
+  {
+   "file": "cable_end_3.step",
+   "bom": "cable_end",
+   "n": 2,
+   "length": 19.8,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 13.133,
+   "over_mesh": 1.0686,
+   "off_mm": 0.00012,
+   "first": "R wire end"
+  },
+  {
+   "file": "cable_end_4.step",
+   "bom": "cable_end",
+   "n": 1,
+   "length": 10.15,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 8.588,
+   "over_mesh": 1.0635,
+   "off_mm": 7e-05,
+   "first": "W latch wire anchor"
+  },
+  {
+   "file": "cable_end_5.step",
+   "bom": "cable_end",
+   "n": 1,
+   "length": 9.15,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 8.305,
+   "over_mesh": 1.062,
+   "off_mm": 0.00019,
+   "first": "margin lock wire anchor"
+  },
+  {
+   "file": "cable_end_6.step",
+   "bom": "cable_end",
+   "n": 1,
+   "length": 22.3,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 14.096,
+   "over_mesh": 1.0714,
+   "off_mm": 0.00011,
+   "first": "G wire end"
+  },
+  {
+   "file": "cfrod2x160.step",
+   "bom": "cfrod2x160",
+   "n": 1,
+   "length": 151.4,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 475.637,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "escapement rod X"
+  },
+  {
+   "file": "disc31x3.step",
+   "bom": "disc31x3",
+   "n": 1,
+   "length": 3.2,
+   "diameter": 31.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 2392.637,
+   "over_mesh": 1.0026,
+   "off_mm": 0.0,
+   "first": "governor flywheel"
+  },
+  {
+   "file": "eclip1_2.step",
+   "bom": "eclip1_2",
+   "n": 1,
+   "length": 0.4,
+   "diameter": 2.6,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 1.671,
+   "over_mesh": 1.0152,
+   "off_mm": 1e-05,
+   "first": "line space pawl clip"
+  },
+  {
+   "file": "eclip1_5.step",
+   "bom": "eclip1_5",
+   "n": 3,
+   "length": 0.4,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 3.83,
+   "over_mesh": 1.0224,
+   "off_mm": 1e-05,
+   "first": "hammer sear clip"
+  },
+  {
+   "file": "eclip1_5_2.step",
+   "bom": "eclip1_5",
+   "n": 1,
+   "length": 0.4,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 3.77,
+   "over_mesh": 1.0194,
+   "off_mm": 0.0,
+   "first": "bell axle clip"
+  },
+  {
+   "file": "eclip1_5_3.step",
+   "bom": "eclip1_5",
+   "n": 1,
+   "length": 0.4,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 4.32,
+   "over_mesh": 1.0228,
+   "off_mm": 0.0,
+   "first": "back pawl clip"
+  },
+  {
+   "file": "eclip1_5_4.step",
+   "bom": "eclip1_5",
+   "n": 1,
+   "length": 0.5,
+   "diameter": 5.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 8.812,
+   "over_mesh": 1.0166,
+   "off_mm": 0.0,
+   "first": "read lock axle clip"
+  },
+  {
+   "file": "eclip2_3.step",
+   "bom": "eclip2_3",
+   "n": 2,
+   "length": 0.4,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 9.648,
+   "over_mesh": 1.015,
+   "off_mm": 0.0,
+   "first": "return lever clip"
+  },
+  {
+   "file": "eclip2_3_2.step",
+   "bom": "eclip2_3",
+   "n": 1,
+   "length": 0.5,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 12.06,
+   "over_mesh": 1.009,
+   "off_mm": 1e-05,
+   "first": "carriage motor pulley clip"
+  },
+  {
+   "file": "eclip2_3_3.step",
+   "bom": "eclip2_3",
+   "n": 1,
+   "length": 0.6,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 14.25,
+   "over_mesh": 1.011,
+   "off_mm": 0.0,
+   "first": "stop carrier rod clip 0"
+  },
+  {
+   "file": "eclip3_2.step",
+   "bom": "eclip3_2",
+   "n": 2,
+   "length": 0.6,
+   "diameter": 7.2,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 16.889,
+   "over_mesh": 1.0051,
+   "off_mm": 0.0,
+   "first": "lever pivot clip -1"
+  },
+  {
+   "file": "eclip3_2_2.step",
+   "bom": "eclip3_2",
+   "n": 1,
+   "length": 0.7,
+   "diameter": 9.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 35.911,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "lift fork pin clip"
+  },
+  {
+   "file": "eclip5.step",
+   "bom": "eclip5",
+   "n": 1,
+   "length": 0.7,
+   "diameter": 11.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 52.779,
+   "over_mesh": 1.0051,
+   "off_mm": 1e-05,
+   "first": "carriage motor arbor clip"
+  },
+  {
+   "file": "eclip7.step",
+   "bom": "eclip7",
+   "n": 1,
+   "length": 0.8,
+   "diameter": 14.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 92.363,
+   "over_mesh": 1.0067,
+   "off_mm": 0.0,
+   "first": "winding crank clip"
+  },
+  {
+   "file": "eclip8.step",
+   "bom": "eclip8",
+   "n": 2,
+   "length": 1.0,
+   "diameter": 18.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 190.852,
+   "over_mesh": 1.0048,
+   "off_mm": 1e-05,
+   "first": "barrel arbor clip front"
+  },
+  {
+   "file": "gov_collar.step",
+   "bom": "gov_collar",
+   "n": 1,
+   "length": 1.5,
+   "diameter": 13.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 187.777,
+   "over_mesh": 1.0015,
+   "off_mm": 0.0,
+   "first": "governor sliding collar"
+  },
+  {
+   "file": "gov_collar_fix.step",
+   "bom": "gov_collar_fix",
+   "n": 1,
+   "length": 1.3,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 92.29,
+   "over_mesh": 1.0044,
+   "off_mm": 0.0,
+   "first": "governor fixed collar"
+  },
+  {
+   "file": "grubM2x5.step",
+   "bom": "grubM2x5",
+   "n": 3,
+   "length": 5.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 15.077,
+   "over_mesh": 1.0273,
+   "off_mm": 0.0,
+   "first": "grub M2 0037"
+  },
+  {
+   "file": "grubM2x5_2.step",
+   "bom": "grubM2x5",
+   "n": 1,
+   "length": 5.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 15.077,
+   "over_mesh": 1.0273,
+   "off_mm": 1e-05,
+   "first": "grub M2 0039"
+  },
+  {
+   "file": "grubM3x12.step",
+   "bom": "grubM3x12",
+   "n": 2,
+   "length": 12.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 82.095,
+   "over_mesh": 1.0271,
+   "off_mm": 0.0,
+   "first": "grub M3 0051"
+  },
+  {
+   "file": "grubM3x20.step",
+   "bom": "grubM3x20",
+   "n": 1,
+   "length": 17.95,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 126.881,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "zero stop screw"
+  },
+  {
+   "file": "grubM3x20_2.step",
+   "bom": "grubM3x20",
+   "n": 1,
+   "length": 20.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 138.644,
+   "over_mesh": 1.0267,
+   "off_mm": 0.0,
+   "first": "grub M3 0202"
+  },
+  {
+   "file": "grubM3x20_3.step",
+   "bom": "grubM3x20",
+   "n": 1,
+   "length": 20.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 138.644,
+   "over_mesh": 1.0267,
+   "off_mm": 0.0,
+   "first": "grub M3 0376"
+  },
+  {
+   "file": "grubM3x25.step",
+   "bom": "grubM3x25",
+   "n": 99,
+   "length": 25.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 173.987,
+   "over_mesh": 1.048,
+   "off_mm": 0.0,
+   "first": "grub k00 R0"
+  },
+  {
+   "file": "grubM3x4.step",
+   "bom": "grubM3x4",
+   "n": 2,
+   "length": 4.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 25.546,
+   "over_mesh": 1.029,
+   "off_mm": 0.0,
+   "first": "grub M3 0455"
+  },
+  {
+   "file": "grubM3x4_2.step",
+   "bom": "grubM3x4",
+   "n": 1,
+   "length": 4.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 25.546,
+   "over_mesh": 1.029,
+   "off_mm": 0.0,
+   "first": "grub M3 0053"
+  },
+  {
+   "file": "grubM3x6.step",
+   "bom": "grubM3x6",
+   "n": 2,
+   "length": 6.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 39.684,
+   "over_mesh": 1.0506,
+   "off_mm": 0.0,
+   "first": "grub space4 W0"
+  },
+  {
+   "file": "grubM3x8.step",
+   "bom": "grubM3x8",
+   "n": 4,
+   "length": 8.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 53.821,
+   "over_mesh": 1.0497,
+   "off_mm": 0.0,
+   "first": "grub space6 W0"
+  },
+  {
+   "file": "grubM3x8_2.step",
+   "bom": "grubM3x8",
+   "n": 3,
+   "length": 8.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1
+   },
+   "volume": 53.821,
+   "over_mesh": 1.0275,
+   "off_mm": 0.0,
+   "first": "grub M3 0406"
+  },
+  {
+   "file": "idler8x3.step",
+   "bom": "idler8x3",
+   "n": 1,
+   "length": 3.5,
+   "diameter": 8.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 175.929,
+   "over_mesh": 1.0065,
+   "off_mm": 0.0,
+   "first": "rotate tape idler"
+  },
+  {
+   "file": "insertM2x4.step",
+   "bom": "insertM2x4",
+   "n": 14,
+   "length": 4.0,
+   "diameter": 3.2,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 19.604,
+   "over_mesh": 1.0023,
+   "off_mm": 1e-05,
+   "first": "insert M2 0037"
+  },
+  {
+   "file": "insertM3x3.step",
+   "bom": "insertM3x3",
+   "n": 14,
+   "length": 3.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 16.493,
+   "over_mesh": 0.9933,
+   "off_mm": 0.0,
+   "first": "insert M3 0136"
+  },
+  {
+   "file": "insertM3x3_2.step",
+   "bom": "insertM3x3",
+   "n": 2,
+   "length": 3.0,
+   "diameter": 3.6,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 12.064,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "font ring inserts"
+  },
+  {
+   "file": "insertM3x4.step",
+   "bom": "insertM3x4",
+   "n": 61,
+   "length": 4.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 21.991,
+   "over_mesh": 0.9933,
+   "off_mm": 1e-05,
+   "first": "insert M3 0076"
+  },
+  {
+   "file": "insertM3x5.step",
+   "bom": "insertM3x5",
+   "n": 169,
+   "length": 5.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 27.489,
+   "over_mesh": 0.9933,
+   "off_mm": 3e-05,
+   "first": "insert M3 0034"
+  },
+  {
+   "file": "pin1_5x5.step",
+   "bom": "pin1_5x5",
+   "n": 1,
+   "length": 5.3,
+   "diameter": 1.5,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 9.366,
+   "over_mesh": 1.069,
+   "off_mm": 1e-05,
+   "first": "line space pawl pin"
+  },
+  {
+   "file": "pin1_5x5_5.step",
+   "bom": "pin1_5x5_5",
+   "n": 1,
+   "length": 5.4,
+   "diameter": 1.5,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 9.543,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "escapement stop finger pin"
+  },
+  {
+   "file": "pin1_8x4_5.step",
+   "bom": "pin1_8x4_5",
+   "n": 1,
+   "length": 4.35,
+   "diameter": 1.8,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 11.069,
+   "over_mesh": 1.0472,
+   "off_mm": 1e-05,
+   "first": "O rod A pin"
+  },
+  {
+   "file": "pin1x12.step",
+   "bom": "pin1x12",
+   "n": 1,
+   "length": 11.8,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 9.268,
+   "over_mesh": 1.069,
+   "off_mm": 0.0,
+   "first": "read slide pulley pin B"
+  },
+  {
+   "file": "pin1x2.step",
+   "bom": "pin1x2",
+   "n": 1,
+   "length": 1.98,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 1.555,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "escapement stop finger cap pin"
+  },
+  {
+   "file": "pin1x3.step",
+   "bom": "pin1x3",
+   "n": 4,
+   "length": 2.6,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.042,
+   "over_mesh": 1.069,
+   "off_mm": 0.0,
+   "first": "reading cord hanger pin -1 0"
+  },
+  {
+   "file": "pin1x4.step",
+   "bom": "pin1x4",
+   "n": 1,
+   "length": 4.0,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 3.142,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "M coupling lever pin"
+  },
+  {
+   "file": "pin1x5_head.step",
+   "bom": "pin1x5_head",
+   "n": 1,
+   "length": 5.55,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 5.184,
+   "over_mesh": 1.0643,
+   "off_mm": 0.00023,
+   "first": "H slide pulley pin"
+  },
+  {
+   "file": "pin1x6.step",
+   "bom": "pin1x6",
+   "n": 6,
+   "length": 3.2,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.513,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "read pulley pin D W"
+  },
+  {
+   "file": "pin1x6_2.step",
+   "bom": "pin1x6",
+   "n": 2,
+   "length": 2.35,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 1.846,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "read pulley pin A C"
+  },
+  {
+   "file": "pin1x6_3.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 2.212,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 1.737,
+   "over_mesh": 1.0475,
+   "off_mm": 1e-05,
+   "first": "read pulley pin A W"
+  },
+  {
+   "file": "pin1x6_4.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 3.514,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.76,
+   "over_mesh": 1.0471,
+   "off_mm": 0.00012,
+   "first": "read pulley pin C W"
+  },
+  {
+   "file": "pin1x6_5.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 2.524,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 1.982,
+   "over_mesh": 1.047,
+   "off_mm": 0.00026,
+   "first": "read pulley pin A B"
+  },
+  {
+   "file": "pin1x6_6.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 3.522,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.766,
+   "over_mesh": 1.0474,
+   "off_mm": 1e-05,
+   "first": "read pulley pin C B"
+  },
+  {
+   "file": "pin1x6_7.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 3.122,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.452,
+   "over_mesh": 1.0469,
+   "off_mm": 0.00048,
+   "first": "read pulley pin C C"
+  },
+  {
+   "file": "pin1x6_8.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 3.128,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.457,
+   "over_mesh": 1.0473,
+   "off_mm": 1e-05,
+   "first": "read pulley pin C H"
+  },
+  {
+   "file": "pin1x6_9.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 2.756,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.165,
+   "over_mesh": 1.0474,
+   "off_mm": 1e-05,
+   "first": "read pulley pin A R"
+  },
+  {
+   "file": "pin1x6_10.step",
+   "bom": "pin1x6",
+   "n": 1,
+   "length": 3.57,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2.804,
+   "over_mesh": 1.0473,
+   "off_mm": 1e-05,
+   "first": "read pulley pin C R"
+  },
+  {
+   "file": "pin1x8.step",
+   "bom": "pin1x8",
+   "n": 1,
+   "length": 7.7,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 6.048,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "bell finger pin"
+  },
+  {
+   "file": "pin2_4x10.step",
+   "bom": "pin2_4x10",
+   "n": 1,
+   "length": 10.4,
+   "diameter": 2.4,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 47.048,
+   "over_mesh": 1.0065,
+   "off_mm": 1e-05,
+   "first": "lift push rod pin"
+  },
+  {
+   "file": "pin2_4x8.step",
+   "bom": "pin2_4x8",
+   "n": 1,
+   "length": 7.5,
+   "diameter": 2.4,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 33.929,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "lift push rod cross pin"
+  },
+  {
+   "file": "pin2x10.step",
+   "bom": "pin2x10",
+   "n": 1,
+   "length": 9.7,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 30.473,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "slide return spring pin"
+  },
+  {
+   "file": "pin2x13.step",
+   "bom": "pin2x13",
+   "n": 1,
+   "length": 13.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 40.841,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "lift bellcrank axle"
+  },
+  {
+   "file": "pin2x14.step",
+   "bom": "pin2x14",
+   "n": 1,
+   "length": 14.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 43.982,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "cycle stop arm pin"
+  },
+  {
+   "file": "pin2x14_2.step",
+   "bom": "pin2x14",
+   "n": 1,
+   "length": 13.7,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 43.04,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "cycle stop latch pin"
+  },
+  {
+   "file": "pin2x16.step",
+   "bom": "pin2x16",
+   "n": 2,
+   "length": 16.5,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 51.836,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "rotate drive bellcrank axle"
+  },
+  {
+   "file": "pin2x3.step",
+   "bom": "pin2x3",
+   "n": 74,
+   "length": 3.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 9.425,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "lever lap pin k10 1"
+  },
+  {
+   "file": "pin2x4.step",
+   "bom": "pin2x4",
+   "n": 2,
+   "length": 3.7,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 11.624,
+   "over_mesh": 1.0065,
+   "off_mm": 1e-05,
+   "first": "lift fork arm pin -1"
+  },
+  {
+   "file": "pin2x5_5.step",
+   "bom": "pin2x5_5",
+   "n": 1,
+   "length": 5.468,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 17.178,
+   "over_mesh": 1.0473,
+   "off_mm": 0.0,
+   "first": "margin lock pin"
+  },
+  {
+   "file": "pin2x6.step",
+   "bom": "pin2x6",
+   "n": 23,
+   "length": 5.8,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 18.221,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "hammer sear pin"
+  },
+  {
+   "file": "pin2x6_2.step",
+   "bom": "pin2x6",
+   "n": 2,
+   "length": 6.3,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 19.792,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "winding ratchet pin -1"
+  },
+  {
+   "file": "pin2x8.step",
+   "bom": "pin2x8",
+   "n": 1,
+   "length": 6.5,
+   "diameter": 2.4,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 29.405,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "lift output pin"
+  },
+  {
+   "file": "pin2x8_2.step",
+   "bom": "pin2x8",
+   "n": 1,
+   "length": 5.4,
+   "diameter": 2.4,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 24.429,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "bksp tail pin"
+  },
+  {
+   "file": "pin2x8_3.step",
+   "bom": "pin2x8",
+   "n": 1,
+   "length": 8.4,
+   "diameter": 2.4,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 38.001,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "back tail pin"
+  },
+  {
+   "file": "pin2x8_4.step",
+   "bom": "pin2x8",
+   "n": 1,
+   "length": 6.9,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 21.677,
+   "over_mesh": 1.0472,
+   "off_mm": 1e-05,
+   "first": "cycle trip pin"
+  },
+  {
+   "file": "pin3_step.step",
+   "bom": "pin3_step",
+   "n": 1,
+   "length": 9.05,
+   "diameter": 5.2,
+   "surfaces": {
+    "Plane": 4,
+    "Cylinder": 3
+   },
+   "volume": 77.431,
+   "over_mesh": 1.0416,
+   "off_mm": 0.00014,
+   "first": "line space rack pin"
+  },
+  {
+   "file": "pin3x12.step",
+   "bom": "pin3x12",
+   "n": 2,
+   "length": 10.9,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 77.048,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "return rocker pin rotate"
+  },
+  {
+   "file": "pin3x12_2.step",
+   "bom": "pin3x12",
+   "n": 1,
+   "length": 4.9,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 34.636,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "rotate tape idler post"
+  },
+  {
+   "file": "pin3x14.step",
+   "bom": "pin3x14",
+   "n": 1,
+   "length": 14.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 98.96,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "detent pawl peg"
+  },
+  {
+   "file": "pin3x15.step",
+   "bom": "pin3x15",
+   "n": 1,
+   "length": 8.7,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 61.497,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "return lever pivot"
+  },
+  {
+   "file": "pin3x17.step",
+   "bom": "pin3x17",
+   "n": 7,
+   "length": 16.5,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 120.904,
+   "over_mesh": 1.0452,
+   "off_mm": 0.00021,
+   "first": "rotate latch pin r1"
+  },
+  {
+   "file": "pin3x18.step",
+   "bom": "pin3x18",
+   "n": 1,
+   "length": 18.0,
+   "diameter": 7.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 174.358,
+   "over_mesh": 1.0213,
+   "off_mm": 0.00047,
+   "first": "read lock pin"
+  },
+  {
+   "file": "pin3x22.step",
+   "bom": "pin3x22",
+   "n": 1,
+   "length": 22.0,
+   "diameter": 7.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 202.633,
+   "over_mesh": 1.022,
+   "off_mm": 6e-05,
+   "first": "hammer lock pin"
+  },
+  {
+   "file": "pin3x26.step",
+   "bom": "pin3x26",
+   "n": 1,
+   "length": 26.5,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 187.317,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "carriage motor pulley pin"
+  },
+  {
+   "file": "pin3x28.step",
+   "bom": "pin3x28",
+   "n": 1,
+   "length": 28.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 197.92,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "reading arm rest"
+  },
+  {
+   "file": "pin3x32.step",
+   "bom": "pin3x32",
+   "n": 2,
+   "length": 31.6,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 223.367,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "chain wheel pin front"
+  },
+  {
+   "file": "pin3x8.step",
+   "bom": "pin3x8",
+   "n": 3,
+   "length": 5.4,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 38.17,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "font ring dowels"
+  },
+  {
+   "file": "pin3x8_2.step",
+   "bom": "pin3x8",
+   "n": 1,
+   "length": 7.5,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 53.014,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "reading arm dowel"
+  },
+  {
+   "file": "pin3x9.step",
+   "bom": "pin3x9",
+   "n": 1,
+   "length": 9.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 63.617,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "ribbon vibrator peg"
+  },
+  {
+   "file": "pin4x30_M4.step",
+   "bom": "pin4x30_M4",
+   "n": 1,
+   "length": 30.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 376.991,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "reading arm pin"
+  },
+  {
+   "file": "pin5x21.step",
+   "bom": "pin5x21",
+   "n": 2,
+   "length": 21.0,
+   "diameter": 5.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 412.334,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "ribbon spindle -1"
+  },
+  {
+   "file": "pinch7.step",
+   "bom": "pinch7",
+   "n": 2,
+   "length": 12.0,
+   "diameter": 7.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 427.791,
+   "over_mesh": 1.0104,
+   "off_mm": 1e-05,
+   "first": "pinch roller -1"
+  },
+  {
+   "file": "pulley10x4_bearing.step",
+   "bom": "pulley10x4_bearing",
+   "n": 1,
+   "length": 4.0,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 283.969,
+   "over_mesh": 1.0044,
+   "off_mm": 1e-05,
+   "first": "carriage motor pulley"
+  },
+  {
+   "file": "rivet1_2x6.step",
+   "bom": "rivet1_2x6",
+   "n": 1,
+   "length": 5.9,
+   "diameter": 2.2,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 7.741,
+   "over_mesh": 1.0472,
+   "off_mm": 0.00047,
+   "first": "ribbon link rivet"
+  },
+  {
+   "file": "rivet1_5x8.step",
+   "bom": "rivet1_5x8",
+   "n": 1,
+   "length": 7.3,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 15.286,
+   "over_mesh": 1.0472,
+   "off_mm": 0.00046,
+   "first": "row detent roller axle"
+  },
+  {
+   "file": "rivet2x9.step",
+   "bom": "rivet2x9",
+   "n": 1,
+   "length": 9.8,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 37.347,
+   "over_mesh": 1.0396,
+   "off_mm": 0.00027,
+   "first": "W latch axle"
+  },
+  {
+   "file": "rod10x90.step",
+   "bom": "rod10x90",
+   "n": 1,
+   "length": 88.5,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 6950.774,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "barrel arbor"
+  },
+  {
+   "file": "rod10x90_2.step",
+   "bom": "rod10x90",
+   "n": 1,
+   "length": 90.0,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 7068.583,
+   "over_mesh": 1.0115,
+   "off_mm": 0.0,
+   "first": "rear arbor"
+  },
+  {
+   "file": "rod1x46.step",
+   "bom": "rod1x46",
+   "n": 8,
+   "length": 46.8,
+   "diameter": 1.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 36.757,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "feeler guide rod W -1"
+  },
+  {
+   "file": "rod2x10.step",
+   "bom": "rod2x10",
+   "n": 2,
+   "length": 7.5,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 23.562,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "read rocker axle"
+  },
+  {
+   "file": "rod2x10_2.step",
+   "bom": "rod2x10",
+   "n": 1,
+   "length": 9.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 28.274,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "hammer lock axle"
+  },
+  {
+   "file": "rod2x10_3.step",
+   "bom": "rod2x10",
+   "n": 1,
+   "length": 9.05,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 28.431,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "read lock axle"
+  },
+  {
+   "file": "rod2x12.step",
+   "bom": "rod2x12",
+   "n": 1,
+   "length": 11.3,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 35.5,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "back switch axle"
+  },
+  {
+   "file": "rod2x22.step",
+   "bom": "rod2x22",
+   "n": 1,
+   "length": 22.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 69.115,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "carriage release axle"
+  },
+  {
+   "file": "rod2x248.step",
+   "bom": "rod2x248",
+   "n": 1,
+   "length": 248.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 779.115,
+   "over_mesh": 1.0262,
+   "off_mm": 1e-05,
+   "first": "pinch roller shaft"
+  },
+  {
+   "file": "rod2x28_head.step",
+   "bom": "rod2x28_head",
+   "n": 2,
+   "length": 28.0,
+   "diameter": 3.5,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 93.148,
+   "over_mesh": 1.0254,
+   "off_mm": 0.00023,
+   "first": "finger guard rod 1"
+  },
+  {
+   "file": "rod2x40.step",
+   "bom": "rod2x40",
+   "n": 1,
+   "length": 40.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 125.664,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "esc follower axle"
+  },
+  {
+   "file": "rod2x6.step",
+   "bom": "rod2x6",
+   "n": 1,
+   "length": 5.6,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 17.593,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "margin lock axle"
+  },
+  {
+   "file": "rod3x12.step",
+   "bom": "rod3x12",
+   "n": 1,
+   "length": 11.3,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 79.875,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "bksp rocker axle"
+  },
+  {
+   "file": "rod3x12_2.step",
+   "bom": "rod3x12",
+   "n": 1,
+   "length": 8.3,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 58.669,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "back rocker axle"
+  },
+  {
+   "file": "rod3x20.step",
+   "bom": "rod3x20",
+   "n": 5,
+   "length": 8.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 56.549,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "O rocker pin"
+  },
+  {
+   "file": "rod3x20_2.step",
+   "bom": "rod3x20",
+   "n": 1,
+   "length": 9.2,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 65.031,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "stop bellcrank pin"
+  },
+  {
+   "file": "rod3x20_3.step",
+   "bom": "rod3x20",
+   "n": 1,
+   "length": 16.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 113.097,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "stop selector pin"
+  },
+  {
+   "file": "rod3x20_4.step",
+   "bom": "rod3x20",
+   "n": 1,
+   "length": 11.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 77.754,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "O bellcrank pin"
+  },
+  {
+   "file": "rod3x21.step",
+   "bom": "rod3x21",
+   "n": 1,
+   "length": 21.7,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 153.388,
+   "over_mesh": 1.0166,
+   "off_mm": 1e-05,
+   "first": "M coupling fork rod"
+  },
+  {
+   "file": "rod3x23.step",
+   "bom": "rod3x23",
+   "n": 1,
+   "length": 22.6,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 159.75,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "memory pawl shaft"
+  },
+  {
+   "file": "rod3x25.step",
+   "bom": "rod3x25",
+   "n": 1,
+   "length": 24.4,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 172.473,
+   "over_mesh": 1.0115,
+   "off_mm": 0.0,
+   "first": "memory zero stop"
+  },
+  {
+   "file": "rod3x27.step",
+   "bom": "rod3x27",
+   "n": 2,
+   "length": 26.8,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 189.438,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "ribbon vibrator guide pin -1"
+  },
+  {
+   "file": "rod3x30.step",
+   "bom": "rod3x30",
+   "n": 8,
+   "length": 29.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 204.989,
+   "over_mesh": 1.0262,
+   "off_mm": 1e-05,
+   "first": "bail R guides -1"
+  },
+  {
+   "file": "rod3x30_2.step",
+   "bom": "rod3x30",
+   "n": 1,
+   "length": 29.9,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 211.351,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "governor arbor"
+  },
+  {
+   "file": "rod3x30_3.step",
+   "bom": "rod3x30",
+   "n": 1,
+   "length": 24.5,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 173.18,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "H pawl axle"
+  },
+  {
+   "file": "rod3x30_4.step",
+   "bom": "rod3x30",
+   "n": 8,
+   "length": 45.5,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 321.621,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "bail R guides -1"
+  },
+  {
+   "file": "rod3x32.step",
+   "bom": "rod3x32",
+   "n": 1,
+   "length": 32.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 226.195,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "stop carrier rod"
+  },
+  {
+   "file": "rod3x50.step",
+   "bom": "rod3x50",
+   "n": 1,
+   "length": 39.0,
+   "diameter": 3.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 275.675,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "H carrier rod"
+  },
+  {
+   "file": "rod4x15.step",
+   "bom": "rod4x15",
+   "n": 1,
+   "length": 15.3,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 192.265,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "winding click pin"
+  },
+  {
+   "file": "rod4x200.step",
+   "bom": "rod4x200",
+   "n": 1,
+   "length": 162.05,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2036.38,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "lay shaft"
+  },
+  {
+   "file": "rod4x25.step",
+   "bom": "rod4x25",
+   "n": 1,
+   "length": 24.5,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 307.876,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "hammer axle"
+  },
+  {
+   "file": "rod4x315.step",
+   "bom": "rod4x315",
+   "n": 1,
+   "length": 315.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 3958.407,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "lever pivot rod"
+  },
+  {
+   "file": "rod4x35.step",
+   "bom": "rod4x35",
+   "n": 1,
+   "length": 33.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 414.69,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "H axle"
+  },
+  {
+   "file": "rod4x41.step",
+   "bom": "rod4x41",
+   "n": 1,
+   "length": 41.2,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 517.734,
+   "over_mesh": 1.0262,
+   "off_mm": 1e-05,
+   "first": "lift fork pin"
+  },
+  {
+   "file": "rod4x60.step",
+   "bom": "rod4x60",
+   "n": 1,
+   "length": 52.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 653.451,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "int2 shaft"
+  },
+  {
+   "file": "rod4x70.step",
+   "bom": "rod4x70",
+   "n": 1,
+   "length": 66.5,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 835.664,
+   "over_mesh": 1.0262,
+   "off_mm": 1e-05,
+   "first": "sector axis"
+  },
+  {
+   "file": "rod4x70_2.step",
+   "bom": "rod4x70",
+   "n": 1,
+   "length": 70.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 879.646,
+   "over_mesh": 1.0262,
+   "off_mm": 1e-05,
+   "first": "W follower axis"
+  },
+  {
+   "file": "rod4x80.step",
+   "bom": "rod4x80",
+   "n": 1,
+   "length": 80.0,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 1005.31,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "escapement shaft"
+  },
+  {
+   "file": "rod5x228.step",
+   "bom": "rod5x228",
+   "n": 2,
+   "length": 228.0,
+   "diameter": 5.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 4476.77,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "bail R bar A"
+  },
+  {
+   "file": "rod5x238.step",
+   "bom": "rod5x238",
+   "n": 2,
+   "length": 238.0,
+   "diameter": 5.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 4673.119,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "bail O bar A"
+  },
+  {
+   "file": "rod5x276.step",
+   "bom": "rod5x276",
+   "n": 2,
+   "length": 276.0,
+   "diameter": 5.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 5419.247,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "bail W bar A"
+  },
+  {
+   "file": "rod5x306.step",
+   "bom": "rod5x306",
+   "n": 2,
+   "length": 306.0,
+   "diameter": 5.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 6008.296,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "bail N bar A"
+  },
+  {
+   "file": "rod6x120.step",
+   "bom": "rod6x120",
+   "n": 1,
+   "length": 122.242,
+   "diameter": 5.9,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 3342.061,
+   "over_mesh": 1.0262,
+   "off_mm": 0.00033,
+   "first": "guide rod"
+  },
+  {
+   "file": "rod6x24.step",
+   "bom": "rod6x24",
+   "n": 1,
+   "length": 24.0,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 678.584,
+   "over_mesh": 1.0166,
+   "off_mm": 1e-05,
+   "first": "feed roller shaft right"
+  },
+  {
+   "file": "rod6x33.step",
+   "bom": "rod6x33",
+   "n": 1,
+   "length": 33.2,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 938.708,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "carriage motor arbor"
+  },
+  {
+   "file": "rod6x41.step",
+   "bom": "rod6x41",
+   "n": 1,
+   "length": 43.0,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 1215.796,
+   "over_mesh": 1.0166,
+   "off_mm": 1e-05,
+   "first": "feed roller shaft end"
+  },
+  {
+   "file": "rod6x60.step",
+   "bom": "rod6x60",
+   "n": 1,
+   "length": 76.0,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2148.849,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "int1 shaft"
+  },
+  {
+   "file": "rod8x380.step",
+   "bom": "rod8x380",
+   "n": 1,
+   "length": 366.0,
+   "diameter": 8.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 18397.167,
+   "over_mesh": 1.0115,
+   "off_mm": 0.0,
+   "first": "cycle shaft"
+  },
+  {
+   "file": "rod8x460.step",
+   "bom": "rod8x460",
+   "n": 2,
+   "length": 460.0,
+   "diameter": 8.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 23122.122,
+   "over_mesh": 1.0115,
+   "off_mm": 0.0,
+   "first": "carriage rod lo"
+  },
+  {
+   "file": "rod8x48.step",
+   "bom": "rod8x48",
+   "n": 1,
+   "length": 45.5,
+   "diameter": 8.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 2287.079,
+   "over_mesh": 1.0115,
+   "off_mm": 0.0,
+   "first": "winding crank axle"
+  },
+  {
+   "file": "rods2_bc.step",
+   "bom": "rods2_bc",
+   "n": 2,
+   "length": 43.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 135.088,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "read slide B guides"
+  },
+  {
+   "file": "rods2_bc_2.step",
+   "bom": "rods2_bc",
+   "n": 2,
+   "length": 31.0,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 97.389,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "read slide B guides"
+  },
+  {
+   "file": "rods2_h.step",
+   "bom": "rods2_h",
+   "n": 1,
+   "length": 38.5,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 120.951,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "H slide H guides"
+  },
+  {
+   "file": "rods2_h_2.step",
+   "bom": "rods2_h",
+   "n": 1,
+   "length": 25.5,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 80.111,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "H slide H guides"
+  },
+  {
+   "file": "roller14.step",
+   "bom": "roller14",
+   "n": 1,
+   "length": 225.0,
+   "diameter": 14.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 34636.059,
+   "over_mesh": 1.0065,
+   "off_mm": 1e-05,
+   "first": "feed roller"
+  },
+  {
+   "file": "roller4x3_5.step",
+   "bom": "roller4x3_5",
+   "n": 1,
+   "length": 3.5,
+   "diameter": 4.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 36.945,
+   "over_mesh": 1.0223,
+   "off_mm": 1e-05,
+   "first": "row detent roller"
+  },
+  {
+   "file": "screwM2x10.step",
+   "bom": "screwM2x10",
+   "n": 1,
+   "length": 12.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 52.962,
+   "over_mesh": 1.0203,
+   "off_mm": 0.00028,
+   "first": "screw M2 0423"
+  },
+  {
+   "file": "screwM2x12.step",
+   "bom": "screwM2x12",
+   "n": 2,
+   "length": 14.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 59.245,
+   "over_mesh": 1.0209,
+   "off_mm": 0.00021,
+   "first": "screw M2 0375"
+  },
+  {
+   "file": "screwM2x14.step",
+   "bom": "screwM2x14",
+   "n": 1,
+   "length": 16.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 65.528,
+   "over_mesh": 1.0214,
+   "off_mm": 0.00015,
+   "first": "screw M2 0189"
+  },
+  {
+   "file": "screwM2x14csk.step",
+   "bom": "screwM2x14csk",
+   "n": 2,
+   "length": 14.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 6,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 46.539,
+   "over_mesh": 1.0241,
+   "off_mm": 0.00979,
+   "first": "screw M2 0456"
+  },
+  {
+   "file": "screwM2x25.step",
+   "bom": "screwM2x25",
+   "n": 2,
+   "length": 27.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 100.085,
+   "over_mesh": 1.023,
+   "off_mm": 4e-05,
+   "first": "screw M2 0360"
+  },
+  {
+   "file": "screwM2x4csk.step",
+   "bom": "screwM2x4csk",
+   "n": 2,
+   "length": 4.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 6,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 15.124,
+   "over_mesh": 1.0197,
+   "off_mm": 0.01024,
+   "first": "screw M2 0421"
+  },
+  {
+   "file": "screwM2x5.step",
+   "bom": "screwM2x5",
+   "n": 2,
+   "length": 7.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 37.254,
+   "over_mesh": 1.0178,
+   "off_mm": 8e-05,
+   "first": "screw M2 0046"
+  },
+  {
+   "file": "screwM2x6.step",
+   "bom": "screwM2x6",
+   "n": 12,
+   "length": 8.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 40.395,
+   "over_mesh": 1.0185,
+   "off_mm": 0.00018,
+   "first": "screw M2 0044"
+  },
+  {
+   "file": "screwM2x8.step",
+   "bom": "screwM2x8",
+   "n": 7,
+   "length": 10.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 46.678,
+   "over_mesh": 1.0195,
+   "off_mm": 0.00018,
+   "first": "screw M2 0045"
+  },
+  {
+   "file": "screwM3x10.step",
+   "bom": "screwM3x10",
+   "n": 28,
+   "length": 13.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 138.234,
+   "over_mesh": 1.0191,
+   "off_mm": 0.00013,
+   "first": "screw M3 0144"
+  },
+  {
+   "file": "screwM3x11_knurl.step",
+   "bom": "screwM3x11_knurl",
+   "n": 2,
+   "length": 14.0,
+   "diameter": 7.0,
+   "surfaces": {
+    "Plane": 3,
+    "Cylinder": 2
+   },
+   "volume": 183.186,
+   "over_mesh": 1.0262,
+   "off_mm": 0.00023,
+   "first": "font ring screws"
+  },
+  {
+   "file": "screwM3x12.step",
+   "bom": "screwM3x12",
+   "n": 1,
+   "length": 15.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 152.371,
+   "over_mesh": 1.0198,
+   "off_mm": 0.00032,
+   "first": "screw M3 0049"
+  },
+  {
+   "file": "screwM3x14.step",
+   "bom": "screwM3x14",
+   "n": 2,
+   "length": 17.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 166.508,
+   "over_mesh": 1.0203,
+   "off_mm": 0.00038,
+   "first": "screw M3 0168"
+  },
+  {
+   "file": "screwM3x6.step",
+   "bom": "screwM3x6",
+   "n": 19,
+   "length": 9.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 109.96,
+   "over_mesh": 1.0173,
+   "off_mm": 0.00036,
+   "first": "screw M3 0034"
+  },
+  {
+   "file": "screwM3x8.step",
+   "bom": "screwM3x8",
+   "n": 165,
+   "length": 11.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 124.097,
+   "over_mesh": 1.0183,
+   "off_mm": 0.00032,
+   "first": "screw M3 0040"
+  },
+  {
+   "file": "screwM3x8csk.step",
+   "bom": "screwM3x8csk",
+   "n": 72,
+   "length": 8.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 6,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 63.616,
+   "over_mesh": 1.0219,
+   "off_mm": 0.01144,
+   "first": "screw M3 0035"
+  },
+  {
+   "file": "screwM4x30.step",
+   "bom": "screwM4x30",
+   "n": 4,
+   "length": 32.8,
+   "diameter": 7.0,
+   "surfaces": {
+    "Plane": 10,
+    "Cylinder": 2
+   },
+   "volume": 470.718,
+   "over_mesh": 1.0236,
+   "off_mm": 0.00042,
+   "first": "screw M4 0441"
+  },
+  {
+   "file": "screwM5x10.step",
+   "bom": "screwM5x10",
+   "n": 15,
+   "length": 15.0,
+   "diameter": 8.5,
+   "surfaces": {
+    "Plane": 10,
+    "Cylinder": 2
+   },
+   "volume": 445.434,
+   "over_mesh": 1.0188,
+   "off_mm": 0.00044,
+   "first": "screw M5 0020"
+  },
+  {
+   "file": "screwM5x14.step",
+   "bom": "screwM5x14",
+   "n": 1,
+   "length": 19.0,
+   "diameter": 8.5,
+   "surfaces": {
+    "Plane": 10,
+    "Cylinder": 2
+   },
+   "volume": 523.973,
+   "over_mesh": 1.0199,
+   "off_mm": 0.00029,
+   "first": "screw M5 0032"
+  },
+  {
+   "file": "screwM5x14csk.step",
+   "bom": "screwM5x14csk",
+   "n": 1,
+   "length": 14.0,
+   "diameter": 8.5,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 288.966,
+   "over_mesh": 1.0239,
+   "off_mm": 0.01907,
+   "first": "screw M5 0016"
+  },
+  {
+   "file": "screwM5x35csk.step",
+   "bom": "screwM5x35csk",
+   "n": 2,
+   "length": 35.0,
+   "diameter": 8.5,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 701.3,
+   "over_mesh": 1.0252,
+   "off_mm": 0.01906,
+   "first": "screw M5 0356"
+  },
+  {
+   "file": "screwM5x8.step",
+   "bom": "screwM5x8",
+   "n": 52,
+   "length": 13.0,
+   "diameter": 8.5,
+   "surfaces": {
+    "Plane": 10,
+    "Cylinder": 2
+   },
+   "volume": 406.164,
+   "over_mesh": 1.0181,
+   "off_mm": 0.00015,
+   "first": "screw M5 0001/1"
+  },
+  {
+   "file": "screwM5x8csk.step",
+   "bom": "screwM5x8csk",
+   "n": 18,
+   "length": 8.0,
+   "diameter": 8.5,
+   "surfaces": {
+    "Plane": 9,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 171.156,
+   "over_mesh": 1.0224,
+   "off_mm": 0.01907,
+   "first": "screw M5 0017"
+  },
+  {
+   "file": "screwPTM2x10.step",
+   "bom": "screwPTM2x10",
+   "n": 5,
+   "length": 12.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 41.652,
+   "over_mesh": 1.0187,
+   "off_mm": 0.00012,
+   "first": "screw M2 0349"
+  },
+  {
+   "file": "screwPTM2x10csk.step",
+   "bom": "screwPTM2x10csk",
+   "n": 12,
+   "length": 10.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 23.681,
+   "over_mesh": 1.0225,
+   "off_mm": 0.0095,
+   "first": "screw M2 0464"
+  },
+  {
+   "file": "screwPTM2x18.step",
+   "bom": "screwPTM2x18",
+   "n": 3,
+   "length": 20.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 57.737,
+   "over_mesh": 1.0208,
+   "off_mm": 0.00014,
+   "first": "screw M2 0362"
+  },
+  {
+   "file": "screwPTM2x4.step",
+   "bom": "screwPTM2x4",
+   "n": 4,
+   "length": 6.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 29.588,
+   "over_mesh": 1.0157,
+   "off_mm": 4e-05,
+   "first": "screw M2 0445"
+  },
+  {
+   "file": "screwPTM2x4csk.step",
+   "bom": "screwPTM2x4csk",
+   "n": 2,
+   "length": 4.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 11.618,
+   "over_mesh": 1.0186,
+   "off_mm": 0.00968,
+   "first": "screw M2 0489"
+  },
+  {
+   "file": "screwPTM2x5.step",
+   "bom": "screwPTM2x5",
+   "n": 3,
+   "length": 7.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 31.599,
+   "over_mesh": 1.0163,
+   "off_mm": 0.00017,
+   "first": "screw M2 0371"
+  },
+  {
+   "file": "screwPTM2x6.step",
+   "bom": "screwPTM2x6",
+   "n": 16,
+   "length": 8.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 33.609,
+   "over_mesh": 1.0169,
+   "off_mm": 0.00023,
+   "first": "screw M2 0043"
+  },
+  {
+   "file": "screwPTM2x8.step",
+   "bom": "screwPTM2x8",
+   "n": 1,
+   "length": 10.0,
+   "diameter": 3.8,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 37.631,
+   "over_mesh": 1.0179,
+   "off_mm": 0.00011,
+   "first": "screw M2 0389"
+  },
+  {
+   "file": "screwPTM3x10.step",
+   "bom": "screwPTM3x10",
+   "n": 3,
+   "length": 13.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 112.787,
+   "over_mesh": 1.0175,
+   "off_mm": 0.00041,
+   "first": "screw M3 0033"
+  },
+  {
+   "file": "screwPTM3x10csk.step",
+   "bom": "screwPTM3x10csk",
+   "n": 1,
+   "length": 10.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 55.487,
+   "over_mesh": 1.0217,
+   "off_mm": 0.01008,
+   "first": "screw M3 0411"
+  },
+  {
+   "file": "screwPTM3x12.step",
+   "bom": "screwPTM3x12",
+   "n": 3,
+   "length": 15.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 121.835,
+   "over_mesh": 1.0182,
+   "off_mm": 0.00018,
+   "first": "screw M3 0169"
+  },
+  {
+   "file": "screwPTM3x20.step",
+   "bom": "screwPTM3x20",
+   "n": 2,
+   "length": 23.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 158.026,
+   "over_mesh": 1.02,
+   "off_mm": 0.00019,
+   "first": "screw M3 0131"
+  },
+  {
+   "file": "screwPTM3x8.step",
+   "bom": "screwPTM3x8",
+   "n": 24,
+   "length": 11.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 2
+   },
+   "volume": 103.739,
+   "over_mesh": 1.0168,
+   "off_mm": 0.00041,
+   "first": "screw M3 0319"
+  },
+  {
+   "file": "screwPTM3x8csk.step",
+   "bom": "screwPTM3x8csk",
+   "n": 2,
+   "length": 8.0,
+   "diameter": 5.5,
+   "surfaces": {
+    "Plane": 7,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 46.439,
+   "over_mesh": 1.0208,
+   "off_mm": 0.0103,
+   "first": "screw M3 0048"
+  },
+  {
+   "file": "screwST2.2x8csk.step",
+   "bom": "screwST2.2x8csk",
+   "n": 2,
+   "length": 8.0,
+   "diameter": 4.2,
+   "surfaces": {
+    "Plane": 6,
+    "Cylinder": 1,
+    "Cone": 1
+   },
+   "volume": 25.133,
+   "over_mesh": 1.0212,
+   "off_mm": 0.0103,
+   "first": "screw 2.2 0113"
+  },
+  {
+   "file": "screw_m2_stud.step",
+   "bom": "screw_m2_stud",
+   "n": 1,
+   "length": 2.7,
+   "diameter": 2.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 8.482,
+   "over_mesh": 1.0472,
+   "off_mm": 0.0,
+   "first": "bell stud"
+  },
+  {
+   "file": "shaft8x160.step",
+   "bom": "shaft8x160",
+   "n": 1,
+   "length": 160.242,
+   "diameter": 8.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 8054.641,
+   "over_mesh": 1.0115,
+   "off_mm": 0.00033,
+   "first": "shaft"
+  },
+  {
+   "file": "sheave_3x8.step",
+   "bom": "sheave_3x8",
+   "n": 18,
+   "length": 0.9,
+   "diameter": 4.2,
+   "surfaces": {
+    "Plane": 4,
+    "Cylinder": 4
+   },
+   "volume": 6.015,
+   "over_mesh": 1.0066,
+   "off_mm": 1e-05,
+   "first": "read pulley A W"
+  },
+  {
+   "file": "shim12x18x0_2.step",
+   "bom": "shim12x18x0_2",
+   "n": 1,
+   "length": 0.2,
+   "diameter": 18.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 27.514,
+   "over_mesh": 0.9998,
+   "off_mm": 0.0,
+   "first": "escapement shim U-M"
+  },
+  {
+   "file": "shim12x18x0_4.step",
+   "bom": "shim12x18x0_4",
+   "n": 1,
+   "length": 0.4,
+   "diameter": 18.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 55.028,
+   "over_mesh": 0.9998,
+   "off_mm": 0.0,
+   "first": "escapement shim wheel-U"
+  },
+  {
+   "file": "shim4x10x0_3.step",
+   "bom": "shim4x10x0_3",
+   "n": 1,
+   "length": 0.3,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 19.601,
+   "over_mesh": 1.0026,
+   "off_mm": 0.0,
+   "first": "escapement shim K-B"
+  },
+  {
+   "file": "shim4x11x0_3.step",
+   "bom": "shim4x11x0_3",
+   "n": 1,
+   "length": 0.3,
+   "diameter": 11.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 24.549,
+   "over_mesh": 1.0033,
+   "off_mm": 0.0,
+   "first": "escapement shim B-wheel"
+  },
+  {
+   "file": "spool.step",
+   "bom": "spool",
+   "n": 2,
+   "length": 14.0,
+   "diameter": 32.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 11259.468,
+   "over_mesh": 1.0029,
+   "off_mm": 1e-05,
+   "first": "ribbon spool -1"
+  },
+  {
+   "file": "stake.step",
+   "bom": "stake",
+   "n": 1,
+   "length": 0.45,
+   "diameter": 3.2,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 1
+   },
+   "volume": 3.619,
+   "over_mesh": 1.0262,
+   "off_mm": 0.0,
+   "first": "memory holding pawl stake"
+  },
+  {
+   "file": "tube10x4_1x5_55.step",
+   "bom": "tube10x4_1x5_55",
+   "n": 1,
+   "length": 5.55,
+   "diameter": 10.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 362.622,
+   "over_mesh": 1.0026,
+   "off_mm": 0.0,
+   "first": "escapement shaft spacer"
+  },
+  {
+   "file": "tube14x10x15.6.step",
+   "bom": "tube14x10x15.6",
+   "n": 1,
+   "length": 15.6,
+   "diameter": 14.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 1151.585,
+   "over_mesh": 1.0115,
+   "off_mm": 1e-05,
+   "first": "barrel arbor sleeve"
+  },
+  {
+   "file": "tube2_7x2_1x1_9.step",
+   "bom": "tube2_7x2_1x1_9",
+   "n": 1,
+   "length": 1.9,
+   "diameter": 2.7,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 4.298,
+   "over_mesh": 0.9956,
+   "off_mm": 1e-05,
+   "first": "hammer sear spacer"
+  },
+  {
+   "file": "tube6x3_1x1_4.step",
+   "bom": "tube6x3_1x1_4",
+   "n": 1,
+   "length": 1.4,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 29.017,
+   "over_mesh": 1.0132,
+   "off_mm": 0.0,
+   "first": "return lever spacer"
+  },
+  {
+   "file": "tube6x3x17_5.step",
+   "bom": "tube6x3x17_5",
+   "n": 1,
+   "length": 17.45,
+   "diameter": 6.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 361.68,
+   "over_mesh": 1.0063,
+   "off_mm": 1e-05,
+   "first": "carriage motor pulley spacer"
+  },
+  {
+   "file": "tube9x6_1x2_9.step",
+   "bom": "tube9x6_1x2_9",
+   "n": 1,
+   "length": 2.9,
+   "diameter": 9.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 99.738,
+   "over_mesh": 1.0072,
+   "off_mm": 1e-05,
+   "first": "line space pinion spacer"
+  },
+  {
+   "file": "washerM3_DIN9021.step",
+   "bom": "washerM3_DIN9021",
+   "n": 2,
+   "length": 0.8,
+   "diameter": 9.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 44.46,
+   "over_mesh": 1.0094,
+   "off_mm": 0.0,
+   "first": "washer M3 0352"
+  },
+  {
+   "file": "washerM4_DIN9021.step",
+   "bom": "washerM4_DIN9021",
+   "n": 4,
+   "length": 1.0,
+   "diameter": 12.0,
+   "surfaces": {
+    "Plane": 2,
+    "Cylinder": 2
+   },
+   "volume": 99.243,
+   "over_mesh": 1.0095,
+   "off_mm": 1e-05,
+   "first": "washer M4 0441"
+  }
+ ],
+ "left": {
+  "2020x252": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "carriage post hi -1"
+  },
+  "2020x460": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "beam -150"
+  },
+  "2020x485": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "frame side -1"
+  },
+  "2020x500": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "frame front"
+  },
+  "2020x70": {
+   "n": 4,
+   "why": "не тело вращения",
+   "first": "beam post -150 -1"
+  },
+  "2020x82": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "carriage post lo -1"
+  },
+  "MGN12H": {
+   "n": 4,
+   "why": "не тело вращения",
+   "first": "MGN12H block -150 -60"
+  },
+  "MGN12_300": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "rail MGN12 -150"
+  },
+  "MGN7C": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "tape slider MGN7C"
+  },
+  "MGN7_75": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "tape rail MGN7"
+  },
+  "bail_plate": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "rotate drive bail"
+  },
+  "ball_link": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "bksp link"
+  },
+  "bar4x6": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "key return bar"
+  },
+  "bar6x6x413": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "comb bridge"
+  },
+  "bell_hammer": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "bell hammer"
+  },
+  "bowden_housing_2_5": {
+   "n": 18,
+   "why": "не тело вращения",
+   "first": "sheath G"
+  },
+  "cable_end": {
+   "n": 8,
+   "why": "не тело вращения",
+   "first": "W latch wire end"
+  },
+  "cam_lift": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "cam lift"
+  },
+  "cam_lift_return": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "cam lift return"
+  },
+  "cam_rotate": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "cam rotate"
+  },
+  "cam_rotate_return": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "cam rotate return"
+  },
+  "cfrod2x430": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "escapement rod Y"
+  },
+  "chain05B_62": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "winding chain"
+  },
+  "click_3mm": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "winding click"
+  },
+  "comb_plate": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "lock bail"
+  },
+  "comp_spring_2_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "shift rocker spring"
+  },
+  "comp_spring_2_6x24": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "return lever spring"
+  },
+  "cord_0_5": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "M return cord"
+  },
+  "corner2020": {
+   "n": 16,
+   "why": "не тело вращения",
+   "first": "bracket M5 0001"
+  },
+  "esc_finger_cap": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "escapement stop finger cap"
+  },
+  "ext_spring_1_8": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "pinch spring -1"
+  },
+  "feeler_strip": {
+   "n": 4,
+   "why": "не тело вращения",
+   "first": "feeler W"
+  },
+  "flat_spring_13x0_2x1470": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "carriage drive spring"
+  },
+  "gear45_m15_steel": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "winding gear"
+  },
+  "gov_leaf": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "governor leaf spring 1"
+  },
+  "gov_weight": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "governor weight 1"
+  },
+  "leaf_detent": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "shift detent spring"
+  },
+  "lift_fork_arm": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "lift fork arm -1"
+  },
+  "mainspring": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "mainspring"
+  },
+  "mainspring2": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "rear mainspring"
+  },
+  "noodle_2x12": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "reset wire noodle"
+  },
+  "nutM2": {
+   "n": 6,
+   "why": "не тело вращения",
+   "first": "nut M2 0045"
+  },
+  "nutM3": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "nut M3 0168"
+  },
+  "pinion12_m15_steel": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "int1 pinion"
+  },
+  "pinion12_m1_steel": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "int2 pinion"
+  },
+  "pinion15_m15_steel": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "winding pinion"
+  },
+  "pipe32x230": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "paper tube"
+  },
+  "pointer": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "print point indicator"
+  },
+  "ratchet20_3mm": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "winding ratchet"
+  },
+  "return_lever": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "return lever"
+  },
+  "rod3x30": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "return rod rotate"
+  },
+  "rod3x40": {
+   "n": 7,
+   "why": "не тело вращения",
+   "first": "selector rod l1"
+  },
+  "rod3x80": {
+   "n": 6,
+   "why": "не тело вращения",
+   "first": "hammer cocking rod"
+  },
+  "rod4x40": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "lift push rod"
+  },
+  "row_wedge": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "row detent wedge"
+  },
+  "sector_stem": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "M sector stem"
+  },
+  "sel_comb_splice": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "selector comb splice"
+  },
+  "sheath_ferrule": {
+   "n": 15,
+   "why": "не тело вращения",
+   "first": "W latch cam sheath stop"
+  },
+  "spacerM4x30_FF": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "reading arm nut"
+  },
+  "spring_c_2_1x0.16_95": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "feeler spring B -1"
+  },
+  "spring_c_2_1x0.17_102": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "feeler spring H -1"
+  },
+  "spring_c_2_1x0.17_107": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "feeler spring C -1"
+  },
+  "spring_c_2_1x0.18_104": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "feeler spring W -1"
+  },
+  "spring_c_2_4x17": {
+   "n": 7,
+   "why": "не тело вращения",
+   "first": "selector bar return spring l1"
+  },
+  "spring_c_3_2": {
+   "n": 7,
+   "why": "не тело вращения",
+   "first": "latch pin spring r1"
+  },
+  "spring_c_3_2x10": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "bksp link spring"
+  },
+  "spring_c_3_4x20": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "finger guard spring 1"
+  },
+  "spring_c_3_5x17": {
+   "n": 4,
+   "why": "не тело вращения",
+   "first": "rotate slider return spring r1"
+  },
+  "spring_c_3x20": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "read slide return spring B"
+  },
+  "spring_c_3x7": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "escapement dog spring"
+  },
+  "spring_c_4_2x18": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "stop carrier spring"
+  },
+  "spring_c_4_4x12": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "read lock spring"
+  },
+  "spring_c_4_4x14": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "hammer lock spring"
+  },
+  "spring_c_4_8x12": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "hammer rod return spring"
+  },
+  "spring_c_4_8x17": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "M sector spring"
+  },
+  "spring_c_5_2x9": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "M coupling fork spring"
+  },
+  "spring_e_1_7x0_15": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "escapement stop return spring"
+  },
+  "spring_e_2_4x0_2": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "memory lever M return spring"
+  },
+  "spring_e_2_4x0_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "shift drive spring"
+  },
+  "spring_e_2_4x10": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "lift slider return spring l1"
+  },
+  "spring_e_3x0_35": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "ribbon vibrator spring"
+  },
+  "spring_e_3x0_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "detent pawl spring"
+  },
+  "spring_e_3x0_6": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "rotate tape tensioner spring"
+  },
+  "spring_ext_0.5N": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "row detent wedge spring"
+  },
+  "spring_frame": {
+   "n": 8,
+   "why": "не тело вращения",
+   "first": "bail R spring -1"
+  },
+  "spring_hc": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "H carrier spring"
+  },
+  "spring_key": {
+   "n": 46,
+   "why": "не тело вращения",
+   "first": "key return spring k00"
+  },
+  "spring_oA": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "O rod A spring"
+  },
+  "spring_ret": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "slide return spring"
+  },
+  "spring_t_13_3": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "lift balance spring"
+  },
+  "spring_t_2_0": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "bell finger spring"
+  },
+  "spring_t_2_1": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "line space pawl spring"
+  },
+  "spring_t_3_2": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "W latch spring"
+  },
+  "spring_t_3_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "hammer sear spring"
+  },
+  "spring_t_3_6": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "margin lock spring"
+  },
+  "spring_t_5": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "memory pawl spring C"
+  },
+  "spring_t_5_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "sector return spring H"
+  },
+  "spring_t_6_8": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "winding click spring"
+  },
+  "spring_t_7_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "sector return spring B"
+  },
+  "spring_t_8_6": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "sector return spring C"
+  },
+  "sprocket05B_17": {
+   "n": 2,
+   "why": "не тело вращения",
+   "first": "chain wheel front"
+  },
+  "strip2x2_5": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "cycle trip link"
+  },
+  "strip3x1": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "rotate drive link"
+  },
+  "strip3x2_5": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "lock link"
+  },
+  "strip3x2x308": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "lever keeper"
+  },
+  "strip3x3": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "ribbon link"
+  },
+  "strip3x4": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "O rod A rear"
+  },
+  "strip4x3x12": {
+   "n": 3,
+   "why": "не тело вращения",
+   "first": "rotate fulcrum slide"
+  },
+  "strip4x3x30": {
+   "n": 5,
+   "why": "не тело вращения",
+   "first": "rotate node slider 1"
+  },
+  "strip4x3x40": {
+   "n": 7,
+   "why": "не тело вращения",
+   "first": "rotate bit slider r1"
+  },
+  "strip4x4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "stop feeler"
+  },
+  "strip_retract": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "reading retract bar"
+  },
+  "tape": {
+   "n": 4,
+   "why": "не тело вращения",
+   "first": "rotate tape"
+  },
+  "tnutM3_2020": {
+   "n": 24,
+   "why": "не тело вращения",
+   "first": "T-nut M3 0144"
+  },
+  "tnutM5_2020": {
+   "n": 87,
+   "why": "не тело вращения",
+   "first": "T-nut M5 0001/1"
+  },
+  "torsion_spring": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "hammer spring"
+  },
+  "uframe_plate": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "U-frame base"
+  },
+  "wire_spring_0_4": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "M coupling lever spring"
+  },
+  "wire_spring_0_6": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "escapement stop finger spring"
+  },
+  "wire_spring_0_7": {
+   "n": 1,
+   "why": "не тело вращения",
+   "first": "memory holding pawl spring"
+  }
+ },
+ "read_back": {
+  "solids": 1233,
+  "volume": 339246.488
+ }
+}
