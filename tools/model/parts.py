@@ -1944,7 +1944,7 @@ def uframe(st):
                           note='плечо вилки: сталь 2 мм, лазерная резка; под челноком высота 4 мм, до него 6,5 (ред. 0.21; было PETG 4×4 и гнулось)', mov='lift'))
         ya, yb = sorted((P.AXIS_Y + s_ * (GROOVE_Y[0] + 0.2), P.AXIS_Y + s_ * FORK_Y[1]))
         parts.append(Part(f'lift fork arm pin {s_:+d}', 'uframe', 'buy', fT(cyl((FORK_TIP, ya, FORK_Z + 2), (FORK_TIP, yb, FORK_Z + 2), 1.0, 32)), COL['steel'],
-                          'pin2x4', 'сталь', 'палец плеча вилки 2×3,7: в плече с натягом и на клею, ходит в канавке муфты (ред. 0.21)', mov='lift'))
+                          'pin2x4', 'сталь', 'палец плеча вилки 2×3,7: в плече с натягом, ходит в канавке муфты (ред. 0.21)', mov='lift'))
         parts.append(Part(f'lift collar half {s_:+d}', 'uframe', 'print', T(cached(f'collar_half{s_}', lambda s_=s_: collar_half_mesh(s_)).translate((0, 0, st.lift() - LIFT_MIN))), COL['uframe'],
                           'lift_collar_half', 'PETG', note='половина муфты подъёма: заводится сбоку между диском челнока и лапками держателя, канавка под палец плеча вилки; '
                           'половины держат вал и плечи вилки, винтов нет (ред. 0.21)', mov='collar'))
