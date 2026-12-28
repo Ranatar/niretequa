@@ -22,5 +22,8 @@ gen/memo/*.log
 gen/memo/*.tmp
 gen/rcache/builders.sqlite*
 gen/rcache/*.tmp
-# rev. 0.22: the printed parts in one file, 50 MB (make step writes it; part by part they are in printed-parts.zip)
-gen/step/printed.step.zip
+# rev. 0.23: the whole machine in one STEP, 68 MB (make step writes it), and the exact bodies of the swap sets, 6 MB a font
+# (make step-fonts); their reports are kept. The keys and glyphs of the other fonts, made again when needed
+gen/step/tpm2.step.zip
+gen/step/fonts/*.zip
+gen/model_cache/font-*/

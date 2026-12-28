@@ -12,12 +12,12 @@
 Checked against the model, not against itself (check()): the same tree is evaluated once more on manifold3d with FINE times the
 sides on every circle that became exact; the volume and the area of the exact solid must agree with it, it must be one valid
 body as the part is, and none of the part's own vertices may stand off it by more than the model's facets explain."""
-import math, functools
+import math, functools, collections, contextlib
 import numpy as np
 import manifold3d as _m3
 from shapely.geometry import Polygon, Point, MultiPoint
 from shapely.ops import unary_union
-import shadow
+import shadow, curves
 from shadow import Node
 
 R = shadow.R
@@ -25,7 +25,8 @@ from OCP.gp import gp_Pnt, gp_Ax1, gp_Ax2, gp_Dir, gp_Trsf, gp_GTrsf, gp_Vec, gp
 from OCP.BRepBuilderAPI import (BRepBuilderAPI_TransitionMode, BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeWire, BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakeVertex, BRepBuilderAPI_GTransform,
                                 BRepBuilderAPI_Transform, BRepBuilderAPI_Sewing, BRepBuilderAPI_MakeSolid)
 from OCP.GeomAPI import GeomAPI_Interpolate
-from OCP.collections import HArray1_gp_Pnt
+from OCP.collections import Array1_gp_Pnt, HArray1_gp_Pnt
+from OCP.Geom import Geom_BezierCurve
 from OCP.BRepPrimAPI import (BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder, BRepPrimAPI_MakeCone, BRepPrimAPI_MakeSphere, BRepPrimAPI_MakePrism,
                              BRepPrimAPI_MakeRevol)
 from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections, BRepOffsetAPI_MakePipeShell
@@ -36,7 +37,7 @@ from OCP.GProp import GProp_GProps
 from OCP.GC import GC_MakeArcOfCircle
 from OCP.ShapeFix import ShapeFix_Shape, ShapeFix_Solid
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
-from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID, TopAbs_SHELL
+from OCP.TopAbs import TopAbs_REVERSED, TopAbs_FACE, TopAbs_SOLID, TopAbs_SHELL
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopLoc import TopLoc_Location
 from OCP.TopoDS import TopoDS, TopoDS_Compound
@@ -45,8 +46,13 @@ from OCP.collections import List_TopoDS_Shape as TopTools_ListOfShape
 
 FUZZY = 2e-5
 FINE = 8
-MIN_CURVE = 6                    # sides in a row that make a smooth curve
+MIN_CURVE = 3                    # sides in a row that make a smooth curve
 SMOOTH = [True]
+TRUE = [True]                     # letters and teeth by their own curves (curves.py)
+CURVES = [()]                     # those of the section at hand
+STAT = collections.Counter()      # mm of contour by what it became
+TURN_MAX = math.radians(36)       # more than this between two sides is a corner
+LOOSE = 0.006                    # mm a point may stand off the circle its run is taken for
 MIN_ARC = 4                      # sides in a row that make an arc
 
 
@@ -81,7 +87,215 @@ def rounds(P):
     return out
 
 
+@contextlib.contextmanager
+def drawn(polys):
+    """while the contours of a section are read: the curves it was drawn from"""
+    old = CURVES[0]; CURVES[0] = tuple(getattr(polys, 'fc', ())) or old
+    try:
+        yield
+    finally:
+        CURVES[0] = old
+
+
+def runs_on(l0, l1, w):
+    """do two sides of lengths l0, l1 with the angle w between them stand for one smooth curve? A small rounded corner is drawn in
+    three or four sides, a long bend in many"""
+    w = abs(w); big, small = max(l0, l1), min(l0, l1)
+    return w < (math.radians(62) if big < 0.32 else TURN_MAX) and big <= (8 if w < 0.26 else 4) * small
+
+
+def smooth_open(P):
+    """an open stretch of a contour: what bends evenly as smooth curves through its points, the rest straight"""
+    P = np.asarray(P, float); P = P[np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-6]]; n = len(P) - 1
+    if n < 1:
+        return []
+    e = np.diff(P, axis=0); L = np.linalg.norm(e, axis=1); a = np.arctan2(e[:, 1], e[:, 0]); out = []; k = 0
+    on = lambda i: SMOOTH[0] and runs_on(L[i], L[i + 1], (a[i + 1] - a[i] + math.pi) % (2 * math.pi) - math.pi)
+    while k < n:
+        m = 1
+        while k + m < n and on(k + m - 1):
+            m += 1
+        out += [('l', P[k + j], P[k + j + 1]) for j in range(m)] if m < 3 else [('s', P[k], P[k + m], spline(P[k:k + m + 1]), m, P[k:k + m + 1])]; k += m
+    return out
+
+
 def arcs(P):
+    """the contour's sides: on the curves it was drawn from where they are known, else as bends() finds them"""
+    h = HEALED.get((np.asarray(P, float).tobytes(), SMOOTH[0], TRUE[0]))
+    if h is not None:
+        return h
+    if TRUE[0] and CURVES[0]:
+        k = (np.asarray(P, float).tobytes(), id(CURVES[0]), SMOOTH[0])
+        if k not in _TRACED:
+            if len(_TRACED) > 4000:
+                _TRACED.clear()
+            T = curves.trace(P, CURVES[0]); _TRACED[k] = (T and _sides(T), CURVES[0])
+        if _TRACED[k][0]:
+            return _TRACED[k][0]
+    return bends(P)
+
+
+_TRACED = {}
+HEALED = {}
+
+
+def sampled(s, f=8):
+    """a side of a contour as points, both ends with it"""
+    if s[0] == 'l':
+        return np.array([s[1], s[2]])
+    if s[0] == 'b':
+        return curves.Bez(s[3]).at(np.linspace(0, 1, 2 * f + 1))
+    if s[0] == 's':
+        c, n = s[3], s[4]; u0, u1 = c.FirstParameter(), c.LastParameter()
+        return np.array([(q.X(), q.Y()) for q in (c.Value(u0 + (u1 - u0) * j / (n * f)) for j in range(n * f + 1))])
+    p, m, q, c, r = s[1:6]; a = [math.atan2(*(x - c)[::-1]) for x in (p, m, q)]; u = (a[1] - a[0] + math.pi) % (2 * math.pi) - math.pi; g = 1 if u > 0 else -1; w = (g * (a[2] - a[0])) % (2 * math.pi) * g
+    return np.array([c + r * np.array([math.cos(a[0] + w * j / 24), math.sin(a[0] + w * j / 24)]) for j in range(25)])
+
+
+def loosen(rings, ok):
+    """a face no net will take although nothing in it crosses: the one smooth side it is because of goes back to straight ones; if no
+    one side is to blame, one after another does, the short ones first"""
+    key = lambda P: (np.asarray(P, float).tobytes(), SMOOTH[0], TRUE[0]); old = {key(P): HEALED.get(key(P)) for P in rings}; S = {key(P): arcs(P) for P in rings}
+
+    def straight(k, which):
+        return [x for i, s in enumerate(S[k]) for x in ([('l', np.asarray(s[5][j], float), np.asarray(s[5][j + 1], float)) for j in range(len(s[5]) - 1)] if i in which else [s])]
+    sides = sorted(((float(np.linalg.norm(np.diff(np.asarray(s[5], float), axis=0), axis=1).sum()), k, i) for k in S for i, s in enumerate(S[k]) if s[0] == 's'), key=lambda x: x[0])
+    for _, k, i in sides:
+        HEALED[k] = straight(k, {i})
+        if ok():
+            return True
+        HEALED[k] = S[k]
+    gone = {k: set() for k in S}
+    for _, k, i in sides:
+        gone[k].add(i); HEALED[k] = straight(k, gone[k])
+        if ok():
+            for _, q, j in reversed(sides):              # those that were not needed come back, the long ones first
+                if j in gone[q]:
+                    HEALED[q] = straight(q, gone[q] - {j})
+                    if ok():
+                        gone[q].discard(j)
+                    else:
+                        HEALED[q] = straight(q, gone[q])
+            return ok()
+    for k, h in old.items():
+        if h is None:
+            HEALED.pop(k, None)
+        else:
+            HEALED[k] = h
+    return False
+
+
+def heal(rings):
+    """where smooth sides of a figure cross each other, those go back to the model's straight ones; True if any did"""
+    import shapely
+    from shapely import STRtree, LineString
+    did = False
+    for _ in range(8):
+        own = []; G = []
+        for r, P in enumerate(rings):
+            for i, s in enumerate(arcs(P)):
+                if s[0] == 'c':
+                    return did
+                own.append((r, i)); G.append(LineString(sampled(s)))
+        T = STRtree(G); A, B = T.query(G, predicate='intersects'); bad = set()
+        for a, b in zip(A, B):
+            if a < b and own[a] != own[b]:
+                x = G[a].intersection(G[b]); ends = [np.array(g.coords[k]) for g in (G[a], G[b]) for k in (0, -1)]
+                if x.geom_type != 'Point' or min(np.linalg.norm(np.array(x.coords[0]) - e) for e in ends) > 1e-6:
+                    bad |= {own[a], own[b]}
+        if len(rings) > 1:                               # rings that all but touch: no net will go between them
+            A, B = T.query(G, predicate='dwithin', distance=0.006); bad |= {own[k] for a, b in zip(A, B) if own[a][0] != own[b][0] for k in (a, b)}
+        for r, P in enumerate(rings):                    # a side that swings away from a corner of the model's own contour
+            mine = [k for k, o in enumerate(own) if o[0] == r]; D = np.array([[G[k].distance(x) for k in mine] for x in shapely.points(np.asarray(P, float)[:, :2])])
+            bad |= {own[mine[int(np.argmin(d))]] for d in D if d.min() > 0.018}
+        bad |= {o for o, g in zip(own, G) if not g.is_simple and not (len(arcs(rings[o[0]])) == 1)}
+        hit = False
+        for r, P in enumerate(rings):
+            S = arcs(P); new = []
+            for i, s in enumerate(S):
+                if (r, i) in bad and s[0] == 's':
+                    q = s[5]; new += [('l', np.asarray(q[j], float), np.asarray(q[j + 1], float)) for j in range(len(q) - 1)]; hit = True
+                else:
+                    new.append(s)
+            if len(new) != len(S):
+                HEALED[np.asarray(P, float).tobytes(), SMOOTH[0], TRUE[0]] = new
+        if not hit:
+            return did
+        did = True
+    return did
+
+
+def _sides(T):
+    out = []; put = lambda p, q: out.append(('l', p, q)) if np.linalg.norm(np.asarray(q) - p) > 1e-6 else None
+    for kind, S in T:
+        S = smooth_open(S) if kind == 'free' else [('s', x[1], x[2], spline(x[3]), len(x[3]) - 1, x[3]) if x[0] == 'p' else x for x in S]
+        for x in S:
+            if out and np.linalg.norm(x[1] - curves.end_of(out[-1])) > 1e-6:
+                put(curves.end_of(out[-1]), x[1])          # two curves that pass each other by a hair: joined
+            out.append(x)
+    if np.linalg.norm(out[0][1] - curves.end_of(out[-1])) > 1e-6:
+        put(curves.end_of(out[-1]), out[0][1])
+    return out
+
+
+def through3(p, m, q):
+    """(centre, radius) of the circle through three points"""
+    A = 2 * np.array([m - p, q - p]); d = np.linalg.det(A)
+    if abs(d) < 1e-12:
+        return None, 0.0
+    c = np.linalg.solve(A, [m @ m - p @ p, q @ q - p @ p]); return c, float(np.linalg.norm(p - c))
+
+
+def grown(P):
+    """the contour read once more where its points stand unevenly (an outline set off from a polygon that stood for a circle): the
+    longest runs of points on one circle to within LOOSE become its arcs, the rest as smooth_open"""
+    P = np.asarray(P, float); P = P[np.linalg.norm(np.roll(P, -1, 0) - P, axis=1) > 1e-6]; e = np.roll(P, -1, 0) - P; L = np.linalg.norm(e, axis=1); a = np.arctan2(e[:, 1], e[:, 0]); n = len(P)
+    turn = (np.roll(a, -1) - a + math.pi) % (2 * math.pi) - math.pi; P = np.roll(P, -int(np.argmax(np.maximum(np.abs(turn) * 5, L / L.max()))) - 1, 0)
+    return grown_open(np.vstack([P, P[:1]]))
+
+
+def grown_open(Q):
+    e = np.diff(Q, axis=0); L = np.linalg.norm(e, axis=1); a = np.arctan2(e[:, 1], e[:, 0]); turn = (np.diff(a) + math.pi) % (2 * math.pi) - math.pi; n = len(L); out = []; free = [Q[0]]; i = 0
+
+    def fits(i, k):                                      # sides i .. i+k-1
+        X = Q[i:i + k + 1]; w = turn[i:i + k - 1]
+        if k < 5 or i + k > n or np.abs(w).max() > math.radians(16) or w.min() < -0.02 and w.max() > 0.02 or abs(w.sum()) > 5.9:
+            return None
+        c, r = through3(X[0], X[len(X) // 2], X[-1])
+        if c is None or r > 400 or np.abs(np.linalg.norm(X - c, axis=1) - r).max() > LOOSE or L[i:i + k].max() > 0.3 * r or abs(w.sum()) < math.radians(8):
+            return None
+        m = c + (lambda v: v / np.linalg.norm(v) * r)(X[len(X) // 2] - c); return ('a', X[0], m, X[-1], c, r, max(4, int(abs(w.sum()) / math.radians(6))))
+    while i < n:
+        best = None
+        for k in (5, 8, 12, 20, 32):
+            if fits(i, k):
+                best = k; break
+        if best:
+            while best < n - i and fits(i, min(n - i, best * 2)):
+                best = min(n - i, best * 2)
+            hi = min(n - i, best * 2)
+            while hi - best > 1:
+                m = (best + hi) // 2
+                best, hi = (m, hi) if fits(i, m) else (best, m)
+            if len(free) > 1:
+                out += smooth_open(free)
+            out.append(fits(i, best)); i += best; free = [Q[i]]
+        else:
+            i += 1; free.append(Q[i])
+    return out + (smooth_open(free) if len(free) > 1 else [])
+
+
+def bends(P):
+    """the shorter of the two readings"""
+    S = _bends(P)
+    if len(S) > 24 and SMOOTH[0] and sum(s[0] == 'l' for s in S) > 12:
+        G = grown(P)
+        if len(G) < 0.7 * len(S):
+            return G
+    return S
+
+
+def _bends(P):
     """rounds(P), and what bends evenly without being a circle (a letter's outline, a branch, an involute) as one smooth curve
     through the model's points: ('s', p, q, curve, n)"""
     S = rounds(P)
@@ -97,9 +311,7 @@ def arcs(P):
     L = np.linalg.norm(e, axis=1); a = np.arctan2(e[:, 1], e[:, 0])
     def on(i):                                           # side i runs smoothly into the next
         j = (i + 1) % n
-        if not (line[i] and line[j]) or max(L[i], L[j]) > 4 * min(L[i], L[j]):
-            return False
-        return abs((a[j] - a[i] + math.pi) % (2 * math.pi) - math.pi) < math.radians(36)
+        return line[i] and line[j] and runs_on(L[i], L[j], (a[j] - a[i] + math.pi) % (2 * math.pi) - math.pi)
     J = [on(i) for i in range(n)]
     st = next((i for i in range(n) if not J[i - 1]), None)
     if st is None:                                       # smooth all round: cut at the longest way across, two curves
@@ -112,8 +324,8 @@ def arcs(P):
         if m < MIN_CURVE or not line[i]:
             out += [S[(i + j) % n] for j in range(m)]
         else:
-            pts = [S[(i + j) % n][1] for j in range(m)] + [S[(i + m - 1) % n][2]]
-            out.append(('s', pts[0], pts[-1], spline(pts), m))
+            pts = [S[(i + j) % n][1] for j in range(m)] + [S[(i + m - 1) % n][2]]; G = grown_open(np.array(pts)) if m >= 8 else []
+            out += G if 0 < len(G) <= 3 and any(g[0] == 'a' for g in G) else [('s', pts[0], pts[-1], spline(pts), m, pts)]
         k += m
     return out
 
@@ -137,15 +349,20 @@ def spline(pts):
     return it.Curve()
 
 
-def refined(P, f):
+CHOSEN = {}                                  # the sides the faces were really made with: the fine mesh of the check stands on the same ones
+
+
+def refined(P, f, chosen=False):
     """the contour with f times the sides on its arcs (for the check)"""
-    out = []
-    for s in arcs(P):
+    out = []; S = CHOSEN.get(np.asarray(P, float).tobytes()) if chosen else None
+    for s in arcs(P) if S is None else S:
         if s[0] == 'l':
             out.append(s[1])
         elif s[0] == 'c':
             _, p, c, r, n, ccw = s; a0 = math.atan2(*(p - c)[::-1]); g = 1 if ccw else -1
             out += [c + r * np.array([math.cos(a0 + g * 2 * math.pi * j / (n * f)), math.sin(a0 + g * 2 * math.pi * j / (n * f))]) for j in range(n * f)]
+        elif s[0] == 'b':
+            out += list(curves.Bez(s[3]).at(np.arange(2 * f) / (2 * f)))
         elif s[0] == 's':
             c, n = s[3], s[4]; u0, u1 = c.FirstParameter(), c.LastParameter()
             out += [np.array([q.X(), q.Y()]) for q in (c.Value(u0 + (u1 - u0) * j / (n * f)) for j in range(n * f))]
@@ -171,6 +388,11 @@ def wire(P, z=0.0, f=lambda x, y, z: gp_Pnt(float(x), float(y), float(z)), exact
     for s in S:
         if s[0] == 'l':
             mk.Add(BRepBuilderAPI_MakeEdge(f(*s[1], z), f(*s[2], z)).Edge())
+        elif s[0] == 'b':
+            H = Array1_gp_Pnt(1, len(s[3]))
+            for i, q in enumerate(s[3]):
+                H.SetValue(i + 1, f(q[0], q[1], z))
+            mk.Add(BRepBuilderAPI_MakeEdge(Geom_BezierCurve(H)).Edge())
         elif s[0] == 's':
             c = s[3].Copy()
             for i in range(1, c.NbPoles() + 1):
@@ -214,20 +436,44 @@ def figure(polys):
 def planes(polys, z=0.0, exact=True):
     """the contours as flat faces at height z, each by itself: with smooth curves; if they would cross each other, with arcs only;
     if not so either, with straight sides; where rings touch, the figure is cut into clean ones"""
-    area = lambda f: (lambda g: (BRepGProp.SurfaceProperties_s(f, g), g.Mass())[1])(GProp_GProps())
+    area = lambda f: (lambda g: (BRepGProp.SurfaceProperties_s(f, g, 1e-6), g.Mass())[1])(GProp_GProps())       # to a given precision: by default a face with many-pieced edges is off by 0.1 %, and good curves were refused (rev. 0.23)
     up = lambda x, y, _: gp_Pnt(float(x), float(y), float(z))
-    keep = SMOOTH[0]; modes = [(ex, sm) for ex, sm in ((True, True), (True, False), (False, False)) if (exact or not ex) and (keep or not sm)]
+    keep = SMOOTH[0], TRUE[0]; modes = [(ex, sm, tr) for ex, sm, tr in ((True, True, True), (True, True, False), (True, False, False), (False, False, False)) if (exact or not ex) and (keep[0] or not sm) and (not tr or keep[1] and CURVES[0])]
     out = []; groups = nested(polys); total = 0.0
     for o, hs in groups:
         rings = [o, *hs]; f = None
-        for ex, SMOOTH[0] in modes:
+        def made(ex):
+            want = figure([refined(p, 64) for p in rings]).area if ex else figure(rings).area; g = face(o, hs, f=up, ex=ex)
+            good = BRepCheck_Analyzer(g).IsValid() and abs(area(g) - want) < 2e-4 * max(want, 1e-3) and abs(want / figure(rings).area - 1) < 0.05
+            if good and ex:                              # and no corner of the model's own contour far from it
+                import shapely
+                D = shapely.MultiLineString([(lambda q: np.vstack([q, q[:1]]))(refined(p, 64)) for p in rings])
+                if shapely.distance(shapely.points(np.concatenate([np.asarray(p, float)[:, :2] for p in rings])), D).max() > 0.02:
+                    return None
+            if good and ex and abs(meshed(g)[1] / want - 1) > 2e-3 and all(q[0] == 'l' for p in rings for q in arcs(p)):
+                for p in rings:                          # a star of straight sides: the kernel's net fills it whole, and so would a program that shows the file; with a point in the middle of each side it does not
+                    HEALED[np.asarray(p, float).tobytes(), SMOOTH[0], TRUE[0]] = [x for q in arcs(p) for x in (('l', q[1], (np.asarray(q[1]) + q[2]) / 2), ('l', (np.asarray(q[1]) + q[2]) / 2, q[2]))]
+                g = face(o, hs, f=up, ex=ex); good = BRepCheck_Analyzer(g).IsValid() and abs(area(g) - want) < 2e-4 * want
+            return g if good and abs(meshed(g)[1] / want - 1) < 2e-3 else None
+
+        def sound(ex):
             try:
-                want = figure([refined(p, 8) for p in rings]).area if ex else figure(rings).area; g = face(o, hs, f=up, ex=ex)
-                if BRepCheck_Analyzer(g).IsValid() and abs(area(g) - want) < 2e-4 * max(want, 1e-3) and abs(want / figure(rings).area - 1) < 0.05:
-                    f = g; break
+                return made(ex)
             except Exception:
-                pass
-        SMOOTH[0] = keep
+                return None
+        for ex, SMOOTH[0], TRUE[0], again in [m + (k,) for m in modes for k in ((0, 1, 2) if m[1] else (0,))]:
+            try:
+                if again == 1 and not heal(rings) or again == 2 and not loosen(rings, lambda: sound(ex) is not None):
+                    continue
+            except Exception:
+                continue
+            f = sound(ex)
+            if f is not None:
+                STAT['true' if TRUE[0] else 'smooth' if SMOOTH[0] else 'arcs' if ex else 'straight'] += 1
+                for p in rings:
+                    CHOSEN[np.asarray(p, float).tobytes()] = arcs(p) if ex else [('l', p[i], p[(i + 1) % len(p)]) for i in range(len(p))]
+                break
+        SMOOTH[0], TRUE[0] = keep
         if f is None:
             out = None; break
         out.append(f); total += figure(rings).area
@@ -249,9 +495,84 @@ def solids(s):
     return out
 
 
+def net(s, lin, ang):
+    """(volume, surface, faces without a net, box) of the body's net of triangles"""
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.BRepTools import BRepTools
+    from OCP.BRep import BRep_Tool
+    BRepTools.Clean_s(s); BRepMesh_IncrementalMesh(s, lin, False, ang, False); e = TopExp_Explorer(s, TopAbs_FACE); v = a = 0.0; bare = 0; lo = np.full(3, np.inf); hi = -lo
+    while e.More():
+        F = TopoDS.Face(e.Current()); L = TopLoc_Location(); T = BRep_Tool.Triangulation_s(F, L); e.Next()
+        if T is None:
+            bare += 1; continue
+        G = L.Transformation(); n = T.NbNodes(); P = np.empty((n, 3))
+        for i in range(1, n + 1):
+            q = T.Node(i); P[i - 1] = q.X(), q.Y(), q.Z()
+        if not L.IsIdentity():
+            M = np.array([[G.Value(r, c) for c in (1, 2, 3, 4)] for r in (1, 2, 3)]); P = P @ M[:, :3].T + M[:, 3]
+        K = np.array([T.Triangle(i).Get() for i in range(1, T.NbTriangles() + 1)]) - 1; lo = np.minimum(lo, P.min(0)); hi = np.maximum(hi, P.max(0))
+        if F.Orientation() == TopAbs_REVERSED:
+            K = K[:, ::-1]
+        x, y, z = (P[K[:, k]] for k in range(3)); c = np.cross(y - x, z - x); a += np.linalg.norm(c, axis=1).sum() / 2; v += np.einsum('ij,ij->i', x, c).sum() / 6
+    BRepTools.Clean_s(s); return float(v), float(a), bare, np.r_[lo, hi]
+
+
+def meshed(s, lin=0.003, ang=0.12):
+    """(volume, surface) by a fine net of triangles. The kernel's own integrals will not do: the plain ones miss bodies with curved
+    walls by up to 2 % (sound bodies were taken for broken ones, rev. 0.23), those to a given precision never end on some faces"""
+    return net(s, lin, ang)[:2]
+
+
+def kinds(s):
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    e = TopExp_Explorer(s, TopAbs_FACE); out = set()
+    while e.More():
+        out.add(str(BRepAdaptor_Surface(TopoDS.Face(e.Current())).GetType()).split('_')[-1]); e.Next()
+    return out
+
+
+def rough(s):
+    g = GProp_GProps(); BRepGProp.VolumeProperties_s(s, g); return g.Mass()
+
+
+_MEASURED = []
+
+
+def measured(s):
+    """meshed(), once for a body however moved"""
+    if s.ShapeType() != TopAbs_SOLID:
+        g = [measured(x) for x in solids(s)]; return sum(x[0] for x in g), sum(x[1] for x in g)
+    for x, r in _MEASURED:
+        if x.IsPartner(s):
+            return r
+    r = meshed(s); g = rough(s)
+    if all(k in ('Plane', 'Cylinder', 'Cone', 'Sphere') for k in kinds(s)):       # there the integral is exact, and the net is not always (a comb's long back between its teeth)
+        q = GProp_GProps(); BRepGProp.SurfaceProperties_s(s, q); r = (g, q.Mass())
+    if abs(r[0] - g) > 5e-4 * abs(g):                    # one of the two has slipped: the net over a face can too. More nets: the one the integral agrees with, else the middle one of the three
+        R = [r, meshed(s, 0.008, 0.2)]
+        if abs(R[1][0] - r[0]) > 1e-3 * abs(g):
+            R.append(meshed(s, 0.0013, 0.07)); near = min(R, key=lambda x: abs(x[0] - g)); r = near if abs(near[0] - g) < 5e-4 * abs(g) else sorted(R)[1]
+    _MEASURED.append((s, r)); return r
+
+
+def volume(s, eps=None):
+    return measured(s)[0]
+
+
+def forget(t):
+    """all that was kept for one part"""
+    for d in (_MEASURED, _TRACED, HEALED, CHOSEN):
+        d.clear()
+    todo = [t]; seen = set()
+    while todo:
+        n = todo.pop()
+        if id(n) not in seen:
+            seen.add(id(n)); n.memo.clear(); todo.extend(n.kids)
+
+
 def props(s):
-    g = GProp_GProps(); BRepGProp.VolumeProperties_s(s, g); a = GProp_GProps(); BRepGProp.SurfaceProperties_s(s, a)
-    c = g.CentreOfMass(); return g.Mass(), a.Mass(), np.array([c.X(), c.Y(), c.Z()])
+    """volume, surface, centre (the centre is only for telling pieces apart: the plain one does)"""
+    g = GProp_GProps(); BRepGProp.VolumeProperties_s(s, g); c = g.CentreOfMass(); return (*measured(s), np.array([c.X(), c.Y(), c.Z()]))
 
 
 def compound(ss):
@@ -261,7 +582,11 @@ def compound(ss):
     return c
 
 
-def boolean(kind, a, bs):
+SINGLY = 0.35                                # the try in which many bodies are joined one by one: all at once the kernel may lose a piece (a comb of 34 teeth, rev. 0.23)
+
+
+def boolean(kind, a, bs, pair=False):
+    """pair: a step of a joining one by one, not to be taken apart again"""
     A, B = TopTools_ListOfShape(), TopTools_ListOfShape()
     for x in solids(a):
         A.Append(x)
@@ -273,9 +598,14 @@ def boolean(kind, a, bs):
         return a
     if A.Size() == 0:
         return compound([s for b in bs for s in solids(b)]) if kind == 'add' else a
-    last = None; va = sum(props(x)[0] for x in A_); vb = [props(x)[0] for x in B_]
-    sane = lambda x: (lambda v: {'add': max([va] + vb) * (1 - 1e-6) - 1e-9 <= v <= (va + sum(vb)) * (1 + 1e-6), 'sub': va - sum(vb) - 1e-6 * va <= v <= va * (1 + 1e-6),
-                                 'and': v <= va * (1 + 1e-6)}[kind])(props(x)[0])
+    if kind == 'add' and not pair and TURN[0] == SINGLY and A.Size() + B.Size() > 2:
+        parts = A_ + B_; s = parts[0]
+        for x in parts[1:]:
+            s = boolean('add', s, [x], pair=True)
+        return s
+    last = None; va = sum(rough(x) for x in A_); vb = [rough(x) for x in B_]
+    sane = lambda x: (lambda v: {'add': max([va] + vb) * (1 - 0.03) - 1e-9 <= v <= (va + sum(vb)) * (1 + 0.03), 'sub': va - sum(vb) - 0.03 * va <= v <= va * (1 + 0.03),
+                                 'and': v <= va * (1 + 0.03)}[kind])(rough(x))
     for fuzzy in (FUZZY, 1e-6, 1e-4, 5e-6, 3e-4):      # a tangent meeting may leave a broken wire at one tolerance and none at the next
         op = {'add': BRepAlgoAPI_Fuse, 'sub': BRepAlgoAPI_Cut, 'and': BRepAlgoAPI_Common}[kind]()
         op.SetArguments(A); op.SetTools(B); op.SetFuzzyValue(fuzzy); op.SetRunParallel(False); op.SetNonDestructive(True); op.Build()
@@ -285,10 +615,10 @@ def boolean(kind, a, bs):
         for x in (u, raw):
             if BRepCheck_Analyzer(x).IsValid() and sane(x):
                 return x
-    if kind == 'add' and A.Size() + B.Size() > 2:            # one after another, in the other order
+    if kind == 'add' and not pair and A.Size() + B.Size() > 2:            # one after another, in the other order
         parts = [x for b in reversed(bs) for x in solids(b)] + solids(a); s = parts[0]
         for x in parts[1:]:
-            s = boolean('add', s, [x])
+            s = boolean('add', s, [x], pair=True)
         if BRepCheck_Analyzer(s).IsValid() and sane(s):
             return s
     if last is None:
@@ -297,7 +627,11 @@ def boolean(kind, a, bs):
 
 
 def unify(s):
-    u = ShapeUpgrade_UnifySameDomain(s, True, True, False); u.SetLinearTolerance(1e-5); u.SetAngularTolerance(1e-6); u.Build()
+    u = ShapeUpgrade_UnifySameDomain(s, True, True, False); u.SetLinearTolerance(1e-5); u.SetAngularTolerance(1e-6)
+    try:
+        u.Build()
+    except Exception:                                    # the kernel's own slip on some faces (a vector of no length): the body as the boolean left it
+        return s
     return u.Shape()
 
 
@@ -445,7 +779,10 @@ def stacked(ks):
     both = set(ga) & set(gb)
     if not both:
         return None
-    top = lambda g, z: solids(_extrude([g[0], *g[1]], z[1] - z[0], np.ones(2), z[0]))
+    fc = [*getattr(a, 'fc', ()), *getattr(b, 'fc', ())]
+
+    def top(g, z):
+        q = shadow.Polys([g[0], *g[1]]); q.fc = fc; return solids(_extrude(q, z[1] - z[0], np.ones(2), z[0]))
     out = [x for k in both for x in top(ga[k], (min(za[0], zb[0]), max(za[1], zb[1])))]
     ra, rb = ([x for k, g in G.items() if k not in both for x in top(g, z)] for G, z in ((ga, za), (gb, zb)))
     out += solids(boolean('add', compound(ra), [compound(rb)])) if ra and rb else ra + rb           # only what differs is fused
@@ -457,7 +794,7 @@ TURN = [0.0]
 
 def solid(t, rep):
     """the exact body of a tree; rep counts what stayed in facets"""
-    key = ('occ', TURN[0], SMOOTH[0])
+    key = ('occ', TURN[0], SMOOTH[0], TRUE[0])
     if key not in t.memo:
         r = {}; t.memo[key] = (_solid(t, r), r)
     s, r = t.memo[key]
@@ -535,6 +872,11 @@ def _centre(m):
 
 
 def _extrude(polys, h, top=np.ones(2), z0=0.0, exact=True):
+    with drawn(polys):
+        return _extruded(polys, h, top, z0, exact)
+
+
+def _extruded(polys, h, top, z0, exact):
     out = []
     if np.abs(np.asarray(top) - 1).max() < 1e-9:
         for f in planes(polys, z0, exact):
@@ -547,7 +889,7 @@ def _extrude(polys, h, top=np.ones(2), z0=0.0, exact=True):
             if min(top) < 1e-6:
                 t.AddWire(wire(q, z0, exact=False)); t.AddVertex(BRepBuilderAPI_MakeVertex(gp_Pnt(0, 0, z0 + h)).Vertex())
             else:
-                t.AddWire(wire(q, z0, exact=exact and even)); t.AddWire(wire(np.asarray(q) * top, z0 + h, exact=exact and even))
+                t.AddWire(wire(q, z0, exact=exact and even)); t.AddWire(wire(q, z0 + h, f=lambda x, y, z: gp_Pnt(float(x * top[0]), float(y * top[1]), float(z)), exact=exact and even))
             t.Build(); return t.Shape()
         b = loft(o)
         out += solids(boolean('sub', b, [loft(q) for q in hs]) if hs else b)
@@ -558,6 +900,15 @@ def _sweep(P, r, seg):
     """a wire of radius r along straight pieces, a ball at every bend: by a pipe with round corners; by a union if that fails"""
     P = [np.asarray(p, float) for p in P]; P = [p for i, p in enumerate(P) if i == 0 or np.linalg.norm(p - P[i - 1]) > 1e-6]
     L = [float(np.linalg.norm(b - a)) for a, b in zip(P[:-1], P[1:])]; ax = gp_Ax2(gp_Pnt(*map(float, P[0])), gp_Dir(*map(float, (P[1] - P[0]) / L[0])))
+    U = [(b - a) / l for a, b, l in zip(P[:-1], P[1:], L)]
+    if len(P) > 3 and min(a @ b for a, b in zip(U[:-1], U[1:])) > math.cos(math.radians(32)):          # it bends smoothly: one smooth tube
+        import wound
+        try:
+            s = wound.tube(wound.evened(P), r)
+            if BRepCheck_Analyzer(s).IsValid() and abs(meshed(s, 0.03 * r, 0.6)[0] / (0.95 * math.pi * r * r * sum(L)) - 1) < 0.06:
+                return s
+        except Exception:
+            pass
     if len(P) > 2:
         try:
             mk = BRepBuilderAPI_MakeWire()
@@ -596,9 +947,10 @@ def _fine(t, f):
         return M.sphere(t.p[0], t.p[1] * f)
     if op == 'extrude':
         polys, h, top = t.p; taper = abs(top[0] - top[1]) > 1e-9 or min(top) < 1e-6
-        return R.CrossSection([p if taper else refined(p, f) for p in polys], R.FillRule.EvenOdd).extrude(h, 0, 0.0, tuple(top))
+        with drawn(polys):
+            return R.CrossSection([p if taper else refined(p, f, True) for p in polys], R.FillRule.EvenOdd).extrude(h, 0, 0.0, tuple(top))
     if op == 'revolve':
-        polys, deg, n = t.p; return R.CrossSection([refined(p, f) for p in polys], R.FillRule.EvenOdd).revolve(n * f, deg)
+        polys, deg, n = t.p; return R.CrossSection([refined(p, f, True) for p in polys], R.FillRule.EvenOdd).revolve(n * f, deg)
     if op == 'move':
         return fine(t.kids[0], f).transform(t.p[:3, :4])
     if op in ('add', 'sub', 'and'):
@@ -634,8 +986,8 @@ def faces(s):
 def build(t, own=None):
     """(the exact shape, report)"""
     lo, hi = sorted((fine(t).volume(), fine(t, 1).volume()))              # between the model's own sides and eight times as many
-    good = lambda s: BRepCheck_Analyzer(s).IsValid() and lo - 1e-3 * hi < props(s)[0] < hi + 4e-3 * hi
-    for SMOOTH[0], TURN[0] in ((True, 0.0), (True, 0.7), (False, 0.0), (False, 0.7), (False, 1.9), (False, 2.6), (False, 3.5), (False, 4.4)):            # the seam of round bodies turned aside, where it met a tangent edge
+    good = lambda s: BRepCheck_Analyzer(s).IsValid() and lo - 1e-3 * hi < volume(s) < hi + 4e-3 * hi
+    for TRUE[0], SMOOTH[0], TURN[0] in ((True, True, 0.0), (True, True, 0.7), (True, True, SINGLY), (False, True, 0.0), (False, True, 0.7), (False, False, 0.0), (False, False, 0.7), (False, False, 1.9), (False, False, 2.6), (False, False, 3.5), (False, False, 4.4)):            # the seam of round bodies turned aside, where it met a tangent edge
         rep = {}
         try:
             s = solid(t, rep)
@@ -650,13 +1002,22 @@ def build(t, own=None):
             rep['fixed'] = 1; break
     else:
         s = polyhedron(own if own is not None else fine(t, 1)); rep = dict(facets=1)
-    TURN[0] = 0.0; SMOOTH[0] = True; ss = solids(s)
+    TURN[0] = 0.0; SMOOTH[0] = TRUE[0] = True; ss = solids(s)
     return (ss[0] if len(ss) == 1 else compound(ss)), rep
+
+
+def again(t):
+    """the fine meshes made before the body: some curves were given up while it was built"""
+    todo = [t]; seen = set()
+    while todo:
+        n = todo.pop()
+        if id(n) not in seen:
+            seen.add(id(n)); [n.memo.pop(k) for k in list(n.memo) if k[0] == 'fine']; todo.extend(n.kids)
 
 
 def check(s, t, m):
     """how the exact body s stands to the tree's fine mesh and to the part's own m"""
-    v, a, c = props(s); f = fine(t); fv, fa = f.volume(), f.surface_area()
+    again(t); v, a, c = props(s); f = fine(t); fv, fa = f.volume(), f.surface_area()
     n = len(solids(s)); own = [x for x in m.decompose() if x.volume() > 1e-6]
     return dict(valid=bool(BRepCheck_Analyzer(s).IsValid()), bodies=n, own=len(own), vol=v, dv=v / fv - 1, da=a / fa - 1, mesh=m.volume() / v - 1)
 
@@ -671,3 +1032,28 @@ def where(t, tol=1e-3, depth=0, seen=None):
     if bad and not any(below):
         print('  ', t.op, 'exact', round(v, 4), 'fine', round(f, 4), str(t.p)[:300], [k.op for k in t.kids], [round(props(solid(k, {}))[0], 3) for k in t.kids][:8])
     return bad or any(below)
+
+
+def facets(s):
+    """edges where two flat sides meet at a shallow angle: what is left of a curve drawn as a chain (the measure of rev. 0.23)"""
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_Plane
+    from OCP.TopAbs import TopAbs_EDGE, TopAbs_REVERSED
+    from OCP.TopExp import TopExp
+    from OCP.collections import IndexedMap_TopoDS_Shape_TopTools_ShapeMapHasher as Map
+    M = Map(); TopExp.MapShapes_s(s, TopAbs_EDGE, M); E = collections.defaultdict(list); e = TopExp_Explorer(s, TopAbs_FACE)
+    while e.More():
+        F = TopoDS.Face(e.Current()); a = BRepAdaptor_Surface(F); n = None
+        if a.GetType() == GeomAbs_Plane:
+            d = a.Plane().Axis().Direction(); k = (-1 if F.Orientation() == TopAbs_REVERSED else 1) * (1 if a.Plane().Direct() else -1); n = np.array([d.X(), d.Y(), d.Z()]) * k
+        x = TopExp_Explorer(F, TopAbs_EDGE)
+        while x.More():
+            E[M.FindIndex(x.Current())].append(n); x.Next()
+        e.Next()
+    return sum(1 for v in E.values() if len(v) == 2 and v[0] is not None and v[1] is not None and math.cos(math.radians(24.5)) < float(v[0] @ v[1]) < math.cos(math.radians(0.5)))
+
+
+def box(s):
+    from OCP.Bnd import Bnd_Box
+    from OCP.BRepBndLib import BRepBndLib
+    b = Bnd_Box(); BRepBndLib.AddOptimal_s(s, b, False, False); u, v = b.CornerMin(), b.CornerMax(); return np.array([u.X(), u.Y(), u.Z(), v.X(), v.Y(), v.Z()])

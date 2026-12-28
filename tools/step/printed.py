@@ -1,18 +1,24 @@
 # -*- coding: utf-8 -*-
-"""rev. 0.22: the second stage of OpenCascade: the printed parts (and the metal the first stage could not turn on a lathe) as exact
-bodies.
+"""rev. 0.22, 0.23: the second stage of OpenCascade: every part the first stage (stepout.py, bodies off a lathe) did not take: the
+printed ones, the inlays, rails, profiles, gears, springs, housings, cords.
 
     python3 tools/step/printed.py [out_dir] [name pattern]      (make step; needs cadquery-ocp)
 
 The builder of the model is not touched: shadow.py writes down what operations it calls, exact.py does the same operations in
-OpenCascade with true circles. Every body is then held against the model twice:
+OpenCascade with true circles, curves.py brings the font's own curves and true involutes, wound.py winds the springs' wire. Every body
+is then held against the model:
   * the same operations with eight times the sides (exact.fine): the volume and the area must agree;
-  * points of that finer mesh must lie on the surface of the exact body.
-A body that does not pass is not written: it is named in printed.json.
+  * points of that finer mesh must lie on the surface of the exact body;
+  * its box must be the part's box in the model to within BOX (rev. 0.23);
+  * no curve may be left as a chain of narrow flat sides: exact.facets counts the edges between them (rev. 0.23);
+  * the file is read back: as many bodies, the same volumes, none broken.
+A wound spring is only a tube in the model, so for it there are its box, one sound body and the file. A body that does not pass is not
+written: it is named in printed.json.
 
-Out: printed.step.zip (all of them in place, with names and colours), printed-parts.zip (a file per shape, in the place it has in the
-machine), printed.json (what is where, how it was checked, what was not written and why)."""
+Out: printed-parts.zip (a file per shape, in the place it has in the machine), printed.json (what is where, how it was checked, what
+was not written and why). assembly.py puts them together with the first stage's into one file."""
 import collections
+import hashlib
 import json
 import multiprocessing as mp
 import os
@@ -36,12 +42,16 @@ import bores                                 # noqa: E402
 import exact                                 # noqa: E402
 import parts as PT                           # noqa: E402
 import stepout                               # noqa: E402
+import wound                                 # noqa: E402
 
-SOFT = ('СВМПЭ', 'войлок', 'полиэфир')
-SKIP = ('spring', 'bowden_housing')                                              # wound or soft
-LIMIT = 900                                  # s for one part
-DV, DA, OFF = (-1e-3, 4e-3), 4e-3, 0.025                    # up to 4e-3 more: what a wire of 64 sides still loses
-JOBS, VIEW, TMP = [], {}, None
+LIMIT = 3600                                 # s for one part
+DV, DA, OFF, BOX = 2e-3, 2e-3, 0.025, 0.1
+FACETS = 24                                  # narrow flat neighbours a part may keep (the joints of a thickened letter's strokes)
+# where more is right, and why
+LOOSE_BOX = {'back link': (0.65, 'кромка ушка: в модели отверстие в шаровой головке гранёное, тонкий край срезан раньше'),
+             'back link spring': (0.6, 'виток не доходит до угла короткой трубки')}
+LOOSE_FACETS = {'case device relief': (300, 'грани камней и звёзд: так и задуманы'), 'case left wall 2 inlay': (160, 'рисунок Древ: мелкие изломы'), 'case right wall 2 inlay': (160, 'рисунок Древ: мелкие изломы')}
+JOBS, VIEW, TMP, SPEC = [], {}, None, {}
 
 
 def points(m, n=60):
@@ -56,51 +66,86 @@ def quiet():
         ms.RemovePrinter(x)
 
 
-def written(s, f):
-    """the body into a file and back: (needs its curves on the surfaces too?, worst volume, broken bodies)"""
+def shown(got, box, v0):
+    """what a program that reads the file draws (a net 0.02 mm fine), None or what is wrong with it: a face without a net, a net that
+    runs out of the body, a volume the coarseness does not explain (rev. 0.23: some stars were filled whole, clock springs' turns ran together)"""
+    N = [exact.net(x, 0.02, 0.2) for x in got]; v, a, bare_ = (sum(n[k] for n in N) for k in (0, 1, 2))
+    if bare_:
+        return f'граней без сетки: {bare_}'
+    if min(n[0] for n in N) <= 0 or abs(v - v0) > min(0.025 * a, 0.2 * v0) + 1e-3:
+        return f'сетка просмотра: объём {v:.3f} вместо {v0:.3f}'
+    if any((n[3][:3] < box[:3] - 0.1).any() or (n[3][3:] > box[3:] + 0.1).any() for n in N):
+        return 'сетка просмотра выходит за тело'
+    return None
+
+
+def written(s, f, vol):
+    """the body into a file and back: (needs its curves on the surfaces too?, worst volume, broken bodies, what a viewer would draw wrong)"""
     from OCP.BRepCheck import BRepCheck_Analyzer
     from OCP.Interface import Interface_Static
     from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
     STEPControl_Writer()                                                               # makes the settings known: before it they are lost
     Interface_Static.SetCVal_s('write.step.schema', 'AP214IS'); Interface_Static.SetCVal_s('write.step.unit', 'MM')
-    a = np.sort([exact.props(x)[0] for x in exact.solids(s)])
+    a = np.sort([exact.rough(x) for x in exact.solids(s)])
     for full in (0, 1):                                                                # without them the file is half as long
         Interface_Static.SetIVal_s('write.surfacecurve.mode', full)
         w = STEPControl_Writer(); w.Transfer(s, STEPControl_AsIs); w.Write(f)
-        rd = STEPControl_Reader(); rd.ReadFile(f); rd.TransferRoots(); got = exact.solids(rd.OneShape()); b = np.sort([exact.props(x)[0] for x in got])
+        rd = STEPControl_Reader(); rd.ReadFile(f); rd.TransferRoots(); got = exact.solids(rd.OneShape()); b = np.sort([exact.rough(x) for x in got])
         worst = float(np.abs(b / a - 1).max()) if len(a) == len(b) else 9.0; broken = sum(not BRepCheck_Analyzer(x).IsValid() for x in got)
-        if worst < 1e-4 and not broken:
-            break
-    return full, worst, broken
+        if worst < 1e-3 and not broken:
+            wrong = shown(got, exact.box(s), vol)
+            if not wrong:
+                break
+        else:
+            wrong = None
+    return full, worst, broken, wrong
+
+
+def bare(t):
+    return bare(t.kids[0]) if t.op == 'move' else t
+
+
+def has(t, op):
+    return t.op == op or any(has(k, op) for k in t.kids)
 
 
 def one(i):
-    from OCP.BRepTools import BRepTools
-    p = JOBS[i]; m = VIEW.get(p.name, p.mesh); t0 = time.time(); r = dict(name=p.name, i=i)
+    p = JOBS[i]; m = VIEW.get(p.name, p.mesh); t0 = time.time(); r = dict(name=p.name, i=i); exact.STAT.clear()
 
     def bell(*a):
         raise TimeoutError(f'{LIMIT} s')
     signal.signal(signal.SIGALRM, bell); signal.alarm(LIMIT)
     try:
-        if p.bom == 'device_relief':                    # a ready mesh in the model: its parts are drawn anew, and held against that very mesh
+        what = wound.wind(p, SPEC.get(p.name)) if 'spring' in (p.bom or '') and p.kind == 'buy' and not p.name.startswith('governor leaf') else None
+        if what:                                         # only its box is in the model
+            from OCP.BRepCheck import BRepCheck_Analyzer
+            s = exact.solid(p.mesh.t, {}); v = exact.rough(s)
+            r.update(wound=what, valid=bool(BRepCheck_Analyzer(s).IsValid()), bodies=len(exact.solids(s)), own=1, vol=v, dv=0.0, da=0.0, mesh=0.0, facets={}, off=0.0); m = p.mesh
+        elif bare(m.t).op == 'sweep':                    # a housing, a cord: one long smooth tube
+            from OCP.BRepCheck import BRepCheck_Analyzer
+            s = exact.solid(m.t, {}); f = exact.fine(m.t).volume(); v = exact.meshed(s, 0.01, 0.2)[0]
+            r.update(soft=True, valid=bool(BRepCheck_Analyzer(s).IsValid()), bodies=len(exact.solids(s)), own=1, vol=v, dv=v / f - 1, da=0.0, mesh=m.volume() / v - 1, facets={}, off=0.0)
+        elif p.bom == 'device_relief':                   # a ready mesh in the model: its parts are drawn anew, and held against that very mesh
             import case
             import device_exact
             whole = p.mesh; lo = np.asarray(whole.bounding_box())[:3]; s = device_exact.build(case.DEV_SINK, lo)
-            for turn in (0.0, 0.7):                     # the exact body in the place of the mesh, then the same cuts for the screws
+            for turn in (0.0, 0.7, exact.SINGLY):                     # the exact body in the place of the mesh, then the same cuts for the screws
                 for smooth in (True, False):
-                    whole.t.memo['occ', turn, smooth] = (s, {})
-            s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); pts = device_exact.drawn(points(m, 10 ** 9), case.DEV_SINK, lo)
-            r['cuts'] = [round(whole.volume() - m.volume(), 3), round(exact.props(whole.t.memo['occ', 0.0, True][0])[0] - r['vol'], 3)]
-            assert abs(r['cuts'][0] - r['cuts'][1]) < 0.05 * abs(r['cuts'][0]) + 0.01, r['cuts']
+                    for true in (True, False):
+                        whole.t.memo['occ', turn, smooth, true] = (s, {})
+            v0 = exact.volume(s); s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); pts = device_exact.drawn(points(m, 10 ** 9), case.DEV_SINK, lo)
+            r['cuts'] = [round(whole.volume() - m.volume(), 3), round(v0 - r['vol'], 3)]; r['facets'] = rep; r['off'] = stepout.off(s, pts)
+            assert abs(r['cuts'][0] - r['cuts'][1]) < 0.05 * abs(r['cuts'][0]) + 0.02, r['cuts']
         else:
-            s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); pts = points(exact.fine(m.t))
-        r['facets'] = rep; r['off'] = stepout.off(s, pts); r['surf'] = stepout.surfaces(s)
-        BRepTools.Write_s(s, os.path.join(TMP, f'{i}.brep'))
-        quiet(); r['full'], r['back'], r['broken'] = written(s, os.path.join(TMP, f'{i}.step'))
+            s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); r['facets'] = rep; r['soft'] = has(m.t, 'sweep') or p.mat in ('СВМПЭ', 'полиэфир')
+            r['off'] = 0.0 if r['soft'] else stepout.off(s, points(exact.fine(m.t)))
+        r['narrow'] = exact.facets(s); r['box'] = float(np.abs(exact.box(s) - np.asarray(m.bounding_box())).max()); r['contours'] = dict(exact.STAT)
+        r['surf'] = stepout.surfaces(s)
+        quiet(); r['full'], r['back'], r['broken'], r['shown'] = written(s, os.path.join(TMP, f'{i}.step'), r['vol'])
     except Exception as e:
         r['error'] = f'{type(e).__name__}: {e}'[:200]
     signal.alarm(0); r['s'] = round(time.time() - t0, 1)
-    m.t.memo.clear(); return r
+    exact.forget(m.t); exact.forget(p.mesh.t); return r
 
 
 def fails(r):
@@ -110,100 +155,87 @@ def fails(r):
         return 'тело с ошибками'
     if r['bodies'] != r['own']:
         return f"тел {r['bodies']}, а в модели {r['own']}"
-    if not DV[0] < r['dv'] < DV[1]:
+    k = 30 if r.get('soft') else 4 if r['name'] == 'case device relief' else 1        # a smooth tube against a chain of straight ones; a relief against its own coarse mesh
+    if abs(r['dv']) > k * DV:
         return f"объём {r['dv']:+.5f}"
     if r['back'] > 1e-3 or r['broken']:
         return f"из файла читается с ошибкой: объём {r['back']:.1e}, негодных тел {r['broken']}"
-    if abs(r['da']) > DA:
+    if r['shown']:
+        return r['shown']
+    if abs(r['da']) > k * DA:
         return f"поверхность {r['da']:+.5f}: шов внутри сетки?"
     if r['off'] > OFF:
         return f"точка в стороне на {r['off']:.4f} мм"
+    clock = 'band' in (r.get('wound') or {})
+    if r['box'] > (1.6 if clock else 0.55 if r.get('wound') else LOOSE_BOX.get(r['name'], (BOX,))[0]):
+        return f"габарит в стороне на {r['box']:.3f} мм"
+    if r['narrow'] > max(LOOSE_FACETS.get(r['name'], (0,))[0], FACETS):
+        return f"кривая гранями: {r['narrow']}"
     return None
 
 
-def main():
-    global JOBS, VIEW, TMP
-    from tpm_progress import Console
-    from OCP.BRep import BRep_Builder
-    from OCP.BRepTools import BRepTools
-    from OCP.Interface import Interface_Static
-    from OCP.Quantity import Quantity_Color, Quantity_TOC_sRGB
-    from OCP.STEPCAFControl import STEPCAFControl_Writer
-    from OCP.STEPControl import STEPControl_AsIs, STEPControl_Reader, STEPControl_Writer
-    from OCP.TCollection import TCollection_ExtendedString as Ext
-    from OCP.TDataStd import TDataStd_Name
-    from OCP.TDocStd import TDocStd_Document
-    from OCP.TopLoc import TopLoc_Location
-    from OCP.TopoDS import TopoDS_Shape
-    from OCP.XCAFApp import XCAFApp_Application
-    from OCP.XCAFDoc import XCAFDoc_ColorType, XCAFDoc_DocumentTool
-    from OCP.gp import gp_Trsf, gp_Vec
-    quiet()
-    pr = Console('STEP: печатные')
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(paths.ROOT, 'gen', 'step'); pat = sys.argv[2] if len(sys.argv) > 2 else ''
-    ps = PT.build(PT.State()); VIEW, _ = bores.apply(ps, json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'bores.json')))['cuts'], 'view')
-    lathe = json.load(open(os.path.join(out, 'step.json')))['left']            # what the first stage left
-    lathe = {n for v in lathe.values() for n in v['names']}
-    JOBS = [p for p in ps if re.search(pat, p.name) and p.mat not in SOFT and not any(k in (p.bom or '') for k in SKIP)
-            and (p.kind in ('print', 'inlay') or p.kind in ('buy', 'cut') and p.name in lathe)]
-    left = {p.name: 'витая или гибкая' for p in ps if p.kind in ('print', 'inlay', 'buy', 'cut') and any(k in (p.bom or '') for k in SKIP)}
-    JOBS.sort(key=lambda p: p.name); got = [None] * len(JOBS); t0 = time.time()
+def run(jobs, view, spec, out, stem, pr):
+    """the bodies of the jobs into out/stem-parts.zip; the report's rows, the places, what was not written"""
+    global JOBS, VIEW, TMP, SPEC
+    VIEW, SPEC = view, spec; like = {}; left = {}; every = sorted(jobs, key=lambda p: p.name)
+    for p in every:                                      # the same shape elsewhere, only moved: made once
+        M = VIEW.get(p.name, p.mesh).to_mesh(); V = np.asarray(M.vert_properties)[:, :3].astype(float); o = V.min(0)
+        like.setdefault((p.bom, len(V), tuple((p.color or ())[:3]), np.unique(np.round(V - o, 2) + 0.0, axis=0).tobytes()), []).append((p, o))
+    like = list(like.values()); JOBS = [g[0][0] for g in like]; got = [None] * len(JOBS)
     with tempfile.TemporaryDirectory() as TMP_:
         TMP = TMP_
-        with mp.Pool(max(1, os.cpu_count() or 1), maxtasksperchild=30) as pool:
+        with mp.Pool(max(1, os.cpu_count() or 1), maxtasksperchild=12) as pool:
             for n, r in enumerate(pool.imap_unordered(one, range(len(JOBS)), 1)):
                 got[r['i']] = r; pr.count('Тела', n + 1, len(JOBS), r['name'], every=50)
-        STEPControl_Writer()                                                           # makes the settings known: before it they are lost
-        Interface_Static.SetCVal_s('write.step.schema', 'AP214IS'); Interface_Static.SetCVal_s('write.step.unit', 'MM')
-        Interface_Static.SetIVal_s('write.surfacecurve.mode', int(any(r.get('full') for r in got)))
-        d = os.path.join(TMP, 'printed'); os.makedirs(d)
-        doc = TDocStd_Document(Ext('MDTV-XCAF')); XCAFApp_Application.GetApplication_s().InitDocument(doc)
-        tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main()); paint = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
-        root = tool.NewShape(); TDataStd_Name.Set_s(root, Ext('TPM-2 printed')); forms = {}; rows = []; bodies = 0; volume = []
-        for p, r in zip(JOBS, got):
-            why = fails(r)
-            if why:
-                left[p.name] = why; continue
-            s = TopoDS_Shape(); BRepTools.Read_s(s, os.path.join(TMP, f"{r['i']}.brep"), BRep_Builder())
-            m = VIEW.get(p.name, p.mesh); M = m.to_mesh(); V = np.asarray(M.vert_properties)[:, :3].astype(float); o = V.min(0)
-            q = np.round((V - o), 2) + 0.0; key = (p.bom, len(V), round(r['vol'], 2), tuple(p.color or ()), np.unique(q, axis=0).tobytes())
-            if key not in forms:                                           # the same shape elsewhere, only moved: one file
-                fn = re.sub(r'[^A-Za-z0-9._+-]', '_', p.name) + '.step'
-                os.replace(os.path.join(TMP, f"{r['i']}.step"), os.path.join(d, fn))
-                lab = tool.AddShape(s, False); TDataStd_Name.Set_s(lab, Ext(p.name))
-                c = [x / 255 for x in (p.color or (150, 150, 150))[:3]]
-                paint.SetColor(lab, Quantity_Color(*c, Quantity_TOC_sRGB), XCAFDoc_ColorType.XCAFDoc_ColorGen)
-                row = dict(file=fn, bom=p.bom, kind=p.kind, n=0, names=[], volume=round(r['vol'], 3), dv=round(r['dv'], 6), over_mesh=round(1 / (1 + r['mesh']), 4),
-                           off_mm=round(r['off'], 5), full=r['full'], surfaces=r['surf'], facets=r['facets'], **({'cuts': r['cuts']} if 'cuts' in r else {}))
-                forms[key] = (lab, o, row); rows.append(row)
-            lab, o0, row = forms[key]; row['n'] += 1; row['names'].append(p.name); bodies += r['bodies']; volume += [exact.props(x)[0] for x in exact.solids(s)]
-            T = gp_Trsf(); T.SetTranslation(gp_Vec(*map(float, o - o0)))
-            c = tool.AddComponent(root, lab, TopLoc_Location(T)); TDataStd_Name.Set_s(c, Ext(p.name))
-        tool.UpdateAssemblies(); pr.note('пишу общий файл') if hasattr(pr, 'note') else None
-        f = os.path.join(TMP, 'printed.step')
-        w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(doc, STEPControl_AsIs); w.Write(f)
-        rd = STEPControl_Reader(); rd.ReadFile(f); rd.TransferRoots(); sh = rd.OneShape()
-        from OCP.BRepCheck import BRepCheck_Analyzer
-        got_ = exact.solids(sh); a, b = (np.sort(x) for x in ([exact.props(x)[0] for x in got_], volume))
-        assert len(a) == len(b) == bodies, (len(a), len(b), bodies)
-        back = dict(solids=len(a), volume=round(float(a.sum()), 2), worst=round(float(np.abs(a / b - 1).max()), 7), broken=sum(not BRepCheck_Analyzer(x).IsValid() for x in got_))
-        assert back['worst'] < 1e-3 and not back['broken'], back
-        for zn, files in (('printed.step.zip', [f]), ('printed-parts.zip', [os.path.join(d, r['file']) for r in rows])):
-            with zipfile.ZipFile(os.path.join(out, zn), 'w') as Z:
-                for g in files:                                            # without the time in the header: the same parts, the same bytes
-                    text = re.sub(rb"(FILE_NAME\('[^']*',)'[^']*'", rb"\1'2026-12-27T00:00:00'", open(g, 'rb').read(), count=1)
-                    z = zipfile.ZipInfo(os.path.basename(g), (2026, 12, 27, 0, 0, 0)); z.compress_type = zipfile.ZIP_DEFLATED
-                    Z.writestr(z, text, compresslevel=9)
+        rows = []; places = []; os.makedirs(out, exist_ok=True)
+        with zipfile.ZipFile(os.path.join(out, stem + '-parts.zip'), 'w') as Z:
+            for g, r in zip(like, got):
+                p, o0 = g[0]; why = fails(r)
+                if why:
+                    left.update({q.name: why for q, _ in g}); continue
+                fn = re.sub(r'[^A-Za-z0-9._+-]', '_', p.name) + '.step'; col = [int(x) for x in (p.color or (150, 150, 150))[:3]]
+                # without the time in the header: the same parts, the same bytes
+                text = re.sub(rb"(FILE_NAME\('[^']*',)'[^']*'", rb"\1'2026-12-28T00:00:00'", open(os.path.join(TMP, f"{r['i']}.step"), 'rb').read(), count=1)
+                z = zipfile.ZipInfo(fn, (2026, 12, 28, 0, 0, 0)); z.compress_type = zipfile.ZIP_DEFLATED; Z.writestr(z, text, compresslevel=9)
+                rows.append(dict(file=fn, bom=p.bom, kind=p.kind, n=len(g), names=[q.name for q, _ in g], bodies=r['bodies'], volume=round(r['vol'], 3), dv=round(r['dv'], 6), over_mesh=round(1 / (1 + r['mesh']), 4), off_mm=round(r['off'], 5),
+                                 box_mm=round(r['box'], 4), narrow=r['narrow'], full=r['full'], surfaces=r['surf'], facets=r['facets'], **{k: r[k] for k in ('cuts', 'wound', 'contours') if r.get(k)}))
+                places += [[q.name, fn, q.group, col, [1, 0, 0, 0, 1, 0, 0, 0, 1], [round(float(x), 6) for x in o - o0]] for q, o in g]
+    json.dump(got, open(os.environ['TPM_RAW'], 'w'), default=str) if os.environ.get('TPM_RAW') else None
+    return rows, places, left
+
+
+def model_sig():
+    """what the bodies were made from: the model's own assembly (stale.py compares it)"""
+    f = os.path.join(paths.ROOT, 'gen', 'model', 'tpm2_assembly.glb')
+    return hashlib.sha256(open(f, 'rb').read()).hexdigest() if os.path.exists(f) else None
+
+
+def summary(rows, left):
     n = sum(r['n'] for r in rows)
-    rep = dict(shapes=len(rows), parts=n, bodies=bodies, read_back=back, by_kind=dict(collections.Counter(k for r in rows for k in [r['kind']] * r['n'])),
-               surfaces=dict(sum((collections.Counter({k: v * r['n'] for k, v in r['surfaces'].items()}) for r in rows), collections.Counter())),
-               faceted=[r['file'] for r in rows if r['facets']], worst=dict(dv=max((abs(r['dv']) for r in rows), default=0), off_mm=max((r['off_mm'] for r in rows), default=0)),
-               files=rows, left=dict(sorted(left.items())))
-    json.dump(rep, open(os.path.join(out, 'printed.json'), 'w'), indent=1, ensure_ascii=False)
-    json.dump(got, open('/tmp/printed_raw.json', 'w'), default=str) if os.environ.get('TPM_RAW') else None
-    print(f"printed: {n} parts, {len(rows)} shapes, {bodies} bodies in {time.time() - t0:.0f} s; in facets {len(rep['faceted'])}; not written {len(left)}")
-    for k, v in collections.Counter(left.values()).items():
-        print('  left:', v, k, '--', next(n for n, w in left.items() if w == k))
+    return dict(shapes=len(rows), parts=n, bodies=sum(r['bodies'] * r['n'] for r in rows), by_kind=dict(collections.Counter(k for r in rows for k in [r['kind']] * r['n'])),
+                surfaces=dict(sum((collections.Counter({k: v * r['n'] for k, v in r['surfaces'].items()}) for r in rows), collections.Counter())),
+                contours=dict(sum((collections.Counter(r.get('contours') or {}) for r in rows), collections.Counter())),
+                worst=dict(dv=max((abs(r['dv']) for r in rows), default=0), off_mm=max((r['off_mm'] for r in rows), default=0),
+                           box_mm=max((r['box_mm'] for r in rows if 'wound' not in r and r['names'][0] not in LOOSE_BOX), default=0), narrow=max((r['narrow'] for r in rows), default=0)),
+                narrow={r['file']: r['narrow'] for r in rows if r['narrow']}, left=dict(sorted(left.items())))
+
+
+def main():
+    from tpm_progress import Console
+    import springlegs
+    pr = Console('STEP: остальные'); t0 = time.time()
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(paths.ROOT, 'gen', 'step'); pat = sys.argv[2] if len(sys.argv) > 2 else ''
+    ps = PT.build(PT.State()); view, _ = bores.apply(ps, json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'bores.json')))['cuts'], 'view')
+    first = json.load(open(os.path.join(out, 'step.json'))); have = {re.sub(r' · \d+$', '', x[0]) for x in first['places']}
+    jobs = [p for p in ps if p.kind != 'ref' and p.name not in have and re.search(pat, p.name)]
+    rows, places, left = run(jobs, view, springlegs.load(), out, 'printed', pr)
+    rep = dict(model=model_sig(), all_parts=sum(p.kind != 'ref' for p in ps), first_stage=len(have), **summary(rows, left), files=rows, places=places)
+    json.dump(rep, open(os.path.join(out, 'printed.json'), 'w'), indent=None, separators=(',', ':'), ensure_ascii=False)
+    print(f"printed: {rep['parts']} parts, {len(rows)} shapes, {rep['bodies']} bodies in {time.time() - t0:.0f} s; with the first stage {rep['parts'] + len(have)} of {rep['all_parts']}; not written {len(left)}")
+    for k, v in left.items():
+        print('  left:', k, '--', v)
+    if left and not pat:
+        raise SystemExit('STEP: не все детали прошли проверку')
 
 
 if __name__ == '__main__':

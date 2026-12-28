@@ -104,19 +104,53 @@ progress.note('Подготовка листа осей глифов')
 subprocess.run([sys.executable, '-I', os.path.join(paths.TOOLS, 'font', 'fontaxes.py'),
                 os.path.join(D.ROOT, D.FONTSET['file']), os.path.join(out, 'axes.png'), fid], check=True)
 
+# ---------------------------------------------------------------- the holes of the ring's screws
+# rev. 0.23: every block is held on the font ring by M2 screws, and the machine's own set has their holes (bores.py); the STL of the
+# swap sets were laid out from the plain block and had none
+machine = PT.build(PT.State())
+
+
+def drilled():
+    """{m: the block where it stands in the machine, with the holes of the screws that stand in it}"""
+    screws = [p for p in machine if p.name.startswith('screw ')]; blocks = {m: next(p.mesh for p in machine if p.name == f'type block {m}') for m in range(P.NPOS)}; out = {}
+    for m in range(P.NPOS):
+        b = blocks[m]; bb = b.bounding_box(); n = 0
+        for p in screws:
+            c = p.cut if getattr(p, 'cut', None) is not None else p.mesh; q = c.bounding_box()
+            if all(q[k] < bb[k + 3] and bb[k] < q[k + 3] for k in range(3)) and (b ^ c).volume() > 1e-3:
+                b = b - c; n += 1
+        assert n, f'type block {m}: no screw holds it'
+        out[m] = b
+    return out
+
+
+HOLED = drilled()
+
+
+def bed(m):
+    """TB.block_print_bed of the drilled block"""
+    b = geo.rotz(HOLED[m], -TB.home_angle(m), 0, P.AXIS_Y).rotate((-90, 0, 0)); lo = b.bounding_box()[:3]
+    return b.translate((-lo[0], -lo[1], -lo[2]))
+
+
 # ---------------------------------------------------------------- STL on the bed
 for m in progress.track("Экспорт блоков и гребёнок в STL", range(P.NPOS), every=1):
-    for nm, mesh in ((f'type_block_{m}', TB.block_print_bed(m)), (f'code_comb_{m}', RD.comb_print_bed(m))):
+    for nm, mesh in ((f'type_block_{m}', bed(m)), (f'code_comb_{m}', RD.comb_print_bed(m))):
+        d = mesh.decompose(); solid_ = [x for x in d if x.volume() > 1e-3]
+        if len(solid_) < len(d):                              # rev. 0.23: a chip of a few um beside the body (Formal, block 8)
+            assert len(solid_) == 1, nm; mesh = solid_[0]
         V, F = geo.to_arrays(geo.clean(mesh))                 # rev. 0.18f: no micro edges, no needles
+        if geo.faults(V, F):                                  # rev. 0.23: a needle clean() may not take away (Telcontar Bold, block 7): details under 1 um go first
+            m1 = geo.clean(mesh.simplify(1e-3)); assert abs(m1.volume() / mesh.volume() - 1) < 1e-4, nm; V, F = geo.to_arrays(m1)
         assert not geo.faults(V, F), f'{nm}: {geo.faults(V, F)}'
         trimesh.Trimesh(V, F, process=False).export(os.path.join(out, 'stl', nm + '.stl'))
 
 progress.note("Подготовка геометрии и контуров глифов для страницы")
 # ---------------------------------------------------------------- page data
-ps = [p for p in PT.build(PT.State()) if p.name.startswith('type block ') or p.name.startswith('code comb ')]
+ps = [p for p in machine if p.name.startswith('type block ') or p.name.startswith('code comb ')]
 parts_, geoms, blob = [], [], bytearray()
 for p in ps:
-    V, F = geo.to_arrays(p.mesh)
+    V, F = geo.to_arrays(HOLED[int(p.name.split()[-1])] if p.name.startswith('type block ') else p.mesh)      # rev. 0.23: with the screw's hole, as the machine's own set
     o = V.min(0)
     q = np.round((V - o) / Q).astype(np.int32)
     assert q.max() < 65535

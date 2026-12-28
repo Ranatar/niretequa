@@ -183,17 +183,30 @@ class Manifold:
         return self
 
 
-def _c(r):
-    x = CrossSection.__new__(CrossSection); x.m = r
+def _c(r, fc=()):
+    x = CrossSection.__new__(CrossSection); x.m = r; x.fc = list(fc)
     return x
 
 
+class Polys(list):
+    """a section's contours, with the curves they were drawn from (curves.py)"""
+    fc = ()
+
+
+def _polys(cs):
+    p = Polys(np.array(q) for q in cs.m.to_polygons()); p.fc = list(cs.fc)
+    return p
+
+
 class CrossSection:
-    """flat sections keep no tree: their contours are read when they become bodies, and the arcs in them found again (exact.arcs)"""
-    __slots__ = ('m',)
+    """flat sections keep no tree: their contours are read when they become bodies, and the arcs in them found again (exact.arcs);
+    fc: the curves they were drawn from, where that is known"""
+    __slots__ = ('m', 'fc')
+    birth = None
 
     def __init__(self, polys=None, fillrule=R.FillRule.Positive):
         self.m = R.CrossSection() if polys is None else R.CrossSection(polys, fillrule)
+        self.fc = CrossSection.birth or []; CrossSection.birth = None
 
     @staticmethod
     def circle(radius, circular_segments=0):
@@ -219,16 +232,34 @@ class CrossSection:
         r = self.m.extrude(height, n_divisions, twist_degrees, tuple(np.asarray(scale_top, float) * np.ones(2)))
         if twist_degrees:
             return _leaf(r, 'extrude with a twist')
-        return _w(r, Node('extrude', p=([np.array(q) for q in self.m.to_polygons()], float(height), np.asarray(scale_top, float) * np.ones(2))))
+        return _w(r, Node('extrude', p=(_polys(self), float(height), np.asarray(scale_top, float) * np.ones(2))))
 
     def revolve(self, circular_segments=0, revolve_degrees=360.0):
         r = self.m.revolve(circular_segments, revolve_degrees)
-        return _w(r, Node('revolve', p=([np.array(q) for q in self.m.to_polygons()], float(revolve_degrees), int(circular_segments or 64))))
+        return _w(r, Node('revolve', p=(_polys(self), float(revolve_degrees), int(circular_segments or 64))))
 
     def hull(self): return _c(self.m.hull())
-    def __add__(self, o): return _c(self.m + o.m)
-    def __sub__(self, o): return _c(self.m - o.m)
-    def __xor__(self, o): return _c(self.m ^ o.m)
+    def __add__(self, o): return _c(self.m + o.m, [*self.fc, *o.fc])
+    def __sub__(self, o): return _c(self.m - o.m, [*self.fc, *o.fc])
+    def __xor__(self, o): return _c(self.m ^ o.m, [*self.fc, *o.fc])
+
+    def _go(self, r, A, b=(0.0, 0.0)):
+        return _c(r, [c.moved(np.asarray(A, float), np.asarray(b, float)) for c in self.fc])
+
+    def translate(self, *a):
+        v = a[0] if len(a) == 1 else a
+        return self._go(self.m.translate(tuple(map(float, v))), np.eye(2), v)
+
+    def scale(self, v):
+        v = np.asarray(v, float) * np.ones(2)
+        return self._go(self.m.scale(tuple(v)), np.diag(v))
+
+    def rotate(self, deg):
+        return self._go(self.m.rotate(deg), _rot((0, 0, deg))[:2, :2])
+
+    def mirror(self, n):
+        k = np.asarray(n, float); k = k / np.linalg.norm(k)
+        return self._go(self.m.mirror(tuple(n)), np.eye(2) - 2 * np.outer(k, k))
 
     def __getattr__(self, k):
         f = getattr(self.m, k)
@@ -247,6 +278,8 @@ def install():
     mod.Manifold, mod.CrossSection, mod.__version__ = Manifold, CrossSection, getattr(R, '__version__', '')
     mod.__spec__ = R.__spec__
     sys.modules['manifold3d'] = mod
+    import curves
+    curves.watch()
 
 
 def hooks():
@@ -265,3 +298,5 @@ def hooks():
             LOST['Manifold(mesh)'] -= 1; x.t = Node('sweep', p=(P, float(r), int(seg)))
         return x
     geo.sweep_tube = sweep_tube
+    import curves
+    curves.hooks()

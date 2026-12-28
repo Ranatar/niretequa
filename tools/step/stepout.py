@@ -311,7 +311,7 @@ def main():
                 shapes[key] = dict(solid=s, L=round(max(z for _, z in P), 3), D=round(2 * max(q for q, _ in P), 3), bom=p.bom, n=0, surf=surfaces(s), vol=volume(s), mesh=B[k].volume(), off=off(s, L[:: max(1, len(L) // 400)]),
                                    valid=BRepCheck_Analyzer(s).IsValid(), first=p.name, body=k, bodies=len(got))
             shapes[key]['n'] += 1
-            placed.append((p.name if len(got) == 1 else f'{p.name} · {k + 1}', key, R, o))
+            placed.append((p.name if len(got) == 1 else f'{p.name} · {k + 1}', key, R, o, p.group, [int(x) for x in p.color[:3]]))
     bad = {k for k, s in shapes.items() if not s['valid'] or s['off'] > (TOL_CROSS if s['bom'].startswith('screw') else TOL) or not 0.97 <= s['vol'] / s['mesh'] < 1.30}
     for k in bad:
         s = shapes[k]; left[s['bom']].append((s['first'], f"не сошлось: {s['off']:.4f} мм, объём {s['vol'] / s['mesh']:.4f}"))
@@ -320,23 +320,24 @@ def main():
     doc = TDocStd_Document(TCollection_ExtendedString('MDTV-XCAF')); XCAFApp_Application.GetApplication_s().InitDocument(doc)
     tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
     root = tool.NewShape(); TDataStd_Name.Set_s(root, TCollection_ExtendedString('TPM-2 hardware'))
-    label = {}
+    label = {}; fn_of = {}
     for k, s in sorted(shapes.items(), key=lambda x: (x[1]['bom'], x[1]['body'], -x[1]['n'])):
         if k in bad:
             continue
         nm = re.sub(r'[^A-Za-z0-9._-]', '_', s['bom']); used[nm] += 1
         fn = nm + (f'_{used[nm]}' if used[nm] > 1 else '')
         w = STEPControl_Writer(); w.Transfer(s['solid'], STEPControl_AsIs); w.Write(os.path.join(out, 'parts', fn + '.step'))
-        label[k] = tool.AddShape(s['solid'], False); TDataStd_Name.Set_s(label[k], TCollection_ExtendedString(fn))
+        fn_of[k] = fn + '.step'; label[k] = tool.AddShape(s['solid'], False); TDataStd_Name.Set_s(label[k], TCollection_ExtendedString(fn))
         rows.append(dict(file=fn + '.step', bom=s['bom'], n=s['n'], length=s['L'], diameter=s['D'], surfaces=s['surf'], volume=round(s['vol'], 3), over_mesh=round(s['vol'] / s['mesh'], 4), off_mm=round(s['off'], 5), first=s['first']))
-    n = 0
-    for name, k, R, o in placed:
+    n = 0; places = []
+    for name, k, R, o, group, col in placed:
         if k in bad:
             continue
         c = tool.AddComponent(root, label[k], TopLoc_Location(trsf(R, o))); TDataStd_Name.Set_s(c, TCollection_ExtendedString(name)); n += 1
+        places.append([name, fn_of[k], group, col, [round(float(x), 9) for x in np.asarray(R).T.ravel()], [round(float(x), 6) for x in o]])
     tool.UpdateAssemblies()
     w = STEPCAFControl_Writer(); w.SetNameMode(True); w.Transfer(doc, STEPControl_AsIs); w.Write(os.path.join(out, 'hardware.step'))
-    rep = dict(shapes=len(rows), bodies=n, parts=rows, left={k: dict(n=len(v), why=v[0][1], first=v[0][0], names=sorted({q[0] for q in v})) for k, v in sorted(left.items())})
+    rep = dict(shapes=len(rows), bodies=n, parts=rows, places=places, left={k: dict(n=len(v), why=v[0][1], first=v[0][0], names=sorted({q[0] for q in v})) for k, v in sorted(left.items())})
     # the file read back: as many solids, as much steel
     from OCP.STEPControl import STEPControl_Reader
     rd = STEPControl_Reader(); rd.ReadFile(os.path.join(out, 'hardware.step')); rd.TransferRoots(); sh = rd.OneShape()
@@ -346,7 +347,7 @@ def main():
     want = sum(s['vol'] * s['n'] for k, s in shapes.items() if k not in bad)
     assert nb == n and abs(volume(sh) / want - 1) < 1e-6, (nb, n, volume(sh), want)
     rep['read_back'] = dict(solids=nb, volume=round(volume(sh), 3))
-    json.dump(rep, open(os.path.join(out, 'step.json'), 'w'), indent=1, ensure_ascii=False)
+    json.dump(rep, open(os.path.join(out, 'step.json'), 'w'), indent=None, separators=(',', ':'), ensure_ascii=False)
     print(f"step: {len(rows)} shapes, {n} bodies in place; left {sum(len(v) for v in left.values())} parts of {len(left)} kinds")
     turned_left = {k: v[0] for k, v in left.items() if not (k.startswith(FLAT) or 'spring' in k or 'gear' in k)}
     for k, v in turned_left.items():

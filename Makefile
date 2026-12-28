@@ -4,14 +4,14 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.22a
+VERSION=0.23
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
 # a step that fails leaves no result behind: the next make must not take it for a fresh one
 .DELETE_ON_ERROR:
 
-all: $(DOC).pdf $(DOC).html web gen/model/base_check.json gen/model/hidden.txt
+all: $(DOC).pdf $(DOC).html web gen/model/base_check.json gen/model/hidden.txt step-check
 
 data/codes.json: tools/font/measure.py tools/font/inventory.py tools/font/measure_helpers.py $(FONT)
 	$(PY) tools/font/measure.py $(FONT) data
@@ -209,10 +209,22 @@ web-single: gen/web/tpm2-model-single.html
 gen/web-plain/tpm2-model.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
 	mkdir -p gen/web-plain && $(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web-plain/tpm2-model.html --plain
 web-plain: gen/web-plain/tpm2-model.html
-# rev. 0.21, 0.22: the turned metal, then the printed parts, as STEP with true cylinders and curves (needs: pip install cadquery-ocp); not in 'all'
+# rev. 0.21-0.23: the machine as STEP with true cylinders and curves (needs: pip install cadquery-ocp): the turned metal, all the
+# other parts, then the whole machine in one file
 step:
 	$(PY) tools/step/stepout.py gen/step
 	$(PY) tools/step/printed.py gen/step
+	$(PY) tools/step/assembly.py gen/step
+# rev. 0.23: the type blocks and code combs of every font set as STEP; some of them: make step-fonts SETS="..."
+gen/step/fonts/%.json: gen/fonts/%/report.json tools/step/fontstep.py tools/step/exact.py tools/step/curves.py tools/step/shadow.py
+	TPM_FONT=$* $(PY) tools/step/fontstep.py gen/step/fonts
+step-fonts: $(foreach f,$(SETS),gen/step/fonts/$(f).json)
+# rev. 0.23: the STEP files belong to the present model, or the build stops: made anew where OpenCascade is installed (what has not
+# changed is skipped), only compared where it is not
+step-check: gen/model/model.json $(FONT_REPORTS)
+	@if $(PYRAW) -c 'import OCP' 2>/dev/null; then $(MAKE) --no-print-directory step step-fonts; \
+	  else printf '[STEP] cadquery-ocp не установлен: файлы только сверяются\n'; fi
+	$(PYRAW) tools/step/stale.py
 stl: gen/fdm/stamps/stamps.json
 model: $(T)/tab_model_buy.tex
 
@@ -221,4 +233,4 @@ pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
 	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json gen/assembly/order.json $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
-.PHONY: all doc pages web web-single web-plain stl step model physics pack clean assembly
+.PHONY: all doc pages web web-single web-plain stl step step-fonts step-check fonts-rebuild model physics pack clean assembly

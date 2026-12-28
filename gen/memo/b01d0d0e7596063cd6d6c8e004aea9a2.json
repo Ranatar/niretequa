@@ -1,0 +1,43 @@
+{
+"script": "tools/step/assembly.py",
+"args": [
+"gen/step"
+],
+"inputs": [
+[
+"f",
+"tools/step/assembly.py",
+"da8f3d33c9cb934ae8ae11cf1753768e"
+],
+[
+"f",
+"tools/paths.py",
+"b4fd6aa36d50ed6520a0bac41142e486"
+],
+[
+"f",
+"gen/step/step.json",
+"857a22b6654e62b08cb980183f531f91"
+],
+[
+"f",
+"gen/step/printed.json",
+"1cc251ac466273f46816b038e09e7d0f"
+],
+[
+"f",
+"gen/step/printed-parts.zip",
+"30df6b62b01206304e02cf0fcff0ff0a"
+],
+[
+"e",
+"gen/step/assembly.json",
+true
+]
+],
+"outputs": {
+"gen/step/assembly.json": "9f7bd8a68953066daccacb22d7998fe8",
+"gen/step/tpm2.step.zip": "bf659df2873eed0f2bf9bcacf8b1a6f4"
+},
+"time": 1798464330.9550166
+}
