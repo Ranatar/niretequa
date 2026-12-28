@@ -96,7 +96,7 @@ def figure(fn):
             if i == 0:
                 ax.set_title(title, fontsize=9)
             if j == 0:
-                ax.text(-80, 450, f'ред. {mode}', rotation=90, va='center', ha='right', fontsize=9)
+                ax.text(-80, 450, {'0.14': 'на одной высоте', '0.15': 'по шрифту'}[mode], rotation=90, va='center', ha='right', fontsize=9)
     fig.tight_layout(); fig.savefig(fn, dpi=200); plt.close(fig)
 
 

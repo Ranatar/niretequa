@@ -151,7 +151,7 @@ for n in ASSUMPTIONS:
         sens[n].append((a[0], base - r['p95']))
 res['mc'] = mcres; res['sens'] = sens
 rows = []
-for n, title in (('shuttle', 'челнок (ред. 0.2–0.3)'), ('lever', 'рычаги и салазки (ред. 0.1)')):
+for n, title in (('shuttle', 'челнок'), ('lever', 'рычаги и салазки')):
     r = mcres[n]
     rows.append(f"{title} & {r['p50']:.3f} & {r['p95']:.3f} & {r['p997']:.3f} & {100*r['share_01']:.2f}\\,\\%\\\\\n")
 open(paths.tex('tab_mc.tex'), 'w').write(''.join(rows))

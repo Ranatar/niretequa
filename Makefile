@@ -232,5 +232,5 @@ model: $(T)/tab_model_buy.tex
 pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
-	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json gen/assembly/order.json $(T) docs/src/build docs/html $(DOC).pdf $(DOC).html
+	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json gen/assembly/order.json $(T) docs/src/build docs/html/fig $(DOC).pdf $(DOC).html
 .PHONY: all doc pages web web-single web-plain stl step step-fonts step-check fonts-rebuild model physics pack clean assembly

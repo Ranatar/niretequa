@@ -40,7 +40,7 @@ simple = [('MGN12_300', 'линейная направляющая MGN12, 300 м
           ('gear45_m15_steel', 'шестерня m1,5, 45 зубьев', 'сталь, ширина 6 мм, на дне заднего барабана'),
           ('pinion15_m15_steel', 'шестерня m1,5, 15 зубьев', 'сталь, на оси ручки'),
           ('bushing6', 'бронзовая втулка 6 мм', 'поводок челнока'),
-          ('tape', 'стальная лента 5×0,1 мм', 'лента поворота, около 0,15 м'),
+          ('tape', 'стальная лента 2,5×0,1 мм', 'две ветви ленты поворота; ещё две, 1,5×0,1 мм, --- у упора спуска U'),
           ('uframe_plate', 'плита Д16Т 326×188×6', 'основание печатающего узла, сверловка'),
           ('roller14', 'вал 6 мм с резиновой трубкой', 'подающий валик'), ('pinch7', 'прижимной ролик 7 мм', ''),
           ('pipe32x230', 'труба 30 мм, 230 мм', 'кассета бумаги'), ('spool', 'катушка ленты 13 мм', 'красящая лента')]
@@ -62,7 +62,8 @@ NOTE = {'rod4x50': 'ось 4 мм, 50 мм (толкатель рамки W)', '
 # rev. 0.21a: the rods, pins and strips by their real sizes (stock.py); a name of the model's list holds one size, a row here all
 # the parts of one use
 import stock
-SELECT = {'пруток 3 мм': 'стержни выбора: пруток 3 мм'}
+SELECT = {'пруток 3 мм': 'стержни выбора: пруток 3 мм',
+          'ось шептала (ред. 0.14; 0.16h: на 0,4 мм длиннее — под кольцо)': 'штифты кодовых гребёнок (22) и ось шептала (1)'}
 
 
 USE = {'int1 shaft': 'первый промежуточный вал передачи', 'int2 shaft': 'второй промежуточный вал передачи', 'escapement shaft': 'ось спуска',
@@ -80,12 +81,27 @@ def size(k):
     return ('длина ' + k.split('x')[-1].replace('_', ',') + ' мм') if stock.STRIP.match(k) else ''
 
 
+def current(note):
+    """the note without its history: the document's list says what a part is, docs/history.md says what it was"""
+    def paren(m):
+        out = []
+        for c in m[1].split(';'):
+            c = re.sub(r'(?:^|,)\s*ред\. [\d.a-j]+(?:, [\d.]+[a-j]?)*(?:, ступень 2б)?|^\s*0\.\d+[a-j]?(?=:)', '', c.strip())
+            c = re.sub(r'^\s*[:,]\s*', '', c)
+            c = re.sub(r'^на [\d,]+ мм длиннее (?:--|—) ', '', c).replace('вместо стали -- ', 'не сталь: ').replace('вместо стали — ', 'не сталь: ')
+            c = c.replace('fasteners.py', '').strip(' ,')
+            if c and not re.match(r'был[аои]? ', c):
+                out.append(c)
+        return f" ({'; '.join(out)})" if out else ''
+    return re.sub(r'\s*\(([^()]*ред\. [^()]*)\)', paren, note).replace('щуп: полоса 1,6×2×22', 'щуп: полоса 1,6×1,6×22')      # reader.FEELER; the part's own note is out of date
+
+
 extra = defaultdict(int); lens = defaultdict(lambda: defaultdict(int))
 for b in [dict(b, id=k) for k, b in bom.items()]:
     k = b['id']
     if k in covered or b['kind'] == 'print':
         continue
-    note = SELECT.get(b['note'], b['note']) or USE.get(b['names'][0]) or NOTE.get(k, k)
+    note = current(SELECT.get(b['note'], b['note']) or USE.get(b['names'][0]) or NOTE.get(k, k))
     extra[note] += b['qty']
     if size(k):
         lens[note][size(k)] += b['qty']
@@ -101,7 +117,7 @@ GR = [('литерные блоки', ('type_block',)), ('челнок, шкив
       ('рамки, сектора памяти, связь со спуском', ('sector', 'latch', 'bail_plate_', 'tier_carriage', 'sleeve_', 'memory_pawls', 'wfol', 'w_follower')), ('выбор: толкатели, планки, коромысла, усилители', ('col_pusher', 'pusher_guide', 'sel_', 'guide_lift', 'guide_rotate', 'wlever', 'amp_', 'bellcrank')),
       ('печатающий узел: башня, коромысла, фиксатор, вилка, молоток', ('tower', 'uframe_arm', 'fork', 'hammer', 'lift_fork', 'whiffletree', 'wt_', 'detent', 'tape_clamp', 'lift_collar', 'row_', 'cock_lever', 'hammer_link')),
       ('пружинный двигатель и цикл', ('barrel', 'gear', 'pinion', 'bevel', 'governor', 'crank', 'wind', 'cam_', 'stop_', 'cycle_', 'motor_', 'lay_')),
-      ('упоры и отвод печатающего узла', ('zero_stop', 'stop_', 'nsel', 'o_')), ('каретка', ('car_end', 'rack', 'paper_rest')), ('спуск', ('esc',)), ('корпус (ред. 0.12)', ('case_',)),
+      ('упоры и отвод печатающего узла', ('zero_stop', 'stop_', 'nsel', 'o_')), ('каретка', ('car_end', 'rack', 'paper_rest')), ('спуск', ('esc',)), ('корпус', ('case_',)),
       ('прочее', ('pivot', 'ribbon', 'pusher_post'))]
 agg = defaultdict(lambda: dict(q=0, files=0, mass=0.0, mx=0.0))
 for r in PR:
@@ -122,8 +138,8 @@ names = {'shuttle': 'челнок на всех позициях и во все�
          'cycle': 'оборот циклового вала через 10° для четырёх крайних знаков (с лентой, взводом, защёлками и блокировкой)',
          'marks': 'мёртвый знак при каждом значении памяти B и C: в начале, на 40\\,\\% и у ступени; второй сектор в крайних положениях',
          'escape': 'спуск: упор U для всех ширин при $\\pm u$, память M, забой и «назад на литеру» в трёх местах строки',
-         'read': 'чтение кода (ред. 0.10): каждая продвигающая литера на оси удара, щупы на полпути и на зубцах, ползунки и тяга W с ними',
-         'idle': 'холостой цикл (ред. 0.11): мёртвые знаки над и под строкой и пробел, оборот через 10°, запоры чтения и удара введены'}
+         'read': 'чтение кода: каждая продвигающая литера на оси удара, щупы на полпути и на зубцах, ползунки и тяга W с ними',
+         'idle': 'циклы мёртвых знаков над и под строкой и холостой цикл пробела (с введёнными запорами чтения и удара), оборот через 10°'}
 rows = [f"покой (все детали попарно) & 1 & {N['rest_interferences']}\\\\\n"]
 for k, v in names.items():
     rows.append(f"{v} & {N['nstates'][k]} & {N['scen'][k]}\\\\\n")
@@ -135,16 +151,16 @@ rows.append(f"\\midrule\n\\textbf{{итого}} & \\textbf{{{f(MO['I_rot'], 0)}}
 w('tab_motor_I.tex', ''.join(rows))
 tb = MO['table']
 sel = [r for r in tb if r['tau'] >= MO['pick']['tau'] - 1e-9 and r['avg'] <= 0.9][::2]    # rev. 0.14 stage 2b: below the end-of-wind torque the shaft stops
-if MO['pick'] not in sel:
-    sel = sorted(sel + [MO['pick']], key=lambda r: r['tau'])
+sel = sorted([r for r in sel if abs(r['tau'] - MO['pick']['tau']) > 1e-9] + [MO['pick']], key=lambda r: r['tau'])
 rows = []
+SP = MO['spring']
 for r in sel:
     bold = abs(r['tau'] - MO['pick']['tau']) < 1e-9
     # rev. 0.14 stage 2b: with the governor's brake a character takes one turn of the shaft whatever the torque: the
     # characters per wind are the barrel's turns above the needed torque (linear fall of the spring's torque)
     Mn = r['tau'] * MO['ratio'] / 0.93 ** 4
     cells = [f(r['tau'] * 1000, 1), f(r['E'] * 1000, 0), f(r['light'], 2), f(r['avg'], 2), f(r['worst'], 2),
-             f(MO['spring']['turns'] * max(0.0, 1 - Mn / MO['spring']['M_max']) * MO['ratio'], 0)]
+             f(sum(SP['turns' + k] * max(0.0, SP['M_top'] - Mn) / SP['M_max' + k] for k in ('', '2')) * MO['ratio'], 0)]    # both springs, in series
     if bold:
         cells = [f'\\textbf{{{c}}}' for c in cells]
     rows.append(' & '.join(cells) + '\\\\\n')
@@ -157,7 +173,7 @@ rows = [f"полоса & {f(sp['b'], 0)}$\\times${f(sp['t'], 1)} мм, длин�
         f"момент (наибольший / средний) & {f(sp['M_max'], 1)} / {f(sp['M_avg'], 2)} Н$\\cdot$м\\\\\n",
         f"передача к цикловому валу & 1 : {f(MO['ratio'], 1)} (80/12 · 48/12 · 24/12)\\\\\n",
         f"нужно на цикловом валу / на барабане & {f(MO['tau_C'] * 1000, 1)} мН$\\cdot$м / {f(MO['M_need'], 2)} Н$\\cdot$м\\\\\n",
-        f"знаков на завод (обороты барабана выше нужного момента; до ступени 2б) & {f(MO.get('chars_usable', MO['chars_energy']), 0)} ({f(MO.get('chars_usable_old', 0), 0)})\\\\\n",
+        f"знаков на завод (обороты обоих барабанов выше нужного момента) & {f(MO.get('chars_usable', MO['chars_energy']), 0)}\\\\\n",
         f"завод: оборотов ручки, усилие на ручке & {f(MO['crank_turns'], 0)}, до {f(MO['crank_force'], 0)} Н\\\\\n"]
 w('tab_motor_spring.tex', ''.join(rows))
 # cycle diagram (tikz): bars over 0..360 deg
@@ -261,8 +277,8 @@ num = dict(parts=N['parts'], printfiles=len(PR), printpieces=tot_q, printmass=f(
            extw=f(N['extent'][1][0] - N['extent'][0][0], 0), extd=f(N['extent'][1][1] - N['extent'][0][1], 0),
            casew=f(N['case_extent'][1][0] - N['case_extent'][0][0], 0), cased=f(N['case_extent'][1][1] - N['case_extent'][0][1], 0),
            caseh=f(N['case_extent'][1][2], 0),
-           mechmass=f((tot_m - agg['корпус (ред. 0.12)']['mass']) / 1000, 1) if 'корпус (ред. 0.12)' in agg else f(tot_m / 1000, 1),
-           casepmass=f(agg['корпус (ред. 0.12)']['mass'] / 1000, 1) if 'корпус (ред. 0.12)' in agg else '0')
+           mechmass=f((tot_m - agg['корпус']['mass']) / 1000, 1) if 'корпус' in agg else f(tot_m / 1000, 1),
+           casepmass=f(agg['корпус']['mass'] / 1000, 1) if 'корпус' in agg else '0')
 # rev. 0.16c: the STL folders of the parts not printed (stock_parts.json of build.py): shapes and parts in each
 _SP = json.load(open(os.path.join(paths.MODEL, 'stock_parts.json'), encoding='utf-8'))
 for _k in ('cut', 'buy', 'fast'):

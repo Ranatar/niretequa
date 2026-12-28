@@ -647,7 +647,7 @@ def table(out):
     s = out['summary']
     order = [w for w in ('M_need', 'M_avg', 'M_min', 'mid', 'M_max') if w in s]
     lab = {'M_need': 'конец', 'M_avg': 'средний', 'M_min': 'наим. раб.', 'mid': '½(ср.\\,+\\,полн.)', 'M_max': 'полный'}
-    L = ['\\begin{table}[h]\\centering\\footnotesize', '\\caption{Ступень~2б после решения: законы вала и узлы на них по заводам пружины (все знаки и пробел)}\\label{tab:stage2b}',
+    L = ['\\begin{table}[h]\\centering\\footnotesize', '\\caption{Ступень~2б: законы вала и узлы на них по заводам пружины (все знаки и пробел)}\\label{tab:stage2b}',
          '\\begin{tabular}{l' + 'r' * len(order) + '}', '\\toprule',
          'завод & ' + ' & '.join(lab[w] for w in order) + ' \\\\',
          'момент на валу, мН·м & ' + ' & '.join(fmt(out['tau'][w] * 1e3) for w in order) + ' \\\\', '\\midrule']
