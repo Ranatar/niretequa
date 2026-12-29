@@ -1,12 +1,13 @@
 # tools/assembly/ways.py gen/assembly/plan.json gen/assembly/order.json
-# exit 0, ran 2 min 10 s
-ways: put earlier 82, appear in place 185, blocked 0; 129 s
+# exit 0, ran 3 min 28 s
+ways: put earlier 88, appear in place 181, blocked 0; 206 s
   units: shuttle + lift collar keeper + lift collar halves
   units: M coupling sleeve + M coupling lever + memory coupling wedge
   units: apart: row detent wedge + row detent roller + row detent roller axle
-  later: rotate tape tensioner: после screw M2 0379
   earlier: O rod A spring: на 2 шагов раньше, после O rod A front
-  earlier: font ring: на 2 шагов раньше, после code comb 6
+  earlier: rear barrel: на 4 шагов раньше, после winding gear
+  earlier: winding click spring: на 3 шагов раньше, после winding click
+  earlier: font ring: на 5 шагов раньше, после code comb 6
   earlier: reading head: на 5 шагов раньше, после reading stem and arm
   earlier: feeler spring H +1: на 5 шагов раньше, после feeler H
   earlier: feeler spring W +1: на 1 шагов раньше, после feeler W
@@ -14,111 +15,117 @@ ways: put earlier 82, appear in place 185, blocked 0; 129 s
   earlier: feeler spring B -1: на 5 шагов раньше, после feeler B
   earlier: feeler spring H -1: на 10 шагов раньше, после feeler H
   earlier: feeler spring W -1: на 3 шагов раньше, после feeler W
-  earlier: read lock spring: на 6 шагов раньше, после read rocker bracket
-  earlier: return rocker rotate: на 24 шагов раньше, после return rod rotate
-  earlier: winding gear: на 1 шагов раньше, после winding click
-  earlier: key return spring k16: на 26 шагов раньше, после key return bar
-  earlier: key return spring k17: на 28 шагов раньше, после key return bar
-  earlier: key return spring k19: на 30 шагов раньше, после key return bar
-  earlier: key return spring k110: на 32 шагов раньше, после key return bar
-  earlier: key return spring k18: на 42 шагов раньше, после key return bar
-  earlier: key return spring k36: на 44 шагов раньше, после key return bar
-  earlier: read slide return spring B: на 29 шагов раньше, после read slide stops
-  earlier: bail N spring -1: на 18 шагов раньше, после bail N plate -1
-  earlier: bail O spring -1: на 20 шагов раньше, после bail O plate -1
-  earlier: bail W spring -1: на 13 шагов раньше, после bail W plate -1
-  earlier: bail R spring -1: на 16 шагов раньше, после bail R plate -1
-  earlier: read slide return spring C: на 54 шагов раньше, после read slide stops
-  earlier: winding click spring: на 209 шагов раньше, после winding click
+  earlier: insert M3 0143: на 6 шагов раньше, после cycle stop latch post
+  earlier: return rocker rotate: на 5 шагов раньше, после return rod rotate
+  earlier: key return spring k110: на 18 шагов раньше, после key return bar
+  earlier: key return spring k19: на 20 шагов раньше, после key return bar
+  earlier: key return spring k17: на 22 шагов раньше, после key return bar
+  earlier: key return spring k16: на 24 шагов раньше, после key return bar
+  earlier: key return spring k18: на 34 шагов раньше, после key return bar
+  earlier: key return spring k36: на 36 шагов раньше, после key return bar
+  earlier: key return spring space6: на 100 шагов раньше, после key return bar
+  earlier: key return spring k310: на 101 шагов раньше, после key return bar
+  earlier: key return spring k39: на 102 шагов раньше, после key return bar
+  earlier: key return spring k38: на 103 шагов раньше, после key return bar
+  earlier: key return spring k37: на 104 шагов раньше, после key return bar
+  earlier: key return spring k35: на 105 шагов раньше, после key return bar
+  earlier: key return spring k34: на 106 шагов раньше, после key return bar
+  earlier: key return spring k33: на 107 шагов раньше, после key return bar
+  earlier: key return spring k32: на 108 шагов раньше, после key return bar
+  earlier: key return spring k31: на 109 шагов раньше, после key return bar
+  earlier: key return spring k30: на 110 шагов раньше, после key return bar
+  earlier: key return spring k210: на 111 шагов раньше, после key return bar
+  earlier: key return spring k29: на 112 шагов раньше, после key return bar
+  earlier: key return spring k28: на 113 шагов раньше, после key return bar
+  earlier: key return spring k27: на 114 шагов раньше, после key return bar
+  earlier: key return spring k26: на 115 шагов раньше, после key return bar
+  earlier: key return spring k25: на 116 шагов раньше, после key return bar
+  earlier: key return spring k24: на 117 шагов раньше, после key return bar
+  earlier: key return spring k23: на 118 шагов раньше, после key return bar
+  earlier: key return spring k22: на 119 шагов раньше, после key return bar
+  earlier: key return spring k21: на 120 шагов раньше, после key return bar
+  earlier: key return spring k20: на 121 шагов раньше, после key return bar
+  earlier: key return spring k15: на 122 шагов раньше, после key return bar
+  earlier: key return spring k14: на 123 шагов раньше, после key return bar
+  earlier: key return spring k13: на 124 шагов раньше, после key return bar
+  earlier: key return spring k12: на 125 шагов раньше, после key return bar
+  earlier: key return spring k11: на 126 шагов раньше, после key return bar
+  earlier: key return spring k10: на 127 шагов раньше, после key return bar
+  earlier: key return spring k010: на 128 шагов раньше, после key return bar
+  earlier: key return spring k09: на 129 шагов раньше, после key return bar
+  earlier: key return spring k08: на 130 шагов раньше, после key return bar
+  earlier: key return spring k07: на 131 шагов раньше, после key return bar
+  earlier: key return spring k06: на 132 шагов раньше, после key return bar
+  earlier: key return spring k05: на 133 шагов раньше, после key return bar
+  earlier: key return spring k04: на 134 шагов раньше, после key return bar
+  earlier: key return spring k03: на 135 шагов раньше, после key return bar
+  earlier: key return spring k02: на 136 шагов раньше, после key return bar
+  earlier: key return spring k01: на 137 шагов раньше, после key return bar
+  earlier: key return spring k00: на 138 шагов раньше, после key return bar
+  earlier: key return spring space4: на 140 шагов раньше, после key return bar
+  earlier: bail N spring -1: на 35 шагов раньше, после bail N plate -1
+  earlier: bail O spring -1: на 86 шагов раньше, после bail O plate -1
+  earlier: bail W spring -1: на 37 шагов раньше, после bail W plate -1
+  earlier: bail R spring -1: на 89 шагов раньше, после bail R plate -1
+  earlier: bail N spring +1: на 7 шагов раньше, после bail N plate +1
+  earlier: bail O spring +1: на 24 шагов раньше, после bail O plate +1
+  earlier: bail R spring +1: на 27 шагов раньше, после bail R plate +1
+  earlier: memory pawl spring H: на 27 шагов раньше, после H bracket
+  earlier: read slide return spring B: на 204 шагов раньше, после read slide stops
+  earlier: read slide return spring C: на 224 шагов раньше, после read slide stops
   earlier: stop carrier spring: на 3 шагов раньше, после stop carrier
-  earlier: key return spring space6: на 264 шагов раньше, после key return bar
-  earlier: key return spring k00: на 280 шагов раньше, после key return bar
-  earlier: key return spring k310: на 309 шагов раньше, после key return bar
-  earlier: key return spring k39: на 310 шагов раньше, после key return bar
-  earlier: key return spring k38: на 311 шагов раньше, после key return bar
-  earlier: key return spring k37: на 312 шагов раньше, после key return bar
-  earlier: key return spring k35: на 313 шагов раньше, после key return bar
-  earlier: key return spring k30: на 314 шагов раньше, после key return bar
-  earlier: key return spring k210: на 315 шагов раньше, после key return bar
-  earlier: key return spring k29: на 316 шагов раньше, после key return bar
-  earlier: key return spring k28: на 317 шагов раньше, после key return bar
-  earlier: key return spring k27: на 318 шагов раньше, после key return bar
-  earlier: key return spring k26: на 319 шагов раньше, после key return bar
-  earlier: key return spring k25: на 320 шагов раньше, после key return bar
-  earlier: key return spring k24: на 321 шагов раньше, после key return bar
-  earlier: key return spring k23: на 322 шагов раньше, после key return bar
-  earlier: key return spring k22: на 323 шагов раньше, после key return bar
-  earlier: key return spring k21: на 324 шагов раньше, после key return bar
-  earlier: key return spring k20: на 325 шагов раньше, после key return bar
-  earlier: key return spring k10: на 326 шагов раньше, после key return bar
-  earlier: key return spring k010: на 327 шагов раньше, после key return bar
-  earlier: key return spring k09: на 328 шагов раньше, после key return bar
-  earlier: key return spring k08: на 329 шагов раньше, после key return bar
-  earlier: key return spring k07: на 330 шагов раньше, после key return bar
-  earlier: key return spring k06: на 331 шагов раньше, после key return bar
-  earlier: key return spring k05: на 332 шагов раньше, после key return bar
-  earlier: key return spring k04: на 333 шагов раньше, после key return bar
-  earlier: key return spring k03: на 334 шагов раньше, после key return bar
-  earlier: key return spring k02: на 335 шагов раньше, после key return bar
-  earlier: key return spring k01: на 336 шагов раньше, после key return bar
-  earlier: memory pawl spring H: на 20 шагов раньше, после H bracket
-  earlier: key return spring space4: на 464 шагов раньше, после key return bar
-  earlier: key return spring k34: на 524 шагов раньше, после key return bar
-  earlier: key return spring k33: на 525 шагов раньше, после key return bar
-  earlier: key return spring k32: на 526 шагов раньше, после key return bar
-  earlier: key return spring k31: на 527 шагов раньше, после key return bar
-  earlier: key return spring k15: на 528 шагов раньше, после key return bar
-  earlier: key return spring k14: на 529 шагов раньше, после key return bar
-  earlier: key return spring k13: на 530 шагов раньше, после key return bar
-  earlier: key return spring k12: на 531 шагов раньше, после key return bar
-  earlier: key return spring k11: на 532 шагов раньше, после key return bar
-  earlier: latch pin spring r8: на 5 шагов раньше, после rotate latch pin r8
-  earlier: latch pin spring r4: на 6 шагов раньше, после rotate latch pin r4
-  earlier: latch pin spring r2: на 7 шагов раньше, после rotate latch pin r2
-  earlier: latch pin spring r1: на 7 шагов раньше, после rotate latch pin r1
-  earlier: MGN12H block -150 -60: на 204 шагов раньше, после screw M3 0148
-  earlier: finger guard spring 2: на 56 шагов раньше, после finger guard
-  earlier: finger guard spring 1: на 57 шагов раньше, после finger guard
-  earlier: M coupling fork spring: на 19 шагов раньше, после M coupling fork
-  earlier: margin lock sheath stop: на 23 шагов раньше, после escapement bracket
-  earlier: M sector spring: на 25 шагов раньше, после escapement bracket
-  earlier: hammer spring: на 102 шагов раньше, после hammer collar
+  earlier: latch pin spring r2: на 8 шагов раньше, после rotate latch pin r2
+  earlier: latch pin spring r1: на 8 шагов раньше, после rotate latch pin r1
+  earlier: latch pin spring r4: на 10 шагов раньше, после rotate latch pin r4
+  earlier: latch pin spring r8: на 11 шагов раньше, после rotate latch pin r8
+  earlier: latch pin spring l2: на 12 шагов раньше, после lift latch pin l2
+  earlier: latch pin spring l1: на 13 шагов раньше, после lift latch pin l1
+  earlier: latch pin spring l4: на 14 шагов раньше, после lift latch pin l4
   earlier: hammer lock spring: на 1 шагов раньше, после hammer lock guide
-  earlier: paper deflector: на 33 шагов раньше, после carriage rod lo
+  earlier: hammer sear spring: на 15 шагов раньше, после U-frame arm and hammer post
+  earlier: hammer spring: на 33 шагов раньше, после hammer cocking lever
+  earlier: finger guard spring 2: на 190 шагов раньше, после finger guard
+  earlier: finger guard spring 1: на 191 шагов раньше, после finger guard
+  earlier: M coupling fork spring: на 24 шагов раньше, после M coupling fork
+  earlier: M sector spring: на 17 шагов раньше, после escapement bracket
+  earlier: margin lock sheath stop: на 18 шагов раньше, после escapement bracket
   earlier: line space pawl spring: на 6 шагов раньше, после line space pawl pin
+  earlier: paper deflector: на 237 шагов раньше, после carriage end plate +1
   earlier: T-nut M5 0385: на 2 шагов раньше, после carriage post lo -1
-  place: wire cord N block
+  place: rear mainspring
+  place: barrel arbor clip rear
+  place: winding crank clip
+  place: rotate tape tensioner spring
   place: dog release wire end
   place: dog cycle wire end
+  place: carriage drive spring
   place: carriage motor arbor clip
   place: insert M3 0109
   place: insert M3 0110
-  place: insert M3 0099
-  place: insert M3 0100
-  place: insert M3 0097
-  place: insert M3 0098
-  place: insert M3 0431
-  place: insert M3 0432
-  place: read lock axle clip
-  place: insert M3 0439
-  place: insert M3 0440
-  place: insert M3 0101
-  place: insert M3 0102
-  place: wire cord R
-  place: insert M3 0095
-  place: insert M3 0096
   place: insert M3 0103
   place: insert M3 0104
+  place: insert M3 0101
+  place: insert M3 0102
   place: insert M3 0115
   place: insert M3 0116
-  place: insert M3 0143
+  place: insert M3 0095
+  place: insert M3 0096
+  place: insert M3 0431
+  place: insert M3 0432
+  place: read lock spring
+  place: read lock axle clip
+  place: wire cord R
+  place: insert M3 0439
+  place: insert M3 0440
+  place: insert M3 0097
+  place: insert M3 0098
+  place: insert M3 0099
+  place: insert M3 0100
   place: G wire anchor
   place: A wire anchor
   place: R wire anchor
   place: insert M3 0080
   place: insert M3 0081
-  place: insert M3 0082
-  place: insert M3 0083
   place: insert M3 0437
   place: insert M3 0438
   place: insert M3 0435
@@ -126,56 +133,44 @@ ways: put earlier 82, appear in place 185, blocked 0; 129 s
   place: insert M3 0078
   place: insert M3 0079
   place: W latch wire anchor
+  place: insert M3 0082
+  place: insert M3 0083
   place: insert M3 0084
   place: insert M3 0085
   place: insert M3 0076
   place: insert M3 0077
-  place: insert M3 0365
-  place: insert M3 0366
-  place: insert M3 0086
-  place: insert M3 0087
-  place: insert M3 0117
-  place: insert M3 0118
   place: insert M3 0088
   place: insert M3 0089
   place: insert M3 0429
   place: insert M3 0430
-  place: read slide cord C
   place: read slide cord B
-  place: bail N spring +1
-  place: bail O spring +1
+  place: read slide cord C
   place: bail W spring +1
-  place: bail R spring +1
+  place: insert M3 0365
+  place: insert M3 0366
   place: insert M3 0111
   place: insert M3 0112
-  place: insert M3 0105
-  place: insert M3 0106
-  place: sector return spring B
-  place: memory pawl spring B
-  place: sector return spring C
-  place: insert M3 0107
-  place: insert M3 0108
-  place: winding chain
-  place: winding crank clip
-  place: barrel arbor clip rear
-  place: wire cord N lever
-  place: bksp link
+  place: insert M3 0117
+  place: insert M3 0118
   place: insert M3 0433
   place: insert M3 0434
   place: H slide cord
   place: H slide cord tail
   place: reset wire noodle
-  place: T-nut M5 0016
-  place: W latch spring
-  place: W latch wire end
-  place: screw M3 0159
-  place: screw M3 0160
-  place: screw M3 0163
-  place: screw M3 0164
-  place: insert M3 0170
-  place: latch pin spring l2
-  place: latch pin spring l1
-  place: latch pin spring l4
+  place: H slide return spring
+  place: shift drive spring
+  place: wire cord N block
+  place: insert M3 0105
+  place: insert M3 0106
+  place: sector return spring B
+  place: memory pawl spring B
+  place: sector return spring C
+  place: mainspring
+  place: insert M3 0107
+  place: insert M3 0108
+  place: wire cord N lever
+  place: bksp link
+  place: winding chain
   place: insert M3 0091
   place: insert M3 0092
   place: insert M3 0093
@@ -184,6 +179,10 @@ ways: put earlier 82, appear in place 185, blocked 0; 129 s
   place: governor leaf spring 2
   place: governor leaf spring 1
   place: insert M3 0090
+  place: insert M3 0086
+  place: insert M3 0087
+  place: W latch spring
+  place: W latch wire end
   place: selector bar return spring l4
   place: selector bar return spring l2
   place: selector bar return spring l1
@@ -192,12 +191,19 @@ ways: put earlier 82, appear in place 185, blocked 0; 129 s
   place: selector bar return spring r2
   place: selector bar return spring r1
   place: back link
-  place: G wire end
+  place: insert M3 0170
   place: lift fork pin clip
   place: screw M2 0380
   place: hammer rod return spring
-  place: hammer sear spring
+  place: slide return spring
   place: insert M3 0408
+  place: G wire end
+  place: ribbon vibrator spring
+  place: detent pawl spring
+  place: screw M2 0501
+  place: screw M2 0500
+  place: screw M2 0499
+  place: screw M2 0498
   place: feeler spring C +1
   place: feeler spring B +1
   place: read cord C
@@ -208,11 +214,15 @@ ways: put earlier 82, appear in place 185, blocked 0; 129 s
   place: return lever pivot clip
   place: line space pawl clip
   place: return lever clip
+  place: pinch spring +1
+  place: pinch spring -1
   place: insert M3 0196
-  place: insert M3 0139
-  place: insert M3 0452
-  place: insert M3 0199
+  place: insert M3 0140
   place: insert M3 0200
+  place: insert M3 0199
+  place: insert M3 0198
+  place: insert M3 0197
+  place: insert M3 0451
   place: insert M3 0141
   place: insert M3 0195
   place: insert M3 0142
@@ -237,24 +247,15 @@ ways: put earlier 82, appear in place 185, blocked 0; 129 s
   place: insert M3 0227
   place: insert M3 0229
   place: insert M3 0231
-  place: insert M3 0140
-  place: insert M3 0248
-  place: insert M3 0249
-  place: insert M3 0251
-  place: insert M3 0253
-  place: insert M3 0255
+  place: insert M3 0139
+  place: insert M3 0239
+  place: insert M3 0241
+  place: insert M3 0243
+  place: insert M3 0245
   place: insert M3 0138
   place: insert M3 0233
   place: insert M3 0235
   place: insert M3 0237
-  place: insert M3 0198
-  place: insert M3 0271
-  place: insert M3 0273
-  place: insert M3 0197
-  place: insert M3 0240
-  place: insert M3 0242
-  place: insert M3 0272
-  place: insert M3 0274
   place: sheath N
   place: sheath read C
   place: sheath read B

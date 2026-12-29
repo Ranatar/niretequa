@@ -29,6 +29,26 @@ SW = geom.Sweeper(G, [v for v, f in PM], F['overlap'])
 res = dict(ok=0, bend=0, captive=0, base=0, bad=[])
 
 
+SOLID = {}
+
+
+def solid(i):
+    if i not in SOLID:
+        import manifold3d
+        v, f = PM[i]; me = manifold3d.Mesh(np.asarray(v, np.float32), np.asarray(f, np.uint32)); me.merge(); SOLID[i] = manifold3d.Manifold(me)
+    return SOLID[i]
+
+
+def graze(i, j, near, far):
+    """rev. 0.24: the sweep knows only that two parts meet, ways.py how much of them does (its MM3): less than 0.05 mm3 over what they
+    share in place, looked at every 0.1 mm of the piece, is a graze"""
+    a, b = solid(i), solid(j)
+    if a.volume() <= 0 or b.volume() <= 0:                       # not a closed body: nothing to measure by
+        return False
+    rest = (a ^ b).volume(); L = float(np.linalg.norm(far - near))
+    return all((a.translate(tuple(map(float, near + (far - near) * t))) ^ b).volume() - rest < 0.05 for t in np.linspace(0, 1, int(L / 0.1) + 2))
+
+
 def check_way(i, way, pr):
     """rev. 0.20: the way of ways.py, piece by piece out of the seat: the first hit on it or None"""
     w = [np.array(p, float) for p in way]
@@ -39,7 +59,7 @@ def check_way(i, way, pr):
         h = SW.sweep(i, (far - near) / L, pr, pose=(np.eye(3), near))
         # what lies beyond the end of the piece is not on it; a screw's own parts it leaves are measured in ways.py
         # (a spring gives way: how much of it may be brushed is in ways.World.hit)
-        h = [x for x in h if x[0] < L - 1.0 and x[0] > 0.6 and not ('spring' in names[x[1]] and 'barrel' not in names[x[1]])]
+        h = [x for x in h if x[0] < L - 1.0 and x[0] > 0.6 and not ('spring' in names[x[1]] and 'barrel' not in names[x[1]]) and not graze(i, x[1], near, far)]
         if h:
             return h[0]
     return None

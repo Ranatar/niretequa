@@ -18,7 +18,7 @@ capitals and finials likewise, two changes in the upright print).
 Clearances are not designed by hand only: the model's checks run the case against every motion (scenarios.py)."""
 import os, json, math
 import numpy as np
-from shapely.geometry import Polygon, Point, MultiPolygon, box as sbox
+from shapely.geometry import LineString, Polygon, Point, MultiPolygon, box as sbox
 from shapely.ops import unary_union
 from shapely import affinity
 from manifold3d import Manifold
@@ -52,6 +52,8 @@ BAY = 46.0                     # half-width of the back bay over the escapement 
 BAY_Y = 165.0                  # rev. 0.17a: 6.5 mm deeper (was 158.5): the housings of the dog's two wires turn behind its stop
 PIL = dict(x=240.0, y=98.0, half=18.0, z0=ZT, z1=282.0, hole=12.0)
 H_IN = 0.8                     # height of the silver relief over a face
+SILM_R = 10.6
+SILM = [(19.6 * math.cos(math.radians(a)), 70.0 + 19.6 * math.sin(math.radians(a))) for a in (90.0, 210.0, 330.0)]      # u, v on the bay's back
 NICHE_D = 1.2                  # depth of the niches
 
 # ------------------------------------------------------------------ 2D ornament (shapely, local u, v)
@@ -74,6 +76,23 @@ def star(cx, cy, R, r_in, n=8, r_short=None, rot=90.0):
 def feanor(cx, cy, R):
     """Sixteen-rayed star with a small round heart: eight long rays, eight short."""
     return unary_union([star(cx, cy, R, 0.2 * R, 8, 0.58 * R), Point(cx, cy).buffer(0.16 * R, 24)])
+
+
+def silmaril(cx, cy, r, R, w=0.9, rot=90.0):
+    """A cut jewel and its light: an octagon, its table and the edges between the facets as silver lines w wide (two passes of the
+    nozzle), the facets the ground's blue; sixteen rays, the long ones to R from its corners. (A solid disc among rays was taken for
+    a sun, and facets in relief show only in a slanting light.)"""
+    p = lambda q, k: (cx + q * math.cos(math.radians(rot + 45.0 * k)), cy + q * math.sin(math.radians(rot + 45.0 * k)))
+    rim = [p(r, k + 0.5) for k in range(8)]; table = [p(0.5 * r, k + 0.5) for k in range(8)]; tip = [p(0.72 * r, k) for k in range(8)]
+    line = lambda g: g.buffer(w / 2, cap_style=2, join_style=2)
+    out = [line(LineString(q)) for k in range(8) for q in ((table[k - 1], tip[k]), (tip[k], table[k]), (rim[k - 1], tip[k]), (tip[k], rim[k]))]
+    stone = unary_union(out + [line(Polygon(q).exterior) for q in (rim, table)]).intersection(Polygon(rim).buffer(w / 2, join_style=2))
+    rays = []
+    for k in range(16):
+        far = k % 2 == 1; q0 = (r if far else r * math.cos(math.pi / 8)) + w / 2 + 1.3; q1 = R if far else q0 + 0.55 * (R - r - 1.3); h = 0.8 if far else 0.64
+        (ax, ay), t = p(q0, k / 2), p(q1, k / 2); e = p(q0 + 1.0, k / 2); nx, ny = ay - e[1], e[0] - ax
+        rays.append(Polygon([(ax + h * nx, ay + h * ny), t, (ax - h * nx, ay - h * ny)]))
+    return unary_union([stone, *rays])
 
 
 def niche(cx, v0, w, h):
@@ -292,11 +311,12 @@ def _build():
     # back wall: with the opening of the bay over the escapement
     bk_n = [(c, 16.0, 30.0, 108.0) for c in (-230.0, -180.0, -130.0, -80.0, 80.0, 130.0, 180.0, 230.0)]
     wall(FACES['back'], 'back wall', -XO, XO, [(-XO, -BAY, ZT), (BAY, XO, ZT)], bk_n, cuts=[-155.0, -BAY, BAY, 155.0], bom='case_back')
-    # the bay: two cheeks, a back with a great star, a roof
+    # the bay: two cheeks, a back with the three Silmarils, a roof (rev. 0.24: there was a sixteen-rayed star, as on the towers; the
+    # Trees are on the side walls, the jewels that keep their light between them)
     bf = plane((0.0, BAY_Y, 0.0), (-1, 0, 0), (0, 0, 1))
     bb = sbox(-BAY, 0.0, BAY, ZT)
     body = on_plane(bb, bf, -T, 0.0)
-    inl = on_plane(unary_union([sbox(-BAY, 0, BAY, 9.0), sbox(-BAY, ZT - 9.0, BAY, ZT), feanor(0.0, 70.0, 34.0),
+    inl = on_plane(unary_union([sbox(-BAY, 0, BAY, 9.0), sbox(-BAY, ZT - 9.0, BAY, ZT), *[silmaril(*q, SILM_R, 17.0) for q in SILM],
                                 frame_rule(Point(0, 70).buffer(38.0, 64), 1.4)]), bf, 0.0, H_IN)
     add('case bay back', body, 'case_bay', printable=_face_up(bf, body, inl, ['case bay back inlay']),
         note='ниша над спуском: спуск выходит за раму назад до 151 мм')

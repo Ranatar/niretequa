@@ -303,3 +303,25 @@ _no = {r['first']: r['num'] for r in PR}
 w('tab_comb_notches.tex', ''.join(f"{m + 1} & {_no[f'code comb {m}']} & {_no[f'type block {m}']} \\\\\n" for m in range(11)))
 w('model_num.tex', ''.join(f'\\newcommand\\m{k}{{{v}}}\n' for k, v in num.items()))
 print(num)
+
+# rev. 0.24: the extension springs' loops and what they hang on (springhooks.py), turns and rate from the model's sizes
+import parts as PT_
+import springhooks as HK_
+_HOOKED = {'slide return spring': ('возврат печатающего узла', 'штифт плиты узла; ушко нулевого упора'),
+           'rotate tape tensioner spring': ('натяжитель ленты поворота', 'ушко натяжителя; ушко плиты каретки ленты'),
+           'lift slider return spring l1': ('возврат ползунов подъёма (3 шт.)', 'язык ползуна; ушко направляющей плиты'),
+           'detent pawl spring': ('фиксатор позиции', 'ушко ползуна; штырь на плите узла'),
+           'row detent wedge spring': ('клин фиксатора ряда', 'хвост клина; ушко стойки'),
+           'pinch spring -1': ('прижимные ролики (2 шт.)', 'ось роликов; бобышка торцевой стенки'),
+           'ribbon vibrator spring': ('вибратор ленты', 'ушко перекладины; ушко штыря'),
+           'escapement stop return spring': ('возврат упора U', 'конец ленты; ушко стойки'),
+           'memory lever M return spring': ('возврат рычага M', 'шейка стойки; шнур'),
+           'H carrier spring': ('возврат каретки сдвига', 'ушко каретки; ушко блока'),
+           'shift drive spring': ('привод каретки сдвига', 'ушко каретки; шнур троса O')}
+_hk = {p.name: p.hook for p in PT_.build(PT_.State()) if getattr(p, 'hook', None)}
+assert len(_hk) == 14 and not [n for n in _HOOKED if n not in _hk]
+_n3 = lambda x: (f'{x:.3f}' if x < 0.1 else f'{x:.2f}' if x < 1 else f'{x:.1f}').replace('.', ',')
+_turns = lambda n, h: 305 if n.startswith('escapement stop') else HK_.turns(h)       # (that one is stretched twice its length at rest)
+w('tab_hooks.tex', ''.join(f"{t} & {h['D']:g}$\\times${h['d']:g} & {_turns(n, h)} & {_n3(HK_.rate(h) * HK_.turns(h) / _turns(n, h))} & {e} \\\\\n".replace('.', ',')
+                           .replace('шт,)', 'шт.)') for n, (t, e) in _HOOKED.items() for h in [_hk[n]]))
+w('hooks_num.tex', f"\\newcommand\\hkdriveK{{{_n3(HK_.rate(_hk['shift drive spring']))}}}\n")

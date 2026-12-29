@@ -475,6 +475,26 @@ def _ray_end(S, D, nm, i, c0, u, pairs):
     return None if best is None else (best[1], best[2])
 
 
+def _hooked_ends(S, D, sp_, V, c0, d):
+    """rev. 0.24: {side: [(body, point)]} of an extension spring hooked on the parts a and b of the list: each at the end of the
+    coil it is nearer to; None where one of them is not in the model or both are in one body"""
+    from scipy.spatial import cKDTree
+    if sp_['a'] not in S.idx or sp_['b'] not in S.idx:
+        return None
+    t = (V - c0) @ d; e = {1: c0 + t.max() * d, -1: c0 + t.min() * d}
+    ia, ib = S.idx[sp_['a']], S.idx[sp_['b']]
+    far = lambda i, s_: float(cKDTree(_dense(S.V[i], S.F[i])).query(e[s_])[0])
+    sa = 1 if far(ia, 1) + far(ib, -1) < far(ia, -1) + far(ib, 1) else -1
+    if max(far(ia, sa), far(ib, -sa)) > 6.0 or min(D['body'][ia], D['body'][ib]) < 0 or D['body'][ia] == D['body'][ib]:
+        return None
+    return {sa: [(int(D['body'][ia]), e[sa])], -sa: [(int(D['body'][ib]), e[-sa])]}
+
+
+def _dense(V, F):
+    import trimesh
+    return np.vstack([V, trimesh.sample.sample_surface(trimesh.Trimesh(V, F, process=False), 4000, seed=1)[0]])
+
+
 def spring_loads(D, springs, scale=1.0):
     """External wrenches of the springs that exist as parts (frame springs, slide return, O rod A): the preload along the
     spring's axis between the two bodies it touches at its two ends (compression pushes them apart, extension pulls)."""
@@ -525,6 +545,12 @@ def spring_loads(D, springs, scale=1.0):
                     hit = _ray_end(S, D, nm, i, c0, side * d, pairs)
                     if hit is not None:
                         ends[side] = [hit]
+        if (1 not in ends or -1 not in ends) and sp_['kind'] == 'extension':
+            # rev. 0.24: the ends of an extension spring are loops of its wire (tools/model/springhooks.py), and in the physics'
+            # poses only the coil is there: it touches nothing. The list says which two parts it pulls together
+            e = _hooked_ends(S, D, sp_, V, c0, d)
+            if e is not None:
+                ends = e
         if 1 not in ends or -1 not in ends:
             skipped.append(nm); continue
         F = sp_['preload'] * scale

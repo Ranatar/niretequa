@@ -12,6 +12,7 @@ import geo
 import typeblocks as TB
 import relief as RL
 import reader as RD
+import springhooks as HK
 from geo import box, cbox, cyl, zcyl, union, rotz, rotx, roty
 
 COL = {
@@ -87,6 +88,7 @@ class Part:
     mov: str = 'fixed'       # motion group for checks
     printable: object = None  # callable -> Manifold laid out for printing (print parts)
     cut: object = None        # rev. 0.16d: the shape cut out of the parts it sits in, when the part's own differs (a screw's drive)
+    hook: object = None       # rev. 0.24: an extension spring's two ends and its loops (springhooks.py)
 
 
 # rev. 0.16e (springs): the springs drawn as parts between their two seats. A spring whose ends move with two
@@ -1361,7 +1363,7 @@ RET_IDLER_Y, RET_IDLER_R = -96.0, 4.0
 SLIDER_Y0 = -14.0                              # slider at home (rev. 0.8: off the pulley flange at position 0)
 
 
-TENS_DY = 18.0                         # rev. 0.16e: the tensioner's front, mm in front of the slider's centre (was 14: room for its spring)
+TENS_DY = 27.0                         # rev. 0.16e: the tensioner's front, mm in front of the slider's centre (was 14: room for its spring; rev. 0.24: 18 -> 27, for a coil between two eyes)
 
 
 def tape_y(st):
@@ -1520,7 +1522,10 @@ def selection_unit(st, T):
                 g = g + (box(x - 2.8, xr_, yw - 2.0, ya0 - 4.5, Z_B0, SL_Z[1] + 0.6) -
                          box(x - 2.15, x + 2.15, yw, ya0 - 3.5, Z_B0 + 0.5, SL_Z[1] + 1.0))
             else:               # an anchor post on a strip of plate (lane l4 runs beside the output guide's wall)
-                g = g + box(x - 1.5, x + 1.5, yw - 2.0, yw, Z_B0, SL_Z[1] + 0.5) + box(x - 1.5, x + 1.5, yw - 2.0, ya0 - 4.5, Z_B0, Z_B0 + 1.5)
+                g = g + box(x - 1.5, x + 1.5, yw - 3.0, ya0 - 4.5, Z_B0, Z_B0 + 1.5)
+                zh = SL_Z[0] + 2.3                               # rev. 0.24: a fin with the spring's eye (was a post its end stood against)
+                g = g + (geo.Manifold.batch_hull([cyl((x - 0.6, yw - 0.6, zh), (x + 0.6, yw - 0.6, zh), 1.4, 24), box(x - 0.6, x + 0.6, yw - 3.0, yw + 0.4, Z_B0 + 1.0, Z_B0 + 1.4)]) -
+                         cyl((x - 2, yw - 0.6, zh), (x + 2, yw - 0.6, zh), HK.eye_r(1.2, 0.2, 2.4), 16))
         RET_WALL[name] = yw
         if name == 'rotate':
             # rev. 0.16d: the tape's carriage MGN7C (17 wide, 1.5 mm over the base) runs over the plate's -X edge: 0.5 mm off it
@@ -1529,7 +1534,11 @@ def selection_unit(st, T):
         # bit sliders with latch pins
         for i, (b, x) in enumerate(zip(t['bits'], xs_b)):
             dy = s * yb[i]
-            sl = box(x - 2, x + 2, ya0 - 3, ya1 + 3, *SL_Z).translate((0, dy, 0))
+            sl = box(x - 2, x + 2, ya0 - 3, ya1 + 3, *SL_Z)
+            if s > 0:                                        # rev. 0.24: its end filed to a tongue 1 mm thick, the spring's eye in it
+                yh, zh = ya0 - 3 - 1.1, SL_Z[0] + 2.3
+                sl = sl + (box(x - 1.4, x + 1.4, ya0 - 3 - 2.4, ya0 - 2.9, zh - 0.5, zh + 0.5) - zcyl(x, yh, zh - 1, zh + 1, HK.eye_r(1.0, 0.2, 2.4), 16))
+            sl = sl.translate((0, dy, 0))
             parts.append(Part(f'{name} bit slider {b}', 'uframe', 'buy', T(sl), COL['steel'], 'strip4x3x40', 'сталь',
                               'ползун разряда: полоса 4×3 мм', mov='wtree'))
             up = SEL_RISE if b in st.bits else RISES.get(b, 0.0)   # rev. 0.9b: the rod lifts the pin; rev. 0.16: the pin rides on the finger
@@ -1547,10 +1556,12 @@ def selection_unit(st, T):
                                     'пружина сжатия 3,5×0,3 мм, 17 мм, возврат ползуна разряда, 0,4 Н (ред. 0.16e)', 'wtree',
                                     a=f'{name} bit slider {b}', b=f'{name} guide plate', st=st))
             else:
-                q0, q1 = (x, ye_ + dy, SL_Z[0] + 2.3), (x, RET_WALL[name], SL_Z[0] + 2.3)
-                parts.append(spring(f'{name} slider return spring {b}', 'uframe', T_pt(T, q0), T_pt(T, q1), 1.2, 'spring_e_2_4x10',
-                                    'пружина растяжения 2,4×0,3 мм, 10 мм, возврат ползуна разряда, 0,4 Н (ред. 0.16e)', 'wtree',
-                                    a=f'{name} bit slider {b}', b=f'{name} guide plate', st=st))
+                zh = SL_Z[0] + 2.3
+                q0, q1 = HK.turn_at((x, ye_ - 1.1 + dy, zh), (0, -1, 0), 1.0, 0.2, 2.4), HK.turn_at((x, RET_WALL[name] - 0.6, zh), (0, 1, 0), 1.2, 0.2, 2.4)
+                parts.append(HK.hooked(f'{name} slider return spring {b}', 'uframe', T_pt(T, q0), T_pt(T, q1), 2.4, 0.2,
+                                       (HK.eye(1.0, (0, 0, 1), 0.2, 2.4), HK.eye(1.2, (1, 0, 0), 0.2, 2.4)), 'spring_e_2_4x10',
+                                       'пружина растяжения 2,4×0,2 мм, 10 мм с петлями, возврат ползуна разряда, 0,4 Н', 'wtree',
+                                       a=f'{name} bit slider {b}', b=f'{name} guide plate', st=st))
             p0_, p1_ = T_pt(T, (x, yP + dy, PIN_LOW[0] + up + 1.0)), T_pt(T, (x, yP + dy, SL_Z[0]))
             parts.append(spring(f'latch pin spring {b}', 'uframe', p0_, p1_, 1.85, 'spring_c_3_2',
                                 'пружина сжатия 3,7×0,3 мм на пальце защёлки, 0,2 Н (ред. 0.16e)', 'wtree',
@@ -1797,6 +1808,7 @@ def uframe(st):
     xt_ = SLIDER_X + 2 * RET_IDLER_R
     # rev. 0.16e: the lug of the tensioner's spring: the plate reaches over the carriage's top and down its front
     clamp = clamp + box(xt_ - 2.0, xt_ + 2.0, ty - 12.4, ty - 6.0, Z_B0 + 8.05, Z_B0 + 9.95) + box(xt_ - 1.9, xt_ + 1.9, ty - 12.3, ty - 11.35, Z_B0 + 6.0, Z_B0 + 9.9)
+    clamp = clamp + HK.eye_lug((xt_, ty - 13.8, Z_B0 + 8.2), (xt_, ty - 11.95, Z_B0 + 8.2), (1, 0, 0), 1.6, 0.6, 3.4, r=1.7)       # rev. 0.24: its eye
     parts.append(Part('tape clamp', 'uframe', 'print', T(clamp), COL['pin'], 'tape_clamp', 'PETG',
                       note='плита на каретке ленты: лента на лапке, палец усилителя во втулке, два винта М2 с потайной головкой в отверстия каретки (ред. 0.16d)',
                       mov='tape'))
@@ -1822,11 +1834,13 @@ def uframe(st):
     xt_ = xi + RET_IDLER_R
     tens = box(xt_ - 5.0, xt_ + 5.0, ty - TENS_DY, ty - TENS_DY + 1.5, Z_B0 + 5.5, TAPE_Z2[1]) + \
         box(xt_ - 1.0, xt_ + 1.0, ty - TENS_DY + 0.5, ty - TENS_DY + 1.5, TAPE_Z2[1], Z_B0 + 9.8)
+    tens = tens + HK.eye_lug((xt_, ty - TENS_DY + 3.0, Z_B0 + 8.2), (xt_, ty - TENS_DY + 0.8, Z_B0 + 8.2), (1, 0, 0), 1.6, 0.6, 3.4, r=1.7)
     parts.append(Part('rotate tape tensioner', 'uframe', 'print', T(tens), COL['pin'], 'tape_tensioner', 'PETG',
                       note=f'натяжитель обратной ветви: наконечник ленты, пружина растяжения {P.TAPE_PRELOAD_N:.0f} Н к плите на каретке (ред. 0.16d)', mov='tape'))
-    parts.append(spring('rotate tape tensioner spring', 'uframe', T_pt(T, (xt_, ty - TENS_DY + 1.5, Z_B0 + 8.2)), T_pt(T, (xt_, ty - 12.4, Z_B0 + 8.2)), 1.5,
-                        'spring_e_3x0_6', f'пружина растяжения 3×0,6 мм от стойки натяжителя к ушку плиты перед кареткой, {P.TAPE_PRELOAD_N:.0f} Н (ред. 0.16e)',
-                        'tape', wire=0.6))
+    parts.append(HK.hooked('rotate tape tensioner spring', 'uframe', T_pt(T, HK.turn_at((xt_, ty - TENS_DY + 3.0, Z_B0 + 8.2), (0, 1, 0), 1.6, 0.6, 3.4)),
+                           T_pt(T, HK.turn_at((xt_, ty - 13.8, Z_B0 + 8.2), (0, -1, 0), 1.6, 0.6, 3.4)), 3.4, 0.6,
+                           (HK.eye(1.6, (1, 0, 0), 0.6, 3.4, 1.7), HK.eye(1.6, (1, 0, 0), 0.6, 3.4, 1.7)), 'spring_e_3x0_6',
+                           f'пружина растяжения 3,4×0,6 мм: петли в ушках натяжителя и плиты перед кареткой, {P.TAPE_PRELOAD_N:.0f} Н', 'tape'))
     # rev. 0.8: the selection unit worked out (whiffletrees with latches, bails, amplifiers, output links)
     parts += selection_unit(st, T)
     # detent: notched wheel on the shaft, pawl from +X
@@ -1846,6 +1860,7 @@ def uframe(st):
     # spring pulled the pawl against the link's tongue, whose 1:1 incline lifted it off the base: it stayed down by
     # friction only, and nothing but the tongue set its rest -- now the guide's back bar is the rest stop)
     pawl = pawl + box(78, 84, yA - 4.0, yA + 4.0, Z_B0, zd0 + 0.01) + box(78, 84, yA - 6, yA + 6, Z_B0, Z_B0 + 1.5)
+    pawl = pawl + HK.eye_lug((85.3, yA, Z_B0 + 4.0), (83.0, yA, Z_B0 + 4.0), (0, 1, 0), 1.6, 0.3, 3.0, r=1.35)      # rev. 0.24: the spring's eye
     parts.append(Part('detent pawl', 'uframe', 'print', T(pawl.translate((-3.0 * eng, 0, 0))), COL['pin'], 'detent_pawl', 'PETG',
                       note='клин из стали 3 мм в печатном ползуне; наклон 2:1 под язык тяги', mov='detent'))
     gd = box(73.0, 84.0, yA - 9.0, yA - 4.2, Z_B0 + 1.6, Z_B0 + 3.0) + box(73.0, 84.0, yA - 9.0, yA - 6.2, Z_B0, Z_B0 + 1.6) + \
@@ -1855,11 +1870,13 @@ def uframe(st):
                       note='направляющая ползуна фиксатора на основании П-рамы: две планки над его закраинами и задняя '
                       'перемычка — упор покоя (ред. 0.16i)', mov='uframe'))
     # rev. 0.16e (springs): the return spring -- an extension spring from the slider's back face to a post in the U-frame's base
-    parts.append(Part('detent pawl peg', 'uframe', 'buy', T(zcyl(96.0, yA, Z_B0 - 6.0, Z_B0 + 8.0, 1.5, 16)), COL['steel'], 'pin3x14',
+    parts.append(Part('detent pawl peg', 'uframe', 'buy', T(zcyl(96.0, yA, Z_B0 - 6.0, Z_B0 + 8.0, 1.5, 16) - (zcyl(96.0, yA, Z_B0 + 3.6, Z_B0 + 4.4, 2.0, 16) - zcyl(96.0, yA, Z_B0 + 3.0, Z_B0 + 5.0, 1.15, 16))), COL['steel'], 'pin3x14',
                       'сталь', 'штырь пружины фиксатора, запрессован в основание П-рамы (ред. 0.16e)', mov='uframe'))
-    parts.append(spring('detent pawl spring', 'uframe', T_pt(T, (84.0 - 3.0 * eng, yA, Z_B0 + 4.0)), T_pt(T, (94.5, yA, Z_B0 + 4.0)), 1.5,
-                        'spring_e_3x0_4', 'пружина растяжения 3×0,4 мм: ползун фиксатора к штырю на основании, 0,6 Н (ред. 0.16e)',
-                        'uframe', a='detent pawl', b='detent pawl peg', st=st, wire=0.4))
+    parts.append(HK.hooked('detent pawl spring', 'uframe', T_pt(T, HK.turn_at((85.3 - 3.0 * eng, yA, Z_B0 + 4.0), (1, 0, 0), 1.6, 0.3, 3.0)),
+                           T_pt(T, HK.round_pin((96.0, yA, Z_B0 + 4.0), (-1, 0, 0), 1.15, 0.3)), 3.0, 0.3,
+                           (HK.eye(1.6, (0, 1, 0), 0.3, 3.0, 1.35), HK.pin(1.15, (0, 1, 0), 0.3, 3.0)), 'spring_e_3x0_4',
+                           'пружина растяжения 3×0,3 мм: петля в ушке ползуна фиксатора, петля в канавке штыря на основании, 0,6 Н',
+                           'uframe', a='detent pawl', b='detent pawl peg', st=st))
     xtr = inc(zl[1]) + 3.0
     tpts = [(inc(zd0 + 0.5), zd0 + 0.5), (xtr, zd0 + 0.5), (xtr, zl[1]), (inc(zl[1]), zl[1])]
     tongue = CrossSection([geo._ccw(tpts)]).extrude(5.0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yA - 2.5], [0, 1, 0, 0]], float))
@@ -1961,6 +1978,11 @@ def uframe(st):
     wedge = CrossSection([geo._ccw(poly)]).extrude(yw1 - yw0).transform(np.array([[1, 0, 0, 0], [0, 0, 1, yw0], [0, 1, 0, 0]], float))
     hx_, hz_ = at(rw + 18.0, 0.0)
     wedge = wedge - cyl((hx_, yw0 - 1, hz_), (hx_, yw1 + 1, hz_), 0.75, 12)        # rev. 0.16i: the roller's axle
+    # rev. 0.24: its tail ends in a tongue 1 mm thick with the spring's eye across it
+    ym = 0.5 * (yw0 + yw1); n_ = np.array([nx, 0.0, nz]); eyw = lambda r_, w_=0.0: np.array([at(r_, w_)[0], ym, at(r_, w_)[1]])
+    tng = CrossSection([geo._ccw([at(rw + 19.9, -0.5), at(rw + 22.4, -0.5), at(rw + 22.4, 0.5), at(rw + 19.9, 0.5)])]).extrude(yw1 - yw0).transform(
+        np.array([[1, 0, 0, 0], [0, 0, 1, yw0], [0, 1, 0, 0]], float))
+    wedge = wedge + (tng - cyl(tuple(eyw(rw + 21.2) - n_), tuple(eyw(rw + 21.2) + n_), HK.eye_r(1.0, 0.25, 2.4), 16))
     parts.append(Part('row detent wedge', 'uframe', 'cut', T(wedge), COL['pin'], 'row_wedge', 'сталь',
                       note='клин фиксатора ряда, 60°, ход 5 мм', mov='detent'))
     xg, zg = xp_ + 76 * ux, zp_ + 76 * uz
@@ -1981,15 +2003,15 @@ def uframe(st):
                       note='стойка с направляющей клина', mov='uframe'))
     # rev. 0.14 (stage 1: the wedge and its roller fell out): an extension spring 0.5 N from the wedge's tail to a lug
     # beyond it holds the wedge out against the roller and the link
-    ym = 0.5 * (yw0 + yw1)
-    r_lug = 92.0
-    t0 = (xp_ + (rw + 20.0) * ux, zp_ + (rw + 20.0) * uz); t1 = (xp_ + (r_lug - 0.8) * ux, zp_ + (r_lug - 0.8) * uz)   # rev. 0.15: hooked, not in the lug
-    spr = cyl((t0[0], ym, t0[1]), (t1[0], ym, t1[1]), 1.2, 12)
-    parts.append(Part('row detent wedge spring', 'uframe', 'buy', T(spr), COL['steel'], 'spring_ext_0.5N', 'сталь',
-                      'пружина растяжения клина ряда, 0,5 Н (ред. 0.14)', mov='detent'))
+    r_lug = 98.0                                     # rev. 0.24: 6 mm farther out, for a coil between the two eyes
+    u_ = np.array([ux, 0.0, uz])
+    parts.append(HK.hooked('row detent wedge spring', 'uframe', T_pt(T, HK.turn_at(eyw(rw + 21.2), u_, 1.0, 0.25, 2.4)), T_pt(T, HK.turn_at(eyw(r_lug - 1.2), -u_, 1.2, 0.25, 2.4)),
+                           2.4, 0.25, (HK.eye(1.0, tuple(n_), 0.25, 2.4, 1.2), HK.eye(1.2, (0, 1, 0), 0.25, 2.4)), 'spring_ext_0.5N',
+                           'пружина растяжения клина ряда 2,4×0,25 мм, 0,5 Н: петли в хвосте клина и в ушке', 'detent'))
     lg = (xp_ + (r_lug + 1.5) * ux, zp_ + (r_lug + 1.5) * uz)
-    lug = box(lg[0] - 1.5, lg[0] + 1.5, yw0 - 5, ym + 1.5, lg[1] - 1.5, lg[1] + 1.5) + box(xg - 4, xg + 4, yw0 - 5, yw0 - 1, zg + 6, lg[1] + 1.5) + \
+    lug = box(lg[0] - 1.5, lg[0] + 1.5, yw0 - 5, ym + 0.6, lg[1] - 1.5, lg[1] + 1.5) + box(xg - 4, xg + 4, yw0 - 5, yw0 - 1, zg + 6, lg[1] + 1.5) + \
         box(min(xg - 4, lg[0] - 1.5), max(xg + 4, lg[0] + 1.5), yw0 - 5, yw0 - 1, lg[1] - 1.5, lg[1] + 1.5)
+    lug = lug + HK.eye_lug(eyw(r_lug - 1.2), eyw(r_lug + 1.5), (0, 1, 0), 1.2, 0.25, 2.4)
     parts.append(Part('row detent wedge lug', 'uframe', 'print', T(lug), (110, 112, 120), 'row_lug', 'PETG',
                       note='ушко пружины клина на стойке (ред. 0.14)', mov='uframe'))
     # rev. 0.9b: the row link is screwed to the detent pawl (it moves 3 mm toward -X with it) and runs round the
@@ -2362,6 +2384,7 @@ def shaft_hub_mesh():
 # change the font: the reading head lifted and swung out (reader.py), the two screws out, the ring up 90 mm, 8 mm
 # toward the typist and up out of the machine (checked against the model, tools/model/ringswap.py). Nothing is set
 # again: the blocks were set in their sockets once, on their own ring; the dowels put the ring back where it was.
+BLOCK_PLAY = 0.3
 RING_DOWEL_R = 1.5
 RING_SCREW_R = 1.7               # M3 clearance in the tab; a brass insert M3 in the spoke under it
 RING_TAB = 9.0                   # deg the tabs reach past the arc
@@ -2401,7 +2424,10 @@ def font_ring_mesh():
     for r in range(P.NROWS):
         zc = P.BLOCK_TOP - (r + 0.5) * P.RH
         ring = ring - geo.sector_xy(0, P.AXIS_Y, P.RING_R0 - 1, P.RING_R1 - 2.5, lo + 2, hi - 2, zc - 3.5, zc + 3.5)
-    pockets = union([TB.block_home(m, with_relief=False) for m in range(P.NPOS)])
+    # rev. 0.24: the sockets are BLOCK_PLAY wider than the blocks to either side: a block is set along the line by feeler
+    # strips between it and its neighbours and clamped by its two screws, one at either end (their holes in the rims are
+    # slots: fasteners.block_screws)
+    pockets = union([geo.rotz(TB.block_print(m, with_relief=False).translate((e_, 0, 0)), TB.home_angle(m), 0, P.AXIS_Y) for m in range(P.NPOS) for e_ in (-BLOCK_PLAY, 0.0, BLOCK_PLAY)])
     ring = ring - pockets - RD.ring_pin_holes()          # rev. 0.10: holes for the code combs' pins
     dow, scr = ring_fix_points()
     for a, r in dow:                                     # rev. 0.16: the dowels' holes (2.5 mm up into the band)
@@ -2478,7 +2504,8 @@ def shuttle(st):
     for m in range(P.NPOS):
         parts.append(Part(f'type block {m}', 'shuttle', 'print', T(cached(f'blk{m}', lambda m=m: TB.block_home(m))),
                           COL['type'], f'type_block_{m:02d}', 'PETG', note='литерный блок: 8 литер, лицом вверх, слой 0,1',
-                          mov='shuttle', printable=lambda m=m: TB.block_print_bed(m)))
+                          mov='shuttle', printable=with_rebuild(lambda m=m: TB.block_print_bed(m),      # rev. 0.24: with its screws' holes (the files had none)
+                                                 lambda q, m=m: TB.to_bed(rotz(rotz(q.translate((-dx, 0, -lz)), -th, 0, P.AXIS_Y), -TB.home_angle(m), 0, P.AXIS_Y)))))
     parts.append(Part('pulley and detent wheel', 'shuttle', 'print', T(cached('shub', shaft_hub_mesh), lift=False), COL['drum'],
                       'shaft_hub', 'PETG', note='шкив ленты R 30 и колесо фиксатора с 11 вырезами', mov='drum',
                       printable=lambda: cached('shub', shaft_hub_mesh)))
@@ -2569,8 +2596,25 @@ def carriage_motor(st):
     parts.append(Part('carriage motor barrel', 'frame', 'print', bar_, (110, 112, 120), 'car_motor_barrel', 'PETG',
                       'барабан пружины двигателя каретки Ø31, вращается на оси (ред. 0.16f)'))
     # the spring drawn as the strip's own volume (13 x 0.2 x 1470 mm) wound on the arbor: 30 g, as the masses take it
-    parts.append(Part('carriage drive spring', 'frame', 'buy', geo.tube(cx, cy, b0 + 1.6, b1 - 0.4, 10.0, 3.2, 64), COL['steel'], 'flat_spring_13x0_2x1470',
-                      'сталь', 'спиральная пружина двигателя каретки: лента 13×0,2 мм, 1,47 м, в барабане; внутренний конец на оси, наружный на стенке барабана (ред. 0.16f)'))
+    # rev. 0.24: both ends hang on pins: the inner on one through the arbor, the outer (the last turn, drawn on its way to
+    # the wall) on one pressed into the barrel's wall
+    zm = (b0 + 1.6 + b1 - 0.4) / 2
+    th_ = np.radians(np.linspace(0.0, 270.0, 55)); ro_ = 9.9 + (13.8 - 9.9) * (th_ / th_[-1]) ** 0.8
+    side_ = lambda q: [(cx + (r_ + q) * math.cos(a_), cy + (r_ + q) * math.sin(a_)) for r_, a_ in zip(ro_, th_)]
+    tail_ = CrossSection([geo._ccw(side_(0.1) + side_(-0.1)[::-1])]).extrude(b1 - b0 - 2.0).translate((0, 0, b0 + 1.6))
+    sprg = geo.tube(cx, cy, b0 + 1.6, b1 - 0.4, 10.0, 3.2, 64) + tail_
+    sprg = sprg - cyl((cx + 2.5, cy, zm), (cx + 3.8, cy, zm), 0.85, 16) - cyl((cx, cy - 13.4, zm), (cx, cy - 15.0, zm), 0.85, 16)
+    parts.append(Part('carriage drive spring', 'frame', 'buy', sprg, COL['steel'], 'flat_spring_13x0_2x1470',
+                      'сталь', 'спиральная пружина двигателя каретки: лента 13×0,2 мм, 1,47 м, в барабане; внутренний конец на штифте оси, наружный на штифте стенки барабана (ред. 0.16f)'))
+    for q in parts:                                               # the pins' holes; the barrel's is printed 0.05 mm under size
+        if q.name == 'carriage motor arbor':
+            q.mesh = q.mesh - cyl((cx - 2.6, cy, zm), (cx + 4.0, cy, zm), 0.75, 16)
+        elif q.name == 'carriage motor barrel':
+            q.mesh = q.mesh - cyl((cx, cy - 13.0, zm), (cx, cy - 17.0, zm), 0.725, 16)
+    parts.append(Part('carriage motor arbor pin', 'frame', 'buy', cyl((cx - 2.6, cy, zm), (cx + 3.5, cy, zm), 0.75, 16), COL['steel'], 'pin1_5x6', 'сталь',
+                      'штифт 1,5×6 в оси двигателя каретки, выступает на 0,5 мм: внутренний конец пружины'))
+    parts.append(Part('carriage motor wall pin', 'frame', 'buy', cyl((cx, cy - 13.6, zm), (cx, cy - 15.4, zm), 0.75, 16), COL['steel'], 'pin1_5x2', 'сталь',
+                      'штифт 1,5×1,8 в стенке барабана двигателя каретки: наружный конец пружины'))
     s0, s1 = CM_Z['snail']
     sn = geo.Manifold.cylinder(s1 - s0 - 1.2, CM_R[1], CM_R[0], 48).translate((cx, cy, s0 + 0.6))
     sn = sn + zcyl(cx, cy, s0, s0 + 0.6, 15.5, 64) + zcyl(cx, cy, s1 - 0.6, s1, CM_R[1] + 1.0, 48) + zcyl(cx, cy, s0, s1, CM_R[0], 32)
@@ -2616,7 +2660,7 @@ def carriage(st):
         ry_, rz_ = P.ROLLER[0], P.ROLLER[1]
         m = m - box(x - 4, x + 4, PINCH_Y - PINCH_R - 0.2, PINCH_Y + PINCH_R + 1.0, rz_ - PINCH_R, rz_ + PINCH_R + 0.1)   # rev. 0.16: the shaft lies on the slot's floor (its springs pull it down too)
         xo = x + 3 * sx                                            # outer face
-        m = m + cyl((xo - 0.01 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), (xo + 2.0 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), 1.5, 16)   # rev. 0.17a: 2 mm (was 3.5): the line space pawl's 2 lines pass by
+        m = m + cyl((xo - 0.01 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), (xo + 2.0 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), 1.5, 16) - (cyl((xo + 0.7 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), (xo + 1.3 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), 2.5, 16) - cyl((xo + 0.6 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), (xo + 1.4 * sx, PINCH_POST_Y, rz_ - PINCH_POST_DZ), 1.15, 16))   # rev. 0.17a: 2 mm (was 3.5): the line space pawl's 2 lines pass by
         m = m - cyl((x - 4, ry_, rz_), (x + 4, ry_, rz_), 3.05, 20)     # rev. 0.16: the roller's shaft runs through (knobs outside)
         if sx < 0:      # rev. 0.16f: the lug of the carriage motor's cord under the left end plate (the cord pulls toward -X)
             m = m + (box(x - 3, x + 3, CM_CORD_Y - 2.0, CM_CORD_Y + 2.0, CM_CORD_Z - 2.5, 84.5) -
@@ -2682,9 +2726,10 @@ def carriage(st):
     for sx in (-1, 1):
         xsp = xc + sx * (P.CAR_HALF + 3.0 + 1.0)       # rev. 0.17a: 0.6 closer to the plate, 1.8 mm across (was 2.4): the line space
         # pawl's 2 lines' sweep passes 0.2 mm beside it
-        parts.append(Part(f'pinch spring {sx:+d}', 'carriage', 'buy',
-                          cyl((xsp, PINCH_Y + PINCH_R * 0.6, rz - PINCH_R * 0.8), (xsp, PINCH_POST_Y - 1.0, rz - PINCH_POST_DZ + 1.2), 0.9, 12), COL['steel'], 'ext_spring_1_8',
-                          'сталь', f'пружина растяжения 1,8 мм: ось роликов к бобышке стенки, натяг {P.PINCH_N:.1f} Н (ред. 0.14)', mov='carriage'))
+        A_, B_ = np.array([xsp, PINCH_Y, rz]), np.array([xsp, PINCH_POST_Y, rz - PINCH_POST_DZ]); u_ = (B_ - A_) / np.linalg.norm(B_ - A_); v_ = (0.0, -u_[2], u_[1])
+        parts.append(HK.hooked(f'pinch spring {sx:+d}', 'carriage', HK.round_pin(A_, u_, PINCH_R, 0.3), HK.round_pin(B_, -u_, 1.15, 0.3), 1.8, 0.3,
+                               (HK.pin(PINCH_R, v_, 0.3, 1.8), HK.pin(1.15, v_, 0.3, 1.8)), 'ext_spring_1_8',
+                               f'пружина растяжения 1,8×0,3 мм: петля на оси роликов, петля в канавке бобышки стенки, натяг {P.PINCH_N:.1f} Н', 'carriage'))
     # rack along the back, teeth toward +Y
     rack_y = 110.0
     teeth = []
@@ -3402,6 +3447,7 @@ def ribbon(st):
     for gx in (dx - VIB_GX, dx + VIB_GX):
         stem = stem + cyl((gx, yg_, zc0 - VIB_SLEEVE), (gx, yg_, zc0 + 0.01), 2.8, 20)
         stem = stem - cyl((gx, yg_, zc0 - VIB_SLEEVE - 1), (gx, yg_, zc0 + 3.5), 1.6, 16)
+    stem = stem + HK.eye_lug((dx, -4.5, zc0 - 1.2), (dx, -4.5, zc0 + 1.0), (1, 0, 0), 1.6, 0.25, 3.0)            # rev. 0.24: the spring's eye
     xrv = xr + 0.25
     stem = stem - cyl((xrv, -1.35, zc0 - 1), (xrv, -1.35, zc0 + 3.5), 0.65, 12)
     lk = box(xr - 2.0, CAM_X['ribbon'] + 4 + P.SLIDE_MAX + dx, *RIB_LINK_Y, *RIB_LINK_Z)
@@ -3422,11 +3468,14 @@ def ribbon(st):
                       printable=lambda: _lay_back_y(union(fing) + stem)))
     # rev. 0.16e (springs): the vibrator comes down on an extension spring from its cross bar to a post in the U-frame's base
     yv = -4.5
-    parts.append(Part('ribbon vibrator peg', 'ribbon', 'buy', zcyl(dx, yv, 103.0, 112.0, 1.5, 16), COL['steel'], 'pin3x9', 'сталь',
+    parts.append(Part('ribbon vibrator peg', 'ribbon', 'buy', zcyl(dx, yv, 103.0, 112.0, 1.5, 16) +
+                      (zcyl(dx, yv, 111.9, 114.5, 1.5, 16) ^ (box(dx - 0.6, dx + 0.6, yv - 2, yv + 2, 111, 115) - cyl((dx - 2, yv, 113.2), (dx + 2, yv, 113.2), HK.eye_r(1.2, 0.25, 3.0), 16))),
+                      COL['steel'], 'pin3x12', 'сталь',
                       'штырь пружины вибратора, запрессован в основание П-рамы (ред. 0.16e)', mov='uframe'))
-    parts.append(spring('ribbon vibrator spring', 'ribbon', (dx, yv, zc0 + lz - 0.1), (dx, yv, 112.1), 1.5, 'spring_e_3x0_35',
-                        'пружина растяжения 3×0,35 мм: перекладина вибратора к штырю на основании, 0,7 Н (ред. 0.16e)',
-                        'ribbon', a='ribbon vibrator', b='ribbon vibrator peg', st=st, wire=0.35))
+    parts.append(HK.hooked('ribbon vibrator spring', 'ribbon', HK.turn_at((dx, yv, zc0 + lz - 1.2), (0, 0, -1), 1.6, 0.25, 3.0), HK.turn_at((dx, yv, 113.2), (0, 0, 1), 1.2, 0.25, 3.0),
+                           3.0, 0.25, (HK.eye(1.6, (1, 0, 0), 0.25, 3.0), HK.eye(1.2, (1, 0, 0), 0.25, 3.0, 1.3)), 'spring_e_3x0_35',
+                           'пружина растяжения 3×0,25 мм: петля в ушке под перекладиной вибратора, петля в ушке штыря на основании, 0,7 Н',
+                           'ribbon', a='ribbon vibrator', b='ribbon vibrator peg', st=st))
     return parts
 
 
@@ -3796,6 +3845,41 @@ def chain_mesh():
     return geo.union(L)
 
 
+def clock_hooks(which, name, x0, x1, y, z, Rw, t, Ra, spec):
+    """rev. 0.24: a clock spring and what holds its two ends (until then its inner end was 4 mm off the arbor and nothing held
+    either). The arbor (10 mm) gets a hub as thick as the band can be wound on, pinned to it by two pins 3 mm right through;
+    their heads stand out of the hub by the band's thickness, and the holes of the band's inner end hang on them. The
+    outer end hangs on two pins pressed into the barrel's wall from outside."""
+    xs = [x0 + (x1 - x0) * f for f in (0.28, 0.72)]
+    rr = lambda xc, r0, r1, rad, u: cyl((xc, y + u[0] * r0, z + u[1] * r0), (xc, y + u[0] * r1, z + u[1] * r1), rad, 20)
+    up, dn = (0.0, 1.0), (0.0, -1.0)
+    m = cyl((x0, y, z), (x1, y, z), Rw - 0.5, 64) - cyl((x0 - 1, y, z), (x1 + 1, y, z), Ra, 32)
+    for xc in xs:
+        m = m - rr(xc, Ra - 1.0, Ra + t + 0.1, 1.6, up) - rr(xc, Rw - 0.5 - t, Rw + 1.0, 1.6, dn)
+    out = [Part(name, 'drive', 'buy', m, spec['color'], spec['bom'], 'сталь', spec['note'])]
+    hub = cyl((x0 + 0.5, y, z), (x1 - 0.5, y, z), Ra - 0.05, 48) - cyl((x0, y, z), (x1, y, z), 5.0, 32)
+    out.append(Part(f'{which} arbor hub', 'drive', 'cut', hub, COL['steel'], f'arbor_hub_{which}', 'сталь',
+                    note=f'втулка Ø{2 * Ra:.0f} на оси барабана: на неё навивается пружина; на двух сквозных штифтах 3 мм'))
+    for i, xc in enumerate(xs):
+        out.append(Part(f'{which} arbor hub pin {i + 1}', 'drive', 'buy', rr(xc, -(Ra - 1.0), Ra + t, 1.5, up), COL['steel'], f'pin3x{2 * Ra - 1 + t:.1f}', 'сталь',
+                        f'штифт 3×{2 * Ra - 1 + t:.1f} сквозь втулку и ось барабана; выступает на толщину ленты — на нём внутренний конец пружины'.replace('.', ',')))
+        out.append(Part(f'{which} wall hook pin {i + 1}', 'drive', 'buy', rr(xc, Rw - 0.5 - t, Rw + 2.4, 1.5, dn), COL['steel'], f'pin3x{2.9 + t:.1f}', 'сталь',
+                        f'штифт 3×{2.9 + t:.1f} в стенке барабана с натягом, снаружи заподлицо; на нём наружный конец пружины'.replace('.', ',')))
+    return out
+
+
+def clock_bores(parts, which, barrel, arbor, x0, x1, y, z, Rw, Ra):
+    """the holes of clock_hooks' pins: through the hub and the arbor (drilled together), and in the barrel's wall (printed, 0.05 mm
+    under the pin's size)"""
+    for q in parts:
+        for f in (0.28, 0.72):
+            xc = x0 + (x1 - x0) * f
+            if q.name in (f'{which} arbor hub', arbor):
+                q.mesh = q.mesh - cyl((xc, y, z - Ra - 1.0), (xc, y, z + Ra + 1.0), 1.5, 20)
+            elif q.name == barrel:
+                q.mesh = q.mesh - cyl((xc, y, z - Rw + 1.0), (xc, y, z - Rw - 6.0), 1.475, 20)
+
+
 def rear_barrel():
     """rev. 0.19: the second barrel with its spring, arbor, cheeks, the winding pair and the crank, and the chain"""
     parts = []
@@ -3807,14 +3891,15 @@ def rear_barrel():
                       note='задний барабан Ø96×50 мм: стакан, дно справа привинчено к колесу завода; ручка вращает сам барабан (ред. 0.19)'))
     lid = cyl((X0, y, z), (X0 + 2.5, y, z), R + BARREL_RIM, 96) - bore
     parts.append(Part('rear barrel lid', 'drive', 'print', lid, (150, 120, 90), 'barrel2_lid', 'PETG', note='крышка заднего барабана, на шести потайных винтах М2×10 в стенку (ред. 0.19)'))
-    parts.append(Part('rear mainspring', 'drive', 'buy', cyl((X0 + 3, y, z), (X1 - 3, y, z), R - 3, 64) - cyl((X0 + 2, y, z), (X1 - 2, y, z), REAR['Ra'], 32),
-                      (90, 90, 100), 'mainspring2', 'сталь', f'вторая заводная пружина {REAR["b"]:.0f}×0,7 мм, около 4,6 м; сталь {P.SPRING_SIG:.0f} МПа (ред. 0.19)'))
+    parts += clock_hooks('rear', 'rear mainspring', X0 + 3.0, X1 - 3.0, y, z, R - 2.5, 0.7, REAR['Ra'],
+                        dict(color=(90, 90, 100), bom='mainspring2', note=f'вторая заводная пружина {REAR["b"]:.0f}×0,7 мм, около 4,6 м; сталь {P.SPRING_SIG:.0f} МПа (ред. 0.19)'))
     x_end = CHAIN['hub'][1] + 2.0
     for nm, xc, (yy, zz) in (('front', BARREL['x0'] - 15.0, (BARREL['y'], BARREL['z'])), ('rear', LCHEEK_X[0], (y, z))):
         parts.append(Part(f'barrel arbor clip {nm}', 'drive', 'buy', cyl((xc - 1.1, yy, zz), (xc - 0.1, yy, zz), 9.0, 32) - cyl((xc - 2, yy, zz), (xc, yy, zz), 4.5, 24),
                           COL['steel'], 'eclip8', 'сталь', 'шайба стопорная 8 мм на оси барабана, снаружи левой щеки (ред. 0.19)'))
     parts.append(Part('rear arbor', 'drive', 'buy', cyl((169.4, y, z), (x_end, y, z), 5.0, 24), COL['steel'], 'rod10x90', 'сталь',
                       'вал 10 мм — ось заднего барабана: внутренний конец пружины вращает его, звёздочка на нём ведёт цепь (ред. 0.19)'))
+    clock_bores(parts, 'rear', 'rear barrel', 'rear arbor', X0 + 3.0, X1 - 3.0, y, z, R - 2.5, REAR['Ra'])
     # the winding pair: the wheel on the barrel's bottom, the pinion on the crank's axle in the right cheek
     gx, w = WINDG['x0'], 6.0
     yw, zw = WINDG['y'], WINDG['z']
@@ -3879,13 +3964,13 @@ def drive(st):
                       note='барабан Ø120×38 мм: стакан с дном; под крышкой стенка 3,5 мм; крышка отдельно, на винтах; дно привинчено к шестерне (ред. 0.18g)'))
     lid = cyl((X1 - 2.5, yb, zb), (X1, yb, zb), R + BARREL_RIM, 96) - bore
     parts.append(Part('spring barrel lid', 'drive', 'print', lid, (150, 120, 90), 'barrel_lid', 'PETG', note='крышка барабана, на шести потайных винтах М2×10 в стенку (ред. 0.18g)'))
-    parts.append(Part('mainspring', 'drive', 'buy', cyl((X0 + 3, yb, zb), (X1 - 3, yb, zb), R - 3, 64) -
-                      cyl((X0 + 2, yb, zb), (X1 - 2, yb, zb), 9, 32), (90, 90, 100), 'mainspring', 'сталь',
-                      f'заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба {P.SPRING_SIG:.0f} МПа (ред. 0.14)'))
+    parts += clock_hooks('barrel', 'mainspring', X0 + 3.0, X1 - 3.0, yb, zb, R - 2.5, 0.8, 9.0,
+                        dict(color=(90, 90, 100), bom='mainspring', note=f'заводная пружина 32×0,8 мм, около 6 м; сталь с допускаемым напряжением изгиба {P.SPRING_SIG:.0f} МПа (ред. 0.14)'))
     # rev. 0.19: the arbor is no longer held by the crank's click: the chain from the rear barrel's arbor turns it (the
     # winding pair, the ratchet and the crank are on the rear barrel: rear_barrel)
     parts.append(Part('barrel arbor', 'drive', 'buy', cyl((X0 - 17.1, yb, zb), (CHAIN['hub'][1] + 2.0, yb, zb), 5.0, 24), COL['steel'],
                       'rod10x90', 'сталь', 'вал 10 мм — ось переднего барабана; её вращает цепь от заднего (ред. 0.19)'))
+    clock_bores(parts, 'barrel', 'spring barrel', 'barrel arbor', X0 + 3.0, X1 - 3.0, yb, zb, R - 2.5, 9.0)
     parts += rear_barrel()
     # stage 1 (m 1.5) and stage 2 (m 1)
     y1, z1 = ax['int1']; y2, z2 = ax['int2']
@@ -4366,8 +4451,9 @@ def build(st):
     out = FAST.apply(press_all(drive_motion(out, st), st), st)      # rev. 0.16b: every screw, nut and insert (data/fasteners.json)
     import sheaths as SH
     import springlegs as SLEG
+    import springhooks as SHOOK
     import stock                                                     # rev. 0.21a: the names of the rods and pins by their real sizes
-    return stock.apply(SLEG.apply(out + SH.parts(st, out, Part, COL)))           # rev. 0.17a: the Bowden housings (data/sheaths.json); 0.19: the torsion springs' legs
+    return stock.apply(SHOOK.apply(SLEG.apply(out + SH.parts(st, out, Part, COL))))           # rev. 0.17a: the Bowden housings (data/sheaths.json); 0.19: the torsion springs' legs
 
 
 def height(st):
@@ -4396,7 +4482,7 @@ def drive_axes():
         rot[n] = ('x', tuple(ax['int2']), k2, 'train')
     for n in ('int1 gear', 'int1 shaft', 'int1 pinion'):
         rot[n] = ('x', tuple(ax['int1']), -k1, 'train')
-    for n in ('barrel gear', 'spring barrel', 'spring barrel lid'):
+    for n in ('barrel gear', 'spring barrel', 'spring barrel lid', 'barrel wall hook pin 1', 'barrel wall hook pin 2'):
         rot[n] = ('x', tuple(ax['barrel']), kb, 'train')
     gov = ZG['gov'] / ZG['govpin']
     yd = CYC[0] + (ZG['gov'] + ZG['govpin']) / 2
@@ -4450,16 +4536,19 @@ def mark_stops(st):
     ret = P.SLIDE_MAX + 0.0
     # zero stop with an adjusting screw on the front beam, return spring
     blk = box(151, 160, -158, -142, 99, 112) + box(152, 160, -158, -142, 90, 99)
+    blk = blk + HK.eye_lug((149.0, -146.0, 101.0), (151.5, -146.0, 101.0), (0, 1, 0), 1.6, 0.3, 3.0)      # rev. 0.24: the eye of the spring
     parts.append(Part('zero stop', 'frame', 'print', blk - cyl((150, -150, 106), (161, -150, 106), 1.3, 12), (110, 112, 120), 'zero_stop', 'PETG',
                       note='нулевой упор узла: колодка на переднем брусе'))
     parts.append(Part('zero stop screw', 'frame', 'buy', cyl((140.05, -150, 106), (158, -150, 106), 1.5, 12), COL['steel'], 'grubM3x20', 'сталь'))
     # rev. 0.18i: its other end hung in the air under the plate: a pin pressed into the plate takes it (and moves with it)
     px = 138.0
-    parts.append(Part('slide return spring pin', 'uframe', 'buy', zcyl(px - d, -146, 99.3, P.UF_Z + P.UF_T, 1.0, 12), COL['steel'], 'pin2x10', 'сталь',
+    parts.append(Part('slide return spring pin', 'uframe', 'buy', zcyl(px - d, -146, 99.3, P.UF_Z + P.UF_T, 1.0, 12) -
+                      (zcyl(px - d, -146, 100.7, 101.3, 2.0, 12) - zcyl(px - d, -146, 100.0, 102.0, 0.8, 12)), COL['steel'], 'pin2x10', 'сталь',
                       'штифт 2×9,7 в плите узла: зацеп пружины возврата узла (ред. 0.18i)', mov='uframe'))
-    parts.append(spring('slide return spring', 'frame', (px + 1.0 - d, -146, 101), (151, -146, 101), 1.6, 'spring_ret',
-                        'пружина растяжения возврата узла, около 1 Н: от штифта в плите до нулевого упора', 'uframe', a='slide return spring pin', b='zero stop',
-                        st=st, wire=0.4))
+    parts.append(HK.hooked('slide return spring', 'frame', HK.round_pin((px - d, -146, 101), (1, 0, 0), 0.8, 0.3), HK.turn_at((149.0, -146.0, 101.0), (-1, 0, 0), 1.6, 0.3, 3.0),
+                           3.0, 0.3, (HK.pin(0.8, (0, 1, 0), 0.3, 3.0), HK.eye(1.6, (0, 1, 0), 0.3, 3.0)), 'spring_ret',
+                           'пружина растяжения возврата узла 3×0,3 мм, около 1 Н: петля на штифте в плите, петля в ушке нулевого упора', 'uframe',
+                           a='slide return spring pin', b='zero stop', st=st))
     # feeler: a steel strip under the base, along the right side to the bellcrank (moves with the unit)
     fe = box(136, 140, -165, -161, 92, 103) + box(136, 160, -165, -161, 92, 96) + box(156, 160, -284, -161, 92, 96)
     parts.append(Part('stop feeler', 'uframe', 'cut', fe.translate((-d, 0, 0)), COL['steel'], 'strip4x4', 'сталь',

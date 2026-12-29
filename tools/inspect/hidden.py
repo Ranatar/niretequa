@@ -9,6 +9,10 @@ import parts as PT, scenarios as SC, params as P, checks
 LIM = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 FAST = ('screw', 'insert', 'nut', 'T-nut', 'grub', 'washer', 'bracket')
 
+# a wound band is drawn as one still body between the arbor and the barrel that turn against each other; in the machine its outer
+# end goes round with the pins it hangs on (rev. 0.24)
+WOUND = {frozenset(('mainspring', f'barrel wall hook pin {i}')) for i in (1, 2)}
+
 
 def overlaps(st):
     ps = PT.build(st); bb = checks.bboxes(ps); out = {}
@@ -18,7 +22,7 @@ def overlaps(st):
         near = ((bb[:, :3] < bb[i, 3:]).all(1) & (bb[:, 3:] > bb[i, :3]).all(1)).nonzero()[0]
         for j in near:
             q = ps[j]
-            if j <= i or q.name.startswith(FAST) or q.group == 'case' or not checks.allowed(p.name, q.name):
+            if j <= i or q.name.startswith(FAST) or q.group == 'case' or not checks.allowed(p.name, q.name) or frozenset((p.name, q.name)) in WOUND:
                 continue
             v = (p.mesh ^ q.mesh).volume()
             if v > 0.05:

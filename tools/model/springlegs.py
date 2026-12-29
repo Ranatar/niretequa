@@ -35,6 +35,7 @@ SPRINGS = {
     'W latch spring': (0.3, ['W latch pawl'], ['W wire bracket']),
     'margin lock spring': (0.3, ['margin lock bellcrank'], ['escapement bracket']),
     'bell spring': (0.3, ['bell lever'], ['bell bracket']),
+    'bell finger spring': (0.2, ['bell finger tab'], ['bell lever']),
 }
 
 

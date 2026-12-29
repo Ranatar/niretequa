@@ -57,6 +57,16 @@ def rule(pa, pb):
     if both == {'memory pawl lifter', 'memory pawl shaft'}:
         return dict(type='revolute', fastener=None, status='described', doc=R18E, override=True,
                     note='подъёмник свободно на оси собачек: его поворачивает трос сброса (ред. 0.18e)')
+    # rev. 0.24: what holds the ends of the clock springs (parts.clock_hooks, carriage_motor)
+    R24 = 'main.tex §«Двигатель», концы заводных пружин (ред. 0.24)'
+    if any('arbor hub pin' in n for n in both) and any(n.endswith(('arbor', 'arbor hub')) for n in both):
+        return dict(type='rigid', fastener='pin', status='described', doc=R24, override=True, note='сквозной штифт 3 мм: втулка на оси барабана (ред. 0.24)')
+    if any(n.endswith('arbor hub') for n in both) and both & {'rear arbor', 'barrel arbor'}:
+        return dict(type='rigid', fastener='pin', status='described', doc=R24, override=True, note='втулка на оси барабана, два сквозных штифта 3 мм (ред. 0.24)')
+    if any('wall hook pin' in n for n in both) and both & {'spring barrel', 'rear barrel'}:
+        return dict(type='rigid', fastener='press', status='described', doc=R24, override=True, note='штифт наружного конца пружины запрессован в стенку барабана (ред. 0.24)')
+    if both in ({'carriage motor arbor pin', 'carriage motor arbor'}, {'carriage motor wall pin', 'carriage motor barrel'}):
+        return dict(type='rigid', fastener='press', status='described', doc=R24, override=True, note='штифт конца пружины двигателя каретки, запрессован (ред. 0.24)')
     # rev. 0.19: the rear barrel, the chain between the arbors, the crank's pair
     R19 = 'main.tex §«Двигатель», второй барабан (ред. 0.19)'
     if 'winding chain' in both:

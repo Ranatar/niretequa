@@ -24,6 +24,7 @@ to it from the reading post (H), the O follower (drive), the N lever (gate) and 
 and from it to the carriage (shift). As for B and C the housings are not drawn, only their ends."""
 import math
 import numpy as np
+import springhooks as HK
 from manifold3d import CrossSection
 import params as P
 import links as LK
@@ -200,7 +201,7 @@ def bracket_mesh():
     for ya, yb in ((ROD_Y[0] - 1.0, ROD_Y[0] + 4.0), (ROD_Y[1] - 4.0, ROD_Y[1] + 1.0)):
         m = m + box(x - 3.0, x + 4.0, ya, yb, z - 4.0, z + 4.0)
         m = m + box(XB[1], x + 4.0, ya, yb, Z_H + 25.0, Z_H + 29.0) + box(x - 3.0, x + 4.0, ya, yb, z + 4.0, Z_H + 29.0)
-    m = m + box(x - 6.5, x - 2.5, ROD_Y[1] + 9.0, ROD_Y[1] + 12.0, z - 2.0, z + 2.0) + box(x - 6.5, x - 2.5, ROD_Y[1] + 1.0, ROD_Y[1] + 12.0, z + 2.0, Z_H + 29.0)
+    m = m + box(x - 6.5, x - 2.5, ROD_Y[1] + 9.0, ROD_Y[1] + 12.0, z - 2.0, z + 2.0) + HK.eye_lug((x - 4.5, ROD_Y[1] + 7.9, z), (x - 4.5, ROD_Y[1] + 10.0, z), (1, 0, 0), 1.2, 0.2, 2.0) + box(x - 6.5, x - 2.5, ROD_Y[1] + 1.0, ROD_Y[1] + 12.0, z + 2.0, Z_H + 29.0)
     # zero stop: the finger, moved aside by N, stops on it at s0 (no shift)
     xz = X_SEC - N_GATE
     m = m + box(XB[1], xz + 1.5, Y_H + F0 - S0 - 4.0, Y_H + F0 - S0, Z_H - 3.0, Z_H + 3.0)
@@ -282,6 +283,9 @@ def carrier_mesh():
     m = m - box(X_SEC - 1.1 - N_GATE - 0.2, X_SEC + 1.1, yt + 4.9, yt + 7.1, z - 3.1, z - 1.5)     # the upright's slot
     m = m + box(x + 3.0, x + 6.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 3.0, z + 3.0)            # wire anchors (O in front, shift behind)
     m = m + box(x - 6.0, x - 3.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 2.0, z + 2.0)            # the spring's hook
+    # rev. 0.24: the eyes of its two springs: back behind the lug, the drive's before the wires' anchor
+    m = m + HK.eye_lug((x - 4.5, CAR_Y[1] + 1.1, z), (x - 4.5, CAR_Y[1] - 1.0, z), (1, 0, 0), 1.2, 0.2, 2.0)
+    m = m + HK.eye_lug((x + 4.5, CAR_Y[1] - 5.1, z), (x + 4.5, CAR_Y[1] - 3.0, z), (1, 0, 0), 1.2, 0.4, 2.4)
     # rev. 0.17a: the N housing's stop -- a lug at the channel's open end, past the finger's head moved aside: the wire
     # pulls the head toward -X; the housing goes on -X through a slot in the bracket's plate (it rides the carrier)
     ny, nz = N_WIRE
@@ -385,8 +389,9 @@ def h_block(st, Part, COL):
                       note='палец сдвига в пазу каретки: трос N отводит его на нулевой упор', mov='hfin'))
     x, z = CAR_ROD
     xs = x - 4.5
-    parts.append(Part('H carrier spring', 'height', 'buy', cyl((xs, CAR_Y[1] - c, z), (xs, ROD_Y[1] + 9.0, z), 1.0, 12), COL['steel'], 'spring_hc',
-                      'сталь', 'пружина растяжения: возврат каретки на упор, около 0,5 Н', mov='hcarS'))
+    parts.append(HK.hooked('H carrier spring', 'height', HK.turn_at((xs, CAR_Y[1] + 1.1 - c, z), (0, 1, 0), 1.2, 0.2, 2.0), HK.turn_at((xs, ROD_Y[1] + 7.9, z), (0, -1, 0), 1.2, 0.2, 2.0),
+                           2.0, 0.2, (HK.eye(1.2, (1, 0, 0), 0.2, 2.0), HK.eye(1.2, (1, 0, 0), 0.2, 2.0)), 'spring_hc',
+                           'пружина растяжения 2×0,2 мм: возврат каретки сдвига на упор, петли в ушках каретки и блока, около 0,5 Н', 'hcarS'))
     parts.append(Part('H cable end O', 'height', 'buy', cyl((x + 4.5, ROD_Y[0] - 6.0, z), (x + 4.5, ROD_Y[0] - 1.0, z), 1.8, 12), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса O (привод сдвига) в переднем блоке'))
     # rev. 0.16e (springs): the shift drive spring sits in the O wire in front of its anchor: it stretches by what the
@@ -399,12 +404,9 @@ def h_block(st, Part, COL):
     parts.append(Part('reset wire noodle', 'height', 'buy', noodle_mesh(), COL['steel'], 'noodle_2x12', 'сталь',
                       'гнутая трубка 2×1 мм над хвостом подъёмника собачки H: трос сброса из неё вверх, оболочка — от её конца вдоль −Y (ред. 0.18)'))
     yf_ = ya - 9.0 - max(0.0, pull - c)              # the spring's front end
-    parts.append(PT.spring('shift drive spring', 'height', (x + 4.5, ya - 0.1, z), (x + 4.5, yf_, z), 1.2,
-                           'spring_e_2_4x0_4', 'пружина растяжения 2,4×0,4 мм в тросе O перед его зажимом на каретке сдвига: 2,5 Н + 0,05 Н/мм (ред. 0.16e)',
-                           'hcar', wire=0.4))
-    # rev. 0.18i: its end loops (closed coils the anchor and the cord take), and the bare cords of the block's wires
-    loops = [cyl((x + 4.5, y0_, z), (x + 4.5, y0_ - 0.5, z), 1.2, 16) for y0_ in (ya - 0.1, yf_ + 0.5)]
-    parts[-1].mesh = parts[-1].mesh + loops[0] + loops[1]
+    parts.append(HK.hooked('shift drive spring', 'height', HK.turn_at((x + 4.5, ya - 1.1, z), (0, -1, 0), 1.2, 0.4, 2.4), (x + 4.5, yf_, z), 2.4, 0.4,
+                           (HK.eye(1.2, (1, 0, 0), 0.4, 2.4), HK.cord((1, 0, 0), 0.4, 2.4)), 'spring_e_2_4x0_4',
+                           'пружина растяжения 2,4×0,4 мм в тросе O: петля в ушке каретки сдвига, петля на шнуре; 2,5 Н + 0,05 Н/мм', 'hcar'))
     parts.append(PT.wire_cord('wire cord O block', 'height', (x + 4.5, ROD_Y[0] - 1.0, z), (x + 4.5, yf_, z),
                               'от оболочки троса O к пружине каретки сдвига', 'hcar', 'H cable end O', 'shift drive spring', st))
     parts.append(PT.wire_cord('wire cord S block', 'height', (x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, CAR_Y[1] - c, z),

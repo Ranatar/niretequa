@@ -355,12 +355,14 @@ TRAIN = {
     'int1 pinion': dict(t='rot', a='x', p=list(_ax['int1']), k=-_k1),
     'barrel gear': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     'spring barrel': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
+    'barrel wall hook pin 1': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
+    'barrel wall hook pin 2': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     'spring barrel lid': dict(t='rot', a='x', p=list(_ax['barrel']), k=_kb),
     **{n: dict(t='rot', a='x', p=list(q), k=_kb * _w1, kw=1.0 - _w1)
-       for q, ns in ((_ax['barrel'], ('barrel arbor', 'barrel arbor clip front', 'chain wheel front', 'chain wheel pin front')),
-                     (_rear, ('rear arbor', 'barrel arbor clip rear', 'chain wheel rear', 'chain wheel pin rear'))) for n in ns},
+       for q, ns in ((_ax['barrel'], ('barrel arbor', 'barrel arbor clip front', 'chain wheel front', 'chain wheel pin front', 'barrel arbor hub', 'barrel arbor hub pin 1', 'barrel arbor hub pin 2')),
+                     (_rear, ('rear arbor', 'barrel arbor clip rear', 'chain wheel rear', 'chain wheel pin rear', 'rear arbor hub', 'rear arbor hub pin 1', 'rear arbor hub pin 2'))) for n in ns},
     **{n: dict(t='wind', a='x', p=list(_rear), k=1.0)
-       for n in ('rear barrel', 'rear barrel lid', 'winding gear', 'winding ratchet', 'winding ratchet pin -1', 'winding ratchet pin +1')},
+       for n in ('rear barrel', 'rear barrel lid', 'rear wall hook pin 1', 'rear wall hook pin 2', 'winding gear', 'winding ratchet', 'winding ratchet pin -1', 'winding ratchet pin +1')},
     **{n: dict(t='wind', a='x', p=[_yw, _zw], k=-PT.WINDG['ratio']) for n in ('winding pinion', 'winding crank', 'winding crank axle', 'winding crank clip')},
 }
 
@@ -374,12 +376,13 @@ import re as _re
 _SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring|rear mainspring|carriage drive spring)')
 
 
-def _helix(V, legs=None):
+def _helix(V, legs=None, axis=None):
     """a helix mesh for a spring drawn as a tube (V: its vertices); None if V is not a tube. legs (rev. 0.19): the two
-    points where a torsion spring's legs leave the coil: the wire begins at one and ends at the other"""
+    points where a torsion spring's legs leave the coil: the wire begins at one and ends at the other. axis: along the coil,
+    where it is known (an extension spring's hooks tell it)"""
     c = V.mean(0)
     best = None
-    for u in np.linalg.svd(V - c, full_matrices=False)[2]:
+    for u in np.linalg.svd(V - c, full_matrices=False)[2] if axis is None else [axis]:
         t = (V - c) @ u
         rad = np.linalg.norm((V - c) - np.outer(t, u), axis=1)
         r = rad.max()
@@ -391,7 +394,7 @@ def _helix(V, legs=None):
             best = (sc, u, t, rad, r)
     sc, u, t, rad, r = best
     inner = rad[rad < r * 0.98]
-    if sc < -2.5 or t.max() - t.min() < 0.2:
+    if (sc < -2.5 and axis is None) or t.max() - t.min() < 0.2:
         return None
     w = min(max(r - (inner.max() if len(inner) else r * 0.75), 0.15), r * 0.6)
     a, L = c + u * t.min(), t.max() - t.min()
@@ -442,8 +445,9 @@ for p in progress.track("Экспорт геометрии", ps, describe=lambda
     hel = None
     if p.kind == 'buy' and 'spring' in p.name and not _SPRING_SKIP.match(p.name) and (p.name not in _DEFORM or _DEFORM[p.name]['t'] == 'unit'):
         if getattr(p, 'legs', None):             # rev. 0.19: a torsion spring: the coil and its legs, one wire
-            w_ = _LEGS[p.name]
-            hel = _helix(np.asarray(geo.to_arrays(p.coil)[0], float), [np.array(g['pts'][0]) for g in w_])
+            w_ = [dict(pts=q) for q in p.legpts] if getattr(p, 'legpts', None) else _LEGS[p.name]
+            hel = _helix(np.asarray(geo.to_arrays(p.coil)[0], float), [np.array(g['pts'][0]) for g in w_],
+                         (lambda h: (np.array(h['p1']) - h['p0']) / np.linalg.norm(np.array(h['p1']) - h['p0']) if h else None)(getattr(p, 'hook', None)))
             Vl, Fl = geo.to_arrays(geo.union(list(p.legs)))
             hel = (np.vstack([hel[0], Vl]).astype(np.float32), np.vstack([hel[1], np.asarray(Fl, np.int32) + len(hel[0])]))
         else:

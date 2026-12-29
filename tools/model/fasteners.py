@@ -2276,7 +2276,38 @@ def plan():
     print(f'{DATA}: {len(res)} fasteners', Counter(g['type'] + ' ' + g['size'] for g in res), f'; joints with no room: {len(fails)}; already one body: {len(redundant)}')
 
 
+def block_screws(F):
+    """rev. 0.24: every type block is held by two M2 screws for plastics, one at either end, through the ring's rims into its
+    end faces (it was one: with play in the socket its other end was free). In the rims the screws pass through slots
+    0.6 mm longer than wide along the line: the block is set first, then clamped. The places were tried over 291 states of
+    the machine (the shuttle's positions and rows, the unit's slide, the ribbon, the carriage): 0.45 mm free all round."""
+    import params as P, typeblocks as TB
+    old = [e for e in F if e['a'] == 'font ring' and e['b'].startswith('type block ')]
+    zlo, zhi = min(e['p'][2] for e in old), max(e['p'][2] for e in old)
+    new = {}
+    for m in range(P.NPOS):
+        xc = (P.BLOCK_U0 + P.BLOCK_U1) * P.U / 2; w = math.radians(TB.home_angle(m)); c, s = math.cos(w), math.sin(w)
+        yc = math.sqrt(56.5 ** 2 - xc ** 2)
+        x, y = c * xc - s * yc, P.AXIS_Y + s * xc + c * yc
+        for z, d, tA in ((zlo, 1.0, 3.0), (zhi, -1.0, 2.0)):
+            at = lambda q, k=0.0: [round(x + k * c, 4), round(y + k * s, 4), round(q, 4)]
+            ears = [['font ring', 'col', at(z), at(z + d * (tA - 0.02)), 2.0]] + \
+                [['font ring', 'cut', at(z - d * 0.5, k), at(z + d * (tA + 0.01), k), 1.1] for k in (-0.3, -0.15, 0.0, 0.15, 0.3)]
+            new[m, d] = dict(type='pt', size='M2', p=at(z), d=[0.0, 0.0, d], L=6, tA=tA, ears=ears, csk=False, a='font ring', b=f'type block {m}')
+    for e in old:                                    # the numbers of the fasteners stay: the new ones come last
+        e.update(new.pop((int(e['b'].split()[-1]), e['d'][2])))
+    F.extend(new[k] for k in sorted(new))
+    return len(new)
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--blocks']:
+        sys.path.insert(0, os.path.join(HERE, '..')); import paths  # noqa: F401
+        D_ = load()
+        n_ = block_screws(D_['fasteners'])
+        save(D_)
+        print(f'{DATA}: second screws of the type blocks added {n_}')
+        sys.exit(0)
     if sys.argv[1:] == ['--manual']:
         # rev. 0.18e: the hand-made entries (MANUAL) of joints the plan has no fastener for yet, added without a new plan
         D_ = load()

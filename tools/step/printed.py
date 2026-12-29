@@ -2,7 +2,7 @@
 """rev. 0.22, 0.23: the second stage of OpenCascade: every part the first stage (stepout.py, bodies off a lathe) did not take: the
 printed ones, the inlays, rails, profiles, gears, springs, housings, cords.
 
-    python3 tools/step/printed.py [out_dir] [name pattern]      (make step; needs cadquery-ocp)
+    python3 tools/step/printed.py [out_dir] [name pattern | --only NAME]      (make step; needs cadquery-ocp; --only: one body put into what is written)
 
 The builder of the model is not touched: shadow.py writes down what operations it calls, exact.py does the same operations in
 OpenCascade with true circles, curves.py brings the font's own curves and true involutes, wound.py winds the springs' wire. Every body
@@ -25,6 +25,7 @@ import os
 import re
 import signal
 import sys
+import shutil
 import tempfile
 import time
 import zipfile
@@ -220,20 +221,37 @@ def summary(rows, left):
                 narrow={r['file']: r['narrow'] for r in rows if r['narrow']}, left=dict(sorted(left.items())))
 
 
+def merged(old, rows, places, left, out, tmp):
+    """rev. 0.24: one body made anew (--only NAME) among the others as they are, in the archive and in the report"""
+    assert len(rows) == 1 and rows[0]['n'] == 1 and not left, left
+    fn = rows[0]['file']; was, = [r for r in old['files'] if r['file'] == fn]; assert was['names'] == rows[0]['names']
+    a, b, c = os.path.join(out, 'printed-parts.zip'), os.path.join(tmp, 'printed-parts.zip'), os.path.join(tmp, 'new.zip')
+    with zipfile.ZipFile(a) as A, zipfile.ZipFile(b) as B, zipfile.ZipFile(c, 'w') as C:
+        for i in A.infolist():
+            z = zipfile.ZipInfo(i.filename, i.date_time); z.compress_type = zipfile.ZIP_DEFLATED
+            C.writestr(z, (B if i.filename == fn else A).read(i.filename), compresslevel=9)
+    shutil.move(c, a); files = [rows[0] if r['file'] == fn else r for r in old['files']]
+    return dict(model=model_sig(), all_parts=old['all_parts'], first_stage=old['first_stage'], **summary(files, {}), files=files,
+                places=[places[0] if p[0] == places[0][0] else p for p in old['places']])
+
+
 def main():
     from tpm_progress import Console
-    import springlegs
+    import springlegs, springhooks
     pr = Console('STEP: остальные'); t0 = time.time()
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(paths.ROOT, 'gen', 'step'); pat = sys.argv[2] if len(sys.argv) > 2 else ''
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(paths.ROOT, 'gen', 'step'); only = '--only' in sys.argv; pat = sys.argv[-1] if len(sys.argv) > 2 else ''
+    tmp = tempfile.mkdtemp() if only else out
     ps = PT.build(PT.State()); view, _ = bores.apply(ps, json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'bores.json')))['cuts'], 'view')
     # the numbers debossed into the printed parts (partnum.py), cut before the bodies are made: they are checked with them
     import partnum
     marks = json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'numbers.json')))
     view = dict(view, **{p.name: partnum.cut(view.get(p.name, p.mesh), marks[p.name]) for p in ps if p.name in marks})
     first = json.load(open(os.path.join(out, 'step.json'))); have = {re.sub(r' · \d+$', '', x[0]) for x in first['places']}
-    jobs = [p for p in ps if p.kind != 'ref' and p.name not in have and re.search(pat, p.name)]
-    rows, places, left = run(jobs, view, springlegs.load(), out, 'printed', pr)
+    jobs = [p for p in ps if p.kind != 'ref' and p.name not in have and (p.name == pat if only else re.search(pat, p.name))]
+    rows, places, left = run(jobs, view, dict(springlegs.load(), **springhooks.specs(ps)), tmp, 'printed', pr)
     rep = dict(model=model_sig(), all_parts=sum(p.kind != 'ref' for p in ps), first_stage=len(have), **summary(rows, left), files=rows, places=places)
+    if only:
+        rep = merged(json.load(open(os.path.join(out, 'printed.json'))), rows, places, left, out, tmp)
     json.dump(rep, open(os.path.join(out, 'printed.json'), 'w'), indent=None, separators=(',', ':'), ensure_ascii=False)
     print(f"printed: {rep['parts']} parts, {len(rows)} shapes, {rep['bodies']} bodies in {time.time() - t0:.0f} s; with the first stage {rep['parts'] + len(have)} of {rep['all_parts']}; not written {len(left)}")
     for k, v in left.items():

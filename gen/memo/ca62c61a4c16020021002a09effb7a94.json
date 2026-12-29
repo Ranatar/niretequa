@@ -32,7 +32,7 @@
 [
 "f",
 "tools/model/parts.py",
-"6d550b09e6e62f78cdf71161d5e28f8f"
+"2844c8c97fa36d8b06d99234dfcd0c41"
 ],
 [
 "f",
@@ -92,7 +92,7 @@ true
 [
 "f",
 "tools/model/typeblocks.py",
-"7e31d602268a8012ffd0027709aac0d3"
+"1f411a8101f3db5b5c4aa10d1d4406d3"
 ],
 [
 "f",
@@ -117,7 +117,7 @@ false
 [
 "l",
 "tools/model",
-"03be190e762d1bb75952a01435891353"
+"ac050c7aa054c42c92c8878f2dec5e26"
 ],
 [
 "f",
@@ -133,6 +133,11 @@ false
 "f",
 "tools/model/reader.py",
 "3f8a273b2a02562093b6310b35124c73"
+],
+[
+"f",
+"tools/model/springhooks.py",
+"e2781c55aa4539e678b4f654524916a9"
 ],
 [
 "f",
@@ -162,7 +167,7 @@ true
 [
 "f",
 "tools/model/checks.py",
-"58c0a025163da64961a0fd34edab21fe"
+"fc737315a0daadeed537968ea081ec3e"
 ],
 [
 "f",
@@ -177,7 +182,7 @@ true
 [
 "f",
 "tools/model/heightblock.py",
-"40e95f6b15be3cd617ed8d6314c5298e"
+"03a0d22ed3da6228a996fa541ccd70fc"
 ],
 [
 "f",
@@ -307,7 +312,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"6c2601065abf867c986f8d73c4b36a93"
+"6c66ce29e382adc2b0b40f5629f2e2ce"
 ],
 [
 "e",
@@ -422,12 +427,12 @@ true
 [
 "f",
 "tools/model/escape.py",
-"b558e86e6f961e1da226ab93cf4fa55d"
+"c4c300303270a31e7346ae074f63671e"
 ],
 [
 "f",
 "tools/model/escsw.py",
-"946e1ef0602027a04352046740fad685"
+"3bd4a5070c9a961194e0d53e1d458308"
 ],
 [
 "e",
@@ -457,7 +462,7 @@ true
 [
 "f",
 "data/fasteners.json",
-"9a2d32f64c7bfce7088ddfd203dd24e9"
+"44a0960c29b4ae41249aed34799722c4"
 ],
 [
 "f",
@@ -472,7 +477,7 @@ true
 [
 "f",
 "tools/model/case.py",
-"f4a45d7607b753a523470db1a9fe3b93"
+"bede326cdf12a57f29d6150d8ad10b03"
 ],
 [
 "f",
@@ -542,7 +547,7 @@ true
 [
 "f",
 "tools/model/springlegs.py",
-"8fa138892b4e63b1a1eda9fe6167cb77"
+"79a90746e367f0bac44e0a790b00c8de"
 ],
 [
 "f",
@@ -562,7 +567,7 @@ true
 [
 "f",
 "data/spring_legs.json",
-"31fe1dffd5072cb880208dc24aaf91f6"
+"fb1a2cd4883273d1f606534a3b8ebcd5"
 ],
 [
 "e",
@@ -572,7 +577,7 @@ true
 [
 "f",
 "data/stock.json",
-"c1cd93cc68bd5846b30d802a9f43b6ef"
+"b852e1f267ce36f0913860adff6a5bc5"
 ],
 [
 "e",
@@ -984,30 +989,30 @@ true
 "gen/model/renders/case_device.png": "04b2421d7b4abba1284d8e52c63d76b7",
 "gen/model/renders/case_device_slant.png": "3f7741b1d5a1eef634a860924d93551c",
 "gen/model/renders/case_fascia.png": "64cbfa934d3df0b3e6a0aa87cfe2fa17",
-"gen/model/renders/case_iso_back.png": "a81b082dfe358609b96c197aed5cbf22",
-"gen/model/renders/case_iso_front.png": "5a644f826a0a6ce55a1c05c84980f660",
-"gen/model/renders/case_typist.png": "7eed51f148c16370dc09882f3dadcc79",
+"gen/model/renders/case_iso_back.png": "858c2e03088249a7d54b5cee3aa8af8d",
+"gen/model/renders/case_iso_front.png": "9897419f84f8406b3efda0a18f921ca9",
+"gen/model/renders/case_typist.png": "3e1df82cedcf2a3bb970b98445484e33",
 "gen/model/renders/code_under.png": "cf98951e0f6979b9b9d093393aec74fb",
 "gen/model/renders/drive.png": "d43ee9140bd0078af176219453de8b59",
-"gen/model/renders/escapement.png": "d7b84fb1ac49b1f0990e9ef6dcfca279",
-"gen/model/renders/escapement_back.png": "e26cb474bab437ddf9935b5e78d96022",
+"gen/model/renders/escapement.png": "456213f16d1086635dac572b31f50950",
+"gen/model/renders/escapement_back.png": "4c4df0186e30124ee5a0ec4cbfc88d16",
 "gen/model/renders/frames.png": "b1eccf5a5e60ddfbaa163bf031e81d8d",
 "gen/model/renders/hammer_cock.png": "1207954133eba30baf2a4b15916a72d2",
-"gen/model/renders/hblock.png": "6697146f16afadf609ae0c1c59ed5636",
+"gen/model/renders/hblock.png": "0ebeefcf3432b62331780c8e64550c7e",
 "gen/model/renders/hrocker.png": "b054aa6ea2eb892e5f6516b386206e9d",
-"gen/model/renders/iso_back.png": "857b661d7b40dd73ac14e75f0ef73886",
-"gen/model/renders/iso_front.png": "82ea83b5d0b1cd6ab23ca4042fb16198",
+"gen/model/renders/iso_back.png": "909d4390ed5f32a636322bb21272ab8d",
+"gen/model/renders/iso_front.png": "40e14cef8cbba65d91ca55e0b220496c",
 "gen/model/renders/lock.png": "941abc0a97ff5c77f5d6db3cb3359215",
 "gen/model/renders/olink.png": "997b8b58ed674f63d269f1250d10f04e",
-"gen/model/renders/print_unit.png": "a209034ca52dbb49b4bdc4edb1409b6e",
-"gen/model/renders/row_detent.png": "0ac8e9fa6f34617e837f7eae75bc346c",
-"gen/model/renders/section_x0.png": "6b299e8f1716e652f9810e1cbf32f947",
-"gen/model/renders/select_unit.png": "a94083c867676e91bd6a32252c061888",
-"gen/model/renders/shuttle.png": "e8758a5640df3f9521e01eda6070c311",
-"gen/model/renders/stops.png": "3ed47226a98b0e81cc340d107841b1d2",
-"gen/model/renders/unit_top.png": "008720dc0edd8dc9a24e92a925bf2cc3",
-"gen/model/renders/view_after.png": "a9890f72cb243500fd6c1b4b71f8f3b2",
-"gen/model/renders/view_before.png": "7b39e63b552b0396e5a360334d6b374c"
+"gen/model/renders/print_unit.png": "8ef62c2892779fe0c413c3ec564e9dc7",
+"gen/model/renders/row_detent.png": "2ee1240e68368d66ab87be224e8fb015",
+"gen/model/renders/section_x0.png": "165f03ed94a041f0df1166372c893efe",
+"gen/model/renders/select_unit.png": "bf0199264a333ac3980af08cddc3d327",
+"gen/model/renders/shuttle.png": "a8afca2164b6f77c4c321b78e78a7f17",
+"gen/model/renders/stops.png": "f78cdc343232f2afb526e859c42513d9",
+"gen/model/renders/unit_top.png": "82fff5160616b5ce14c4f8d76d11fa77",
+"gen/model/renders/view_after.png": "ea246108360e46d0f94ba6accb0991d7",
+"gen/model/renders/view_before.png": "d66f6db4a10159106821b9cdaa5cc9ea"
 },
-"time": 1798513668.9727437
+"time": 1798573317.6185634
 }

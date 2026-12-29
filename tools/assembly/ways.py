@@ -201,6 +201,7 @@ def free_way(W, mem, way, pres):
 # end sits in the wedge, and all three stand in slots of the memory arm
 BENCH = [('M coupling sleeve', 'M coupling lever', 'memory coupling wedge')]
 # cannot be put together as modelled: (what, by what); the page says so
+UNDER = ('ribbon vibrator',)      # rev. 0.24: it stands under four of the lower screws of the type blocks
 CAPTIVE = []                     # (the shuttle over its collar's keeper, till 0.20: the keeper was changed)
 
 
@@ -374,7 +375,7 @@ def work(W, steps, rep, top=True):
                 # what stands over its head goes in after it
                 L, h = W.clear(mem, unit(d0) if kind == 'screw' else -unit(d0), 30.0, pres)
                 q = pos.get(h) if h is not None else None
-                if q is not None and out[q]['t'] == 'part' and W.names[h] not in st.get('own', ()) and h not in moved and \
+                if q is not None and out[q]['t'] == 'part' and W.names[h] not in st.get('own', ()) and h not in moved and W.names[h] not in UNDER and \
                         sum(1 for s in out[q + 1:k] if any(j in W.touching(h, members(s)) for j in members(s))) <= 2:
                     moved[h] = 1; placed[h] = True
                     rep['later'].append(f'{W.names[h]}: после {W.names[mem[0]]}')
@@ -423,6 +424,8 @@ def work(W, steps, rep, top=True):
                 st['how'] = 'captive'; st['stop'] = [int(h)]; st['way'] = []
                 rep['captive'].append(f'{cap[0]}: {cap[1]}')
             elif kind == 'screw' and any(h == b for _, b in W.rails):        # the carriage is slid aside along its rail
+                st['way'] = []; st['place'] = 'bend'; rep['place'].append(W.names[mem[0]])
+            elif kind == 'screw' and hn in UNDER:                        # the shuttle is turned by hand until the screw is beside it
                 st['way'] = []; st['place'] = 'bend'; rep['place'].append(W.names[mem[0]])
             elif kind in ('flex', 'long', 'tnut') or st.get('how') in ('bend', 'bench'):
                 st['way'] = []; st['place'] = 'bend'

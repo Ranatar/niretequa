@@ -2551,6 +2551,12 @@
    "vol": 27.07
   },
   {
+   "host": "tape clamp",
+   "guest": "tape slider MGN7C",
+   "scope": "all",
+   "vol": 1.44
+  },
+  {
    "host": "tape slider MGN7C",
    "guest": "screw M2 0380",
    "scope": "all",
@@ -2585,6 +2591,12 @@
    "guest": "screw M2 0422",
    "scope": "all",
    "vol": 8.69
+  },
+  {
+   "host": "rotate tape tensioner",
+   "guest": "rotate tape return",
+   "scope": "all",
+   "vol": 0.07
   },
   {
    "host": "rotate guide plate",
@@ -2860,13 +2872,13 @@
    "host": "row detent post",
    "guest": "screw M2 0364",
    "scope": "all",
-   "vol": 6.37
+   "vol": 6.65
   },
   {
    "host": "row detent wedge lug",
    "guest": "screw M2 0364",
    "scope": "all",
-   "vol": 13.22
+   "vol": 20.78
   },
   {
    "host": "lift fork bracket",
@@ -2923,76 +2935,16 @@
    "vol": 4.9
   },
   {
-   "host": "font ring",
-   "guest": "screw M2 0171",
-   "scope": "all",
-   "vol": 5.87
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0172",
-   "scope": "all",
-   "vol": 5.87
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0173",
-   "scope": "all",
-   "vol": 5.87
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0174",
-   "scope": "all",
-   "vol": 3.91
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0175",
-   "scope": "all",
-   "vol": 3.91
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0176",
-   "scope": "all",
-   "vol": 3.91
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0177",
-   "scope": "all",
-   "vol": 3.91
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0178",
-   "scope": "all",
-   "vol": 5.87
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0179",
-   "scope": "all",
-   "vol": 5.87
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0201",
-   "scope": "all",
-   "vol": 3.91
-  },
-  {
-   "host": "font ring",
-   "guest": "screw M2 0367",
-   "scope": "all",
-   "vol": 3.91
-  },
-  {
    "host": "type block 0",
    "guest": "screw M2 0171",
    "scope": "all",
    "vol": 5.88
+  },
+  {
+   "host": "type block 0",
+   "guest": "screw M2 0495",
+   "scope": "all",
+   "vol": 7.84
   },
   {
    "host": "type block 1",
@@ -3001,10 +2953,22 @@
    "vol": 5.88
   },
   {
+   "host": "type block 1",
+   "guest": "screw M2 0496",
+   "scope": "all",
+   "vol": 7.84
+  },
+  {
    "host": "type block 2",
    "guest": "screw M2 0173",
    "scope": "all",
    "vol": 5.88
+  },
+  {
+   "host": "type block 2",
+   "guest": "screw M2 0497",
+   "scope": "all",
+   "vol": 7.84
   },
   {
    "host": "type block 3",
@@ -3013,10 +2977,22 @@
    "vol": 7.84
   },
   {
+   "host": "type block 3",
+   "guest": "screw M2 0498",
+   "scope": "all",
+   "vol": 5.88
+  },
+  {
    "host": "type block 4",
    "guest": "screw M2 0175",
    "scope": "all",
    "vol": 7.84
+  },
+  {
+   "host": "type block 4",
+   "guest": "screw M2 0499",
+   "scope": "all",
+   "vol": 5.88
   },
   {
    "host": "type block 5",
@@ -3025,10 +3001,22 @@
    "vol": 7.84
   },
   {
+   "host": "type block 5",
+   "guest": "screw M2 0500",
+   "scope": "all",
+   "vol": 5.88
+  },
+  {
    "host": "type block 6",
    "guest": "screw M2 0177",
    "scope": "all",
    "vol": 7.84
+  },
+  {
+   "host": "type block 6",
+   "guest": "screw M2 0501",
+   "scope": "all",
+   "vol": 5.88
   },
   {
    "host": "type block 7",
@@ -3037,10 +3025,22 @@
    "vol": 7.84
   },
   {
+   "host": "type block 7",
+   "guest": "screw M2 0502",
+   "scope": "all",
+   "vol": 5.88
+  },
+  {
    "host": "type block 8",
    "guest": "screw M2 0178",
    "scope": "all",
    "vol": 5.88
+  },
+  {
+   "host": "type block 8",
+   "guest": "screw M2 0503",
+   "scope": "all",
+   "vol": 7.84
   },
   {
    "host": "type block 9",
@@ -3049,10 +3049,22 @@
    "vol": 7.84
   },
   {
+   "host": "type block 9",
+   "guest": "screw M2 0504",
+   "scope": "all",
+   "vol": 5.88
+  },
+  {
    "host": "type block 10",
    "guest": "screw M2 0179",
    "scope": "all",
    "vol": 5.88
+  },
+  {
+   "host": "type block 10",
+   "guest": "screw M2 0505",
+   "scope": "all",
+   "vol": 7.84
   },
   {
    "host": "pulley and detent wheel",
@@ -3613,18 +3625,6 @@
    "vol": 0.55
   },
   {
-   "host": "pinch spring -1",
-   "guest": "pinch roller shaft",
-   "scope": "all",
-   "vol": 0.09
-  },
-  {
-   "host": "pinch spring +1",
-   "guest": "pinch roller shaft",
-   "scope": "all",
-   "vol": 0.09
-  },
-  {
    "host": "carriage rack",
    "guest": "screw M2 0361",
    "scope": "all",
@@ -4166,6 +4166,18 @@
   },
   {
    "host": "spring barrel",
+   "guest": "barrel wall hook pin 1",
+   "scope": "all",
+   "vol": 0.56
+  },
+  {
+   "host": "spring barrel",
+   "guest": "barrel wall hook pin 2",
+   "scope": "all",
+   "vol": 0.56
+  },
+  {
+   "host": "spring barrel",
    "guest": "screw M3 0458",
    "scope": "all",
    "vol": 24.32
@@ -4273,6 +4285,12 @@
    "vol": 8.45
   },
   {
+   "host": "barrel arbor hub",
+   "guest": "barrel arbor",
+   "scope": "all",
+   "vol": 1.8
+  },
+  {
    "host": "barrel arbor",
    "guest": "barrel arbor clip front",
    "scope": "all",
@@ -4289,6 +4307,18 @@
    "guest": "barrel arbor",
    "scope": "all",
    "vol": 776.46
+  },
+  {
+   "host": "rear barrel",
+   "guest": "rear wall hook pin 1",
+   "scope": "all",
+   "vol": 0.56
+  },
+  {
+   "host": "rear barrel",
+   "guest": "rear wall hook pin 2",
+   "scope": "all",
+   "vol": 0.56
   },
   {
    "host": "rear barrel",
@@ -4397,6 +4427,12 @@
    "guest": "screw M2 0475",
    "scope": "all",
    "vol": 8.45
+  },
+  {
+   "host": "rear arbor hub",
+   "guest": "rear arbor",
+   "scope": "all",
+   "vol": 2.51
   },
   {
    "host": "rear arbor",
@@ -5069,6 +5105,12 @@
    "guest": "carriage motor arbor clip",
    "scope": "all",
    "vol": 5.98
+  },
+  {
+   "host": "carriage motor barrel",
+   "guest": "carriage motor wall pin",
+   "scope": "all",
+   "vol": 0.16
   },
   {
    "host": "carriage motor pulley pin",
@@ -8950,13 +8992,6 @@
    "guest": "carriage release axle",
    "scope": "all",
    "vol": 2.239,
-   "ream": 0.05
-  },
-  {
-   "host": "barrel gear",
-   "guest": "barrel arbor",
-   "scope": "all",
-   "vol": 802.33,
    "ream": 0.05
   },
   {

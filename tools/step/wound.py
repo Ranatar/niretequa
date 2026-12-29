@@ -232,7 +232,7 @@ def wind(p, spec=None):
             q = sorted([(I @ [*g, 1.0])[:3] - p0 for g in legs], key=lambda g: g @ u); q = [q[0], q[-1]]; an = [math.atan2(g @ e2, g @ e1) for g in q]
             ph = an[0]; n = max(1, round(n - (an[1] - an[0]) / (2 * math.pi))) + (an[1] - an[0]) / (2 * math.pi); ends = (float(q[0] @ u), float(q[1] @ u))
         s = helix(p0, p1, r, w, n, ph, ends); what = dict(wire=round(w, 3), turns=round(n, 2), told=told_)
-    if spec:
+    if spec or 'band' in what:                           # (a clock spring: the holes of its ends are cut in the tree)
         put(node, s)
     else:                                                # the plain discs some tubes end with are the wire's last turns
         import exact as X

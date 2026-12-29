@@ -295,16 +295,19 @@ def parts(st, Part, COL, cached):
     # 0.23 N at the widest -- the load on the W feeler stays 0.2 N on average (READ_F_LOAD)
     xe = RET_TAPE_X + s_w + st.pm_u                         # the second tape's free end (machine X)
     # (its free run only: the turns on the drum, 20..116 deg, are not drawn -- on the page it stretches as a straight strip)
-    tp2 = box(xe, 0.0, y + R_DRUM, y + R_DRUM + 0.1, Z_UD[0] + 0.25, Z_UD[1] - 0.25)
+    tp2 = box(xe, 0.0, y + R_DRUM, y + R_DRUM + 0.1, Z_UD[0] + 0.25, Z_UD[1] - 0.25) - geo.cyl((xe + 0.8, y + R_DRUM - 1, (Z_UD[0] + Z_UD[1]) / 2), (xe + 0.8, y + R_DRUM + 1, (Z_UD[0] + Z_UD[1]) / 2), 0.25, 12)      # rev. 0.24: the spring's eye
     add('escapement stop return tape', 'buy', tp2, (60, 60, 70), 'tape', 'сталь',
         'вторая лента 0,1 мм на барабане U: от его верха к пружине возврата (ред. 0.16f)', 'followW', design=False)
     zs_ = (Z_UD[0] + Z_UD[1]) / 2
     import parts as PT
-    out.append(PT.spring('escapement stop return spring', 'esc', (RET_POST_X + 0.1, y + R_DRUM, zs_), (xe - 0.1, y + R_DRUM, zs_), 0.85,
-                         'spring_e_1_7x0_15', 'пружина растяжения 1,7×0,15 мм, 305 витков: от ленты возврата упора U к стойке на заднем профиле; 0,17 Н + 0,004 Н/мм (ред. 0.16f)',
-                         'followW', wire=0.15))
-    post = box(RET_POST_X - 6.0, RET_POST_X, y + R_DRUM - 4.5, y + R_DRUM + 4.5, 20.0, Z_UD[1] + 1.5) - \
-        box(RET_POST_X - 6.5, RET_POST_X + 0.5, y + R_DRUM - 0.6, y + R_DRUM + 0.6, zs_ - 0.6, zs_ + 0.6)
+    import springhooks as HK
+    ye_ = y + R_DRUM + 0.05
+    out.append(HK.hooked('escapement stop return spring', 'esc', HK.turn_at((RET_POST_X + 1.1, ye_, zs_), (1, 0, 0), 1.0, 0.15, 1.7), (xe + 0.8, ye_, zs_), 1.7, 0.15,
+                         (HK.eye(1.0, (0, 1, 0), 0.15, 1.7), HK.eye(0.1, (0, 1, 0), 0.15, 1.7, 0.9)),
+                         'spring_e_1_7x0_15', 'пружина растяжения 1,7×0,15 мм, 305 витков, с петлями: от ленты возврата упора U к ушку стойки на заднем профиле; 0,17 Н + 0,004 Н/мм',
+                         'followW'))
+    post = box(RET_POST_X - 6.0, RET_POST_X, y + R_DRUM - 4.5, y + R_DRUM + 4.5, 20.0, Z_UD[1] + 1.5) + \
+        HK.eye_lug((RET_POST_X + 1.1, ye_, zs_), (RET_POST_X - 1.0, ye_, zs_), (0, 1, 0), 1.0, 0.15, 1.7, r=1.3)
     add('escapement stop return post', 'print', post, (110, 112, 120), 'esc_ret_post', 'PETG',
         'стойка пружины возврата упора U на заднем профиле рамы (ред. 0.16f)', design=False)
     # ---- B (under the wheel), its pawl and guard
@@ -502,8 +505,11 @@ def parts(st, Part, COL, cached):
         'wire_spring_0_7', 'сталь', 'проволочная пружина 0,7 мм на рычаге M, ножка на ступице собачки удержания, 0,1 Н (ред. 0.16e)', 'escM')
     # M's return: the cord from the hub's groove to the spring, the spring to its post
     for p_ in SW.mcord_parts(st, m_ang, x, y):
-        if p_[0] == 'spring':
-            spr_(out, *p_[1:])
+        if p_[0] == 'hooked':
+            import springhooks as HK
+            n_, g_, q0_, q1_, D_, d_, e_, *more = p_[1:]        # in the design frame: mirrored into the machine like the rest
+            m_ = lambda q: tuple(np.array(q, float) * (-1, 1, 1))
+            out.append(HK.hooked(n_, g_, m_(q0_), m_(q1_), D_, d_, [(m_(v_), w_, l_) for v_, w_, l_ in e_], *more))
         else:
             add(*p_[1:])
     # ---- rockers, tail pins, links (machine frame)

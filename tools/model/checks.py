@@ -6,6 +6,11 @@ from manifold3d import Manifold
 
 # designed contacts: (substring a, substring b)
 ALLOW = [
+    # rev. 0.24: what holds the ends of the clock springs (parts.clock_hooks, carriage_motor); the front barrel turns with its
+    # pins in the model's states, the spring stands
+    ('wall hook pin', 'barrel'), ('wall hook pin', 'mainspring'), ('arbor hub', 'arbor'), ('arbor hub', 'mainspring'),
+    ('carriage motor arbor pin', 'carriage motor arbor'), ('carriage motor arbor pin', 'carriage drive spring'),
+    ('carriage motor wall pin', 'carriage motor barrel'), ('carriage motor wall pin', 'carriage drive spring'),
     # rev. 0.16: the font ring on the shuttle's spokes (dowels pressed in the spokes, knurled screws into inserts), the
     # blocks, combs and pins in the ring; the reading arm on the post's pin and dowel, its nut on the pin
     ('font ring dowels', 'shuttle'), ('font ring dowels', 'font ring'), ('font ring screws', 'font ring inserts'), ('font ring screws', 'font ring'),

@@ -144,9 +144,6 @@ def block_print(m, with_relief=True):
     # rev. 0.9.2: the face is a cylinder about the shuttle axis (a flat face let the neighbour's far edge stand proud
     # of the face at print by up to 0.7 mm, right beside the hammer)
     body = body ^ geo.sector_xy(0, P.AXIS_Y, 0, P.R_FACE - P.RELIEF, a0 - 1, a1 + 1, P.BLOCK_BOT - 5, P.BLOCK_TOP + 5, n=96)
-    # adjusting screw hole (radial M3) and seat groove handled by the ring
-    body = body - geo.cyl((x1 / 2 + x0 / 2, yb - P.BLOCK_DEPTH - 1, (P.BLOCK_TOP + P.BLOCK_BOT) / 2),
-                          (x1 / 2 + x0 / 2, yb - P.BLOCK_DEPTH + 6, (P.BLOCK_TOP + P.BLOCK_BOT) / 2), 1.25, 16)
     if not with_relief:
         return body
     g = position_outline(m)
@@ -169,9 +166,12 @@ def block_home(m, with_relief=True):
     return geo.rotz(block_print(m, with_relief), home_angle(m), 0, P.AXIS_Y)
 
 
+def to_bed(b):
+    """a block in print orientation laid face up (+Y, its face, to +Z), at the origin"""
+    b = b.rotate((90, 0, 0)); lo = b.bounding_box()[:3]
+    return b.translate((-lo[0], -lo[1], -lo[2]))
+
+
 def block_print_bed(m):
     """Block m laid face up for printing (relief toward +Z), at the origin."""
-    b = block_print(m)
-    b = b.rotate((90, 0, 0))      # +Y (face) -> +Z
-    lo, hi = b.bounding_box()[:3], b.bounding_box()[3:]
-    return b.translate((-lo[0], -lo[1], -lo[2]))
+    return to_bed(block_print(m))
