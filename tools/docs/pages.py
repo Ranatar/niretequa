@@ -12,6 +12,7 @@ In the repository the document refers to gen/ and fonts/ where they lie; here th
 doc/ is made anew each time; at the top only the model's files are replaced.
 """
 import glob
+import hashlib
 import os
 import re
 import shutil
@@ -34,6 +35,19 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
+def stamped():
+    """rev. 0.24: the sum of a script's (a style's) content in its address. The browser keeps the files for ten minutes, each on its own:
+    after an update it could take the new order of assembly with the old model, and the page would not open"""
+    for page in ('index.html', 'tpm2-model.html', 'tpm2-assembly.html'):
+        f = os.path.join(SITE, page); h = open(f, encoding='utf-8').read()
+
+        def ref(m):
+            q = os.path.join(SITE, m.group(2))
+            return f'{m.group(1)}="{m.group(2)}?{hashlib.md5(open(q, "rb").read()).hexdigest()[:10]}"' if os.path.exists(q) else m.group(0)
+        h, n = re.subn(r'\b(src|href)="([\w.-]+\.(?:js|css))"', ref, h); assert n >= 3, (page, n)
+        open(f, 'w', encoding='utf-8').write(h)
+
+
 def main():
     progress.note(f"Копирование страницы модели и порядка сборки · {SITE}")
     # the model's page
@@ -44,6 +58,7 @@ def main():
     if os.path.isdir(os.path.join(SITE, 'fonts')):
         shutil.rmtree(os.path.join(SITE, 'fonts'))
     shutil.copytree(os.path.join(paths.WEB, 'fonts'), os.path.join(SITE, 'fonts'))
+    stamped()
     progress.note("Подготовка документа, ссылок и ресурсов сайта")
     # the document
     htmls = sorted(glob.glob(os.path.join(paths.DOCS, 'tpm2-design-*.html')))
