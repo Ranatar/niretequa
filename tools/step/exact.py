@@ -550,7 +550,7 @@ def measured(s):
         q = GProp_GProps(); BRepGProp.SurfaceProperties_s(s, q); r = (g, q.Mass())
     if abs(r[0] - g) > 5e-4 * abs(g):                    # one of the two has slipped: the net over a face can too. More nets: the one the integral agrees with, else the middle one of the three
         R = [r, meshed(s, 0.008, 0.2)]
-        if abs(R[1][0] - r[0]) > 1e-3 * abs(g):
+        if min(abs(x[0] - g) for x in R) > 5e-4 * abs(g):    # both nets can slip alike (a comb with notches: 0.6 % too much)
             R.append(meshed(s, 0.0013, 0.07)); near = min(R, key=lambda x: abs(x[0] - g)); r = near if abs(near[0] - g) < 5e-4 * abs(g) else sorted(R)[1]
     _MEASURED.append((s, r)); return r
 

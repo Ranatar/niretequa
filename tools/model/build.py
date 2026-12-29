@@ -71,6 +71,19 @@ assert not _over, f'{len(_over)} overlaps'
 _nocon = [(r['a'], r['b'], r['title'], r['gap_max'], r['worst']) for r in cont if not r['ok']]
 assert not _nocon, f'working contacts not made: {_nocon}'
 
+
+
+def _free():
+    """the machine's other states are no longer asked for: their meshes go (on 7 GB the export was killed at the GLB)"""
+    import ctypes, gc
+    PT._MEMO.clear(); gc.collect()
+    try:
+        ctypes.CDLL('libc.so.6').malloc_trim(0)
+    except OSError:
+        pass
+
+
+_free()
 # ------------------------------------------------------------------ rev. 0.15: holes for the parts that sit in others
 import bores, dataclasses
 progress.note("Расчёт посадочных отверстий для печатных деталей и вида сборки")
@@ -180,26 +193,51 @@ _num = numbering.assign(sorted(((_key[sig], u['names']) for sig, u in uniq.items
 numbered_shapes = sorted(uniq.items(), key=lambda kv: _num[_key[kv[0]]])
 _name_num = {n: _num[_key[sig]] for sig, u in uniq.items() for n in u['names']}
 import supports as _SUP
+import partnum
+import reader as _RD
+_mach = partnum.Machine([(p.name, p.mov, p.mesh) for p in view_parts if p.kind != 'ref'])
+_arr = {}                      # the arrays of the printed parts' meshes in the machine
+MARKS = {}                     # {part: [marks in the machine's coordinates]} -> numbers.json
 for i, (sig, u) in enumerate(progress.track("Нумерация и экспорт STL", numbered_shapes,
                                            describe=lambda row: row[1]['names'][0])):
     num_ = _num[_key[sig]]
     m = u['mesh']
-    rear = None
-    if u['bom'] in ('keycap', 'spacebar'):          # rev. 0.14: the number goes to the cap's rear face, the top keeps the legend
-        m, rear = relief.number_rear(m, num_)
+    marks = where = None
+    if u['bom'] in ('keycap', 'spacebar'):          # the cap's rear face, hidden from the typist: the top has the legend
+        k_ = partnum.place(m, num_, only=(0, 1, 0))
+        marks, where = [k_] if k_ else [], 'rear' if k_ else None
     elif u['bom'].startswith('base_tile_'):
-        # rev. 0.18e: a tile of the base -- the numbers by its screws and its own (supports.tile_labels), printed with
-        # its top face on the bed (the flattest face carries the parts and the shift's carriages)
-        m = _SUP.label_tile(int(u['bom'].rsplit('_', 1)[1]), m, _name_num).rotate((180, 0, 0))
-        u['keep'], rear = True, 'bottom'
+        # a tile of the base: the numbers by its screws and its own (supports.tile_labels), printed with its top face on
+        # the bed (the flattest face carries the parts and the shift's carriages)
+        marks, where = _SUP.tile_labels(int(u['bom'].rsplit('_', 1)[1]), _name_num), 'bottom'
+        _flip = np.diag([1.0, -1.0, -1.0])
+        m = m.rotate((180, 0, 0)); marks = [partnum.moved(k, _flip, np.zeros(3)) for k in marks]
+        u['keep'] = True
+    elif u['bom'].startswith('code_comb_'):          # no room for a number: notches, as many as the comb's place on the ring
+        marks, where = [_RD.comb_notches(int(u['bom'].rsplit('_', 1)[1]))], 'notches'
     rot, dims, fits = checks.bed_fit(m, keep_up=u['keep'])
-    mm = m.rotate((rot[0], rot[1], 0)).rotate((0, 0, rot[2]))
+    lay = lambda q: q.rotate((rot[0], rot[1], 0)).rotate((0, 0, rot[2]))
+    mm = lay(m)
     b = mm.bounding_box(); mm = mm.translate((-b[0], -b[1], -b[2]))
-    # rev. 0.9c: the running number debossed into the top face (or the face on the bed), and the one-body check
-    if rear:
-        where = rear
-    else:
-        mm, where = relief.number_part(mm, num_, bottom_only=u['bom'].startswith('case'))   # rev. 0.12: the case's faces stay clean
+    if marks:
+        E_ = np.asarray(lay(Manifold.tetrahedron()).to_mesh().vert_properties)[:, :3].astype(float)     # the same turn as a matrix
+        T_ = np.asarray(Manifold.tetrahedron().to_mesh().vert_properties)[:, :3].astype(float)
+        R_ = np.round(np.linalg.lstsq(T_, E_, rcond=None)[0].T, 9)
+        marks = [partnum.moved(k, R_, -np.array(b[:3])) for k in marks]
+    VF_ = geo.to_arrays(mm)
+    for n_ in u['names']:
+        if n_ not in _arr:
+            _arr[n_] = geo.to_arrays(next(p.mesh for p in stl_parts if p.name == n_))
+    laid = [partnum.register(*VF_, *_arr[n_]) for n_ in u['names']]
+    assert all(laid), f"{u['names'][0]}: the printed piece is not found in the machine"
+    if marks is None:
+        k_ = partnum.place(mm, num_, _mach.judge(u['names'], laid, u['bom'].startswith('case')))
+        marks, where = ([k_], partnum.side(k_)) if k_ else ([], None)
+    mm = partnum.cut(mm, marks)
+    for n_, Rt_ in zip(u['names'], laid):
+        own = [n_] + list(getattr(_by0[n_].printable, 'inlays', []))
+        for k in (partnum.moved(k, *Rt_) for k in marks):
+            MARKS.setdefault(n_ if len(own) == 1 else partnum.carrier(k, [(p.name, p.mesh) for p in view_parts if p.name in own]), []).append(k)
     # rev. 0.16c: slivers of no volume that a cut along a coinciding face may leave are dropped; a closed cavity (a
     # shell of negative volume) is a fault as a second body is
     _cs = mm.decompose()
@@ -219,7 +257,12 @@ for i, (sig, u) in enumerate(progress.track("Нумерация и экспор�
 _stop_on_faults('stl')
 print('base tiles: labels without room:', _SUP.LABEL_MISS or 'none')
 json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii=False, indent=1)
-relief.numbers_prune()           # rev. 0.16a: the numbers' cache keeps only this build's parts
+json.dump({n: [dict(k, A=[[round(float(x), 6) for x in r] for r in k['A']]) for k in ks] for n, ks in sorted(MARKS.items()) if ks},
+          open(os.path.join(out, 'numbers.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+_bare = [(r['num'], r['first'], r['dims']) for r in fit_rows if not r['number_on'] and sorted(r['dims'])[1] >= 25]
+print('numbers:', sum(1 for r in fit_rows if r['number_on'] not in (None, 'notches')), 'of', len(fit_rows), 'files; without a number and 25 mm or more both ways:', len(_bare))
+for r in _bare:
+    print('   ', *r)
 
 
 # rev. 0.16a: the parts cut from stock and the bought ones get STL files too, in their own folders (gen/model/stl_cut,
@@ -380,7 +423,7 @@ grp_of = {p.name: p.group for p in parts}
 TT = lambda t: t.replace('_', '\\_').replace('&', '\\&').replace('#', '\\#')
 with open(paths.tex('tab_part_numbers.tex'), 'w') as f_:
     for r in fit_rows:
-        where = {'top': 'сверху', 'bottom': 'снизу', 'rear': 'сзади', None: '—'}[r['number_on']]
+        where = {'top': 'сверху', 'bottom': 'снизу', 'side': 'сбоку', 'rear': 'сзади', 'notches': 'насечки', None: '—'}[r['number_on']]
         g_ = assembly.TITLES.get(grp_of.get(r['first'], ''), '')
         f_.write(f"{r['num']} & \\texttt{{\\footnotesize {TT(r['first'])}}} & {r['qty']} & {g_} & {where} \\\\\n")
 print('assembly sheets', len(asm), round(time.time() - t0))
@@ -389,6 +432,8 @@ print('stl written', round(time.time() - t0))
 # ------------------------------------------------------------------ GLB of the assembly
 parts = view_parts          # rev. 0.15: from here on (the assembly, the pictures at rest) with the holes cut
 progress.note("Экспорт сборочной модели GLB")
+del _mach, _arr, laid
+_free()
 scene = trimesh.Scene()
 # rev. 0.18f: the colour is a material's (glTF: baseColorFactor is linear, the palette is sRGB; as vertex colours, which
 # glTF takes for linear, the model came out too light), and the sheet of paper is left out: it is no part of the machine
@@ -401,7 +446,7 @@ _mats = {}
 for p in parts:
     if p.name == 'paper':
         continue
-    V, F = _out_mesh(p.name, p.mesh, 1e-3)
+    V, F = _out_mesh(p.name, partnum.cut(p.mesh, MARKS.get(p.name, [])), 1e-3)          # with its number
     if len(F) == 0:
         continue
     if p.color not in _mats:

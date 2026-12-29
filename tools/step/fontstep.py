@@ -32,6 +32,9 @@ def main():
     ps = PT.build(PT.State()); mine = [p for p in ps if p.name.startswith(('type block ', 'code comb '))]
     cuts = [c for c in json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'bores.json')))['cuts'] if c['host'] in {p.name for p in mine}]
     view, _ = bores.apply(ps, cuts, 'view'); assert len(mine) == 22, len(mine)
+    import partnum                                  # the numbers and the notches of the set's printed files (fontset.py)
+    marks = json.load(open(os.path.join(paths.ROOT, 'gen', 'fonts', fid, 'marks.json'), encoding='utf-8'))
+    view = dict(view, **{p.name: partnum.cut(view.get(p.name, p.mesh), marks[p.name]) for p in mine})
     rows, places, left = PR.run(mine, view, {}, out, fid, Console(f'STEP: {fid}'))
     rep = dict(font=fid, stl=stl_sig(fid), **PR.summary(rows, left), files=rows, places=places)
     json.dump(rep, open(os.path.join(out, fid + '.json'), 'w'), indent=None, separators=(',', ':'), ensure_ascii=False)

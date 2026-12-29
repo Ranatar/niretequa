@@ -1,9 +1,6 @@
 """rev. 0.9c: debossed reliefs on printed parts.
 
-* part numbers: the part's running number, debossed 0.6 mm into its top face (in print orientation) or, if the top
-  has no room, into the face on the bed (mirrored, so it reads from below); at least 1.2 mm of solid stays under the
-  text; text 3..6 mm high (rev. 0.18e: straight strokes as on the postal index, seg_text; were PT Sans Bold); a part
-  with no flat room for 3.5 mm digits gets no number;
+* part numbers: the digits' straight strokes (seg_text); where a number goes on a part is partnum.py's;
 * key legends: the key's glyphs debossed into the cap top: the lower register large (lower left), the upper small
   (upper right); service keys get a symbol (DejaVu Sans Bold), the space bars "4u" / "6u".
 Text outlines come from the fonts as shapely geometry; strokes of the tengwar are thickened to 0.8 mm at their size
@@ -26,9 +23,6 @@ FONTS = os.path.join(D.ROOT, 'fonts')
 SANS = os.path.join(FONTS, 'PT_Sans-Web-Bold.ttf')
 SYM = os.path.join(FONTS, 'DejaVuSans-Bold.ttf')
 DEPTH = 0.6            # deboss depth
-FLOOR = 1.2            # solid left under the text
-MARGIN = 0.8           # text to the face's edge
-HEIGHTS = (6.0, 5.0, 4.0, 3.5, 3.0)
 CACHE = os.path.join(D.ROOT, 'gen', 'model_cache')
 _fonts = {}
 
@@ -78,15 +72,15 @@ _SEG = {'T': ('TL', 'TR'), 'M': ('ML', 'MR'), 'B': ('BL', 'BR'), 'LU': ('TL', 'M
 SEG_CHARS = {'0': ('T', 'B', 'LU', 'LL', 'RU', 'RL'), '1': ('DU', 'RU', 'RL'), '2': ('T', 'RU', 'DL', 'B'),
              '3': ('T', 'DU', 'M', 'RL', 'B'), '4': ('LU', 'M', 'RU', 'RL'), '5': ('T', 'LU', 'M', 'RL', 'B'),
              '6': ('DU', 'LL', 'M', 'RL', 'B'), '7': ('T', 'DU', 'LL'), '8': ('T', 'M', 'B', 'LU', 'LL', 'RU', 'RL'),
-             '9': ('T', 'LU', 'RU', 'M', 'DL'), 'M': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2'), 'М': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2')}
+             '9': ('T', 'LU', 'RU', 'M', 'DL'), 'M': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2'), 'М': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2'), '-': ('M',)}
 
 
-def seg_text(text, height=5.0):
+def seg_text(text, height=5.0, stroke=None):
     """The string in straight strokes (SEG_CHARS), y up, origin at the left of the baseline, `height` the digits'
     height -- as text_geom gives it. Characters it has no strokes for are left out."""
     from shapely.geometry import LineString
     w = SEG_W * height
-    sw = max(SEG_STROKE[0], SEG_STROKE[1] * height)
+    sw = stroke or max(SEG_STROKE[0], SEG_STROKE[1] * height)
     e = sw / 2
     out, x = [], 0.0
     for ch in text:
@@ -156,132 +150,6 @@ def _slice(mesh, z):
         r = r.buffer(0)
         g = r if g is None else g.symmetric_difference(r)
     return g
-
-
-def _place(region, text_by_h):
-    """Find a place for the text inside region (shapely); returns the placed geometry or None."""
-    if region is None or region.is_empty:
-        return None
-    from shapely.ops import polylabel
-    pr = prep(region)
-    parts = list(region.geoms) if isinstance(region, MultiPolygon) else [region]
-    parts = sorted(parts, key=lambda p: -p.area)[:4]
-    for h in HEIGHTS:
-        t = text_by_h(h)
-        for rot in (0, 90):
-            tg = affinity.rotate(t, rot, origin=(0, 0))
-            b = tg.bounds; w, hh = b[2] - b[0], b[3] - b[1]
-            for p in parts:
-                if p.area < w * hh:
-                    continue
-                c = polylabel(p, 0.2)
-                cands = [(c.x, c.y)]
-                pb = p.bounds
-                for gx in np.arange(pb[0] + w / 2, pb[2] - w / 2 + 1e-6, 1.0):
-                    for gy in np.arange(pb[1] + hh / 2, pb[3] - hh / 2 + 1e-6, 1.0):
-                        cands.append((gx, gy))
-                cands.sort(key=lambda q: (q[0] - c.x) ** 2 + (q[1] - c.y) ** 2)
-                for cx, cy in cands[:400]:
-                    pl = affinity.translate(tg, cx - (b[0] + b[2]) / 2, cy - (b[1] + b[3]) / 2)
-                    if pr.contains(pl.envelope.buffer(0.2)) or pr.contains(pl.buffer(0.3)):
-                        return pl
-    return None
-
-
-# rev. 0.16a: where a number goes is remembered between builds (fcache, gen/model_cache/numbers.pkl): the key is the
-# part's exact mesh in print orientation and the number; the fingerprint -- this code, the glyph code and the font; the
-# value is the decision of number_part (the face and the placed outline, or none). A part that has not changed gets its
-# number cut where it went before without the search (the search was 40 % of a build); a changed part, a new number or
-# changed code is searched anew. build.py drops the values it did not ask for (numbers_prune).
-def _num_store():
-    import fcache
-    here = os.path.dirname(os.path.abspath(__file__))
-    return fcache.store(os.path.join(CACHE, 'numbers.pkl'),
-                        fcache.fingerprint([__file__, os.path.join(here, '..', 'font', 'glyphgeom.py'), SANS], extra=f'{DEPTH} {FLOOR} {MARGIN} {HEIGHTS}'))
-
-
-def numbers_prune():
-    _num_store().prune()
-
-
-def _num_key(mesh, n, bottom_only):
-    import hashlib
-    V, F = geo.to_arrays(mesh)
-    h = hashlib.md5(np.ascontiguousarray(V, np.float64).tobytes())
-    h.update(np.ascontiguousarray(F, np.int64).tobytes())
-    h.update(f'{n}|{bool(bottom_only)}'.encode())
-    return h.hexdigest()
-
-
-def number_part(mesh, n, bottom_only=False):
-    """As _number_part, but a number that would split the part (a thin bridge cut through) is dropped."""
-    key, st = _num_key(mesh, n, bottom_only), _num_store()
-    hit = st.get(key)
-    if hit is not None:
-        where, wkb = hit
-        if where is None:
-            return mesh, None
-        from shapely import wkb as WKB
-        return _num_apply(mesh, where, WKB.loads(wkb)), where
-    m2, where, pl = _number_part(mesh, n, bottom_only)
-    if where is not None and len(m2.decompose()) != len(mesh.decompose()):
-        m2, where, pl = mesh, None, None
-    st.put(key, (where, None if pl is None else pl.wkb))
-    return m2, where
-
-
-def _num_apply(mesh, where, pl):
-    lo, hi = np.array(mesh.bounding_box()).reshape(2, 3)
-    if where == 'top':
-        return cut_top(mesh, pl, hi[2])
-    cs = geo.shapely_to_cs(pl)
-    return mesh - cs.extrude(DEPTH + 1.0).translate((0, 0, lo[2] - 1.0))
-
-
-def _number_part(mesh, n, bottom_only=False):
-    """Deboss the number n into a part already in print orientation (on the bed, z >= 0).
-    Returns (mesh, where, outline) with where in ('top', 'bottom', None)."""
-    label = str(n)
-    lo, hi = np.array(mesh.bounding_box()).reshape(2, 3)
-    ztop, zbot = hi[2], lo[2]
-    if ztop - zbot < DEPTH + FLOOR + 0.2:
-        return mesh, None, None
-    def region(z_face, z_floor):
-        a = _slice(mesh, z_face); b = _slice(mesh, z_floor)
-        if a is None or b is None:
-            return None
-        r = a.intersection(b).buffer(-MARGIN)
-        return None if r.is_empty else r
-    # top face
-    r = None if bottom_only else region(ztop - 0.05, ztop - DEPTH - FLOOR)
-    pl = _place(r, lambda h: seg_text(label, h)) if r is not None else None
-    if pl is not None:
-        return _num_apply(mesh, 'top', pl), 'top', pl
-    # the face on the bed: the text is mirrored so it reads from below
-    r = region(zbot + 0.05, zbot + DEPTH + FLOOR)
-    pl = _place(r, lambda h: affinity.scale(seg_text(label, h), -1, 1, origin=(0, 0)))
-    if pl is not None:
-        return _num_apply(mesh, 'bottom', pl), 'bottom', pl
-    return mesh, None, None
-
-
-def number_rear(mesh, n, height=3.0):
-    """rev. 0.14: the running number of a key cap debossed into its rear face (toward the machine, hidden from the
-    typist), read from behind; the top keeps only the legend. Works on the cap in model coordinates."""
-    lo, hi = np.array(mesh.bounding_box()).reshape(2, 3)
-    y1 = hi[1]
-    # the cap block: the top 8 mm (the stem below is narrower and is not on this face)
-    z1 = hi[2]; z0 = z1 - 8.0
-    h = min(height, (z1 - z0) - 2 * MARGIN - 0.6)
-    g = seg_text(str(n), h)
-    if g is None:
-        return mesh, None
-    b = g.bounds
-    g = affinity.translate(g, -(b[0] + b[2]) / 2, -(b[1] + b[3]) / 2)
-    g = affinity.scale(g, -1, 1, origin=(0, 0))             # read from behind: the reader's right is -x
-    xc = (lo[0] + hi[0]) / 2; zc = (z0 + z1) / 2
-    cut = geo.shapely_to_cs(g).extrude(DEPTH + 1.0).transform(np.array([[1, 0, 0, xc], [0, 0, -1, y1 + 1.0], [0, 1, 0, zc]], float))
-    return mesh - cut, 'rear'
 
 
 # ------------------------------------------------------------------ key legends

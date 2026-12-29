@@ -4,7 +4,7 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.23
+VERSION=0.23a
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -60,12 +60,15 @@ FONT_FILES=$(wildcard fonts/*.otf fonts/*.ttf fonts/sets/*.ttf fonts/sets/*.otf)
 gen/fonts/sigs.stamp: tools/font/fontsets.py $(FONT_FILES) tools/font/fontsig.py
 	$(PY) tools/font/fontsig.py gen/fonts && touch $@
 gen/fonts/%/font.sig: gen/fonts/sigs.stamp ;
-gen/fonts/%/report.json: gen/fonts/%/font.sig
+gen/fonts/%/report.json: gen/fonts/%/font.sig | gen/model/model.json
 	TPM_FONT=$* $(PY) tools/model/fontset.py gen/fonts
 SETS?=$(FONTSETS)
 fonts-rebuild:
 	rm -f $(foreach f,$(SETS),gen/fonts/$(f)/report.json)
 	$(MAKE) $(foreach f,$(SETS),gen/fonts/$(f)/report.json)
+# rev. 0.23a: only the shapes of the sets made again (STL, web.bin, marks.json), not their checks: a change of the numbers on them
+fonts-shapes:
+	for f in $(SETS); do TPM_FONT=$$f $(PYRAW) tools/model/fontset.py gen/fonts --shapes || exit 1; done
 $(T)/tab_fonts.tex: $(FONT_REPORTS) tools/model/fonttab.py
 	$(PY) tools/model/fonttab.py gen
 fonts: $(FONT_REPORTS)
@@ -171,7 +174,8 @@ WEB_SRC=tools/web/page.html tools/web/i18n.js tools/web/messages.json tools/web/
 # rev. 0.16b: the sound of the machine on the model page, from the model and the physics (tools/web/sound.py)
 gen/web/sound.json: tools/web/sound.py gen/physics/stage2b.json gen/physics/mass.json gen/physics/node_c.json gen/physics/node_d.json
 	$(PY) tools/web/sound.py gen/web/sound.json
-gen/web/tpm2-model.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
+gen/model/numbers.json: gen/model/model.json ;
+gen/web/tpm2-model.html: gen/web/model.json gen/model/numbers.json $(WEB_SRC) $(FONT_REPORTS)
 	$(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web/tpm2-model.html
 gen/web/tpm2-model-single.html: gen/web/model.json $(WEB_SRC) $(FONT_REPORTS)
 	$(PY) tools/web/build_page.py gen/web/model.json tools/web gen/web/tpm2-model-single.html --single
@@ -233,4 +237,4 @@ pack:
 	cd .. && $(PY) $(CURDIR)/tools/pack.py $(notdir $(CURDIR)) $(notdir $(CURDIR))-full.zip
 clean:
 	rm -rf gen/shuttle gen/fdm/*.json gen/fdm/*.png gen/model gen/web gen/web-plain gen/assembly/plan.json gen/assembly/verify.json gen/assembly/order.json $(T) docs/src/build docs/html/fig $(DOC).pdf $(DOC).html
-.PHONY: all doc pages web web-single web-plain stl step step-fonts step-check fonts-rebuild model physics pack clean assembly
+.PHONY: all doc pages web web-single web-plain stl step step-fonts step-check fonts-rebuild fonts-shapes model physics pack clean assembly

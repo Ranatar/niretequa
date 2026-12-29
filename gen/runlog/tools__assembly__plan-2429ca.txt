@@ -1,8 +1,8 @@
 # tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# exit 0, ran 8 min 58 s
-plan: phase 1 91 s, 1214 units
+# exit 0, ran 10 min 43 s
+plan: phase 1 109 s, 1214 units
 plan: held by nothing but touch (18): wire cord W, rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift slider return spring l1, lift slider return spring l2, lift slider return spring l4, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, memory lever M return spring, wire cord O block, wire cord S block, carriage motor cord A
-plan: warm start: parts changed since the last order 1: memory ratchet sector
+plan: warm start: parts changed since the last order 0:
 plan: warm start from /home/claude/niretequa/gen/assembly/plan_warm.json: 1042 steps, ways changed 0
 plan: held in the air 90 -> 90
 plan: bench fix? screw M2 0456 -- cam ribbon 5.0 · units 0
@@ -31,4 +31,4 @@ plan: bench stack: screw M3 0163 (blocked by MGN12H block -20 +60): no room
 plan: bench stack: screw M3 0164 (blocked by MGN12H block -20 +60): no room
 plan: bench stack: screw M2 0379 (blocked by rotate tape tensioner): no room
 plan: bench stack: screw M2 0380 (blocked by tape slider MGN7C): no room
-plan: 1939 steps, 529 s
+plan: 1939 steps, 635 s

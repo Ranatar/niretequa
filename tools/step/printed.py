@@ -226,6 +226,10 @@ def main():
     pr = Console('STEP: остальные'); t0 = time.time()
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(paths.ROOT, 'gen', 'step'); pat = sys.argv[2] if len(sys.argv) > 2 else ''
     ps = PT.build(PT.State()); view, _ = bores.apply(ps, json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'bores.json')))['cuts'], 'view')
+    # the numbers debossed into the printed parts (partnum.py), cut before the bodies are made: they are checked with them
+    import partnum
+    marks = json.load(open(os.path.join(paths.ROOT, 'gen', 'model', 'numbers.json')))
+    view = dict(view, **{p.name: partnum.cut(view.get(p.name, p.mesh), marks[p.name]) for p in ps if p.name in marks})
     first = json.load(open(os.path.join(out, 'step.json'))); have = {re.sub(r' · \d+$', '', x[0]) for x in first['places']}
     jobs = [p for p in ps if p.kind != 'ref' and p.name not in have and re.search(pat, p.name)]
     rows, places, left = run(jobs, view, springlegs.load(), out, 'printed', pr)

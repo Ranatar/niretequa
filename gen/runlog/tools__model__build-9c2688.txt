@@ -1,15 +1,39 @@
 # tools/model/build.py gen/model gen
-# exit 0, ran 21 min 57 s
+# exit 0, ran 25 min 50 s
 contacts 121 failed 0
 strike 88 failed 0
 height {'hkbar': '5', 'hkbarmm': '1{,}32', 'hbarfont': '4', 'hbarclear': '5', 'hbarbadold': '48', 'hbarbadnew': '0', 'hbarletters': '48', 'hbarmin': '0{,}39', 'haudit': '11', 'hauditn': '11', 'hlraised': '3', 'hlmax': '10', 'hu': '0{,}265', 'hmax': '10', 'hmaxmm': '2{,}65', 'hrock': '26{,}5', 'hgclear': '0{,}10'}
-rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 1226
+rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 1306
 bores: cut 1508 left 2 split 23 printables not rebuilt ['type block 0', 'type block 1', 'type block 2', 'type block 3', 'type block 4', 'type block 5', 'type block 6', 'type block 7', 'type block 8', 'type block 9', 'type block 10']
 unique printable shapes 449
 base tiles: labels without room: none
+numbers: 336 of 449 files; without a number and 25 mm or more both ways: 23
+    0111 carriage motor snail [31.0, 31.0, 6.8]
+    0203 return rocker lift [33.1, 32.7, 2.8]
+    0205 read rocker [31.1, 30.9, 10.4]
+    0212 return rocker rotate [29.6, 29.2, 2.8]
+    0408 stem k10 [25.2, 25.2, 3.0]
+    0409 stem k00 [26.7, 26.7, 3.0]
+    0414 key comb tab +1 [46.9, 46.8, 8.6]
+    0503 O rocker [49.7, 49.7, 4.8]
+    0504 O follower [25.1, 25.2, 15.0]
+    0506 memory sleeve R [51.5, 51.3, 7.5]
+    0515 stop selector lever [56.5, 57.2, 19.5]
+    0519 W follower [40.9, 41.1, 20.7]
+    0716 selector bar r1 [177.4, 177.4, 2.8]
+    0724 selector bar l1 [189.5, 189.5, 2.8]
+    0903 back rocker [30.6, 30.4, 9.1]
+    0906 memory ratchet sector [42.6, 42.8, 3.8]
+    0909 memory lever M [29.6, 29.6, 8.3]
+    0928 finger guard [33.7, 33.7, 4.4]
+    1106 rotate summing lever 1 [29.0, 29.0, 3.1]
+    1111 lift summing lever 2 [44.9, 45.6, 5.0]
+    1404 shift rocker [28.2, 28.2, 2.6]
+    1408 paper deflector [168.0, 168.0, 9.3]
+    1419 line space rack [45.0, 44.7, 5.0]
 stl of stock parts: cut 31 buy 349 fasteners 56
-assembly sheets 16 1309
-stl written 1309
+assembly sheets 16 1532
+stl written 1532
 {
  "parts": 2330,
  "unique_print": 449,

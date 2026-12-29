@@ -62,6 +62,62 @@ def page_numbers():
                 crank=round(mot['crank_turns']), crank_ratio=round(54 / 18), chars=round(mot.get('chars_usable', 0)),
                 printed_files=M['numbers'].get('unique_print'))
 meta['C']['NUM'] = page_numbers()
+
+
+def with_numbers(meta, blob):
+    """The numbers of the printed parts (tools/model/partnum.py) cut into the shapes, as they are in the parts. Here and not
+    in model.bin: the order of assembly is found from that, and the numbers do not matter to it."""
+    sys.path.insert(0, os.path.join(paths.TOOLS, 'model'))
+    import partnum, geo
+    from manifold3d import Manifold, Mesh
+    marks = json.load(open(os.path.join(paths.MODEL, 'numbers.json'), encoding='utf-8'))
+    Q, out, table, made = meta['Q'], bytearray(), [], {}
+
+    def shape(g):
+        off, nv, ni, i32 = meta['geoms'][g]
+        io = -(-(off + nv * 6) // 4) * 4
+        return (np.frombuffer(blob, np.uint16, nv * 3, off).reshape(-1, 3),
+                np.frombuffer(blob, np.uint32 if i32 else np.uint16, ni, io).reshape(-1, 3))
+
+    def put(q, idx):
+        q = q.astype(np.uint16)
+        idx = idx.astype(np.uint16 if len(q) < 65536 else np.uint32)
+        while len(out) % 4:
+            out.append(0)
+        table.append([len(out), len(q), int(idx.size), bool(idx.dtype == np.uint32)])
+        out.extend(q.tobytes())
+        while len(out) % 4:
+            out.append(0)
+        out.extend(idx.tobytes())
+        return len(table) - 1
+
+    for p in meta['parts']:
+        ks = [dict(k, A=np.array(k['A']) - np.c_[np.zeros((3, 3)), p['o']]) for k in marks.get(p['n'], [])]
+        key = (p['geo'], json.dumps([[k['t'], np.round(k['A'], 2).tolist()] for k in ks]))
+        if key not in made:
+            q, idx = shape(p['geo'])
+            lo = np.zeros(3)
+            if ks:
+                m = Manifold(Mesh(vert_properties=(q * Q).astype(np.float32), tri_verts=idx.astype(np.uint32)))
+                c = partnum.cut(m, ks)
+                assert 0 < c.volume() < m.volume() - 0.3, (p['n'], m.volume(), c.volume())
+                V, idx = geo.to_arrays(c)
+                lo = np.asarray(V, float).min(0)
+                q = np.round((V - lo) / Q)
+            made[key] = put(q, idx), lo
+        g, lo = made[key]
+        p['geo'] = g
+        p['o'] = [round(a + float(b), 3) for a, b in zip(p['o'], lo)]
+        if 'hg' in p:
+            if ('h', p['hg']) not in made:
+                made['h', p['hg']] = put(*shape(p['hg']))
+            p['hg'] = made['h', p['hg']]
+    meta['geoms'] = table
+    return bytes(out)
+
+
+progress.note("Номера на деталях")
+blob = with_numbers(meta, blob)
 json.dump(meta['C']['NUM'], open(os.path.join(os.path.dirname(os.path.abspath(out)), 'page-numbers.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 # rev. 0.16b: the languages of the pages (i18n.js, messages.json; after Quettamin): checked, then written as

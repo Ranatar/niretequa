@@ -1,5 +1,5 @@
 """rev. 0.18c: the signatures of the font sets -- each set is rebuilt only when its own font changes: the font file's
-bytes and its entry in tools/font/fontsets.py. Neither the model nor the code of the chain rebuilds them any more (a
+bytes and its entry in tools/font/fontsets.py (but for its number, no). Neither the model nor the code of the chain rebuilds them any more (a
 full rebuild of the 31 sets takes some 12 hours, and changes of the machine that do not touch the blocks, the combs or
 the print point were rebuilding them all). After a change that does touch them -- the type blocks, the combs, the
 reading head, the hammer, the ribbon, the sheet, or the code that cuts and checks a set -- rebuild them by hand:
@@ -18,7 +18,7 @@ def main(out):
     changed = []
     for f in FS.FONTSETS:
         h = hashlib.md5()
-        h.update(json.dumps(f, sort_keys=True, ensure_ascii=False).encode())
+        h.update(json.dumps({k: v for k, v in f.items() if k != 'no'}, sort_keys=True, ensure_ascii=False).encode())
         fp = os.path.join(paths.ROOT, f['file'])
         if os.path.exists(fp):
             h.update(open(fp, 'rb').read())

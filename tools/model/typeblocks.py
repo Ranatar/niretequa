@@ -172,6 +172,6 @@ def block_home(m, with_relief=True):
 def block_print_bed(m):
     """Block m laid face up for printing (relief toward +Z), at the origin."""
     b = block_print(m)
-    b = b.rotate((-90, 0, 0))     # +Y (face) -> +Z
+    b = b.rotate((90, 0, 0))      # +Y (face) -> +Z
     lo, hi = b.bounding_box()[:3], b.bounding_box()[3:]
     return b.translate((-lo[0], -lo[1], -lo[2]))

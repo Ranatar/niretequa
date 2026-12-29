@@ -235,10 +235,10 @@ LABEL_MISS = []         # (tile, text, face) that found no room
 def tile_labels(k, num_of):
     """rev. 0.18e: what is debossed on the tile k: under it, by each screw hole, the number (NNDD) of the part that
     screw holds ('М5' by the profiles' screws) and the tile's own number; on top, the number of each part standing on
-    it beside the part's first screw, off the profiles. num_of: {part name: 'NNDD'}. The texts as shapely shapes in the
-    machine's x, y; the ones under the tile mirrored, to read from below. -> (top, bottom)"""
+    it beside the part's first screw, off the profiles. num_of: {part name: 'NNDD'}. -> partnum's marks, in the machine"""
     import json, os
     import relief
+    import partnum
     from shapely import affinity
     from shapely.geometry import Point, box as sbox
     from shapely.ops import unary_union
@@ -279,9 +279,11 @@ def tile_labels(k, num_of):
                 gg = affinity.translate(g, cx, cy)
                 env = gg.envelope.buffer(0.6)
                 if area.contains(env) and not env.intersects(taken):
+                    w_ = 'bottom' if mirror else 'top'
+                    marks.append(partnum.flat_mark(text, h, cx, cy, PLATE_Z[0 if mirror else 1], LABEL_DEPTH[w_], mirror))
                     return gg
         return None
-    top, bottom = [], []
+    marks = []
     tb = Point(0, 0).buffer(0.01)
     tt = Point(0, 0).buffer(0.01)
     seen = set()
@@ -290,13 +292,13 @@ def tile_labels(k, num_of):
         if txt:
             g = put(txt, LABEL_H['bottom'], x, y, tb, room, True)
             if g is not None:
-                bottom.append(g); tb = tb.union(g.envelope.buffer(0.8))
+                tb = tb.union(g.envelope.buffer(0.8))
             else:
                 LABEL_MISS.append((k, txt, 'bottom'))
         if part and part not in seen and num_of.get(part):
             g = put(num_of[part], LABEL_H['top'], x, y, tt, room.difference(profs), False)
             if g is not None:
-                seen.add(part); top.append(g); tt = tt.union(g.envelope.buffer(0.8))
+                seen.add(part); tt = tt.union(g.envelope.buffer(0.8))
             elif all(h[2] != part or (h[0], h[1]) == (x, y) for h in holes[holes.index((x, y, part)) + 1:]):
                 LABEL_MISS.append((k, num_of[part], 'top'))
     own = num_of.get(me)
@@ -313,26 +315,15 @@ def tile_labels(k, num_of):
                 g = affinity.translate(g, cx + r * _m.cos(_m.radians(a)), cy + r * _m.sin(_m.radians(a)))
                 env = g.envelope.buffer(1.0)
                 if room.contains(env) and not env.intersects(tb):
-                    bottom.append(g); done = True
+                    marks.append(partnum.flat_mark(own, LABEL_H['own'], cx + r * _m.cos(_m.radians(a)), cy + r * _m.sin(_m.radians(a)),
+                                                   PLATE_Z[0], LABEL_DEPTH['bottom'], True))
+                    done = True
                     break
             if done:
                 break
         else:
             LABEL_MISS.append((k, own, 'own'))
-    return (unary_union(top) if top else None), (unary_union(bottom) if bottom else None)
-
-
-def label_tile(k, mesh, num_of):
-    """the tile's mesh with its labels debossed (build.py, for its STL)"""
-    import geo
-    top, bottom = tile_labels(k, num_of)
-    if top is not None:
-        d = LABEL_DEPTH['top']
-        mesh = mesh - geo.shapely_to_cs(top).extrude(d + 1.0).translate((0, 0, PLATE_Z[1] - d))
-    if bottom is not None:
-        d = LABEL_DEPTH['bottom']
-        mesh = mesh - geo.shapely_to_cs(bottom).extrude(d + 1.0).translate((0, 0, PLATE_Z[0] - 1.0))
-    return mesh
+    return marks
 
 
 def tile_parts(Part):

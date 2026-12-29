@@ -11,7 +11,7 @@ DY = json.load(open(os.path.join(paths.MODEL, 'links.json')))['strength']
 import params as P
 N = M['numbers']
 # rev. 0.18e: the parts that got a number, from the STL files' list (no longer in model.json)
-NUMB = dict(numbered=sum(1 for r in PR if r['number_on']), numbered_top=sum(1 for r in PR if r['number_on'] == 'top'),
+NUMB = dict(numbered=sum(1 for r in PR if r['number_on'] not in (None, 'notches')), numbered_top=sum(1 for r in PR if r['number_on'] == 'top'),
             numbered_rear=sum(1 for r in PR if r['number_on'] == 'rear'))
 f = lambda x, d=1: f'{x:.{d}f}'.replace('.', '{,}')
 
@@ -262,7 +262,7 @@ num = dict(parts=N['parts'], printfiles=len(PR), printpieces=tot_q, printmass=f(
            bcatch=f(LK['back']['b_catch'], 1), bdrop=f(LK['back']['b_drop'], 1), mplay=f(LK['back']['m_play'], 1), bkspdeg=f(LK['back']['bksp_deg'], 1),
            rockbk=f(LK['back']['detail']['back']['rock_deg'], 0), rockbs=f(LK['back']['detail']['bksp']['rock_deg'], 0),
            ncont=str(N['contacts']), ncontbad=str(N['contacts_failed']), nstrike=str(N['strike']), nstrikebad=str(N['strike_failed']), nprint=str(N['unique_print']), nnum=str(NUMB['numbered']),
-           nnumtop=str(NUMB['numbered_top']), nnumbot=str(NUMB['numbered'] - NUMB['numbered_top'] - NUMB['numbered_rear']), nnumrear=str(NUMB['numbered_rear']), nnonum=str(N['unique_print'] - NUMB['numbered']),
+           nnumtop=str(NUMB['numbered_top']), nnumbot=str(sum(1 for r in PR if r['number_on'] == 'bottom')), nnumside=str(sum(1 for r in PR if r['number_on'] == 'side')), nnumrear=str(NUMB['numbered_rear']), nnonum=str(N['unique_print'] - NUMB['numbered'] - sum(1 for r in PR if r['number_on'] == 'notches')),
            nescst=str(N['nstates']['escape']),
            # rev. 0.12: the case
            fastentries=str(N.get('fast', {}).get('entries', 0)), fastparts=str(N.get('fast', {}).get('parts', 0)),
@@ -298,5 +298,8 @@ _BJ = json.load(open(os.path.join(paths.MODEL, 'bores.json'), encoding='utf-8'))
 _FR = re.compile(r'^(screw|grub|insert|nut|T-nut|washer|bracket) ')
 num['boressplit'] = str(len({tuple(x) for x in _BJ.get('split', [])}))
 num['boressplitprint'] = str(len({tuple(x) for x in _BJ.get('split', []) if not x[0].startswith('bracket M')}))
+# the combs' notches against the numbers of the comb and of the type block of the same place on the font ring
+_no = {r['first']: r['num'] for r in PR}
+w('tab_comb_notches.tex', ''.join(f"{m + 1} & {_no[f'code comb {m}']} & {_no[f'type block {m}']} \\\\\n" for m in range(11)))
 w('model_num.tex', ''.join(f'\\newcommand\\m{k}{{{v}}}\n' for k, v in num.items()))
 print(num)

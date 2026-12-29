@@ -117,6 +117,22 @@ def comb_print_bed(m):
     return c.translate((-b[0], -b[1], -b[2]))
 
 
+def comb_notches(m):
+    """The notches that tell the comb of position m from the other ten (no number fits on a comb): m + 1 of them, as the
+    keyboard's columns are counted from the left, in fives from the upper pin down, across the edge that is printed
+    uppermost. A mark of partnum.py in the coordinates of comb_print_bed; between the pin bosses that edge is the bare
+    spine, 1.5 mm from the tabs."""
+    a = P.COMB_W / 2 / P.RING_R0
+    u = np.array([-math.sin(a), math.cos(a), 0.0]); n = np.array([-math.cos(a), -math.sin(a), 0.0]); z = np.array([0.0, 0.0, 1.0])
+    import partnum
+    text, w, d = '|' * (m + 1), 1.0, 0.8
+    half = (partnum.outline([text], 2.6, w).bounds[2])
+    o = np.array([0.0, P.AXIS_Y, 0.0]) + u * (P.RING_R0 - 0.05 - P.COMB_T / 2) + z * (PIN_Z[0] - 1.1 - 2.0 - half)
+    b = comb_print_frame(m).rotate((0, 90, 0)).bounding_box()
+    R = np.array([[0.0, 0, 1], [0, 1, 0], [-1, 0, 0]])              # rotate((0, 90, 0)), as comb_print_bed
+    return dict(t=[text], h=2.6, s=w, d=d, A=np.c_[R @ np.c_[-z, -u, n], R @ o - np.array(b[:3])])
+
+
 # ---------------------------------------------------------------------------------------------- the head
 # rev. 0.16f (springs): each feeler is pushed out by two compression springs, one either side of it, on guide rods
 # along the strike ray, pressing a cross-piece (yoke) on the feeler's tail: the push is on the feeler's line and it
