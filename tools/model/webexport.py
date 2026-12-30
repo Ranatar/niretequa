@@ -221,12 +221,10 @@ def motion(p):
     if n in ('escapement stop return tape', 'escapement stop return spring'):     # rev. 0.16f: stretched along X, 1 mm per unit of W
         import escape as E_
         return dict(t='xs', x0=0.0 if n.endswith('tape') else E_.RET_POST_X, x1=E_.RET_TAPE_X, d=1.0)
-    if n == 'shift drive spring':                    # rev. 0.16e: in the O wire before its anchor: moves with the carrier, stretched by the pull past it
-        return dict(t='hdrvS', yb=HB.CAR_Y[1] - 4.0 - 0.1, L=8.9)
-    if m in ('hcar', 'hfin'):
+    if m in ('hcar', 'hfin', 'hdrv'):                # rev. 0.24a: hdrv -- the drive spring's cup, with the O wire
         return dict(t=m)
     if m == 'hcarS':
-        y1 = HB.ROD_Y[1] + 9.0
+        y1 = HB.HCS['post'] + 1.1
         return dict(t='hcarS', y1=y1, L=y1 - HB.CAR_Y[1])
     if m == 'roller':
         return dict(t='roller', p=[P.ROLLER[0], P.ROLLER[1]], lf=1)

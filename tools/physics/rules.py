@@ -57,6 +57,20 @@ def rule(pa, pb):
     if both == {'memory pawl lifter', 'memory pawl shaft'}:
         return dict(type='revolute', fastener=None, status='described', doc=R18E, override=True,
                     note='подъёмник свободно на оси собачек: его поворачивает трос сброса (ред. 0.18e)')
+    # rev. 0.24a: the drive of the shift carrier in its barrel (heightblock.DRV)
+    R24A = 'main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)'
+    if 'H drive cup' in both and both & {'H carrier', 'H carrier rod'}:
+        return dict(type='prismatic', fastener=None, status='described', doc=R24A, override=True, note='стакан ходит в стволе каретки сдвига вслед за тросом O (ред. 0.24a)')
+    if both == {'H drive clip', 'H carrier'}:
+        return dict(type='rigid', fastener='seat', status='described', doc=R24A, override=True, note='скоба в пазу ствола, прут каретки проходит сквозь неё и запирает (ред. 0.24a)')
+    if both == {'H drive cup', 'H wire ferrule O'}:
+        return dict(type='rigid', fastener='seat', status='described', doc=R24A, override=True, note='наконечник троса O в стакане, прижат натяжением троса (ред. 0.24a)')
+    if both == {'H drive clip', 'H wire ferrule S'}:
+        return dict(type='rigid', fastener='seat', status='described', doc=R24A, override=True, note='наконечник троса сдвига перед скобой, прижат натяжением троса (ред. 0.24a)')
+    if both == {'H drive clip', 'H carrier rod'}:
+        return dict(type='prismatic', fastener=None, status='described', doc=R24A, override=True, note='скоба ходит с кареткой по пруту (ред. 0.24a)')
+    if both == {'H drive cup', 'H drive clip'} or ('H wire ferrule S' in both and both & {'H drive cup', 'H carrier', 'H wire ferrule O'}):
+        return dict(type='contact_only', fastener=None, status='described', doc=R24A, override=True, note='в покое стакан стоит на скобе, с тросом уходит от неё (ред. 0.24a)')
     # rev. 0.24: what holds the ends of the clock springs (parts.clock_hooks, carriage_motor)
     R24 = 'main.tex §«Двигатель», концы заводных пружин (ред. 0.24)'
     if any('arbor hub pin' in n for n in both) and any(n.endswith(('arbor', 'arbor hub')) for n in both):

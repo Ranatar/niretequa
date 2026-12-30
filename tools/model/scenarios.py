@@ -225,7 +225,7 @@ def run(verbose=True, progress=None):
     # rocker on the roller with the sheet down along the whole line
     out = []
     import heightblock as HB
-    MOVH = ['followH', 'hslide', 'hcar', 'hfin', 'hpawl', 'roller', 'rocker', 'rockS', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
+    MOVH = ['followH', 'hslide', 'hcar', 'hdrv', 'hfin', 'hpawl', 'roller', 'rocker', 'rockS', 'paper', 'followO', 'orod', 'orock', 'obc', 'uframe', 'stop', 'nsel', 'bail',
             'spring', 'follow']
     k310 = next(k for k in PT.key_list() if k['id'] == 'k310')
     for kh in states("Выбор высоты техты", (0, 2, 4, 6, 8, 10)):

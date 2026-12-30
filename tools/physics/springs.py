@@ -112,17 +112,18 @@ def build():
         out.append(sp(f'sector return spring {m}', f'memory sleeve {m}', 'sector axis', 'torsion', source='main.tex рис. «Сектор памяти»: «пружина возвращает сектор в ноль»',
                       status='missing', part=f'sector return spring {m}', note='числа нет нигде; ред. 0.16e: деталь в модели: кручения на трубке сектора'))
     # rev. 0.15: the H block (heightblock.py)
+    import heightblock as HB_
     out.append(sp('memory pawl spring H', 'H pawl', 'H bracket', 'flat/torsion', preload=LJ['sectors']['ratchet']['pawl_spring_N'],
                   source='как у B и C (heightblock.py)', status='described', part='memory pawl spring H', note='ред. 0.16e: деталь в модели: кручения на оси собачки'))
     out.append(sp('sector return spring H', 'H sleeve', 'H axle', 'torsion', preload=0.15, source='heightblock.py: «пружина к нулю 0,15 Н·мм»',
                   status='described', part='sector return spring H', note='меньше нагрузки щупа H (0,3 Н) на ролике 16 мм; ред. 0.16e: деталь в модели'))
-    out.append(sp('H carrier spring', 'H carrier', 'H bracket', 'extension', preload=0.5, source='heightblock.py: возврат каретки сдвига', status='described',
-                  part='H carrier spring'))
-    out.append(sp('shift drive spring', 'H carrier', 'H cable end O', 'extension', preload=2.5, travel=11.0,
-                  source='bar_timing.py: трос O тянет каретку сдвига через неё; 2,5 Н + 0,05 Н/мм (ред. 0.16)', status='calculated', part='shift drive spring',
+    out.append(sp('H carrier spring', 'H carrier', 'H bracket', 'extension', k=round(HB_.hcs_rate(), 4), preload=HB_.HCS['F0'], travel=10.5, source='heightblock.HCS: возврат каретки сдвига (ред. 0.24a)',
+                  status='calculated', part='H carrier spring', note='3×0,2 мм, 30 витков; была 0,5 Н + 0,08 Н/мм'))
+    out.append(sp('shift drive spring', 'H drive cup', 'H carrier', 'compression', k=round(HB_.drive_rate(), 4), preload=HB_.DRV['F0'], travel=11.1,
+                  source='heightblock.DRV, bar_timing.py: трос O тянет каретку сдвига через неё (ред. 0.24a: сжатия, внутри каретки)', status='calculated', part='shift drive spring',
                   note='с 0.16 черта читает k_bar в своём цикле: лист должен опуститься между 118° и 158°'))
-    out.append(sp('shift rocker spring', 'shift rocker', 'shift cable end', 'compression', preload=0.3, source='heightblock.py: возврат качалки', status='described',
-                  part='shift rocker spring'))
+    out.append(sp('shift rocker spring', 'shift rocker', 'shift cable end', 'compression', k=round(HB_.rocker_rate(), 4), preload=HB_.RCK_S['F0'], travel=9.6, source='heightblock.RCK_S: возврат качалки (ред. 0.24a)',
+                  status='calculated', part='shift rocker spring', note='3,6×0,2 мм, 9 витков'))
     # rev. 0.16: the friction clamp is gone: a leaf on the rocker holds the detent wheel on the roller's shaft
     out.append(sp('shift detent spring', 'shift detent spring', 'shift detent wheel', 'leaf', preload=1.5,
                   source='heightblock.py: фиксатор качалки в вырезе колеса (ред. 0.16)', status='described', part='shift detent spring',

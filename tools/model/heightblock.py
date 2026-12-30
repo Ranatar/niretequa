@@ -11,7 +11,7 @@ How it works (main.tex, sec. "Высота техты"):
     by hand for each font set (a bar pad under the key, a wire, follower T); all of it is gone: the font set carries
     k_bar on its combs.
   * a dead mark above: frame O turns the O follower; its second arm draws the O wire, which pulls the shift carrier
-    forward through a spring until the carrier's finger meets the step of sector H for the value it holds: s0 + k mm.
+    forward through a spring (in the carrier) until the carrier's finger meets the step of sector H for the value it holds: s0 + k mm.
     A mark below (N): the N lever's wire has already moved the finger 5 mm aside, to the zero stop (s0, no shift).
   * the carrier's wire turns the shift rocker on the feed roller (left end plate of the carriage), which holds the
     roller by a detent (rev. 0.16; was a friction clamp); the roller lets the sheet down by k HU (after the free travel s0 in the anchor's slot). After the blow the
@@ -61,8 +61,33 @@ SL_LIP_Y1 = Y_H - 8.2
 SL_RODS_Y = (sum(SL_STEM_Y) / 2, SL_Y[1] - 2.2)
 SHELF_Z = (52.0, 56.0)           # shelf from the bracket: guide rods, the housing end
 CAR_ROD = (-190.0, Z_H + 23.0)   # carrier rod (along Y): x, z -- out of the reach of the steps (radius > 30) and under the pawl
-CAR_Y = (Y_H + F0 + 5.0, Y_H + F0 + 19.0)   # carrier at rest (finger at its front)
-ROD_Y = (Y_H + 16.0, Y_H + F0 + 23.0)       # the rear block's face is the carrier's rest stop
+# rev. 0.24a: the O wire's drive spring is a compression spring inside the carrier, in a barrel beside the rod: the wire comes in
+# through the barrel's front wall, goes through the spring and draws a cup behind it. Past the carrier's stop the wire goes on
+# alone and squeezes the spring; at rest the spring holds the cup on a clip, so its preload is locked in the carrier. (Until
+# 0.24a an extension spring in the wire: in the 8 mm there was for it, 3 N/mm where 0.1 is wanted.)
+DRV = dict(dx=5.5, R=2.8, rx=3.8, rz=4.6, nose=4.0, wall=2.0, L=23.8, cup=5.5, clip=1.5, end=1.5,
+           D=5.0, d=0.4, n=26, F0=2.0)
+_Y = Y_H + F0 + 5.0 - DRV['nose'] + DRV['wall']
+DRV.update(y0=_Y - DRV['wall'], yf=_Y, yc=_Y + DRV['L'], yk=_Y + DRV['L'] + DRV['cup'])        # barrel's front, spring's front, cup, clip
+CAR_Y = (Y_H + F0 + 5.0, DRV['yk'] + DRV['clip'] + DRV['end'])   # carrier at rest (finger at its front)
+ROD_Y = (Y_H + 16.0, CAR_Y[1] + 4.0)       # the rear block's face is the carrier's rest stop
+# the carrier's return spring: 3 x 0.2 mm, 30 turns, 0.02 N/mm (until 0.24a 2 x 0.2, 0.08 N/mm: 1.3 N at the last step)
+HCS = dict(D=3.0, d=0.2, n=30, F0=0.3, post=CAR_Y[1] + 1.1 + 20.4)
+RCK_S = dict(D=3.6, d=0.2, n=9, F0=0.25)     # the rocker's: until 0.24a 2.4 x 0.2 -- solid before the last step
+
+
+def drive_rate():
+    return 79300.0 * DRV['d'] ** 4 / (8 * (DRV['D'] - DRV['d']) ** 3 * DRV['n'])
+
+
+def hcs_rate():
+    return 79300.0 * HCS['d'] ** 4 / (8 * (HCS['D'] - HCS['d']) ** 3 * HCS['n'])
+
+
+def rocker_rate():
+    return 79300.0 * RCK_S['d'] ** 4 / (8 * (RCK_S['D'] - RCK_S['d']) ** 3 * RCK_S['n'])
+
+
 PAWL_X = X_SEC
 PZ = Z_H + R_TEETH + 3.0
 PAX = (Y_H + 9.0, PZ + 3.0)
@@ -189,19 +214,28 @@ def slide_mesh(x):
 
 def bracket_mesh():
     yc = (SL_Y[0] + SL_Y[1]) / 2
-    y0, y1 = SL_Y[0] - 8.0, ROD_Y[1] + 4.0
+    y0, y1 = SL_Y[0] - 8.0, Y_H + F0 + 27.0
     zt = PAX[1] + 5.0
     m = box(*XB, y0, y1, 0.0, zt)
+    # rev. 0.24a: back to the rear rod block above, clear of the housings that pass behind the plate below
+    m = m + geo.Manifold.batch_hull([box(*XB, y1 - 1.0, y1, 84.0, zt), box(*XB, y1 - 1.0, ROD_Y[1] + 1.0, 106.0, zt)])
     m = m + box(XB[0] - 8.0, XB[1] + 8.0, y0, y1, 0.0, 4.0)                     # foot on the base plate (4 screws)
+    m = m - box(XB[1] + 1.0, XB[1] + 9.0, Y_H + F0 + 3.5, Y_H + F0 + 11.5, -1.0, 5.0)    # rev. 0.24a: the carrier, with its drive in it, goes in from below past the foot
     m = m - box(XB[0] - 9.0, XB[1] + 9.0, -330.0, -314.0, 18.0, 54.0)            # notch round the W follower's bracket
     m = m + box(XB[1], X_FH + 4.0, SL_Y[0] - 3.0, SL_Y[1] + 3.0, *SHELF_Z)      # shelf under the slide
     m = m + box(XB[1], XB[1] + 6.0, SL_Y[0] - 3.0, -331.0, 4.0, SHELF_Z[0])      # its web (in front of the W follower's bracket)
     # rod blocks for the carrier, right of the sector, hung from arms at radius > 28 from the axis
     x, z = CAR_ROD
     for ya, yb in ((ROD_Y[0] - 1.0, ROD_Y[0] + 4.0), (ROD_Y[1] - 4.0, ROD_Y[1] + 1.0)):
-        m = m + box(x - 3.0, x + 4.0, ya, yb, z - 4.0, z + 4.0)
-        m = m + box(XB[1], x + 4.0, ya, yb, Z_H + 25.0, Z_H + 29.0) + box(x - 3.0, x + 4.0, ya, yb, z + 4.0, Z_H + 29.0)
-    m = m + box(x - 6.5, x - 2.5, ROD_Y[1] + 9.0, ROD_Y[1] + 12.0, z - 2.0, z + 2.0) + HK.eye_lug((x - 4.5, ROD_Y[1] + 7.9, z), (x - 4.5, ROD_Y[1] + 10.0, z), (1, 0, 0), 1.2, 0.2, 2.0) + box(x - 6.5, x - 2.5, ROD_Y[1] + 1.0, ROD_Y[1] + 12.0, z + 2.0, Z_H + 29.0)
+        xo = x + DRV['dx'] + 2.9                                             # rev. 0.24a: the wires' line within the blocks
+        m = m + box(x - 3.0, xo, ya, yb, z - 4.0, z + 4.0)
+        m = m + box(XB[1], xo, ya, yb, Z_H + 25.0, Z_H + 29.0) + box(x - 3.0, xo, ya, yb, z + 4.0, Z_H + 29.0)
+        out = ya < Y_H + F0; ye = (ya - 4.0, ya) if out else (yb, yb + 4.0)      # the socket of the housing's end
+        m = m + cyl((x + DRV['dx'], ye[0], z), (x + DRV['dx'], ye[1], z), 2.9, 24) - cyl((x + DRV['dx'], ye[0] - 1.0, z), (x + DRV['dx'], ye[1], z), 1.78, 24)
+        m = m - cyl((x + DRV['dx'], ya - 1.0, z), (x + DRV['dx'], yb + 1.0, z), 0.6, 12)
+    yp = HCS['post']                                                          # the post of the carrier's return spring
+    m = m + box(x - 6.5, x - 2.5, yp + 1.1, yp + 4.1, z - 2.0, z + 2.0) + HK.eye_lug((x - 4.5, yp, z), (x - 4.5, yp + 2.1, z), (1, 0, 0), 1.2, HCS['d'], HCS['D'])
+    m = m + box(x - 6.5, x - 2.5, ROD_Y[1] + 1.0, yp + 4.1, z + 2.0, Z_H + 29.0)
     # zero stop: the finger, moved aside by N, stops on it at s0 (no shift)
     xz = X_SEC - N_GATE
     m = m + box(XB[1], xz + 1.5, Y_H + F0 - S0 - 4.0, Y_H + F0 - S0, Z_H - 3.0, Z_H + 3.0)
@@ -275,17 +309,23 @@ def reset_sheath_end():
 def carrier_mesh():
     x, z = CAR_ROD
     m = box(x - 3.0, x + 3.0, *CAR_Y, z - 3.0, z + 3.0)
+    xd, d = x + DRV['dx'], DRV                                                # rev. 0.24a: the barrel of the drive spring
+    m = m + box(xd - d['rx'], xd + d['rx'], d['y0'], CAR_Y[1], z - d['rz'], z + d['rz'])
+    m = m - cyl((xd, d['yf'], z), (xd, CAR_Y[1] + 1.0, z), d['R'], 32) - cyl((xd, d['y0'] - 1.0, z), (xd, d['yf'] + 1.0, z), 0.6, 12)
+    # the clip's slot, open toward +X and going on round the rod's bore: the rod, once in, goes through the clip and locks it
+    m = m + box(x - 4.0, xd, d['yk'] - 1.5, CAR_Y[1], z - d['rz'], z + d['rz']) - cyl((x, CAR_Y[0] - 1, z), (x, CAR_Y[1] + 1, z), 1.65, 12) - \
+        cyl((xd, d['yk'] - 2.0, z), (xd, CAR_Y[1] + 1.0, z), d['R'], 32)
+    m = m - box(xd - 3.2, xd + 9.0, d['yk'] - 0.05, d['yk'] + d['clip'] + 0.05, z - 3.55, z + 3.55) - \
+        box(x - 2.85, xd, d['yk'] - 0.05, d['yk'] + d['clip'] + 0.05, z - 2.8, z + 2.8)
     m = m - cyl((x, CAR_Y[0] - 1, z), (x, CAR_Y[1] + 1, z), 1.65, 12)
     m = m + box(X_SEC - 3.0, x - 3.0, CAR_Y[0], CAR_Y[0] + 6.0, z - 3.0, z + 3.0)        # arm to the finger guide
     # rev. 0.15: the finger's head slides in a channel of the arm (open toward -X: the N wire moves it N_GATE that way)
     yt = Y_H + F0
     m = m - box(X_SEC - 2.6 - N_GATE - 2.0, X_SEC + 2.6, yt + 4.9, yt + 10.1, z - 1.6, z + 1.6)
     m = m - box(X_SEC - 1.1 - N_GATE - 0.2, X_SEC + 1.1, yt + 4.9, yt + 7.1, z - 3.1, z - 1.5)     # the upright's slot
-    m = m + box(x + 3.0, x + 6.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 3.0, z + 3.0)            # wire anchors (O in front, shift behind)
     m = m + box(x - 6.0, x - 3.0, CAR_Y[1] - 4.0, CAR_Y[1], z - 2.0, z + 2.0)            # the spring's hook
-    # rev. 0.24: the eyes of its two springs: back behind the lug, the drive's before the wires' anchor
-    m = m + HK.eye_lug((x - 4.5, CAR_Y[1] + 1.1, z), (x - 4.5, CAR_Y[1] - 1.0, z), (1, 0, 0), 1.2, 0.2, 2.0)
-    m = m + HK.eye_lug((x + 4.5, CAR_Y[1] - 5.1, z), (x + 4.5, CAR_Y[1] - 3.0, z), (1, 0, 0), 1.2, 0.4, 2.4)
+    # rev. 0.24: the eye of its return spring behind the lug
+    m = m + HK.eye_lug((x - 4.5, CAR_Y[1] + 1.1, z), (x - 4.5, CAR_Y[1] - 1.0, z), (1, 0, 0), 1.2, HCS['d'], HCS['D'])
     # rev. 0.17a: the N housing's stop -- a lug at the channel's open end, past the finger's head moved aside: the wire
     # pulls the head toward -X; the housing goes on -X through a slot in the bracket's plate (it rides the carrier)
     ny, nz = N_WIRE
@@ -293,6 +333,20 @@ def carrier_mesh():
     m = m + box(N_LUG[1] - 0.5, X_SEC - 2.9, yt + 4.9, yt + 10.1, z + 1.6, z + 3.0)       # over the channel, to the arm
     m = m - cyl((N_LUG[0] - 1, ny, nz), (N_LUG[1] + 1, ny, nz), 0.5, 10) - cyl((N_LUG[0] - 1, ny, nz), (N_LUG[0] + 3.0, ny, nz), 1.23, 12)
     return m
+
+
+def cup_mesh():
+    """the drive spring's cup: the wire's ferrule behind its front wall, the shift wire's one behind that"""
+    x, z = CAR_ROD[0] + DRV['dx'], CAR_ROD[1]; a, b = DRV['yc'], DRV['yk']
+    return cyl((x, a, z), (x, b, z), DRV['R'] - 0.15, 32) - cyl((x, a + 1.0, z), (x, b + 1.0, z), 1.6, 24) - cyl((x, a - 1.0, z), (x, a + 2.0, z), 0.5, 12)
+
+
+def clip_mesh():
+    """the plate behind the cup: put in from the side, over the shift wire, before the rod, which then goes through it"""
+    x, z = CAR_ROD[0] + DRV['dx'], CAR_ROD[1]; a, b = DRV['yk'], DRV['yk'] + DRV['clip']
+    xr = CAR_ROD[0]
+    m = box(x - 3.1, x + 3.6, a, b, z - 3.45, z + 3.45) + box(xr - 2.7, x, a, b, z - 2.7, z + 2.7)
+    return m - cyl((xr, a - 1, z), (xr, b + 1, z), 1.65, 12) - box(xr - 4.0, x, a - 1, b + 1, z - 0.45, z + 0.45) - cyl((x, a - 1, z), (x, b + 1, z), 0.45, 12)
 
 
 def finger_mesh():
@@ -384,36 +438,42 @@ def h_block(st, Part, COL):
     parts.append(Part('H carrier rod', 'height', 'buy', cyl((CAR_ROD[0], ROD_Y[0] - 1.0, CAR_ROD[1]), (CAR_ROD[0], ROD_Y[1] + 1.0, CAR_ROD[1]), 1.5, 12),
                       COL['steel'], 'rod3x50', 'сталь', 'направляющая каретки сдвига'))
     parts.append(Part('H carrier', 'height', 'print', carrier_mesh().translate((0, -c, 0)), COL['pin'], 'h_carrier', 'PETG',
-                      note='каретка сдвига: тянется тросом O через пружину, палец останавливает её на ступени сектора H', mov='hcar'))
+                      note='каретка сдвига: трос O тянет её через пружину в её стволе, палец останавливает её на ступени сектора H', mov='hcar'))
     parts.append(Part('H finger', 'height', 'print', finger_mesh().translate((-g, -c, 0)), COL['pin'], 'h_finger', 'PETG',
                       note='палец сдвига в пазу каретки: трос N отводит его на нулевой упор', mov='hfin'))
     x, z = CAR_ROD
     xs = x - 4.5
-    parts.append(HK.hooked('H carrier spring', 'height', HK.turn_at((xs, CAR_Y[1] + 1.1 - c, z), (0, 1, 0), 1.2, 0.2, 2.0), HK.turn_at((xs, ROD_Y[1] + 7.9, z), (0, -1, 0), 1.2, 0.2, 2.0),
-                           2.0, 0.2, (HK.eye(1.2, (1, 0, 0), 0.2, 2.0), HK.eye(1.2, (1, 0, 0), 0.2, 2.0)), 'spring_hc',
-                           'пружина растяжения 2×0,2 мм: возврат каретки сдвига на упор, петли в ушках каретки и блока, около 0,5 Н', 'hcarS'))
-    parts.append(Part('H cable end O', 'height', 'buy', cyl((x + 4.5, ROD_Y[0] - 6.0, z), (x + 4.5, ROD_Y[0] - 1.0, z), 1.8, 12), COL['buy'], 'bowden_end',
+    parts.append(HK.hooked('H carrier spring', 'height', HK.turn_at((xs, CAR_Y[1] + 1.1 - c, z), (0, 1, 0), 1.2, HCS['d'], HCS['D']), HK.turn_at((xs, HCS['post'], z), (0, -1, 0), 1.2, HCS['d'], HCS['D']),
+                           HCS['D'], HCS['d'], (HK.eye(1.2, (1, 0, 0), HCS['d'], HCS['D']), HK.eye(1.2, (1, 0, 0), HCS['d'], HCS['D'])), 'spring_hc',
+                           'пружина растяжения 3×0,2 мм, 30 витков: возврат каретки сдвига на упор, петли в ушках каретки и блока; 0,3 Н, на верхней ступени 0,55 (ред. 0.24a)', 'hcarS'))
+    parts.append(Part('H cable end O', 'height', 'buy', cyl((x + DRV['dx'], ROD_Y[0] - 6.0, z), (x + DRV['dx'], ROD_Y[0] - 1.0, z), 1.8, 24), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса O (привод сдвига) в переднем блоке'))
-    # rev. 0.16e (springs): the shift drive spring sits in the O wire in front of its anchor: it stretches by what the
-    # wire pulls past the carrier's stop (the finger on its step)
-    pull = o_pull(st.frames.get('O', 0.0))
-    ya = CAR_Y[1] - 4.0 - c
+    pull = o_pull(st.frames.get('O', 0.0)); xd = x + DRV['dx']
     ny, nz = N_WIRE                                  # rev. 0.17a
     parts.append(Part('H cable end N', 'height', 'buy', cyl((N_LUG[0], ny, nz), (N_LUG[0] + 3.0, ny, nz), 1.25, 12).translate((0, -c, 0)),
                       COL['buy'], 'bowden_end', 'сталь', 'упор оболочки троса N в ушке каретки сдвига: трос тянет палец к −X (ред. 0.17a)', mov='hcar'))
     parts.append(Part('reset wire noodle', 'height', 'buy', noodle_mesh(), COL['steel'], 'noodle_2x12', 'сталь',
                       'гнутая трубка 2×1 мм над хвостом подъёмника собачки H: трос сброса из неё вверх, оболочка — от её конца вдоль −Y (ред. 0.18)'))
-    yf_ = ya - 9.0 - max(0.0, pull - c)              # the spring's front end
-    parts.append(HK.hooked('shift drive spring', 'height', HK.turn_at((x + 4.5, ya - 1.1, z), (0, -1, 0), 1.2, 0.4, 2.4), (x + 4.5, yf_, z), 2.4, 0.4,
-                           (HK.eye(1.2, (1, 0, 0), 0.4, 2.4), HK.cord((1, 0, 0), 0.4, 2.4)), 'spring_e_2_4x0_4',
-                           'пружина растяжения 2,4×0,4 мм в тросе O: петля в ушке каретки сдвига, петля на шнуре; 2,5 Н + 0,05 Н/мм', 'hcar'))
-    parts.append(PT.wire_cord('wire cord O block', 'height', (x + 4.5, ROD_Y[0] - 1.0, z), (x + 4.5, yf_, z),
-                              'от оболочки троса O к пружине каретки сдвига', 'hcar', 'H cable end O', 'shift drive spring', st))
-    parts.append(PT.wire_cord('wire cord S block', 'height', (x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, CAR_Y[1] - c, z),
+    # rev. 0.24a: the drive in the carrier's barrel: spring, cup (it goes with the wire), clip, the two wires' ferrules
+    parts.append(PT_spring('shift drive spring', 'height', (xd, DRV['yf'] - c, z), (xd, DRV['yc'] - pull, z), DRV['D'] / 2, 'spring_c_5x0_4x44',
+                           'пружина сжатия 5×0,4 мм, 26 рабочих витков, 44 мм в свободном виде: привод каретки сдвига, внутри неё трос O; 2 Н + 0,1 Н/мм (ред. 0.24a)',
+                           'hdrvS', a='H carrier', b='H drive cup', st=st, wire=DRV['d']))
+    parts.append(Part('H drive cup', 'height', 'print', cup_mesh().translate((0, -pull, 0)), COL['pin'], 'h_drive_cup', 'PETG',
+                      note='стакан пружины привода: трос O тянет его, он сжимает пружину и везёт каретку сдвига (ред. 0.24a)', mov='hdrv'))
+    parts.append(Part('H drive clip', 'height', 'print', clip_mesh().translate((0, -c, 0)), COL['pin'], 'h_drive_clip', 'PETG',
+                      note='скоба за стаканом: держит поджатие пружины и наконечник троса сдвига; вставляется сбоку, прут каретки проходит сквозь неё и запирает (ред. 0.24a)', mov='hcar'))
+    fer = lambda y: cyl((xd, y, z), (xd, y + 2.0, z), 1.2, 16) - cyl((xd, y - 1.0, z), (xd, y + 3.0, z), 0.3, 8)
+    parts.append(Part('H wire ferrule O', 'height', 'buy', fer(DRV['yc'] + 1.0 - pull), COL['steel'], 'ferrule_2_4x2', 'сталь',
+                      'обжимной наконечник троса O в стакане пружины привода (ред. 0.24a)', mov='hdrv'))
+    parts.append(Part('H wire ferrule S', 'height', 'buy', fer(DRV['yk'] - 2.0 - c), COL['steel'], 'ferrule_2_4x2', 'сталь',
+                      'обжимной наконечник троса сдвига листа перед скобой (ред. 0.24a)', mov='hcar'))
+    parts.append(PT.wire_cord('wire cord O block', 'height', (xd, ROD_Y[0] - 1.0, z), (xd, DRV['yc'] + 2.8 - pull, z),
+                              'от оболочки троса O сквозь пружину в стакан', 'hdrv', 'H cable end O', 'H drive cup', st))
+    parts.append(PT.wire_cord('wire cord S block', 'height', (xd, ROD_Y[1] + 1.0, z), (xd, DRV['yk'] - 1.8 - c, z),
                               'от каретки сдвига к оболочке троса сдвига листа', 'hcar', 'H cable end S', 'H carrier', st))
     parts.append(PT.wire_cord('wire cord N block', 'height', (N_LUG[0] + 3.0, ny - c, nz), (X_SEC - 2.5 - g, ny - c, nz),
                               'от оболочки троса N к пальцу сдвига', 'hfin', 'H cable end N', 'H finger', st))
-    parts.append(Part('H cable end S', 'height', 'buy', cyl((x + 4.5, ROD_Y[1] + 1.0, z), (x + 4.5, ROD_Y[1] + 6.0, z), 1.8, 12), COL['buy'], 'bowden_end',
+    parts.append(Part('H cable end S', 'height', 'buy', cyl((x + DRV['dx'], ROD_Y[1] + 1.0, z), (x + DRV['dx'], ROD_Y[1] + 6.0, z), 1.8, 24), COL['buy'], 'bowden_end',
                       'сталь', 'оболочка троса сдвига к каретке в заднем блоке'))
     return parts
 
@@ -516,9 +576,9 @@ def rocker_parts(st, Part, COL):
     # return spring: a compression spring on the shift wire between the arm's end and the cable end; it pushes the arm
     # forward, and the wire holds the rocker (and the carrier on its rest stop) -- no post in front (the shuttle's room)
     ya = ry + 2.0 * math.cos(math.radians(phi)) + L_ROCK * math.sin(math.radians(phi))
-    sp = cyl((xm, ya, za), (xm, yb0, za), 1.2, 16) - cyl((xm, ya - 1, za), (xm, yb0 + 1, za), 0.8, 12)       # rev. 0.18i: a coil, the cord goes through it
-    parts.append(Part('shift rocker spring', 'carriage', 'buy', sp, COL['steel'], 'comp_spring_2_4', 'сталь',
-                      'пружина сжатия на тросе сдвига между плечом и упором оболочки, около 0,3 Н', mov='rockS'))
+    sp = cyl((xm, ya, za), (xm, yb0, za), RCK_S['D'] / 2, 16) - cyl((xm, ya - 1, za), (xm, yb0 + 1, za), RCK_S['D'] / 2 - 0.4, 12)       # rev. 0.18i: a coil, the cord goes through it
+    parts.append(Part('shift rocker spring', 'carriage', 'buy', sp, COL['steel'], 'comp_spring_3_6', 'сталь',
+                      'пружина сжатия 3,6×0,2 мм, 9 рабочих витков, на тросе сдвига между плечом и упором оболочки; 0,25 Н, на верхней ступени 0,7 (ред. 0.24a)', mov='rockS'))
     parts.append(PT.wire_cord('wire cord S rocker', 'carriage', (xm, yb0, za), (xm, ya - 1.5, za),
                               'от оболочки троса сдвига сквозь пружину к плечу качалки', 'rocker', 'shift cable end', 'shift rocker', st))
     return parts

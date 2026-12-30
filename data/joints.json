@@ -49006,7 +49006,7 @@
    "axis": {
     "p": [
      -190.0,
-     -283.5,
+     -275.3499984741211,
      117.0
     ],
     "d": [
@@ -49021,22 +49021,22 @@
    "a": "H bracket",
    "b": "H carrier",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": false,
    "doc": "",
    "note": "",
    "range": {
     "travel": [
-     0.0,
-     10.500000000000114
+     -10.500004863222497,
+     0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -5.2043307934787225e-15,
-     -1.0,
-     2.6021653967393613e-15
+     -3.379491589770864e-07,
+     0.9999999999999426,
+     -2.371553032680758e-08
     ]
    },
    "fastener": null,
@@ -49046,18 +49046,31 @@
   },
   {
    "a": "H bracket",
-   "b": "H cable end O",
+   "b": "H carrier spring",
    "gap": 0.0,
    "overlap": 0.0,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)",
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H bracket",
+   "b": "H cable end O",
+   "gap": 0.0,
+   "overlap": 0.89,
+   "allow": true,
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
-   "fastener": "seat",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»"
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.89 мм³ (запрессовка или вклейка по замыслу)"
   },
   {
    "a": "H bracket",
@@ -49076,44 +49089,18 @@
   },
   {
    "a": "H bracket",
-   "b": "wire cord O block",
-   "gap": 0.25,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "",
-   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
-   "type": "flex",
-   "source": "auto:pose",
-   "status": "modeled",
-   "fastener": null
-  },
-  {
-   "a": "H bracket",
-   "b": "wire cord S block",
-   "gap": 0.25,
-   "overlap": 0.0,
-   "allow": false,
-   "doc": "",
-   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
-   "type": "flex",
-   "source": "auto:pose",
-   "status": "modeled",
-   "fastener": null
-  },
-  {
-   "a": "H bracket",
    "b": "H cable end S",
    "gap": 0.0,
-   "overlap": 0.0,
+   "overlap": 0.89,
    "allow": true,
-   "doc": "main.tex §«Крепёж» (ред. 0.16b)",
-   "note": "наконечник оболочки (троса) в гнезде: в гнездо его прижимает натяжение троса (ред. 0.16b)",
+   "doc": "",
+   "note": "",
    "range": {},
    "type": "rigid",
-   "fastener": "seat",
-   "status": "described",
-   "source": "doc",
-   "basis": "в примечании: «винт»"
+   "fastener": "press",
+   "status": "modeled",
+   "source": "auto:geom",
+   "basis": "пересечение 0.89 мм³ (запрессовка или вклейка по замыслу)"
   },
   {
    "a": "H bracket",
@@ -49488,21 +49475,47 @@
    "note": "",
    "range": {
     "travel": [
-     0.0,
-     10.500000000000114
+     -10.500004863222497,
+     0.0
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -5.2043307934787225e-15,
-     -1.0,
-     2.6021653967393613e-15
+     -3.379491589770864e-07,
+     0.9999999999999426,
+     -2.371553032680758e-08
     ]
    },
    "fastener": null,
    "status": "modeled",
    "source": "auto:pose"
+  },
+  {
+   "a": "H carrier rod",
+   "b": "H drive clip",
+   "gap": 0.1449,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)",
+   "note": "скоба ходит с кареткой по пруту (ред. 0.24a)",
+   "range": {
+    "travel": [
+     0.0,
+     10.500015258789062
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -0.0,
+     -1.0,
+     1.0358245793394062e-15
+    ]
+   },
+   "fastener": null,
+   "status": "described",
+   "source": "doc"
   },
   {
    "a": "H carrier",
@@ -49514,16 +49527,16 @@
    "note": "",
    "range": {
     "travel": [
-     -1.1368683772161343e-13,
-     4.999999999999887
+     -2.0037436981667904e-06,
+     4.999997996256001
     ]
    },
    "type": "prismatic",
    "axis": {
     "d": [
-     -1.0,
-     2.2781776465307447e-14,
-     -2.8410492469689184e-15
+     -0.9999999999999425,
+     -3.3871004847504335e-07,
+     -1.9634082314048257e-08
     ]
    },
    "fastener": null,
@@ -49547,16 +49560,58 @@
   },
   {
    "a": "H carrier",
-   "b": "wire cord S block",
+   "b": "shift drive spring",
    "gap": 0.0,
    "overlap": 0.0,
-   "allow": true,
+   "allow": false,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
    "type": "flex",
    "source": "auto:pose",
    "status": "modeled",
    "fastener": null
+  },
+  {
+   "a": "H carrier",
+   "b": "H drive cup",
+   "gap": 0.1493,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)",
+   "note": "стакан ходит в стволе каретки сдвига вслед за тросом O (ред. 0.24a)",
+   "range": {
+    "travel": [
+     -10.623146441845467,
+     0.0
+    ]
+   },
+   "type": "prismatic",
+   "axis": {
+    "d": [
+     -1.7202026370859531e-07,
+     0.9999999999999851,
+     9.38534135280564e-09
+    ]
+   },
+   "fastener": null,
+   "status": "described",
+   "source": "doc"
+  },
+  {
+   "a": "H carrier",
+   "b": "H drive clip",
+   "gap": 0.05,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)",
+   "note": "скоба в пазу ствола, прут каретки проходит сквозь неё и запирает (ред. 0.24a)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "seat",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "override": true
   },
   {
    "a": "H carrier",
@@ -49601,7 +49656,7 @@
    "a": "H cable end O",
    "b": "wire cord O block",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -49614,7 +49669,7 @@
    "a": "H cable end O",
    "b": "sheath O",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -49663,6 +49718,130 @@
    "fastener": null
   },
   {
+   "a": "shift drive spring",
+   "b": "H drive cup",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H drive cup",
+   "b": "H drive clip",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)",
+   "note": "в покое стакан стоит на скобе, с тросом уходит от неё (ред. 0.24a)",
+   "range": {
+    "travel": [
+     0.0,
+     10.623137081370713
+    ]
+   },
+   "type": "contact_only",
+   "axis": {
+    "d": [
+     2.691827975671556e-17,
+     0.9999999999999999,
+     -1.5812871609678119e-15
+    ]
+   },
+   "fastener": null,
+   "status": "described",
+   "source": "doc",
+   "audit": "стакан привода сдвига на скобе"
+  },
+  {
+   "a": "H drive cup",
+   "b": "H wire ferrule O",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)",
+   "note": "наконечник троса O в стакане, прижат натяжением троса (ред. 0.24a)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "seat",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "override": true
+  },
+  {
+   "a": "H drive cup",
+   "b": "wire cord O block",
+   "gap": 0.233,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H drive clip",
+   "b": "H wire ferrule S",
+   "gap": 0.0,
+   "overlap": -0.0,
+   "allow": false,
+   "doc": "main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)",
+   "note": "наконечник троса сдвига перед скобой, прижат натяжением троса (ред. 0.24a)",
+   "range": {},
+   "type": "rigid",
+   "fastener": "seat",
+   "status": "described",
+   "source": "doc",
+   "basis": "стоит касанием, крепления нет ни в модели, ни в примечании",
+   "override": true
+  },
+  {
+   "a": "H drive clip",
+   "b": "wire cord S block",
+   "gap": 0.1847,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H wire ferrule O",
+   "b": "wire cord O block",
+   "gap": 0.0462,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
+   "a": "H wire ferrule S",
+   "b": "wire cord S block",
+   "gap": 0.0462,
+   "overlap": 0.0,
+   "allow": false,
+   "doc": "",
+   "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
+   "type": "flex",
+   "source": "auto:pose",
+   "status": "modeled",
+   "fastener": null
+  },
+  {
    "a": "wire cord S block",
    "b": "H cable end S",
    "gap": 0.0,
@@ -49679,7 +49858,7 @@
    "a": "H cable end S",
    "b": "sheath shift",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",
@@ -49810,7 +49989,7 @@
    "a": "shift cable end",
    "b": "shift rocker spring",
    "gap": 0.0,
-   "overlap": -0.0,
+   "overlap": 0.0,
    "allow": true,
    "doc": "",
    "note": "деформируемая деталь модели (пружина, лента, лист, трос, рычаг переменной длины)",

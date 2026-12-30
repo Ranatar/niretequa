@@ -15,11 +15,11 @@
   },
   "contacts_failed": 0,
   "strike_failed": 0,
-  "parts": 2353
+  "parts": 2357
  },
  "readings": {
   "design": {
-   "nbodies": 465,
+   "nbodies": 466,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -71,6 +71,7 @@
     "memory pawl spring C",
     "memory pawl spring H",
     "H carrier spring",
+    "shift drive spring",
     "shift rocker spring",
     "return lever spring",
     "line space pawl spring",
@@ -148,7 +149,6 @@
     "sector return spring B",
     "sector return spring C",
     "sector return spring H",
-    "shift drive spring",
     "shift detent spring",
     "bksp link spring",
     "back link spring",
@@ -2745,7 +2745,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -3396,13 +3396,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -3417,7 +3410,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -5555,7 +5548,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -6206,13 +6199,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -6227,7 +6213,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -8370,7 +8356,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -9094,13 +9080,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -9115,7 +9094,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -9455,7 +9434,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -9773,13 +9752,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -9794,7 +9766,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -11599,7 +11571,7 @@
        "mass_g": 0.82
       },
       {
-       "body": 461,
+       "body": 462,
        "parts": [
         "carriage motor arbor",
         "carriage motor arbor clip",
@@ -11613,7 +11585,7 @@
    }
   },
   "declared": {
-   "nbodies": 465,
+   "nbodies": 466,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -11665,6 +11637,7 @@
     "memory pawl spring C",
     "memory pawl spring H",
     "H carrier spring",
+    "shift drive spring",
     "shift rocker spring",
     "return lever spring",
     "line space pawl spring",
@@ -11742,7 +11715,6 @@
     "sector return spring B",
     "sector return spring C",
     "sector return spring H",
-    "shift drive spring",
     "shift detent spring",
     "bksp link spring",
     "back link spring",
@@ -14339,7 +14311,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -14990,13 +14962,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -15011,7 +14976,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -17119,7 +17084,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -17770,13 +17735,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -17791,7 +17749,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -19904,7 +19862,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -20573,13 +20531,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -20594,7 +20545,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -20934,7 +20885,7 @@
        "mass_g": 0.23
       },
       {
-       "body": 459,
+       "body": 460,
        "parts": [
         "shift detent wheel"
        ],
@@ -21252,13 +21203,6 @@
        "mass_g": 24.25
       },
       {
-       "body": 449,
-       "parts": [
-        "H axle"
-       ],
-       "mass_g": 3.17
-      },
-      {
        "body": 451,
        "parts": [
         "H slide H"
@@ -21273,7 +21217,7 @@
        "mass_g": 0.19
       },
       {
-       "body": 460,
+       "body": 461,
        "parts": [
         "shift rocker"
        ],
@@ -23023,7 +22967,7 @@
        "mass_g": 0.82
       },
       {
-       "body": 461,
+       "body": 462,
        "parts": [
         "carriage motor arbor",
         "carriage motor arbor clip",
@@ -23037,7 +22981,7 @@
    }
   },
   "model": {
-   "nbodies": 585,
+   "nbodies": 587,
    "springs_applied": [
     "bail R spring -1",
     "bail R spring +1",
@@ -23089,6 +23033,7 @@
     "memory pawl spring C",
     "memory pawl spring H",
     "H carrier spring",
+    "shift drive spring",
     "shift rocker spring",
     "return lever spring",
     "line space pawl spring",
@@ -23168,7 +23113,6 @@
     "sector return spring B",
     "sector return spring C",
     "sector return spring H",
-    "shift drive spring",
     "shift detent spring",
     "bksp link spring",
     "back link spring",
@@ -23202,7 +23146,7 @@
     "R wire anchor"
    ],
    "not_connected": [],
-   "unheld_work": 4
+   "unheld_work": 3
   }
  },
  "mobility": [
@@ -31855,9 +31799,11 @@
    "body": 457,
    "parts": [
     "H carrier",
-    "H cable end N"
+    "H cable end N",
+    "H drive clip",
+    "H wire ferrule S"
    ],
-   "nparts": 2,
+   "nparts": 4,
    "mov": [
     "hcar"
    ],
@@ -31883,6 +31829,21 @@
   {
    "body": 459,
    "parts": [
+    "H drive cup",
+    "H wire ferrule O"
+   ],
+   "nparts": 2,
+   "mov": [
+    "hdrv"
+   ],
+   "dof": 0,
+   "twists": [],
+   "fixed": false,
+   "extra": 0
+  },
+  {
+   "body": 460,
+   "parts": [
     "shift detent wheel"
    ],
    "nparts": 1,
@@ -31895,7 +31856,7 @@
    "extra": 0
   },
   {
-   "body": 460,
+   "body": 461,
    "parts": [
     "shift rocker"
    ],
@@ -31909,7 +31870,7 @@
    "extra": 0
   },
   {
-   "body": 461,
+   "body": 462,
    "parts": [
     "carriage motor arbor",
     "carriage motor arbor clip",
@@ -31926,7 +31887,7 @@
    "extra": 0
   },
   {
-   "body": 462,
+   "body": 463,
    "parts": [
     "carriage motor barrel",
     "carriage motor wall pin",
@@ -31942,7 +31903,7 @@
    "extra": 0
   },
   {
-   "body": 463,
+   "body": 464,
    "parts": [
     "carriage motor pulley spacer"
    ],
@@ -31956,7 +31917,7 @@
    "extra": 0
   },
   {
-   "body": 464,
+   "body": 465,
    "parts": [
     "carriage motor pulley"
    ],
@@ -41403,7 +41364,7 @@
    "to": "H slide H guides",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 34.6,
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -41414,7 +41375,7 @@
    "to": "H slide pulley pin",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 34.6,
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -41425,7 +41386,7 @@
    "to": "H slide sheath stop",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 34.6,
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -41434,12 +41395,12 @@
   {
    "part": "H bracket",
    "to": "H cable end O",
-   "fastener": "seat",
-   "status": "described",
-   "mass_g": 34.6,
+   "fastener": "press",
+   "status": "modeled",
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
-   "allow_N": null,
+   "allow_N": 5.0,
    "margin": null
   },
   {
@@ -41447,7 +41408,7 @@
    "to": "reset wire noodle",
    "fastener": "press",
    "status": "modeled",
-   "mass_g": 34.6,
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": 5.0,
@@ -41456,12 +41417,12 @@
   {
    "part": "H bracket",
    "to": "H cable end S",
-   "fastener": "seat",
-   "status": "described",
-   "mass_g": 34.6,
+   "fastener": "press",
+   "status": "modeled",
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
-   "allow_N": null,
+   "allow_N": 5.0,
    "margin": null
   },
   {
@@ -41469,7 +41430,7 @@
    "to": "insert M3 0433",
    "fastener": "insertM3x4",
    "status": "modeled",
-   "mass_g": 34.6,
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -41480,7 +41441,7 @@
    "to": "insert M3 0434",
    "fastener": "insertM3x4",
    "status": "modeled",
-   "mass_g": 34.6,
+   "mass_g": 36.2,
    "load_N": 0.0,
    "attitude": "",
    "allow_N": null,
@@ -48993,6 +48954,6 @@
   ]
  },
  "n_missing": 0,
- "n_nonscrew": 144,
- "time_s": 423.6
+ "n_nonscrew": 145,
+ "time_s": 386.2
 }
