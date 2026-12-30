@@ -35,6 +35,28 @@ def copy(src, dst):
     shutil.copyfile(src, dst)
 
 
+def stamp(f):
+    return hashlib.md5(open(f, 'rb').read()).hexdigest()[:10]
+
+
+def stamped_doc():
+    """rev. 0.24a: the same for the document: its PDF keeps its name from revision to revision, and the browser opened the old one;
+    a drawing's number passes to another drawing"""
+    f = os.path.join(DOC, 'index.html'); h = open(f, encoding='utf-8').read()
+
+    def ref(m):
+        q = os.path.join(DOC, m.group(2))
+        return f'{m.group(1)}="{m.group(2)}?{stamp(q)}"' if os.path.exists(q) else m.group(0)
+    h, n = re.subn(r'\b(src|href)="((?:(?:fig|img)/[^"?#]+|style\.css|tpm2-design\.pdf))"', ref, h); assert n > 50, n
+    open(f, 'w', encoding='utf-8').write(h)
+    pdf, doc = stamp(os.path.join(DOC, 'tpm2-design.pdf')), stamp(f); n = 0
+    for g in ('index.html', 'tpm2-model.html', 'tpm2-assembly.html', 'tpm2-i18n.js'):          # the links are in the translations too
+        g = os.path.join(SITE, g); h = open(g, encoding='utf-8').read()
+        h, k = re.subn(r'(niretequa/doc/)(tpm2-design\.pdf)?(?=\\?")', lambda m: f'{m.group(1)}{m.group(2)}?{pdf}' if m.group(2) else f'{m.group(1)}?{doc}', h); n += k
+        open(g, 'w', encoding='utf-8').write(h)
+    assert n >= 8, n
+
+
 def stamped():
     """rev. 0.24: the sum of a script's (a style's) content in its address. The browser keeps the files for ten minutes, each on its own:
     after an update it could take the new order of assembly with the old model, and the page would not open"""
@@ -58,7 +80,6 @@ def main():
     if os.path.isdir(os.path.join(SITE, 'fonts')):
         shutil.rmtree(os.path.join(SITE, 'fonts'))
     shutil.copytree(os.path.join(paths.WEB, 'fonts'), os.path.join(SITE, 'fonts'))
-    stamped()
     progress.note("Подготовка документа, ссылок и ресурсов сайта")
     # the document
     htmls = sorted(glob.glob(os.path.join(paths.DOCS, 'tpm2-design-*.html')))
@@ -94,6 +115,8 @@ def main():
     for f in fonts:
         copy(os.path.join(paths.FONTS_DIR, f), os.path.join(DOC, 'fonts', f))
     copy(pdf, os.path.join(DOC, 'tpm2-design.pdf'))
+    stamped_doc()
+    stamped()
     n = sum(len(fs) for _, _, fs in os.walk(DOC))
     print(f'{SITE}: model page; doc/ from {os.path.basename(src)}: {n} files, {len(imgs)} pictures, {len(fonts)} fonts')
 
