@@ -1,13 +1,14 @@
 # tools/model/build.py gen/model gen
-# exit 0, ran 41 min 35 s
+# exit 0, ran 39 min 18 s
 contacts 122 failed 0
 strike 88 failed 0
 height {'hkbar': '5', 'hkbarmm': '1{,}32', 'hbarfont': '4', 'hbarclear': '5', 'hbarbadold': '48', 'hbarbadnew': '0', 'hbarletters': '48', 'hbarmin': '0{,}39', 'haudit': '11', 'hauditn': '11', 'hlraised': '3', 'hlmax': '10', 'hu': '0{,}265', 'hmax': '10', 'hmaxmm': '2{,}65', 'hrock': '26{,}5', 'hgclear': '0{,}10'}
-rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 2255
-bores: cut 1516 left 2 split 23 printables not rebuilt []
-unique printable shapes 451
+rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 2056
+bores: cut 1539 left 2 split 31 printables not rebuilt []
+unique printable shapes 453
 base tiles: labels without room: none
-numbers: 336 of 451 files; without a number and 25 mm or more both ways: 23
+neighbours' numbers: 139 on 37 parts of 37 ; without room: {'selector comb': ['0701'], 'case back wall 5': ['1717'], 'case lip 2': ['1741'], 'case lip 4': ['1727']}
+numbers: 338 of 453 files; without a number and 25 mm or more both ways: 23
     0111 carriage motor snail [31.0, 31.0, 6.8]
     0203 return rocker lift [33.1, 32.7, 2.8]
     0205 read rocker [31.1, 30.9, 10.4]
@@ -31,12 +32,12 @@ numbers: 336 of 451 files; without a number and 25 mm or more both ways: 23
     1404 shift rocker [28.2, 28.2, 2.6]
     1408 paper deflector [168.0, 168.0, 9.3]
     1419 line space rack [45.0, 44.7, 5.0]
-stl of stock parts: cut 33 buy 358 fasteners 57
-assembly sheets 16 2482
-stl written 2482
+stl of stock parts: cut 33 buy 376 fasteners 57
+assembly sheets 16 2343
+stl written 2343
 {
- "parts": 2357,
- "unique_print": 451,
+ "parts": 2380,
+ "unique_print": 453,
  "rest_interferences": 0,
  "contacts": 122,
  "contacts_failed": 0,
@@ -106,14 +107,14 @@ stl written 2482
   "height": 13.0,
   "scale": 1.55
  },
- "print_mass_g": 6908.0,
+ "print_mass_g": 7020.0,
  "not_fit": [],
  "fast": {
-  "entries": 505,
-  "parts": 921,
-  "screws": 505,
+  "entries": 507,
+  "parts": 925,
+  "screws": 507,
   "inserts": 258,
-  "tnuts": 111,
+  "tnuts": 113,
   "nuts": 9,
   "brackets": 16,
   "grubs": 16,

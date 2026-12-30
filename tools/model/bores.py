@@ -25,6 +25,9 @@ def _decide(a, b, v):
     """-> (host, guest, scope) or (None, None, reason)."""
     if 'ref' in (a.kind, b.kind):                 # the sheet on the roller: only in the pictures, the sheet gives way
         return (a, b, 'view') if a.kind == 'ref' else (b, a, 'view')
+    ca, cb = a.name.startswith('wire cord in '), b.name.startswith('wire cord in ')
+    if ca != cb:                 # rev. 0.25: a cord goes through whatever its housing ends on, never the other way (it moves with that end)
+        return (b, a, 'all') if ca else (a, b, 'all')
     if {a.name, b.name} == {'rotate amplifier', 'tape clamp'}:   # the output pin in the plate on the carriage (rev. 0.16d)
         return (b, a, 'view') if a.name == 'rotate amplifier' else (a, b, 'view')
     fa, fb = bool(FAST.match(a.name)), bool(FAST.match(b.name))

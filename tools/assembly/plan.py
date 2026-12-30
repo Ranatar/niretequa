@@ -152,7 +152,7 @@ def _reach():
 # a part held in the finished machine by nothing the above counts (its axle not built: the escapement bellcrank, the
 # lift bellcrank; a slide held only by its spring: the escapement dog; a pawl on its wheel) stands, for the order,
 # on whatever it touches, as before
-# rev. 0.18e: the base is nine printed tiles ('base plate 1..9'; 'base plate' before): they are laid first, the first
+# rev. 0.18e: the base is printed tiles ('base plate 1..10'; 'base plate' before): they are laid first, the first
 # of them where the single plate was
 BASES0 = [i for i, n in enumerate(names) if n == 'base plate' or n.startswith('base plate ')]
 BASE0 = BASES0[0]

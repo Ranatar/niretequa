@@ -16,6 +16,8 @@ import paths
 from geo import cyl
 
 R_OUT = 1.25
+R_BORE = 0.6           # rev. 0.25: of the PTFE lining; the housings were drawn solid and the cords only where they are bare
+R_CORD = 0.25
 R_BEND = 12.0
 FADE = 120.0
 FILE = os.path.join(paths.ROOT, 'data', 'sheaths.json')
@@ -148,7 +150,66 @@ def load():
 
 def tube(pts, r=R_OUT):
     import geo
-    return geo.sweep_tube(pts, r, 10)          # rev. 0.18f: one mesh, was a union of short cylinders
+    return geo.sweep_tube(pts, r, 10, bore=R_BORE)          # rev. 0.18f: one mesh, was a union of short cylinders
+
+
+# rev. 0.25: what of each cable lies outside its housing, end a's side first: the cord goes on into these
+BARE = {
+    'G': (['G wire end'], ['G wire anchor']), 'A': (['A wire end'], ['A wire anchor']), 'escR': (['R wire end'], ['R wire anchor']),
+    'Ab': (['Ab wire end'], ['Ab wire anchor']), 'Rb': (['Rb wire end'], ['Rb wire anchor']), 'D': (['dog cycle wire end'], ['D wire anchor']),
+    'release': (['dog release wire end'], ['wire cord release']), 'W latch': (['W latch wire end'], ['W latch wire anchor']),
+    'margin lock': (['margin lock wire end'], ['margin lock wire anchor']), 'O': (['wire cord O follower'], ['wire cord O block']),
+    'shift': (['wire cord S block'], ['wire cord S rocker']), 'N': (['wire cord N lever'], ['wire cord N block']),
+    'reset': (['wire cord reset'], ['reset wire noodle']), 'read W': (['read cord W', 'read cord W tail'], ['wire cord W']),
+    'read B': (['read cord B', 'read cord B tail'], ['read slide cord B', 'read slide cord B tail']),
+    'read C': (['read cord C', 'read cord C tail'], ['read slide cord C', 'read slide cord C tail']),
+    'read H': (['read cord H', 'read cord H tail'], ['H slide cord', 'H slide cord tail']),
+    'read R': (['read cord R', 'read cord R tail'], ['wire cord R']),
+}
+KNOTS = 40.0             # mm of cord over for the two ends' knots or ferrules
+_EXT = {}                # {cable: how far the cord goes on straight past the housing's ends, to the bare parts}
+
+
+def _reach(p, d, parts_, most=14.0):
+    """how far from the housing's end p, along d, the cable's bare part begins (0: it begins there or is not on that line)"""
+    best = 0.0
+    B = [np.array(q.mesh.bounding_box()).reshape(2, 3) for q in parts_]
+    for t in np.arange(0.0, most, 0.25):
+        q = p + d * t
+        if any(((q > b[0] - 0.3) & (q < b[1] + 0.3)).all() for b in B):
+            return float(t)
+    return best
+
+
+def _cord(name, pts, out, rest, note, Part):
+    """the cord inside the housing, from bare part to bare part: a part of its own, 'wire cord in ...'"""
+    P_ = np.asarray(pts, float); by = {p.name: p for p in out}
+    u = lambda v: v / np.linalg.norm(v)
+    da, db = u(P_[0] - P_[1]), u(P_[-1] - P_[-2])
+    bare = [[by[n] for n in side if n in by] for side in BARE[name]]
+    if name not in _EXT:
+        _EXT[name] = (_reach(P_[0], da, bare[0]), _reach(P_[-1], db, bare[1]))
+    ea, eb = _EXT[name]
+    Q = np.vstack(([P_[:1] + da * ea] if ea else []) + [P_] + ([P_[-1:] + db * eb] if eb else []))
+    import geo
+    q = Part(f'wire cord in {name}', 'sheath', 'buy', geo.sweep_tube(Q, R_CORD, 8), (235, 235, 225), 'cord_dyneema_0_5', 'СВМПЭ',
+                f'шнур троса внутри оболочки {note}: Dyneema SK78 0,5 мм (ред. 0.25)', mov='fixed')
+    q.cut = geo.sweep_tube(np.vstack((Q[:1] + da, Q, Q[-1:] + db)), R_BORE, 10)       # the hole in what it goes on through (bores.py): 1 mm past the ends, or a film stays there
+    return q
+
+
+def cord_lengths(ps):
+    """[(cable, mm in the housing, mm bare, mm to cut)]: the bare pieces by their volume over the drawn section, the knots over"""
+    by = {p.name: p for p in ps}; area = 2.0 * math.sqrt(2.0) * R_CORD ** 2
+    out = []; rec = load()
+    for name, *_ in SPEC:
+        inner = max(by[f'wire cord in {name}'].mesh.volume() / area, cut_length(rec[name]) + sum(_EXT[name]))      # (a longer housing: the head's swing)
+        bare = 0.0
+        for n in sum(BARE[name], []):
+            q = by[n]; b = np.array(q.mesh.bounding_box()).reshape(2, 3)
+            bare += q.mesh.volume() / area if q.mat == 'СВМПЭ' else float((b[1] - b[0]).max())
+        out.append((name, inner, bare, 5.0 * math.ceil((inner + bare + KNOTS) / 5.0)))
+    return out
 
 
 _REST_F = {}       # and their faces
@@ -276,7 +337,7 @@ def parts(st, out, Part, COL):
             P_ = np.asarray(base, float)
             sr = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(P_, axis=0), axis=1))])
             pts = np.vstack([fp, P_[sr > sw['free'] + 0.5]])
-            res.append(_housing(name, pts, r, note, Part, COL))
+            res += [_housing(name, pts, r, note, Part, COL), _cord(name, pts, out, rest, note, Part)]
             continue
         if any(R_k is not None for R_k, _ in rots):
             base = _dense(base, near=[k_ for k_, (R_k, _) in enumerate(rots) if R_k is not None])
@@ -284,7 +345,7 @@ def parts(st, out, Part, COL):
         for k_, (R_k, t_k) in enumerate(rots):
             if R_k is not None:                       # rev. 0.18: a turned stop takes its housing's end round with it
                 pts = _turned_end(pts, R_k, t_k, k_ == 1)
-        res.append(_housing(name, pts, r, note, Part, COL))
+        res += [_housing(name, pts, r, note, Part, COL), _cord(name, pts, out, rest, note, Part)]
     return res
 
 
@@ -299,4 +360,4 @@ def _housing(name, pts, r, note, Part, COL):
     ex = max(0.0, (r.get('swing') or {}).get('extra', 0.0))
     more = f' (трасса {r["len"]:.0f} мм и {ex:.0f} мм на отвод головки)' if ex > 0.5 else ''
     return Part(f'sheath {name}', 'sheath', 'buy', tube(pts), (40, 40, 46), 'bowden_housing_2_5', 'сталь/ПТФЭ',
-                f'оболочка троса {note}: Ø2,5 мм со фторопластовым вкладышем, {cut_length(r):.0f} мм{more}; внутри шнур Dyneema 0,5 мм (ред. 0.17a)', mov='fixed')
+                f'оболочка троса {note}: Ø2,5 мм со фторопластовым вкладышем, {cut_length(r):.0f} мм{more}; внутри шнур Dyneema 0,5 мм', mov='fixed')

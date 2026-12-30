@@ -289,13 +289,13 @@ def hooks():
     bmemo.canon = lambda m: m
     old = geo.sweep_tube
 
-    def sweep_tube(pts, r, seg=10, eps=1e-3):
-        x = old(pts, r, seg, eps); P = [np.asarray(pts[0], float)]
+    def sweep_tube(pts, r, seg=10, eps=1e-3, bore=None):
+        x = old(pts, r, seg, eps, bore); P = [np.asarray(pts[0], float)]
         for p in pts[1:]:
             if np.linalg.norm(np.asarray(p, float) - P[-1]) >= eps:
                 P.append(np.asarray(p, float))
         if len(P) > 1:
-            LOST['Manifold(mesh)'] -= 1; x.t = Node('sweep', p=(P, float(r), int(seg)))
+            LOST['Manifold(mesh)'] -= 1; x.t = Node('sweep', p=(P, float(r), int(seg)) + ((float(bore),) if bore else ()))
         return x
     geo.sweep_tube = sweep_tube
     import curves

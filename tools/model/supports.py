@@ -4,7 +4,7 @@
   stood on z = 0 without anything under it (the cycle bearing blocks, the selector posts, the lock bail guides, the
   ball race, the rocker bracket) now stands on it and is screwed through it from below (M3 into inserts). Windows let
   the side plates of the frames R, O and N go 0.5 mm under z = 0 at full travel.
-  rev. 0.18e: printed (PETG) in nine tiles 'base plate 1..9' (was plywood 500 x 525): every tile fits the bed and lies
+  rev. 0.18e: printed (PETG) in ten tiles 'base plate 1..10' (was plywood 500 x 525): every tile fits the bed and lies
   under at least one profile, which holds it by two M5 or more (profile_m5); the tiles keep each other in the plane by
   dovetails printed with them (0.2 mm play), set where no screw hole is near (tabs); seams clear of every hole, of the
   windows and of the shift's carriages (they slide on the plate). Numbers are debossed by build.py (labels).
@@ -46,9 +46,14 @@ def windows():
                 a, b = sorted((s * (x - 2.5), s * (x + 2.5)))
                 out.append((a, b, yy - 4.5 + min(0.0, P.TIER_SHIFT), yy + 4.5 + max(0.0, P.TIER_SHIFT)))
     return out
-# ------------------------------------------------------------------ rev. 0.18e: the printed base in nine tiles
-TILE_X = (-P.FRAME_X, -88.0, 88.0, P.FRAME_X)          # the seams: 14 mm or more off every screw, inside the windows' |x| 108
-TILE_Y = (P.FRAME_Y0, -200.0, -60.0, P.FRAME_Y1)        # -200: between the carriages' way (to -226.5) and the lock bail guides;
+# ------------------------------------------------------------------ rev. 0.18e: the printed base in tiles
+# rev. 0.25: the base goes on under the case's walls, to 1 mm of their outer faces (it ended with the frame: 11 mm short of the side walls,
+# 2 of the front one, 1 of the back one); a tenth tile closes the hood behind, screwed to the back profile like the others
+BASE_X, BASE_Y = 264.0, (-400.0, 134.0)
+SPUR = (-45.0, 45.0, 111.0, 164.0)
+SPUR_K = 10
+TILE_X = (-BASE_X, -88.0, 88.0, BASE_X)          # the seams: 14 mm or more off every screw, inside the windows' |x| 108
+TILE_Y = (BASE_Y[0], -200.0, -60.0, BASE_Y[1])        # -200: between the carriages' way (to -226.5) and the lock bail guides;
 #                                                         -60: the back face of the cross profile (it lies on the middle row)
 SEAM = 0.2              # the gap at a seam (0.1 each side)
 TAB = dict(neck=10.0, head=16.0, depth=8.0, play=0.2, keep=3.5, end=20.0)
@@ -73,11 +78,12 @@ def tile_rects():
         for c in range(3):
             out[k] = (TILE_X[c], TILE_X[c + 1], TILE_Y[r], TILE_Y[r + 1])
             k += 1
+    out[SPUR_K] = SPUR
     return out
 
 
 def tile_of(x, y):
-    for k, (x0, x1, y0, y1) in tile_rects().items():
+    for k, (x0, x1, y0, y1) in reversed(tile_rects().items()):          # (the spur lies in a notch of the tile 2)
         if x0 - 1e-6 <= x <= x1 + 1e-6 and y0 - 1e-6 <= y <= y1 + 1e-6:
             return k
     return None
@@ -104,6 +110,9 @@ def profile_m5():
             t = lo + 30 + (hi - lo - 60) * k / (n - 1)
             x, y = (t, c) if ax == 0 else (c, t)
             out.append([tile_of(x, y), prof, round(x, 2), round(y, 2)])
+    # rev. 0.25: the back profile's middle screw stood where the spur is now: two in the spur, two in the tile 2
+    c = sum(profile_boxes()['frame back'][0][2:]) / 2
+    out = [e for e in out if e[0] != SPUR_K] + [[SPUR_K, 'frame back', -25.0, c], [SPUR_K, 'frame back', 25.0, c], [2, 'frame back', -70.0, c], [2, 'frame back', 70.0, c]]
     R = tile_rects()
     for k in R:
         mine = [e for e in out if e[0] == k]
@@ -218,12 +227,16 @@ def tile_shape(k):
     from shapely.ops import unary_union
     x0, x1, y0, y1 = tile_rects()[k]
     g = 0.5 * SEAM
-    r = sbox(x0 + (g if x0 > -P.FRAME_X else 0), y0 + (g if y0 > P.FRAME_Y0 else 0),
-             x1 - (g if x1 < P.FRAME_X else 0), y1 - (g if y1 < P.FRAME_Y1 else 0))
+    if k == SPUR_K:
+        return sbox(x0 + g, y0 + g, x1 - g, y1)
+    r = sbox(x0 + (g if x0 > TILE_X[0] else 0), y0 + (g if y0 > TILE_Y[0] else 0),
+             x1 - (g if x1 < TILE_X[-1] else 0), y1 - (g if y1 < TILE_Y[-1] else 0))
     T = tabs()
     r = unary_union([r] + [tp for own, oth, tp in T if own == k])
     socks = [tp.buffer(TAB['play'], join_style=2) for own, oth, tp in T if oth == k]
     win = [sbox(a, c, b, d) for a, b, c, d in windows()]
+    if k == 2:
+        win.append(sbox(SPUR[0] - g, SPUR[2] - g, SPUR[1] + g, SPUR[3]))
     return r.difference(unary_union(socks + win)).buffer(0)
 
 
@@ -331,12 +344,13 @@ def tile_parts(Part):
     out = []
     for k, (x0, x1, y0, y1) in tile_rects().items():
         g = tile_shape(k)
+        dims = (g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1])
         m = geo.shapely_to_cs(g).extrude(PLATE_Z[1] - PLATE_Z[0]).translate((0, 0, PLATE_Z[0]))
         out.append(Part(tile_name(k), 'frame', 'print', m, (196, 170, 130), f'base_tile_{k}', 'PETG',
-                        note=f'основание, часть {k} из 9 ({x1 - x0:.0f}×{y1 - y0:.0f} мм, 4 мм): печатается верхней гранью на столе; '
+                        note=f'основание, часть {k} из 10 ({dims[0]:.0f}×{dims[1]:.0f} мм, 4 мм): печатается верхней гранью на столе; '
                              'к профилям рамы — винтами М5 снизу в Т-гайки нижнего паза, с соседними частями — '
-                             'ласточкиными хвостами (зазор 0,2 мм); детали на ней привёрнуты снизу потайными М3 во вставки (ред. 0.18e; '
-                             'до неё основание было фанерой 500×525 мм)'))
+                             'ласточкиными хвостами (зазор 0,2 мм); детали на ней привёрнуты снизу потайными М3 во вставки; '
+                             'края заходят под стенки корпуса (ред. 0.25)'))
     return out
 
 

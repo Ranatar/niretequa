@@ -161,7 +161,7 @@ def run():
             if h:
                 res['swing'].append(dict(car=float(car), f=round(float(f), 3), hits=h))
             gap(H, [p for p in others if p.name not in ('reading arm pin', 'reading arm dowel', 'reading arm rest') and
-                    not p.name.startswith('sheath read')], lh)
+                    not p.name.startswith(('sheath read', 'wire cord in read'))], lh)
         # the ring's way out, the head on its rest
         U = geo.union([p.mesh for p in ps if is_unit(p.name)])
         others = [p for p in ps if not is_unit(p.name) and p.name != 'font ring screws']      # step 3: out

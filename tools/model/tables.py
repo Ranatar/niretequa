@@ -55,7 +55,7 @@ if 'bowden_housing_2_5' in bom:
     rows.append(('оболочка тросов Ø2,5 мм со фторопластовым вкладышем', bom['bowden_housing_2_5']['qty'],
                  f'отрезки 90--650 мм, всего {tot / 1000:.1f} м'.replace('.', '{,}')))
 if 'cord_dyneema_0_5' in bom:
-    rows.append(('шнур Dyneema SK78 0,5 мм', bom['cord_dyneema_0_5']['qty'], 'тросы чтения и внутренние тросы оболочек (отрезков)'))
+    rows.append(('шнур Dyneema SK78 0,5 мм', bom['cord_dyneema_0_5']['qty'], 'участков в модели (внутри оболочек и открытых); длины отрезков — в таблице \\S\\ref{sec:cords}'))
 covered = {k for k, _, _ in simple} | {k for k in bom if k.startswith(('2020x', 'grubM3x', 'rod5x'))} | {'bowden_housing_2_5', 'cord_dyneema_0_5'}
 NOTE = {'rod4x50': 'ось 4 мм, 50 мм (толкатель рамки W)', 'strip3x2_5': 'тяга запорной гребёнки, полоса 3×2,5 мм',
         'strip4x3x30': 'ползун узла коромысла: полоса 4×3 мм'}
@@ -301,6 +301,15 @@ num['boressplitprint'] = str(len({tuple(x) for x in _BJ.get('split', []) if not 
 # the combs' notches against the numbers of the comb and of the type block of the same place on the font ring
 _no = {r['first']: r['num'] for r in PR}
 w('tab_comb_notches.tex', ''.join(f"{m + 1} & {_no[f'code comb {m}']} & {_no[f'type block {m}']} \\\\\n" for m in range(11)))
+# rev. 0.25: the neighbours' numbers (partnum.place_mates) and the printed base
+_MT = json.load(open(os.path.join(paths.MODEL, 'mates.json'), encoding='utf-8'))
+_no1 = {n: r['num'] for r in PR for n in r['names']}
+num.update(matesparts=str(_MT['parts']), matesall=str(_MT['all']), matesput=str(_MT['put']),
+           matesmiss='; '.join(f"на детали {_no1[n]} --- {', '.join(q)}" for n, q in _MT['miss'].items()) or 'таких нет')
+import supports as SUP_
+_tb = [SUP_.tile_shape(k).bounds for k in SUP_.tile_rects()]
+num['basebig'] = '{:.0f}$\\times${:.0f}'.format(*max(((b[2] - b[0], b[3] - b[1]) for b in _tb), key=lambda t: t[0] * t[1]))
+num['basemfive'] = str(len(SUP_.profile_m5()))
 w('model_num.tex', ''.join(f'\\newcommand\\m{k}{{{v}}}\n' for k, v in num.items()))
 print(num)
 
@@ -323,3 +332,10 @@ _n3 = lambda x: (f'{x:.3f}' if x < 0.1 else f'{x:.2f}' if x < 1 else f'{x:.1f}')
 _turns = lambda n, h: 305 if n.startswith('escapement stop') else 30 if n == 'H carrier spring' else HK_.turns(h)       # (those two are stretched at rest)
 w('tab_hooks.tex', ''.join(f"{t} & {h['D']:g}$\\times${h['d']:g} & {_turns(n, h)} & {_n3(HK_.rate(h) * HK_.turns(h) / _turns(n, h))} & {e} \\\\\n".replace('.', ',')
                            .replace('шт,)', 'шт.)') for n, (t, e) in _HOOKED.items() for h in [_hk[n]]))
+
+# rev. 0.25: the cords inside the housings, with the lengths to cut
+import sheaths as SH2_
+_ps = PT_.build(PT_.State())
+_ru = {name: next(p for p in _ps if p.name == f'sheath {name}').note.split(': Ø')[0].replace('оболочка троса ', '').replace('→', '$\\to$') for name, *_ in SH2_.SPEC}
+_sd = SH2_.load()
+w('tab_cords.tex', ''.join(f"{_ru[n]} & {SH2_.cut_length(_sd[n]):.0f} & {a_ + b_:.0f} & {c_:.0f} \\\\\n" for n, a_, b_, c_ in SH2_.cord_lengths(_ps)))

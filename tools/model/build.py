@@ -196,6 +196,9 @@ import supports as _SUP
 import partnum
 import reader as _RD
 _mach = partnum.Machine([(p.name, p.mov, p.mesh) for p in view_parts if p.kind != 'ref'])
+# rev. 0.25: the neighbours' numbers on the parts with three printed neighbours or more screwed to them (the base has its own way)
+_mates = partnum.mates_of(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'fasteners.json'), encoding='utf-8')), _name_num, _SUP.is_base)
+MATES_PUT = {}
 _arr = {}                      # the arrays of the printed parts' meshes in the machine
 MARKS = {}                     # {part: [marks in the machine's coordinates]} -> numbers.json
 for i, (sig, u) in enumerate(progress.track("Нумерация и экспорт STL", numbered_shapes,
@@ -233,6 +236,16 @@ for i, (sig, u) in enumerate(progress.track("Нумерация и экспор�
     if marks is None:
         k_ = partnum.place(mm, num_, _mach.judge(u['names'], laid, u['bom'].startswith('case')))
         marks, where = ([k_], partnum.side(k_)) if k_ else ([], None)
+    if len(u['names']) == 1 and u['names'][0] in _mates:
+        n_ = u['names'][0]; R_m, t_m = laid[0]
+        at_ = {q: [(np.asarray(p, float) - t_m) @ R_m for p in ps_] for q, ps_ in _mates[n_].items()}
+        if u['npcs'] > 1:                 # printed in pieces: the screws of this one
+            b_ = np.array(mm.bounding_box()).reshape(2, 3)
+            at_ = {q: [p for p in ps_ if (p > b_[0] - 4).all() and (p < b_[1] + 4).all()] for q, ps_ in at_.items()}
+            at_ = {q: ps_ for q, ps_ in at_.items() if ps_ and q not in MATES_PUT.get(n_, ())}
+        more, miss_ = partnum.place_mates(mm, marks, at_, _mach.judge([n_], laid, u['bom'].startswith('case')))
+        marks = list(marks) + more
+        MATES_PUT.setdefault(n_, set()).update(set(at_) - set(miss_))
     mm = partnum.cut(mm, marks)
     for n_, Rt_ in zip(u['names'], laid):
         own = [n_] + list(getattr(_by0[n_].printable, 'inlays', []))
@@ -259,6 +272,11 @@ print('base tiles: labels without room:', _SUP.LABEL_MISS or 'none')
 json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii=False, indent=1)
 json.dump({n: [dict(k, A=[[round(float(x), 6) for x in r] for r in k['A']]) for k in ks] for n, ks in sorted(MARKS.items()) if ks},
           open(os.path.join(out, 'numbers.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+MATES_MISS = {n: sorted(set(m) - MATES_PUT.get(n, set())) for n, m in _mates.items() if set(m) - MATES_PUT.get(n, set())}
+json.dump(dict(parts=len(_mates), all=sum(map(len, _mates.values())), put=sum(sum(k['t'][0][0] == '>' for k in ks) for ks in MARKS.values()), miss=dict(sorted(MATES_MISS.items()))),
+          open(os.path.join(out, 'mates.json'), 'w'), ensure_ascii=False, indent=1)
+print('neighbours\' numbers:', sum(sum(k['t'][0][0] == '>' for k in ks) for ks in MARKS.values()), 'on', sum(any(k['t'][0][0] == '>' for k in ks) for ks in MARKS.values()),
+      'parts of', len(_mates), '; without room:', MATES_MISS or 'none')
 _bare = [(r['num'], r['first'], r['dims']) for r in fit_rows if not r['number_on'] and sorted(r['dims'])[1] >= 25]
 print('numbers:', sum(1 for r in fit_rows if r['number_on'] not in (None, 'notches')), 'of', len(fit_rows), 'files; without a number and 25 mm or more both ways:', len(_bare))
 for r in _bare:

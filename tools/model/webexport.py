@@ -433,6 +433,23 @@ def _helix(V, legs=None, axis=None):
     return Vh.astype(np.float32), np.asarray(Fh, np.int32)
 
 
+def _cable(name):
+    """{t: 'cable', p: the route (flat), e: [[motion of the stop's part, the stop's point, 0/1 which end, fade mm, held mm]]} or None"""
+    import sheaths as SH_
+    r = SH_.load()[name]; spec = next(q for q in SH_.SPEC if q[0] == name); e = []
+    for k_, (s_, rec_) in enumerate(((spec[1], r['a']), (spec[2], r['b']))):
+        q_ = SH_._special(s_); ref = q_[1] if q_[0] == 'wire' else q_[3]
+        if ref and ref in _BY and _BY[ref].mov != 'fixed':
+            e.append([motion(_BY[ref]), [round(float(v), 3) for v in rec_['p']], k_, SH_.FADE, 25.0 if ref == 'shift cable end' else 0.0])
+    if not e:
+        return None
+    P_ = np.asarray(r['pts'], float); keep = [0]
+    for i in range(1, len(P_)):                                  # a point every 4 mm is enough for the weights
+        if np.linalg.norm(P_[i] - P_[keep[-1]]) >= 4.0 or i == len(P_) - 1:
+            keep.append(i)
+    return dict(t='cable', p=[round(float(v), 1) for v in P_[keep].ravel()], e=e)
+
+
 out_parts, geoms, blob, seen = [], [], bytearray(), {}
 import case as CASE_
 import springlegs as _SL
@@ -484,6 +501,10 @@ for p in progress.track("Экспорт геометрии", ps, describe=lambda
         rec['d'] = _DEFORM[p.name]
         if rec['d']['t'] == 'chain':
             rec['d'].update({q: TRAIN['barrel arbor'][q] for q in ('k', 'kw')})
+    if p.group == 'sheath':                      # rev. 0.25: a cable to a moving part bends as sheaths._moved has it
+        d_ = _cable(p.name.split(' in ')[-1] if p.name.startswith('wire cord in ') else p.name.removeprefix('sheath '))
+        if d_:
+            rec['d'] = d_
     out_parts.append(rec)
 progress.note(f"Запись геометрии · форм {len(geoms)}, {len(blob) / 1e6:.1f} МБ · подготовка раскладки и контуров")
 open(os.path.splitext(sys.argv[1])[0] + '.bin', 'wb').write(bytes(blob))

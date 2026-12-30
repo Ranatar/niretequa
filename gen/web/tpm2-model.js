@@ -848,7 +848,7 @@ async function loadModel() {
     m.castShadow = true;
     m.receiveShadow = true;
     if (p.n === 'paper') m.visible = false; // the printed sheet below replaces it
-    if (p.g === 'sheath') m.visible = false; // rev. 0.18c: the cables' housings are hidden until asked for (t-sheath)
+    if (p.n.startsWith('sheath ')) m.visible = false; // rev. 0.25: the cords inside stay in sight; rev. 0.18c: the cables' housings are hidden until asked for (t-sheath)
     scene.add(m);
     meshes.push(m);
     // rev. 0.16a: parts whose shape the model rebuilds in each state (tapes, slotted levers): their vertices follow
@@ -1814,7 +1814,44 @@ async function loadModel() {
     if (u.d && u.d.t === 'yband') return st.pos;
     if (u.d && u.d.t === 'arc') return Math.max(st.frames.W || 0, st.frames.Wr || 0);
     if (u.d && u.d.t === 'chain') return chainRun(u.d);
+    if (u.d && u.d.t === 'cable') return cableEnds(u.d).map((q) => q.map((v) => v.toFixed(2)).join()).join(';');
     return u.m._d ? u.m._d.join(',') : '';
+  }
+  // rev. 0.25: a cable to a moving part: how far each moving end is from its place at rest ...
+  function cableEnds(d) {
+    return d.e.map(([m, p]) => {
+      const v = new THREE.Vector3(...p).applyMatrix4(matrixFor(m));
+      return [v.x - p[0], v.y - p[1], v.z - p[2]];
+    });
+  }
+  // ... and how much of that each vertex takes: it fades out along the cable (sheaths.py, _weights)
+  function cableWeights(d, r) {
+    const n = d.p.length / 3,
+      s = [0];
+    for (let k = 1; k < n; k++) s.push(s[k - 1] + Math.hypot(d.p[3 * k] - d.p[3 * k - 3], d.p[3 * k + 1] - d.p[3 * k - 2], d.p[3 * k + 2] - d.p[3 * k - 1]));
+    const L = s[n - 1],
+      out = d.e.map(() => new Float32Array(r.length / 3));
+    for (let i = 0; i < r.length; i += 3) {
+      let best = 1e9,
+        at = 0;
+      for (let k = 1; k < n; k++) {
+        const a = 3 * k - 3,
+          ux = d.p[a + 3] - d.p[a],
+          uy = d.p[a + 4] - d.p[a + 1],
+          uz = d.p[a + 5] - d.p[a + 2],
+          vx = r[i] - d.p[a],
+          vy = r[i + 1] - d.p[a + 1],
+          vz = r[i + 2] - d.p[a + 2],
+          t = Math.max(0, Math.min(1, (vx * ux + vy * uy + vz * uz) / (ux * ux + uy * uy + uz * uz))),
+          e = (vx - t * ux) ** 2 + (vy - t * uy) ** 2 + (vz - t * uz) ** 2;
+        if (e < best) ((best = e), (at = s[k - 1] + t * (s[k] - s[k - 1])));
+      }
+      d.e.forEach(([, , end, fade, held], j) => {
+        const w = Math.max(0, Math.min(1, 1 - ((end ? L - at : at) - held) / Math.min(fade, 0.6 * L)));
+        out[j][i / 3] = w * w * (3 - 2 * w);
+      });
+    }
+    return out;
   }
   // rev. 0.20: the winding chain. How far it has run, in pitches, by the turn of the arbors (as 'rot' above); its
   // links alternate, so the run is taken modulo two pitches
@@ -1884,6 +1921,13 @@ async function loadModel() {
           a[i] = r[i];
           a[i + 2] = r[i + 2];
           a[i + 1] = r[i] >= d.x && r[i + 1] >= d.y0 ? d.y0 + (r[i + 1] - d.y0) * k : r[i + 1];
+        }
+      } else if (u.d && u.d.t === 'cable') {
+        const W = df.bind || (df.bind = cableWeights(u.d, r)),
+          E = cableEnds(u.d);
+        for (let i = 0; i < r.length; i++) {
+          a[i] = r[i];
+          for (let j = 0; j < E.length; j++) a[i] += W[j][(i / 3) | 0] * E[j][i % 3];
         }
       } else if (u.d && u.d.t === 'chain') {
         const d = u.d,
@@ -3372,7 +3416,7 @@ async function loadModel() {
   // rev. 0.18c: the cables' housings: hidden by default, shown on demand
   if ($('t-sheath'))
     $('t-sheath').addEventListener('change', (e) => {
-      for (const m of meshes) if (m.userData.g === 'sheath') m.visible = e.target.checked;
+      for (const m of meshes) if (m.userData.n.startsWith('sheath ')) m.visible = e.target.checked;
       dirty = true;
     });
   // ghost frame: the frame, beams and posts become translucent glass

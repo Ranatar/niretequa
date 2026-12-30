@@ -70,7 +70,7 @@
    16.4
   ],
   "fits": true,
-  "vol": 2643.0,
+  "vol": 2652.0,
   "mass": 3.4,
   "first": "carriage release bracket",
   "names": [
@@ -205,13 +205,13 @@
   "bom": "base_tile_1",
   "qty": 1,
   "dims": [
-   170.0,
-   189.9,
+   184.0,
+   193.9,
    4.0
   ],
   "fits": true,
-  "vol": 122203.0,
-  "mass": 155.2,
+  "vol": 135652.0,
+  "mass": 172.3,
   "first": "base plate 1",
   "names": [
    "base plate 1"
@@ -226,12 +226,12 @@
   "qty": 1,
   "dims": [
    183.9,
-   189.9,
+   193.9,
    4.0
   ],
   "fits": true,
-  "vol": 132196.0,
-  "mass": 167.9,
+  "vol": 126674.0,
+  "mass": 160.9,
   "first": "base plate 2",
   "names": [
    "base plate 2"
@@ -245,13 +245,13 @@
   "bom": "base_tile_3",
   "qty": 1,
   "dims": [
-   161.9,
-   189.9,
+   175.9,
+   193.9,
    4.0
   ],
   "fits": true,
-  "vol": 120003.0,
-  "mass": 152.4,
+  "vol": 133452.0,
+  "mass": 169.5,
   "first": "base plate 3",
   "names": [
    "base plate 3"
@@ -265,13 +265,13 @@
   "bom": "base_tile_4",
   "qty": 1,
   "dims": [
-   170.0,
+   184.0,
    147.9,
    4.0
   ],
   "fits": true,
-  "vol": 91024.0,
-  "mass": 115.6,
+  "vol": 98853.0,
+  "mass": 125.5,
   "first": "base plate 4",
   "names": [
    "base plate 4"
@@ -305,13 +305,13 @@
   "bom": "base_tile_6",
   "qty": 1,
   "dims": [
-   161.9,
+   175.9,
    147.9,
    4.0
   ],
   "fits": true,
-  "vol": 89088.0,
-  "mass": 113.1,
+  "vol": 96916.0,
+  "mass": 123.1,
   "first": "base plate 6",
   "names": [
    "base plate 6"
@@ -325,13 +325,13 @@
   "bom": "base_tile_7",
   "qty": 1,
   "dims": [
-   170.0,
-   203.0,
+   184.0,
+   208.0,
    4.0
   ],
   "fits": true,
-  "vol": 125601.0,
-  "mass": 159.5,
+  "vol": 140034.0,
+  "mass": 177.8,
   "first": "base plate 7",
   "names": [
    "base plate 7"
@@ -346,12 +346,12 @@
   "qty": 1,
   "dims": [
    183.9,
-   203.0,
+   208.0,
    4.0
   ],
   "fits": true,
-  "vol": 137649.0,
-  "mass": 174.8,
+  "vol": 141165.0,
+  "mass": 179.3,
   "first": "base plate 8",
   "names": [
    "base plate 8"
@@ -365,16 +365,36 @@
   "bom": "base_tile_9",
   "qty": 1,
   "dims": [
-   161.9,
-   203.0,
+   175.9,
+   208.0,
    4.0
   ],
   "fits": true,
-  "vol": 123830.0,
-  "mass": 157.3,
+  "vol": 138262.0,
+  "mass": 175.6,
   "first": "base plate 9",
   "names": [
    "base plate 9"
+  ],
+  "number_on": "bottom",
+  "bodies": 1
+ },
+ {
+  "num": "0121",
+  "file": "0121_base_tile_10__base_plate_10.stl",
+  "bom": "base_tile_10",
+  "qty": 1,
+  "dims": [
+   89.8,
+   52.9,
+   4.0
+  ],
+  "fits": true,
+  "vol": 18789.0,
+  "mass": 23.9,
+  "first": "base plate 10",
+  "names": [
+   "base plate 10"
   ],
   "number_on": "bottom",
   "bodies": 1
@@ -1150,7 +1170,7 @@
    34.0
   ],
   "fits": true,
-  "vol": 9235.0,
+  "vol": 9222.0,
   "mass": 11.7,
   "first": "esc follower bracket",
   "names": [
@@ -1814,20 +1834,39 @@
  },
  {
   "num": "0324",
-  "file": "0324_wl_wire_post__W_latch_wire_post_x2.stl",
+  "file": "0324_wl_wire_post__W_latch_wire_post.stl",
   "bom": "wl_wire_post",
-  "qty": 2,
+  "qty": 1,
   "dims": [
    29.0,
    20.3,
    18.0
   ],
   "fits": true,
-  "vol": 1197.0,
+  "vol": 1194.0,
   "mass": 1.5,
   "first": "W latch wire post",
   "names": [
-   "W latch wire post",
+   "W latch wire post"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0325",
+  "file": "0325_wl_wire_post__margin_lock_wire_post.stl",
+  "bom": "wl_wire_post",
+  "qty": 1,
+  "dims": [
+   29.0,
+   20.3,
+   18.0
+  ],
+  "fits": true,
+  "vol": 1194.0,
+  "mass": 1.5,
+  "first": "margin lock wire post",
+  "names": [
    "margin lock wire post"
   ],
   "number_on": "top",
@@ -3569,7 +3608,7 @@
    15.5
   ],
   "fits": true,
-  "vol": 2530.0,
+  "vol": 2528.0,
   "mass": 3.2,
   "first": "W wire bracket",
   "names": [
@@ -4840,7 +4879,7 @@
    46.0
   ],
   "fits": true,
-  "vol": 38673.0,
+  "vol": 38654.0,
   "mass": 49.1,
   "first": "escapement bracket",
   "names": [
@@ -5200,7 +5239,7 @@
    4.0
   ],
   "fits": true,
-  "vol": 64.0,
+  "vol": 60.0,
   "mass": 0.1,
   "first": "margin lock block",
   "names": [
@@ -6751,7 +6790,7 @@
    12.0
   ],
   "fits": true,
-  "vol": 419.0,
+  "vol": 432.0,
   "mass": 0.5,
   "first": "O wire clip",
   "names": [
@@ -6771,7 +6810,7 @@
    44.4
   ],
   "fits": true,
-  "vol": 56907.0,
+  "vol": 56924.0,
   "mass": 72.3,
   "first": "H bracket",
   "names": [
@@ -6891,7 +6930,7 @@
    4.5
   ],
   "fits": true,
-  "vol": 389.0,
+  "vol": 410.0,
   "mass": 0.5,
   "first": "N wire housing block",
   "names": [

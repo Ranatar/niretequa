@@ -222,10 +222,12 @@ def from_arrays(V, F):
 
 
 # ---------------------------------------------------------------- rev. 0.18f: one-mesh tubes, clean meshes and their check
-def sweep_tube(pts, r, seg=10, eps=1e-3):
+def sweep_tube(pts, r, seg=10, eps=1e-3, bore=None):
     """rev. 0.18f: a round tube along a polyline as one closed mesh, no booleans (a union of short cylinders left micro
     edges where two almost coaxial ones meet). Every straight piece is an exact prism of the section cyl() gives; at a
-    corner the pieces meet on the plane that halves the angle, so the tube does not get thinner in a bend."""
+    corner the pieces meet on the plane that halves the angle, so the tube does not get thinner in a bend.
+    rev. 0.25: bore: the radius of the hole along it (a pipe, both ends open): two such surfaces and two flat rings, no booleans
+    either (the ends of two swept bodies lie in one plane: a difference left a film over an end)."""
     P_ = [np.asarray(pts[0], float)]
     for p in pts[1:]:
         p = np.asarray(p, float)
@@ -237,16 +239,29 @@ def sweep_tube(pts, r, seg=10, eps=1e-3):
     T = np.diff(P_, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
     n = len(P_)
     a = 2 * np.pi * np.arange(seg) / seg
-    ring = (np.c_[np.cos(a), np.sin(a), np.zeros(seg)] * r) @ _rot_to(T[0]).T        # the phase of cyl()
-    V = [P_[0] + ring]
-    for i in range(1, n):
-        if i < n - 1:
-            nb = T[i - 1] + T[i]
-            at = ring - np.outer(ring @ nb / (T[i - 1] @ nb), T[i - 1])     # onto the halving plane along the piece
-            V.append(P_[i] + at)
-            ring = at - np.outer(at @ T[i], T[i])                          # the section of the next piece
-        else:
-            V.append(P_[i] + ring)
+
+    def rings(r_):
+        ring = (np.c_[np.cos(a), np.sin(a), np.zeros(seg)] * r_) @ _rot_to(T[0]).T        # the phase of cyl()
+        V = [P_[0] + ring]
+        for i in range(1, n):
+            if i < n - 1:
+                nb = T[i - 1] + T[i]
+                at = ring - np.outer(ring @ nb / (T[i - 1] @ nb), T[i - 1])     # onto the halving plane along the piece
+                V.append(P_[i] + at)
+                ring = at - np.outer(at @ T[i], T[i])                          # the section of the next piece
+            else:
+                V.append(P_[i] + ring)
+        return V
+    V = rings(r)
+    if bore:
+        m, e, F = n * seg, (n - 1) * seg, []
+        for k in range(seg):
+            k1 = (k + 1) % seg
+            F += [[k, m + k, m + k1], [k, m + k1, k1], [e + k, e + k1, m + e + k1], [e + k, m + e + k1, m + e + k]]
+            for i in range(n - 1):
+                p, q = i * seg + k, i * seg + k1
+                F += [[p, q, q + seg], [p, q + seg, p + seg], [m + p, m + q + seg, m + q], [m + p, m + p + seg, m + q + seg]]
+        return from_arrays(np.vstack(V + rings(bore)), F)
     V = np.vstack(V + [P_[:1], P_[-1:]])
     F, c0, c1, e = [], n * seg, n * seg + 1, (n - 1) * seg
     for k in range(seg):

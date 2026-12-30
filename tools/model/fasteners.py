@@ -2308,6 +2308,11 @@ if __name__ == '__main__':
         save(D_)
         print(f'{DATA}: second screws of the type blocks added {n_}')
         sys.exit(0)
+    if sys.argv[1:] == ['--base']:                   # rev. 0.25: the base's own screws after a change of its tiles, no new plan
+        D_ = load()
+        n_ = base_sync(D_['fasteners']); save(D_)
+        print(f'{DATA}: the base: {n_[0]} added, {n_[1]} dropped;', base_check(D_['fasteners']) or 'every hole has its screw')
+        sys.exit(0)
     if sys.argv[1:] == ['--manual']:
         # rev. 0.18e: the hand-made entries (MANUAL) of joints the plan has no fastener for yet, added without a new plan
         D_ = load()

@@ -57,6 +57,13 @@ def count(f):
     return len(solids(read(f)))
 
 
+def freed():
+    """rev. 0.25: what the kernel let go of goes back to the system: the text of the file needs the room"""
+    import ctypes
+    import gc
+    gc.collect(); ctypes.CDLL('libc.so.6').malloc_trim(0)
+
+
 def main():
     reader = mp.get_context('fork').Pool(1)              # started while there is little to copy
     ms = Message.DefaultMessenger_s() if hasattr(Message, 'DefaultMessenger_s') else Message.DefaultMessenger()
@@ -84,8 +91,11 @@ def main():
                 TDataStd_Name.Set_s(tool.AddComponent(node, lab, TopLoc_Location(T)), Ext(name)); want += n
             tool.UpdateAssemblies(); TDataStd_Name.Set_s(tool.AddComponent(root, node, TopLoc_Location()), Ext(g))
         tool.UpdateAssemblies(); f = os.path.join(tmp, 'tpm2.step')
-        w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(doc, STEPControl_AsIs); w.Write(f); del w
-        # read back in a process of its own: the document above holds most of the memory
+        w = STEPCAFControl_Writer(); w.SetNameMode(True); w.SetColorMode(True); w.Transfer(doc, STEPControl_AsIs)
+        # rev. 0.25: the document is not needed any more, only what the writer made of it: both with the file's text did not fit in 8 GB
+        label.clear(); root = node = lab = None; doc.Main().ForgetAllAttributes(True); tool = paint = doc = None; freed()
+        w.Write(f); del w; freed()
+        # read back in a process of its own
         back = dict(solids=reader.apply(count, (f,))); assert back['solids'] == want, (back, want)
         with open(f, encoding='utf8', errors='replace') as F:
             names = sum(1 for x in F if 'NEXT_ASSEMBLY_USAGE_OCCURRENCE' in x)

@@ -1,11 +1,10 @@
 # tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# exit 0, ran 23 min 39 s
-plan: phase 1 154 s, 1221 units
-plan: held by nothing but touch (12): wire cord W, rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, carriage motor cord A
-plan: warm start: parts changed since the last order 5: H bracket, H carrier, H drive clip, memory pawl spring H, sector return spring H
-plan: warm order not used: step 321 (H bracket) cannot go in
-plan: cold start (phase 2 from nothing)
-plan: held in the air 165 -> 89
+# exit 0, ran 14 min 34 s
+plan: phase 1 157 s, 1240 units
+plan: held by nothing but touch (11): rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, carriage motor cord A
+plan: warm start: parts changed since the last order 7: H cable end N, H cable end O, H cable end S, O wire clip, W wire bracket, shift cable end, wire cord in shift
+plan: warm start from /home/claude/niretequa/gen/assembly/plan_warm.json: 1041 steps, ways changed 0
+plan: held in the air 85 -> 85
 plan: bench fix? screw M2 0456 -- cam ribbon 5.0 · units 0
 plan: bench fix? screw M2 0457 -- cam ribbon 5.0 · units 0
 plan: bench fix? screw M3 0155 -- zero stop screw 7.2 · units 0
@@ -32,5 +31,5 @@ plan: bench stack: screw M2 0501 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0500 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0499 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0498 (blocked by ribbon vibrator): no room
-plan: unit 1368 reordered, failing steps 1 -> 1
-plan: 1932 steps, 1411 s
+plan: unit 1374 reordered, failing steps 1 -> 1
+plan: 1947 steps, 865 s

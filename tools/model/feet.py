@@ -49,7 +49,7 @@ def load():
 
 
 def base_bbox():
-    """rev. 0.18e: the box of the whole base (its nine tiles)"""
+    """rev. 0.18e: the box of the whole base (under the frame: nothing stands beyond it)"""
     import params as P, supports as SUP
     return np.array([-P.FRAME_X, P.FRAME_Y0, SUP.PLATE_Z[0], P.FRAME_X, P.FRAME_Y1, SUP.PLATE_Z[1]])
 

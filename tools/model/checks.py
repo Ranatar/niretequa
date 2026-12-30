@@ -220,6 +220,10 @@ def allowed(a, b):
 try:                                   # rev. 0.17a: each housing and its stops' hosts
     import sheaths as _SH
     ALLOW += [(f'sheath {n_}', h_) for n_, hs_ in _SH.all_hosts().items() for h_ in hs_]
+    # rev. 0.25: the cords inside go on through the stops and what holds them (bores.py cuts the holes)
+    ALLOW += [('wire cord in', h_) for h_ in ('escapement bracket', 'esc follower bracket', 'carriage release bracket', 'W latch wire post', 'W wire bracket',
+                                              'margin lock wire post', 'margin lock block', 'O wire clip', 'H cable end', 'shift cable end', 'H bracket',
+                                              'N wire housing block', 'sheath stop', 'wire cord', 'wire end', 'wire anchor', 'read cord', 'read slide cord', 'H slide cord')]
     # the reading channels' housings go down as a bundle along the head's post: they lie on it and on each other
     ALLOW += [('sheath read', 'sheath read'), ('sheath read', 'reading post'), ('sheath read', 'reading arm pin'), ('sheath read', 'reading arm dowel')]
 except ImportError:

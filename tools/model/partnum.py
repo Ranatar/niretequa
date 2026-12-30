@@ -261,6 +261,101 @@ def _place(mesh, num, judge, only, ceiling):
     return None
 
 
+MATE_H = (4.0, 3.5, 3.0)
+MATE_FAR = 30.0             # mm: a neighbour's number farther than this from its screw is no use
+
+
+def mates_of(plan, num, skip):
+    """{part: {neighbour's number: [points in the machine]}} for the parts with three neighbours or more. plan: data/fasteners.json;
+    num: {part: number}. A panel's neighbour is the panel across the seam, not the small plate that bridges it (they are alike)."""
+    out = {}
+    def add(x, y, p):
+        if x in num and y in num and x != y and num[x] != num[y] and not skip(x) and not skip(y):
+            out.setdefault(x, {}).setdefault(num[y], []).append([float(v) for v in p])
+    bridge = {pl['name']: (pl['a'], pl['b']) for pl in plan.get('plates', [])}
+    for e in plan['fasteners']:
+        a, b = e['a'], e['b']
+        if a in bridge or b in bridge:
+            pl, x = (a, b) if a in bridge else (b, a)
+            u, v = bridge[pl]
+            if x in (u, v):
+                add(x, v if x == u else u, e['p'])
+        else:
+            add(a, b, e['p']); add(b, a, e['p'])
+    return {n: m for n, m in out.items() if len(m) >= 3 and n != 'font ring'}        # (the ring: eleven blocks in their order, no room)
+
+
+def place_mates(mesh, own, mates, judge):
+    """rev. 0.25: the numbers of the neighbours, each beside the screw it is held by, with an arrow before it ('>0412') so that it is
+    not taken for the part's own. mates: {number: [screw points on the piece as it lies on the bed]}; own: the marks already on it.
+    A place counts only if no other neighbour's screw is nearer. -> (marks, numbers without room)"""
+    V, F = geo.to_arrays(mesh); V = np.asarray(V, float); F = np.asarray(F, np.int64)
+    bodies = len(mesh.decompose()); faces = []
+    for n, o, T, area in _planes(V, F):
+        ceiling = n[2] < -0.99 and o[2] > 0.05 + V[:, 2].min()        # (a panel's inside: its bosses stand on the bed; the last choice)
+        B = _frame(n); flat = unary_union([Polygon(t).buffer(0.003, join_style=2) for t in (T - o) @ B[:, :2]])
+        for depth, floor in (DEEP, SHALLOW):
+            r = flat
+            for z in (depth * 0.5, depth + floor):
+                g = _section(mesh, B, o, z); r = None if g is None else r.intersection(g)
+                if r is None or r.is_empty:
+                    break
+            if r is not None and not r.buffer(-MARGIN).is_empty:
+                faces.append([n[2] < -0.99, B, o, r.buffer(-MARGIN), depth, 25.0 * ceiling])
+                break
+    def block(m):                                    # no other mark over this one
+        for f in faces:
+            A = np.asarray(m['A'], float); q = f[1].T @ (A[:, 3] - f[2])
+            if A[:, 2] @ f[1][:, 2] > 0.99 and abs(q[2]) < 0.05:
+                g = affinity.affine_transform(outline(m['t'], m['h'], m['s']).envelope, [*(f[1].T @ A)[0, :2], *(f[1].T @ A)[1, :2], q[0], q[1]])
+                f[3] = f[3].difference(g.buffer(1.0))
+    for m in own:
+        block(m)
+    out, miss, mesh = [], [], cut(mesh, own)
+    allp = [(num, np.asarray(p, float)) for num, ps in mates.items() for p in ps]
+    for num, pts in sorted(mates.items(), key=lambda kv: len(kv[1])):
+        cand = []
+        for fi, (bed, B, o, r, depth, worse) in enumerate(faces):
+            pr = prep(r); others = [(q, B.T @ (p - o)) for q, p in allp]
+            for hi, h in enumerate(MATE_H):
+                g0 = outline(['>' + num], h, stroke(h, bed))
+                for a in (0.0, 90.0):
+                    b = affinity.rotate(g0, a, origin=(0, 0)).bounds; w, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
+                    for p in pts:
+                        q = B.T @ (np.asarray(p, float) - o)
+                        for dx in np.arange(-MATE_FAR, MATE_FAR + 0.1, 1.5):
+                            for dy in np.arange(-MATE_FAR, MATE_FAR + 0.1, 1.5):
+                                d = float(np.sqrt(max(0, abs(dx) - w) ** 2 + max(0, abs(dy) - hh) ** 2 + q[2] ** 2))
+                                if d <= MATE_FAR:
+                                    cand.append((d + worse + 4.0 * hi + (1.0 if a else 0.0) + (0 if abs(B[2, 2]) > 0.99 else 3.0), fi, h, a, q[0] + dx, q[1] + dy, w, hh, d))
+        cand.sort(); got = None; asked = {}; P2 = {fi: prep(f[3]) for fi, f in enumerate(faces)}
+        for _, fi, h, a, x, y, w, hh, d in cand:
+            bed, B, o, r, depth, _ = faces[fi]
+            if asked.get(fi, 0) > 12:                     # the face is seen from outside, or something moves over it
+                continue
+            if not P2[fi].contains(sbox(x - w, y - hh, x + w, y + hh)):
+                continue
+            near = min(((np.sqrt(max(0, abs(q[0] - x) - w) ** 2 + max(0, abs(q[1] - y) - hh) ** 2 + q[2] ** 2), n_) for n_, q in ((n_, B.T @ (p - o)) for n_, p in allp)), key=lambda t: t[0])
+            if near[1] != num:
+                continue
+            c, k = np.cos(np.radians(a)), np.sin(np.radians(a))
+            A = np.c_[B[:, :2] @ np.array([[c, -k], [k, c]]), B[:, 2], o + B[:, :2] @ np.array([x, y])]
+            m = dict(t=['>' + num], h=h, s=stroke(h, bed), d=depth, A=A)
+            if judge(m) is None:
+                asked[fi] = asked.get(fi, 0) + 1
+                continue
+            m2 = cut(mesh, [m])
+            if len(m2.decompose()) != bodies:
+                continue
+            got = m; mesh = m2
+            break
+        if got is None:
+            miss.append(num)
+        else:
+            out.append(got); block(got)
+    return out, miss
+
+
 class Machine:
     """the parts at rest, to ask what lies on a face and what is seen from outside. parts: [(name, group of motion, Manifold)]"""
     def __init__(self, parts):

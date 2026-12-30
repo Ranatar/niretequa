@@ -897,8 +897,13 @@ def _extruded(polys, h, top, z0, exact):
     return compound(out)
 
 
-def _sweep(P, r, seg):
-    """a wire of radius r along straight pieces, a ball at every bend: by a pipe with round corners; by a union if that fails"""
+def _sweep(P, r, seg, bore=None):
+    """a wire of radius r along straight pieces, a ball at every bend: by a pipe with round corners; by a union if that fails.
+    bore: a hole of this radius along it, open at both ends (rev. 0.25: the housings)"""
+    if bore:
+        Q = [np.asarray(p, float) for p in P]; u = lambda a, b: (b - a) / np.linalg.norm(b - a)
+        Q[0], Q[-1] = Q[0] - 0.5 * u(Q[0], Q[1]), Q[-1] + 0.5 * u(Q[-2], Q[-1])
+        return boolean('sub', _sweep(P, r, seg), [_sweep(Q, bore, seg)])
     P = [np.asarray(p, float) for p in P]; P = [p for i, p in enumerate(P) if i == 0 or np.linalg.norm(p - P[i - 1]) > 1e-6]
     L = [float(np.linalg.norm(b - a)) for a, b in zip(P[:-1], P[1:])]; ax = gp_Ax2(gp_Pnt(*map(float, P[0])), gp_Dir(*map(float, (P[1] - P[0]) / L[0])))
     U = [(b - a) / l for a, b, l in zip(P[:-1], P[1:], L)]
@@ -969,11 +974,15 @@ def _fine(t, f):
     if op == 'mesh':
         return t.p[0]
     if op == 'sweep':
-        P, r, seg = t.p; parts = []
-        for a, b in zip(P[:-1], P[1:]):
-            L = float(np.linalg.norm(np.asarray(b) - a)); z = (np.asarray(b) - a) / L; e = np.eye(3)[int(np.argmin(abs(z)))]
-            x = np.cross(e, z); x /= np.linalg.norm(x); parts.append(M.cylinder(L, r, r, 64).transform(np.c_[x, np.cross(z, x), z, a]))
-        return R.Manifold.batch_boolean(parts + [M.sphere(r, 64).translate(tuple(map(float, p))) for p in P[1:-1]], R.OpType.Add)
+        P, r, seg = t.p[:3]
+
+        def rod(P, r):
+            parts = []
+            for a, b in zip(P[:-1], P[1:]):
+                L = float(np.linalg.norm(np.asarray(b) - a)); z = (np.asarray(b) - a) / L; e = np.eye(3)[int(np.argmin(abs(z)))]
+                x = np.cross(e, z); x /= np.linalg.norm(x); parts.append(M.cylinder(L, r, r, 64).transform(np.c_[x, np.cross(z, x), z, a]))
+            return R.Manifold.batch_boolean(parts + [M.sphere(r, 64).translate(tuple(map(float, p))) for p in P[1:-1]], R.OpType.Add)
+        return rod(P, r) - rod(P, t.p[3]) if len(t.p) > 3 else rod(P, r)
     raise ValueError(op)
 
 
