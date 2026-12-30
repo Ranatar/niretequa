@@ -41,7 +41,8 @@
 </head>
 <body>
 <nav class="doclinks"><a href="tpm2-design.pdf">PDF</a> · <a href="../">модель машинки (3D)</a> · <a href="https://github.com/Ranatar/niretequa">исходники</a></nav>
-<p><span>ПРОЕКТНЫЙ ДОКУМЕНТ · ЧЕРНОВИК 0.24 · 29 ДЕКАБРЯ 2026</span></p>
+<p><span>ПРОЕКТНЫЙ ДОКУМЕНТ · ЧЕРНОВИК 0.24a · 30 ДЕКАБРЯ
+2026</span></p>
 <p><span><strong>Тенгварская пишущая<br />
 машинка ТПМ-2</strong></span></p>
 <p><span>Механическое исполнение на челноке Хаммонда:<br />
@@ -2453,8 +2454,16 @@ class="math inline">k_{\text{bar}}</span> (повторитель только �
 не выставляется.</p>
 <p><strong>Как опускается лист.</strong> У повторителя рамки О второе
 плечо, 13 мм вверх; при мёртвом знаке оно тянет трос O, а тот через
-пружину (2<span>,</span>5 Н поджатия, 0<span>,</span>05 Н/мм) — каретку
-сдвига в блоке высоты. Палец каретки упирается в ступень сектора H для
+пружину — каретку сдвига в блоке высоты. Пружина сжатия (5<span
+class="math inline">\times</span>0,4 мм, 2<span>,</span>0 Н поджатия,
+0<span>,</span>10 Н/мм) стоит внутри каретки, в стволе рядом с прутом:
+трос входит в ствол спереди, проходит сквозь пружину и тянет стакан за
+ней. Пока каретка идёт, пружина не сжимается; когда каретка встала,
+стакан уходит с тросом дальше и сжимает её. В покое пружина сама
+прижимает стакан к скобе, и поджатие от длины троса не зависит. Скобу
+вставляют в ствол сбоку, пока каретка не на пруте; прут проходит сквозь
+скобу и запирает её. Лопнет виток — каретку всё равно довезёт сжатая до
+упора пружина. Палец каретки упирается в ступень сектора H для
 удержанного значения <span class="math inline">k</span>: ход каретки
 <span class="math inline">s_0 + k</span> мм (<span
 class="math inline">s_0 = 0{,}5</span> мм — свободный ход). У
@@ -2477,18 +2486,21 @@ class="math inline">k_{\text{bar}}</span> читает щуп H уже в цик
 ползунок H. Расчёт (<code>tools/physics/bar_timing.py</code>): одна
 масса на тросе — каретка, палец, трос и группа валика (валик с валом,
 ручки, фиксаторное колесо, храповик, лист), приведённая к тросу через
-плечо качалки, всего 6<span>,</span>3 г; пружина привода с КПД троса 0,8
-против пружин возврата каретки и качалки; ступень — упор с отскоком 0,3.
-При самом быстром цикле, какой допускает узел H (0,18 с на оборот), и
-наибольшем <span class="math inline">k_{\text{bar}}</span> среди наборов
-(7) лист встаёт на место (в пределах 0,05 мм) к 149°, за 9°
-(4<span>,</span>6 мс) до спуска молотка; у Alcarin (<span
-class="math inline">k_{\text{bar}} = 5</span>) при свободной скорости
-регулятора — к 139°. С пружиной 1,2 Н черты с <span
-class="math inline">k_{\text{bar}} = 7</span> на быстром цикле не
-успевают; поэтому пружина привода — 2<span>,</span>5 Н. За это клавиши
-мёртвых знаков тяжелее на ход рамки О: около 1 Н в первые 12 мм хода,
-пока плечо О не сядет на свой упор.</p>
+плечо качалки, всего 8<span>,</span>7 г; пружина привода против пружин
+возврата каретки и качалки (вторая — через трос с КПД 0,8) и трения
+каретки на пруте; возврат растёт с ходом от 0<span>,</span>6 до
+1<span>,</span>4 Н, и на верхней, десятой ступени приводу остаётся
+0<span>,</span>5 Н, а если пружина на 10 % слабее — 0<span>,</span>3 Н.
+Ступень — упор с отскоком 0,3. При самом быстром цикле, какой допускает
+узел H (0,18 с на оборот), и наибольшем <span
+class="math inline">k_{\text{bar}}</span> среди наборов (7) лист встаёт
+на место (в пределах 0,05 мм) к 152°, за 6° (3<span>,</span>1 мс) до
+спуска молотка; у Alcarin (<span class="math inline">k_{\text{bar}} =
+5</span>) при свободной скорости регулятора — к 140°. Платит за это
+палец: в первые 12 мм хода, пока плечо О не сядет на свой упор, клавиша
+мёртвого знака тянет трос с силой от 2<span>,</span>0 до
+3<span>,</span>1 Н, делённой на тот же КПД. На нулевой ступени, где в
+пружину уходит весь ход, это 36 мДж.</p>
 <p><strong>Черта и техта над ней.</strong> Черта отлита на <span
 class="math inline">k_{\text{bar}}</span> ниже и печатается при листе,
 опущенном на <span class="math inline">\max(h, k_{\text{bar}})</span>, —
@@ -3398,30 +3410,18 @@ class="math inline">\times</span>0,15</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">возврат каретки сдвига</td>
-<td style="text-align: left;">2<span
+<td style="text-align: left;">3<span
 class="math inline">\times</span>0,2</td>
-<td style="text-align: right;">35</td>
-<td style="text-align: right;">0,078</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0,024</td>
 <td style="text-align: left;">ушко каретки; ушко блока</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">привод каретки сдвига</td>
-<td style="text-align: left;">2,4<span
-class="math inline">\times</span>0,4</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">3,2</td>
-<td style="text-align: left;">ушко каретки; шнур троса O</td>
 </tr>
 </tbody>
 </table>
 
 </div>
 <p>Это расчёт по месту, которое есть в модели, а не по нагрузке: силы в
-§19.5 приняты постоянными. Не сходится одна пружина — привод каретки
-сдвига в тросе O. По расчёту хода ей нужно 2,5 Н и всего 0,05 Н/мм на
-11 мм, а в отведённые ей 8 мм помещается пружина на 3,2 Н/мм. До
-постройки её надо перенести туда, где найдётся 40–60 мм длины, или
-уменьшить ход.</p>
+§19.5 приняты постоянными.</p>
 <p><strong>Двигатель каретки.</strong> Заводная пружина вращает только
 цикловой вал; каретку к концу строки всё время тянет свой двигатель, а
 спуск отпускает её на ширину литеры. Он стоит у левой нижней стойки
@@ -3722,12 +3722,13 @@ class="header-section-number">11</span> Силы и энергия</h1>
 <p>На ходе клавиши 16 мм это в среднем 0,22 Н, около 23 гс. У мёртвой
 клавиши отвод ползуна на 9 мм пружинной тягой 1,2 Н на первых 10 мм хода
 (12 мДж), выбор (1,5 мДж) и спуск (1 мДж) — около 14,5 мДж, в среднем
-около 90 гс; каретка сдвига листа добавляет ещё около 1 Н на первых
-12 мм (§8.10). По этой работе мёртвые клавиши вчетверо тяжелее буквенных
-(14,5 против 3,6 мДж). Разницу уменьшает возвратная пружина под рычагом
-буквенной клавиши: 0,34 Н в покое, на клавише 0,20–0,29 Н (в таблицу она
-не входит); у мёртвых клавиш её нет, и они остаются тяжелее. Энергию на
-челнок, молоток и чтение кода даёт заводная пружина (§20).</p>
+около 90 гс; каретка сдвига листа добавляет до 36 мДж (§8.10), и в
+среднем выходит около 300 гс. Мёртвые клавиши поэтому много тяжелее
+буквенных (3,6 мДж) — примерно как у тугой механической машинки. Разницу
+уменьшает возвратная пружина под рычагом буквенной клавиши: 0,34 Н в
+покое, на клавише 0,20–0,29 Н (в таблицу она не входит); у мёртвых
+клавиш её нет, и они остаются тяжелее. Энергию на челнок, молоток и
+чтение кода даёт заводная пружина (§20).</p>
 <p><strong>Чего не хватает.</strong> Силы пружин и трение — допущения.
 Их заменят замеры на стенде этапа Э2; пружины планок можно частично
 уравновесить встречными.</p>
@@ -5121,7 +5122,7 @@ class="header-section-number">19.3</span> Проверка касаний</h2>
 — а перекрытие не больше 0,1 мм<span class="math inline">^3</span>.
 Посадки (штифт, запрессованный в деталь, вал в отверстии) в список не
 входят: это соединения, а не касания.</p>
-<p>Проверено 121 пар, не прошло 0. Чтобы касание держалось на всём ходе,
+<p>Проверено 122 пар, не прошло 0. Чтобы касание держалось на всём ходе,
 звенья построены так:</p>
 <ul>
 <li><p>профиль кулачка строится как кривая центра ролика, смещённая
@@ -5892,13 +5893,21 @@ style="text-align: left;"><code>shift detent spring — shift detent wheel</code
 </tr>
 <tr class="even">
 <td
-style="text-align: left;"><code>shift rocker — shift rocker spring</code></td>
+style="text-align: left;"><code>H drive cup — H drive clip</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0<span>,</span>000</td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
 <tr class="odd">
+<td
+style="text-align: left;"><code>shift rocker — shift rocker spring</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0<span>,</span>000</td>
+<td style="text-align: right;">0<span>,</span>00</td>
+<td style="text-align: center;">да</td>
+</tr>
+<tr class="even">
 <td
 style="text-align: left;"><code>line space rack pin — line space guide</code></td>
 <td style="text-align: right;">1</td>
@@ -5906,7 +5915,7 @@ style="text-align: left;"><code>line space rack pin — line space guide</code><
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>return lever spring — line space rack</code></td>
 <td style="text-align: right;">1</td>
@@ -5914,7 +5923,7 @@ style="text-align: left;"><code>return lever spring — line space rack</code></
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>return lever spring — line space guide</code></td>
 <td style="text-align: right;">1</td>
@@ -5922,7 +5931,7 @@ style="text-align: left;"><code>return lever spring — line space guide</code><
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>line space pawl — carriage end plate -1</code></td>
 <td style="text-align: right;">1</td>
@@ -5930,7 +5939,7 @@ style="text-align: left;"><code>line space pawl — carriage end plate -1</code>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>return lever — line space rack pin</code></td>
 <td style="text-align: right;">1</td>
@@ -5938,7 +5947,7 @@ style="text-align: left;"><code>return lever — line space rack pin</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>line space rack — line space pinion</code></td>
 <td style="text-align: right;">1</td>
@@ -5946,11 +5955,11 @@ style="text-align: left;"><code>line space rack — line space pinion</code></td
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td colspan="5" style="text-align: left;"><em>спуск в покое и при
 наборе</em></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>escapement dog — escapement wheel and pinion</code></td>
 <td style="text-align: right;">3</td>
@@ -5958,7 +5967,7 @@ style="text-align: left;"><code>escapement dog — escapement wheel and pinion</
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>escapement stop — escapement tape</code></td>
 <td style="text-align: right;">3</td>
@@ -5966,7 +5975,7 @@ style="text-align: left;"><code>escapement stop — escapement tape</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>bksp tail pin — bksp rocker</code></td>
 <td style="text-align: right;">3</td>
@@ -5974,7 +5983,7 @@ style="text-align: left;"><code>bksp tail pin — bksp rocker</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>back tail pin — back rocker</code></td>
 <td style="text-align: right;">3</td>
@@ -5982,21 +5991,21 @@ style="text-align: left;"><code>back tail pin — back rocker</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;"><code>bksp rocker — bksp link</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0<span>,</span>038</td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>back rocker — back link</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0<span>,</span>038</td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>backspace arm K — bksp link</code></td>
 <td style="text-align: right;">3</td>
@@ -6004,14 +6013,14 @@ style="text-align: left;"><code>backspace arm K — bksp link</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;"><code>back lever B — back link</code></td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;">0<span>,</span>038</td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>backspace arm K — back lever B</code></td>
 <td style="text-align: right;">3</td>
@@ -6019,7 +6028,7 @@ style="text-align: left;"><code>backspace arm K — back lever B</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>memory holding pawl — memory ratchet sector</code></td>
 <td style="text-align: right;">3</td>
@@ -6027,10 +6036,10 @@ style="text-align: left;"><code>memory holding pawl — memory ratchet sector</c
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>палец U введён</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>escapement stop finger — escapement wheel and pinion</code></td>
 <td style="text-align: right;">2</td>
@@ -6038,7 +6047,7 @@ style="text-align: left;"><code>escapement stop finger — escapement wheel and 
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>M coupling fork — M coupling sleeve</code></td>
 <td style="text-align: right;">2</td>
@@ -6046,7 +6055,7 @@ style="text-align: left;"><code>M coupling fork — M coupling sleeve</code></td
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>M coupling lever — M coupling sleeve</code></td>
 <td style="text-align: right;">2</td>
@@ -6054,7 +6063,7 @@ style="text-align: left;"><code>M coupling lever — M coupling sleeve</code></t
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>memory coupling wedge — M coupling lever</code></td>
 <td style="text-align: right;">2</td>
@@ -6062,7 +6071,7 @@ style="text-align: left;"><code>memory coupling wedge — M coupling lever</code
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>memory coupling wedge — escapement wheel and pinion</code></td>
 <td style="text-align: right;">2</td>
@@ -6070,10 +6079,10 @@ style="text-align: left;"><code>memory coupling wedge — escapement wheel and p
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>M в нуле</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>memory lever M — memory zero stop</code></td>
 <td style="text-align: right;">1</td>
@@ -6081,7 +6090,7 @@ style="text-align: left;"><code>memory lever M — memory zero stop</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>back pawl — back pawl guard</code></td>
 <td style="text-align: right;">1</td>
@@ -6089,7 +6098,7 @@ style="text-align: left;"><code>back pawl — back pawl guard</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>M coupling lever — M coupling sleeve</code></td>
 <td style="text-align: right;">1</td>
@@ -6097,7 +6106,7 @@ style="text-align: left;"><code>M coupling lever — M coupling sleeve</code></t
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>M coupling sleeve — memory lever M</code></td>
 <td style="text-align: right;">1</td>
@@ -6105,7 +6114,7 @@ style="text-align: left;"><code>M coupling sleeve — memory lever M</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>M sector stem — escapement bracket</code></td>
 <td style="text-align: right;">1</td>
@@ -6113,11 +6122,11 @@ style="text-align: left;"><code>M sector stem — escapement bracket</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>забой и «назад на
 литеру»</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>back pawl — escapement wheel and pinion</code></td>
 <td style="text-align: right;">2</td>
@@ -6125,7 +6134,7 @@ style="text-align: left;"><code>back pawl — escapement wheel and pinion</code>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>bksp tail pin — bksp rocker</code></td>
 <td style="text-align: right;">2</td>
@@ -6133,7 +6142,7 @@ style="text-align: left;"><code>bksp tail pin — bksp rocker</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>back tail pin — back rocker</code></td>
 <td style="text-align: right;">2</td>
@@ -6141,10 +6150,10 @@ style="text-align: left;"><code>back tail pin — back rocker</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>забой: K ведёт B</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>backspace arm K — back lever B</code></td>
 <td style="text-align: right;">1</td>
@@ -6152,11 +6161,11 @@ style="text-align: left;"><code>backspace arm K — back lever B</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>«назад на литеру»: клин
 M</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>memory coupling wedge — escapement wheel and pinion</code></td>
 <td style="text-align: right;">1</td>
@@ -6164,11 +6173,11 @@ style="text-align: left;"><code>memory coupling wedge — escapement wheel and p
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>поля: упор левого поля в
 начале строки</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>margin stop L — margin abutment</code></td>
 <td style="text-align: right;">1</td>
@@ -6176,11 +6185,11 @@ style="text-align: left;"><code>margin stop L — margin abutment</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>поля: упор правого поля в
 конце строки</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>margin stop R — margin abutment</code></td>
 <td style="text-align: right;">1</td>
@@ -6188,11 +6197,11 @@ style="text-align: left;"><code>margin stop R — margin abutment</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td colspan="5" style="text-align: left;"><em>холостой цикл: рычажки
 запоров</em></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td
 style="text-align: left;"><code>read lock lever — read lock pin</code></td>
 <td style="text-align: right;">3</td>
@@ -6200,7 +6209,7 @@ style="text-align: left;"><code>read lock lever — read lock pin</code></td>
 <td style="text-align: right;">0<span>,</span>00</td>
 <td style="text-align: center;">да</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td
 style="text-align: left;"><code>hammer lock lever — hammer lock pin</code></td>
 <td style="text-align: right;">3</td>
@@ -7312,7 +7321,7 @@ class="header-section-number">19.5</span> Физические проверки<
 <tr class="odd">
 <td style="text-align: left;">тел (по замыслу / объявлено / в
 модели)</td>
-<td style="text-align: right;">465 / 465 / 585</td>
+<td style="text-align: right;">466 / 466 / 587</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">тел без пути к раме (по замыслу)</td>
@@ -7341,7 +7350,7 @@ class="header-section-number">19.5</span> Физические проверки<
 </tr>
 <tr class="even">
 <td style="text-align: left;">наклон 15° вправо</td>
-<td style="text-align: right;">0 / 0 / 82</td>
+<td style="text-align: right;">0 / 0 / 81</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">перенос 30° вперёд</td>
@@ -7372,7 +7381,7 @@ class="header-section-number">19.5</span> Физические проверки<
 <tr class="odd">
 <td style="text-align: left;">соединений без винта по замыслу (натяг,
 гнездо, кольцо, защёлка, штифт), не моделируемых ступенью</td>
-<td style="text-align: right;">144</td>
+<td style="text-align: right;">145</td>
 </tr>
 </tbody>
 </table>
@@ -7691,7 +7700,7 @@ class="math inline">\cdot</span>м. Удар упора вала о защёлк
 на знак — около 3 % энергии знака.</p></li>
 <li><p><strong>Лист у черты</strong>
 (<code>tools/physics/bar_timing.py</code>): лист встаёт на место не
-меньше чем за 9° до спуска молотка (158°) (§8.10).</p></li>
+меньше чем за 6° до спуска молотка (158°) (§8.10).</p></li>
 </ul>
 <p><strong>Ступень 2б: узлы на настоящем законе вала.</strong> У всех
 узлов цикла часы одни — цикловой вал, а ступень 2 давала каждому узлу
@@ -7794,7 +7803,7 @@ style="text-align: right;">170<span>,</span>3–170<span>,</span>6</td>
 <td style="text-align: right;">14<span>,</span>8–122<span>,</span>8</td>
 <td style="text-align: right;">42<span>,</span>1–42<span>,</span>1</td>
 <td style="text-align: right;">14<span>,</span>9–124<span>,</span>1</td>
-<td style="text-align: right;">13<span>,</span>8–107<span>,</span>5</td>
+<td style="text-align: right;">13<span>,</span>7–107<span>,</span>5</td>
 <td style="text-align: right;">12<span>,</span>4–92<span>,</span>5</td>
 </tr>
 <tr class="odd">
@@ -8214,8 +8223,8 @@ class="header-section-number">19.6</span> Номера, целостность �
 размера; отверстия под запрессовку — на 0,1 мм меньше.</p>
 <p><strong>Номера.</strong> Каждая печатная деталь имеет номер; он стоит
 в начале имени её файла STL (<code>0104_...stl</code>: две цифры узла и
-две — детали в нём), и у 336 из 449 форм вдавлен в саму деталь:
-135 сверху, 91 снизу и 62 сбоку в положении печати, 48 сзади — у
+две — детали в нём), и у 336 из 451 форм вдавлен в саму деталь:
+134 сверху, 92 снизу и 62 сбоку в положении печати, 48 сзади — у
 колпачков клавиш, где верх занят знаками. Место ищется по всем плоским
 граням, на любой высоте и под любым углом
 (<code>tools/model/partnum.py</code>): сначала цифры от 4 до 6 мм на
@@ -8320,7 +8329,7 @@ class="header-section-number">19.6</span> Номера, целостность �
 сменных наборов те же, а номера набора на них нет: гребёнки разных
 шрифтов по виду не различить, и после печати каждый набор надо держать
 отдельно.</p>
-<p>Без номера на самой детали остаются 102 форм: мелкие шестерни,
+<p>Без номера на самой детали остаются 104 форм: мелкие шестерни,
 рычажки, планки 3 мм. Их номер — в имени файла и на сборочном листе. Те
 же номера и насечки, что на печатных деталях, есть в общей сборке GLB, в
 STEP и на страницах модели и сборки.</p>
@@ -8331,8 +8340,8 @@ STEP и на страницах модели и сборки.</p>
 <code>gen/model/stl_fast</code> — крепёж (57 форм на 921 деталей: винты,
 вставки, гайки, Т-гайки, шайбы, уголки, установочные винты — то, что
 строят <code>fasteners.py</code> и <code>feet.py</code>) и
-<code>gen/model/stl_buy</code> — прочие покупные (357 форм на
-733 деталей: валы, оси и прутки, штифты, подшипники, пружины,
+<code>gen/model/stl_buy</code> — прочие покупные (358 форм на
+735 деталей: валы, оси и прутки, штифты, подшипники, пружины,
 направляющие, кодовые установочные винты рычагов). По файлу на форму, в
 ориентации сборки, без номеров (на них ничего не выдавливается);
 отверстия под посадки вырезаны так же, как у печатных. Одна форма — один
@@ -8497,16 +8506,16 @@ class="math inline">\times</span>3 поперёк него (ряд 0 — цел
 </tr>
 <tr class="even">
 <td style="text-align: left;">прочее</td>
-<td style="text-align: right;">125</td>
-<td style="text-align: right;">122</td>
-<td style="text-align: right;">1796</td>
+<td style="text-align: right;">127</td>
+<td style="text-align: right;">124</td>
+<td style="text-align: right;">1801</td>
 <td style="text-align: right;">203</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>итого</strong></td>
-<td style="text-align: right;">661</td>
-<td style="text-align: right;">449</td>
-<td style="text-align: right;">7079</td>
+<td style="text-align: right;">663</td>
+<td style="text-align: right;">451</td>
+<td style="text-align: right;">7085</td>
 <td style="text-align: right;"></td>
 </tr>
 </tbody>
@@ -9110,7 +9119,7 @@ guide cheek +1</td>
 <tr class="even">
 <td style="text-align: left;">направляющая каретки сдвига</td>
 <td style="text-align: right;">1</td>
-<td style="text-align: left;">Ø3×39 мм</td>
+<td style="text-align: left;">Ø3×55<span>,</span>3 мм</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">направляющая каретки щупа, 32 мм: конец не
@@ -9154,140 +9163,146 @@ guide cheek +1</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">обжимной наконечник троса O в стакане
+пружины привода</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">обратный кулачок: сталь 45 5 мм, закалка;
 профиль – основной через коромысло, в выстое отступ 0,5 мм</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">обратный толкатель с роликом</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø3×17<span>,</span>1 мм (1);
 Ø3×17<span>,</span>2 мм (1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">опора поднятой и повёрнутой головки: на её
 конец кронштейн ложится пазом (смена шрифта)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×28 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось 4 мм, 70 мм (повторители W и O
 слева)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×70 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось 4 мм, запрессована в молоток,
 вращается в стойке</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×24<span>,</span>5 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось 4 мм, запрессована в правую щёку
 двигателя</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×66<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось барабана двигателя каретки; на ней
 внутренний конец пружины</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø6×33<span>,</span>2 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось вилки подъёма: в натяг в кронштейне,
 сзади несёт пружину веса челнока</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×41<span>,</span>2 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось защёлки цикла (на ней пружина)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×13<span>,</span>7 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось катушки ленты</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø5×21 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось качалки «назад на литеру»</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×8<span>,</span>3 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось качалки включателей «назад на литеру»:
 запрессована в стенку качалок</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×11<span>,</span>3 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось качалки забоя</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×11<span>,</span>3 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось качалки спуска</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×6<span>,</span>9 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось качалки, в стойке запорной
 гребёнки</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×8 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось качалки, штифт 2×16,5 с натягом в
 стойке, качалка – на стопорном кольце</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø2×16<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось клавиши (снаружи щеки пружина)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×22 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось коромысел кулачков спуска</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×40 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось коромысла</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø3×10<span>,</span>9 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось коромысла 2 мм</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø2×7<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось кронштейна головки Ø4, запрессована в
 крышку стойки; сверху резьба М4</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×30 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось прижимных роликов 2 мм, 248 мм, концы
 в пазах торцевых стенок, канавки под пружины и стопорные кольца</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×248 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось регулятора 3 мм, 29,9 мм (левым концом
 – в тормозной шайбе)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×29<span>,</span>9 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось ролика</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×4<span>,</span>9 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось ролика Ø1</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: left;">Ø1×2<span>,</span>2 мм (1);
@@ -9296,132 +9311,132 @@ guide cheek +1</td>
 Ø1×3<span>,</span>1 мм (2); Ø1×3<span>,</span>2 мм (6);
 Ø1×3<span>,</span>5 мм (2); Ø1×3<span>,</span>6 мм (1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось ролика Ø1 с головкой Ø2: сквозь ролик
 в натяг в глухое отверстие стенки, головка держит ролик</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1×5<span>,</span>6 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось ролика Ø1×11,8: вставляется снаружи
 сквозь лапку колодки, в натяг в стенки кармана</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1×11<span>,</span>8 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось ролика шнура</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×26<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось ролика: заклёпка Ø1,5 в хвосте клина,
 головка держит ролик</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1<span>,</span>5×7<span>,</span>3 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось ручки завода 8 мм: вращается в правой
 щеке заднего барабана, выходит из стенки в сердцевине кроны</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø8×45<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось рычага 3 мм, вертикальная, с канавками
 под стопорные кольца</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×8<span>,</span>7 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось рычага выбора упора N</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×16 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось рычага запора удара</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×9 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось рычажка запора: в натяг в верхнюю
 плиту кронштейна спуска, сверху кольцо</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×5<span>,</span>6 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось рычажка клина Ø1×4, запрессована в
 щёки M</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1×4 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось с канавкой под кольцо</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×9<span>,</span>1 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось сектора H, 4 мм, консоль в
 кронштейне</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×33 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось собачек памяти (слева на ней пружина
 собачки C)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×22<span>,</span>6 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось собачки 1,5 мм, запрессована в
 шестерню</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1<span>,</span>5×5<span>,</span>3 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось собачки 4 мм, запрессована в правую
 щёку заднего барабана; вдоль оси собачку держат пружина и торец колеса
 завода</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×15<span>,</span>3 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось собачки сектора H</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×24<span>,</span>5 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось собачки тяги Y: штифт 2×9,8 с головкой
 Ø3,8, запрессован в стойку; головка держит собачку</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×9<span>,</span>8 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось спуска</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×80 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось углового рычага тяги O</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×11 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ось углового рычага упоров</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×9<span>,</span>2 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ось угловой качалки подъёма, штифт
 2×13</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×13 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">палец в торце хвоста рычага</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø2<span>,</span>4×5<span>,</span>4 мм (1);
 Ø2<span>,</span>4×8<span>,</span>4 мм (1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">палец вилки 2,4×10,4 с натягом в языке
 вилки, концы ходят в пазах щёчек серьги толкателя; вставляется через
 отверстие в боковине и плече вилки</td>
@@ -9429,216 +9444,211 @@ guide cheek +1</td>
 <td style="text-align: left;">Ø2<span>,</span>4×10<span>,</span>4
 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">палец выходного ползуна</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2<span>,</span>4×6<span>,</span>5 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">палец защёлки 3 мм с буртиком внизу,
 пружина на нём</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: left;">Ø3×16<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">палец плеча вилки 2×3,7: в плече с
 натягом, ходит в канавке муфты</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø2×3<span>,</span>7 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">палец толкателя в пазу угловой качалки
 2,4×7,5, с натягом в толкателе; вставляется через паз качалки после
 того, как толкатель прошёл втулку</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2<span>,</span>4×7<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">первый промежуточный вал передачи</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø6×76 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">плечо вилки: сталь 2 мм, лазерная резка;
 под челноком высота 4 мм, до него 6,5</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">плоская пружина 0,1×2 мм между
 муфтами</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ползун опоры: смещение нуля от ведущей
 планки</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;">длина 12 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ползун разряда: полоса 4×3 мм</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: left;">длина 23 мм (4); длина 25<span>,</span>4
 мм (3)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ползун узла коромысла: полоса 4×3 мм</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">длина 22 мм (1); длина 55 мм (1); длина 8
 мм (3)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">полоса 4×6 мм, 222 мм, с бобышками под
 пружины (запрессованные штифты)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">правый конец вала валика: через стенку в
 ручку</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø6×24 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">прижимная планка рычагов: полоса 3×2 мм,
 308 мм, два винта М3 в кронштейны оси</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">проволочная пружина 0,4 мм: заделана в
 щёку M, ножкой давит внутреннее плечо рычажка вниз – клин выведен</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">проволочная пружина 0,6 мм: заделана в
 конец рычага U, ножкой давит штифт пальца к колесу, 0,15 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">проволочная пружина 0,7 мм на рычаге M,
 ножка на ступице собачки удержания, 0,1 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина кручения 13,3×1,3 мм, 13 витков,
 на оси вилки: несёт вес челнока, 193 Н·мм в покое, 157 Н·мм на верхнем
 ряду</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина кручения 2,1×0,25 мм на оси
 собачки перевода строки, ножка на собачке, 0,2 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина кручения 2×0,2 мм на штифте пальца
 над ушком: ножка на ушке, ножка на рычаге; возвращает сложенный палец на
 упор, 0,02 Н·мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина кручения 3,2×0,3 мм на оси собачки
 тяги Y: опускает её на планку, 0,1 Н на зубе</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина кручения 3,4×0,3 мм на оси
 шептала, ножки на шептале и кронштейне, 0,3 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина кручения 3,6×0,3 мм на оси
 рычажка: выдвигает штырь, когда упор уходит</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина кручения 5,4×0,4 мм на свободном
 конце оси сектора H, ножки на втулке и кронштейне, 0,15 Н·мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина кручения 5×0,4 мм на оси собачек
 рядом с собачкой C, 0,15 Н</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина кручения 6,8×0,6 мм на оси
 собачки, ножки на собачке и щёке, 2 Н·мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина кручения 7,4×0,5 мм на втулке B
 между втулкой C и ступицей сектора B, 0,2 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина кручения 8,6×0,5 мм на втулке C,
 ножка на щеке двигателя, 0,2 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина кручения между рычагом взвода и
 молотком</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина растяжения 1,7×0,15 мм, 305
 витков, с петлями: от ленты возврата упора U к ушку стойки на заднем
 профиле; 0,17 Н + 0,004 Н/мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина растяжения 1,8×0,3 мм: петля на
 оси роликов, петля в канавке бобышки стенки, натяг 1.5 Н</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина растяжения 2,4×0,15 мм: петля на
 шейке стойки средней плиты, петля на шнуре ступицы M; 0,12 Н в нуле
 (1,1–1,5 Н·мм)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина растяжения 2,4×0,2 мм, 10 мм с
 петлями, возврат ползуна разряда, 0,4 Н</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">пружина растяжения 2,4×0,4 мм в тросе O:
-петля в ушке каретки сдвига, петля на шнуре; 2,5 Н + 0,05 Н/мм</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;"></td>
-</tr>
 <tr class="odd">
-<td style="text-align: left;">пружина растяжения 2×0,2 мм: возврат
-каретки сдвига на упор, петли в ушках каретки и блока, около 0,5 Н</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">пружина растяжения 3,4×0,6 мм: петли в
 ушках натяжителя и плиты перед кареткой, 16 Н</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">пружина растяжения 3×0,2 мм, 30 витков:
+возврат каретки сдвига на упор, петли в ушках каретки и блока; 0,3 Н, на
+верхней ступени 0,55</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
@@ -9703,63 +9713,77 @@ guide cheek +1</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">пружина сжатия 3,6×0,2 мм, 9 рабочих
+витков, на тросе сдвига между плечом и упором оболочки; 0,25 Н, на
+верхней ступени 0,7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">пружина сжатия 3,7×0,3 мм на пальце
 защёлки, 0,2 Н</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина сжатия 3×0,15 мм на задней
 направляющей ползунка B: от колодки под стойку, 0,04–0,12 Н</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина сжатия 3×0,3 мм, 7 мм, на тросе
 освобождения между собачкой и упором оболочек, 0,3 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина сжатия 4,2×0,3 мм на направляющей:
 от шплинта к бобышке каретки, держит её на ролике, 0,3 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина сжатия 4,4×0,3 мм на штыре запора
 между направляющей и головкой: выводит штырь, 0,15 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина сжатия 4,4×0,3 мм на штыре запора
 между направляющей и головкой: выводит штырь, 0,25 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина сжатия 4,8×0,4 мм на стержне
 сектора: от верхней плиты на сектор, 0,3 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина сжатия 4,8×0,5 мм, 12 мм, от ушка
 стойки вниз на зажим толкателя взвода, 3 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пружина сжатия 5,2×0,4 мм на стержне
 вилки: от верхней плиты на вилку, 0,4 Н</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пружина сжатия 5,2×0,5 мм на
 направляющей</td>
 <td style="text-align: right;">8</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">пружина сжатия 5×0,4 мм, 26 рабочих
+витков, 44 мм в свободном виде: привод каретки сдвига, внутри неё трос
+O; 2 Н + 0,1 Н/мм</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
@@ -9798,513 +9822,507 @@ guide cheek +1</td>
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">пружина сжатия на тросе сдвига между
-плечом и упором оболочки, около 0,3 Н</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: left;"></td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">пруток 4 мм, 162 мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×162 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">пруток 4 мм, 315 мм, с канавками под
 стопорные кольца</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×315 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">пруток 6 мм – поводок челнока</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø6×122<span>,</span>2 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">резьбовая вставка M2 под установочный
 винт: pivot bracket -148 – lever pivot rod</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">резьбовая вставка M3: base plate 7 – lock
 bail guide -1</td>
 <td style="text-align: right;">60</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">резьбовая вставка M3: key comb tab +1 –
 key comb</td>
 <td style="text-align: right;">171</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">резьбовые втулки М3×3 (Ø3,6) в спицах</td>
 <td style="text-align: right;">14</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ролик на клине ряда: втулка Ø4 на оси
 Ø1,5</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ролик обратной ветви ленты</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ролик троса: шкив с канавкой Ø3 на
 подшипнике 1×3</td>
 <td style="text-align: right;">18</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ролик шнура Ø10 на подшипнике</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">рычаг возврата каретки и перевода строки:
 лист Д16Т 2 мм, рука к пишущему с отгибом вниз; ход около 30° до упора
 рейки, дальше ведёт каретку</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">саморез для пластика 2.2×8 потайной
 (резьба не рисуется: стержень – по внутреннему диаметру): base plate 9 –
 cycle trip post</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">скользящая муфта: латунь, торец по
 войлоку</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">собачка храповика завода, сталь 3 мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">спиральная пружина двигателя каретки:
 лента 13×0,2 мм, 1,47 м, в барабане; внутренний конец на штифте оси,
 наружный на штифте стенки барабана</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">стержень вилки Ø3: вставляется сверху
 сквозь верхнюю плиту кронштейна, запрессован в неё</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×21<span>,</span>7 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">стержень сектора M: квадрат 2,8 мм с
 головкой, вставляется сверху сквозь окно верхней плиты, запрессован в
 гнездо сектора</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">стержень щитка Ø2 с головкой Ø3,5:
 вставляется сверху сквозь отверстие верхней плиты, запрессован в среднюю
 плиту, щиток скользит по нему, головка – его верхний упор</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø2×28 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">стержни выбора: пруток 3 мм</td>
 <td style="text-align: right;">7</td>
 <td style="text-align: left;">Ø3×33<span>,</span>7 мм (2); Ø3×35 мм (1);
 Ø3×45<span>,</span>1 мм (1); Ø3×56<span>,</span>5 мм (1);
 Ø3×78<span>,</span>4 мм (1); Ø3×81<span>,</span>2 мм (1)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">стопорное кольцо DIN 6799 на оси барабана
 над улиткой</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">стопорное кольцо DIN 6799 на оси
 вилки</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">стопорное кольцо DIN 6799 на оси рычага
 возврата</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">стопорное кольцо DIN 6799 на оси собачки
 перевода строки</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">стопорное кольцо DIN 6799 на оси
 шептала</td>
 <td style="text-align: right;">6</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ступенчатый штифт рейки 3 мм с буртиком
 5,2×0,95: запрессовывается в рейку сквозь паз направляющей</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">толкатель взвода; пружина возврата на
 нём</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×86 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">толкатель вилки с вилкой-серьгой</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø4×45 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">толкатель с роликом</td>
 <td style="text-align: right;">5</td>
 <td style="text-align: left;">Ø3×82 мм (2); Ø3×93<span>,</span>4 мм (1);
 Ø3×93<span>,</span>6 мм (1); Ø3×96<span>,</span>5 мм (1)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">тяга 1,5 мм с шаровыми наконечниками и
 пружиной, упорная втулка</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">тяга 2 мм к упору спуска, углепластиковый
 пруток</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×151<span>,</span>4 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">тяга 2 мм, 416 мм, углепластиковый пруток
 (работает на растяжение; не сталь: щупу W вчетверо легче)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×416<span>,</span>1 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">тяга A, задняя часть: накладка с
 отверстием на палец повторителя, передний конец ходит в швеллере
 передней части, заклёпка – в пазу стенки</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">тяга вибратора: кулачок ленты поднимает её
 на 10 мм; приклёпана к перекладине вибратора</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">тяга запорной гребёнки, полоса 3×2,5
 мм</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">тяга от качалки к ведущей планке, палец в
 пазу качалки</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">тяга отвода щупов (полоса 1,5 мм)</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">тяга спуска цикла к защёлке; конец загнут
 вниз в гнездо блока рычага</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">уголок 20×20 для профиля 2020: frame side
 +1 – frame front</td>
 <td style="text-align: right;">16</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">указатель точки печати: проволока 0,8 мм с
 красной бусиной 1,6 мм на головке чтения</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">упор нуля M: стальной штифт 3 мм в мостике
 над линейкой полей</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×24<span>,</span>4 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">упор оболочки троса Ø2,5 в кронштейне
 головки: шнур идёт дальше в оболочке</td>
 <td style="text-align: right;">12</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">упор оболочки троса собачки тяги Y у
 запорной тяги</td>
 <td style="text-align: right;">15</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">установочный винт M2×5 с плоским концом:
 pivot bracket -148 – lever pivot rod</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">фиксатор: лента 65Г 0,3 мм с наконечником,
 на винте М2 к плечу качалки</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">фиксирующий штифт кронштейна: рабочее
 положение головки</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×7<span>,</span>5 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">храповик завода: 20 зубьев, Ø42, сталь 3
 мм, двумя штифтами к колесу завода; ось заднего барабана проходит сквозь
 него свободно</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">чашка звонка Ø10, латунь, на шпильке
 М2</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шайба 0,3 мм на оси спуска</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шайба M3 увеличенная (DIN 9021, Ø9): lever
 keeper – pivot bracket -148</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шайба M4 увеличенная (DIN 9021, Ø12):
 carriage post hi -1 – carriage rod hi</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шайба на ступице колеса спуска</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шайба стопорная 7 мм на оси ручки, снаружи
 щеки</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шайба стопорная 8 мм на оси барабана,
 снаружи левой щеки</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шестерня 12 зубьев m 1, ширина 8 мм,
 сталь, покупная</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шестерня 12 зубьев m 1,5, ширина 10 мм,
 сталь, покупная</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шнур возврата M 0,5 мм: в канавке ступицы
 M (закреплён в ней узлом), от неё к пружине</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">шнур от улитки к ролику (нарисован на
 среднем радиусе улитки)</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">шпилька чашки звонка</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 1,5×1,8 в стенке барабана двигателя
 каретки: наружный конец пружины</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1<span>,</span>5×1<span>,</span>8 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 1,5×6 в оси двигателя каретки,
 выступает на 0,5 мм: внутренний конец пружины</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1<span>,</span>5×6<span>,</span>1 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 1×2,6: подвеска роликов в крыше
 головки</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">Ø1×2<span>,</span>6 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 2×14 сквозь ступицу рычага останова
 и цикловой вал</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×14 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 2×3 мм поперёк нахлёста рычага, в
 натяг, заподлицо с гранями</td>
 <td style="text-align: right;">74</td>
 <td style="text-align: left;">Ø2×3 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 2×9,7 в плите узла: зацеп пружины
 возврата узла</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×9<span>,</span>7 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 3×15,7 сквозь втулку и ось барабана;
 выступает на толщину ленты – на нём внутренний конец пружины</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 3×17,8 сквозь втулку и ось барабана;
 выступает на толщину ленты – на нём внутренний конец пружины</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 3×3,6 в стенке барабана с натягом,
 снаружи заподлицо; на нём наружный конец пружины</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 3×3,7 в стенке барабана с натягом,
 снаружи заподлицо; на нём наружный конец пружины</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт 3×31,6 сквозь ступицу звёздочки и
 ось: полный момент пружины 6,8 Н·м</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø3×31<span>,</span>6 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт 3×8 ГОСТ 3128: в натяг в опору и в
 отверстие Ø3 в бруске гребёнки</td>
 <td style="text-align: right;">4</td>
 <td style="text-align: left;">Ø3×8 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт Ø1,5 в ползуне пальца U, вниз под
 рычаг: по нему щиток выводит палец</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1<span>,</span>5×5<span>,</span>4 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт Ø1,8 в задней половине тяги A: ходит
 в пазу стенки швеллера, держит поджатие пружины; запрессовывается сквозь
 паз, когда задняя половина в швеллере</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1<span>,</span>8×4<span>,</span>3 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт Ø1×2: накладка к ползуну пальца,
 запрессован сверху до клина M</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1×2 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифт пальца звонка 1×7,7: в натяг в палец
 и в ушко над рычагом, вращается в рычаге</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø1×7<span>,</span>7 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифт храповика в колесо завода</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: left;">Ø2×6<span>,</span>3 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штифты 3×5,4 мм в спицах: место кольца
 шрифта</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×5<span>,</span>4 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штифты кодовых гребёнок (22) и ось шептала
 (1)</td>
 <td style="text-align: right;">23</td>
 <td style="text-align: left;">Ø2×5<span>,</span>8 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штырь запора клавиш в упоре полей:
 выступает на 2 мм из правой грани, его вдвигает упор правого поля</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø2×5<span>,</span>5 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штырь запора удара Ø3×22 с головкой Ø7 и
 резиновой втулкой; входит на 6,2 мм перед плечом молотка</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×22 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штырь запора чтения Ø3×18 с головкой Ø7;
 входит на 5 мм перед нижним плечом коромысла</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×18 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">штырь пружины вибратора, запрессован в
 основание П-рамы</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×11<span>,</span>5 мм</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">штырь пружины фиксатора, запрессован в
 основание П-рамы</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Ø3×14 мм</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">щуп упоров: полоса 4×4 мм на плите
 узла</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">щуп: полоса 1,6×1,6×22 мм, лапка под тягу
 отвода; на носу эластомерный наконечник 0,5 мм (отскок от зубца ≤ 0,3
 мм); на хвосте поперечина 13,6×2 мм с двумя отверстиями под прутки
@@ -11549,9 +11567,9 @@ class="math inline">\times</span>0,7 мм) последовательно, це
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">в левой башне на основании: сектор H на
 оси 4 мм с повторителем H, храповик и ступени, собачка с тросом сброса;
-ползунок H; каретка сдвига с пальцем на пруте 3 мм и пружиной привода;
-второе плечо повторителя О; качалка сдвига с фиксатором на валу валика;
-6 тросов (§8.10)</td>
+ползунок H; каретка сдвига с пальцем на пруте 3 мм и пружиной привода
+внутри, со стаканом и скобой; второе плечо повторителя О; качалка сдвига
+с фиксатором на валу валика; 6 тросов (§8.10)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">упоры узла</td>
@@ -11913,8 +11931,8 @@ label="sec:asmorder"></span> Листы показывают, из чего со
 собирают кольцо шрифта с кодовыми гребёнками и челноком); рычаг клавиши
 с кодовой пластиной и её установочными винтами собирается на верстаке
 всегда; если нельзя и так — опора переносится вперёд, к детали. Остаются
-82 деталей, которые держат рукой, пока не встанет то, на чём они стоят,
-из них 45 — не дольше трёх шагов: кулачки и колёса, сквозь которые затем
+89 деталей, которые держат рукой, пока не встанет то, на чём они стоят,
+из них 46 — не дольше трёх шагов: кулачки и колёса, сквозь которые затем
 проходит вал, рычаги до своей оси; остальных (тяги выбора с замками до
 гребёнки, рычаг B до тяги, колесо промежуточного вала, планки рамок до
 каретки ярусов и др.) — дольше: после того, на чём они стоят, им на
@@ -11922,9 +11940,9 @@ label="sec:asmorder"></span> Листы показывают, из чего со
 странице у каждой такой детали сказано, что её держит и через сколько
 шагов это поставят. Готовый порядок проверен заново
 (<code>verify.py</code>): каждый шаг проведён по своему пути сквозь
-детали, поставленные к нему. Итог: 2352 деталей (печатных 622, вставок
-корпуса 33, покупных 1654, из заготовок 42, лента), 91 подузлов,
-2443 шагов; по прямой ставятся 1706, с изгибом — 646, невыполнимых шагов
+детали, поставленные к нему. Итог: 2356 деталей (печатных 624, вставок
+корпуса 33, покупных 1656, из заготовок 42, лента), 92 подузлов,
+2448 шагов; по прямой ставятся 1710, с изгибом — 646, невыполнимых шагов
 — 0. Крепёж (винты, вставки, гайки, Т-гайки, уголки) в поиск не входит:
 он ставится в найденный порядок по своим стыкам — вставка вплавляется в
 деталь до того, как её ставят, Т-гайка заводится в паз до своей детали,
@@ -14690,7 +14708,7 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
-<td style="text-align: left;">сверху</td>
+<td style="text-align: left;">снизу</td>
 </tr>
 <tr class="odd">
 <td style="text-align: right;">1208</td>
@@ -14719,6 +14737,22 @@ style="text-align: left;"><code>U-frame arm and hammer post</code></td>
 <tr class="even">
 <td style="text-align: right;">1211</td>
 <td style="text-align: left;"><code>N wire housing block</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
+качалка листа</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1212</td>
+<td style="text-align: left;"><code>H drive clip</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
+качалка листа</td>
+<td style="text-align: left;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1213</td>
+<td style="text-align: left;"><code>H drive cup</code></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: left;">Высота техты: сектор H, каретка сдвига,
 качалка листа</td>
