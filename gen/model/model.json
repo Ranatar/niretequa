@@ -1,9 +1,9 @@
 {
  "numbers": {
-  "parts": 2380,
-  "unique_print": 453,
+  "parts": 2511,
+  "unique_print": 454,
   "rest_interferences": 0,
-  "contacts": 122,
+  "contacts": 129,
   "contacts_failed": 0,
   "strike": 88,
   "strike_failed": 0,
@@ -71,19 +71,19 @@
    "height": 13.0,
    "scale": 1.55
   },
-  "print_mass_g": 7020.0,
+  "print_mass_g": 7046.0,
   "not_fit": [],
   "fast": {
-   "entries": 507,
-   "parts": 925,
-   "screws": 507,
-   "inserts": 258,
+   "entries": 566,
+   "parts": 982,
+   "screws": 566,
+   "inserts": 257,
    "tnuts": 113,
-   "nuts": 9,
+   "nuts": 8,
    "brackets": 16,
    "grubs": 16,
    "plates": 65,
-   "ears": 413,
+   "ears": 412,
    "pressed": 24,
    "redundant": 23,
    "fails": 0
@@ -385,7 +385,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 49,
-   "vol": 506172.0370832733,
+   "vol": 517089.8890733202,
    "names": [
     "lever k00",
     "lever k01",
@@ -789,7 +789,7 @@
    "mat": "PETG",
    "note": "",
    "qty": 46,
-   "vol": 141038.79803753464,
+   "vol": 137965.4220255425,
    "names": [
     "plate k00",
     "plate k01",
@@ -1956,32 +1956,7 @@
    ]
   },
   {
-   "id": "rod3x33_7_finger",
-   "kind": "buy",
-   "group": "select",
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "qty": 2,
-   "vol": 1413.858606020989,
-   "names": [
-    "selector rod r1",
-    "selector rod r8"
-   ]
-  },
-  {
-   "id": "rod3x56_5_finger",
-   "kind": "buy",
-   "group": "select",
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "qty": 1,
-   "vol": 879.1235168776817,
-   "names": [
-    "selector rod r2"
-   ]
-  },
-  {
-   "id": "rod3x78_4_finger",
+   "id": "rod3x78_5_finger",
    "kind": "buy",
    "group": "select",
    "mat": "сталь",
@@ -1989,7 +1964,43 @@
    "qty": 1,
    "vol": 1054.6235168776818,
    "names": [
+    "selector rod r1"
+   ]
+  },
+  {
+   "id": "rod3x62_4_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 929.7485168776815,
+   "names": [
+    "selector rod r2"
+   ]
+  },
+  {
+   "id": "rod3x49_6_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 811.623516877682,
+   "names": [
     "selector rod r4"
+   ]
+  },
+  {
+   "id": "rod3x33_7_finger",
+   "kind": "buy",
+   "group": "select",
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "qty": 1,
+   "vol": 737.3735168776819,
+   "names": [
+    "selector rod r8"
    ]
   },
   {
@@ -1999,7 +2010,7 @@
    "mat": "PETG",
    "note": "замок отверстия гребёнки тяг выбора: язычок до стержня на лапке под гребёнкой, винт М2 снизу (ред. 0.16b)",
    "qty": 7,
-   "vol": 1692.863110194227,
+   "vol": 1641.18839896505,
    "names": [
     "selector comb keeper l1",
     "selector comb keeper l2",
@@ -2029,7 +2040,7 @@
    "mat": "PETG",
    "note": "гребёнка тяг выбора: отверстия открыты к переднему краю, их закрывают замки; печатается двумя частями, стык под накладкой (ред. 0.16b)",
    "qty": 1,
-   "vol": 29380.00170685323,
+   "vol": 29383.308091708852,
    "names": [
     "selector comb"
    ]
@@ -2041,9 +2052,21 @@
    "mat": "Д16Т",
    "note": "плита 326×188×6 мм из алюминиевого сплава, сверловка по шаблону",
    "qty": 1,
-   "vol": 286053.5429703905,
+   "vol": 285997.96580293885,
    "names": [
     "U-frame base"
+   ]
+  },
+  {
+   "id": "hammer_rod_keeper",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "замок прорези ушка: шип закрывает её сбоку, сверху пластинка на двух винтах М2 (ред. 0.26)",
+   "qty": 1,
+   "vol": 118.16264330516273,
+   "names": [
+    "hammer rod keeper"
    ]
   },
   {
@@ -2053,7 +2076,7 @@
    "mat": "PETG",
    "note": "кронштейн шептала молотка печатается вместе с деталью (ред. 0.16d)",
    "qty": 1,
-   "vol": 38696.31485937321,
+   "vol": 38774.558824330954,
    "names": [
     "U-frame arm and hammer post"
    ]
@@ -2129,7 +2152,7 @@
    "mat": "PETG",
    "note": "плита на каретке ленты: лента на лапке, палец усилителя во втулке, два винта М2 с потайной головкой в отверстия каретки (ред. 0.16d)",
    "qty": 1,
-   "vol": 731.442573967965,
+   "vol": 725.4727124230695,
    "names": [
     "tape clamp"
    ]
@@ -2156,21 +2179,50 @@
    "mat": "сталь",
    "note": "ролик обратной ветви ленты (ред. 0.14)",
    "qty": 1,
-   "vol": 174.80092852645092,
+   "vol": 162.98749096934057,
    "names": [
     "rotate tape idler"
    ]
   },
   {
-   "id": "pin3x4_9",
+   "id": "pin3x14_4",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "ось ролика (ред. 0.14)",
+   "note": "ось ролика: запрессована в плиту рамы U, ступень под роликом (ред. 0.26: стояла на плите, а ролик — на её торце)",
    "qty": 1,
-   "vol": 33.75267873460103,
+   "vol": 83.14327967467696,
    "names": [
     "rotate tape idler post"
+   ]
+  },
+  {
+   "id": "eclip1_5",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 над роликом (ред. 0.26)",
+   "qty": 18,
+   "vol": 72.7760077209867,
+   "names": [
+    "rotate tape idler clip",
+    "rotate lever clip 1",
+    "rotate lever clip 2",
+    "rotate lever clip 3",
+    "rotate amplifier clip",
+    "rotate offset clip",
+    "rotate drive bellcrank clip",
+    "lift lever clip 1",
+    "lift lever clip 2",
+    "lift amplifier clip",
+    "lift offset clip",
+    "lift drive bellcrank clip",
+    "hammer sear clip",
+    "pinch roller shaft clip -1",
+    "pinch roller shaft clip +1",
+    "bell axle clip",
+    "back pawl clip",
+    "read lock axle clip"
    ]
   },
   {
@@ -2204,9 +2256,21 @@
    "mat": "PETG",
    "note": "",
    "qty": 1,
-   "vol": 2982.1326023836737,
+   "vol": 6135.90725309432,
    "names": [
     "rotate guide plate"
+   ]
+  },
+  {
+   "id": "guide_cover_rotate",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "лист 0,6 мм над ползунами: держит их в канавках, пальцы ходят в его прорезях (ред. 0.26)",
+   "qty": 1,
+   "vol": 1039.4696573855758,
+   "names": [
+    "rotate guide cover"
    ]
   },
   {
@@ -2216,7 +2280,7 @@
    "mat": "сталь",
    "note": "ползун разряда: полоса 4×3 мм",
    "qty": 4,
-   "vol": 1023.0000000000002,
+   "vol": 986.2623904929511,
    "names": [
     "rotate bit slider r1",
     "rotate bit slider r2",
@@ -2249,7 +2313,7 @@
    "mat": "сталь",
    "note": "пружина сжатия 3,5×0,3 мм, 17 мм, возврат ползуна разряда, 0,4 Н (ред. 0.16e)",
    "qty": 4,
-   "vol": 220.91357542354058,
+   "vol": 220.91357542354095,
    "names": [
     "rotate slider return spring r1",
     "rotate slider return spring r2",
@@ -2264,7 +2328,7 @@
    "mat": "сталь",
    "note": "пружина сжатия 3,7×0,3 мм на пальце защёлки, 0,2 Н (ред. 0.16e)",
    "qty": 7,
-   "vol": 171.69454985319751,
+   "vol": 171.69454985319763,
    "names": [
     "latch pin spring r1",
     "latch pin spring r2",
@@ -2276,91 +2340,305 @@
    ]
   },
   {
-   "id": "strip4x3x8",
+   "id": "strip4x3x21_5",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "",
-   "qty": 3,
-   "vol": 288.0,
+   "note": "ползун узла: полоса 4×3 мм",
+   "qty": 2,
+   "vol": 497.63119524647567,
    "names": [
     "rotate node slider 1",
-    "rotate node slider 2",
-    "lift node slider 1"
+    "rotate node slider 2"
    ]
   },
   {
-   "id": "strip4x3x22",
+   "id": "strip4x3x36_5",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "",
+   "note": "ползун узла: полоса 4×3 мм",
    "qty": 1,
-   "vol": 264.0,
+   "vol": 419.6311952464755,
    "names": [
     "rotate node slider 3"
    ]
   },
   {
-   "id": "wlever_rotate_1",
-   "kind": "print",
+   "id": "pin2x6",
+   "kind": "buy",
    "group": "uframe",
-   "mat": "PETG",
-   "note": "рычаг с пазами под пальцы 2 мм",
+   "mat": "сталь",
+   "note": "палец в ползуне разряда (ред. 0.26)",
+   "qty": 2,
+   "vol": 35.45474749237677,
+   "names": [
+    "rotate bit pin 0",
+    "lift bit pin 0"
+   ]
+  },
+  {
+   "id": "pin2x5_8",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец в ползуне разряда (ред. 0.26)",
+   "qty": 25,
+   "vol": 434.88187577759163,
+   "names": [
+    "rotate bit pin 1",
+    "lift bit pin 1",
+    "hammer sear pin",
+    "comb pin 0 0",
+    "comb pin 0 1",
+    "comb pin 1 0",
+    "comb pin 1 1",
+    "comb pin 2 0",
+    "comb pin 2 1",
+    "comb pin 3 0",
+    "comb pin 3 1",
+    "comb pin 4 0",
+    "comb pin 4 1",
+    "comb pin 5 0",
+    "comb pin 5 1",
+    "comb pin 6 0",
+    "comb pin 6 1",
+    "comb pin 7 0",
+    "comb pin 7 1",
+    "comb pin 8 0",
+    "comb pin 8 1",
+    "comb pin 9 0",
+    "comb pin 9 1",
+    "comb pin 10 0",
+    "comb pin 10 1"
+   ]
+  },
+  {
+   "id": "pin2x7_8",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец в ползуне узла (ред. 0.26)",
+   "qty": 2,
+   "vol": 47.45274561327127,
+   "names": [
+    "rotate node pin 1",
+    "lift node pin 1"
+   ]
+  },
+  {
+   "id": "pin3x8",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец в ползуне разряда, ступень 3 мм под рычагом (ред. 0.26)",
+   "qty": 6,
+   "vol": 290.70459687989273,
+   "names": [
+    "rotate bit pin 2",
+    "lift bit pin 2",
+    "case deck rest -120 pin",
+    "case deck rest -55 pin",
+    "case deck rest +55 pin",
+    "case deck rest +120 pin"
+   ]
+  },
+  {
+   "id": "pin3x9_8",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец в ползуне узла, ступень 3 мм под рычагом (ред. 0.26)",
+   "qty": 2,
+   "vol": 89.93060660579616,
+   "names": [
+    "rotate node pin 2",
+    "rotate node pin 3"
+   ]
+  },
+  {
+   "id": "pin3x10",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец в ползуне разряда, ступень 3 мм под рычагом (ред. 0.26)",
    "qty": 1,
-   "vol": 279.6984566628255,
+   "vol": 48.916073483943286,
+   "names": [
+    "rotate bit pin 3"
+   ]
+  },
+  {
+   "id": "wlever_rotate_1",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "qty": 1,
+   "vol": 161.9625761237377,
    "names": [
     "rotate summing lever 1"
    ]
   },
   {
    "id": "wlever_rotate_2",
-   "kind": "print",
+   "kind": "cut",
    "group": "uframe",
-   "mat": "PETG",
-   "note": "рычаг с пазами под пальцы 2 мм",
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
    "qty": 1,
-   "vol": 328.33583958711387,
+   "vol": 201.21868624795027,
    "names": [
     "rotate summing lever 2"
    ]
   },
   {
    "id": "wlever_rotate_3",
-   "kind": "print",
+   "kind": "cut",
    "group": "uframe",
-   "mat": "PETG",
-   "note": "рычаг с пазами под пальцы 2 мм",
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
    "qty": 1,
-   "vol": 510.7234503249279,
+   "vol": 372.9007794122372,
    "names": [
     "rotate summing lever 3"
    ]
   },
   {
    "id": "amp_rotate",
-   "kind": "print",
+   "kind": "cut",
    "group": "uframe",
-   "mat": "PETG",
-   "note": "усилитель 6.28: пальцы в пазах; винт нуля на опоре, винт передаточного числа на входе",
+   "mat": "сталь",
+   "note": "усилитель 6.28, лист 1,5 мм: отверстие на выходном пальце, пазы на входном и на пальце опоры",
    "qty": 1,
-   "vol": 719.5976711696437,
+   "vol": 587.1958097873837,
    "names": [
     "rotate amplifier"
    ]
   },
   {
-   "id": "strip4x3x12",
+   "id": "pin3x14_8",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "ползун опоры: смещение нуля от ведущей планки",
-   "qty": 3,
-   "vol": 434.32241655960445,
+   "note": "палец последнего ползуна узла, ступень 3 мм под усилителем (ред. 0.26)",
+   "qty": 2,
+   "vol": 166.4672930788141,
    "names": [
-    "rotate fulcrum slide",
-    "lift fulcrum slide",
-    "lift output slider"
+    "rotate input pin",
+    "lift input pin"
+   ]
+  },
+  {
+   "id": "pin3x7_4",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец в плите каретки ленты, ступень 3 мм под усилителем (ред. 0.26)",
+   "qty": 1,
+   "vol": 35.369079978219055,
+   "names": [
+    "rotate amplifier pin"
+   ]
+  },
+  {
+   "id": "rod2x59_5",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "пруток 2 мм, запрессован в ведущую планку: ходит в двух втулках, несёт планку и не даёт ей повернуться (ред. 0.26)",
+   "qty": 2,
+   "vol": 364.31462761156797,
+   "names": [
+    "rotate bail rod 1",
+    "rotate bail rod 2"
+   ]
+  },
+  {
+   "id": "rod2x23",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "направляющая ползуна опоры, пруток 2 мм, запрессован в кронштейн (ред. 0.26)",
+   "qty": 2,
+   "vol": 140.82750311035414,
+   "names": [
+    "rotate fulcrum rod 1",
+    "rotate fulcrum rod 2"
+   ]
+  },
+  {
+   "id": "fulcrum_slide_rotate",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "ползун опоры усилителя на двух прутках: смещение нуля, его двигает рычаг смещения (ред. 0.26)",
+   "qty": 1,
+   "vol": 504.4796938356711,
+   "names": [
+    "rotate fulcrum slide"
+   ]
+  },
+  {
+   "id": "pin2x7_3",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец ползуна опоры в пазах усилителя и рычага смещения, запрессован в ползун (ред. 0.26)",
+   "qty": 1,
+   "vol": 22.348712450121297,
+   "names": [
+    "rotate fulcrum pin"
+   ]
+  },
+  {
+   "id": "offset_lever_rotate",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "рычаг смещения, лист 1,2 мм: ведущая планка поворачивает его, он сдвигает опору усилителя на 0,396 хода планки (ред. 0.26)",
+   "qty": 1,
+   "vol": 85.86244164582887,
+   "names": [
+    "rotate offset lever"
+   ]
+  },
+  {
+   "id": "pin2x7_7",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "ось рычага смещения, запрессована в стойку (ред. 0.26)",
+   "qty": 2,
+   "vol": 45.86373685270716,
+   "names": [
+    "rotate offset pivot",
+    "lift offset pivot"
+   ]
+  },
+  {
+   "id": "bail_post_rotate",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "передняя втулка прутка ведущей планки на плите рамы U (ред. 0.26)",
+   "qty": 2,
+   "vol": 878.98460528742,
+   "names": [
+    "rotate bail post 1",
+    "rotate bail post 2"
+   ]
+  },
+  {
+   "id": "fulcrum_bracket_rotate",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "кронштейн на плите рамы U: прутки ползуна опоры, стойка рычага смещения, передняя втулка прутка ведущей планки (ред. 0.26)",
+   "qty": 1,
+   "vol": 2299.156856707732,
+   "names": [
+    "rotate fulcrum bracket"
    ]
   },
   {
@@ -2370,7 +2648,7 @@
    "mat": "сталь",
    "note": "ведущая планка 3 мм, ход 12 мм",
    "qty": 2,
-   "vol": 2816.6650937500035,
+   "vol": 3291.1191370114543,
    "names": [
     "rotate drive bail",
     "lift drive bail"
@@ -2408,7 +2686,7 @@
    "mat": "сталь",
    "note": "ось качалки, штифт 2×16,5 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)",
    "qty": 2,
-   "vol": 98.99999999999984,
+   "vol": 97.94999999999975,
    "names": [
     "rotate drive bellcrank axle",
     "lift drive bellcrank axle"
@@ -2421,7 +2699,7 @@
    "mat": "сталь",
    "note": "тяга от качалки к ведущей планке, палец в пазу качалки",
    "qty": 1,
-   "vol": 175.83852697005045,
+   "vol": 201.4979482772699,
    "names": [
     "rotate drive link"
    ]
@@ -2433,19 +2711,31 @@
    "mat": "PETG",
    "note": "",
    "qty": 1,
-   "vol": 3446.1939558256395,
+   "vol": 7991.422427380305,
    "names": [
     "lift guide plate"
    ]
   },
   {
-   "id": "strip4x3x25_4",
+   "id": "guide_cover_lift",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "лист 0,6 мм над ползунами: держит их в канавках, пальцы ходят в его прорезях (ред. 0.26)",
+   "qty": 1,
+   "vol": 1384.1387378609281,
+   "names": [
+    "lift guide cover"
+   ]
+  },
+  {
+   "id": "strip4x3x24_9",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "ползун разряда: полоса 4×3 мм",
    "qty": 3,
-   "vol": 786.6894178803607,
+   "vol": 741.1362107500736,
    "names": [
     "lift bit slider l1",
     "lift bit slider l2",
@@ -2467,51 +2757,173 @@
    ]
   },
   {
-   "id": "strip4x3x55",
+   "id": "strip4x3x24_5",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
-   "note": "",
+   "note": "ползун узла: полоса 4×3 мм",
    "qty": 1,
-   "vol": 660.0,
+   "vol": 284.8155976232378,
+   "names": [
+    "lift node slider 1"
+   ]
+  },
+  {
+   "id": "strip4x3x54_5",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "ползун узла: полоса 4×3 мм",
+   "qty": 1,
+   "vol": 635.6311952464756,
    "names": [
     "lift node slider 2"
    ]
   },
   {
-   "id": "wlever_lift_1",
-   "kind": "print",
+   "id": "pin3x7_8",
+   "kind": "buy",
    "group": "uframe",
-   "mat": "PETG",
-   "note": "рычаг с пазами под пальцы 2 мм",
+   "mat": "сталь",
+   "note": "палец в ползуне узла, ступень 3 мм под рычагом (ред. 0.26)",
    "qty": 1,
-   "vol": 419.1068460550188,
+   "vol": 35.01553406140575,
+   "names": [
+    "lift node pin 2"
+   ]
+  },
+  {
+   "id": "wlever_lift_1",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "qty": 1,
+   "vol": 378.3391236488359,
    "names": [
     "lift summing lever 1"
    ]
   },
   {
    "id": "wlever_lift_2",
-   "kind": "print",
+   "kind": "cut",
    "group": "uframe",
-   "mat": "PETG",
-   "note": "рычаг с пазами под пальцы 2 мм",
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
    "qty": 1,
-   "vol": 487.23083958711385,
+   "vol": 438.6863241550065,
    "names": [
     "lift summing lever 2"
    ]
   },
   {
    "id": "amp_lift",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "усилитель 1.33, лист 1,5 мм: отверстие на выходном пальце, пазы на входном и на пальце опоры",
+   "qty": 1,
+   "vol": 512.2442417446982,
+   "names": [
+    "lift amplifier"
+   ]
+  },
+  {
+   "id": "pin3x15",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец выходного ползуна, ступень 3 мм под усилителем (ред. 0.26)",
+   "qty": 1,
+   "vol": 83.35758239680123,
+   "names": [
+    "lift amplifier pin"
+   ]
+  },
+  {
+   "id": "rod2x48",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "пруток 2 мм, запрессован в ведущую планку: ходит в двух втулках, несёт планку и не даёт ей повернуться (ред. 0.26)",
+   "qty": 2,
+   "vol": 293.90087605639064,
+   "names": [
+    "lift bail rod 1",
+    "lift bail rod 2"
+   ]
+  },
+  {
+   "id": "rod2x22_5",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "направляющая ползуна опоры, пруток 2 мм, запрессован в кронштейн (ред. 0.26)",
+   "qty": 2,
+   "vol": 137.76603565143262,
+   "names": [
+    "lift fulcrum rod 1",
+    "lift fulcrum rod 2"
+   ]
+  },
+  {
+   "id": "fulcrum_slide_lift",
    "kind": "print",
    "group": "uframe",
    "mat": "PETG",
-   "note": "усилитель 1.33: пальцы в пазах; винт нуля на опоре, винт передаточного числа на входе",
+   "note": "ползун опоры усилителя на двух прутках: смещение нуля, его двигает рычаг смещения (ред. 0.26)",
    "qty": 1,
-   "vol": 687.9688473508077,
+   "vol": 603.5701261288879,
    "names": [
-    "lift amplifier"
+    "lift fulcrum slide"
+   ]
+  },
+  {
+   "id": "pin2x11_3",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "палец ползуна опоры в пазах усилителя и рычага смещения, запрессован в ползун (ред. 0.26)",
+   "qty": 1,
+   "vol": 34.59458228580405,
+   "names": [
+    "lift fulcrum pin"
+   ]
+  },
+  {
+   "id": "offset_lever_lift",
+   "kind": "cut",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "рычаг смещения, лист 1,2 мм: ведущая планка поворачивает его, он сдвигает опору усилителя на 0,571 хода планки (ред. 0.26)",
+   "qty": 1,
+   "vol": 92.77302409231426,
+   "names": [
+    "lift offset lever"
+   ]
+  },
+  {
+   "id": "bail_post_lift",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "передняя втулка прутка ведущей планки на плите рамы U (ред. 0.26)",
+   "qty": 1,
+   "vol": 532.0080074348166,
+   "names": [
+    "lift bail post 2"
+   ]
+  },
+  {
+   "id": "fulcrum_bracket_lift",
+   "kind": "print",
+   "group": "uframe",
+   "mat": "PETG",
+   "note": "кронштейн на плите рамы U: прутки ползуна опоры, стойка рычага смещения, передняя втулка прутка ведущей планки (ред. 0.26)",
+   "qty": 1,
+   "vol": 3290.781662288309,
+   "names": [
+    "lift fulcrum bracket"
    ]
   },
   {
@@ -2524,6 +2936,18 @@
    "vol": 612.2326041789696,
    "names": [
     "lift drive bellcrank"
+   ]
+  },
+  {
+   "id": "strip4x3x12",
+   "kind": "buy",
+   "group": "uframe",
+   "mat": "сталь",
+   "note": "",
+   "qty": 1,
+   "vol": 121.85559762323791,
+   "names": [
+    "lift output slider"
    ]
   },
   {
@@ -2767,40 +3191,6 @@
    ]
   },
   {
-   "id": "pin2x5_8",
-   "kind": "buy",
-   "group": "uframe",
-   "mat": "сталь",
-   "note": "ось шептала (ред. 0.14; 0.16h: на 0,4 мм длиннее — под кольцо)",
-   "qty": 23,
-   "vol": 399.67500000000325,
-   "names": [
-    "hammer sear pin",
-    "comb pin 0 0",
-    "comb pin 0 1",
-    "comb pin 1 0",
-    "comb pin 1 1",
-    "comb pin 2 0",
-    "comb pin 2 1",
-    "comb pin 3 0",
-    "comb pin 3 1",
-    "comb pin 4 0",
-    "comb pin 4 1",
-    "comb pin 5 0",
-    "comb pin 5 1",
-    "comb pin 6 0",
-    "comb pin 6 1",
-    "comb pin 7 0",
-    "comb pin 7 1",
-    "comb pin 8 0",
-    "comb pin 8 1",
-    "comb pin 9 0",
-    "comb pin 9 1",
-    "comb pin 10 0",
-    "comb pin 10 1"
-   ]
-  },
-  {
    "id": "tube2_7x2_1x1_9",
    "kind": "buy",
    "group": "uframe",
@@ -2813,30 +3203,13 @@
    ]
   },
   {
-   "id": "eclip1_5",
-   "kind": "buy",
-   "group": "uframe",
-   "mat": "сталь",
-   "note": "стопорное кольцо DIN 6799 на оси шептала (ред. 0.16h)",
-   "qty": 6,
-   "vol": 27.826899592807987,
-   "names": [
-    "hammer sear clip",
-    "pinch roller shaft clip -1",
-    "pinch roller shaft clip +1",
-    "bell axle clip",
-    "back pawl clip",
-    "read lock axle clip"
-   ]
-  },
-  {
    "id": "spring_t_3_4",
    "kind": "buy",
    "group": "uframe",
    "mat": "сталь",
    "note": "пружина кручения 3,4×0,3 мм на оси шептала, ножки на шептале и кронштейне, 0,3 Н (ред. 0.16e)",
    "qty": 1,
-   "vol": 5.5664592260943815,
+   "vol": 5.566459279725001,
    "names": [
     "hammer sear spring"
    ]
@@ -3551,7 +3924,7 @@
    "mat": "PETG",
    "note": "головка чтения: четыре паза щупов, пружины, тяга отвода; в крыше — отверстия тросов и ушко ролика тяги (ред. 0.17a)",
    "qty": 1,
-   "vol": 2813.999889950916,
+   "vol": 2814.8100255824365,
    "names": [
     "reading head"
    ]
@@ -3662,7 +4035,7 @@
    "mat": "PETG",
    "note": "подвеска роликов тросов под крышей головки, за поперечинами щупов; ставится после щупов (ред. 0.17a)",
    "qty": 2,
-   "vol": 22.938324542505782,
+   "vol": 28.163614785532282,
    "names": [
     "reading cord hanger -1",
     "reading cord hanger +1"
@@ -3674,13 +4047,14 @@
    "group": "reader",
    "mat": "сталь",
    "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
-   "qty": 4,
-   "vol": 7.505338494401776,
+   "qty": 5,
+   "vol": 9.358857147566724,
    "names": [
     "reading cord hanger pin -1 0",
     "reading cord hanger pin -1 1",
     "reading cord hanger pin +1 0",
-    "reading cord hanger pin +1 1"
+    "reading cord hanger pin +1 1",
+    "read pulley pin A W"
    ]
   },
   {
@@ -3690,7 +4064,7 @@
    "mat": "PETG",
    "note": "рамка роликов тросов на кронштейне головки: две щёки по полосам, верх и основание на кронштейне (ред. 0.17a)",
    "qty": 1,
-   "vol": 6711.928160550592,
+   "vol": 6734.442334466204,
    "names": [
     "reading cord frame"
    ]
@@ -3725,15 +4099,43 @@
    ]
   },
   {
-   "id": "pin1x2_2",
+   "id": "eclip0_8",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 на оси ролика (ред. 0.26)",
+   "qty": 15,
+   "vol": 12.09140859485281,
+   "names": [
+    "read pulley clip A W",
+    "read pulley clip C W",
+    "read pulley clip D W",
+    "read pulley clip A B",
+    "read pulley clip C B",
+    "read pulley clip D B",
+    "read pulley clip A C",
+    "read pulley clip C C",
+    "read pulley clip D C",
+    "read pulley clip A H",
+    "read pulley clip C H",
+    "read pulley clip D H",
+    "read pulley clip A R",
+    "read pulley clip C R",
+    "read pulley clip D R"
+   ]
+  },
+  {
+   "id": "pin1x3_9",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 1,
-   "vol": 1.6585186531649776,
+   "qty": 3,
+   "vol": 8.5388482477861,
    "names": [
-    "read pulley pin A W"
+    "read pulley pin C W",
+    "read pulley pin C B",
+    "read pulley pin C R"
    ]
   },
   {
@@ -3742,28 +4144,16 @@
    "group": "reader",
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 2,
-   "vol": 5.2766316724879125,
-   "names": [
-    "read pulley pin C W",
-    "read pulley pin C B"
-   ]
-  },
-  {
-   "id": "pin1x3_2",
-   "kind": "buy",
-   "group": "reader",
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 6,
-   "vol": 14.351141009169751,
+   "qty": 7,
+   "vol": 18.053053615963464,
    "names": [
     "read pulley pin D W",
     "read pulley pin D B",
+    "read pulley pin C C",
     "read pulley pin D C",
+    "read pulley pin C H",
     "read pulley pin D H",
-    "read pulley pin D R",
-    "read slide pulley pin C"
+    "read pulley pin D R"
    ]
   },
   {
@@ -3790,27 +4180,28 @@
    ]
   },
   {
-   "id": "pin1x2_5",
+   "id": "pin1x2_9",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
    "qty": 1,
-   "vol": 1.8933935465267515,
+   "vol": 2.0883935465267425,
    "names": [
     "read pulley pin A B"
    ]
   },
   {
-   "id": "pin1x2_3",
+   "id": "pin1x2_7",
    "kind": "buy",
    "group": "reader",
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 1,
-   "vol": 1.7624999999999833,
+   "qty": 2,
+   "vol": 3.9149999999999245,
    "names": [
-    "read pulley pin A C"
+    "read pulley pin A C",
+    "read pulley pin A H"
    ]
   },
   {
@@ -3819,47 +4210,10 @@
    "group": "reader",
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 2,
-   "vol": 4.688053615963458,
-   "names": [
-    "read pulley pin C C",
-    "read pulley pin C H"
-   ]
-  },
-  {
-   "id": "pin1x2_4",
-   "kind": "buy",
-   "group": "reader",
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
    "qty": 1,
-   "vol": 1.7624999999999689,
-   "names": [
-    "read pulley pin A H"
-   ]
-  },
-  {
-   "id": "pin1x2_8",
-   "kind": "buy",
-   "group": "reader",
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 1,
-   "vol": 2.0666704348802494,
+   "vol": 2.261670434880262,
    "names": [
     "read pulley pin A R"
-   ]
-  },
-  {
-   "id": "pin1x3_6",
-   "kind": "buy",
-   "group": "reader",
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "qty": 1,
-   "vol": 2.6772165752981616,
-   "names": [
-    "read pulley pin C R"
    ]
   },
   {
@@ -4007,6 +4361,18 @@
    "vol": 8.66983247131399,
    "names": [
     "read slide pulley pin B"
+   ]
+  },
+  {
+   "id": "pin1x3_2",
+   "kind": "buy",
+   "group": "reader",
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "qty": 1,
+   "vol": 2.351141009169903,
+   "names": [
+    "read slide pulley pin C"
    ]
   },
   {
@@ -4337,7 +4703,7 @@
    "mat": "сталь",
    "note": "пружина кручения 3,6×0,3 мм на оси рычажка: выдвигает штырь, когда упор уходит (ред. 0.17)",
    "qty": 3,
-   "vol": 24.580412014539142,
+   "vol": 24.580404085934603,
    "names": [
     "margin lock spring",
     "bell spring",
@@ -4568,7 +4934,7 @@
    "mat": "PETG",
    "note": "рейка перевода строки m1 поверх шестерни; в ней с натягом ступенчатый штифт, который висит буртиком на направляющей и идёт в паз рычага; концы паза — упоры хода (ред. 0.16b)",
    "qty": 1,
-   "vol": 1792.726688471631,
+   "vol": 1723.3779886211412,
    "names": [
     "line space rack"
    ]
@@ -4604,7 +4970,7 @@
    "mat": "PETG",
    "note": "направляющая рейки над шестерней, на верхней кромке левой стенки, два винта М3; паз штифта рейки — упоры хода (ред. 0.16b); кронштейн оси рычага возврата печатается вместе с деталью (ред. 0.16d)",
    "qty": 1,
-   "vol": 6878.36526056344,
+   "vol": 6876.3814296500595,
    "names": [
     "line space guide"
    ]
@@ -4663,13 +5029,27 @@
    "group": "carriage",
    "mat": "сталь",
    "note": "стопорное кольцо DIN 6799 на оси рычага возврата (ред. 0.16h)",
-   "qty": 4,
-   "vol": 45.05694179802785,
+   "qty": 6,
+   "vol": 68.90097129177312,
    "names": [
     "return lever clip",
     "return lever pivot clip",
+    "return rocker clip rotate",
+    "return rocker clip lift",
     "carriage motor pulley clip",
     "stop carrier rod clip 0"
+   ]
+  },
+  {
+   "id": "rod1_2x47_1",
+   "kind": "buy",
+   "group": "carriage",
+   "mat": "сталь",
+   "note": "направляющий пруток пружины 1,2 мм, запрессован в заднюю стенку направляющей, входит в отверстие рейки (ред. 0.26)",
+   "qty": 1,
+   "vol": 51.87764024375146,
+   "names": [
+    "return lever spring rod"
    ]
   },
   {
@@ -4679,7 +5059,7 @@
    "mat": "сталь",
    "note": "пружина сжатия 2,6 мм за рейкой, в направляющей: возврат рейки и рычага, поджатие 1.5 Н (ред. 0.16b)",
    "qty": 1,
-   "vol": 113.24107768288948,
+   "vol": 113.24107768288977,
    "names": [
     "return lever spring"
    ]
@@ -4752,7 +5132,7 @@
    "mat": "PETG",
    "note": "кронштейн спуска: передняя стойка слева, задняя стойка с направляющей собачки, плиты 50 и 98 мм; с ним одной деталью стойка пружины возврата M (ред. 0.18g)",
    "qty": 1,
-   "vol": 38654.073428871925,
+   "vol": 38835.87342887193,
    "names": [
     "escapement bracket"
    ]
@@ -5457,6 +5837,43 @@
    "vol": 9222.2540969266,
    "names": [
     "esc follower bracket"
+   ]
+  },
+  {
+   "id": "tube4x2_1x6_8",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысел спуска (ред. 0.26)",
+   "qty": 1,
+   "vol": 60.78091488264354,
+   "names": [
+    "esc follower spacer 0"
+   ]
+  },
+  {
+   "id": "tube4x2_1x6_3",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысел спуска (ред. 0.26)",
+   "qty": 2,
+   "vol": 112.62345992960411,
+   "names": [
+    "esc follower spacer 1",
+    "esc follower spacer 2"
+   ]
+  },
+  {
+   "id": "tube4x2_1x1_3",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысел спуска (ред. 0.26)",
+   "qty": 1,
+   "vol": 11.619880786387707,
+   "names": [
+    "esc follower spacer 3"
    ]
   },
   {
@@ -6449,6 +6866,19 @@
    ]
   },
   {
+   "id": "tube6x3_1x3_9",
+   "kind": "buy",
+   "group": "drive",
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысла (ред. 0.26)",
+   "qty": 2,
+   "vol": 157.51392521239956,
+   "names": [
+    "return rocker spacer rotate",
+    "return rocker spacer lift"
+   ]
+  },
+  {
    "id": "ret_post",
    "kind": "print",
    "group": "drive",
@@ -6462,13 +6892,13 @@
    ]
   },
   {
-   "id": "pin3x10_9",
+   "id": "pin3x11_3",
    "kind": "buy",
    "group": "drive",
    "mat": "сталь",
    "note": "ось коромысла (ред. 0.14)",
    "qty": 2,
-   "vol": 147.15000000000003,
+   "vol": 149.76749999999979,
    "names": [
     "return rocker pin rotate",
     "return rocker pin lift"
@@ -7447,21 +7877,6 @@
    ]
   },
   {
-   "id": "pin3x8",
-   "kind": "buy",
-   "group": "case",
-   "mat": "сталь",
-   "note": "штифт 3×8 ГОСТ 3128: в натяг в опору и в отверстие Ø3 в бруске гребёнки (ред. 0.17)",
-   "qty": 4,
-   "vol": 220.4256570422927,
-   "names": [
-    "case deck rest -120 pin",
-    "case deck rest -55 pin",
-    "case deck rest +55 pin",
-    "case deck rest +120 pin"
-   ]
-  },
-  {
    "id": "case_tower_front",
    "kind": "print",
    "group": "case",
@@ -7930,8 +8345,8 @@
    "group": "keys",
    "mat": "сталь",
    "note": "винт M3×6 с цилиндрической головкой: key comb tab +1 — key comb (ред. 0.16b, fasteners.py)",
-   "qty": 19,
-   "vol": 2053.69299887476,
+   "qty": 18,
+   "vol": 1945.6038936708258,
    "names": [
     "screw M3 0034",
     "screw M3 0136",
@@ -7941,7 +8356,6 @@
     "screw M3 0140",
     "screw M3 0141",
     "screw M3 0142",
-    "screw M3 0191",
     "screw M3 0195",
     "screw M3 0196",
     "screw M3 0197",
@@ -8240,13 +8654,12 @@
    "group": "levers",
    "mat": "латунь",
    "note": "резьбовая вставка M2 под установочный винт: pivot bracket -148 — lever pivot rod (ред. 0.16b, fasteners.py)",
-   "qty": 14,
-   "vol": 273.80940197120765,
+   "qty": 13,
+   "vol": 254.25158754469277,
    "names": [
     "insert M2 0037",
     "insert M2 0038",
     "insert M2 0039",
-    "insert M2 0044",
     "insert M2 0046",
     "insert M2 0047",
     "insert M2 0132",
@@ -8265,8 +8678,8 @@
    "group": "select",
    "mat": "сталь",
    "note": "винт M3×8 с цилиндрической головкой: selector comb — selector post -1 (ред. 0.16b, fasteners.py)",
-   "qty": 165,
-   "vol": 20107.841946897857,
+   "qty": 172,
+   "vol": 20960.901908281397,
    "names": [
     "screw M3 0040",
     "screw M3 0041",
@@ -8432,7 +8845,14 @@
     "screw M3 0451",
     "screw M3 0452",
     "screw M3 0493",
-    "screw M3 0494"
+    "screw M3 0494",
+    "screw M3 0512",
+    "screw M3 0513",
+    "screw M3 0514",
+    "screw M3 0515",
+    "screw M3 0516",
+    "screw M3 0517",
+    "screw M3 0518"
    ]
   },
   {
@@ -8474,26 +8894,20 @@
    ]
   },
   {
-   "id": "screwM2x6",
+   "id": "screwPTM2x5",
    "kind": "buy",
    "group": "select",
    "mat": "сталь",
-   "note": "винт M2×6 с цилиндрической головкой: selector comb — selector comb keeper r1 (ред. 0.16b, fasteners.py)",
-   "qty": 12,
-   "vol": 475.95312910230933,
+   "note": "винт для пластика M2×5 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper r1 — selector comb (ред. 0.16b, fasteners.py)",
+   "qty": 6,
+   "vol": 186.5439112412864,
    "names": [
     "screw M2 0044",
-    "screw M2 0180",
-    "screw M2 0181",
-    "screw M2 0358",
-    "screw M2 0359",
-    "screw M2 0369",
-    "screw M2 0370",
-    "screw M2 0378",
-    "screw M2 0379",
-    "screw M2 0380",
-    "screw M2 0381",
-    "screw M2 0382"
+    "screw M2 0371",
+    "screw M2 0372",
+    "screw M2 0377",
+    "screw M2 0565",
+    "screw M2 0566"
    ]
   },
   {
@@ -8502,8 +8916,8 @@
    "group": "select",
    "mat": "сталь",
    "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
-   "qty": 7,
-   "vol": 320.4998697345701,
+   "qty": 8,
+   "vol": 366.2855654109373,
    "names": [
     "screw M2 0045",
     "screw M2 0186",
@@ -8511,7 +8925,8 @@
     "screw M2 0361",
     "screw M2 0418",
     "screw M2 0419",
-    "screw M2 0420"
+    "screw M2 0420",
+    "screw M2 0510"
    ]
   },
   {
@@ -8699,8 +9114,8 @@
    "group": "frame",
    "mat": "сталь",
    "note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
-   "qty": 28,
-   "vol": 3797.984745358193,
+   "qty": 31,
+   "vol": 4204.9116823608565,
    "names": [
     "screw M3 0144",
     "screw M3 0145",
@@ -8727,9 +9142,12 @@
     "screw M3 0166",
     "screw M3 0167",
     "screw M3 0170",
+    "screw M3 0191",
     "screw M3 0192",
     "screw M3 0408",
-    "screw M3 0412"
+    "screw M3 0412",
+    "screw M3 0508",
+    "screw M3 0511"
    ]
   },
   {
@@ -8786,11 +9204,10 @@
    "group": "carriage",
    "mat": "сталь",
    "note": "гайка M3: carriage end plate +1 — paper guide cheek +1 (ред. 0.16b, fasteners.py)",
-   "qty": 3,
-   "vol": 139.02456010973546,
+   "qty": 2,
+   "vol": 92.68304007315703,
    "names": [
     "nut M3 0168",
-    "nut M3 0192",
     "nut M3 0414"
    ]
   },
@@ -8806,6 +9223,28 @@
     "screw M3 0169",
     "screw M3 0190",
     "screw M3 0387"
+   ]
+  },
+  {
+   "id": "screwM2x6",
+   "kind": "buy",
+   "group": "sectors",
+   "mat": "сталь",
+   "note": "винт M2×6 с цилиндрической головкой: pm-u detent — pm-u bracket (ред. 0.16b, fasteners.py)",
+   "qty": 11,
+   "vol": 436.2903683437834,
+   "names": [
+    "screw M2 0180",
+    "screw M2 0181",
+    "screw M2 0358",
+    "screw M2 0359",
+    "screw M2 0369",
+    "screw M2 0370",
+    "screw M2 0378",
+    "screw M2 0379",
+    "screw M2 0380",
+    "screw M2 0381",
+    "screw M2 0382"
    ]
   },
   {
@@ -8936,20 +9375,6 @@
    ]
   },
   {
-   "id": "screwPTM2x5",
-   "kind": "buy",
-   "group": "select",
-   "mat": "сталь",
-   "note": "винт для пластика M2×5 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper l4 — selector comb (ред. 0.16b, fasteners.py)",
-   "qty": 3,
-   "vol": 93.27195562064325,
-   "names": [
-    "screw M2 0371",
-    "screw M2 0372",
-    "screw M2 0377"
-   ]
-  },
-  {
    "id": "screwM2x12",
    "kind": "buy",
    "group": "uframe",
@@ -8968,10 +9393,56 @@
    "group": "carriage",
    "mat": "сталь",
    "note": "винт для пластика M2×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper guide cheek -1 — paper guide (ред. 0.16b, fasteners.py)",
-   "qty": 1,
-   "vol": 36.96866939467564,
+   "qty": 47,
+   "vol": 1737.5274615497553,
    "names": [
-    "screw M2 0389"
+    "screw M2 0389",
+    "screw M2 0519",
+    "screw M2 0520",
+    "screw M2 0521",
+    "screw M2 0522",
+    "screw M2 0523",
+    "screw M2 0524",
+    "screw M2 0525",
+    "screw M2 0526",
+    "screw M2 0527",
+    "screw M2 0528",
+    "screw M2 0529",
+    "screw M2 0530",
+    "screw M2 0531",
+    "screw M2 0532",
+    "screw M2 0533",
+    "screw M2 0534",
+    "screw M2 0535",
+    "screw M2 0536",
+    "screw M2 0537",
+    "screw M2 0538",
+    "screw M2 0539",
+    "screw M2 0540",
+    "screw M2 0541",
+    "screw M2 0542",
+    "screw M2 0543",
+    "screw M2 0544",
+    "screw M2 0545",
+    "screw M2 0546",
+    "screw M2 0547",
+    "screw M2 0548",
+    "screw M2 0549",
+    "screw M2 0550",
+    "screw M2 0551",
+    "screw M2 0552",
+    "screw M2 0553",
+    "screw M2 0554",
+    "screw M2 0555",
+    "screw M2 0556",
+    "screw M2 0557",
+    "screw M2 0558",
+    "screw M2 0559",
+    "screw M2 0560",
+    "screw M2 0561",
+    "screw M2 0562",
+    "screw M2 0563",
+    "screw M2 0564"
    ]
   },
   {
@@ -9005,10 +9476,11 @@
    "group": "drive",
    "mat": "сталь",
    "note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
-   "qty": 1,
-   "vol": 51.90863059420869,
+   "qty": 2,
+   "vol": 103.81726118841743,
    "names": [
-    "screw M2 0423"
+    "screw M2 0423",
+    "screw M2 0509"
    ]
   },
   {

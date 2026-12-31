@@ -349,6 +349,10 @@ def lever_mesh(k):
     body = box(x - t, x + t, y_front, P.LEVER_TAIL_Y, P.LEVER_Z0, P.LEVER_Z1)
     # rev. 0.14b: no riser; a slot for the stem's pin (the stem is guided by the comb, the lever by the stem)
     body = body - box(x - SLOT_X, x + SLOT_X, k['y'] - SLOT_Y, k['y'] + SLOT_Y, P.LEVER_Z1 - PIN_H - 0.5, P.LEVER_Z1 + 1)
+    if plate_lugs(k):                # rev. 0.26: rows whose plate stands before the key: a tongue forward over the strap, for the plate's M2
+        yf = plate_screw_y(k) - 4.0
+        if yf < y_front - 0.01:
+            body = body + box(x - t, x + t, yf, y_front + 1.0, P.LEVER_Z0, P.LEVER_Z0 + 6.5)
     if has_return_spring(k):         # boss for the return spring
         body = body + zcyl(x, KRS_Y, P.LEVER_Z0 - 3.0, P.LEVER_Z0 + 0.5, 1.2, 16)
     body = body - cyl((x - 3, P.LEVER_PIVOT_Y, zc), (x + 3, P.LEVER_PIVOT_Y, zc), 2.15, 16)
@@ -598,6 +602,13 @@ def plate_zone(k):
     return P.ZONE_A if k['n'] % 2 == 0 else P.ZONE_B
 
 
+def plate_screw_y(k):
+    """rev. 0.26: where the plate's M2 stands: in its boss, 4 mm or more off its set screws, as near the key as that allows"""
+    zone = plate_zone(k); lugs = [bar_y(zone, bail_slot(b), t) for b, t, _ in plate_lugs(k)]
+    ys = [y for y in np.arange(zone[0] + 2.5, zone[1] - 2.4, 0.5) if min(abs(y - v) for v in lugs) >= 4.2]
+    return float(min(ys, key=lambda y: abs(y - k['y'])))
+
+
 def plate_mesh(k):
     x = k['lx']; zone = plate_zone(k)
     y0, y1 = zone[0] - 1, zone[1] + 1
@@ -609,7 +620,9 @@ def plate_mesh(k):
     t = P.LEVER_T / 2
     ys0, ys1 = min(y0, ya - 4), max(y1, ya + 4)
     m = m + box(x - t, x + t, ys0, ys1, P.LEVER_Z0 - 3.0, P.LEVER_Z0)
-    holes = [zcyl(x, ya, P.LEVER_Z0 - 4, P.LEVER_Z0 + 1, 0.8, 10)]
+    # rev. 0.26: the screw goes up through the boss, its head sunk (at the key it stood in the neighbours' bosses, 4.75 mm away)
+    yk = plate_screw_y(k)
+    holes = [zcyl(x, yk, P.LEVER_Z0 - 4, P.LEVER_Z0 + 1, 0.8, 10), zcyl(x, yk, P.BOSS_Z[0] - 1, P.LEVER_Z0 - 3.0, 2.1, 16)]
     for bail, tier, gap in plate_lugs(k):
         yb = bar_y(zone, bail_slot(bail), tier)
         holes.append(zcyl(x, yb, P.BOSS_Z[0] - 1, P.BOSS_Z[1] + 1, 1.25, 12))
@@ -1434,12 +1447,36 @@ def tree_nodes(name, bits, f):
     return y, n, yF, yo
 
 
-def _lever(x0, y0, x1, y1, z, w=5.0, pad=3.0):
-    """Slotted lever between pins (x0, y0) and (x1, y1) at layer z (pins slide along the slots)."""
-    L = math.hypot(x1 - x0, y1 - y0)
-    m = box(-pad, L + pad, -w / 2, w / 2, *z)
-    a = math.degrees(math.atan2(y1 - y0, x1 - x0))
+def slot_lever(ds, tan, z, w=5.0):
+    """rev. 0.26: a flat steel lever that turns on a pin at the origin, with slots along X for the pins at the distances ds (their way
+    is across it: at the steepest turn, of tangent tan, they stand farther out). Until then the levers of the trees had no slots
+    and were drawn anew between their pins in every pose"""
+    out = [d * math.hypot(1.0, tan) for d in ds]; r = 1.05
+    ends = [-2.4, 2.4] + [d + math.copysign(r + 1.2, d) for d in out]
+    if min(out) > 0 or max(out) < 0:                    # the pin at the lever's end: the end round it (its corners swept 0.6 mm out)
+        ends = [0.0] + ends[2:]
+    m = box(min(ends), max(ends), -w / 2, w / 2, *z) + zcyl(0, 0, *z, 2.4, 24) - zcyl(0, 0, z[0] - 1, z[1] + 1, r, 16)
+    for d, e in zip(ds, out):
+        a, b = sorted((d, e)); a -= 0.05; b += 0.05
+        r = 1.03
+        m = m - box(a, b, -r, r, z[0] - 1, z[1] + 1) - zcyl(a, 0, z[0] - 1, z[1] + 1, r, 16) - zcyl(b, 0, z[0] - 1, z[1] + 1, r, 16)
+    return m
+
+
+def laid(m, x0, y0, x1, y1):
+    """a lever of slot_lever() put on its pin (x0, y0), its far pin at (x1, y1)"""
+    a = math.degrees(math.atan((y1 - y0) / (x1 - x0)))
     return rotz(m, a, 0, 0).translate((x0, y0, 0))
+
+
+def tree_pin(x, y, top, shoulder=None):
+    """a pin of 2 mm pressed in a slider; shoulder: 3 mm thick up to there (its lever lies on it)"""
+    m = zcyl(x, y, SL_Z[0], top, 1.0, 16)
+    return m + zcyl(x, y, SL_Z[1], shoulder, 1.5, 16) if shoulder else m
+
+
+def tree_clip(x, y, z):
+    return zcyl(x, y, z + 0.05, z + 0.45, 1.9, 16) - zcyl(x, y, z - 1, z + 1, 0.75, 12)
 
 
 LIFT_BC_H = 22.0          # rev. 0.9b: arms of the lift bellcrank
@@ -1459,6 +1496,96 @@ def row_incline_normal():
     n = math.hypot(nx, nz)
     nx, nz = nx / n, nz / n
     return (-nx, -nz) if nx > 0 else (nx, nz)
+
+
+# rev. 0.26: what carries the drive bails and moves the fulcrum slides. Until then a bail hung on one pin at one of its ends
+# and a fulcrum slide lay on the amplifier's end: both moved in the model because the formula moved them.
+# * a bail has two rods of 2 mm pressed through it, along its way; each runs in two bushes (one on the guide plate beside the
+#   bail's place at full stroke, one far in front), 30..46 mm apart: they carry it and keep it from turning, whichever pins it pushes;
+# * the fulcrum slide runs on two rods of 2 mm; a flat lever on a post turns it by the bail: slots on one line through its
+#   pivot, so the slide goes exactly offset_ratio of the bail's stroke (rotate: the same way, lift: the other way)
+BAIL_ROD = {'rotate': dict(x=(58.0, 96.5), z=Z_B0 + 11.3, back=(6.2, 8.2), front=((-34.0, -29.0), (-34.0, -29.0)), y=((-35.0, 24.5), (-35.0, 24.5))),
+            'lift': dict(x=(-65.0, -112.0), z=Z_B0 + 11.3, back=(7.0, 9.7), front=((-25.5, -20.0), (-25.5, -20.0)), y=((-38.0, 10.0), (-38.0, 10.0)))}
+FS_ROD_Z = FS_Z[0] + 2.0
+OFFSET = {'rotate': dict(xb=122.0, z=(Z_B0 + 11.4, Z_B0 + 12.6), rods=(108.5, 117.5), rod_y=(-31.0, -8.0), slide=(106.4, 119.6, -20.2, -9.0)),
+          'lift': dict(xb=-44.0, z=(Z_B0 + 7.4, Z_B0 + 8.6), rods=(-61.0, -51.0), rod_y=(-42.5, -20.0), slide=(-63.0, -48.5, -38.2, -26.2))}
+COVER_Z = (SL_Z[1] + 0.1, SL_Z[1] + 0.7)        # rev. 0.26: the steel sheet over the sliders
+
+
+def offset_geom(name):
+    """the offset lever of a tree: its pivot (x, y), the x of the bail's pin and of the slide's, the bail pin's y at rest, the
+    slide pin's"""
+    t = TREE[name]; s = t['dir']; amp = t['sel']['amp']; o = OFFSET[name]; k = amp['offset_ratio']
+    xf = amp['x_F']
+    y_amp = t['y_amp'] if t['y_amp'] is not None else SLIDER_Y0
+    xp = (xf - k * o['xb']) / (1.0 - k)
+    yp = y_amp + s * amp['delta'] / 2
+    return dict(xp=xp, yp=yp, xb=o['xb'], xf=xf, yb=yp - s * S_STROKE / 2, yf=y_amp, s=s, k=k)
+
+
+def offset_angle(name, f):
+    """its turn about the pivot (deg) at the drive's phase f"""
+    g = offset_geom(name)
+    return math.degrees(math.atan2(g['s'] * S_STROKE * (f - 0.5), abs(g['xb'] - g['xp']))) * (1 if g['xb'] > g['xp'] else -1)
+
+
+def offset_lever(name):
+    """flat, its slots along X through the pivot at the origin"""
+    g = offset_geom(name); z = OFFSET[name]['z']; ab, af = g['xb'] - g['xp'], g['xf'] - g['xp']
+    far = lambda a, h: math.copysign(math.hypot(a, h), a)
+    m = None; cut = cyl((0, 0, z[0] - 1), (0, 0, z[1] + 1), 1.05, 16)
+    ends = []
+    for a, h in ((ab, S_STROKE / 2), (af, abs(g['k']) * S_STROKE / 2)):
+        x0, x1 = sorted((a, far(a, h))); ends += [x0 - 1.05 - 1.2, x1 + 1.05 + 1.2]
+        cut = cut + box(x0 - 0.1, x1 + 0.1, -1.03, 1.03, z[0] - 1, z[1] + 1) + zcyl(x0 - 0.1, 0, z[0] - 1, z[1] + 1, 1.03, 16) + zcyl(x1 + 0.1, 0, z[0] - 1, z[1] + 1, 1.03, 16)
+    return box(min(ends + [-2.6]), max(ends + [2.6]), -2.4, 2.4, *z) - cut
+
+
+def carried_bails(name, f, T):
+    """rev. 0.26: the bail's two rods, the fulcrum slide on its rods, the offset lever, their brackets on the U-frame's plate"""
+    t = TREE[name]; s = t['dir']; amp = t['sel']['amp']; R = BAIL_ROD[name]; o = OFFSET[name]; g = offset_geom(name); out = []
+    db, df = s * S_STROKE * f, s * amp['delta'] * f; ycyl = lambda x, z, y0, y1, r, n=16: cyl((x, y0, z), (x, y1, z), r, n)
+    add = lambda n, kind, m, col, bom, mat, note, mov: out.append(Part(f'{name} {n}', 'uframe', kind, T(m), col, bom, mat, note, mov=mov))
+    for i, x in enumerate(R['x']):
+        y0, y1 = R['y'][i]
+        add(f'bail rod {i + 1}', 'buy', ycyl(x, R['z'], y0 + db, y1 + db, 1.0), COL['steel'], f'rod2x{y1 - y0:.0f}', 'сталь',
+            'пруток 2 мм, запрессован в ведущую планку: ходит в двух втулках, несёт планку и не даёт ей повернуться (ред. 0.26)', 'wtree')
+    x0, x1, y0, y1 = o['slide']; xF = amp['x_F']
+    sl = box(x0, x1, y0, y1, FS_Z[0], FS_Z[0] + 4.0)
+    for x in o['rods']:
+        sl = sl - ycyl(x, FS_ROD_Z, y0 - 1, y1 + 1, 1.05)
+        add(f'fulcrum rod {o["rods"].index(x) + 1}', 'buy', ycyl(x, FS_ROD_Z, *o['rod_y'], 1.0), COL['steel'], f'rod2x{o["rod_y"][1] - o["rod_y"][0]:.0f}', 'сталь',
+            'направляющая ползуна опоры, пруток 2 мм, запрессован в кронштейн (ред. 0.26)', 'uframe')
+    add('fulcrum slide', 'print', sl.translate((0, df, 0)), COL['pin'], f'fulcrum_slide_{name}', 'PETG',
+        'ползун опоры усилителя на двух прутках: смещение нуля, его двигает рычаг смещения (ред. 0.26)', 'wtree')
+    low = o['z'][0] - 0.2
+    add('fulcrum pin', 'buy', zcyl(xF, g['yf'] + df, low, FS_Z[0] + 3.0, 1.0, 16), COL['steel'], f'pin2x{FS_Z[0] + 3.0 - low:.0f}', 'сталь',
+        'палец ползуна опоры в пазах усилителя и рычага смещения, запрессован в ползун (ред. 0.26)', 'wtree')
+    lev = rotz(offset_lever(name), offset_angle(name, f), 0, 0).translate((g['xp'], g['yp'], 0))
+    add('offset lever', 'cut', lev, COL['sector'], f'offset_lever_{name}', 'сталь',
+        f'рычаг смещения, лист 1,2 мм: ведущая планка поворачивает его, он сдвигает опору усилителя на {abs(g["k"]):.3f} хода планки (ред. 0.26)'.replace('.', ',', 1), 'wtree')
+    z0, z1 = o['z']
+    add('offset pivot', 'buy', zcyl(g['xp'], g['yp'], z0 - 6.0, z1 + 0.47, 1.0, 16), COL['steel'], f'pin2x{z1 + 6.47 - z0:.0f}', 'сталь', 'ось рычага смещения, запрессована в стойку (ред. 0.26)', 'uframe')
+    add('offset clip', 'buy', zcyl(g['xp'], g['yp'], z1 + 0.05, z1 + 0.45, 1.9, 16) - zcyl(g['xp'], g['yp'], z1 - 1, z1 + 1, 0.75, 12), COL['steel'], 'eclip1_5', 'сталь',
+        'стопорное кольцо DIN 6799 на оси рычага смещения (ред. 0.26)', 'uframe')
+    bush = lambda m, x, z: m - ycyl(x, z, -60.0, 30.0, 1.05)
+    posts = []
+    if name == 'rotate':
+        m = box(105.6, 120.8, -31.0, -26.0, Z_B0, FS_Z[0] + 4.6) + box(105.6, 120.8, -31.0, -13.2, Z_B0, Z_B0 + 3.0) + \
+            box(g['xp'] - 2.7, g['xp'] + 2.7, -19.4, -13.2, Z_B0, z0 - 0.1)
+        posts = [box(x - 2.5, x + 2.5, *R['front'][i], Z_B0, R['z'] + 1.8) + box(x - 2.5, x + 2.5, -44.0, -29.0, Z_B0, Z_B0 + 3.0) for i, x in enumerate(R['x'])]
+    else:
+        m = box(-68.0, -47.6, -25.5, -20.0, Z_B0, FS_Z[0] + 4.6) + box(-68.0, -48.6, -43.0, -20.0, Z_B0, Z_B0 + 3.0) + \
+            box(g['xp'] - 2.9, g['xp'] + 2.9, -43.0, -36.2, Z_B0, z0 - 0.1)
+        m = m - zcyl(-58.7757, -22.2349, Z_B0 - 1, Z_B0 + 1.4, 3.2, 24)                     # the rail block's screw head
+        m = bush(m, R['x'][0], R['z'])
+        posts = [None, box(-114.4, -109.4, *R['front'][1], Z_B0, R['z'] + 1.8) + box(-114.4, -107.4, -34.0, -20.0, Z_B0, Z_B0 + 3.0)]
+    for i, p in enumerate(posts):
+        if p is not None:
+            add(f'bail post {i + 1}', 'print', bush(p, R['x'][i], R['z']), (110, 112, 120), f'bail_post_{name}', 'PETG', 'передняя втулка прутка ведущей планки на плите рамы U (ред. 0.26)', 'uframe')
+    add('fulcrum bracket', 'print', m, (110, 112, 120), f'fulcrum_bracket_{name}', 'PETG',
+        'кронштейн на плите рамы U: прутки ползуна опоры, стойка рычага смещения, передняя втулка прутка ведущей планки (ред. 0.26)', 'uframe')
+    return out
 
 
 def drive_bc_geom(name):
@@ -1495,10 +1622,14 @@ def selection_unit(st, T):
         x0g, x1g = min(allx) - 6, max(allx) + 6
         # guide plate with grooves (covers the latch lane and the lever band)
         ya0, ya1 = sorted((yP, yT))
-        g = box(x0g, x1g, ya0 - 5, ya1 + 5, Z_B0, Z_B0 + 1.5)
-        g = g - union([box(x - 2.15, x + 2.15, ya0 - 6, ya1 + 6, Z_B0 + 0.5, Z_B0 + 2) for x in allx])
+        # rev. 0.26: the grooves as deep as the sliders (1 mm before) and a steel sheet 0.6 mm over them (the cover): nothing held a
+        # slider down, and a latch pin, pushed 8 mm over its slider, lifts the slider's end. The sheet's slots keep the pins' lanes
+        g = box(x0g, x1g, ya0 - 5, ya1 + 5, Z_B0, SL_Z[1] + 0.1)
+        g = g - union([box(x - 2.1, x + 2.1, ya0 - 6, ya1 + 6, Z_B0 + 0.5, Z_B0 + 8) for x in allx])
+        if name == 'rotate':
+            g = g - box(x0g - 1, xs_b[0] - 2.1, ya0 - 6, ya1 + 6, Z_B0 + 1.0, Z_B0 + 8)      # beside the tape's carriage: the sheet's slots alone
         fy = finger_y(name)
-        g = g - union([box(x - 2.2, x + 2.2, fy[0], fy[1], Z_B0 - 1, Z_B0 + 2) for x in xs_b])
+        g = g - union([box(x - 2.2, x + 2.2, fy[0], fy[1], Z_B0 - 1, Z_B0 + 8) for x in xs_b])
         xc_ = CAM_X[t['cam']]
         yf_ = CAM_FINGER_Y[t['cam']]
         x_cut = xc_ + P.SLIDE_MAX + 3
@@ -1508,7 +1639,8 @@ def selection_unit(st, T):
             # by the idle-cycle scenario, which is the first to turn the shaft with the unit retracted
             yf_ = drive_bc_geom(t['cam'])['ytip']
             x_cut = max(x_cut, xc_ + 5.0 + P.SLIDE_MAX + 0.4)
-        g = g - box(xc_ + CAM_FINGER_X[t['cam']][0] - 3, x_cut, min(CAM_Y, yf_) - 3, max(CAM_Y, yf_) + 3, Z_B0 - 1, Z_B0 + 2)
+        cam_way = box(xc_ + CAM_FINGER_X[t['cam']][0] - 3, x_cut, min(CAM_Y, yf_) - 3, max(CAM_Y, yf_) + 3, Z_B0 - 1, Z_B0 + 8)
+        g = g - cam_way
         # rev. 0.16e (springs): the bit sliders' return springs, past the slider's -Y end in the groove's continuation (a
         # tongue of the plate with walls round the spring and an end wall). Rotate (its sliders go -Y): a compression
         # spring from the end wall to the slider's end, 17 mm, 5 when the bit is set; lift (they go +Y, over the base's
@@ -1529,12 +1661,29 @@ def selection_unit(st, T):
         RET_WALL[name] = yw
         if name == 'rotate':
             # rev. 0.16d: the tape's carriage MGN7C (17 wide, 1.5 mm over the base) runs over the plate's -X edge: 0.5 mm off it
-            g = g - box(x0g - 1, SLIDER_X + 19.5, -60.0, 30.0, Z_B0 + 1.0, Z_B0 + 2)
+            g = g - box(x0g - 1, SLIDER_X + 19.5, -60.0, 30.0, Z_B0 + 1.0, Z_B0 + 8)
+            # rev. 0.26: a foot between the first two spring channels, screwed down (the plate's end by the tape was held by nothing)
+            g = g + (box(xs_b[0] + 2.8, xs_b[1] - 2.8, -19.0, -12.9, Z_B0, Z_B0 + 3.0) - zcyl(59.0143, -20.5217, Z_B0 - 1, Z_B0 + 1.4, 3.2, 24))
+        for x in BAIL_ROD[name]['x']:          # rev. 0.26: the bail rods' bushes at the end of its way
+            zr = BAIL_ROD[name]['z']; b0, b1 = BAIL_ROD[name]['back']
+            g = g + (box(x - 2.4, x + 2.4, b0, b1, Z_B0, zr + 1.5) - cyl((x, b0 - 1, zr), (x, b1 + 1, zr), 1.05, 16))
         parts.append(Part(f'{name} guide plate', 'uframe', 'print', T(g), (110, 112, 120), f'guide_{name}', 'PETG', mov='uframe'))
+        # rev. 0.26: the cover
+        way = lambda x, y, r: box(x - r, x + r, min(y, y + s * S_STROKE) - r, max(y, y + s * S_STROKE) + r, COVER_Z[0] - 1, COVER_Z[1] + 1)
+        sh = [2.0 <= k for k in range(nb)]                  # the pins with a shoulder: of bit k and node k from the second lever on
+        cv = box(xs_b[0] - 2.2 if name == 'rotate' else x0g + 1, x1g - 1, ya0 - 5 + (0.7 if s < 0 else 0.0), ya1 + 5, *COVER_Z)
+        cv = cv - union([way(x, yP, 1.6) for x in xs_b] + [way(x, yT, 1.6 if sh[k] else 1.1) for k, x in enumerate(xs_b)] +
+                        [way(x, yT, 1.6 if sh[k] else 1.1) for k, x in enumerate(xs_n) if k])
+        if s > 0:                                           # lift: the return springs come in under it, 0.4 mm higher than it lies
+            cv = cv - union([box(x - 1.4, x + 1.4, ya0 - 6, yP, COVER_Z[0] - 1, COVER_Z[1] + 1) for x in xs_b])
+        cv = cv - cam_way - union([box(x - 2.6, x + 2.6, BAIL_ROD[name]['back'][0] - 0.2, BAIL_ROD[name]['back'][1] + 0.2, *(COVER_Z[0] - 1, COVER_Z[1] + 1)) for x in BAIL_ROD[name]['x']])
+        cv = max(cv.decompose(), key=lambda m: m.volume())
+        parts.append(Part(f'{name} guide cover', 'uframe', 'cut', T(cv), COL['steel'], f'guide_cover_{name}', 'сталь',
+                          'лист 0,6 мм над ползунами: держит их в канавках, пальцы ходят в его прорезях (ред. 0.26)', mov='uframe'))
         # bit sliders with latch pins
         for i, (b, x) in enumerate(zip(t['bits'], xs_b)):
             dy = s * yb[i]
-            sl = box(x - 2, x + 2, ya0 - 3, ya1 + 3, *SL_Z)
+            sl = box(x - 2, x + 2, ya0 - 3, ya1 + (3 if s < 0 else 2.5), *SL_Z)
             if s > 0:                                        # rev. 0.24: its end filed to a tongue 1 mm thick, the spring's eye in it
                 yh, zh = ya0 - 3 - 1.1, SL_Z[0] + 2.3
                 sl = sl + (box(x - 1.4, x + 1.4, ya0 - 3 - 2.4, ya0 - 2.9, zh - 0.5, zh + 0.5) - zcyl(x, yh, zh - 1, zh + 1, HK.eye_r(1.0, 0.2, 2.4), 16))
@@ -1566,39 +1715,50 @@ def selection_unit(st, T):
             parts.append(spring(f'latch pin spring {b}', 'uframe', p0_, p1_, 1.85, 'spring_c_3_2',
                                 'пружина сжатия 3,7×0,3 мм на пальце защёлки, 0,2 Н (ред. 0.16e)', 'wtree',
                                 a=f'{name} latch pin {b}', b=f'{name} bit slider {b}', st=st))
-        # node sliders (intermediate nodes and the tree output)
+        # node sliders (intermediate nodes and the tree output). rev. 0.26: long enough to stay in the plate's grooves at full stroke
         for k in range(1, nb):
             x = xs_n[k]; dy = s * yn[k]
+            y0, y1 = (yT - 2.5, yP + 2.0) if s < 0 else (yP - 5.0, yT + 2.5)
             if k == nb - 1:
-                y0, y1 = sorted((y_amp, yT)); y0 -= 3; y1 += 3
-            else:
-                y0, y1 = yT - 4, yT + 4
+                y0 = y_amp - (1.5 if s < 0 else 3.0)
             sl = box(x - 2, x + 2, y0, y1, *SL_Z).translate((0, dy, 0))
-            parts.append(Part(f'{name} node slider {k}', 'uframe', 'buy', T(sl), COL['steel'], 'strip4x3x30', 'сталь', mov='wtree'))
-        # summing levers: lever k joins node k-1 (node 0 = bit 0) and bit k; node k rides on it
+            parts.append(Part(f'{name} node slider {k}', 'uframe', 'buy', T(sl), COL['steel'], f'strip4x3x{y1 - y0:.0f}', 'сталь', 'ползун узла: полоса 4×3 мм', mov='wtree'))
+        # rev. 0.26: the levers are flat steel with slots and turn on pins pressed in the sliders (they were strips of PETG without a
+        # slot, their pins standing on the sliders' tops): lever k turns on bit k's pin (lever 1 on bit 0's), the other two run in slots
+        P2 = lambda n_, m, top, mv, note, clip=False: parts.append(Part(f'{name} {n_}', 'uframe', 'buy', T(m), COL['steel'], f'pin{"3" if "ступень" in note else "2"}x{top - SL_Z[0]:.0f}', 'сталь', note + ' (ред. 0.26)', mov=mv))
+        for k in range(nb):
+            top = LEV_Z[max(k, 1) - 1][1]; last = k in (0,) or k >= 2
+            P2(f'bit pin {k}', tree_pin(xs_b[k], yT + s * yb[k], top + (0.47 if last else 0.25), LEV_Z[k - 1][0] - 0.05 if k >= 2 else None), top, 'wtree',
+               'палец в ползуне разряда' + (', ступень 3 мм под рычагом' if k >= 2 else ''))
+            if last:
+                parts.append(Part(f'{name} lever clip {max(k, 1)}', 'uframe', 'buy', T(tree_clip(xs_b[k], yT + s * yb[k], top)), COL['steel'], 'eclip1_5', 'сталь',
+                                  'стопорное кольцо DIN 6799 над рычагом (ред. 0.26)', mov='wtree'))
+            if k:
+                top = LEV_Z[min(k, nb - 2)][1]
+                P2(f'node pin {k}', tree_pin(xs_n[k], yT + s * yn[k], top + 0.25, LEV_Z[k - 1][0] - 0.05 if k >= 2 else None), top, 'wtree',
+                   'палец в ползуне узла' + (', ступень 3 мм под рычагом' if k >= 2 else ''))
         for k in range(1, nb):
-            xa, ya = xs_n[k - 1], yT + s * yn[k - 1]
-            xb, yb_ = xs_b[k], yT + s * yb[k]
-            # rev. 0.17a: rotate's lever 2 ends 0.6 mm shorter -- its end met the tape's MGN7C carriage in the idle space cycle
-            lv = _lever(xa, ya, xb, yb_, LEV_Z[k - 1], pad=2.4 if (name == 'rotate' and k == 2) else 3.0)
-            pins = union([zcyl(xx, yy, SL_Z[1], LEV_Z[k - 1][1] + 0.6, 1.0, 10) for xx, yy in
-                          ((xa, ya), (xb, yb_), (xs_n[k], yT + s * yn[k]))])
-            parts.append(Part(f'{name} summing lever {k}', 'uframe', 'print', T(lv + pins), COL['sector'], f'wlever_{name}_{k}', 'PETG',
-                              note='рычаг с пазами под пальцы 2 мм', mov='wtree'))
-        # amplifier: second-class lever, pins in slots: fulcrum (on its slide), input (tree output), output
+            r_, o_ = (0, 1) if k == 1 else (k, None)
+            x0, d0 = xs_b[r_], yb[r_]
+            x1, d1 = (xs_b[1], yb[1]) if k == 1 else (xs_n[k - 1], yn[k - 1])
+            lv = slot_lever([x1 - x0, xs_n[k] - x0], S_STROKE / abs(x1 - x0), LEV_Z[k - 1])
+            parts.append(Part(f'{name} summing lever {k}', 'uframe', 'cut', T(laid(lv, x0, yT + s * d0, x1, yT + s * d1)), COL['sector'], f'wlever_{name}_{k}', 'сталь',
+                              note='коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других', mov='wtree'))
+        # amplifier: second-class lever: it turns on the output's pin, the input's and the fulcrum's run in slots
         xF, xi, xo = amp['x_F'], amp['x_in'], amp['x_out']
-        lv = _lever(xo, y_amp + s * yo, xF, y_amp + s * yF, AMP_Z, w=6.0)
-        pins = zcyl(xi, y_amp + s * yn[-1], SL_Z[1], AMP_Z[1] + 0.6, 1.0, 10)
-        # rev. 0.9b: the output pin goes down into the output slider (lift) or the tape slider (rotate)
-        pins = pins + (zcyl(xo, y_amp + s * yo, SL_Z[1] - 0.5, AMP_Z[1] + 0.6, 1.0, 10) if name == 'lift' else
-                       zcyl(xo - 0.5, y_amp + s * yo, Z_B0 + 8.4, AMP_Z[1] + 0.6, 1.0, 10))   # rev. 0.16d: into the plate on the carriage
-        parts.append(Part(f'{name} amplifier', 'uframe', 'print', T(lv + pins), COL['sector'], f'amp_{name}', 'PETG',
-                          note=f'усилитель {amp["G"]:.2f}: пальцы в пазах; винт нуля на опоре, винт передаточного числа на входе',
-                          mov='wtree'))
-        fs = box(xF - 2, xF + 2, y_amp - 6, y_amp + 6, *FS_Z).translate((0, s * yF, 0)) + \
-            zcyl(xF, y_amp + s * yF, AMP_Z[0] - 0.6, FS_Z[0] + 0.5, 1.0, 10)
-        parts.append(Part(f'{name} fulcrum slide', 'uframe', 'buy', T(fs), COL['steel'], 'strip4x3x12', 'сталь',
-                          'ползун опоры: смещение нуля от ведущей планки', mov='wtree'))
+        lv = laid(slot_lever([xi - xo, xF - xo], math.tan(math.radians(amp['theta_max'])), AMP_Z), xo, y_amp + s * yo, xF, y_amp + s * yF)
+        parts.append(Part(f'{name} amplifier', 'uframe', 'cut', T(lv), COL['sector'], f'amp_{name}', 'сталь',
+                          note=f'усилитель {amp["G"]:.2f}, лист 1,5 мм: отверстие на выходном пальце, пазы на входном и на пальце опоры', mov='wtree'))
+        P2('input pin', tree_pin(xi, y_amp + s * yn[-1], AMP_Z[1] + 0.25, AMP_Z[0] - 0.05), AMP_Z[1], 'wtree', 'палец последнего ползуна узла, ступень 3 мм под усилителем')
+        yo_ = y_amp + s * yo
+        if name == 'lift':
+            P2('amplifier pin', tree_pin(xo, yo_, AMP_Z[1] + 0.47, AMP_Z[0] - 0.05), AMP_Z[1], 'wtree', 'палец выходного ползуна, ступень 3 мм под усилителем')
+        else:                                               # in the plate on the tape's carriage
+            P2('amplifier pin', zcyl(xo, yo_, Z_B0 + 8.05, AMP_Z[1] + 0.47, 1.0, 16) + zcyl(xo, yo_, Z_B0 + 10.0, AMP_Z[0] - 0.05, 1.5, 16), AMP_Z[1], 'tape',
+               'палец в плите каретки ленты, ступень 3 мм под усилителем')
+        parts.append(Part(f'{name} amplifier clip', 'uframe', 'buy', T(tree_clip(xo, yo_, AMP_Z[1])), COL['steel'], 'eclip1_5', 'сталь',
+                          'стопорное кольцо DIN 6799 над усилителем (ред. 0.26)', mov='wtree' if name == 'lift' else 'tape'))
+        parts += carried_bails(name, f, T)          # rev. 0.26: the fulcrum slide on its rods, the offset lever, the bail's rods
         # drive bail: on the far side of the pins from the direction of motion... it pushes the raised pins along
         g = drive_bc_geom(name)
         yb0, yp, zp, L, ytip, xc, xa = g['yb0'], g['yp'], g['zp'], g['L'], g['ytip'], g['xc'], g['xa']
@@ -1610,6 +1770,11 @@ def selection_unit(st, T):
             bar = bar + box(xa + 2.2, x0g, ylo, yhi, *DB_Z)
         if s > 0:
             bar = bar + cyl((xa - 3.0, yp, zp + L), (xa + 2.2, yp, zp + L), 1.2, 12)
+        og = offset_geom(name)                              # rev. 0.26: its rods' bosses; lift: the arm to the offset lever
+        if name == 'lift':
+            bar = bar + box(og['xb'] - 2, og['xb'] + 2, og['yb'] - 2.0, yhi, *DB_Z) + zcyl(og['xb'], og['yb'], OFFSET[name]['z'][0] - 0.2, DB_Z[0] + 0.5, 1.0, 16)
+        for x in BAIL_ROD[name]['x']:
+            bar = bar - cyl((x, ylo - 1, BAIL_ROD[name]['z']), (x, yhi + 1, BAIL_ROD[name]['z']), 1.0, 16)
         bar = bar.translate((0, s * S_STROKE * f, 0))
         parts.append(Part(f'{name} drive bail', 'uframe', 'cut', T(bar), COL['steel'],
                           'bail_plate', 'сталь', 'ведущая планка 3 мм, ход 12 мм', mov='wtree'))
@@ -1645,12 +1810,17 @@ def selection_unit(st, T):
                           note='стойка оси качалки на плите рамы U с лапкой 3 мм, винты М2 сверху в резьбу плиты (ред. 0.16d)', mov='uframe'))
         parts.append(Part(f'{name} drive bellcrank axle', 'uframe', 'buy', T(cyl((xl - 4.5, yp, zp), (xr + 1.0, yp, zp), 1.0, 12)),
                           COL['steel'], 'pin2x16', 'сталь', 'ось качалки, штифт 2×16,5 с натягом в стойке, качалка — на стопорном кольце (ред. 0.16b)', mov='uframe'))
+        parts.append(Part(f'{name} drive bellcrank clip', 'uframe', 'buy', T(cyl((xr + 0.1, yp, zp), (xr + 0.5, yp, zp), 1.9, 16) - cyl((xr - 1, yp, zp), (xr + 2, yp, zp), 0.75, 12)),
+                          COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо DIN 6799 на оси качалки (ред. 0.26: было названо, но не построено)', mov='uframe'))
         if s < 0:
             # rev. 0.9c: the link runs at x < xa - 6, outside the lane of the cam rod's long pin (x 128..144)
             # rev. 0.18g: 1.1 mm thick (was 1.8): latch pin r8, in for columns 9..11, stood 0.5 mm in it (no scenario looked at
             # two parts of one motion group)
             link = box(xa - 7.3, xa - 6.2, yp - 3.0, yb0 + s * 2.0, zp + L - 0.3, zp + L + 2.7) + \
                 cyl((xa - 7.3, yp, zp + L), (xa + 2.2, yp, zp + L), 1.2, 12)
+            # rev. 0.26: a tab bent off its lower edge under the offset lever, with the lever's pin
+            link = link + box(og['xb'] - 1.6, xa - 6.2, og['yb'] - 1.6, og['yb'] + 1.6, Z_B0 + 10.3, Z_B0 + 11.2) + \
+                box(xa - 7.3, xa - 6.2, og['yb'] - 1.6, og['yb'] + 1.6, Z_B0 + 10.3, zp + L) + zcyl(og['xb'], og['yb'], Z_B0 + 10.5, OFFSET[name]['z'][1] + 0.25, 1.0, 16)
             parts.append(Part(f'{name} drive link', 'uframe', 'cut', T(link.translate((0, -S_STROKE * f, 0))), COL['steel'], 'strip3x1', 'сталь',
                               'тяга от качалки к ведущей планке, палец в пазу качалки', mov='wtree'))
         if name == 'lift':
@@ -1776,7 +1946,12 @@ def uframe(st):
     # spring (compression, down onto a clip on the rod); the slot is open to +X: the rod comes in that way (a closed eye
     # held it captive between its clip and its cross pin)
     yr_ = P.HAMMER_PIVOT[0] + HAM_RC
-    post = post + (box(4.0, 16.0, 76.0, yr_ + 3.5, HROD_LUG_Z, HROD_LUG_Z + 3.0) - box(11.8, 17.0, yr_ - 1.7, yr_ + 1.7, HROD_LUG_Z - 1, HROD_LUG_Z + 4))
+    post = post + (box(4.0, 16.0, 76.0, yr_ + 6.0, HROD_LUG_Z, HROD_LUG_Z + 3.0) - box(11.8, 17.0, yr_ - 1.7, yr_ + 1.7, HROD_LUG_Z - 1, HROD_LUG_Z + 4))
+    # rev. 0.26: the slot stayed open and the rod could leave it: a keeper on top of the lug, its tongue in the slot, two M2 beside it
+    kp = box(13.75, 16.0, yr_ - 1.6, yr_ + 1.6, HROD_LUG_Z, HROD_LUG_Z + 3.0) + box(13.75, 16.0, yr_ - 6.0, yr_ + 6.0, HROD_LUG_Z + 3.0, HROD_LUG_Z + 5.0) + \
+        box(10.6, 14.0, yr_ + 2.0, yr_ + 6.0, HROD_LUG_Z + 3.0, HROD_LUG_Z + 5.0) + box(10.6, 14.0, yr_ - 6.0, yr_ - 2.0, HROD_LUG_Z + 3.0, HROD_LUG_Z + 5.0)
+    parts.append(Part('hammer rod keeper', 'uframe', 'print', T(kp), (110, 112, 120), 'hammer_rod_keeper', 'PETG',
+                      note='замок прорези ушка: шип закрывает её сбоку, сверху пластинка на двух винтах М2 (ред. 0.26)', mov='uframe'))
     parts.append(Part('U-frame arm and hammer post', 'uframe', 'print', T(arm + post), COL['uframe'], 'uframe_arm', 'PETG',
                       mov='uframe'))
     for yr in P.RAIL_Y:
@@ -1825,10 +2000,12 @@ def uframe(st):
         box(xi + RET_IDLER_R, xi + RET_IDLER_R + 0.1, RET_IDLER_Y, ty - TENS_DY, *TAPE_Z2)
     parts.append(Part('rotate tape return', 'uframe', 'buy', T(ret), (60, 60, 70), 'tape', 'сталь',
                       'стальная лента 2,5×0,1 мм (обратная ветвь, ред. 0.14)', mov='tape'))
-    parts.append(Part('rotate tape idler', 'uframe', 'buy', T(zcyl(xi, RET_IDLER_Y, TAPE_Z2[0] - 0.5, TAPE_Z2[1] + 0.5, RET_IDLER_R, 32)),
+    parts.append(Part('rotate tape idler', 'uframe', 'buy', T(zcyl(xi, RET_IDLER_Y, TAPE_Z2[0] - 0.5, TAPE_Z2[1] + 0.5, RET_IDLER_R, 32) - zcyl(xi, RET_IDLER_Y, Z_B0, TAPE_Z2[1] + 2, 1.05, 16)),
                       COL['buy'], 'idler8x3', 'сталь', 'ролик обратной ветви ленты (ред. 0.14)', mov='uframe'))
-    parts.append(Part('rotate tape idler post', 'uframe', 'buy', T(zcyl(xi, RET_IDLER_Y, Z_B0, TAPE_Z2[0] - 0.5, 1.5, 16)),
-                      COL['steel'], 'pin3x12', 'сталь', 'ось ролика (ред. 0.14)', mov='uframe'))
+    parts.append(Part('rotate tape idler post', 'uframe', 'buy', T(zcyl(xi, RET_IDLER_Y, Z_B0 - 5.5, TAPE_Z2[0] - 0.55, 1.5, 16) + zcyl(xi, RET_IDLER_Y, TAPE_Z2[0] - 0.6, TAPE_Z2[1] + 1.0, 1.0, 16)),
+                      COL['steel'], 'pin3x15', 'сталь', 'ось ролика: запрессована в плиту рамы U, ступень под роликом (ред. 0.26: стояла на плите, а ролик — на её торце)', mov='uframe'))
+    parts.append(Part('rotate tape idler clip', 'uframe', 'buy', T(zcyl(xi, RET_IDLER_Y, TAPE_Z2[1] + 0.55, TAPE_Z2[1] + 0.95, 1.9, 16) - zcyl(xi, RET_IDLER_Y, TAPE_Z2[1], TAPE_Z2[1] + 2, 0.75, 12)),
+                      COL['steel'], 'eclip1_5', 'сталь', 'стопорное кольцо DIN 6799 над роликом (ред. 0.26)', mov='uframe'))
     # rev. 0.16d: the tensioner is the return tape's end fitting in front of the carriage, held by the tape and by its
     # spring (10 N) hooked over the carriage's front to the plate (it was a block touching the carriage, held by nothing)
     xt_ = xi + RET_IDLER_R
@@ -3004,6 +3181,10 @@ def return_lever(st):
     pin_ = cyl((xs, yP, zb + 1.0), (xs, yP, zg1 + 4.0), 1.5, 12)                   # the pin: through the slot and the lever's slot
     pin_ = pin_ + cyl((xs, yP, zg1 + 0.05), (xs, yP, zg1 + 1.0), 2.6, 16)         # its collar on the guide: the rack hangs on it
     rk = rk - cyl((xs, yP, zb + 1.0), (xs, yP, zb + 4.0), 1.5, 12)
+    # rev. 0.26: the return spring, 41 mm long and 2.6 thick, would buckle out of the open channel: it is threaded on a rod from the
+    # guide's back wall, which goes into a bore of the rack beside the pin as the rack comes back
+    xsp, zcs = x1 - 2.0, zb + 1.375; ytip = yr1 - 4.0
+    rk = rk - cyl((xsp, ytip - HB.LS_STROKE - 1.0, zcs), (xsp, yr1 + 1.0, zcs), 0.75, 16)
     parts.append(Part('line space rack', 'carriage', 'print', rk.translate((0, s, 0)), COL['carriage'], 'ls_rack', 'PETG',
                       note='рейка перевода строки m1 поверх шестерни; в ней с натягом ступенчатый штифт, который висит буртиком на направляющей и идёт в паз рычага; концы паза — упоры хода (ред. 0.16b)', mov='lsrack'))
     parts.append(Part('line space rack pin', 'carriage', 'buy', pin_.translate((0, s, 0)), COL['steel'], 'pin3_step', 'сталь',
@@ -3072,8 +3253,9 @@ def return_lever(st):
                           COL['steel'], 'eclip2_3', 'сталь', 'стопорное кольцо DIN 6799 на оси рычага возврата (ред. 0.16h)', mov='carriage'))
     # the return spring: a compression spring behind the rack, against the guide's back wall; it holds the rack's pin on
     # the slot's front end and takes the rack and the lever back
-    zcs = zb + 1.375
-    parts.append(Part('return lever spring', 'carriage', 'buy', cyl((xs, yr1 + s, zcs), (xs, yw, zcs), 1.3, 16) - cyl((xs, yr1 + s - 1, zcs), (xs, yw + 1, zcs), 0.9, 12),
+    parts.append(Part('return lever spring rod', 'carriage', 'buy', cyl((xsp, ytip, zcs), (xsp, yw + 1.8, zcs), 0.6, 16), COL['steel'], f'rod1_2x{yw + 1.8 - ytip:.0f}', 'сталь',
+                      'направляющий пруток пружины 1,2 мм, запрессован в заднюю стенку направляющей, входит в отверстие рейки (ред. 0.26)', mov='carriage'))
+    parts.append(Part('return lever spring', 'carriage', 'buy', cyl((xsp, yr1 + s, zcs), (xsp, yw, zcs), 1.3, 16) - cyl((xsp, yr1 + s - 1, zcs), (xsp, yw + 1, zcs), 0.9, 12),
                       COL['steel'], 'comp_spring_2_6x24', 'сталь',
                       f'пружина сжатия 2,6 мм за рейкой, в направляющей: возврат рейки и рычага, поджатие {LS_SPRING_N:.1f} Н (ред. 0.16b)', mov='lsS'))
     return parts
@@ -3742,10 +3924,15 @@ def ret_rocker_parts(kind, st):
     post = box(xp - 2.0, xp + 2.0, py0, py1, 0.0, zg + 3.0)
     gx0, gx1 = sorted((xr - sgn * 2.4, xp))
     arm_ = box(gx0, gx1, py0, yC + 2.6, zg, zg + 3.0) - zcyl(xr, yC, zg - 1, zg + 4, 1.6, 16)    # under the key levers (z 53)
+    # rev. 0.26: a tube behind the beam (it slid 4 mm along its pin); not a collar of the post: the beam goes there to take the rod's pin
+    out.append(Part(f'return rocker spacer {kind}', 'drive', 'buy', cyl((xp, py1 + 0.05, zp), (xp, y0 - 0.1, zp), 3.0, 20) - cyl((xp, py1 - 1, zp), (xp, y0 + 1, zp), 1.55, 16),
+                    COL['steel'], f'tube6x3_1x{y0 - py1 - 0.15:.1f}'.replace('.', '_'), 'сталь', 'дистанционная трубка на оси коромысла (ред. 0.26)'))
     out.append(Part(f'return rocker post {kind}', 'drive', 'print', post + arm_, (110, 112, 120), 'ret_post', 'PETG',
                     note='стойка коромысла с направляющей обратного толкателя, на основании (ред. 0.14)'))
-    out.append(Part(f'return rocker pin {kind}', 'drive', 'buy', cyl((xp, py0 + 0.5, zp), (xp, y1 + 0.6, zp), 1.5, 12),
+    out.append(Part(f'return rocker pin {kind}', 'drive', 'buy', cyl((xp, py0 + 0.5, zp), (xp, y1 + 1.0, zp), 1.5, 12),
                     COL['steel'], 'pin3x12', 'сталь', 'ось коромысла (ред. 0.14)'))
+    out.append(Part(f'return rocker clip {kind}', 'drive', 'buy', cyl((xp, y1 + 0.1, zp), (xp, y1 + 0.6, zp), 3.0, 20) - cyl((xp, y1 - 1, zp), (xp, y1 + 2, zp), 1.15, 12),
+                    COL['steel'], 'eclip2_3', 'сталь', 'стопорное кольцо DIN 6799 на оси коромысла (ред. 0.26)'))
     return out
 
 WCLICK_X = (234.0, 237.0)        # rev. 0.17: the winding ratchet (against the winding gear's face) and its click; rev. 0.19: on the rear barrel

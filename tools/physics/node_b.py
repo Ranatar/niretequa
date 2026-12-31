@@ -82,10 +82,13 @@ def chain_masses():
     rot_own = mg(['cam rod rotate', 'return rod rotate', 'return rocker rotate', 'rotate tape tensioner', 'rotate drive bellcrank', 'rotate drive link', 'rotate drive bail', 'rotate amplifier',
                   'rotate fulcrum slide', 'tape slider MGN7C', 'tape clamp'] + [f'rotate bit slider r{k}' for k in (1, 2, 4, 8)] +
                  [f'rotate latch pin r{k}' for k in (1, 2, 4, 8)] + [f'rotate summing lever {k}' for k in (1, 2, 3)] +
-                 [f'rotate node slider {k}' for k in (1, 2, 3)])
+                 [f'rotate node slider {k}' for k in (1, 2, 3)] + [f'rotate {n}' for n in ('fulcrum pin', 'input pin', 'offset lever', 'bail rod 1', 'bail rod 2', 'amplifier pin', 'amplifier clip')] +
+                 [f'rotate bit pin {k}' for k in range(4)] + [f'rotate node pin {k}' for k in (1, 2, 3)] + [f'rotate lever clip {k}' for k in (1, 2, 3)])
     lift_own = mg(['cam rod lift', 'return rod lift', 'return rocker lift', 'lift drive bellcrank', 'lift drive bail', 'lift amplifier', 'lift fulcrum slide', 'lift output slider',
                    'lift output pin', 'lift bellcrank', 'lift push rod', 'lift push rod cross pin'] + [f'lift bit slider l{k}' for k in (1, 2, 4)] +
-                  [f'lift latch pin l{k}' for k in (1, 2, 4)] + [f'lift summing lever {k}' for k in (1, 2)] + ['lift node slider 2'])
+                  [f'lift latch pin l{k}' for k in (1, 2, 4)] + [f'lift summing lever {k}' for k in (1, 2)] + ['lift node slider 1', 'lift node slider 2'] +
+                  [f'lift {n}' for n in ('fulcrum pin', 'input pin', 'offset lever', 'bail rod 1', 'bail rod 2', 'amplifier pin', 'amplifier clip')] +
+                  [f'lift bit pin {k}' for k in range(3)] + [f'lift node pin {k}' for k in (1, 2)] + [f'lift lever clip {k}' for k in (1, 2)])
     return I_rot, m_lift, rot_own, lift_own
 
 

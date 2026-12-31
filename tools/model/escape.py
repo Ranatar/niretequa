@@ -205,7 +205,8 @@ def parts(st, Part, COL, cached):
         br = br + box(pp[0] - 3, x + 34, y - 6, y + 34, 98, 102)
         br = br + box(x + 6, x + 12, y + 28, y + 34, 20, 102)                              # back post
         br = br + box(x - 6, x - 2.2, y + 24, y + 30, 64, 78) + box(x + 2.2, x + 6, y + 24, y + 30, 64, 78) + \
-            box(x - 6, x + 12, y + 24, y + 30, 78, 80)                                      # the dog's channel
+            box(x - 6, x + 12, y + 24, y + 30, Z_W[1] - 0.35, 80)                                      # the dog's channel
+        br = br + box(x - 6, x + 6, y + 24, y + 30, 64, Z_W[0] + 0.4)                      # rev. 0.26: its floor (the dog hung on its wires)
         br = br - zcyl(x, y, 19, 121, 2.1, 16)
         for r_g, a_g in SW.GUARD['rods']:                                # rev. 0.17: the guard's rods go in from above
             cg = P2(r_g, a_g)

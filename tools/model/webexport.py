@@ -49,15 +49,31 @@ def wtree_motion(n):
             return dict(t='wt', tr=name, w='pin', i=t['bits'].index(b), b=b)
         if rest.startswith('node slider'):
             return dict(t='wt', tr=name, w='node', i=int(rest.split()[-1]))
-        if rest.startswith('summing lever'):
+        ry = lambda v: round(v, 4)
+        if rest.startswith('bit pin'):
+            return dict(t='wt', tr=name, w='bit', i=int(rest.split()[-1]))
+        if rest.startswith('lever clip'):
             k = int(rest.split()[-1])
-            return dict(t='wt', tr=name, w='lev', i=k, xa=tr['n'][k - 1], xb=tr['b'][k], y=yT, xn=tr['n'][k])   # rev. 0.16a: xn -- the node's pin
+            return dict(t='wt', tr=name, w='bit', i=0 if k == 1 else k)
+        if rest.startswith('node pin'):
+            return dict(t='wt', tr=name, w='node', i=int(rest.split()[-1]))
+        if rest == 'input pin':
+            return dict(t='wt', tr=name, w='node', i=len(t['bits']) - 1)
+        if rest in ('amplifier pin', 'amplifier clip'):
+            return dict(t='wt', tr=name, w='out')
+        if rest.startswith('summing lever'):                 # rev. 0.26: a stiff lever turning on the pin p, its other pin at x1
+            k = int(rest.split()[-1])
+            if k == 1:
+                return dict(t='wt', tr=name, w='rl', p=[ry(tr['b'][0]), yT], A=['y', 0], x1=ry(tr['b'][1]), B=['y', 1])
+            return dict(t='wt', tr=name, w='rl', p=[ry(tr['b'][k]), yT], A=['y', k], x1=ry(tr['n'][k - 1]), B=['n', k - 1])
         if rest == 'amplifier':
-            return dict(t='wt', tr=name, w='amp', xa=amp['x_out'], xb=amp['x_F'], y=y_amp, xi=amp['x_in'],
-                        xo=amp['x_out'] - (0.0 if name == 'lift' else 0.5))      # rev. 0.16a: the pins (input, output)
-        if rest == 'fulcrum slide':
+            return dict(t='wt', tr=name, w='rl', p=[ry(amp['x_out']), y_amp], A=['yo'], x1=ry(amp['x_F']), B=['yF'])
+        if rest in ('fulcrum slide', 'fulcrum pin'):
             return dict(t='wt', tr=name, w='fs')
-        if rest == 'drive bail':
+        if rest == 'offset lever':                       # rev. 0.26
+            g = PT.offset_geom(name)
+            return dict(t='wt', tr=name, w='off', p=[round(g['xp'], 4), round(g['yp'], 4)], a=round(g['xb'] - g['xp'], 4))
+        if rest == 'drive bail' or rest.startswith('bail rod'):
             return dict(t='wt', tr=name, w='bail')
         if rest == 'drive link':
             return dict(t='wt', tr=name, w='link')
@@ -374,7 +390,35 @@ import re as _re
 _SPRING_SKIP = _re.compile(r'^(governor leaf spring|shift detent spring|memory holding pawl spring|mainspring|rear mainspring|carriage drive spring)')
 
 
-def _helix(V, legs=None, axis=None):
+def _bent(P, s):
+    """rev. 0.26: a wire's middle line with every sharp corner (over 25 degrees) bent round over s mm of it on both sides"""
+    P = [np.asarray(p, float) for p in P]
+    P = [p for i, p in enumerate(P) if i == 0 or np.linalg.norm(p - P[i - 1]) > 1e-4]
+    A = np.array(P); T = np.diff(A, axis=0); L = np.linalg.norm(T, axis=1); T = T / L[:, None]; at = np.r_[0, np.cumsum(L)]
+    pt = lambda q: np.array([np.interp(q, at, A[:, k]) for k in range(3)])
+    sharp = [i for i in range(1, len(A) - 1) if T[i - 1] @ T[i] < math.cos(math.radians(25))]
+    lim = [0.0] + [at[i] for i in sharp] + [at[-1]]
+    out = []; done = -1.0
+    for j, i in enumerate(sharp):
+        a = at[i] - min(s, 0.48 * (at[i] - lim[j]) if j else 0.9 * at[i]); b = at[i] + min(s, 0.48 * (lim[j + 2] - at[i]) if j < len(sharp) - 1 else 0.9 * (at[-1] - at[i]))
+        out += [A[k] for k in range(len(A)) if done < at[k] < a - 1e-6]
+        p, q = pt(a), pt(b)
+        out += [(1 - u) ** 2 * p + 2 * u * (1 - u) * A[i] + u * u * q for u in np.linspace(0, 1, 7)]
+        done = b + 1e-6
+    return np.array(out + [A[k] for k in range(len(A)) if at[k] > done])
+
+
+def _sprung(V, legs, axis, d):
+    """rev. 0.26: a spring with legs or loops as one wire: leg, coil, leg (the loops were unions of short cylinders set on the coil's
+    end at a right angle: their facets showed)"""
+    h, P_ = _helix(V, [np.asarray(w[0], float) for w in legs], axis, line=True)
+    ends = sorted(legs, key=lambda w: min(np.linalg.norm(np.asarray(w[0]) - P_[0]), 1e9))
+    a, b = ends[0], ends[-1]
+    path = _bent(list(np.asarray(a, float)[::-1]) + list(P_[1:-1]) + list(np.asarray(b, float)), 1.6 * d)
+    return geo.to_arrays(geo.sweep_tube(path, d / 2, 8))
+
+
+def _helix(V, legs=None, axis=None, line=False):
     """a helix mesh for a spring drawn as a tube (V: its vertices); None if V is not a tube. legs (rev. 0.19): the two
     points where a torsion spring's legs leave the coil: the wire begins at one and ends at the other. axis: along the coil,
     where it is known (an extension spring's hooks tell it)"""
@@ -398,7 +442,8 @@ def _helix(V, legs=None, axis=None):
     a, L = c + u * t.min(), t.max() - t.min()
     pitch = max(2.2 * w, L / 14.0)
     turns = max(1.5, L / pitch)
-    nseg, nrad = int(np.ceil(turns * 12)), 5
+    per = 20 if line else 12
+    nseg, nrad = int(np.ceil(turns * per)), 5
     e1 = np.cross(u, [1.0, 0, 0] if abs(u[0]) < 0.9 else [0, 1.0, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(u, e1)
     R0, rw = r - w / 2, w / 2
     ph0 = 0.0
@@ -406,7 +451,7 @@ def _helix(V, legs=None, axis=None):
         q = sorted(legs, key=lambda p: (p - c) @ u)
         an = [np.arctan2((p - c) @ e2, (p - c) @ e1) for p in q]
         ph0 = an[0]; turns = max(1, round(turns - (an[1] - an[0]) / (2 * np.pi))) + (an[1] - an[0]) / (2 * np.pi)
-        nseg = int(np.ceil(turns * 12))
+        nseg = int(np.ceil(turns * per))
     s_ = np.linspace(0, 1, nseg + 1)
     ph = ph0 + 2 * np.pi * turns * s_
     # the wire runs from end to end (the first and last points on the ends' planes, rw inside)
@@ -430,7 +475,8 @@ def _helix(V, legs=None, axis=None):
     Vh = np.vstack([Vh, P_[0], P_[-1]])
     for j in range(nrad):
         Fh += [(k0, j, (j + 1) % nrad), (k1, nseg * nrad + (j + 1) % nrad, nseg * nrad + j)]
-    return Vh.astype(np.float32), np.asarray(Fh, np.int32)
+    h = Vh.astype(np.float32), np.asarray(Fh, np.int32)
+    return (h, P_) if line else h
 
 
 def _cable(name):
@@ -461,10 +507,10 @@ for p in progress.track("Экспорт геометрии", ps, describe=lambda
     if p.kind == 'buy' and 'spring' in p.name and not _SPRING_SKIP.match(p.name) and (p.name not in _DEFORM or _DEFORM[p.name]['t'] == 'unit'):
         if getattr(p, 'legs', None):             # rev. 0.19: a torsion spring: the coil and its legs, one wire
             w_ = [dict(pts=q) for q in p.legpts] if getattr(p, 'legpts', None) else _LEGS[p.name]
-            hel = _helix(np.asarray(geo.to_arrays(p.coil)[0], float), [np.array(g['pts'][0]) for g in w_],
-                         (lambda h: (np.array(h['p1']) - h['p0']) / np.linalg.norm(np.array(h['p1']) - h['p0']) if h else None)(getattr(p, 'hook', None)))
-            Vl, Fl = geo.to_arrays(geo.union(list(p.legs)))
-            hel = (np.vstack([hel[0], Vl]).astype(np.float32), np.vstack([hel[1], np.asarray(Fl, np.int32) + len(hel[0])]))
+            ax_ = (lambda h: (np.array(h['p1']) - h['p0']) / np.linalg.norm(np.array(h['p1']) - h['p0']) if h else None)(getattr(p, 'hook', None))
+            d_ = p.hook['d'] if getattr(p, 'hook', None) else _SL.load()[p.name]['d']
+            Vh_, Fh_ = _sprung(np.asarray(geo.to_arrays(p.coil)[0], float), [g['pts'] for g in w_], ax_, d_)
+            hel = np.asarray(Vh_, np.float32), np.asarray(Fh_, np.int32)
         else:
             hel = _helix(np.asarray(V, float))
         n_helix += hel is not None

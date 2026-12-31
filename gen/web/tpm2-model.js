@@ -821,14 +821,14 @@ async function loadModel() {
     }
     return [q, idx];
   }
-  function partGeometry(o, q, idx, Q) {
+  function partGeometry(o, q, idx, Q, round) {
     const pos = new Float32Array(q.length);
     for (let i = 0; i < q.length; i += 3) {
       pos[i] = o[0] + q[i] * Q;
       pos[i + 1] = o[1] + q[i + 1] * Q;
       pos[i + 2] = o[2] + q[i + 2] * Q;
     }
-    return creased(pos, idx, 32);
+    return creased(pos, idx, round ? 78 : 32); // rev. 0.26: a spring's wire has 5..8 sides
   }
   const meshes = [],
     caps = {},
@@ -839,7 +839,7 @@ async function loadModel() {
   for (const p of D.parts) {
     const hel = p.hg !== undefined; // rev. 0.16e: a spring is drawn as a helix
     const [q, idx] = shape(hel ? p.hg : p.geo);
-    const g = partGeometry(hel ? p.ho : p.o, q, idx, D.Q);
+    const g = partGeometry(hel ? p.ho : p.o, q, idx, D.Q, hel);
     let mat = matFor(p);
     if (p.n.startsWith('cap ')) mat = mat.clone(); // each key cap lights up on its own
     const m = new THREE.Mesh(g, mat);
@@ -1594,18 +1594,20 @@ async function loadModel() {
             return base.multiply(T(0, sd * q.y[m.i], C.SEL_RISE * (st.bits[m.b] || 0))); // rev. 0.16: the pin rides on the rod's finger
           case 'node':
             return base.multiply(T(0, sd * q.n[m.i], 0));
-          case 'lev': // rev. 0.16a: the lever is laid between its pins by deformLever (as the model builds it)
-            m._d = [sd * q.n[m.i - 1], sd * q.y[m.i], sd * q.n[m.i]];
-            return base;
-          case 'amp':
-            m._d = [sd * q.yo, sd * q.yF, sd * q.n[q.n.length - 1]];
-            return base;
+          case 'rl': { // rev. 0.26: a stiff slotted lever: it rides on one pin and is turned by another
+            const at = (v) => sd * (v.length > 1 ? q[v[0]][v[1]] : q[v[0]]),
+              a = at(m.A),
+              b = at(m.B);
+            return base.multiply(T(0, a, 0)).multiply(rZ(Math.atan((b - a) / (m.x1 - m.p[0])), m.p[0], m.p[1]));
+          }
           case 'fs':
             return base.multiply(T(0, sd * q.yF, 0));
           case 'bail':
             return base.multiply(T(0, sd * S * q.f, 0));
           case 'link':
             return base.multiply(T(0, -S * q.f, 0));
+          case 'off': // rev. 0.26: the offset lever: the bail turns it about its post, it moves the fulcrum slide
+            return base.multiply(rZ(Math.atan((sd * S * (q.f - 0.5)) / m.a) - Math.atan((sd * S * -0.5) / m.a), m.p[0], m.p[1]));
           case 'bc':
             return base.multiply(rX(Math.atan2(S * q.f, m.L) * (sd > 0 ? -1 : 1), m.p[0], m.p[1]));
           case 'out':

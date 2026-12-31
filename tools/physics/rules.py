@@ -57,6 +57,20 @@ def rule(pa, pb):
     if both == {'memory pawl lifter', 'memory pawl shaft'}:
         return dict(type='revolute', fastener=None, status='described', doc=R18E, override=True,
                     note='подъёмник свободно на оси собачек: его поворачивает трос сброса (ред. 0.18e)')
+    # rev. 0.26: the selection unit's bails on their rods; the cords' pulleys between a boss and an E-clip; tubes loose on their axles
+    R26 = 'main.tex §«Коромысла выбора» (ред. 0.26)'
+    if any('bail rod' in n for n in both) and any(n.endswith('drive bail') for n in both):
+        return dict(type='rigid', fastener='press', status='described', doc=R26, override=True, note='пруток запрессован в ведущую планку (ред. 0.26)')
+    _pul = [n for n in both if re.match(r'read pulley [ACD] ', n)]
+    if _pul:
+        if any(n.startswith('read pulley pin') for n in both):
+            return dict(type='revolute', fastener=None, status='described', doc=R26, override=True, note='ролик вращается на своей оси')
+        if any(n.startswith(('reading cord', 'reading head', 'read pulley clip')) for n in both):
+            return dict(type='contact_only', fastener=None, status='described', doc=R26, override=True, note='осевой упор ролика: бобышка стенки или стопорное кольцо (ред. 0.26)')
+    if any(n.startswith(('esc follower spacer', 'return rocker spacer')) for n in both):
+        return dict(type='contact_only', fastener=None, status='described', doc=R26, override=True, note='дистанционная трубка свободно на оси (ред. 0.26)')
+    if both == {'rotate tape idler', 'rotate tape idler clip'}:
+        return dict(type='contact_only', fastener=None, status='described', doc=R26, override=True, note='осевой упор ролика (ред. 0.26)')
     # rev. 0.24a: the drive of the shift carrier in its barrel (heightblock.DRV)
     R24A = 'main.tex §«Высота техты», «Как опускается лист» (ред. 0.24a)'
     if 'H drive cup' in both and both & {'H carrier', 'H carrier rod'}:

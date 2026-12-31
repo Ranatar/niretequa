@@ -232,7 +232,7 @@
       pos[j + 1] = o[1] + q[j + 1] * D.Q;
       pos[j + 2] = o[2] + q[j + 2] * D.Q;
     }
-    const g = creased(pos, idx, 32);
+    const g = creased(pos, idx, hel ? 78 : 32); // rev. 0.26: a spring's wire has 5..8 sides
     g.computeBoundingBox();
     centers[i] = g.boundingBox.getCenter(new THREE.Vector3());
     const m = new THREE.Mesh(g, matFor(p));

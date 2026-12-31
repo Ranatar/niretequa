@@ -7,7 +7,7 @@
 [
 "f",
 "tools/model/tables.py",
-"f0d30d0f215f197cbfd07babb51b799b"
+"05e8c3defab37f30109d4686448bcf1c"
 ],
 [
 "f",
@@ -17,12 +17,12 @@
 [
 "f",
 "gen/model/model.json",
-"0e29649a300706900029ee4007f20260"
+"d9e52a03fe61865abdafd691cb57dc48"
 ],
 [
 "f",
 "gen/model/printable.json",
-"899725adde8b524c51d6ffa798827796"
+"9c093ee4972ba0445d1d5416f47e4217"
 ],
 [
 "f",
@@ -32,7 +32,7 @@
 [
 "f",
 "gen/model/links.json",
-"5be2fef451235803e5fdc8f5d4fde647"
+"f1646ff9392af512e8c2dd77b0c6214e"
 ],
 [
 "f",
@@ -87,12 +87,12 @@ true
 [
 "f",
 "gen/model/stock_parts.json",
-"dffb063bf06762a0a280aeeef55e1be4"
+"725f2b6f528bfc1aad9859fc3c09427a"
 ],
 [
 "f",
 "data/fasteners.json",
-"f5585ce306d7c95e8c9c14fad4b7560c"
+"ff008d2dc92bb66521d86a7c1e0312d8"
 ],
 [
 "f",
@@ -102,12 +102,12 @@ true
 [
 "f",
 "gen/model/bores.json",
-"39804d7c3fb20d8e0e317be1f6ef3f72"
+"f792f9177ad759d3391df15284822177"
 ],
 [
 "f",
 "gen/model/mates.json",
-"b14ea72f4a97af3fd7a5af8390c89620"
+"3799254767f4d101aee4d91613a582c8"
 ],
 [
 "f",
@@ -122,12 +122,12 @@ true
 [
 "f",
 "tools/model/parts.py",
-"2844c8c97fa36d8b06d99234dfcd0c41"
+"f02d88f60a0a8d17cee988c199c73d4d"
 ],
 [
 "f",
 "tools/model/links.py",
-"92163c087314602ac5153e57fe725a5d"
+"73c5aa59df66c490f95d35e5a1cc92b0"
 ],
 [
 "f",
@@ -192,7 +192,7 @@ false
 [
 "l",
 "tools",
-"01c4e38548c9a2917b65ec3e41319b5f"
+"c29e318d24fbad328ef29f6a6d724353"
 ],
 [
 "l",
@@ -212,7 +212,7 @@ false
 [
 "f",
 "tools/model/relief.py",
-"d2433ca61ba2d116aeee6b3fb6242856"
+"f853fff46ff808d74e0e31e72e32417c"
 ],
 [
 "f",
@@ -367,7 +367,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"5c28ff7d1d68aeb52c982688831c455c"
+"741a193b9c7005bb4f81fffa635f6c2b"
 ],
 [
 "e",
@@ -423,6 +423,11 @@ true
 "e",
 "tools/case/trimesh.py",
 false
+],
+[
+"e",
+"tools/rcache_trim.py",
+true
 ],
 [
 "e",
@@ -497,7 +502,7 @@ true
 [
 "f",
 "tools/model/readcords.py",
-"a04393ff46c978643d84589b83437d42"
+"533c27127171b86e6b79a3dae28da40d"
 ],
 [
 "e",
@@ -512,12 +517,12 @@ true
 [
 "f",
 "tools/model/escape.py",
-"c4c300303270a31e7346ae074f63671e"
+"87b36e4639f2b9bca84f3f52da8cc28f"
 ],
 [
 "f",
 "tools/model/escsw.py",
-"3bd4a5070c9a961194e0d53e1d458308"
+"c76c4a7bc8255d836bb9782190640819"
 ],
 [
 "e",
@@ -582,7 +587,7 @@ true
 [
 "l",
 "tools/physics",
-"8ec0ef5326013977f53b7948f1c9c5ff"
+"4de9585ed8b20ae46f5fdae44cacd4d6"
 ],
 [
 "l",
@@ -617,7 +622,7 @@ true
 [
 "f",
 "tools/model/checks.py",
-"5128c23e7d49d08fe61603ccdb6af79e"
+"4b9cd746238ae19d032ed407501a82e6"
 ],
 [
 "f",
@@ -642,7 +647,7 @@ true
 [
 "f",
 "data/stock.json",
-"b3870a6f3e0355fa8a4fe849d00060fa"
+"c7256352e87ea4870d55da008513bcbb"
 ],
 [
 "f",
@@ -907,16 +912,16 @@ true
 ],
 "outputs": {
 "docs/src/gen/fig_cycle.tex": "ad1b7a28edb8e19ec85506a02a3b145f",
-"docs/src/gen/model_num.tex": "69a049d2737b88bbcbadc4147d5e6368",
+"docs/src/gen/model_num.tex": "84aa64829ff991b7bd4f23ba5663aa5d",
 "docs/src/gen/tab_comb_notches.tex": "46eaad32dcbbf22965e496d485c70b31",
 "docs/src/gen/tab_cords.tex": "96429fb4437696250ddb6b1db42fdfe7",
 "docs/src/gen/tab_fast_fails.tex": "d41d8cd98f00b204e9800998ecf8427e",
 "docs/src/gen/tab_hooks.tex": "410d8bd9e983a4712c56d300c6ed31a2",
 "docs/src/gen/tab_links_frames.tex": "39f3f20b026dedd9203b8f236914b210",
-"docs/src/gen/tab_links_sel.tex": "0f34c8973ca90c125ffd8afe732a9a04",
-"docs/src/gen/tab_model_buy.tex": "a4b4502316da47352b31cd09541c85a6",
+"docs/src/gen/tab_links_sel.tex": "67744bbcddbfda0703edf2b1705edd38",
+"docs/src/gen/tab_model_buy.tex": "42ab415e3caa31bd5f33daf00c758df8",
 "docs/src/gen/tab_model_checks.tex": "ae7176a0590e4dacf40c615f6542de5c",
-"docs/src/gen/tab_model_print.tex": "d8f84b7947f24d441a4c7ef19bf7c15b",
+"docs/src/gen/tab_model_print.tex": "c074a4f522ed1c9d87a683c7752f5dd9",
 "docs/src/gen/tab_motor_I.tex": "97886f8d36f6197bd6b32aed370568cd",
 "docs/src/gen/tab_motor_sim.tex": "a7a94f4839c286879444135de8b487c9",
 "docs/src/gen/tab_motor_spring.tex": "a5534711c12ae7c5d9df2caf4e52711a",
@@ -924,5 +929,5 @@ true
 "docs/src/gen/tab_visibility.tex": "61a39f1ff74332fb151abc8b29ddbc57",
 "docs/src/gen/tab_whiffle.tex": "450274953fbe5c1026a9dc1e228bde0a"
 },
-"time": 1798633102.3903148
+"time": 1798672587.467127
 }

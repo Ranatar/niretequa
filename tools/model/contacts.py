@@ -81,8 +81,11 @@ def groups():
                 [('cam rod rotate', 'rotate drive bellcrank', 'палец толкателя в пазу качалки'), ('cam rod lift', 'lift drive bellcrank', '—'),
                  ('rotate drive bellcrank', 'rotate drive link', 'качалка → тяга'), ('lift drive bellcrank', 'lift drive bail', 'качалка → ведущая планка'),
                  ('rotate drive bail', 'rotate latch pin r8', 'планка → поднятый палец'), ('rotate drive bail', 'rotate latch pin r1', '—'),
-                 ('lift drive bail', 'lift latch pin l2', '—'), ('rotate bit slider r8', 'rotate summing lever 3', 'ползун → рычаг суммы'),
-                 ('rotate node slider 3', 'rotate amplifier', 'узел → усилитель'), ('lift output pin', 'lift bellcrank', 'выход → угловой рычаг'),
+                 ('lift drive bail', 'lift latch pin l2', '—'), ('rotate bit pin 3', 'rotate summing lever 3', 'палец ползуна → коромысло'), ('rotate summing lever 3', 'rotate node pin 3', 'коромысло → палец узла'),
+                 ('rotate drive link', 'rotate offset lever', 'тяга планки → рычаг смещения'), ('lift drive bail', 'lift offset lever', 'планка → рычаг смещения'),
+                 ('rotate offset lever', 'rotate fulcrum pin', 'рычаг смещения → палец опоры'), ('lift offset lever', 'lift fulcrum pin', '—'),
+                 ('rotate fulcrum pin', 'rotate amplifier', 'палец опоры → усилитель'), ('rotate amplifier', 'rotate amplifier pin', 'усилитель → палец каретки ленты'),
+                 ('rotate input pin', 'rotate amplifier', 'палец узла → усилитель'), ('lift output pin', 'lift bellcrank', 'выход → угловой рычаг'),
                  ('lift bellcrank', 'lift push rod cross pin', 'угловой рычаг → палец толкателя вилки'), ('lift push rod pin', 'lift push rod', 'палец в языке вилки → паз серьги толкателя'),
                  ('lift fork arm pin +1', 'lift collar half +1', 'палец плеча → канавка половины муфты'), ('lift collar half +1', 'shuttle', 'муфта → челнок')]))
     out.append(('cycle', 'фиксаторы и лента', cyc(all_a),

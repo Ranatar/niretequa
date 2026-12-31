@@ -539,6 +539,12 @@ def cam_parts(st, Part, COL):
     br = br - cyl((c0 - 4.0, py, pz), (c1 + 4.0, py, pz), 1.05, 12)
     out.append(Part('esc follower bracket', 'drive', 'print', br, (110, 112, 120), 'esc_follower_bracket', 'PETG',
                     note='стойка коромысел кулачков спуска на основании: щёки с осью и колодка упоров оболочек (ред. 0.17)'))
+    # rev. 0.26: tubes on the axle between the cheeks and the rockers: they slid along it, off their cams
+    xs_ = [c0] + [v for c in CAMS for v in (c['x'] + 2.0, c['x'] + 6.5)] + [c1]          # (the arm's root bulges 1.5 mm out of the hub)
+    for i_, (a_, b_) in enumerate(zip(xs_[::2], xs_[1::2])):
+        if b_ - a_ > 0.6:
+            out.append(Part(f'esc follower spacer {i_}', 'drive', 'buy', cyl((a_ + 0.1, py, pz), (b_ - 0.1, py, pz), 2.0, 16) - cyl((a_ - 1, py, pz), (b_ + 1, py, pz), 1.05, 12),
+                            COL['steel'], f'tube4x2_1x{b_ - a_ - 0.2:.1f}'.replace('.', '_'), 'сталь', 'дистанционная трубка на оси коромысел спуска (ред. 0.26)'))
     out.append(Part('esc follower axle', 'drive', 'buy', cyl((c0 - 2.5, py, pz), (c1 + 2.5, py, pz), 1.0, 12), COL['steel'], 'rod2x40',
                     'сталь', 'ось коромысел кулачков спуска (ред. 0.17)'))
     return out

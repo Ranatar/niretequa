@@ -4,7 +4,7 @@ FONT=fonts/AlcarinTengwar-Regular.otf
 PYRAW=python3 -I -u
 PY=$(PYRAW) $(CURDIR)/tools/memorun.py
 # rev. 0.16b: the layout of the repository is in tools/paths.py; the document's LaTeX made by the tools goes to $(T)
-VERSION=0.25
+VERSION=0.26
 T=docs/src/gen
 DOC=docs/tpm2-design-$(VERSION)
 # full chain from the font to the PDF (and its HTML twin), the STL files and the web page; `make clean all` rebuilds everything
@@ -108,7 +108,10 @@ data/joints.json: gen/physics/pairs.json $(PHYS)/classify.py $(PHYS)/rules.py da
 	$(PY) $(PHYS)/classify.py
 gen/physics/stage1.json: data/joints.json data/springs.json gen/physics/mass.json $(PHYS)/stage1.py $(PHYS)/stage1_run.py $(PHYS)/contactgeo.py
 	$(PY) $(PHYS)/stage1_run.py
-$(T)/tab_stage1.tex: gen/physics/stage1.json
+$(T)/tab_stage1.tex: gen/physics/stage1.json gen/physics/held.json
+# rev. 0.26: a part that nothing holds stops the build
+gen/physics/held.json: gen/physics/stage1.json gen/model/model.json $(PHYS)/held.py
+	$(PY) $(PHYS)/held.py gen/physics/held.json
 gen/physics/node_c.json: gen/physics/mass.json gen/model/links.json gen/model/motor.json $(PHYS)/node_c.py
 	$(PY) $(PHYS)/node_c.py
 gen/physics/node_d.json: gen/physics/mass.json gen/model/motor.json $(PHYS)/node_d.py

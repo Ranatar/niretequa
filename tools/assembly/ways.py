@@ -21,7 +21,7 @@ from tpm_progress import Console  # noqa: E402
 import parts as PT, bores as BO  # noqa: E402
 
 progress = Console('сборка / ходы')
-MM3 = 0.05                       # a passage: more than this over the overlap in place
+MM3 = 0.04                       # a passage: more than this over the overlap in place (verify.py takes 0.05: here a step of 0.4 mm may miss the most of it)
 
 
 class World:
@@ -268,9 +268,29 @@ def loose_units(W, steps, rep):
     return steps
 
 
+# rev. 0.26: the beam of the return is put on the rod's pin from the side, through the place its spacer takes afterwards; then the
+# spacer, the pivot and its ring. The plan put the pivot first
+BEFORE = [('return rocker rotate', ('return rocker spacer rotate', 'return rocker pin rotate', 'return rocker clip rotate'))]
+
+
+def side_first(W, steps, rep):
+    ix = {n: i for i, n in enumerate(W.names)}
+    for first, rest in BEFORE:
+        at = {s['i']: k for k, s in enumerate(steps) if s['t'] == 'part'}
+        I = [ix.get(n) for n in (first, *rest)]
+        if any(i not in at for i in I) or steps[at[I[0]]].get('turn'):
+            continue
+        S = [steps[at[i]] for i in I]; q = min(at[i] for i in I)
+        steps = [s for s in steps if s not in S]; steps[q:q] = S
+        rep['units'].append('order: ' + ' > '.join((first, *rest)))
+    return steps
+
+
 def bench_units(W, steps, rep):
     ix = {n: i for i, n in enumerate(W.names)}
     for unit_ in BENCH:
+        own = {ix[n] for n in unit_ if n in ix}          # a part of the unit the plan has already put together: taken apart first
+        steps = [x for s in steps for x in (s['steps'] if s['t'] != 'part' and set(members(s)) < own else [s])]
         at = {s['i']: k for k, s in enumerate(steps) if s['t'] == 'part'}
         I = [ix[n] for n in unit_ if n in ix]
         if len(I) < len(unit_) or any(i not in at for i in I):
@@ -451,7 +471,7 @@ def main():
     plan = json.load(open(src, encoding='utf-8'))
     W = World(os.path.join(ROOT, 'gen', 'web'))
     rep = dict(earlier=[], later=[], units=[], captive=[], place=[], blocked=[])
-    plan['steps'] = work(W, loose_units(W, bench_units(W, shuttle_unit(W, plan['steps'], rep), rep), rep), rep)
+    plan['steps'] = work(W, loose_units(W, bench_units(W, side_first(W, shuttle_unit(W, plan['steps'], rep), rep), rep), rep), rep)
     plan['ways'] = rep
     n = dict(ok=0, bend=0, captive=0, base=0)
 

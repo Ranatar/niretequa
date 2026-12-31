@@ -52,6 +52,27 @@ def ladder(nbits, x_out, x_min, x_max, step=1.0, bit_gap=15.0):
     return dict(b=[float(v) for v in xs], n=[float(v) for v in nodes], min_gap=float(gap))
 
 
+def ladder_out(x_min, x_last, S_, out_max, bit_gap=15.0, step=0.5):
+    """rev. 0.26: a ladder that goes one way: b_0 < n_1 < b_1 < n_2 < b_2 < n_3 < b_3. Then a pin of a lever stands past the ends of
+    the levers under it and none has to go through another's place (the brute ladder set node 3's pin through lever 1 and bit 1's
+    under lever 2: the model let the levers through one another). Lever 1 turns on b_0's pin, 2 and 3 on b_2's and b_3's; its far
+    end, slid out by the turn, stays 1.3 mm short of n_2's pin. -> as ladder(), the output where it comes out"""
+    best = None
+    for b1 in np.arange(x_min + bit_gap, x_last, step):
+        n1 = (x_min + 2 * b1) / 3
+        reach = x_min + math.hypot(b1 - x_min, S_) + 2.4
+        for b2 in np.arange(b1 + bit_gap, x_last - bit_gap, step):
+            n2 = (3 * n1 + 4 * b2) / 7; n3 = (7 * n2 + 8 * x_last) / 15
+            if n2 - 1.0 - reach < 0.3 or n3 - b2 < 5.0 or n3 > out_max:
+                continue
+            xs = [x_min, n1, b1, n2, b2, n3, x_last]
+            gap = min(q - p for p, q in zip(xs, xs[1:]))
+            if best is None or gap > best[0] + 1e-9:
+                best = (gap, [x_min, b1, b2, x_last], [x_min, n1, n2, n3])
+    gap, b, n = best
+    return dict(b=[float(v) for v in b], n=[float(v) for v in n], min_gap=float(gap))
+
+
 def node_y(tree, bits, f=1.0):
     """y displacement of every node for the given bits (list of 0/1) at drive phase f (0..1)."""
     y = [S * f * b for b in bits]
@@ -99,11 +120,13 @@ def lift_net_N(h, m_kg, balance=True):
 def selection():
     out = {}
     # rotate: output slider (tape) at x = 40; the amplifier lies along X; fulcrum beyond the input
-    rot_amp = amplifier(P.TAPE_PER_POS, 4, -(P.NPOS - 1) / 2, a=11.0)
+    # rev. 0.26: the tree first (between the tape's carriage and the cam rod's finger), the amplifier's arm from where it comes out
     x_tape = 40.0
+    rot_tree = ladder_out(52.0, 125.0, S, 103.0)      # (103: the amplifier's far end stays short of the drive link)
+    x_in = rot_tree['n'][-1]
+    _G = amplifier(P.TAPE_PER_POS, 4, -(P.NPOS - 1) / 2, a=1.0)['G']
+    rot_amp = amplifier(P.TAPE_PER_POS, 4, -(P.NPOS - 1) / 2, a=(x_in - x_tape) / (_G - 1.0))
     x_F = x_tape + rot_amp['b']
-    x_in = x_F - rot_amp['a']
-    rot_tree = ladder(4, x_in, 46.0, 125.0, step=1.0)       # clear of the rotate cam rod finger (x 129..142)
     # angles of the amplifier: worst |y_in - y_F| over codes and drive phase
     worst = 0.0
     for c in range(P.NPOS):

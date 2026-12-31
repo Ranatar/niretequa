@@ -261,7 +261,7 @@ def _place(mesh, num, judge, only, ceiling):
     return None
 
 
-MATE_H = (4.0, 3.5, 3.0)
+MATE_H = (4.0, 3.5, 3.0, 2.6)
 MATE_FAR = 30.0             # mm: a neighbour's number farther than this from its screw is no use
 
 
@@ -285,9 +285,14 @@ def mates_of(plan, num, skip):
     return {n: m for n, m in out.items() if len(m) >= 3 and n != 'font ring'}        # (the ring: eleven blocks in their order, no room)
 
 
-def place_mates(mesh, own, mates, judge):
-    """rev. 0.25: the numbers of the neighbours, each beside the screw it is held by, with an arrow before it ('>0412') so that it is
-    not taken for the part's own. mates: {number: [screw points on the piece as it lies on the bed]}; own: the marks already on it.
+def mate_text(num, of):
+    """rev. 0.26: a neighbour of the same unit by its place in it (two digits), of another one by the whole number; an arrow down
+    before it: it tells the number from the part's own and shows its foot (16 and 91, 19 and 61 turned over are the same)"""
+    return 'v' + (num[2:] if num[:2] == of[:2] else num)
+
+
+def place_mates(mesh, own, mates, judge, of):
+    """rev. 0.25: the numbers of the neighbours, each beside the screw it is held by (mate_text; of: the part's own number). mates: {number: [screw points on the piece as it lies on the bed]}; own: the marks already on it.
     A place counts only if no other neighbour's screw is nearer. -> (marks, numbers without room)"""
     V, F = geo.to_arrays(mesh); V = np.asarray(V, float); F = np.asarray(F, np.int64)
     bodies = len(mesh.decompose()); faces = []
@@ -317,8 +322,8 @@ def place_mates(mesh, own, mates, judge):
         cand = []
         for fi, (bed, B, o, r, depth, worse) in enumerate(faces):
             pr = prep(r); others = [(q, B.T @ (p - o)) for q, p in allp]
-            for hi, h in enumerate(MATE_H):
-                g0 = outline(['>' + num], h, stroke(h, bed))
+            for hi, h in enumerate(MATE_H[:3] if bed else MATE_H):
+                g0 = outline([mate_text(num, of)], h, stroke(h, bed))
                 for a in (0.0, 90.0):
                     b = affinity.rotate(g0, a, origin=(0, 0)).bounds; w, hh = (b[2] - b[0]) / 2, (b[3] - b[1]) / 2
                     for p in pts:
@@ -329,18 +334,18 @@ def place_mates(mesh, own, mates, judge):
                                 if d <= MATE_FAR:
                                     cand.append((d + worse + 4.0 * hi + (1.0 if a else 0.0) + (0 if abs(B[2, 2]) > 0.99 else 3.0), fi, h, a, q[0] + dx, q[1] + dy, w, hh, d))
         cand.sort(); got = None; asked = {}; P2 = {fi: prep(f[3]) for fi, f in enumerate(faces)}
-        for _, fi, h, a, x, y, w, hh, d in cand:
+        for loose, (_, fi, h, a, x, y, w, hh, d) in [(False, c_) for c_ in cand] + [(True, c_) for c_ in cand]:
             bed, B, o, r, depth, _ = faces[fi]
-            if asked.get(fi, 0) > 12:                     # the face is seen from outside, or something moves over it
+            if asked.get(fi, 0) > 60:                     # the face is seen from outside, or something moves over it
                 continue
             if not P2[fi].contains(sbox(x - w, y - hh, x + w, y + hh)):
                 continue
             near = min(((np.sqrt(max(0, abs(q[0] - x) - w) ** 2 + max(0, abs(q[1] - y) - hh) ** 2 + q[2] ** 2), n_) for n_, q in ((n_, B.T @ (p - o)) for n_, p in allp)), key=lambda t: t[0])
-            if near[1] != num:
+            if near[1] != num and not (loose and d <= near[0] + 6.0):        # (two screws in a corner side by side: beside both, if nowhere else)
                 continue
             c, k = np.cos(np.radians(a)), np.sin(np.radians(a))
             A = np.c_[B[:, :2] @ np.array([[c, -k], [k, c]]), B[:, 2], o + B[:, :2] @ np.array([x, y])]
-            m = dict(t=['>' + num], h=h, s=stroke(h, bed), d=depth, A=A)
+            m = dict(t=[mate_text(num, of)], h=h, s=stroke(h, bed), d=depth, A=A)
             if judge(m) is None:
                 asked[fi] = asked.get(fi, 0) + 1
                 continue

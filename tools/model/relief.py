@@ -68,12 +68,13 @@ SEG_GAP = 0.32          # the space between digits to the height
 SEG_STROKE = (0.8, 0.13)  # the stroke: at least 0.8 mm (two lines of a 0.4 mm nozzle), else this part of the height
 _SEG = {'T': ('TL', 'TR'), 'M': ('ML', 'MR'), 'B': ('BL', 'BR'), 'LU': ('TL', 'ML'), 'LL': ('ML', 'BL'),
         'RU': ('TR', 'MR'), 'RL': ('MR', 'BR'), 'DU': ('TR', 'ML'), 'DL': ('MR', 'BL'),
-        'MV1': ('TL', 'BC'), 'MV2': ('TR', 'BC'), 'AU': ('UC', 'MR'), 'AD': ('DC', 'MR')}
+        'MV1': ('TL', 'BC'), 'MV2': ('TR', 'BC'), 'AS': ('UC', 'DC'), 'AL': ('DC', 'LC'), 'AR': ('DC', 'RC')}
 SEG_CHARS = {'0': ('T', 'B', 'LU', 'LL', 'RU', 'RL'), '1': ('DU', 'RU', 'RL'), '2': ('T', 'RU', 'DL', 'B'),
              '3': ('T', 'DU', 'M', 'RL', 'B'), '4': ('LU', 'M', 'RU', 'RL'), '5': ('T', 'LU', 'M', 'RL', 'B'),
              '6': ('DU', 'LL', 'M', 'RL', 'B'), '7': ('T', 'DU', 'LL'), '8': ('T', 'M', 'B', 'LU', 'LL', 'RU', 'RL'),
              '9': ('T', 'LU', 'RU', 'M', 'DL'), 'M': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2'), 'М': ('LU', 'LL', 'RU', 'RL', 'MV1', 'MV2'), '-': ('M',),
-             '>': ('M', 'AU', 'AD')}          # rev. 0.25: an arrow, before the number of a neighbour
+             'v': ('AS', 'AL', 'AR')}          # rev. 0.25: an arrow, before the number of a neighbour (rev. 0.26: down, to the digits' foot)
+SEG_NARROW = {'v': 0.5}                        # characters of another width, to the height
 
 
 def seg_text(text, height=5.0, stroke=None):
@@ -88,9 +89,10 @@ def seg_text(text, height=5.0, stroke=None):
         segs = SEG_CHARS.get(ch)
         if segs is None:
             continue
+        w = SEG_NARROW.get(ch, SEG_W) * height
         P_ = {'TL': (x + e, height - e), 'TR': (x + w - e, height - e), 'ML': (x + e, height / 2), 'MR': (x + w - e, height / 2),
               'BL': (x + e, e), 'BR': (x + w - e, e), 'BC': (x + w / 2, height / 2),
-              'UC': (x + w * 0.4, height * 0.78), 'DC': (x + w * 0.4, height * 0.22)}
+              'UC': (x + w / 2, height), 'DC': (x + w / 2, e * 1.2), 'LC': (x + e * 0.7, height * 0.42), 'RC': (x + w - e * 0.7, height * 0.42)}
         g = unary_union([LineString([P_[a_], P_[b_]]).buffer(e, cap_style=3, join_style=2) for a_, b_ in (_SEG[s_] for s_ in segs)])
         out.append(g.intersection(sbox(x, 0.0, x + w, height)))
         x += w + SEG_GAP * height

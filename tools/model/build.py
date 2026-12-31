@@ -243,7 +243,7 @@ for i, (sig, u) in enumerate(progress.track("Нумерация и экспор�
             b_ = np.array(mm.bounding_box()).reshape(2, 3)
             at_ = {q: [p for p in ps_ if (p > b_[0] - 4).all() and (p < b_[1] + 4).all()] for q, ps_ in at_.items()}
             at_ = {q: ps_ for q, ps_ in at_.items() if ps_ and q not in MATES_PUT.get(n_, ())}
-        more, miss_ = partnum.place_mates(mm, marks, at_, _mach.judge([n_], laid, u['bom'].startswith('case')))
+        more, miss_ = partnum.place_mates(mm, marks, at_, _mach.judge([n_], laid, u['bom'].startswith('case')), num_)
         marks = list(marks) + more
         MATES_PUT.setdefault(n_, set()).update(set(at_) - set(miss_))
     mm = partnum.cut(mm, marks)
@@ -273,9 +273,9 @@ json.dump(fit_rows, open(os.path.join(out, 'printable.json'), 'w'), ensure_ascii
 json.dump({n: [dict(k, A=[[round(float(x), 6) for x in r] for r in k['A']]) for k in ks] for n, ks in sorted(MARKS.items()) if ks},
           open(os.path.join(out, 'numbers.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 MATES_MISS = {n: sorted(set(m) - MATES_PUT.get(n, set())) for n, m in _mates.items() if set(m) - MATES_PUT.get(n, set())}
-json.dump(dict(parts=len(_mates), all=sum(map(len, _mates.values())), put=sum(sum(k['t'][0][0] == '>' for k in ks) for ks in MARKS.values()), miss=dict(sorted(MATES_MISS.items()))),
+json.dump(dict(parts=len(_mates), all=sum(map(len, _mates.values())), put=sum(sum(k['t'][0][0] == 'v' for k in ks) for ks in MARKS.values()), miss=dict(sorted(MATES_MISS.items()))),
           open(os.path.join(out, 'mates.json'), 'w'), ensure_ascii=False, indent=1)
-print('neighbours\' numbers:', sum(sum(k['t'][0][0] == '>' for k in ks) for ks in MARKS.values()), 'on', sum(any(k['t'][0][0] == '>' for k in ks) for ks in MARKS.values()),
+print('neighbours\' numbers:', sum(sum(k['t'][0][0] == 'v' for k in ks) for ks in MARKS.values()), 'on', sum(any(k['t'][0][0] == 'v' for k in ks) for ks in MARKS.values()),
       'parts of', len(_mates), '; without room:', MATES_MISS or 'none')
 _bare = [(r['num'], r['first'], r['dims']) for r in fit_rows if not r['number_on'] and sorted(r['dims'])[1] >= 25]
 print('numbers:', sum(1 for r in fit_rows if r['number_on'] not in (None, 'notches')), 'of', len(fit_rows), 'files; without a number and 25 mm or more both ways:', len(_bare))

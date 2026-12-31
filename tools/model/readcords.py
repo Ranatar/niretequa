@@ -85,7 +85,23 @@ def pin_mesh(s, toward):
     c, ax = s['c'], s['ax']
     t = float((np.asarray(toward, float) - c) @ ax)
     sg = 1.0 if t > 0 else -1.0
-    return cyl(tuple(c - ax * sg * (W_SH / 2 + 0.15)), tuple(c + ax * t), R_PIN, 12)
+    return cyl(tuple(c - ax * sg * (W_SH / 2 + 0.5)), tuple(c + ax * t), R_PIN, 12)
+
+
+def clip_mesh(s, toward):
+    """rev. 0.26: a DIN 6799 ring on the pin's end past the pulley (it could slide off); on the other side the wall has a boss up to it"""
+    c, ax = s['c'], s['ax']
+    sg = 1.0 if float((np.asarray(toward, float) - c) @ ax) > 0 else -1.0
+    a, b = c - ax * sg * (W_SH / 2 + 0.1), c - ax * sg * (W_SH / 2 + 0.35)
+    return cyl(tuple(a), tuple(b), 1.1, 16) - cyl(tuple(a + ax * sg), tuple(b - ax * sg), 0.4, 12)
+
+
+def _boss(s, x=None, y=None):
+    """a boss round a pulley's pin from the wall's face (the plane x or y) to 0.1 mm off the pulley"""
+    c, ax = s['c'], s['ax']
+    t = (x - c[0]) / ax[0] if x is not None else (y - c[1]) / ax[1]
+    sg = 1.0 if t > 0 else -1.0
+    return cyl(tuple(c + ax * sg * (W_SH / 2 + 0.1)), tuple(c + ax * (t + sg * 0.2)), 0.95, 16)
 
 
 def tube(pts, r=R_CORD):
@@ -146,6 +162,8 @@ def hanger_mesh(sx):
     w = box(sx * HANG_X - 0.25, sx * HANG_X + 0.25, y0, y1, min(zs) - 1.4, zr)
     lo, hi = sorted((sx * (HANG_X - 1.0), sx * (HANG_X + 0.55)))
     w = w + box(lo, hi, y0, y1, zr - 1.2, zr)
+    for c_, r in zip(chs, rs):
+        w = w + _boss(r['A'], x=sx * (HANG_X - 0.25 if abs(XK[c_]) < HANG_X else HANG_X + 0.25))
     for r in rs:
         s = r['A']
         w = w - _cyl_ax(s['c'], s['ax'], 6.0, R_PIN - 0.02, 12)
@@ -190,6 +208,7 @@ def ear_mesh():
     z1 = roof()[1]
     c = s['c']
     e = box(c[0] + W_SH / 2 + 0.5, c[0] + W_SH / 2 + 1.7, c[1] - 1.4, c[1] + 1.4, z1 - 0.01, c[2] + 1.4)
+    e = e + _boss(s, x=c[0] + W_SH / 2 + 0.5)
     return e - _cyl_ax(c, s['ax'], 8.0, R_PIN - 0.02, 12)
 
 
@@ -207,6 +226,7 @@ def frame_mesh():
         r = route(ch)
         for k in ('C', 'D'):
             s = r[k]
+            m = m + _boss(s, y=F['yA'][1] if LANE[ch][0] == 0 else F['yB'][0])
             m = m - _cyl_ax(s['c'], s['ax'], 30.0, R_PIN - 0.02, 12)
         m = m - zcyl(X_D[ch], LANE_Y[LANE[ch][0]], F['z0'] - 1, F['base'] + 1, 0.55, 12)
     m = m - zcyl(*R.PIVOT, F['z0'] - 1, F['top'][1] + 1, 5.6, 24)      # (the arm's nut)
@@ -281,6 +301,8 @@ def parts(st, Part, COL, TH, t, bar_t):
                             'ролик троса: шкив с канавкой Ø3 на подшипнике 1×3 (ред. 0.17a)', mov='uframe'))
             out.append(Part(f'read pulley pin {k} {ch}', 'reader', 'buy', TH(pin_mesh(s, toward)), COL['steel'], 'pin1x6', 'сталь',
                             'ось ролика Ø1 (ред. 0.17a)', mov='uframe'))
+            out.append(Part(f'read pulley clip {k} {ch}', 'reader', 'buy', TH(clip_mesh(s, toward)), COL['steel'], 'eclip0_8', 'сталь',
+                            'стопорное кольцо DIN 6799 на оси ролика (ред. 0.26)', mov='uframe'))
         out.append(Part(f'read sheath stop {ch}', 'reader', 'buy', TH(stop_mesh(ch)), COL['buy'], 'bowden_end', 'латунь',
                         'упор оболочки троса Ø2,5 в кронштейне головки: шнур идёт дальше в оболочке (ред. 0.17a)', mov='uframe'))
     return out

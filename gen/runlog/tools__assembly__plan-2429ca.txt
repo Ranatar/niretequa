@@ -1,35 +1,35 @@
 # tools/assembly/plan.py gen/web gen/assembly/facts.json gen/assembly/plan.json
-# exit 0, ran 14 min 34 s
-plan: phase 1 157 s, 1240 units
-plan: held by nothing but touch (11): rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, lift drive bail, read cord R tail, read slide cord B tail, read slide cord C tail, return lever spring, escapement stop return tape, memory holding pawl stake, carriage motor cord A
-plan: warm start: parts changed since the last order 7: H cable end N, H cable end O, H cable end S, O wire clip, W wire bracket, shift cable end, wire cord in shift
-plan: warm start from /home/claude/niretequa/gen/assembly/plan_warm.json: 1041 steps, ways changed 0
-plan: held in the air 85 -> 85
+# exit 0, ran 32 min 1 s
+plan: phase 1 206 s, 1313 units
+plan: held by nothing but touch (10): rotate slider return spring r1, rotate slider return spring r2, rotate slider return spring r4, rotate slider return spring r8, read cord R tail, read slide cord B tail, read slide cord C tail, escapement stop return tape, memory holding pawl stake, carriage motor cord A
+plan: warm order not used: parts differ (74)
+plan: cold start (phase 2 from nothing)
+plan: held in the air 183 -> 91
+plan: bench fix? screw M3 0155 -- zero stop screw 7.2 · units 0
+plan: bench fix? screw M2 0380 -- tape slider MGN7C 0.2 · units 0
 plan: bench fix? screw M2 0456 -- cam ribbon 5.0 · units 0
 plan: bench fix? screw M2 0457 -- cam ribbon 5.0 · units 0
-plan: bench fix? screw M3 0155 -- zero stop screw 7.2 · units 0
-plan: bench fix? screw M2 0379 -- tape clamp 2.1 · units 0
-plan: bench fix? screw M2 0380 -- tape slider MGN7C 0.2 · units 0
 plan: bench fix? screw M2 0501 -- ribbon vibrator 1.5 · units 0
 plan: bench fix? screw M2 0500 -- ribbon vibrator 1.5 · units 0
 plan: bench fix? screw M2 0499 -- ribbon vibrator 1.5 · units 0
 plan: bench fix? screw M2 0498 -- ribbon vibrator 1.5 · units 0
 plan: bench fix? screw M3 0329 -- rear barrel 2.8 · units 0
-plan: bench stack: screw M2 0456 (blocked by cam ribbon): put in with its parts as one unit
 plan: bench stack: screw M3 0155 (blocked by zero stop screw): no room
-plan: bench stack: screw M2 0379 (blocked by tape clamp): no room
 plan: bench stack: screw M2 0380 (blocked by tape slider MGN7C): no room
+plan: bench stack: screw M2 0456 (blocked by cam ribbon): no room
+plan: bench stack: screw M2 0457 (blocked by cam ribbon): no room
 plan: bench stack: screw M2 0501 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0500 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0499 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0498 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M3 0329 (blocked by rear barrel): put in with its parts as one unit
 plan: bench stack: screw M3 0155 (blocked by zero stop screw): no room
-plan: bench stack: screw M2 0379 (blocked by tape clamp): no room
 plan: bench stack: screw M2 0380 (blocked by tape slider MGN7C): no room
+plan: bench stack: screw M2 0456 (blocked by cam ribbon): no room
+plan: bench stack: screw M2 0457 (blocked by cam ribbon): no room
 plan: bench stack: screw M2 0501 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0500 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0499 (blocked by ribbon vibrator): no room
 plan: bench stack: screw M2 0498 (blocked by ribbon vibrator): no room
-plan: unit 1374 reordered, failing steps 1 -> 1
-plan: 1947 steps, 865 s
+plan: unit 1512 reordered, failing steps 1 -> 1
+plan: 2085 steps, 1912 s

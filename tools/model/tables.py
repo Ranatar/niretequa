@@ -305,7 +305,7 @@ w('tab_comb_notches.tex', ''.join(f"{m + 1} & {_no[f'code comb {m}']} & {_no[f't
 _MT = json.load(open(os.path.join(paths.MODEL, 'mates.json'), encoding='utf-8'))
 _no1 = {n: r['num'] for r in PR for n in r['names']}
 num.update(matesparts=str(_MT['parts']), matesall=str(_MT['all']), matesput=str(_MT['put']),
-           matesmiss='; '.join(f"на детали {_no1[n]} --- {', '.join(q)}" for n, q in _MT['miss'].items()) or 'таких нет')
+           matesmiss=''.join(f"; не поместились: на детали {_no1[n]} --- {', '.join(q)}" for n, q in _MT['miss'].items()) or ', места хватило всем')
 import supports as SUP_
 _tb = [SUP_.tile_shape(k).bounds for k in SUP_.tile_rects()]
 num['basebig'] = '{:.0f}$\\times${:.0f}'.format(*max(((b[2] - b[0], b[3] - b[1]) for b in _tb), key=lambda t: t[0] * t[1]))

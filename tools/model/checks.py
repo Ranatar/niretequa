@@ -109,7 +109,7 @@ ALLOW = [
     ('detent pawl', 'row detent link'), ('row detent link', 'row detent roller'), ('row detent wedge', 'row detent roller'),
     ('ribbon link', 'ribbon vibrator'), ('ribbon link', 'cam rod ribbon'), ('detent link', 'detent pawl'), ('detent link', 'cam rod detent'),
     ('lift bellcrank', 'lift output slider'), ('lift bellcrank', 'lift push rod'),
-    ('stem ', 'lever '), ('selector rod', 'selector comb'), ('lift output pin', 'lift'), ('lift fork pin', 'lift fork'), ('lift fork pin', 'lift fork bracket'),  ('amplifier', 'output slider'), ('amplifier', 'tape slider'), ('amplifier', 'tape clamp'),
+    ('stem ', 'lever '), ('selector rod', 'selector comb'), ('lift output pin', 'lift'), ('lift fork pin', 'lift fork'), ('lift fork pin', 'lift fork bracket'),
     # rev. 0.8b: stops of the print unit, O link, frame springs (pins in their bores, rods in their slots)
     ('zero stop', 'zero stop screw'), ('stop bellcrank', 'stop bellcrank pin'), ('motor cheek 175', 'stop bellcrank pin'),
     ('stop carrier', 'stop carrier rod'), ('stop carrier rod bracket', 'stop carrier rod'), ('stop selector lever', 'stop selector pin'), ('stop selector pin', 'stop selector bracket'), ('bell finger pin', 'bell finger'), ('bell finger pin', 'bell finger tab'), ('bell finger pin', 'bell lever'), ('bell finger tab', 'bell lever'), ('bell finger spring', 'bell'), ('bell axle clip', 'bell'), ('memory holding pawl stake', 'memory lever M'), ('memory holding pawl stake', 'memory holding pawl'),
@@ -144,12 +144,15 @@ ALLOW = [
     ('escapement rod Y', 'escapement bellcrank'), ('escapement bellcrank', 'escapement rod X'), ('escapement rod X', 'escapement stop'),
     ('guides', 'plate'), ('guides', 'tier carriage'), ('bail bracket', 'frame'),
     # rev. 0.8 selection unit: pins in sliders and slots, levers on node pins, bail on raised pins, fingers under pins
-    ('latch pin', 'bit slider'), ('summing lever', 'node slider'), ('summing lever', 'bit slider'), ('summing lever', 'summing lever'),
-    ('amplifier', 'node slider'), ('amplifier', 'fulcrum slide'), ('amplifier', 'summing lever'), ('drive bail', 'latch pin'),
+    # rev. 0.26: the levers have slots and no longer overlap anything: only the pins in what they are pressed into
+    ('latch pin', 'bit slider'), ('bit pin', 'bit slider'), ('node pin', 'node slider'), ('input pin', 'node slider'), ('amplifier pin', 'output slider'),
+    ('amplifier pin', 'tape clamp'), ('drive bail', 'latch pin'), ('fulcrum pin', 'fulcrum slide'), ('offset pivot', 'fulcrum bracket'),
+    ('return rocker clip', 'return rocker pin'), ('read pulley clip', 'read pulley pin'), ('return lever spring rod', 'line space guide'), ('drive bellcrank clip', 'drive bellcrank axle'), ('rotate tape idler post', 'U-frame base'),
+    ('rotate tape idler clip', 'rotate tape idler post'), ('fulcrum rod', 'fulcrum bracket'), ('lever clip', 'bit pin'), ('amplifier clip', 'amplifier pin'), ('offset clip', 'offset pivot'),
     ('drive bellcrank', 'drive bail'), ('drive bellcrank', 'drive link'), ('drive link', 'drive bail'), ('drive bellcrank', 'cam rod'),
     ('selector rod', 'latch pin'), ('lift bellcrank', 'lift output slider'), ('lift bellcrank', 'lift push rod'),
     ('lift bellcrank', 'lift bellcrank bracket'), ('lift bellcrank bracket', 'U-frame base'),
-    ('amplifier', 'lift output slider'), ('guide plate', 'U-frame base'), ('amplifier', 'tape slider'), ('amplifier', 'tape clamp'),
+    ('guide plate', 'U-frame base'),
 
     ('frame ', 'frame '), ('beam', 'beam post'), ('beam', 'rail MGN12'), ('frame', 'beam post'), ('frame', 'carriage post'),
     ('carriage post', 'carriage rod'), ('rail MGN12', 'MGN12H block'), ('MGN12H block', 'U-frame base'),

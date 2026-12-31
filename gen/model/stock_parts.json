@@ -100,6 +100,36 @@
    ]
   },
   {
+   "file": "amp_lift__lift_amplifier.stl",
+   "bom": "amp_lift",
+   "qty": 1,
+   "names": [
+    "lift amplifier"
+   ],
+   "mat": "сталь",
+   "note": "усилитель 1.33, лист 1,5 мм: отверстие на выходном пальце, пазы на входном и на пальце опоры",
+   "dims": [
+    73.4,
+    5.0,
+    1.5
+   ]
+  },
+  {
+   "file": "amp_rotate__rotate_amplifier.stl",
+   "bom": "amp_rotate",
+   "qty": 1,
+   "names": [
+    "rotate amplifier"
+   ],
+   "mat": "сталь",
+   "note": "усилитель 6.28, лист 1,5 мм: отверстие на выходном пальце, пазы на входном и на пальце опоры",
+   "dims": [
+    85.3,
+    5.0,
+    1.5
+   ]
+  },
+  {
    "file": "arbor_hub_barrel__barrel_arbor_hub.stl",
    "bom": "arbor_hub_barrel",
    "qty": 1,
@@ -140,8 +170,8 @@
    "note": "ведущая планка 3 мм, ход 12 мм",
    "dims": [
     122.0,
-    4.0,
-    3.4
+    41.9,
+    5.8
    ]
   },
   {
@@ -295,6 +325,36 @@
    ]
   },
   {
+   "file": "guide_cover_lift__lift_guide_cover.stl",
+   "bom": "guide_cover_lift",
+   "qty": 1,
+   "names": [
+    "lift guide cover"
+   ],
+   "mat": "сталь",
+   "note": "лист 0,6 мм над ползунами: держит их в канавках, пальцы ходят в его прорезях (ред. 0.26)",
+   "dims": [
+    98.0,
+    27.0,
+    0.6
+   ]
+  },
+  {
+   "file": "guide_cover_rotate__rotate_guide_cover.stl",
+   "bom": "guide_cover_rotate",
+   "qty": 1,
+   "names": [
+    "rotate guide cover"
+   ],
+   "mat": "сталь",
+   "note": "лист 0,6 мм над ползунами: держит их в канавках, пальцы ходят в его прорезях (ред. 0.26)",
+   "dims": [
+    80.2,
+    26.3,
+    0.6
+   ]
+  },
+  {
    "file": "lift_fork_arm__lift_fork_arm_+1.stl",
    "bom": "lift_fork_arm",
    "qty": 1,
@@ -322,6 +382,36 @@
     146.0,
     2.0,
     6.5
+   ]
+  },
+  {
+   "file": "offset_lever_lift__lift_offset_lever.stl",
+   "bom": "offset_lever_lift",
+   "qty": 1,
+   "names": [
+    "lift offset lever"
+   ],
+   "mat": "сталь",
+   "note": "рычаг смещения, лист 1,2 мм: ведущая планка поворачивает его, он сдвигает опору усилителя на 0,571 хода планки (ред. 0.26)",
+   "dims": [
+    18.5,
+    16.0,
+    1.2
+   ]
+  },
+  {
+   "file": "offset_lever_rotate__rotate_offset_lever.stl",
+   "bom": "offset_lever_rotate",
+   "qty": 1,
+   "names": [
+    "rotate offset lever"
+   ],
+   "mat": "сталь",
+   "note": "рычаг смещения, лист 1,2 мм: ведущая планка поворачивает его, он сдвигает опору усилителя на 0,396 хода планки (ред. 0.26)",
+   "dims": [
+    18.2,
+    12.5,
+    1.2
    ]
   },
   {
@@ -424,7 +514,7 @@
    "mat": "сталь",
    "note": "тяга от качалки к ведущей планке, палец в пазу качалки",
    "dims": [
-    9.5,
+    15.8,
     41.8,
     3.9
    ]
@@ -502,6 +592,81 @@
     307.8,
     188.0,
     6.0
+   ]
+  },
+  {
+   "file": "wlever_lift_1__lift_summing_lever_1.stl",
+   "bom": "wlever_lift_1",
+   "qty": 1,
+   "names": [
+    "lift summing lever 1"
+   ],
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "dims": [
+    54.1,
+    5.0,
+    1.5
+   ]
+  },
+  {
+   "file": "wlever_lift_2__lift_summing_lever_2.stl",
+   "bom": "wlever_lift_2",
+   "qty": 1,
+   "names": [
+    "lift summing lever 2"
+   ],
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "dims": [
+    61.9,
+    5.0,
+    1.5
+   ]
+  },
+  {
+   "file": "wlever_rotate_1__rotate_summing_lever_1.stl",
+   "bom": "wlever_rotate_1",
+   "qty": 1,
+   "names": [
+    "rotate summing lever 1"
+   ],
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "dims": [
+    26.7,
+    5.0,
+    1.5
+   ]
+  },
+  {
+   "file": "wlever_rotate_2__rotate_summing_lever_2.stl",
+   "bom": "wlever_rotate_2",
+   "qty": 1,
+   "names": [
+    "rotate summing lever 2"
+   ],
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "dims": [
+    31.2,
+    5.0,
+    1.5
+   ]
+  },
+  {
+   "file": "wlever_rotate_3__rotate_summing_lever_3.stl",
+   "bom": "wlever_rotate_3",
+   "qty": 1,
+   "names": [
+    "rotate summing lever 3"
+   ],
+   "mat": "сталь",
+   "note": "коромысло, лист 1,5 мм: отверстие на одном пальце, пазы под два других",
+   "dims": [
+    53.3,
+    5.0,
+    1.5
    ]
   }
  ],
@@ -2040,6 +2205,35 @@
    ]
   },
   {
+   "file": "eclip0_8__read_pulley_clip_A_W_x15.stl",
+   "bom": "eclip0_8",
+   "qty": 15,
+   "names": [
+    "read pulley clip A W",
+    "read pulley clip C W",
+    "read pulley clip D W",
+    "read pulley clip A B",
+    "read pulley clip C B",
+    "read pulley clip D B",
+    "read pulley clip A C",
+    "read pulley clip C C",
+    "read pulley clip D C",
+    "read pulley clip A H",
+    "read pulley clip C H",
+    "read pulley clip D H",
+    "read pulley clip A R",
+    "read pulley clip C R",
+    "read pulley clip D R"
+   ],
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 на оси ролика (ред. 0.26)",
+   "dims": [
+    0.5,
+    2.2,
+    2.2
+   ]
+  },
+  {
    "file": "eclip1_2__line_space_pawl_clip.stl",
    "bom": "eclip1_2",
    "qty": 1,
@@ -2085,23 +2279,6 @@
    ]
   },
   {
-   "file": "eclip1_5__hammer_sear_clip_x3.stl",
-   "bom": "eclip1_5",
-   "qty": 3,
-   "names": [
-    "hammer sear clip",
-    "pinch roller shaft clip -1",
-    "pinch roller shaft clip +1"
-   ],
-   "mat": "сталь",
-   "note": "стопорное кольцо DIN 6799 на оси шептала (ред. 0.16h)",
-   "dims": [
-    0.4,
-    3.8,
-    3.8
-   ]
-  },
-  {
    "file": "eclip1_5__read_lock_axle_clip.stl",
    "bom": "eclip1_5",
    "qty": 1,
@@ -2114,6 +2291,35 @@
     5.0,
     5.0,
     0.5
+   ]
+  },
+  {
+   "file": "eclip1_5__rotate_tape_idler_clip_x15.stl",
+   "bom": "eclip1_5",
+   "qty": 15,
+   "names": [
+    "rotate tape idler clip",
+    "rotate lever clip 1",
+    "rotate lever clip 2",
+    "rotate lever clip 3",
+    "rotate amplifier clip",
+    "rotate offset clip",
+    "rotate drive bellcrank clip",
+    "lift lever clip 1",
+    "lift lever clip 2",
+    "lift amplifier clip",
+    "lift offset clip",
+    "lift drive bellcrank clip",
+    "hammer sear clip",
+    "pinch roller shaft clip -1",
+    "pinch roller shaft clip +1"
+   ],
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 над роликом (ред. 0.26)",
+   "dims": [
+    3.8,
+    3.8,
+    0.4
    ]
   },
   {
@@ -2145,6 +2351,22 @@
     6.0,
     6.0,
     0.4
+   ]
+  },
+  {
+   "file": "eclip2_3__return_rocker_clip_rotate_x2.stl",
+   "bom": "eclip2_3",
+   "qty": 2,
+   "names": [
+    "return rocker clip rotate",
+    "return rocker clip lift"
+   ],
+   "mat": "сталь",
+   "note": "стопорное кольцо DIN 6799 на оси коромысла (ред. 0.26)",
+   "dims": [
+    6.0,
+    0.5,
+    6.0
    ]
   },
   {
@@ -2810,8 +3032,8 @@
    ]
   },
   {
-   "file": "pin1x2_2__read_pulley_pin_A_W.stl",
-   "bom": "pin1x2_2",
+   "file": "pin1x2_6__read_pulley_pin_A_W.stl",
+   "bom": "pin1x2_6",
    "qty": 1,
    "names": [
     "read pulley pin A W"
@@ -2819,61 +3041,18 @@
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
    "dims": [
-    2.3,
+    2.6,
     1.0,
     1.2
    ]
   },
   {
-   "file": "pin1x2_3__read_pulley_pin_A_C.stl",
-   "bom": "pin1x2_3",
-   "qty": 1,
-   "names": [
-    "read pulley pin A C"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.3,
-    1.0,
-    1.0
-   ]
-  },
-  {
-   "file": "pin1x2_4__read_pulley_pin_A_H.stl",
-   "bom": "pin1x2_4",
-   "qty": 1,
-   "names": [
-    "read pulley pin A H"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.3,
-    1.0,
-    1.0
-   ]
-  },
-  {
-   "file": "pin1x2_5__read_pulley_pin_A_B.stl",
-   "bom": "pin1x2_5",
-   "qty": 1,
-   "names": [
-    "read pulley pin A B"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    2.6,
-    1.0,
-    1.3
-   ]
-  },
-  {
-   "file": "pin1x2_6__reading_cord_hanger_pin_+1_0_x2.stl",
+   "file": "pin1x2_6__reading_cord_hanger_pin_-1_0_x4.stl",
    "bom": "pin1x2_6",
-   "qty": 2,
+   "qty": 4,
    "names": [
+    "reading cord hanger pin -1 0",
+    "reading cord hanger pin -1 1",
     "reading cord hanger pin +1 0",
     "reading cord hanger pin +1 1"
    ],
@@ -2886,38 +3065,39 @@
    ]
   },
   {
-   "file": "pin1x2_6__reading_cord_hanger_pin_-1_0.stl",
-   "bom": "pin1x2_6",
-   "qty": 1,
+   "file": "pin1x2_7__read_pulley_pin_A_C_x2.stl",
+   "bom": "pin1x2_7",
+   "qty": 2,
    "names": [
-    "reading cord hanger pin -1 0"
+    "read pulley pin A C",
+    "read pulley pin A H"
    ],
    "mat": "сталь",
-   "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
    "dims": [
+    2.7,
     1.0,
-    1.0,
-    2.6
+    1.0
    ]
   },
   {
-   "file": "pin1x2_6__reading_cord_hanger_pin_-1_1.stl",
-   "bom": "pin1x2_6",
+   "file": "pin1x2_9__read_pulley_pin_A_B.stl",
+   "bom": "pin1x2_9",
    "qty": 1,
    "names": [
-    "reading cord hanger pin -1 1"
+    "read pulley pin A B"
    ],
    "mat": "сталь",
-   "note": "штифт 1×2,6: подвеска роликов в крыше головки (ред. 0.18)",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
    "dims": [
+    3.0,
     1.0,
-    1.0,
-    2.6
+    1.3
    ]
   },
   {
-   "file": "pin1x2_8__read_pulley_pin_A_R.stl",
-   "bom": "pin1x2_8",
+   "file": "pin1x3_1__read_pulley_pin_A_R.stl",
+   "bom": "pin1x3_1",
    "qty": 1,
    "names": [
     "read pulley pin A R"
@@ -2925,58 +3105,9 @@
    "mat": "сталь",
    "note": "ось ролика Ø1 (ред. 0.17a)",
    "dims": [
-    2.8,
+    3.2,
     1.0,
     1.2
-   ]
-  },
-  {
-   "file": "pin1x3_1__read_pulley_pin_C_C.stl",
-   "bom": "pin1x3_1",
-   "qty": 1,
-   "names": [
-    "read pulley pin C C"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.2,
-    1.2
-   ]
-  },
-  {
-   "file": "pin1x3_1__read_pulley_pin_C_H.stl",
-   "bom": "pin1x3_1",
-   "qty": 1,
-   "names": [
-    "read pulley pin C H"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.2,
-    1.2
-   ]
-  },
-  {
-   "file": "pin1x3_2__read_pulley_pin_D_W_x5.stl",
-   "bom": "pin1x3_2",
-   "qty": 5,
-   "names": [
-    "read pulley pin D W",
-    "read pulley pin D B",
-    "read pulley pin D C",
-    "read pulley pin D H",
-    "read pulley pin D R"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.2,
-    1.0
    ]
   },
   {
@@ -2995,8 +3126,57 @@
    ]
   },
   {
-   "file": "pin1x3_5__read_pulley_pin_C_B.stl",
+   "file": "pin1x3_5__read_pulley_pin_C_C.stl",
    "bom": "pin1x3_5",
+   "qty": 1,
+   "names": [
+    "read pulley pin C C"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.5,
+    1.2
+   ]
+  },
+  {
+   "file": "pin1x3_5__read_pulley_pin_C_H.stl",
+   "bom": "pin1x3_5",
+   "qty": 1,
+   "names": [
+    "read pulley pin C H"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.5,
+    1.2
+   ]
+  },
+  {
+   "file": "pin1x3_5__read_pulley_pin_D_W_x5.stl",
+   "bom": "pin1x3_5",
+   "qty": 5,
+   "names": [
+    "read pulley pin D W",
+    "read pulley pin D B",
+    "read pulley pin D C",
+    "read pulley pin D H",
+    "read pulley pin D R"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    3.6,
+    1.0
+   ]
+  },
+  {
+   "file": "pin1x3_9__read_pulley_pin_C_B.stl",
+   "bom": "pin1x3_9",
    "qty": 1,
    "names": [
     "read pulley pin C B"
@@ -3005,28 +3185,13 @@
    "note": "ось ролика Ø1 (ред. 0.17a)",
    "dims": [
     1.0,
-    3.6,
-    1.6
+    4.0,
+    1.7
    ]
   },
   {
-   "file": "pin1x3_5__read_pulley_pin_C_W.stl",
-   "bom": "pin1x3_5",
-   "qty": 1,
-   "names": [
-    "read pulley pin C W"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика Ø1 (ред. 0.17a)",
-   "dims": [
-    1.0,
-    3.6,
-    1.6
-   ]
-  },
-  {
-   "file": "pin1x3_6__read_pulley_pin_C_R.stl",
-   "bom": "pin1x3_6",
+   "file": "pin1x3_9__read_pulley_pin_C_R.stl",
+   "bom": "pin1x3_9",
    "qty": 1,
    "names": [
     "read pulley pin C R"
@@ -3035,7 +3200,22 @@
    "note": "ось ролика Ø1 (ред. 0.17a)",
    "dims": [
     1.0,
-    3.7,
+    4.0,
+    1.8
+   ]
+  },
+  {
+   "file": "pin1x3_9__read_pulley_pin_C_W.stl",
+   "bom": "pin1x3_9",
+   "qty": 1,
+   "names": [
+    "read pulley pin C W"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика Ø1 (ред. 0.17a)",
+   "dims": [
+    1.0,
+    4.0,
     1.7
    ]
   },
@@ -3157,6 +3337,21 @@
     2.4,
     8.4,
     2.4
+   ]
+  },
+  {
+   "file": "pin2x11_3__lift_fulcrum_pin.stl",
+   "bom": "pin2x11_3",
+   "qty": 1,
+   "names": [
+    "lift fulcrum pin"
+   ],
+   "mat": "сталь",
+   "note": "палец ползуна опоры в пазах усилителя и рычага смещения, запрессован в ползун (ред. 0.26)",
+   "dims": [
+    2.0,
+    2.0,
+    11.3
    ]
   },
   {
@@ -3391,6 +3586,38 @@
    ]
   },
   {
+   "file": "pin2x5_8__rotate_bit_pin_1_x2.stl",
+   "bom": "pin2x5_8",
+   "qty": 2,
+   "names": [
+    "rotate bit pin 1",
+    "lift bit pin 1"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне разряда (ред. 0.26)",
+   "dims": [
+    2.0,
+    2.0,
+    5.8
+   ]
+  },
+  {
+   "file": "pin2x6__rotate_bit_pin_0_x2.stl",
+   "bom": "pin2x6",
+   "qty": 2,
+   "names": [
+    "rotate bit pin 0",
+    "lift bit pin 0"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне разряда (ред. 0.26)",
+   "dims": [
+    2.0,
+    2.0,
+    6.0
+   ]
+  },
+  {
    "file": "pin2x6_3__winding_ratchet_pin_-1_x2.stl",
    "bom": "pin2x6_3",
    "qty": 2,
@@ -3419,6 +3646,53 @@
     2.0,
     6.9,
     2.0
+   ]
+  },
+  {
+   "file": "pin2x7_3__rotate_fulcrum_pin.stl",
+   "bom": "pin2x7_3",
+   "qty": 1,
+   "names": [
+    "rotate fulcrum pin"
+   ],
+   "mat": "сталь",
+   "note": "палец ползуна опоры в пазах усилителя и рычага смещения, запрессован в ползун (ред. 0.26)",
+   "dims": [
+    2.0,
+    2.0,
+    7.3
+   ]
+  },
+  {
+   "file": "pin2x7_7__rotate_offset_pivot_x2.stl",
+   "bom": "pin2x7_7",
+   "qty": 2,
+   "names": [
+    "rotate offset pivot",
+    "lift offset pivot"
+   ],
+   "mat": "сталь",
+   "note": "ось рычага смещения, запрессована в стойку (ред. 0.26)",
+   "dims": [
+    2.0,
+    2.0,
+    7.7
+   ]
+  },
+  {
+   "file": "pin2x7_8__rotate_node_pin_1_x2.stl",
+   "bom": "pin2x7_8",
+   "qty": 2,
+   "names": [
+    "rotate node pin 1",
+    "lift node pin 1"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне узла (ред. 0.26)",
+   "dims": [
+    2.0,
+    2.0,
+    7.8
    ]
   },
   {
@@ -3452,8 +3726,23 @@
    ]
   },
   {
-   "file": "pin3x10_9__return_rocker_pin_rotate_x2.stl",
-   "bom": "pin3x10_9",
+   "file": "pin3x10__rotate_bit_pin_3.stl",
+   "bom": "pin3x10",
+   "qty": 1,
+   "names": [
+    "rotate bit pin 3"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне разряда, ступень 3 мм под рычагом (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    10.0
+   ]
+  },
+  {
+   "file": "pin3x11_3__return_rocker_pin_rotate_x2.stl",
+   "bom": "pin3x11_3",
    "qty": 2,
    "names": [
     "return rocker pin rotate",
@@ -3463,7 +3752,7 @@
    "note": "ось коромысла (ред. 0.14)",
    "dims": [
     3.0,
-    10.9,
+    11.3,
     3.0
    ]
   },
@@ -3495,6 +3784,52 @@
     3.0,
     3.0,
     14.0
+   ]
+  },
+  {
+   "file": "pin3x14_4__rotate_tape_idler_post.stl",
+   "bom": "pin3x14_4",
+   "qty": 1,
+   "names": [
+    "rotate tape idler post"
+   ],
+   "mat": "сталь",
+   "note": "ось ролика: запрессована в плиту рамы U, ступень под роликом (ред. 0.26: стояла на плите, а ролик — на её торце)",
+   "dims": [
+    3.0,
+    3.0,
+    14.4
+   ]
+  },
+  {
+   "file": "pin3x14_8__rotate_input_pin_x2.stl",
+   "bom": "pin3x14_8",
+   "qty": 2,
+   "names": [
+    "rotate input pin",
+    "lift input pin"
+   ],
+   "mat": "сталь",
+   "note": "палец последнего ползуна узла, ступень 3 мм под усилителем (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    14.8
+   ]
+  },
+  {
+   "file": "pin3x15__lift_amplifier_pin.stl",
+   "bom": "pin3x15",
+   "qty": 1,
+   "names": [
+    "lift amplifier pin"
+   ],
+   "mat": "сталь",
+   "note": "палец выходного ползуна, ступень 3 мм под усилителем (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    15.0
    ]
   },
   {
@@ -3659,21 +3994,6 @@
    ]
   },
   {
-   "file": "pin3x4_9__rotate_tape_idler_post.stl",
-   "bom": "pin3x4_9",
-   "qty": 1,
-   "names": [
-    "rotate tape idler post"
-   ],
-   "mat": "сталь",
-   "note": "ось ролика (ред. 0.14)",
-   "dims": [
-    3.0,
-    3.0,
-    4.9
-   ]
-  },
-  {
    "file": "pin3x5_4__font_ring_dowels.stl",
    "bom": "pin3x5_4",
    "qty": 1,
@@ -3689,6 +4009,21 @@
    ]
   },
   {
+   "file": "pin3x7_4__rotate_amplifier_pin.stl",
+   "bom": "pin3x7_4",
+   "qty": 1,
+   "names": [
+    "rotate amplifier pin"
+   ],
+   "mat": "сталь",
+   "note": "палец в плите каретки ленты, ступень 3 мм под усилителем (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    7.4
+   ]
+  },
+  {
    "file": "pin3x7_5__reading_arm_dowel.stl",
    "bom": "pin3x7_5",
    "qty": 1,
@@ -3701,6 +4036,21 @@
     3.0,
     3.0,
     7.5
+   ]
+  },
+  {
+   "file": "pin3x7_8__lift_node_pin_2.stl",
+   "bom": "pin3x7_8",
+   "qty": 1,
+   "names": [
+    "lift node pin 2"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне узла, ступень 3 мм под рычагом (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    7.8
    ]
   },
   {
@@ -3722,6 +4072,22 @@
    ]
   },
   {
+   "file": "pin3x8__rotate_bit_pin_2_x2.stl",
+   "bom": "pin3x8",
+   "qty": 2,
+   "names": [
+    "rotate bit pin 2",
+    "lift bit pin 2"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне разряда, ступень 3 мм под рычагом (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    8.0
+   ]
+  },
+  {
    "file": "pin3x8_7__return_lever_pivot.stl",
    "bom": "pin3x8_7",
    "qty": 1,
@@ -3734,6 +4100,36 @@
     3.0,
     3.0,
     8.7
+   ]
+  },
+  {
+   "file": "pin3x9_8__rotate_node_pin_2.stl",
+   "bom": "pin3x9_8",
+   "qty": 1,
+   "names": [
+    "rotate node pin 2"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне узла, ступень 3 мм под рычагом (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    9.8
+   ]
+  },
+  {
+   "file": "pin3x9_8__rotate_node_pin_3.stl",
+   "bom": "pin3x9_8",
+   "qty": 1,
+   "names": [
+    "rotate node pin 3"
+   ],
+   "mat": "сталь",
+   "note": "палец в ползуне узла, ступень 3 мм под рычагом (ред. 0.26)",
+   "dims": [
+    3.0,
+    3.0,
+    9.8
    ]
   },
   {
@@ -3934,6 +4330,21 @@
    ]
   },
   {
+   "file": "rod1_2x47_1__return_lever_spring_rod.stl",
+   "bom": "rod1_2x47_1",
+   "qty": 1,
+   "names": [
+    "return lever spring rod"
+   ],
+   "mat": "сталь",
+   "note": "направляющий пруток пружины 1,2 мм, запрессован в заднюю стенку направляющей, входит в отверстие рейки (ред. 0.26)",
+   "dims": [
+    1.2,
+    47.1,
+    1.2
+   ]
+  },
+  {
    "file": "rod1x46_8__feeler_guide_rod_W_-1_x8.stl",
    "bom": "rod1x46_8",
    "qty": 8,
@@ -3986,6 +4397,38 @@
    ]
   },
   {
+   "file": "rod2x22_5__lift_fulcrum_rod_1_x2.stl",
+   "bom": "rod2x22_5",
+   "qty": 2,
+   "names": [
+    "lift fulcrum rod 1",
+    "lift fulcrum rod 2"
+   ],
+   "mat": "сталь",
+   "note": "направляющая ползуна опоры, пруток 2 мм, запрессован в кронштейн (ред. 0.26)",
+   "dims": [
+    2.0,
+    22.5,
+    2.0
+   ]
+  },
+  {
+   "file": "rod2x23__rotate_fulcrum_rod_1_x2.stl",
+   "bom": "rod2x23",
+   "qty": 2,
+   "names": [
+    "rotate fulcrum rod 1",
+    "rotate fulcrum rod 2"
+   ],
+   "mat": "сталь",
+   "note": "направляющая ползуна опоры, пруток 2 мм, запрессован в кронштейн (ред. 0.26)",
+   "dims": [
+    2.0,
+    23.0,
+    2.0
+   ]
+  },
+  {
    "file": "rod2x248__pinch_roller_shaft.stl",
    "bom": "rod2x248",
    "qty": 1,
@@ -4028,6 +4471,38 @@
    "dims": [
     40.0,
     2.0,
+    2.0
+   ]
+  },
+  {
+   "file": "rod2x48__lift_bail_rod_1_x2.stl",
+   "bom": "rod2x48",
+   "qty": 2,
+   "names": [
+    "lift bail rod 1",
+    "lift bail rod 2"
+   ],
+   "mat": "сталь",
+   "note": "пруток 2 мм, запрессован в ведущую планку: ходит в двух втулках, несёт планку и не даёт ей повернуться (ред. 0.26)",
+   "dims": [
+    2.0,
+    48.0,
+    2.0
+   ]
+  },
+  {
+   "file": "rod2x59_5__rotate_bail_rod_1_x2.stl",
+   "bom": "rod2x59_5",
+   "qty": 2,
+   "names": [
+    "rotate bail rod 1",
+    "rotate bail rod 2"
+   ],
+   "mat": "сталь",
+   "note": "пруток 2 мм, запрессован в ведущую планку: ходит в двух втулках, несёт планку и не даёт ей повернуться (ред. 0.26)",
+   "dims": [
+    2.0,
+    59.5,
     2.0
    ]
   },
@@ -4288,21 +4763,6 @@
    ]
   },
   {
-   "file": "rod3x33_7_finger__selector_rod_r1.stl",
-   "bom": "rod3x33_7_finger",
-   "qty": 1,
-   "names": [
-    "selector rod r1"
-   ],
-   "mat": "сталь",
-   "note": "пруток 3 мм",
-   "dims": [
-    16.5,
-    16.4,
-    33.7
-   ]
-  },
-  {
    "file": "rod3x33_7_finger__selector_rod_r8.stl",
    "bom": "rod3x33_7_finger",
    "qty": 1,
@@ -4370,6 +4830,21 @@
    ]
   },
   {
+   "file": "rod3x49_6_finger__selector_rod_r4.stl",
+   "bom": "rod3x49_6_finger",
+   "qty": 1,
+   "names": [
+    "selector rod r4"
+   ],
+   "mat": "сталь",
+   "note": "пруток 3 мм",
+   "dims": [
+    36.5,
+    16.0,
+    33.7
+   ]
+  },
+  {
    "file": "rod3x55_3__H_carrier_rod.stl",
    "bom": "rod3x55_3",
    "qty": 1,
@@ -4385,8 +4860,8 @@
    ]
   },
   {
-   "file": "rod3x56_5_finger__selector_rod_r2.stl",
-   "bom": "rod3x56_5_finger",
+   "file": "rod3x62_4_finger__selector_rod_r2.stl",
+   "bom": "rod3x62_4_finger",
    "qty": 1,
    "names": [
     "selector rod r2"
@@ -4394,23 +4869,23 @@
    "mat": "сталь",
    "note": "пруток 3 мм",
    "dims": [
-    46.5,
+    54.0,
     16.0,
     33.7
    ]
   },
   {
-   "file": "rod3x78_4_finger__selector_rod_r4.stl",
-   "bom": "rod3x78_4_finger",
+   "file": "rod3x78_5_finger__selector_rod_r1.stl",
+   "bom": "rod3x78_5_finger",
    "qty": 1,
    "names": [
-    "selector rod r4"
+    "selector rod r1"
    ],
    "mat": "сталь",
    "note": "пруток 3 мм",
    "dims": [
     72.5,
-    16.0,
+    16.4,
     33.7
    ]
   },
@@ -6201,33 +6676,18 @@
    ]
   },
   {
-   "file": "strip4x3x12__rotate_fulcrum_slide_x2.stl",
-   "bom": "strip4x3x12",
+   "file": "strip4x3x21_5__rotate_node_slider_1_x2.stl",
+   "bom": "strip4x3x21_5",
    "qty": 2,
    "names": [
-    "rotate fulcrum slide",
-    "lift fulcrum slide"
+    "rotate node slider 1",
+    "rotate node slider 2"
    ],
    "mat": "сталь",
-   "note": "ползун опоры: смещение нуля от ведущей планки",
+   "note": "ползун узла: полоса 4×3 мм",
    "dims": [
     4.0,
-    12.0,
-    5.6
-   ]
-  },
-  {
-   "file": "strip4x3x22__rotate_node_slider_3.stl",
-   "bom": "strip4x3x22",
-   "qty": 1,
-   "names": [
-    "rotate node slider 3"
-   ],
-   "mat": "сталь",
-   "note": "",
-   "dims": [
-    4.0,
-    22.0,
+    21.5,
     3.0
    ]
   },
@@ -6250,8 +6710,23 @@
    ]
   },
   {
-   "file": "strip4x3x25_4__lift_bit_slider_l1_x3.stl",
-   "bom": "strip4x3x25_4",
+   "file": "strip4x3x24_5__lift_node_slider_1.stl",
+   "bom": "strip4x3x24_5",
+   "qty": 1,
+   "names": [
+    "lift node slider 1"
+   ],
+   "mat": "сталь",
+   "note": "ползун узла: полоса 4×3 мм",
+   "dims": [
+    4.0,
+    24.5,
+    3.0
+   ]
+  },
+  {
+   "file": "strip4x3x24_9__lift_bit_slider_l1_x3.stl",
+   "bom": "strip4x3x24_9",
    "qty": 3,
    "names": [
     "lift bit slider l1",
@@ -6262,39 +6737,37 @@
    "note": "ползун разряда: полоса 4×3 мм",
    "dims": [
     4.0,
-    25.4,
+    24.9,
     3.0
    ]
   },
   {
-   "file": "strip4x3x55__lift_node_slider_2.stl",
-   "bom": "strip4x3x55",
+   "file": "strip4x3x36_5__rotate_node_slider_3.stl",
+   "bom": "strip4x3x36_5",
+   "qty": 1,
+   "names": [
+    "rotate node slider 3"
+   ],
+   "mat": "сталь",
+   "note": "ползун узла: полоса 4×3 мм",
+   "dims": [
+    4.0,
+    36.5,
+    3.0
+   ]
+  },
+  {
+   "file": "strip4x3x54_5__lift_node_slider_2.stl",
+   "bom": "strip4x3x54_5",
    "qty": 1,
    "names": [
     "lift node slider 2"
    ],
    "mat": "сталь",
-   "note": "",
+   "note": "ползун узла: полоса 4×3 мм",
    "dims": [
     4.0,
-    55.0,
-    3.0
-   ]
-  },
-  {
-   "file": "strip4x3x8__rotate_node_slider_1_x3.stl",
-   "bom": "strip4x3x8",
-   "qty": 3,
-   "names": [
-    "rotate node slider 1",
-    "rotate node slider 2",
-    "lift node slider 1"
-   ],
-   "mat": "сталь",
-   "note": "",
-   "dims": [
-    4.0,
-    8.0,
+    54.5,
     3.0
    ]
   },
@@ -6434,6 +6907,52 @@
    ]
   },
   {
+   "file": "tube4x2_1x1_3__esc_follower_spacer_3.stl",
+   "bom": "tube4x2_1x1_3",
+   "qty": 1,
+   "names": [
+    "esc follower spacer 3"
+   ],
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысел спуска (ред. 0.26)",
+   "dims": [
+    1.3,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "file": "tube4x2_1x6_3__esc_follower_spacer_1_x2.stl",
+   "bom": "tube4x2_1x6_3",
+   "qty": 2,
+   "names": [
+    "esc follower spacer 1",
+    "esc follower spacer 2"
+   ],
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысел спуска (ред. 0.26)",
+   "dims": [
+    6.3,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "file": "tube4x2_1x6_8__esc_follower_spacer_0.stl",
+   "bom": "tube4x2_1x6_8",
+   "qty": 1,
+   "names": [
+    "esc follower spacer 0"
+   ],
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысел спуска (ред. 0.26)",
+   "dims": [
+    6.8,
+    4.0,
+    4.0
+   ]
+  },
+  {
    "file": "tube6x3_1x1_4__return_lever_spacer.stl",
    "bom": "tube6x3_1x1_4",
    "qty": 1,
@@ -6446,6 +6965,22 @@
     6.0,
     6.0,
     1.4
+   ]
+  },
+  {
+   "file": "tube6x3_1x3_9__return_rocker_spacer_rotate_x2.stl",
+   "bom": "tube6x3_1x3_9",
+   "qty": 2,
+   "names": [
+    "return rocker spacer rotate",
+    "return rocker spacer lift"
+   ],
+   "mat": "сталь",
+   "note": "дистанционная трубка на оси коромысла (ред. 0.26)",
+   "dims": [
+    6.0,
+    3.9,
+    6.0
    ]
   },
   {
@@ -6642,14 +7177,13 @@
    ]
   },
   {
-   "file": "insertM2x4__insert_M2_0037_x14.stl",
+   "file": "insertM2x4__insert_M2_0037_x13.stl",
    "bom": "insertM2x4",
-   "qty": 14,
+   "qty": 13,
    "names": [
     "insert M2 0037",
     "insert M2 0038",
     "insert M2 0039",
-    "insert M2 0044",
     "insert M2 0046",
     "insert M2 0047",
     "insert M2 0132",
@@ -7004,12 +7538,11 @@
    ]
   },
   {
-   "file": "nutM3__nut_M3_0168_x3.stl",
+   "file": "nutM3__nut_M3_0168_x2.stl",
    "bom": "nutM3",
-   "qty": 3,
+   "qty": 2,
    "names": [
     "nut M3 0168",
-    "nut M3 0192",
     "nut M3 0414"
    ],
    "mat": "сталь",
@@ -7021,11 +7554,12 @@
    ]
   },
   {
-   "file": "screwM2x10__screw_M2_0423.stl",
+   "file": "screwM2x10__screw_M2_0423_x2.stl",
    "bom": "screwM2x10",
-   "qty": 1,
+   "qty": 2,
    "names": [
-    "screw M2 0423"
+    "screw M2 0423",
+    "screw M2 0509"
    ],
    "mat": "сталь",
    "note": "винт M2×10 с цилиндрической головкой: cam rod guide — cam rod guide cap (ред. 0.16b, fasteners.py)",
@@ -7131,11 +7665,10 @@
    ]
   },
   {
-   "file": "screwM2x6__screw_M2_0044_x12.stl",
+   "file": "screwM2x6__screw_M2_0180_x11.stl",
    "bom": "screwM2x6",
-   "qty": 12,
+   "qty": 11,
    "names": [
-    "screw M2 0044",
     "screw M2 0180",
     "screw M2 0181",
     "screw M2 0358",
@@ -7149,7 +7682,7 @@
     "screw M2 0382"
    ],
    "mat": "сталь",
-   "note": "винт M2×6 с цилиндрической головкой: selector comb — selector comb keeper r1 (ред. 0.16b, fasteners.py)",
+   "note": "винт M2×6 с цилиндрической головкой: pm-u detent — pm-u bracket (ред. 0.16b, fasteners.py)",
    "dims": [
     3.8,
     3.8,
@@ -7157,9 +7690,9 @@
    ]
   },
   {
-   "file": "screwM2x8__screw_M2_0045_x7.stl",
+   "file": "screwM2x8__screw_M2_0045_x8.stl",
    "bom": "screwM2x8",
-   "qty": 7,
+   "qty": 8,
    "names": [
     "screw M2 0045",
     "screw M2 0186",
@@ -7167,7 +7700,8 @@
     "screw M2 0361",
     "screw M2 0418",
     "screw M2 0419",
-    "screw M2 0420"
+    "screw M2 0420",
+    "screw M2 0510"
    ],
    "mat": "сталь",
    "note": "винт M2×8 с цилиндрической головкой: selector comb keeper r8 — selector comb (ред. 0.16b, fasteners.py)",
@@ -7178,9 +7712,9 @@
    ]
   },
   {
-   "file": "screwM3x10__screw_M3_0144_x28.stl",
+   "file": "screwM3x10__screw_M3_0144_x31.stl",
    "bom": "screwM3x10",
-   "qty": 28,
+   "qty": 31,
    "names": [
     "screw M3 0144",
     "screw M3 0145",
@@ -7207,9 +7741,12 @@
     "screw M3 0166",
     "screw M3 0167",
     "screw M3 0170",
+    "screw M3 0191",
     "screw M3 0192",
     "screw M3 0408",
-    "screw M3 0412"
+    "screw M3 0412",
+    "screw M3 0508",
+    "screw M3 0511"
    ],
    "mat": "сталь",
    "note": "винт M3×10 с цилиндрической головкой: rail MGN12 -150 — beam -150 (ред. 0.16b, fasteners.py)",
@@ -7251,9 +7788,9 @@
    ]
   },
   {
-   "file": "screwM3x6__screw_M3_0034_x19.stl",
+   "file": "screwM3x6__screw_M3_0034_x18.stl",
    "bom": "screwM3x6",
-   "qty": 19,
+   "qty": 18,
    "names": [
     "screw M3 0034",
     "screw M3 0136",
@@ -7263,7 +7800,6 @@
     "screw M3 0140",
     "screw M3 0141",
     "screw M3 0142",
-    "screw M3 0191",
     "screw M3 0195",
     "screw M3 0196",
     "screw M3 0197",
@@ -7284,9 +7820,9 @@
    ]
   },
   {
-   "file": "screwM3x8__screw_M3_0040_x165.stl",
+   "file": "screwM3x8__screw_M3_0040_x172.stl",
    "bom": "screwM3x8",
-   "qty": 165,
+   "qty": 172,
    "names": [
     "screw M3 0040",
     "screw M3 0041",
@@ -7452,7 +7988,14 @@
     "screw M3 0451",
     "screw M3 0452",
     "screw M3 0493",
-    "screw M3 0494"
+    "screw M3 0494",
+    "screw M3 0512",
+    "screw M3 0513",
+    "screw M3 0514",
+    "screw M3 0515",
+    "screw M3 0516",
+    "screw M3 0517",
+    "screw M3 0518"
    ],
    "mat": "сталь",
    "note": "винт M3×8 с цилиндрической головкой: selector comb — selector post -1 (ред. 0.16b, fasteners.py)",
@@ -7866,16 +8409,19 @@
    ]
   },
   {
-   "file": "screwPTM2x5__screw_M2_0371_x3.stl",
+   "file": "screwPTM2x5__screw_M2_0044_x6.stl",
    "bom": "screwPTM2x5",
-   "qty": 3,
+   "qty": 6,
    "names": [
+    "screw M2 0044",
     "screw M2 0371",
     "screw M2 0372",
-    "screw M2 0377"
+    "screw M2 0377",
+    "screw M2 0565",
+    "screw M2 0566"
    ],
    "mat": "сталь",
-   "note": "винт для пластика M2×5 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper l4 — selector comb (ред. 0.16b, fasteners.py)",
+   "note": "винт для пластика M2×5 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): selector comb keeper r1 — selector comb (ред. 0.16b, fasteners.py)",
    "dims": [
     3.8,
     3.8,
@@ -7924,11 +8470,57 @@
    ]
   },
   {
-   "file": "screwPTM2x8__screw_M2_0389.stl",
+   "file": "screwPTM2x8__screw_M2_0389_x47.stl",
    "bom": "screwPTM2x8",
-   "qty": 1,
+   "qty": 47,
    "names": [
-    "screw M2 0389"
+    "screw M2 0389",
+    "screw M2 0519",
+    "screw M2 0520",
+    "screw M2 0521",
+    "screw M2 0522",
+    "screw M2 0523",
+    "screw M2 0524",
+    "screw M2 0525",
+    "screw M2 0526",
+    "screw M2 0527",
+    "screw M2 0528",
+    "screw M2 0529",
+    "screw M2 0530",
+    "screw M2 0531",
+    "screw M2 0532",
+    "screw M2 0533",
+    "screw M2 0534",
+    "screw M2 0535",
+    "screw M2 0536",
+    "screw M2 0537",
+    "screw M2 0538",
+    "screw M2 0539",
+    "screw M2 0540",
+    "screw M2 0541",
+    "screw M2 0542",
+    "screw M2 0543",
+    "screw M2 0544",
+    "screw M2 0545",
+    "screw M2 0546",
+    "screw M2 0547",
+    "screw M2 0548",
+    "screw M2 0549",
+    "screw M2 0550",
+    "screw M2 0551",
+    "screw M2 0552",
+    "screw M2 0553",
+    "screw M2 0554",
+    "screw M2 0555",
+    "screw M2 0556",
+    "screw M2 0557",
+    "screw M2 0558",
+    "screw M2 0559",
+    "screw M2 0560",
+    "screw M2 0561",
+    "screw M2 0562",
+    "screw M2 0563",
+    "screw M2 0564"
    ],
    "mat": "сталь",
    "note": "винт для пластика M2×8 (саморез с метрическим шагом; резьба не рисуется: стержень — по внутреннему диаметру): paper guide cheek -1 — paper guide (ред. 0.16b, fasteners.py)",

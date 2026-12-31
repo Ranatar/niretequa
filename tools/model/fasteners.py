@@ -125,16 +125,14 @@ MANUAL = {
     # rev. 0.16d: keepers r4 and l4 of the selector comb: the plan's thread-forming M2 x 6 from below poked 1 mm out of the
     # comb's top and took a column over it -- a column of the comb itself, in the way of rod r4's (l4's) collar when the rod
     # comes in from the front (the order of assembly could not put the rod in). An M2 x 5 ends flush with the comb's top
-    ('selector comb keeper r4', 'selector comb'): [dict(type='pt', size='M2', p=[55.79236502061124, -4.002841069051019, 82.0], d=[0.0, 0.0, 1.0],
-                                                        L=5, tA=2.0, csk=False, a='selector comb keeper r4', b='selector comb',
-                                                        ears=[['selector comb keeper r4', ['col', [55.79236502061124, -4.002841069051019, 82.0], [55.79236502061124, -4.002841069051019, 83.98], 2.0]]])],
+    # (rev. 0.26: r1, r2 and r4 alike, 3.8 mm beside their rods: the rods moved with the tree's sliders)
+    **{(f'selector comb keeper {b_}', 'selector comb'): [dict(type='pt', size='M2', p=[x_ + 3.79, -4.0, 82.0], d=[0.0, 0.0, 1.0], L=5, tA=2.0, csk=False,
+                                                              a=f'selector comb keeper {b_}', b='selector comb',
+                                                              ears=[[f'selector comb keeper {b_}', ['col', [x_ + 3.79, -4.0, 82.0], [x_ + 3.79, -4.0, 83.98], 2.0]]])]
+       for b_, x_ in (('r1', 52.0), ('r2', 70.5), ('r4', 88.0))},
     ('selector comb keeper l4', 'selector comb'): [dict(type='pt', size='M2', p=[-124.09829275770653, -5.521845357321438, 82.0], d=[0.0, 0.0, 1.0],
                                                         L=5, tA=2.0, csk=False, a='selector comb keeper l4', b='selector comb',
                                                         ears=[['selector comb keeper l4', ['col', [-124.09829275770653, -5.521845357321438, 82.0], [-124.09829275770653, -5.521845357321438, 83.98], 2.0]]])],
-    # rev. 0.16d: keeper r2 likewise (its nut on the comb's top was under the MGN12H carriage's way, 45.4 mm long)
-    ('selector comb keeper r2', 'selector comb'): [dict(type='pt', size='M2', p=[81.56185236704991, -4.422090653454022, 82.0], d=[0.0, 0.0, 1.0],
-                                                        L=5, tA=2.0, csk=False, a='selector comb keeper r2', b='selector comb',
-                                                        ears=[['selector comb keeper r2', ['col', [81.56185236704991, -4.422090653454022, 82.0], [81.56185236704991, -4.422090653454022, 83.98], 2.0]]])],
     # rev. 0.16d: the plate on the tape's carriage MGN7C: two countersunk M2 x 4 in the carriage's -X holes (M2 x 2.5 deep;
     # the +X ones lie under the drive bail's way); the plate's top is 0.3 mm under the detent wheel at the far end
     ('tape slider MGN7C', 'tape clamp'): [dict(type='tap', size='M2', p=[34.5, y_, 119.0], d=[0.0, 0.0, -1.0], L=4, tA=2.0, tB=6.5,
@@ -187,6 +185,34 @@ MANUAL = {
     ('carriage end plate -1', 'shift cable bracket'): [dict(type='pt', size='M2', p=[-33.0, 28.18, 308.04], d=[1.0, 0.0, 0.0], L=10, tA=6.0,
                                                             ears=[], csk=False, a='carriage end plate -1', b='shift cable bracket')],
 }
+# rev. 0.26: the selection unit's plates under their covers and the brackets of the bails and the fulcrum slides: all from above into
+# the U-frame's plate, the heads where no slider, lever or bail passes
+def _tap(a, p, size='M3', L=8, tA=3.0, **kw):
+    return dict(type='tap', size=size, p=list(p), d=[0.0, 0.0, -1.0], L=L, tA=tA, tB=round(L - tA, 1), csk=False, ears=[], a=a, b='U-frame base', **kw)
+
+
+_COV = 113.2                             # the covers' top (parts.COVER_Z)
+MANUAL.update({
+    ('rotate guide cover', 'U-frame base'): [_tap('rotate guide cover', q, z_, 10, 4.2, through=['rotate guide plate'])
+                                             for q, z_ in (((112.0, 14.0, _COV), 'M3'), ((112.0, 0.0, _COV), 'M3'), ((82.9, 0.5, _COV), 'M2'))],
+    ('rotate guide plate', 'U-frame base'): [_tap('rotate guide plate', (61.25, -16.2, 112.0), 'M2')],
+    ('lift guide cover', 'U-frame base'): [_tap('lift guide cover', (x_, 2.0, _COV), 'M3', 10, 4.2, through=['lift guide plate']) for x_ in (-58.0, -111.0)],
+    ('rotate fulcrum bracket', 'U-frame base'): [_tap('rotate fulcrum bracket', (116.5, -23.0, 112.0)), _tap('rotate fulcrum bracket', (117.3, -15.95, 112.0))],
+    ('lift fulcrum bracket', 'U-frame base'): [_tap('lift fulcrum bracket', (-57.0, -31.5, 112.0)), _tap('lift fulcrum bracket', (-64.5, -29.5, 112.0))],
+    ('rotate bail post 1', 'U-frame base'): [_tap('rotate bail post 1', (58.0, -40.5, 112.0))],
+    ('rotate bail post 2', 'U-frame base'): [_tap('rotate bail post 2', (96.5, -40.5, 112.0))],
+    ('hammer rod keeper', 'U-frame arm and hammer post'): [dict(type='pt', size='M2', p=[13.0, 75.0 + 15.31019548233616 + s_ * 4.1, 175.0], d=[0.0, 0.0, -1.0], L=5, tA=2.0, tB=3.0,
+                                                                 csk=False, ears=[], a='hammer rod keeper', b='U-frame arm and hammer post') for s_ in (-1, 1)],
+    ('lift bail post 2', 'U-frame base'): [_tap('lift bail post 2', (-110.5, -30.0, 112.0))],
+})
+def _plate_screws():
+    """rev. 0.26: every code plate hangs on its lever by an M2 thread-forming screw from below, sunk in its boss (the plate had
+    its hole and the document its screw: nobody had built it)"""
+    import params as P, parts as PT
+    return {(f"plate {k['id']}", f"lever {k['id']}"): [dict(type='pt', size='M2', p=[float(k['lx']), PT.plate_screw_y(k), P.LEVER_Z0 - 3.0], d=[0.0, 0.0, 1.0], L=8, tA=3.0, tB=5.0,
+                                                            csk=False, ears=[], a=f"plate {k['id']}", b=f"lever {k['id']}")] for k in PT.key_list() if PT.plate_lugs(k)}
+
+
 # rev. 0.18e: joints of the case the plan never reached (it came before the bay's hood was one piece and before the
 # device's relief was an insert): the hood's roof to the back strips of the deck by seam strips under the seam (as
 # every seam of the deck), the relief on its ledge by four thread-forming M2 x 4 from below (1.2 mm of ledge, 2.8 into
@@ -2318,7 +2344,7 @@ if __name__ == '__main__':
         D_ = load()
         have = {frozenset((e['a'], e['b'])) for e in D_['fasteners']}
         n_ = 0
-        for (a_, b_), es in MANUAL.items():
+        for (a_, b_), es in {**MANUAL, **_plate_screws()}.items():
             if frozenset((a_, b_)) not in have:
                 D_['fasteners'] += [dict(e, ears=[[x[0], *x[1]] if len(x) == 2 else list(x) for x in e.get('ears', [])]) for e in es]; n_ += len(es)
         import trimesh as _T
