@@ -1210,7 +1210,7 @@ async function loadModel() {
     }
     return 0;
   }
-  const lockAt = (a) => (a < 0.5 ? 0 : a < 5 ? cyc(a / 5) : a < 345 ? 1 : a < 355 ? 1 - cyc((a - 345) / 10) : 0);
+  const lockAt = (a) => tab(C.LOCKT, a); // rev. 0.27: the face cam on the stop arm's hub
   const PROFILE = { lift: 'out', rotate: 'out', detent: 'detent', hammer: 'cock', ribbon: 'ribbon' };
   // whiffletrees (mirror of parts.tree_pose / tree_nodes): bits and drive phase follow the shuttle position
   function treePose(name) {
@@ -1272,19 +1272,19 @@ async function loadModel() {
     return m;
   }
   function followAngle(b) {
-    const F = C.FOLLOW;
+    const F = C.FOLLOW[b] || C.FOLLOW;
     // a sector held by its pawl keeps its follower up: memory of B, C (units) and W (as w - 4)
     const mem = { B: st.mem.b || 0, C: st.mem.c || 0, W: 0 }[b] || 0; // rev. 0.10: sector W follows only frame W (the spaces)
     let s = Math.max(st.frames[b] || 0, mem);
-    s = b === 'R' ? Math.min(s, 4) : Math.min(s, 12);
-    return (Math.asin((F.H0 + s) / F.R) * 180) / Math.PI - F.TH0;
+    s = Math.min(s, b === 'O' || b === 'R' ? C.STOPS.O_CLAMP : 12);
+    return (Math.asin((F.H0 + s) / F.r) * 180) / Math.PI - F.TH0;
   }
   const M = THREE.Matrix4;
   // rev. 0.8b: stops of the print unit (mirror of parts.mark_stops / o_link)
   function stopsM(m) {
     const S = C.STOPS, d = st.slide * U, sO = Math.min(st.frames.O || 0, S.O_CLAMP);
     const nsh = Math.min(S.N_SHIFT, S.N_OUT * Math.min(1, (st.frames.N || 0) / S.N_IN));
-    const F = C.FOLLOW, dO = Math.asin((F.H0 + sO) / F.R) * 180 / Math.PI - F.TH0;
+    const F = C.FOLLOW.O, dO = Math.asin((F.H0 + sO) / F.r) * 180 / Math.PI - F.TH0;
     const p = S.O_ARM * Math.sin(dO * deg), q = d * S.ROCKER[0] / S.ROCKER[1];
     switch (m.s) {
       case 'stopbc': return rZ(-Math.asin(Math.min(1, d / S.BC_R)), S.SBC[0], S.SBC[1]);
@@ -1323,15 +1323,15 @@ async function loadModel() {
   function hSector() {
     const F = C.FOLLOW,
       s = Math.min(Math.max(st.frames.H || 0, (st.mem.h || 0) * C.HB.DS), C.HB.DS * C.HB.HMAX);
-    return (Math.asin(Math.min(1, (F.H0 + s) / F.R)) * 180) / Math.PI - F.TH0;
+    return (Math.asin(Math.min(1, (F.H0 + s) / F.r)) * 180) / Math.PI - F.TH0;
   }
   function hGate() {
     const S = C.STOPS;
     return C.HB.NGATE * Math.min(1, Math.min(S.N_SHIFT, S.N_OUT * Math.min(1, (st.frames.N || 0) / S.N_IN)) / S.N_SHIFT);
   }
   function hPull() {
-    const S = C.STOPS, F = C.FOLLOW, sO = Math.min(st.frames.O || 0, S.O_CLAMP);
-    return C.HB.OARM2 * Math.sin(Math.asin((F.H0 + sO) / F.R) - F.TH0 * deg);
+    const S = C.STOPS, F = C.FOLLOW.O, sO = Math.min(st.frames.O || 0, S.O_CLAMP);
+    return C.HB.OARM2 * Math.sin(Math.asin((F.H0 + sO) / F.r) - F.TH0 * deg);
   }
   function hCarrier() {
     const pull = hPull();
@@ -1353,12 +1353,40 @@ async function loadModel() {
   function lockEff() {
     return Math.max(st.lock || 0, marginLock());
   }
+  // rev. 0.27: the bell lever's turn, deg, by the finger's place over the dog (parts._bell_turn, every 0.05 mm from -1 mm)
   function bellCock() {
-    const B = C.BELLV,
-      u = B.H[0] - stopR();
-    if (u < B.dog[0] || u > B.dog[2]) return 0;
-    const yd = B.dogy[0] + (B.dogy[1] - B.dogy[0]) * Math.min(1, (u - B.dog[0]) / (B.dog[1] - B.dog[0]));
-    return Math.max(0, yd - B.tip);
+    const R = C.BELLV.turn,
+      x = (C.BELLV.H[0] - stopR() + 1) / 0.05,
+      i = Math.floor(x);
+    if (i < 0 || i >= R.length - 1) return 0;
+    if (R[i] > 1 && R[i + 1] === 0) return R[i]; // it drops off the step at once
+    return R[i] + (R[i + 1] - R[i]) * (x - i);
+  }
+  // rev. 0.27: a part's pose from the model's own samples (webexport._poses)
+  let rPrev = 0,
+    rUp = false;
+  function poseM(m) {
+    let k = m.k,
+      x;
+    const fr = st.frames,
+      down = Math.max(fr.R || 0, fr.O || 0);
+    if (k === 'tier') x = st.tier;
+    else if (k === 'idle') x = Math.max(st.f[-1] || 0, st.f[44] || 0, st.lockRead || 0, st.lockHammer || 0);
+    else if (k === 'R') {
+      x = fr.R || 0;
+      if (rUp) k = 'Rup';
+    } else if (st.phi > 0) {
+      x = st.phi % 360;
+      k = down > 15 ? 'cycD' : 'cycU';
+    } else x = down;
+    const P = C.POSE[k],
+      X = P.x,
+      R = P.m[m.n];
+    let i = 0;
+    while (i < X.length - 2 && x > X[i + 1]) i++;
+    const f = Math.min(1, Math.max(0, (x - X[i]) / (X[i + 1] - X[i]))),
+      v = R[i].map((a, j) => a + (R[i + 1][j] - a) * f);
+    return new M().set(...v, 0, 0, 0, 1);
   }
   // rev. 0.17: the cycle's cam draws the holding dog out from the feed's start to 'dog'
   function dogOut() {
@@ -1519,9 +1547,20 @@ async function loadModel() {
   const T = (x, y, z) => new M().makeTranslation(x, y, z);
   function colRise(c) {
     let f = 0;
-    for (let n = 4 * c; n < 4 * c + 4; n++) f = Math.max(f, st.f[n] || 0);
-    return 4 * Math.min(1, f * 1.4);
+    for (let n = 4 * c; n < 4 * c + 4; n++) f = Math.max(f, lugF(n, st.f[n] || 0));
+    return C.SEL_RISE * f;
   }
+  // rev. 0.27: how far (0..1) a key pressed by f has raised its selector bars: the lug on its lever's tail has a gap to take up first
+  function lugF(n, f) {
+    const L = C.LUG[n];
+    if (!L || f <= 0) return L ? 0 : f;
+    const x = Math.min(1, f) * (L.length - 1),
+      i = Math.min(L.length - 2, Math.floor(x));
+    return L[i] + (L[i + 1] - L[i]) * (x - i);
+  }
+  // a selector bar's rise: by the code being typed, and by the shift and the space levers, which have lugs of their own
+  const bitNow = (b) =>
+    Math.max(st.bits[b] || 0, ...(C.LUGB[b] || []).map((n) => lugF(n, keyF(n))));
   const keyF = (n) => (n === -5 ? Math.max(st.f[n] || 0, st.shift || st.shiftHeld ? 1 : 0) : st.f[n] || 0);
 
   function matrixFor(m) {
@@ -1541,9 +1580,9 @@ async function loadModel() {
       case 'pusher':
         return T(0, 0, colRise(m.c));
       case 'pusherS':
-        return T(0, 0, 4 * Math.min(1, (st.f[m.n] || 0) * 1.4));
+        return T(0, 0, C.SEL_RISE * lugF(m.n, st.f[m.n] || 0));
       case 'bit':
-        return T(0, 0, 4 * (st.bits[m.b] || 0));
+        return T(0, 0, C.SEL_RISE * bitNow(m.b));
       case 'bail':
         return T(0, C.TIER * st.tier, -st.frames[m.b]);
       case 'sector':
@@ -1591,7 +1630,7 @@ async function loadModel() {
           case 'bit':
             return base.multiply(T(0, sd * q.y[m.i], 0));
           case 'pin':
-            return base.multiply(T(0, sd * q.y[m.i], C.SEL_RISE * (st.bits[m.b] || 0))); // rev. 0.16: the pin rides on the rod's finger
+            return base.multiply(T(0, sd * q.y[m.i], C.SEL_RISE * bitNow(m.b))); // rev. 0.16: the pin rides on the rod's finger
           case 'node':
             return base.multiply(T(0, sd * q.n[m.i], 0));
           case 'rl': { // rev. 0.26: a stiff slotted lever: it rides on one pin and is turned by another
@@ -1673,7 +1712,6 @@ async function loadModel() {
       case 'stops': return stopsM(m);
       case 'hsect': return rX(hSector() * deg, m.p[0], m.p[1]);
       case 'hslide': return T(0, 0, -(st.frames.H || 0));
-      case 'hpawl': return rX((st.hReset || 0) * C.HB.PAWL_UP * deg, m.p[0], m.p[1]);
       case 'hcar': return T(0, -hCarrier(), 0);
       case 'hdrv': return T(0, -hPull(), 0);     // rev. 0.24a: the cup of the drive spring goes with the O wire
       case 'hfin': return T(-hGate(), -hCarrier(), 0);
@@ -1728,7 +1766,7 @@ async function loadModel() {
       case 'bell': {
         // rev. 0.17: the dog on the right stop pushes the finger back, the lever turns about its axle
         const B = C.BELLV;
-        return rZ(-bellCock() / (B.A[0] - B.H[0]), B.A[0], B.A[1]);
+        return rZ(-bellCock() * deg, B.A[0], B.A[1]);
       }
       case 'mlock': {
         const B = C.BELLV,
@@ -1736,6 +1774,8 @@ async function loadModel() {
         if (m.s === 'pin') return T(-B.out * f, 0, 0);
         return rZ((-B.out * f) / (B.piv[1] - B.y), B.piv[0], B.piv[1]);
       }
+      case 'pose':
+        return poseM(m);
       case 'tier':
         return T(0, C.TIER * st.tier, 0);
       case 'ribbon':
@@ -2061,6 +2101,9 @@ async function loadModel() {
   let bellCar = null;
   function applyState() {
     treeCache = null;
+    const rNow = st.frames.R || 0;
+    if (Math.abs(rNow - rPrev) > 1e-6) rUp = rNow < rPrev; // rev. 0.27: on its way up the reset's dog swings aside
+    rPrev = rNow;
     const bc = bellCock();
     if (bellPrev > 1.0 && bc === 0 && bellCar !== null && st.car < bellCar) snd('bell', 1);
     bellPrev = bc;
@@ -2376,7 +2419,7 @@ async function loadModel() {
       st.f[n] = f;
       for (const b of Object.keys(st.frames))
         st.frames[b] = target[b] !== undefined ? Math.max(0, C.TP * f - (C.TP - target[b])) : 0;
-      for (const b in bits) st.bits[b] = bits[b] * f;
+      for (const b in bits) st.bits[b] = bits[b] * lugF(n, f);
       st.slide = ret * f;
     });
     // 2. one revolution of the cycle shaft, paid for by the spring
@@ -2468,7 +2511,7 @@ async function loadModel() {
       const f = 1 - ease(t);
       st.f[n] = f;
       for (const b of Object.keys(st.frames)) st.frames[b] = fr0[b] * f;
-      for (const b in bits) st.bits[b] = bits[b] * f;
+      for (const b in bits) st.bits[b] = bits[b] * lugF(n, f);
       st.slide = ret * f;
     });
     let nf = 0;
