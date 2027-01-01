@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import paths  # noqa: E402 rev. 0.16b: all tools/ folders
 import numpy as np
 import fcl
+import memtrim as MT
 import parts as PT, params as P, scenarios as SC, geo, escape as E
 
 GAP = 0.06          # mm: polygon facets of round parts (12..64 segments) leave up to a few hundredths
@@ -45,6 +46,10 @@ K = {k['id']: k for k in PT.key_list()}
 def keyst(kid, f):
     k = K[kid]; fr = SC.key_frames(k, 0)
     return PT.State(pressed={k['n']: f}, frames={b: v * f for b, v in fr.items()}, slide_u=(P.MARK_REF_U * f if 'O' in fr else 0))
+
+
+def PUSHERS():
+    return {p.name for p in PT.build(PT.State()) if p.name.startswith('column pusher')}
 
 
 def groups():
@@ -96,6 +101,7 @@ def groups():
     out.append(('cycle', 'взвод молотка', cyc((0, 60, 90, 120, 150, 190, 300)),
                 [('cam rod hammer', 'hammer trip link', 'толкатель → тяга взвода'), ('hammer trip link', 'hammer cocking rod', 'тяга → стержень'),
                  ('hammer cocking rod', 'hammer cocking lever', 'палец стержня в пазу рычага взвода')]))
+    out.append(('cycle', 'взвод молотка', cyc((0, 190, 220, 300)), [('hammer cocking lever', 'hammer collar', 'губа рычага взвода под упором втулки')]))
     out.append(('cycle', 'удар', cyc((168,)), [('hammer', 'paper', 'боёк → лист'), ('paper', 'ribbon', 'лист → лента'),
                                                 ('ribbon', 'type block 9', 'лента → литера (все литеры — в табл. удара)')]))
     # rev. 0.10: reading the code from the shuttle (target: position 4, row 6 -- ext. ando: w 15, b 7, c 7)
@@ -178,28 +184,106 @@ def groups():
     out.append(('idle', 'холостой цикл: рычажки запоров', idl,
                 [('read lock lever', 'read lock pin', 'рычажок на головке штыря чтения'),
                  ('hammer lock lever', 'hammer lock pin', 'рычажок на головке штыря удара')]))
+    # rev. 0.27: what the model moves by formula and no pair above reached (driven.py: every way of moving hangs on a tested pair)
+    def ks(kid, f, tier):
+        k = K[kid]; fr = SC.key_frames(k, tier)
+        return PT.State(pressed={k['n']: f}, frames={b: v * f for b, v in fr.items()}, tier=tier, slide_u=(P.MARK_REF_U * f if 'O' in fr else 0))
+    mk = next(k['id'] for k in PT.key_list() if 'O' in SC.key_frames(k, 1) and 'N' in SC.key_frames(k, 1))      # a mark below, on the shift
+    ltr = [(f'{key} {f}', ks(key, f, 0)) for f in (0.5, 1.0)]
+    out.append(('frames', 'пластина клавиши → рамка', ltr, [(f'grub {key} R0', 'bail R bar A', 'винт пластины жмёт рамку R')]))
+    for c in range(P.NPOS):
+        kc = f'k0{c}'; bits = [b for b, v in (('r1', 1), ('r2', 2), ('r4', 4), ('r8', 8)) if c & v]
+        if f'column pusher {c}' in PUSHERS():
+            out.append(('keys', 'клавиша → столбец', [(kc, keyst(kc, 1.0))], [(f'lever {kc}', f'column pusher {c}', 'рычаг → толкатель')] +
+                        [(f'column pusher {c}', f'selector bar {b}', 'толкатель → планка') for b in bits]))
+    k2 = next(k['id'] for k in PT.key_list() if k['kind'] == 'char' and P.ROW_CODE[k['r']] & 2)
+    out.append(('keys', 'клавиша → ряд', [(k2, keyst(k2, 1.0))], [(f'lever {k2}', 'selector bar l2', 'рычаг → планка l2'), ('selector bar l2', 'selector rod l2', 'планка → стержень')]))
+    out.append(('keys', 'клавиша → ряд', [('регистр', PT.State(tier=1, pressed={-5: 1.0}, bits=('l4',)))], [('lever shift', 'selector bar l4', 'рычаг регистра → планка l4')]))
+    six = [(f'space6 {f}', ks('space6', f, 0)) for f in (0.5, 0.9, 1.0)]
+    out.append(('frames', 'рамка → повторитель', six, [('bail W plate -1', 'W follower', 'балка и губа рамки W ведут ролик'),
+                ('bail W plate +1', 'bail W spring +1', 'рамка на пружине')]))
+    mks = [(f'{mk} {f}', ks(mk, f, 1)) for f in (0.25, 0.5, 0.75, 1.0)]
+    out.append(('frames', 'рамка → повторитель', mks, [('bail O lip', 'O follower', 'губа рамки O ведёт ролик', 0.1),
+                ('O follower', 'O rod A rear', 'повторитель O → тяга A'),
+                ('bail O plate +1', 'bail O spring +1', 'рамка на пружине'), ('bail N plate +1', 'bail N spring +1', '—')]))
+    out.append(('frames', 'рамка → повторитель', [(f'N {v}', PT.State(frames={'N': v})) for v in (0.0, 0.5, 1.0)],
+                [('bail N plate +1', 'stop selector lever', 'ролик рычага N на балке'), ('stop selector lever', 'stop finger', 'рычаг N → щуп упора')]))
+    res = [(f'R {v}', PT.State(frames={'R': v})) for v in (2.0, 3.0, 4.0, 5.0)]
+    out.append(('frames', 'сброс памяти рамкой R', [(f'R {v}', PT.State(frames={'R': v})) for v in (1.0, 2.0, 3.0, 4.0, 8.0, 16.0)],
+                [('bail R lip', 'memory sleeve R', 'губа рамки R ведёт ролик втулки R', 0.1)]))
+    out.append(('frames', 'сброс памяти рамкой R', res,
+                [('memory trip hub R', 'reset dog', 'палец втулки R → откидная собачка'), ('reset dog', 'memory pawl lifter', 'собачка на упоре подъёмника'),
+                 ('memory pawl lifter', 'memory pawl B', 'подъёмник → собачка B'), ('memory pawl lifter', 'memory pawl C', 'подъёмник → собачка C')]))
+    out.append(('frames', 'сброс памяти H (трос)', [(f'R {v}', PT.State(frames={'R': v}, mem={'H': 6.0})) for v in (3.0, 5.0)],
+                [('H pawl lifter', 'H pawl', 'подъёмник → собачка H', 0.2)]))
+    sh = [(f'регистр {v}', PT.State(tier=v, pressed={-5: v})) for v in (0, 1)]
+    out.append(('frames', 'регистр → салазки', sh, [('lever shift', 'tier crank', 'рычаг регистра → кривошип'), ('tier crank pin', 'tier carriage -1', 'палец в пазу салазок'),
+                ('tier arm pin', 'tier carriage +1', '—')]))
+    for sp, sd in (('space4', '-1'), ('space6', '+1')):
+        out.append(('frames', 'пробел → запоры холостого цикла', [(f'{sp} {v}', PT.State(pressed={K[sp]['n']: v})) for v in (0.5, 1.0)],
+                    [(f'lever {sp}', f'idle crank {sd}', 'рычаг пробела → кривошип вала')]))
+    below = [('знак снизу', PT.State(frames={'O': 16.0, 'N': 16.0}, mem={'C': 9.0, 'H': 6.0}, slide_u=P.MARK_REF_U + 9))]
+    above = [('знак сверху', PT.State(frames={'O': 16.0}, mem={'B': 4.0, 'H': 6.0}, slide_u=P.MARK_REF_U + 4))]
+    out.append(('stops', 'отвод узла', below + above,
+                [('O rod A rear', 'O rod A spring', 'пружина тяги A'), ('O rod A front', 'O rod A spring', '—', None, 0.15), ('O rocker', 'O rod A front', 'тяга A → качалка'),
+                 ('O rocker', 'O rod B', 'качалка → тяга B'), ('O bellcrank', 'O rod B', 'тяга B → угловой рычаг', 0.12), ('O bellcrank', 'O post', 'угловой рычаг → узел'),
+                 ('stop bellcrank', 'stop feeler', 'щуп узла → угловой рычаг'), ('stop bellcrank', 'stop carrier', 'угловой рычаг → каретка упоров'),
+                 ('stop carrier', 'stop finger', 'палец на каретке'), ('stop selector lever', 'stop finger', 'рычаг N → палец')]))
+    out.append(('stops', 'отвод узла: память', above, [('stop finger', 'memory sector B', 'палец на ступени сектора B')]))
+    out.append(('stops', 'отвод узла: память', below, [('stop finger', 'memory sleeve C', 'палец на ступени сектора C')]))
+    out.append(('stops', 'сдвиг листа', above, [('H drive cup', 'shift drive spring', 'трос O → стакан → пружина'), ('H carrier', 'shift drive spring', 'пружина → каретка сдвига'),
+                ('shift rocker', 'shift detent spring', 'качалка → фиксатор'), ('shift detent spring', 'shift detent wheel', 'фиксатор → валик'),
+                ('shift rocker spring', 'shift rocker', 'пружина качалки', None, 0.8)]))
+    out.append(('cycle', 'пуск цикла', [(f'R {v}', PT.State(frames={'R': v})) for v in (14.5, 15.5, 16.0)],
+                [('bail R plate +1', 'cycle trip lever', 'балка R → качалка спуска'), ('cycle trip lever pin', 'cycle trip link', 'качалка → тяга'),
+                 ('cycle trip link', 'cycle stop latch hook pin', 'крючок → защёлка')]))
+    out.append(('cycle', 'пуск цикла', [('O 16', PT.State(frames={'O': 16.0}, tier=1, slide_u=P.MARK_REF_U))], [('bail O plate +1', 'cycle trip lever', 'балка O → качалка спуска')]))
+    out.append(('cycle', 'останов и запорная гребёнка', [('покой', PT.State())], [('cycle stop arm', 'cycle stop latch', 'рычаг останова у зуба защёлки')]))
+    out.append(('cycle', 'останов и запорная гребёнка', [(f'{a}°', PT.State(cycle=float(a), lock=PT.cam_lift('lock', float(a)))) for a in (8, 15, 25, 60, 200, 340, 350)],
+                [('cycle stop arm', 'lock link', 'торцевой кулачок → палец запорной тяги')]))
+    gr = cyc((0, 13, 47, 60, 200))
+    out.append(('cycle', 'передача завода и регулятор', gr,
+                [('barrel gear', 'int1 pinion', 'барабан → первый вал (зазор зубьев)', 0.25), ('int1 gear', 'int2 pinion', 'первый вал → второй', 0.15),
+                 ('bevel gear 24', 'bevel pinion 12', 'второй вал → продольный', 0.15, 0.12), ('bevel lay 1:1', 'bevel cycle 1:1', 'продольный вал → цикловой', 0.15),
+                 ('governor gear', 'governor pinion', 'цикловой вал → регулятор', 0.2)]))
+    out.append(('cycle', 'завод', [('покой', PT.State())],
+                [('winding pinion', 'winding gear', 'ручка → задний барабан (зазор зубьев)', 0.25), ('winding click', 'winding ratchet', 'собачка у зуба храповика', 0.08),
+                 ('winding chain', 'chain wheel rear', 'звёздочка → цепь', None, 0.4), ('winding chain', 'chain wheel front', 'цепь → звёздочка', None, 0.4),
+                 ('rear mainspring', 'rear arbor hub pin 1', 'пружина на пальце втулки', 0.12), ('mainspring', 'barrel arbor hub pin 1', '—', 0.12),
+                 ('mainspring', 'barrel wall hook pin 1', 'пружина на пальце барабана'), ('rear mainspring', 'rear wall hook pin 1', '—')]))
+    ring = [c for c in np.linspace(P.CAR_X_END + 40.0, P.CAR_X_END + 32.0, 5)]
+    out.append(('carriage', 'звонок', [(f'x {c:.0f}', PT.State(car=float(c))) for c in ring],
+                [('margin stop R', 'bell finger', 'кулачок упора правого поля → палец'), ('bell finger tab', 'bell lever', 'ушко пальца на упоре рычага')]))
+    out.append(('carriage', 'двигатель каретки', [('покой', PT.State()), ('конец строки', PT.State(car=P.CAR_X_END))],
+                [('carriage motor cord', 'carriage end plate -1', 'шнур в ушке стенки каретки', 0.25)]))
+    out.append(('carriage', 'возврат каретки: перевод строки', [(f'рычаг {v}', PT.State(ret_lever=v)) for v in (0.3, 0.6, 1.0)],
+                [('line space pawl', 'line space ratchet', 'собачка → храповик валика'), ('line space pinion', 'line space rack', 'рейка → шестерня')]))
     return out
 
 
 def run(progress=None):
     rows = []
     cache = {}
-    for grp, title, states, pairs in groups():
+    G = groups(); last = {(g[0], tag): i for i, g in enumerate(G) for tag, _ in g[2]}
+    for n_, (grp, title, states, pairs) in enumerate(G):
         if progress:
             progress.note(f"Рабочие контакты · {title} · положений {len(states)}, пар {len(pairs)}")
-        per = {(a, b): [] for a, b, _ in pairs}
-        need = {n for a, b, _ in pairs for n in (a, b)}
+        per = {(a, b): [] for a, b, *_ in pairs}
+        need = {n for a, b, *_ in pairs for n in (a, b)}
+        MT.trim(3000)
         for tag, st in states:
             key = (grp, tag)
             if key not in cache or not need <= set(cache[key]):      # rev. 0.18: only the parts the pairs ask (memory)
                 cache[key] = {p.name: p.mesh for p in PT.build(st) if p.name in need}
             ps = cache[key]
-            for a, b, _ in pairs:
+            for a, b, *_ in pairs:
                 per[(a, b)].append((tag,) + measure(ps[a], ps[b]))
-        for a, b, note in pairs:
+        for k_ in [k_ for k_ in cache if last[k_] <= n_]:              # rev. 0.27: no longer asked for (memory)
+            del cache[k_]
+        for a, b, note, *lim in pairs:
             r = per[(a, b)]
             gmax = max(x[1] for x in r); gmin = min(x[1] for x in r); omax = max(x[2] for x in r)
-            ok = gmax <= GAP and omax <= OVL
+            ok = gmax <= (lim[0] if lim and lim[0] is not None else GAP) and omax <= (lim[1] if len(lim) > 1 else OVL)      # rev. 0.27: gears stand with their play
             if progress and not ok:
                 progress.note(f"  {a} / {b} · зазор до {gmax:.3f} мм, пересечение до {omax:.3f} мм³")
             rows.append(dict(group=grp, title=title, a=a, b=b, note=note, n=len(r), gap_min=round(gmin, 3), gap_max=round(gmax, 3),

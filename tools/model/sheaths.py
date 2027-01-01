@@ -18,6 +18,7 @@ from geo import cyl
 R_OUT = 1.25
 R_BORE = 0.6           # rev. 0.25: of the PTFE lining; the housings were drawn solid and the cords only where they are bare
 R_CORD = 0.25
+KINK = 0.9             # rev. 0.27: two pieces of a way one after another turn by less than acos of this (25°), or it is a corner no housing has
 R_BEND = 12.0
 FADE = 120.0
 FILE = os.path.join(paths.ROOT, 'data', 'sheaths.json')
@@ -37,13 +38,17 @@ SPEC = [
      'задвижка тяги Y: запорная тяга → собачка'),
     ('margin lock', ('wire', 'margin lock sheath stop', 'margin lock wire end'), ('wire', 'margin lock cam sheath stop', 'margin lock wire anchor'),
      'запор на правом поле: запорная тяга → защёлка'),
-    ('O', ('pt', (-126.0, -318.0, 60.0), (0.0, 1.0, 0.0), None), ('pt', (-185.5, -308.0, 117.0), (0.0, -1.0, 0.0), None),
+    ('O', ('pt', (-126.0, -319.1, 62.0), (0.0, 1.0, 0.0), None), ('pt', (-185.5, -308.0, 117.0), (0.0, -1.0, 0.0), None),
      'O: повторитель рамки O → каретка сдвига'),
     ('shift', ('pt', (-185.5, -259.0, 117.0), (0.0, 1.0, 0.0), None), ('pt', (-24.5, 30.18, 302.54), (0.0, 1.0, 0.0), 'shift cable end'),
      'сдвиг: каретка сдвига → качалка на валике'),
     ('N', ('pt', (168.5, -299.0, 106.5), (1.0, 0.0, 0.0), None), 'NEND', 'N: рычаг N → палец сдвига'),
-    ('reset', ('pt', (163.8, -320.0, 99.0), (0.0, 0.0, 1.0), None), 'RESETEND', 'сброс: подъёмник собачек B, C → собачка H'),
-    ('read W', 'READ:W', ('pt', (-174.0, -359.2, 58.0), (0.0, -1.0, 0.0), None), 'W: щуп W → тяга Y'),
+    ('reset', ('wire', 'reset sheath stop', 'wire cord reset'), 'RESETEND', 'сброс: подъёмник собачек B, C → собачка H'),
+    ('read lock', ('wire', 'read lock sheath stop', 'read lock wire end'), ('wire', 'read lock key sheath stop', 'read lock wire anchor'),
+     'запор чтения: вал пробелов → рычажок запора'),                                    # rev. 0.27
+    ('hammer lock', ('wire', 'hammer lock sheath stop', 'hammer lock wire end'), ('wire', 'hammer lock key sheath stop', 'hammer lock wire anchor'),
+     'запор удара: вал пробелов → рычажок запора'),
+    ('read W', 'READ:W', ('pt', (-174.0, -358.2, 58.0), (0.0, -1.0, 0.0), None), 'W: щуп W → тяга Y'),
     ('read B', 'READ:B', 'SLIDE:B', 'B: щуп B → ползунок B'),
     ('read C', 'READ:C', 'SLIDE:C', 'C: щуп C → ползунок C'),
     ('read H', 'READ:H', 'HEND', 'H: щуп H → ползунок H'),
@@ -57,7 +62,7 @@ HOSTS = {
     'O': ['O wire clip', 'H cable end O'],
     'shift': ['H cable end S', 'shift cable end', 'shift cable bracket'],
     'N': ['N wire housing block', 'H cable end N', 'H bracket', 'H carrier'],      # (it goes through the bracket's slot)
-    'reset': ['reset wire clip', 'reset wire noodle', 'H bracket'],                 # (the noodle's guide)
+    'reset': ['sector bracket', 'reset wire noodle', 'H bracket'],                 # (the noodle's guide)
     'read W': ['W wire bracket'], 'read B': ['read slide sheath stop B'], 'read C': ['read slide sheath stop C'],
     'read H': ['H slide sheath stop'], 'read R': [],
     'D': ['case bay'], 'W latch': ['W latch wire post'], 'margin lock': ['margin lock wire post', 'margin lock block'],
@@ -65,7 +70,8 @@ HOSTS = {
 
 
 # the way a housing's bent tube turns at its stop, where it matters (two housings from one stop)
-PREFER = {'D': ((0.0, 0.0, 1.0), None), 'release': ((0.0, 0.0, -1.0), None), 
+PREFER = {'O': ((0.0, 0.0, -1.0), None),                                    # rev. 0.27: down, under the key comb
+          'D': ((0.0, 0.0, 1.0), None), 'release': ((0.0, 0.0, -1.0), None), 
           'Ab': (None, (0.0, 0.0, -1.0))}
 
 
@@ -160,7 +166,9 @@ BARE = {
     'release': (['dog release wire end'], ['wire cord release']), 'W latch': (['W latch wire end'], ['W latch wire anchor']),
     'margin lock': (['margin lock wire end'], ['margin lock wire anchor']), 'O': (['wire cord O follower'], ['wire cord O block']),
     'shift': (['wire cord S block'], ['wire cord S rocker']), 'N': (['wire cord N lever'], ['wire cord N block']),
-    'reset': (['wire cord reset'], ['reset wire noodle']), 'read W': (['read cord W', 'read cord W tail'], ['wire cord W']),
+    'reset': (['wire cord reset'], ['wire cord H reset', 'reset wire noodle']), 
+    'read lock': (['read lock wire end'], ['read lock wire anchor']), 'hammer lock': (['hammer lock wire end'], ['hammer lock wire anchor']),
+    'read W': (['read cord W', 'read cord W tail'], ['wire cord W']),
     'read B': (['read cord B', 'read cord B tail'], ['read slide cord B', 'read slide cord B tail']),
     'read C': (['read cord C', 'read cord C tail'], ['read slide cord C', 'read slide cord C tail']),
     'read H': (['read cord H', 'read cord H tail'], ['H slide cord', 'H slide cord tail']),
@@ -300,6 +308,10 @@ def parts(st, out, Part, COL):
         r = D.get(name)
         if not r:
             continue
+        if rest:
+            T = np.diff(np.asarray(r['pts'], float), axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; c = (T[:-1] * T[1:]).sum(1)
+            if c.min() < KINK:
+                raise SystemExit(f'sheaths: {name}: a sharp corner at {r["pts"][int(c.argmin()) + 1]}')
         fs, Ls, rots = [], [], []
         for e, rec in ((a, r['a']), (b, r['b'])):
             e_ = _special(e)
@@ -361,3 +373,28 @@ def _housing(name, pts, r, note, Part, COL):
     more = f' (трасса {r["len"]:.0f} мм и {ex:.0f} мм на отвод головки)' if ex > 0.5 else ''
     return Part(f'sheath {name}', 'sheath', 'buy', tube(pts), (40, 40, 46), 'bowden_housing_2_5', 'сталь/ПТФЭ',
                 f'оболочка троса {note}: Ø2,5 мм со фторопластовым вкладышем, {cut_length(r):.0f} мм{more}; внутри шнур Dyneema 0,5 мм', mov='fixed')
+
+
+# rev. 0.27: a housing may go through these, drilled for it; nothing else
+THROUGH = {'N': ('N wire housing block',), 'release': ('carriage release bracket',), 'reset': ('reset wire noodle',)}
+
+
+def check(ps):
+    """what is wrong with the housings at rest: an end with nothing to push on, a part in the way. A cord pulls only as hard as its
+    housing is held at both ends"""
+    bad = []
+    D = load(); ps = [(p, p.mesh.bounding_box()) for p in ps]; by = {p.name: p for p, _ in ps}
+    for name, r in D.items():
+        m = by['sheath ' + name].mesh; P_ = np.asarray(r['pts'], float); b = m.bounding_box()
+        near = [p for p, q in ps if not p.name.startswith(('sheath ' + name, 'wire cord')) and all(q[k] < b[k + 3] + 1 and q[k + 3] > b[k] - 1 for k in range(3))]
+        for p in near:
+            v = (p.mesh ^ m).volume()
+            if v > 0.1 and p.name not in THROUGH.get(name, ()):
+                bad.append(f'{name}: {p.name} in the way, {v:.2f} mm3')
+        for a, c in ((P_[0], P_[1]), (P_[-1], P_[-2])):
+            u = (a - c) / np.linalg.norm(a - c)
+            ring = cyl(tuple(a + u * 0.02), tuple(a + u * 0.6), R_OUT, 24) - cyl(tuple(a - u), tuple(a + u * 2.0), R_BORE + 0.02, 24)
+            got = max(((p.mesh ^ ring).volume() / ring.volume() for p in near if not p.name.startswith('sheath ')), default=0.0)
+            if got < 0.4:
+                bad.append(f'{name}: nothing holds the end at {np.round(a, 1).tolist()} ({got:.0%} of its face)')
+    return bad

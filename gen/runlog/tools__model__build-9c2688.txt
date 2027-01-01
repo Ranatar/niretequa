@@ -1,14 +1,16 @@
 # tools/model/build.py gen/model gen
-# exit 0, ran 44 min 48 s
-contacts 129 failed 0
+# exit 0, ran 45 min 59 s
+contacts 222 failed 0
 strike 88 failed 0
 height {'hkbar': '5', 'hkbarmm': '1{,}32', 'hbarfont': '4', 'hbarclear': '5', 'hbarbadold': '48', 'hbarbadnew': '0', 'hbarletters': '48', 'hbarmin': '0{,}39', 'haudit': '11', 'hauditn': '11', 'hlraised': '3', 'hlmax': '10', 'hu': '0{,}265', 'hmax': '10', 'hmaxmm': '2{,}65', 'hrock': '26{,}5', 'hgclear': '0{,}10'}
-rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 2309
-bores: cut 1725 left 2 split 31 printables not rebuilt []
-unique printable shapes 454
-base tiles: labels without room: none
+rest interferences 0 {'shuttle': 0, 'slide': 0, 'carriage': 0, 'keys': 0, 'marks': 0, 'cycle': 0, 'idle': 0, 'read': 0, 'height': 0, 'escape': 0} 2442
+driven 158 failed 0
+sheaths 20 failed 0
+bores: cut 1760 left 4 split 27 printables not rebuilt []
+unique printable shapes 463
+base tiles: labels without room: [(9, '0330', 'bottom'), (9, '0330', 'bottom'), (9, '0330', 'top')]
 neighbours' numbers: 143 on 37 parts of 37 ; without room: none
-numbers: 341 of 454 files; without a number and 25 mm or more both ways: 20
+numbers: 349 of 463 files; without a number and 25 mm or more both ways: 21
     0111 carriage motor snail [31.0, 31.0, 6.8]
     0203 return rocker lift [33.1, 32.7, 2.8]
     0205 read rocker [31.1, 30.9, 10.4]
@@ -17,8 +19,9 @@ numbers: 341 of 454 files; without a number and 25 mm or more both ways: 20
     0409 stem k00 [26.7, 26.7, 3.0]
     0414 key comb tab +1 [46.9, 46.8, 8.6]
     0503 O rocker [49.7, 49.7, 4.8]
-    0504 O follower [25.1, 25.2, 15.0]
-    0506 memory sleeve R [51.5, 51.3, 7.5]
+    0504 O follower [29.8, 31.4, 15.0]
+    0506 memory sleeve R [54.9, 55.2, 8.5]
+    0514 stop finger [49.6, 49.7, 9.9]
     0515 stop selector lever [56.5, 57.2, 19.5]
     0519 W follower [40.9, 41.1, 20.7]
     0716 selector bar r1 [177.4, 177.4, 2.8]
@@ -29,14 +32,14 @@ numbers: 341 of 454 files; without a number and 25 mm or more both ways: 20
     0928 finger guard [33.7, 33.7, 4.4]
     1404 shift rocker [28.2, 28.2, 2.6]
     1408 paper deflector [168.0, 168.0, 9.3]
-stl of stock parts: cut 44 buy 398 fasteners 57
-assembly sheets 16 2668
-stl written 2668
+stl of stock parts: cut 47 buy 423 fasteners 58
+assembly sheets 16 2746
+stl written 2746
 {
- "parts": 2511,
- "unique_print": 454,
+ "parts": 2580,
+ "unique_print": 463,
  "rest_interferences": 0,
- "contacts": 129,
+ "contacts": 222,
  "contacts_failed": 0,
  "strike": 88,
  "strike_failed": 0,
@@ -104,19 +107,19 @@ stl written 2668
   "height": 13.0,
   "scale": 1.55
  },
- "print_mass_g": 7046.0,
+ "print_mass_g": 7066.0,
  "not_fit": [],
  "fast": {
-  "entries": 566,
-  "parts": 982,
-  "screws": 566,
-  "inserts": 257,
+  "entries": 577,
+  "parts": 1002,
+  "screws": 577,
+  "inserts": 266,
   "tnuts": 113,
   "nuts": 8,
   "brackets": 16,
   "grubs": 16,
   "plates": 65,
-  "ears": 412,
+  "ears": 410,
   "pressed": 24,
   "redundant": 23,
   "fails": 0

@@ -405,14 +405,14 @@ def udw_sensitivity(chs, winds):
 
 def start_case(chs, winds):
     """Start with the speed of the previous revolution's end: an upper bound. Is it a working case? The keyboard lock
-    holds every lever from 5 to 345 deg (§«Блокировка клавиатуры»); the next key then has to travel 15.5 mm to trip the
+    holds every lever from 27 to 345 deg (§«Блокировка клавиатуры»); the next key then has to travel 15.2 mm to trip the
     cycle, while the shaft runs the last 15 deg to the latch."""
     A = json.load(open(os.path.join(GEN, 'node_a.json')))
     k = A['буква k24']
     m_eff = k['m_eff_g'] * 1e-3
     F_fing = 3.0
     F_res = max(k['press'][2]['F_static'])           # the key's own resistance near the end of its travel
-    t_trip = math.sqrt(2 * 15.5e-3 * m_eff / (F_fing - F_res))
+    t_trip = math.sqrt(2 * 15.2e-3 * m_eff / (F_fing - F_res))
     rows = []
     for ch in [c for c in chs if c['key'] in ('E007', 'SP')] + [c for c in chs if (c['pos'], c['row']) == (5, 0) and not c['idle']][:1]:
         for wd in ('M_min', 'M_max'):

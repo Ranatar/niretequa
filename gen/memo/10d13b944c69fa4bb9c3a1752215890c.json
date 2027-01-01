@@ -5,7 +5,7 @@
 [
 "f",
 "tools/physics/stage2b.py",
-"6c4e95aa03d6a94d7ffd7615c6761dcc"
+"94a82238d7905d6f6068184e8373f188"
 ],
 [
 "f",
@@ -60,17 +60,17 @@ false
 [
 "f",
 "gen/model/motor.json",
-"1097d2fbc7b82d8243ed0336ba9bfd8b"
+"ebd86c0898474eae74723a84d46ab5a1"
 ],
 [
 "f",
 "gen/model/links.json",
-"f1646ff9392af512e8c2dd77b0c6214e"
+"c11b68a6cfd8c378238eb97748348b85"
 ],
 [
 "f",
 "gen/physics/mass.json",
-"a9f66e1a6f81b6c74bf445725d81c3f3"
+"05c7e9b5eda096f9964d50fe9080c007"
 ],
 [
 "f",
@@ -80,7 +80,7 @@ false
 [
 "l",
 "tools/model",
-"c311d1051c4c01942712223c7adec640"
+"bc27f3db89ce3e4115aa50196e73c897"
 ],
 [
 "l",
@@ -115,12 +115,32 @@ false
 [
 "f",
 "tools/model/parts.py",
-"f02d88f60a0a8d17cee988c199c73d4d"
+"8a00ecf8ae45bf1ae79efe4c5bc11017"
 ],
 [
 "f",
 "tools/model/links.py",
-"73c5aa59df66c490f95d35e5a1cc92b0"
+"4ad6715fb08b51f0107783e8444386e1"
+],
+[
+"f",
+"tools/model/resets.py",
+"e1483ce9691cd0de8afda794980f655c"
+],
+[
+"f",
+"tools/model/shiftdrive.py",
+"52dac38158ca1925f25e5bc80e5ab85a"
+],
+[
+"f",
+"tools/model/geo.py",
+"7614e075d2c8411596e527b6c246f185"
+],
+[
+"f",
+"tools/model/trip.py",
+"c9d27e40c368cc609b85783944ffc7d7"
 ],
 [
 "f",
@@ -166,11 +186,6 @@ true
 "f",
 "tools/font/measure_helpers.py",
 "63eb37e5ae9e46e073aaf9a2349e0230"
-],
-[
-"f",
-"tools/model/geo.py",
-"7614e075d2c8411596e527b6c246f185"
 ],
 [
 "f",
@@ -345,7 +360,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"741a193b9c7005bb4f81fffa635f6c2b"
+"e3c28de03a2237c91ebff1d484848c80"
 ],
 [
 "e",
@@ -360,7 +375,7 @@ true
 [
 "f",
 "tools/model/heightblock.py",
-"38f1d0a9e2ee51faa40bbc0af9615c9e"
+"864ea3ef2a38f7c8d6e067d98c06da82"
 ],
 [
 "e",
@@ -415,22 +430,22 @@ true
 [
 "f",
 "tools/model/supports.py",
-"695121b5dc01b1c91c8de69398aba57b"
+"6f06c46952460f9f151dd406182f776d"
 ],
 [
 "f",
 "data/feet.json",
-"140871ef5da0bd65d2e2fc48a3481280"
+"19c05c1d30950c46282b759ce173de99"
 ],
 [
 "f",
 "data/fasteners.json",
-"ff008d2dc92bb66521d86a7c1e0312d8"
+"4a06a999fa89e4f737debf5d97cb1b4b"
 ],
 [
 "f",
 "tools/model/feet.py",
-"4013dd58cafdba08bde6e30f8839844b"
+"5f670516c5ed77fd4b7ce1b19b2f79a8"
 ],
 [
 "e",
@@ -480,17 +495,17 @@ true
 [
 "f",
 "tools/model/checks.py",
-"4b9cd746238ae19d032ed407501a82e6"
+"ed35d0e848e440e8d1c2118dd628465a"
 ],
 [
 "f",
 "tools/model/sheaths.py",
-"f809f2df778bb06bfc29b0b16382a596"
+"206d3bf0b4a53e4a3c623bf466859ef1"
 ],
 [
 "f",
 "tools/model/springlegs.py",
-"79a90746e367f0bac44e0a790b00c8de"
+"dbc0ee3568ce1a6c501a76158d959c34"
 ],
 [
 "f",
@@ -500,7 +515,7 @@ true
 [
 "f",
 "data/sheaths.json",
-"7a38313c9ca76c3e542d45dbba86fded"
+"24061de6d489b08dd3d0a7a789fe41d0"
 ],
 [
 "e",
@@ -510,7 +525,7 @@ true
 [
 "f",
 "data/spring_legs.json",
-"fb1a2cd4883273d1f606534a3b8ebcd5"
+"a9807d0a9ce63ae9fb1af72b45efb290"
 ],
 [
 "e",
@@ -520,7 +535,7 @@ true
 [
 "f",
 "data/stock.json",
-"c7256352e87ea4870d55da008513bcbb"
+"6d42ac74b8b478641efd5a639198b7da"
 ],
 [
 "f",
@@ -540,7 +555,7 @@ true
 [
 "f",
 "gen/physics/parts.json",
-"6f817a4301c667e84514d29cc673917d"
+"444dde71a92a41e6dc8ee2fee91ee9ca"
 ],
 [
 "f",
@@ -550,17 +565,17 @@ true
 [
 "f",
 "gen/physics/node_c.json",
-"3db93c6205b1d24e49aacd686c3ced92"
+"753e1cd0b6ffb60638ffc2d2b7edcafa"
 ],
 [
 "f",
 "gen/physics/node_d.json",
-"713cf11531feb1269b3cbecf807de3c1"
+"627734243dc0721e50f35579d034a926"
 ],
 [
 "f",
 "gen/physics/node_a.json",
-"a6df07331ce061779277d2f19f33f9d1"
+"f486cd86aef2b0bcdfd3a62b0b3ebdc9"
 ],
 [
 "e",
@@ -869,12 +884,12 @@ true
 ]
 ],
 "outputs": {
-"docs/src/gen/tab_stage2b.tex": "e255511b5c265889ba4fd36456b96983",
-"gen/physics/img/stage2b_bands.png": "6644d7570de22cd9990944bf8a4c4ff8",
-"gen/physics/img/stage2b_margins.png": "1e97caf9ddb8b94ee677da973fed8e07",
-"gen/physics/img/stage2b_omega.png": "7cd4412f0a73a61b634bfda0bc36126b",
-"gen/physics/shaft_traces.npz": "b6cb0f8db94335704da96c47d6989978",
-"gen/physics/stage2b.json": "371d16a30ea33e8562a5cb52179ab9eb"
+"docs/src/gen/tab_stage2b.tex": "2bdfb7ba9926644adb292eda1d09b596",
+"gen/physics/img/stage2b_bands.png": "d5880ff6279a9354b27525dd0abb4f13",
+"gen/physics/img/stage2b_margins.png": "94af42bc431a5b5d980a9038c7205370",
+"gen/physics/img/stage2b_omega.png": "eba44f30e888fca8e6eb4e72ed4b565f",
+"gen/physics/shaft_traces.npz": "5d23b1ffc030bc64fa473c5ac4ab8bb6",
+"gen/physics/stage2b.json": "2c07e0de073553148a9fb8e333f040b6"
 },
-"time": 1798666896.867672
+"time": 1798786085.3679662
 }

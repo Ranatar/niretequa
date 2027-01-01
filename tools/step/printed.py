@@ -51,7 +51,7 @@ FACETS = 24                                  # narrow flat neighbours a part may
 # where more is right, and why
 LOOSE_BOX = {'back link': (0.65, 'кромка ушка: в модели отверстие в шаровой головке гранёное, тонкий край срезан раньше'),
              'back link spring': (0.6, 'виток не доходит до угла короткой трубки')}
-LOOSE_FACETS = {'case device relief': (300, 'грани камней и звёзд: так и задуманы'), 'case left wall 2 inlay': (160, 'рисунок Древ: мелкие изломы'), 'case right wall 2 inlay': (160, 'рисунок Древ: мелкие изломы')}
+LOOSE_FACETS = {'cycle stop arm': (640, 'торцевой кулачок задан 288 ступенями по 1,25°'), 'case device relief': (300, 'грани камней и звёзд: так и задуманы'), 'case left wall 2 inlay': (160, 'рисунок Древ: мелкие изломы'), 'case right wall 2 inlay': (160, 'рисунок Древ: мелкие изломы')}
 JOBS, VIEW, TMP, SPEC = [], {}, None, {}
 
 
@@ -140,7 +140,10 @@ def one(i):
         else:
             s, rep = exact.build(m.t, m); r.update(exact.check(s, m.t, m)); r['facets'] = rep; r['soft'] = has(m.t, 'sweep') or p.mat in ('СВМПЭ', 'полиэфир')
             r['off'] = 0.0 if r['soft'] else stepout.off(s, points(exact.fine(m.t)))
-        r['narrow'] = exact.facets(s); r['box'] = float(np.abs(exact.box(s) - np.asarray(m.bounding_box())).max()); r['contours'] = dict(exact.STAT)
+        r['narrow'] = exact.facets(s); r['box'] = float(np.abs(exact.box(s) - np.asarray(m.bounding_box())).max());
+        if r['box'] > BOX:                               # rev. 0.27: the kernel takes the box of a bent tube's face by its poles, outside it: then by the net
+            N_ = np.array([exact.net(x, 0.02, 0.2)[3] for x in exact.solids(s)]); r['box'] = min(r['box'], float(np.abs(np.r_[N_[:, :3].min(0), N_[:, 3:].max(0)] - np.asarray(m.bounding_box())).max()))
+        r['contours'] = dict(exact.STAT)
         r['surf'] = stepout.surfaces(s)
         quiet(); r['full'], r['back'], r['broken'], r['shown'] = written(s, os.path.join(TMP, f'{i}.step'), r['vol'])
     except Exception as e:

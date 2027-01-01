@@ -148,6 +148,14 @@ def build():
                   part='memory lever M return spring', note='ред. 0.17: растяжения на стойке средней плиты, шнур в канавке ступицы M (была кручения над ступицей: там теперь втулка клина)'))
     out.append(sp('memory holding pawl spring', 'memory holding pawl', 'memory lever M', 'flat', source='main.tex: собачка M в храповом секторе', status='missing',
                   part='memory holding pawl spring', note='ред. 0.16e: деталь в модели: проволочная ножка на рычаге M'))
+    # rev. 0.27: the springs of the drives built then (driven.py)
+    for n_, a_, b_, kd, k_, u_, f_, tr_, note_ in (
+            ('tier spring', 'tier crank', 'key return bar post -1', 'torsion', 0.35, 'N*mm/deg', 30.0, 24.8, 'возвращает салазки регистра вперёд'),
+            ('lock spring', 'lock link', 'W latch wire post', 'compression', 0.3, 'N/mm', 1.5, 1.55, 'прижимает палец запорной тяги к торцевому кулачку'),
+            ('stop selector spring', 'motor cheek 175', 'stop selector lever', 'compression', 0.045, 'N/mm', 0.6, 1.8, 'ведёт рычаг N вслед за балкой рамки N'),
+            ('H finger spring', 'H finger', 'H carrier', 'compression', 0.0156, 'N/mm', 0.02, 5.0, 'возвращает палец сдвига после знака снизу'),
+            ('cycle trip spring', 'cycle trip link', 'cycle trip post', 'compression', 0.13, 'N/mm', 0.3, 2.3, 'возвращает тягу и качалку спуска')):
+        out.append(sp(n_, a_, b_, kd, k=k_, unit=u_, preload=f_, travel=tr_, source='ред. 0.27: driven.py', status='decided', part=n_, note=note_))
     out.append(sp('stop carrier spring', 'stop carrier', 'stop carrier rod clip 0', 'compression', source='note stop carrier: «пружина к ролику»', status='missing',
                   part='stop carrier spring', note='ред. 0.16e: деталь в модели: сжатия на направляющей от шплинта к бобышке каретки (была растяжения)'))
     out.append(sp('carriage drive spring', 'carriage motor barrel', 'carriage motor arbor', 'спиральная в барабане, с улиткой (двигатель каретки)', preload=P.CAR_SPRING_N,

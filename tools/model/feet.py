@@ -28,20 +28,40 @@ BOSS_R = 3.6            # room the insert needs round it
 HOLE_R, CSK_R, CSK_D = 1.7, 3.25, 1.6
 MARGIN_MOVING = 6.0
 SKIP = ('tier carriage',)
-# rev. 0.16b: chosen by hand where neither an insert nor a pad finds room. The cycle trip post (4 x 6.3 mm, in the
-# window of the shift's carriage between the frames' guides and springs): two thread-forming screws 2.2 x 8 for
-# plastics from below into the post itself (pilot 1.8 mm, 3.3 mm apart): its place sets the moment of the trip
+# rev. 0.16b: chosen by hand where neither an insert nor a pad finds room (rev. 0.27: the cycle trip post stands elsewhere, on pads)
 # rev. 0.16c: the left comb post's pads the other way round, as the right one's (the inner pad in front, the outer one
 # behind): its outer front pad took the place of the angle bracket in the frame's inside corner
-MANUAL = {'cycle trip post': [dict(kind='self', x=121.6, y=-249.8), dict(kind='self', x=125.4, y=-246.6)],
-          'comb post -1': [dict(kind='pad', x=-196.1, y=-370.0, box=[-200.6, -191.6, -374.5, -365.5]),
+MANUAL = {'comb post -1': [dict(kind='pad', x=-196.1, y=-370.0, box=[-200.6, -191.6, -374.5, -365.5]),
                            dict(kind='pad', x=-209.9, y=-364.0, box=[-214.4, -205.4, -368.5, -359.5])],       # they slide on the plate with the shift key: not fastened
           # rev. 0.17a: the slides' block -- off the pulleys and the ways of the housings (they leave the block forward)
           'read slide stops': [dict(kind='pad', x=132.0, y=-332.75, box=[127.5, 136.5, -339.5, -330.5]),     # rev. 0.18a: off the line of B's pulley pin
                                dict(kind='pad', x=143.55, y=-346.5, box=[139.1, 148.0, -351.0, -342.0])]}     # (between the two housings; behind the block the bail N bar B comes down)
 
+# rev. 0.27: round the shafts of the shift key and of the spaces, and the new places of the trip's and the latch's posts
+_pads = lambda *pts: [dict(kind='pad', x=x, y=y, box=[x - 4.5, x + 4.5, y - 4.5, y + 4.5]) for x, y in pts]
+MANUAL.update({
+    'W latch wire post': _pads((156.1, -25.0), (167.4, -39.0)),
+    'read rocker bracket': [dict(kind='inner', x=67.1, y=-40.4)] + _pads((57.6, -39.5)),
+    'cycle trip post': _pads((129.7, -219.5), (124.0, -209.5)),
+    'key return bar post +1': _pads((103.4, -218.5), (113.4, -216.0)),
+    'key return bar post -1': _pads((-103.4, -218.5), (-113.4, -216.0)),
+    'idle shaft post 0': _pads((-97.5, -209.0), (-82.5, -209.0)),
+    'idle shaft post 1': _pads((-7.5, -209.0), (7.5, -209.0)),
+    'idle shaft post 2': _pads((93.3, -209.0), (106.7, -206.3)),
+    'idle wire block': _pads((62.5, -196.5), (85.5, -196.5)),
+    'cycle stop latch post': _pads((94.9, -20.5), (105.0, -20.5)),
+    'lock bail guide +1': [{'kind': 'pad', 'x': 111.88, 'y': -190.1, 'box': [107.38, 116.38, -194.6, -185.6]}] + [dict(kind='pad', x=123.4, y=-194.0, box=[116.5, 127.9, -198.5, -189.5])],
+    'lock bail guide -1': [{'kind': 'pad', 'x': -111.88, 'y': -190.1, 'box': [-116.38, -107.38, -194.6, -185.6]}] + _pads((-110.4, -206.0)),
+})
 
-_DONE = {}
+
+_DONE = {}                # part -> (its mesh as built, the mesh with its feet, the note): one each (rev. 0.27: they piled up by id)
+
+
+def _done(p):
+    import rcache as RC
+    d = _DONE.get(p.name)
+    return d[1:] if d and (d[0] is p.mesh or RC.mesh_key(d[0]) == RC.mesh_key(p.mesh)) else None
 
 
 def load():
@@ -77,9 +97,9 @@ def apply(parts):
         if p is None or getattr(p, '_feet', False):          # parts kept between states come here again
             continue
         p._feet = True
-        key = (name, id(p.mesh))
-        if key in _DONE:                    # the builders hand back copies over the same meshes: do the cuts once
-            p.mesh, note = _DONE[key]
+        got = _done(p)
+        if got:                             # the builders hand back copies over the same meshes: do the cuts once
+            p.mesh, note = got
             p.note = note
             holes += [(q['x'], q['y'], q['kind'] in ('inner2', 'self')) for q in pts]
             pr = p.printable
@@ -119,7 +139,7 @@ def apply(parts):
                 add = (f'к основанию — {n} винт{"а" if n in (2, 3, 4) else ""} М3×8 потайных снизу сквозь основание во вставки М3×4' +
                        (' в лапках' if any(q['kind'] == 'pad' for q in pts) else '') + ' (ред. 0.16b)')
             p.note = (p.note + '; ' if p.note else '') + add
-            _DONE[key] = (m, p.note)
+            _DONE[name] = (m0, m, p.note)
     # rev. 0.18e: each hole in the tile it falls in
     for k, base in tiles.items():
         if base is None or getattr(base, '_feet', False):
@@ -128,10 +148,11 @@ def apply(parts):
         base._feet = True
         if not mine:
             continue
-        bkey = (base.name, id(base.mesh))
-        if bkey in _DONE:
-            base.mesh, base.note = _DONE[bkey]
+        got = _done(base)
+        if got:
+            base.mesh, base.note = got
             continue
+        m0 = base.mesh
         z0 = np.array(base.mesh.bounding_box())[2]
         cut = None
         for x, y, small in mine:
@@ -140,7 +161,7 @@ def apply(parts):
             cut = h if cut is None else cut + h
         base.mesh = base.mesh - cut
         base.note = base.note + f'; {len(mine)} отв. с зенковкой под винты деталей на ней'
-        _DONE[bkey] = (base.mesh, base.note)
+        _DONE[base.name] = (m0, base.mesh, base.note)
     return parts
 
 

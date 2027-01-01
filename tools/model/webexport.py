@@ -151,8 +151,77 @@ _DEFORM = _deform_data()
 _BY = {q.name: q for q in ps}
 
 
+# rev. 0.27: what the new shafts, the resets and the cycle's trip move: poses taken from the model itself, state by state, and
+# interpolated on the page: k -- the parameter, x -- its samples, [part: 12 numbers of the 3x4 matrix per sample]
+def _poses():
+    import trip as TR_, shiftdrive as SD_
+    arr = lambda q: geo.to_arrays(q.mesh)
+    out = {}
+    def follow(A, B, r0):
+        from scipy.spatial import cKDTree
+        tr_ = cKDTree(B); R_, t_ = (np.eye(3), np.zeros(3)) if r0 is None else r0[:2]
+        for _ in range(60):
+            d, j = tr_.query(A @ R_.T + t_); k = d <= max(0.02, 1.2 * float(np.median(d)))
+            if k.sum() < 4:
+                return None
+            R_, t_ = geo._kabsch(A[k], B[j[k]])
+        C = A @ R_.T + t_
+        return (R_, t_, 0.0) if float(np.median(tr_.query(C)[0])) < 0.05 and np.abs(np.r_[C.min(0) - B.min(0), C.max(0) - B.max(0)]).max() < 0.15 else None
+    def table(key, xs, states, movs, build):
+        rec = {}; last = {}; P0 = {q.name: q for q in build(PT.State())}      # at rest, by the same builder (the legs, the cuts come after it)
+        for x_, s_ in zip(xs, states):
+            for q in build(s_):
+                if q.mov not in movs:
+                    continue
+                (A, F), (B, G) = arr(P0[q.name]), arr(q)
+                r = geo.rigid_pose(A, F, B, G) if A.shape != B.shape or np.abs(A - B).max() > 1e-6 else (np.eye(3), np.zeros(3), 0.0)
+                if r is None:                              # cut anew at every place, its facets differ a little: from the pose before on
+                    r = follow(A, B, last.get(q.name))
+                if r is None:                              # a wire's end drawn anew at every place: it goes with its middle
+                    a, b = (np.array(w.mesh.bounding_box()).reshape(2, 3).mean(0) for w in (P0[q.name], q))
+                    r = (np.eye(3), b - a, 0.0)
+                last[q.name] = r
+                rec.setdefault(q.name, []).append([round(float(v), 5) for v in np.hstack((r[0], np.reshape(r[1], (3, 1)))).ravel()])
+        out[key] = dict(x=[round(float(v), 4) for v in xs], m=rec)
+    S = PT.State
+    lin = lambda a, b, n: [a + (b - a) * i / n for i in range(n + 1)]
+    sd = lambda s_: SD_.parts(s_, PT.Part, PT.COL)
+    tr = lambda s_: TR_.parts(s_, PT.Part, PT.COL)
+    x = lin(0, 1, 8); table('tier', x, [S(tier=v) for v in x], ('tshaft',), sd)
+    table('idle', x, [S(pressed={-1: v, 44: v}) for v in x], ('ishaft',), sd)
+    x = lin(0, 9.0, 45) + [16.0]
+    table('R', x, [S(frames={'R': v}) for v in x], ('mlift', 'mpawl', 'mdog', 'hlift', 'hpawl'), PT.build)
+    table('Rup', x, [S(frames={'R': v}, ret_key=True) for v in x], ('mlift', 'mpawl', 'mdog', 'hlift', 'hpawl'), PT.build)
+    mv = ('trip', 'triplink', 'latch')
+    x = [0.0, TR_.ROCK['s0']] + lin(TR_.ROCK['s0'], 16.0, 7)[1:]
+    table('trip', x, [S(frames={'R': v}) for v in x], mv, tr)
+    x = [0.01] + lin(1, 100, 99) + [360.0]
+    table('cycD', x, [S(frames={'R': 16.0}, cycle=v if v < 360 else 100.0) for v in x], mv, tr)
+    table('cycU', x, [S(cycle=v if v < 360 else 100.0) for v in x], mv, tr)
+    return out
+
+
+_POSES = _poses()
+_POSE_OF = {n_: k_ for k_ in ('tier', 'idle', 'R', 'trip') for n_ in _POSES[k_]['m']}
+
+
+# rev. 0.27: {key: how far its selector bars are raised (0..1) at the press 0, 1/16 .. 1}; {bar: the space and shift keys that raise it}
+_LUG, _LUGB = {}, {}
+for k_ in PT.key_list():
+    r_ = [PT.bit_rises(PT.State(pressed={k_['n']: i_ / 16})) for i_ in range(17)]
+    if k_['kind'] in ('char', 'space') or k_['id'] == 'shift':
+        v_ = max(r_, key=lambda q: max(q.values(), default=0.0))
+        if v_:
+            b0_ = max(v_, key=v_.get); _LUG[k_['n']] = [round(q.get(b0_, 0.0) / PT.SEL_RISE, 4) for q in r_]
+            if k_['kind'] != 'char':
+                for b_ in v_:
+                    _LUGB.setdefault(b_, []).append(k_['n'])
+
+
 def motion(p):
     n, m = p.name, p.mov
+    if n in _POSE_OF:                                # rev. 0.27
+        return dict(t='pose', k=_POSE_OF[n], n=n)
     if n in PT.SPRING_ENDS:                          # rev. 0.16e: a spring between two parts that move apart
         a_, b_, p0, p1 = PT.SPRING_ENDS[n]
         if a_ in _BY and b_ in _BY:
@@ -198,7 +267,7 @@ def motion(p):
         return dict(t='fixed')
     if n == 'detent link':
         return dict(t='unit', s='detlink')
-    if n == 'ribbon link':
+    if n in ('ribbon link', 'ribbon link rivet'):
         return dict(t='ribbon', s='vib')
     if m == 'wtree':
         return wtree_motion(n)
@@ -230,8 +299,6 @@ def motion(p):
         return dict(t='hsect', p=[HB.Y_H, HB.Z_H])
     if m == 'hslideH':
         return dict(t='hslide', s='H')
-    if m == 'hpawl':
-        return dict(t='hpawl', p=list(HB.PAX))
     if m == 'cmcord':                                 # rev. 0.16f: the carriage motor's cord, from its pulley to the carriage
         return dict(t='cxs', x0=PT.CM_PULLEY[0], x1=P.CAR_X_START - P.CAR_HALF - 3.0)
     if n in ('escapement stop return tape', 'escapement stop return spring'):     # rev. 0.16f: stretched along X, 1 mm per unit of W
@@ -296,7 +363,8 @@ def motion(p):
         return dict(t='unit', s='unit')
     if m.startswith('key'):
         kn = int(m[3:]); k = keys[kn]
-        if n.startswith('lever'):
+        import fasteners as FA_
+        if n.startswith('lever') or (n.startswith('screw') and str(FA_.HOST.get(n, '')).startswith(('plate', 'lever'))):      # (rev. 0.27: the plate's screw turns with the lever)
             return dict(t='lever', n=kn, L=P.LEVER_PIVOT_Y - k['y'])
         return dict(t='keyz', n=kn)
     if m == 'release':                              # rev. 0.11: the carriage release key
@@ -622,8 +690,7 @@ C = dict(U=P.U, EM=P.EM, AXIS_Y=P.AXIS_Y, STEP_DEG=P.STEP_DEG, NPOS=P.NPOS, NROW
          LAYOUT=[[item_json(k) for k in row] for row in D.shuttle_layout()])
 TB.heights()
 # rev. 0.15: the height of the tehta -- sector H, the carrier, the finger, the rocker, the sheet (mirror of heightblock.py)
-C.update(HB=dict(KBAR=D.K_BAR, S0=HB.S0, DS=HB.DS, NGATE=HB.N_GATE, OARM2=HB.O_ARM2, HU=HT.HU, HMAX=HT.H_MAX, ROLL_R=P.ROLLER[2],
-                 PAWL_UP=6.0),
+C.update(HB=dict(KBAR=D.K_BAR, S0=HB.S0, DS=HB.DS, NGATE=HB.N_GATE, OARM2=HB.O_ARM2, HU=HT.HU, HMAX=HT.H_MAX, ROLL_R=P.ROLLER[2]),
          LS=dict(R=HB.LS_R, ENG=HB.LS_ENG, FEED=HB.LS_FEED, STROKE=HB.LS_STROKE, LF_DEG=HB.LF_DEG,
                  STROKES={f'{n:g}': HB.ls_stroke_n(n) for n in HB.LS_LINES}))      # rev. 0.17a: the spacing selector's strokes
 def _esc2():
@@ -667,7 +734,9 @@ C.update(
     TREES={nm: dict(bits=t['bits'], b=t['sel']['tree']['b'], n=t['sel']['tree']['n'], G=t['sel']['amp']['G'],
                     delta=t['sel']['amp']['delta'], dir=t['dir']) for nm, t in PT.TREE.items()},
     S=PT.S_STROKE, SLIDER_Y0=PT.SLIDER_Y0,
-    FOLLOW=dict(R=LK.FOLLOW_R, H0=LK.H0, TH0=LK.THETA0, AX=list(PT.SECT_SHAFT)),
+    FOLLOW=dict(r=LK.FOLLOW_R, H0=LK.H0, TH0=LK.THETA0, AX=list(PT.SECT_SHAFT), O=dict(r=LK.O_FOL['r'], H0=LK.O_FOL['h0'], TH0=LK.O_THETA0),
+                R=dict(r=LK.R_FOL['r'], H0=LK.R_FOL['h0'], TH0=LK.R_THETA0)),      # rev. 0.27: O's longer arm
+    POSE=_POSES, LOCKT=[round(PT.cam_lift('lock', float(a)), 5) for a in range(361)],
     ESCL=dict(px=PT.ESC_ROD_X + 19.1, py=116.05 - _E['r_a'] - 19.1, ra=19.1, wheel=list(PT.ESC)),
     ESC2=_esc2(),
     # rev. 0.17: the switches' followers by whole degrees of the cycle (escsw.py), the guard's travel
@@ -680,7 +749,7 @@ C.update(
     # rev. 0.17: the bell and the right margin's lock follow the right stop (its left end at the default margins: x0)
     BELLV=dict(A=list(PT.BELL['A']), H=list(PT.BELL['H']), tip=PT.BELL['tip_y'], dog=list(PT.BELL['dog']), dogy=list(PT.BELL['dog_y']),
                x0=P.CAR_X_START + PT.margin_rel(PT.State(), 'R'), ab=PT.MARGIN_AB[1], out=PT.MLOCK['out'], piv=list(PT.MLOCK['piv']),
-               y=PT.MLOCK['y']),
+               y=PT.MLOCK['y'], turn=[round(PT._bell_turn(round(-1.0 + 0.05 * i, 4)), 3) for i in range(321)]),
     RAMP=PT.RAMP, DET_RISE=PT.DET_RISE,
     READ=dict(C0=P.READ_C0, K=P.READ_K, TRAVEL=P.READ_TRAVEL, RAMP=list(P.READ_RAMP), CAM=PT.READ_CAM_LIFT,
               CH=list(P.READ_CH), ROCK=[round(PT.read_rocker_angle(PT.State(cycle=float(a))), 3) for a in range(361)]),
@@ -692,7 +761,7 @@ C.update(
     RET={k: dict(ANG=[round(-(1 if PT.CAM_X[k] > PT.RET[k]['xp'] else -1) * math.degrees(PT.ret_psi(k, float(a)) - PT.ret_psi(k, 0.0)), 4)
                       for a in range(361)],
                  DZ=[round(PT.ret_pin_z(k, float(a)) - PT.ret_pin_z(k, 0.0), 4) for a in range(361)]) for k in PT.RET},
-    ROWDET=dict(dir=PT.ROWDET_DIR, stroke=5.0), LOCK_SHIFT=PT.LOCK_SHIFT, SEL_RISE=PT.SEL_RISE,
+    ROWDET=dict(dir=PT.ROWDET_DIR, stroke=5.0), LOCK_SHIFT=PT.LOCK_SHIFT, SEL_RISE=PT.SEL_RISE, LUG=_LUG, LUGB=_LUGB,
     STOPS=dict(SBC=list(PT.SBC), BC_R=LK.BC_R, NSEL=list(PT.NSEL), N_IN=LK.N_IN, N_OUT=LK.N_OUT, N_SHIFT=LK.N_SHIFT, OBC=list(PT.OBC),
                O_BC_R=LK.O_BC_R, OROCK=list(PT.OROCK), ROCKER=list(LK.ROCKER), O_ARM=LK.O_ARM, O_CLAMP=LK.O_CLAMP,
                OA=dict(PR=[PT.SECT_SHAFT[0], PT.SECT_SHAFT[1] - LK.O_ARM], PF=[PT.OROCK[0], PT.OROCK[1] - LK.ROCKER[0]],

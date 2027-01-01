@@ -33,7 +33,7 @@ def main():
     have = {(p['a'], p['b']) for p in out} | {(p['b'], p['a']) for p in out}
     extra = 0
     for grp, title, states, pairs in CT.groups():
-        for a, b, note in pairs:
+        for a, b, note, *_ in pairs:
             if (a, b) not in have and a in S.idx and b in S.idx:
                 g, pa, pb = MS.distance(S, S.idx[a], S.idx[b])
                 out.append(dict(a=a, b=b, gap=round(g, 4), overlap=0.0, allow=bool(checks.allowed(a, b)), pa=pa.round(3).tolist(),

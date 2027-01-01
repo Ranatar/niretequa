@@ -4,7 +4,7 @@ import rcache as RC          # rev. 0.18d: content-addressed results (tools/rcac
 import params as P
 import parts as PT
 import data as D
-import checks
+import checks, memtrim as MT
 
 def key_frames(k, tier):
     """Bail travels produced by a full press of key k in the given tier."""
@@ -17,6 +17,7 @@ def key_frames(k, tier):
 
 def check_moving(state, movers, others_filter=None):
     """Interference of parts whose mov matches movers against everything else."""
+    MT.trim(3000)                                  # rev. 0.27: the states' meshes let go in time
     ps = PT.build(state)
     mov = [p for p in ps if any(p.mov.startswith(m) for m in movers)]
     rest = [p for p in ps if p not in mov]
@@ -72,7 +73,7 @@ def cycle_state(a, pos_t, row_t, **kw):
     return PT.State(pos=home_p + (pos_t - home_p) * k, row=P.REST_ROW + (row_t - P.REST_ROW) * k, cycle=a, bits=bits,
                     detent=PT.cam_lift('detent', a), hammer=0.0 if kw.get('lock_hammer') else PT.cam_lift('strike', a),
                     cock=PT.cam_lift('cock', a),
-                    lock=1.0 if 5 <= a <= 345 else 0.0, **kw)
+                    lock=PT.cam_lift('lock', a), **kw)
 
 
 def escape_states():
@@ -144,6 +145,10 @@ def run(verbose=True, progress=None):
             st = PT.State(car=float(car), hammer=hm, slide_u=17 if hm == 0 else 0)
             for r in check_moving(st, ['carriage', 'esc', 'hammer', 'roller', 'rocker', 'ls', 'retlever']):
                 out.append((f'car {car:.0f} hammer {hm}',) + r)
+    # rev. 0.27: and densely: the right end plate met the bell's finger between two of the nine places
+    for car in np.arange(min(P.CAR_X_START, P.CAR_X_END), max(P.CAR_X_START, P.CAR_X_END), 1.5):
+        for r in check_moving(PT.State(car=float(car)), ['carriage', 'esc', 'roller', 'ls', 'retlever', 'bell', 'mlock']):
+            out.append((f'car {car:.1f}',) + r)
     # rev. 0.16: the return lever: the rack's stroke (the pinion, the pawl, the roller one line) at both ends of the line
     for car in (P.CAR_X_START, P.CAR_X_END):
         for n_ in (0.0, 1.0, 1.5, 2.0):             # rev. 0.17a: every position of the line spacing selector
@@ -155,6 +160,8 @@ def run(verbose=True, progress=None):
     out = []
     for k in states("Нажатия клавиш", PT.key_list(), lambda k: k['id']):
         for tier in (0, 1):
+            if k['id'] == 'shift' and not tier:
+                continue                                     # rev. 0.27: the key itself brings the other tier
             fr = key_frames(k, tier)
             for lk in (0.0, 1.0):
                 su = P.MARK_REF_U if 'O' in fr else 0.0          # a dead mark retracts the unit to the step of memory 0

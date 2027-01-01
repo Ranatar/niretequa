@@ -176,6 +176,7 @@ def transport(meta, blob):
 
 
 progress.note("Кодирование и сжатие геометрии модели")
+raw_geoms = list(meta['geoms'])        # rev. 0.27: with the numbered shapes added above (--plain writes from these)
 meta['geoms'], packed = transport(meta, blob)
 z = base64.b64encode(zlib.compress(packed, 9)).decode()
 
@@ -202,7 +203,7 @@ if plain:
                   '// "i" triangle vertex indices (three per triangle).']
     lines.append('"shapes": [')
     sh = []
-    for off, nv, ni, i32 in json.load(open(src, encoding='utf-8'))['geoms']:
+    for off, nv, ni, i32 in raw_geoms:
         q = np.frombuffer(blob, np.uint16, nv * 3, off)
         io = -(-(off + nv * 6) // 4) * 4
         idx = np.frombuffer(blob, np.uint32 if i32 else np.uint16, ni, io)

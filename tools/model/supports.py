@@ -14,7 +14,6 @@
   hold it outside the brackets.
 * cycle trip lever: a post on the base plate with a pin along Y through the lever's block (the frames R, O press the
   lever's bar at x 112 / 117, the link at x 124 rises: the lever turns about the pin at x 120.5).
-* cycle stop latch: a post with an arm and a pivot pin.
 * zero stop M: its pin stood in front of the top plate (y 101, the plate begins at y 110); a bridge over the
   margin strip and stops (z 103.6) carries it, the pin goes up into it.
 * pusher guide: two hangers from the selector comb.
@@ -385,22 +384,8 @@ def parts(st, Part, COL):
         clip = cyl((x0, P.LEVER_PIVOT_Y, zc), (x1, P.LEVER_PIVOT_Y, zc), 3.6, 24) - cyl((x0 - 1, P.LEVER_PIVOT_Y, zc), (x1 + 1, P.LEVER_PIVOT_Y, zc), 2.0, 16)
         out.append(Part(f'lever pivot clip {s:+d}', 'levers', 'buy', clip, COL['steel'], 'eclip3_2', 'сталь',
                         note='стопорное кольцо DIN 6799 3,2 на оси рычагов (ред. 0.14)'))
-    # cycle trip lever
-    out.append(Part('cycle trip post', 'levers', 'print', box(123.0, 127.0, -251.5, -245.2, 0.0, 21.0) +
-                    box(119.3, 127.0, -246.0, -244.8, 14.5, 21.0), (110, 112, 120), 'trip_post', 'PETG',
-                    note='стойка качалки спуска цикла с осью (ред. 0.14)'))
-    out.append(Part('cycle trip pin', 'levers', 'buy', cyl((120.5, -251.8, 18.0), (120.5, -244.9, 18.0), 1.0, 12), COL['steel'],
-                    'pin2x8', 'сталь', 'ось качалки спуска (ред. 0.14)'))
-    # cycle stop latch: post, arm, pin (the latch turns on it)
-    out.append(Part('cycle stop latch post', 'drive', 'print', box(185.0, 190.0, -20.0, -15.0, 0.0, 44.4) +
-                    box(181.6, 190.0, -15.0, -12.0, 36.0, 42.0), (110, 112, 120), 'latch_post', 'PETG',
-                    note='стойка защёлки цикла на основании (ред. 0.14)'))
-    out.append(Part('cycle stop latch pin', 'drive', 'buy', cyl((172.3, -13.5, 39.0), (186.0, -13.5, 39.0), 1.0, 12), COL['steel'],
-                    'pin2x14', 'сталь', 'ось защёлки цикла (ред. 0.14; ред. 0.16e: на 2 мм длиннее — на ней пружина)'))
+    # (rev. 0.27: the cycle's trip and latch are in trip.py)
     import parts as PT
-    out.append(PT.spring('cycle stop latch spring', 'drive', (172.6, -13.5, 39.0), (175.4, -13.5, 39.0), 1.6, 'spring_t_3_2',
-                         'пружина кручения 3,2×0,35 мм на оси защёлки цикла слева от неё, ножки на защёлке и стойке, 0,3 Н (ред. 0.16e)',
-                         'fixed', wire=0.35))
     # the memory sector and the zero stop M were "hung from the top plate", which ended at y 104: the plate goes on
     out.append(Part('zero stop M bridge', 'esc', 'print', box(-10.0, 0.0, 98.0, 114.0, 103.6, 105.6) + box(-10.0, 0.0, 111.0, 114.0, 102.0, 103.6) -
                     cyl((-5.4, 101.0, 103.0), (-5.4, 101.0, 106.0), 1.5, 24), (110, 112, 120), 'zero_m_bridge', 'PETG',

@@ -12,7 +12,7 @@ import cv2
 H = 2.0
 ORIG = np.array([-270.0, -406.0, -6.0])
 DIMS = (272, 290, 190)
-SKIP = ('sheath ',)
+SKIP = ('sheath ', 'wire cord in ')               # rev. 0.27: the cords inside the housings go with them
 
 
 def raster(mesh, occ, scale=16):
@@ -67,6 +67,10 @@ def states(fast):
     for k in PT.key_list():                                            # every key, both tiers (a cap comes down 4+ mm)
         for tier in (0, 1):
             out.append((f"key {k['id']} {tier}", PT.State(pressed={k['n']: 1.0}, frames=SC.key_frames(k, tier), tier=tier, lock=1.0)))
+    for f in (0.25, 0.5, 0.75, 1.0):                                   # rev. 0.27: the shafts of the shift key and of the spaces, the trip, the resets on their way
+        out += [(f'shift {f}', PT.State(tier=1, pressed={-5: f})), (f'space 4u {f}', PT.State(pressed={-1: f}, lock_read=f, lock_hammer=f)),
+                (f'space 6u {f}', PT.State(pressed={44: f}, lock_read=f, lock_hammer=f)), (f'R {f}', PT.State(frames={'R': 4.0 * f})),
+                (f'R {f} full', PT.State(frames={'R': 4.0 + 12.0 * f})), (f'space bail {f}', PT.State(frames={'space': 16.0 * f}))]
     for ls in (0.0, 2.0):
         out.append((f'ls {ls}', PT.State(ret_lever=1.0, line_space=ls)))
     lo, hi = sorted((P.CAR_X_START, P.CAR_X_END))

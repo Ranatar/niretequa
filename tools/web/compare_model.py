@@ -58,8 +58,16 @@ def reference():
     add('bar read', st, dict(frames={'O': 16.0, 'H': kb}, mem={'b': 0, 'c': 0, 'w': 0, 'h': kb}, slide=P.MARK_REF_U))
     st = PT.State(frames={'H': 7.0}, mem={'H': 7.0})
     add('read H=7', st, dict(frames={'H': 7.0}, mem={'b': 0, 'c': 0, 'w': 0, 'h': 7}))
-    st = PT.State(mem={'H': 10.0, 'reset': 1.0})
-    add('reset', st, dict(mem={'b': 0, 'c': 0, 'w': 0, 'h': 10}, hReset=1))
+    # rev. 0.27: the resets by frame R, the shift, the spaces' shaft, the trip, the bell
+    for v in (1.05, 2.1, 3.0, 9.0):
+        add(f'frame R {v}', PT.State(frames={'R': v}), dict(frames={'R': v}))
+    for v in (0.5, 1.0):
+        add(f'shift {v}', PT.State(tier=v, pressed={-5: v}), dict(tier=v, f={'-5': v}))
+        add(f'space {v}', PT.State(pressed={44: v}, lock_read=v, lock_hammer=v), dict(f={'44': v}, lockRead=v, lockHammer=v))
+    add('trip', PT.State(frames={'R': 15.2}), dict(frames={'R': 15.2}))
+    add('hook off', PT.State(frames={'R': 16.0}, cycle=40.0, lock=PT.cam_lift('lock', 40.0)), dict(frames={'R': 16.0}, phi=40, lock=PT.cam_lift('lock', 40.0)))
+    for v in (-43.0, -48.0, -51.0, -54.0):
+        add(f'bell {v}', PT.State(car=v), dict(car=v))
     st = PT.State(pos=3.0, row=2.0, slide_u=10.0)
     add('shuttle 3/2, unit back 10u', st, dict(pos=3.0, row=2.0, slide=10.0))
     st = PT.State(car=P.CAR_X_START - 100.0)
@@ -70,7 +78,7 @@ def reference():
 JS = '''(s) => {
   const T = window.__tpm, st = T.st;
   Object.assign(st, {pos: 5, row: -1, detent: 0, rib: 0, hammer: 0, cock: 0, lock: 0, phi: 0, slide: 0, tier: 0,
-                    feel: {W: 0, B: 0, C: 0, H: 0}, mem: {b: 0, c: 0, w: 0, h: 0}, lockRead: 0, lockHammer: 0, uIn: false, hReset: 0});
+                    feel: {W: 0, B: 0, C: 0, H: 0}, mem: {b: 0, c: 0, w: 0, h: 0}, lockRead: 0, lockHammer: 0, uIn: false});
   st.car = T.C0; st.f = {}; st.bits = {}; for (const b of Object.keys(st.frames)) st.frames[b] = 0;
   for (const [k, v] of Object.entries(s)) {
     if (k === 'bits') for (const b of v) st.bits[b] = 1;

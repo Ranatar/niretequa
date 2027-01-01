@@ -293,22 +293,45 @@
   },
   {
    "parts": [
-    "H pawl lifter"
+    "cycle stop arm pin"
+   ],
+   "kind": "поворот",
+   "d": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "stops": [
+    [
+     1.0,
+     "cycle shaft"
+    ],
+    [
+     1.0,
+     "cycle shaft"
+    ]
+   ],
+   "why": "упоры"
+  },
+  {
+   "parts": [
+    "cycle stop latch",
+    "cycle stop latch hook pin"
    ],
    "kind": "сдвиг",
    "d": [
     -1.0,
-    -0.0,
-    -0.0
+    0.0,
+    0.0
    ],
    "stops": [
     [
-     0.6,
-     "H pawl"
+     0.2,
+     "cycle stop latch pin"
     ],
     [
-     1.1,
-     "H bracket"
+     1.3,
+     "cycle stop arm"
     ]
    ],
    "why": "упоры"

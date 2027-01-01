@@ -42,6 +42,9 @@ CASE_SEAM = 'шов панелей'
 RAILS_RE = 'rail MGN12'
 import re
 ROD = re.compile(r'(axle|shaft|\bpin\b|\brod\b|\baxis\b|arbor|spindle)')
+sys.path[:0] = [HERE, os.path.join(ROOT, 'tools')]           # (the tables below read the machine's numbers)
+
+
 def _cam_grub(cam, x, ang, r_out, li, L, r=3.2):
     """a set screw through a boss of a cam onto the cycle shaft (y 3, z 22.5, r 4), its insert's mouth r_out from the axis"""
     u = [0.0, math.cos(math.radians(ang)), math.sin(math.radians(ang))]

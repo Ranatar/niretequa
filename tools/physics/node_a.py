@@ -20,6 +20,9 @@ import params as P
 MASS = {x['name']: x for x in json.load(open(os.path.join(U.GEN, 'mass.json')))['parts']}
 LJ = json.load(open(os.path.join(paths.MODEL, 'links.json')))
 TRAVEL = P.KEY_TRAVEL * U.MM
+# rev. 0.27: rod A's spring reaches the beam of frame O through the follower: its force there is less by the travels' ratio
+O_LOAD = LJ['stops']['F_spring'][0] * LJ['stops']['o_push_max'] / 16.0
+TRIP = 15.2e-3
 PIV = np.array([P.LEVER_PIVOT_Y, (P.LEVER_Z0 + P.LEVER_Z1) / 2]) * U.MM
 
 
@@ -66,7 +69,7 @@ def simulate(ch, F=2.0, tap=None, mu_guide=0.35, F_lat=0.05, e_bot=0.5, e_top=0.
         for fr in ch['frames']:
             f -= fr['F_pre'] + fr['k'] * x - fr['W']
         if O_spring:
-            f -= LJ['stops']['F_spring'][0] if x > 2e-3 else 0.0
+            f -= O_LOAD if x > 2e-3 else 0.0
         f -= extra_ret + ret_k * x
         f -= fric * math.tanh(v / 2e-3)          # dry friction, smoothed over 2 mm/s (no chattering at rest)
         if x > TRAVEL:
@@ -78,8 +81,8 @@ def simulate(ch, F=2.0, tap=None, mu_guide=0.35, F_lat=0.05, e_bot=0.5, e_top=0.
     s = solve_ivp(rhs, (0, t_end), [0.0, v0], method='LSODA', max_step=1e-4, rtol=1e-7, atol=1e-10)
     t, x, v = s.t, s.y[0], s.y[1]
     out = dict(F=F, tap=tap)
-    full = np.nonzero(x >= 15.5e-3)[0]
-    out['t_trip_ms'] = float(t[full[0]] * 1e3) if len(full) else None          # 15.5 mm: the cycle trips
+    full = np.nonzero(x >= TRIP)[0]
+    out['t_trip_ms'] = float(t[full[0]] * 1e3) if len(full) else None          # the cycle trips
     bot = np.nonzero(x >= TRAVEL)[0]
     out['t_full_ms'] = float(t[bot[0]] * 1e3) if len(bot) else None
     rel = 0.09 if tap is None else 0.0
@@ -94,7 +97,7 @@ def simulate(ch, F=2.0, tap=None, mu_guide=0.35, F_lat=0.05, e_bot=0.5, e_top=0.
     # static force on the finger along the stroke (press, slow)
     xs = np.linspace(0, TRAVEL, 9)
     out['F_static'] = [round(float(sum(fr['F_pre'] + fr['k'] * xx - fr['W'] for fr in ch['frames']) - ch['W_down'] + extra_ret +
-                                   (LJ['stops']['F_spring'][0] if O_spring and xx > 2e-3 else 0.0) + fric), 3) for xx in xs]
+                                   (O_LOAD if O_spring and xx > 2e-3 else 0.0) + fric), 3) for xx in xs]
     out['trace'] = [t[::max(1, len(t) // 300)].tolist(), (x[::max(1, len(t) // 300)] * 1e3).tolist()]
     return out
 
@@ -111,7 +114,7 @@ def ret(ch, extra=0.0, mu_guide=0.35, e_top=0.2, O_spring=False, t_end=0.6):
         for fr in ch['frames']:
             f -= fr['F_pre'] + fr['k'] * x - fr['W']
         if O_spring and x > 2e-3:
-            f -= LJ['stops']['F_spring'][0]
+            f -= O_LOAD
         f -= fric * math.tanh(v / 2e-3)
         if x < 0:
             f += max(0.0, -k_stop * x - c_top * v)
@@ -153,7 +156,7 @@ def main():
         progress.note(f"Клавиша · {lab} · {kid}")
         ch = key_chain(kid, frs)
         rows = []
-        for F in (1.0, 2.0, 3.0):
+        for F in ((2.0, 3.0, 4.0) if osp else (1.0, 2.0, 3.0)):
             rows.append({k: v for k, v in simulate(ch, F=F, O_spring=osp).items() if k != 'trace'})
         tap = {k: v for k, v in simulate(ch, tap=0.3, O_spring=osp).items() if k != 'trace'}
         net_up = sum(f['F_pre'] - f['W'] for f in ch['frames']) - ch['W_down'] + key_ret(ch, osp)

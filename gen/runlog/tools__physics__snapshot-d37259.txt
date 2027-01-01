@@ -1,18 +1,19 @@
 # tools/physics/snapshot.py
-# exit 0, ran 7 min 37 s
-rest built 14.6 s 2511
-done 456.2 s
-  non-rigid key return spring k00 4 states, max 6.717
-  non-rigid key return spring k01 1 states, max 6.717
-  non-rigid key return spring k02 1 states, max 6.717
-  non-rigid key return spring k03 2 states, max 6.717
-  non-rigid key return spring k04 2 states, max 6.717
-  non-rigid key return spring k05 1 states, max 6.717
-  non-rigid key return spring k06 2 states, max 6.717
-  non-rigid key return spring k07 1 states, max 6.717
-  non-rigid key return spring k08 2 states, max 6.717
-  non-rigid key return spring k09 2 states, max 6.717
-  non-rigid key return spring k010 1 states, max 6.717
+# exit 0, ran 9 min 54 s
+rest built 10.8 s 2580
+done 593.5 s
+  non-rigid lock spring 232 states, max 0.775
+  non-rigid key return spring k00 5 states, max 6.717
+  non-rigid key return spring k01 2 states, max 6.717
+  non-rigid key return spring k02 2 states, max 6.717
+  non-rigid key return spring k03 3 states, max 6.717
+  non-rigid key return spring k04 3 states, max 6.717
+  non-rigid key return spring k05 2 states, max 6.717
+  non-rigid key return spring k06 3 states, max 6.717
+  non-rigid key return spring k07 2 states, max 6.717
+  non-rigid key return spring k08 7 states, max 6.717
+  non-rigid key return spring k09 3 states, max 6.717
+  non-rigid key return spring k010 2 states, max 6.717
   non-rigid key return spring k10 1 states, max 6.081
   non-rigid key return spring k11 3 states, max 6.081
   non-rigid key return spring k12 1 states, max 6.081
@@ -28,7 +29,7 @@ done 456.2 s
   non-rigid key return spring k21 1 states, max 5.555
   non-rigid key return spring k22 3 states, max 5.555
   non-rigid key return spring k23 1 states, max 5.555
-  non-rigid key return spring k24 3 states, max 5.555
+  non-rigid key return spring k24 5 states, max 5.555
   non-rigid key return spring k25 2 states, max 5.555
   non-rigid key return spring k26 2 states, max 5.555
   non-rigid key return spring k27 1 states, max 5.555
@@ -46,51 +47,53 @@ done 456.2 s
   non-rigid key return spring k38 1 states, max 5.112
   non-rigid key return spring k39 2 states, max 5.112
   non-rigid key return spring k310 1 states, max 5.112
-  non-rigid key return spring space4 4 states, max 4.662
-  non-rigid key return spring space6 4 states, max 4.662
-  non-rigid bail R spring -1 81 states, max 8.0
-  non-rigid bail R spring +1 81 states, max 8.0
-  non-rigid bail W spring -1 72 states, max 6.0
-  non-rigid bail W spring +1 72 states, max 6.0
-  non-rigid bail O spring -1 45 states, max 8.0
-  non-rigid bail O spring +1 45 states, max 8.0
-  non-rigid bail N spring -1 13 states, max 8.0
-  non-rigid bail N spring +1 13 states, max 8.0
-  non-rigid wire cord W 134 states, max 6.0
-  non-rigid W latch wire end 220 states, max 1.155
+  non-rigid key return spring space4 6 states, max 4.662
+  non-rigid key return spring space6 7 states, max 4.662
+  non-rigid bail R spring -1 107 states, max 8.0
+  non-rigid bail R spring +1 107 states, max 8.0
+  non-rigid bail W spring -1 75 states, max 6.0
+  non-rigid bail W spring +1 75 states, max 6.0
+  non-rigid bail O spring -1 52 states, max 8.0
+  non-rigid bail O spring +1 52 states, max 8.0
+  non-rigid bail N spring -1 20 states, max 8.0
+  non-rigid bail N spring +1 20 states, max 8.0
+  non-rigid wire cord W 137 states, max 6.0
+  non-rigid W latch wire end 232 states, max 1.155
   non-rigid pm-u eccentric 43 states, max 0.879
   non-rigid escapement rod X 43 states, max 0.5
-  non-rigid slide return spring 60 states, max 4.498
-  non-rigid stop carrier spring 60 states, max 4.498
-  non-rigid stop selector lever 13 states, max 0.921
-  non-rigid O rod A spring 60 states, max 4.332
-  non-rigid selector bar return spring l1 120 states, max 2.0
-  non-rigid selector bar return spring l2 88 states, max 2.0
-  non-rigid selector bar return spring l4 96 states, max 2.0
-  non-rigid selector bar return spring r1 66 states, max 2.0
-  non-rigid selector bar return spring r2 85 states, max 2.0
-  non-rigid selector bar return spring r4 106 states, max 2.0
-  non-rigid selector bar return spring r8 68 states, max 2.0
-  non-rigid rotate tape 145 states, max 12.568
-  non-rigid rotate tape return 148 states, max 26.189
-  non-rigid rotate slider return spring r1 23 states, max 6.0
-  non-rigid latch pin spring r1 66 states, max 2.0
+  non-rigid slide return spring 67 states, max 4.498
+  non-rigid stop carrier spring 67 states, max 4.498
+  non-rigid stop selector lever 20 states, max 0.909
+  non-rigid stop selector spring 20 states, max 0.882
+  non-rigid O rod A spring 67 states, max 4.339
+  non-rigid selector bar return spring l1 134 states, max 2.0
+  non-rigid selector bar return spring l2 105 states, max 2.0
+  non-rigid selector bar return spring l4 101 states, max 2.0
+  non-rigid selector bar return spring r1 79 states, max 2.0
+  non-rigid selector bar return spring r2 90 states, max 2.0
+  non-rigid selector bar return spring r4 117 states, max 2.0
+  non-rigid selector bar return spring r8 76 states, max 2.0
+  non-rigid rotate tape 147 states, max 12.568
+  non-rigid rotate tape return 150 states, max 26.189
+  non-rigid rotate slider return spring r1 25 states, max 6.0
+  non-rigid latch pin spring r1 79 states, max 2.0
   non-rigid rotate slider return spring r2 55 states, max 6.0
-  non-rigid latch pin spring r2 85 states, max 2.0
+  non-rigid latch pin spring r2 90 states, max 2.0
   non-rigid rotate slider return spring r4 60 states, max 6.0
-  non-rigid latch pin spring r4 106 states, max 2.0
-  non-rigid rotate slider return spring r8 53 states, max 6.0
-  non-rigid latch pin spring r8 68 states, max 2.0
+  non-rigid latch pin spring r4 117 states, max 2.0
+  non-rigid rotate slider return spring r8 55 states, max 6.0
+  non-rigid latch pin spring r8 76 states, max 2.0
   non-rigid lift slider return spring l1 101 states, max 6.0
-  non-rigid latch pin spring l1 120 states, max 2.0
-  non-rigid lift slider return spring l2 77 states, max 6.0
-  non-rigid latch pin spring l2 88 states, max 2.0
-  non-rigid lift slider return spring l4 112 states, max 6.0
-  non-rigid latch pin spring l4 96 states, max 2.0
+  non-rigid latch pin spring l1 134 states, max 2.0
+  non-rigid lift slider return spring l2 79 states, max 6.0
+  non-rigid latch pin spring l2 105 states, max 2.0
+  non-rigid lift slider return spring l4 114 states, max 6.0
+  non-rigid latch pin spring l4 101 states, max 2.0
   non-rigid detent pawl spring 81 states, max 1.5
-  non-rigid hammer rod return spring 134 states, max 3.0
+  non-rigid hammer rod return spring 136 states, max 3.0
   non-rigid row detent wedge spring 81 states, max 2.5
   non-rigid hammer lock spring 16 states, max 3.1
+  non-rigid hammer lock wire end 16 states, max 3.767
   non-rigid feeler spring W -1 54 states, max 6.5
   non-rigid feeler spring W +1 54 states, max 6.5
   non-rigid feeler spring B -1 54 states, max 4.5
@@ -109,22 +112,23 @@ done 456.2 s
   non-rigid read slide cord B tail 28 states, max 4.0
   non-rigid read slide cord C tail 28 states, max 4.0
   non-rigid read lock spring 16 states, max 2.5
+  non-rigid read lock wire end 16 states, max 3.051
   non-rigid wire cord R 40 states, max 6.597
   non-rigid margin lock wire end 4 states, max 1.385
-  non-rigid return lever spring 3 states, max 8.935
+  non-rigid return lever spring 6 states, max 8.935
   non-rigid paper 23 states, max 138.006
   non-rigid escapement wheel and pinion 4 states, max 0.472
-  non-rigid escapement dog spring 120 states, max 1.5
-  non-rigid escapement stop finger spring 144 states, max 1.221
-  non-rigid finger guard spring 1 144 states, max 2.15
-  non-rigid finger guard spring 2 144 states, max 2.15
-  non-rigid G wire end 144 states, max 3.583
-  non-rigid escapement tape 140 states, max 8.322
-  non-rigid escapement stop return tape 140 states, max 10.775
-  non-rigid escapement stop return spring 140 states, max 6.5
-  non-rigid M coupling fork spring 180 states, max 0.56
-  non-rigid A wire end 180 states, max 0.933
-  non-rigid Ab wire end 180 states, max 0.933
+  non-rigid escapement dog spring 126 states, max 1.5
+  non-rigid escapement stop finger spring 145 states, max 1.221
+  non-rigid finger guard spring 1 145 states, max 2.15
+  non-rigid finger guard spring 2 145 states, max 2.15
+  non-rigid G wire end 145 states, max 3.583
+  non-rigid escapement tape 143 states, max 8.322
+  non-rigid escapement stop return tape 143 states, max 10.775
+  non-rigid escapement stop return spring 143 states, max 6.5
+  non-rigid M coupling fork spring 181 states, max 0.56
+  non-rigid A wire end 181 states, max 0.933
+  non-rigid Ab wire end 181 states, max 0.933
   non-rigid M sector spring 96 states, max 0.8
   non-rigid R wire end 96 states, max 1.333
   non-rigid Rb wire end 96 states, max 1.333
@@ -134,36 +138,44 @@ done 456.2 s
   non-rigid back link 44 states, max 10.146
   non-rigid Ab wire anchor 36 states, max 1.014
   non-rigid Rb wire anchor 36 states, max 1.348
-  non-rigid G wire anchor 159 states, max 3.68
-  non-rigid A wire anchor 159 states, max 0.896
-  non-rigid D wire anchor 72 states, max 2.72
+  non-rigid G wire anchor 163 states, max 3.68
+  non-rigid A wire anchor 163 states, max 0.896
+  non-rigid D wire anchor 74 states, max 2.72
   non-rigid R wire anchor 61 states, max 1.28
   non-rigid wire cord release 13 states, max 1.499
-  non-rigid ribbon 164 states, max 35.56
-  non-rigid ribbon vibrator spring 96 states, max 5.0
+  non-rigid ribbon 173 states, max 35.56
+  non-rigid ribbon vibrator spring 98 states, max 5.0
+  non-rigid cycle trip spring 147 states, max 1.153
   non-rigid H slide return spring 6 states, max 5.0
   non-rigid H slide cord tail 6 states, max 5.0
-  non-rigid H carrier spring 45 states, max 5.25
-  non-rigid shift drive spring 45 states, max 5.312
-  non-rigid wire cord O block 45 states, max 5.562
-  non-rigid wire cord S block 45 states, max 5.25
-  non-rigid wire cord N block 13 states, max 2.5
-  non-rigid shift rocker spring 4 states, max 4.811
-  non-rigid wire cord S rocker 4 states, max 4.811
-  non-rigid wire cord O follower 45 states, max 6.198
-  non-rigid wire cord N lever 13 states, max 2.501
-  non-rigid carriage motor cord 133 states, max 85.0
-  non-rigid sheath shift 133 states, max 60.828
-  non-rigid wire cord in shift 133 states, max 61.462
-  non-rigid sheath N 45 states, max 3.788
-  non-rigid wire cord in N 45 states, max 4.231
-  non-rigid sheath read W 61 states, max 70.086
-  non-rigid wire cord in read W 61 states, max 69.531
-  non-rigid sheath read B 61 states, max 99.451
-  non-rigid wire cord in read B 61 states, max 99.624
-  non-rigid sheath read C 61 states, max 130.901
-  non-rigid wire cord in read C 61 states, max 131.085
-  non-rigid sheath read H 61 states, max 62.472
-  non-rigid wire cord in read H 61 states, max 62.118
-  non-rigid sheath read R 61 states, max 102.166
-  non-rigid wire cord in read R 61 states, max 102.618
+  non-rigid wire cord H reset 6 states, max 1.352
+  non-rigid H carrier spring 52 states, max 5.25
+  non-rigid shift drive spring 52 states, max 5.198
+  non-rigid wire cord O block 52 states, max 5.448
+  non-rigid wire cord S block 52 states, max 5.25
+  non-rigid wire cord N block 20 states, max 2.5
+  non-rigid H finger spring 20 states, max 2.5
+  non-rigid shift rocker spring 5 states, max 4.811
+  non-rigid wire cord S rocker 5 states, max 4.811
+  non-rigid wire cord O follower 52 states, max 5.769
+  non-rigid wire cord N lever 20 states, max 2.501
+  non-rigid wire cord reset 6 states, max 1.399
+  non-rigid carriage motor cord 138 states, max 85.0
+  non-rigid read lock wire anchor 29 states, max 3.781
+  non-rigid hammer lock wire anchor 29 states, max 4.763
+  non-rigid sheath shift 138 states, max 60.828
+  non-rigid wire cord in shift 138 states, max 61.462
+  non-rigid sheath N 52 states, max 5.227
+  non-rigid wire cord in N 52 states, max 5.612
+  non-rigid sheath hammer lock 67 states, max 1.569
+  non-rigid wire cord in hammer lock 67 states, max 1.644
+  non-rigid sheath read W 68 states, max 70.074
+  non-rigid wire cord in read W 68 states, max 69.455
+  non-rigid sheath read B 68 states, max 99.451
+  non-rigid wire cord in read B 68 states, max 99.624
+  non-rigid sheath read C 68 states, max 130.901
+  non-rigid wire cord in read C 68 states, max 131.085
+  non-rigid sheath read H 68 states, max 62.472
+  non-rigid wire cord in read H 68 states, max 62.118
+  non-rigid sheath read R 68 states, max 102.166
+  non-rigid wire cord in read R 68 states, max 102.618

@@ -202,7 +202,8 @@ def frames():
         m_sides = 2 * RHO_PETG * 0.6 * (66 + 16) * 27 * 4          # two plates, about 0.6 filled
         m = m_bars + m_sides
         travel = {'R': P.TP, 'W': P.K_STEP * (6 - P.W_OFFSET), 'O': P.TP, 'N': P.TP}[name]   # rev. 0.10: W only for the spaces
-        F_pre = m * 9.81e-3 + 0.3                                    # holds the weight plus 0.3 N against the stop
+        # holds the weight plus 0.3 N against the stop; rev. 0.27: and what the frame lifts on its way up -- N the spring of the N lever
+        F_pre = m * 9.81e-3 + 0.3 + {'N': 0.9}.get(name, 0.0)
         k = 0.15 / travel                                             # N/mm: +0.15 N over the full travel
         out[name] = dict(lane=xa, bar_len=L, mass_g=m, travel=travel, F_pre=F_pre, F_end=F_pre + 0.15, k=k)
     out['guide'] = dict(rod_d=3.0, sleeve_d=6.0, sleeve_len=10.0, clearance=0.05,
@@ -346,7 +347,7 @@ def interlocks():
     disp = [P.KEY_TRAVEL * (P.LEVER_PIVOT_Y + 200.0) / (P.LEVER_PIVOT_Y - y) for y in key_y]
     return dict(n_levers=47, fin=2.0, ball_d=4.75, race_slack=2.3, comb_y=-200.0, comb_z=(40.5, 42.5), comb_t=2.0,
                 slot=slot, tooth=tooth, shift=shift, neck=neck, tab_gap=0.5, disp_min=min(disp), disp_max=max(disp),
-                partial_blocked=0.5 / min(disp), lock_in=5, lock_out=345, trip_at=15.5,
+                partial_blocked=0.5 / min(disp), lock_in=27, lock_out=345, trip_at=15.2,
                 full_stroke='храповая собачка на рамках R и O: начатый ход нельзя вернуть, пока рамка не дойдёт до 16 мм')
 
 
@@ -363,17 +364,37 @@ def strength():
 
 # ------------------------------------------------------------------------------- rev. 0.8b: the stops of the slide
 FINGER_R0 = 33.0          # rest radius of the feeler finger's face from the sleeve axis (at the axis height)
-O_ARM = 12.0              # O follower output arm (down from the axis): pushes rod A toward +Y
-O_CLAMP = 12.0            # the O arm meets its stop after 12 mm; the frame goes on alone
+O_ARM = 13.5              # O follower output arm (down from the axis): pushes rod A toward +Y
+# rev. 0.27: a frame goes DOWN when a key is pressed, away from a roller that lies on it: nothing took the followers of W and O
+# along. Their rollers now run between the beam and a lip over it. The O arm used to stop after 12 mm of the frame's 16; a
+# lip cannot leave it behind, so its arm is 26 mm (16 at R, W) and turns 47 deg over the
+# whole stroke; the output arms are longer by as much (13.5 for 12, 15 for 13)
+O_FOL = dict(r=26.0, h0=7.0)
+O_CLAMP = 16.0
+R_FOL = dict(r=26.0, h0=4.0)                           # rev. 0.27: tube R's: its track stays over the bars of O and N
 ROCKER = (33.0, 34.0)     # rocker behind the combs: lower arm (rod A), upper arm (rod B)
 BC_R = 15.0               # sine bellcrank feeler -> carrier, both arms
 O_BC_R = 12.0             # bellcrank rod B -> slide post, both arms
 N_IN, N_OUT, N_SHIFT = 14.5, 62.5, 5.0   # N lever: roller arm, upright arm, finger shift (C plane 5 mm from B)
 
 
+O_THETA0 = math.degrees(math.asin(O_FOL['h0'] / O_FOL['r']))
+R_THETA0 = math.degrees(math.asin(R_FOL['h0'] / R_FOL['r']))
+
+
+def r_turn(s):
+    """rev. 0.27: tube R's turn (deg, from rest) with frame R s mm down"""
+    return math.degrees(math.asin((R_FOL['h0'] + min(s, O_CLAMP)) / R_FOL['r'])) - R_THETA0
+
+
+def o_turn(s):
+    """rev. 0.27: the turn of the O follower (deg, from rest) with the frame s mm down"""
+    return math.degrees(math.asin((O_FOL['h0'] + min(s, O_CLAMP)) / O_FOL['r'])) - O_THETA0
+
+
 def o_push(s):
     """Push of rod A (mm, +Y) when the O frame is down s mm."""
-    d = follower_angle(min(s, O_CLAMP)) - THETA0
+    d = o_turn(s)
     return O_ARM * math.sin(math.radians(d))
 
 

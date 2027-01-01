@@ -331,6 +331,11 @@ def host_cells(ps, allowed, ends, reach=12.0):
 
 
 def exact_hits(pts, ps, allowed, laid_meshes):
+    P_ = np.asarray(pts, float); T_ = np.diff(P_, axis=0); T_ = T_[np.linalg.norm(T_, axis=1) > 1e-6]; T_ /= np.linalg.norm(T_, axis=1)[:, None]
+    back = np.nonzero((T_[:-1] * T_[1:]).sum(1) < SH.KINK)[0]
+    if len(back):                          # rev. 0.27: a corner left sharp, or the route turns right back on itself: no tube goes so
+        q = P_[back[0] + 1]
+        return [('a kink', tuple(q - 1.0) + tuple(q + 1.0))]
     m = SH.tube(pts)
     bm = m.bounding_box()
     out = []
@@ -357,16 +362,16 @@ def main():
     ps = PT.build(PT.State())
     by = {p.name: p for p in ps}
     D = SH.load()
-    ps = [p for p in ps if not p.name.startswith('sheath ')]
+    ps = [p for p in ps if not p.name.startswith(('sheath ', 'wire cord in '))]
     laid = np.zeros(OC.DIMS, bool)
     laid_meshes = []
     for name, a, b, note in SH.SPEC:
-        if name in D and only and name not in only:
+        if name in D and name not in only and (only or D[name].get('hand')):         # (hand: laid by hand, kept unless named)
             laid |= tube_cells(D[name]['pts'])
             laid_meshes.append((name, SH.tube(D[name]['pts'])))
     first = ['N', 'read C', 'read H', 'read R', 'read W', 'read B', 'reset', 'O', 'shift']     # the tight ones first
     for name, a, b, note in sorted(SH.SPEC, key=lambda e: first.index(e[0]) if e[0] in first else len(first)):
-        if only and name not in only:
+        if name not in only and (only or D.get(name, {}).get('hand')):
             continue
         t = time.time()
         ends = []
@@ -450,7 +455,7 @@ def main():
         laid_meshes.append((name, SH.tube(sm)))
         print(f'{name}: {"LEFT " + str([h[0] for h in hits]) + " " if hits else ""}{"SHARP " + str(best[0][1]) + " " if best[0][1] else ""}{Lh:.0f} mm, {len(keep)} corners, least radius {rmin:.1f}, noodles {nd}, rides {sorted(ride)}  ({time.time() - t:.0f}s)', flush=True)
         with open(SH.FILE, 'w') as f:
-            json.dump(D, f, indent=1)
+            json.dump(D, f, indent=0)
 
 
 if __name__ == '__main__':

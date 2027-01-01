@@ -202,7 +202,7 @@ def main():
     import contacts as CT
     audit = {}
     for grp, title, states, prs in CT.groups():
-        for a, b, note in prs:
+        for a, b, note, *_ in prs:
             audit[(a, b)] = audit[(b, a)] = note
     path = os.path.join(U.DATA, 'joints.json')
     manual = []

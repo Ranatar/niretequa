@@ -36,7 +36,17 @@ assert not _bc, 'base screws: ' + '; '.join(_bc)
 progress.note("Проверка пересечений в покое")
 rest_int = checks.interferences(parts)
 progress.note(f"Пересечений в покое {len(rest_int)}")
-scen = scenarios.run(verbose=False, progress=progress)
+# rev. 0.27: the scenarios' report (45 min) is kept by everything the model is made of: a build stopped after it does not run them again
+import glob
+import rcache as _RC
+_src = sorted(f for d_ in ('tools/model/*.py', 'tools/shuttle/*.py', 'data/*.json', 'gen/shuttle/stats.json') for f in glob.glob(os.path.join(paths.ROOT, d_))
+              if os.path.basename(f) not in ('build.py', 'contacts.py', 'driven.py', 'strike.py', 'tables.py', 'webexport.py', 'joints.json', 'springs.json', 'numbers.json'))
+_scs = _RC.store('scenarios', _src, 'v1')
+
+scen = _scs.get('report', lambda: scenarios.run(verbose=False, progress=progress))
+_scs.save()
+from memtrim import trim as _free                   # (on 7 GB the export was killed at the GLB)
+_free()
 nstates = {'shuttle': 11 * 21, 'slide': 3 * 3 * 5, 'carriage': 18, 'keys': 2 * 2 * len(PT.key_list()), 'cycle': 36 * 4, 'marks': (9 + 10) * 3 * 2,
            'escape': len(scenarios.escape_states()),
            'read': 2 * sum(1 for m in range(P.NPOS) for r in range(P.NROWS) if __import__('reader').cell_code(m, r) is not None),
@@ -70,19 +80,18 @@ for x in _over[:40]:
 assert not _over, f'{len(_over)} overlaps'
 _nocon = [(r['a'], r['b'], r['title'], r['gap_max'], r['worst']) for r in cont if not r['ok']]
 assert not _nocon, f'working contacts not made: {_nocon}'
-
-
-
-def _free():
-    """the machine's other states are no longer asked for: their meshes go (on 7 GB the export was killed at the GLB)"""
-    import ctypes, gc
-    PT._MEMO.clear(); gc.collect()
-    try:
-        ctypes.CDLL('libc.so.6').malloc_trim(0)
-    except OSError:
-        pass
-
-
+# rev. 0.27: every motion of the model has something that leads it and something that brings it back
+import driven
+_drv, _drv_err = driven.audit(parts, cont)
+json.dump([dict(mov=m, parts=n, led=a, back=b) for m, n, a, b in _drv], open(os.path.join(out, 'driven.json'), 'w'), ensure_ascii=False, indent=1)
+print('driven', len(_drv), 'failed', len(_drv_err))
+import sheaths as _SH_                       # rev. 0.27: every housing held at both ends, nothing in its way
+_sh_err = _SH_.check(parts)
+print('sheaths', len(_SH_.load()), 'failed', len(_sh_err))
+for _e in _sh_err:
+    print('   ', _e)
+assert not _sh_err, 'housings: ' + '; '.join(_sh_err)
+assert not _drv_err, 'parts moved by formula alone: ' + '; '.join(_drv_err)
 _free()
 # ------------------------------------------------------------------ rev. 0.15: holes for the parts that sit in others
 import bores, dataclasses

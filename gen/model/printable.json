@@ -290,8 +290,8 @@
    4.0
   ],
   "fits": true,
-  "vol": 98020.0,
-  "mass": 124.5,
+  "vol": 97916.0,
+  "mass": 124.4,
   "first": "base plate 5",
   "names": [
    "base plate 5"
@@ -310,8 +310,8 @@
    4.0
   ],
   "fits": true,
-  "vol": 96916.0,
-  "mass": 123.1,
+  "vol": 96864.0,
+  "mass": 123.0,
   "first": "base plate 6",
   "names": [
    "base plate 6"
@@ -330,7 +330,7 @@
    4.0
   ],
   "fits": true,
-  "vol": 140034.0,
+  "vol": 139981.0,
   "mass": 177.8,
   "first": "base plate 7",
   "names": [
@@ -350,8 +350,8 @@
    4.0
   ],
   "fits": true,
-  "vol": 141165.0,
-  "mass": 179.3,
+  "vol": 141007.0,
+  "mass": 179.1,
   "first": "base plate 8",
   "names": [
    "base plate 8"
@@ -370,8 +370,8 @@
    4.0
   ],
   "fits": true,
-  "vol": 138262.0,
-  "mass": 175.6,
+  "vol": 138149.0,
+  "mass": 175.4,
   "first": "base plate 9",
   "names": [
    "base plate 9"
@@ -506,12 +506,12 @@
   "qty": 1,
   "dims": [
    39.8,
-   49.3,
-   28.7
+   40.9,
+   35.6
   ],
   "fits": true,
-  "vol": 3209.0,
-  "mass": 4.1,
+  "vol": 4167.0,
+  "mass": 5.3,
   "first": "read rocker bracket",
   "names": [
    "read rocker bracket"
@@ -525,12 +525,12 @@
   "bom": "lock_lever",
   "qty": 1,
   "dims": [
-   15.8,
-   15.8,
-   5.0
+   13.2,
+   13.2,
+   5.8
   ],
   "fits": true,
-  "vol": 178.0,
+  "vol": 188.0,
   "mass": 0.2,
   "first": "read lock lever",
   "names": [
@@ -685,18 +685,18 @@
   "bom": "stop_arm",
   "qty": 1,
   "dims": [
-   19.2,
-   19.2,
-   6.0
+   27.5,
+   27.5,
+   14.1
   ],
   "fits": true,
-  "vol": 818.0,
-  "mass": 1.0,
+  "vol": 3214.0,
+  "mass": 4.1,
   "first": "cycle stop arm",
   "names": [
    "cycle stop arm"
   ],
-  "number_on": null,
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -845,36 +845,16 @@
   "bom": "latch_post",
   "qty": 1,
   "dims": [
-   43.8,
-   43.7,
-   21.8
+   38.8,
+   38.6,
+   16.3
   ],
   "fits": true,
-  "vol": 2264.0,
-  "mass": 2.9,
+  "vol": 1964.0,
+  "mass": 2.5,
   "first": "cycle stop latch post",
   "names": [
    "cycle stop latch post"
-  ],
-  "number_on": "top",
-  "bodies": 1
- },
- {
-  "num": "0224",
-  "file": "0224_stop_latch__cycle_stop_latch.stl",
-  "bom": "stop_latch",
-  "qty": 1,
-  "dims": [
-   14.0,
-   13.1,
-   6.1
-  ],
-  "fits": true,
-  "vol": 584.0,
-  "mass": 0.7,
-  "first": "cycle stop latch",
-  "names": [
-   "cycle stop latch"
   ],
   "number_on": "side",
   "bodies": 1
@@ -950,7 +930,7 @@
    34.5
   ],
   "fits": true,
-  "vol": 84063.0,
+  "vol": 84075.0,
   "mass": 106.8,
   "first": "motor cheek 175",
   "names": [
@@ -1325,18 +1305,18 @@
   "bom": "trip_post",
   "qty": 1,
   "dims": [
-   19.0,
-   19.0,
-   6.7
+   27.1,
+   27.0,
+   14.7
   ],
   "fits": true,
-  "vol": 548.0,
-  "mass": 0.7,
+  "vol": 1569.0,
+  "mass": 2.0,
   "first": "cycle trip post",
   "names": [
    "cycle trip post"
   ],
-  "number_on": "side",
+  "number_on": "top",
   "bodies": 1
  },
  {
@@ -1345,13 +1325,13 @@
   "bom": "krs_post",
   "qty": 1,
   "dims": [
-   26.8,
+   19.0,
    25.0,
-   18.5
+   14.7
   ],
   "fits": true,
-  "vol": 1411.0,
-  "mass": 1.8,
+  "vol": 1319.0,
+  "mass": 1.7,
   "first": "key return bar post +1",
   "names": [
    "key return bar post +1"
@@ -1365,18 +1345,18 @@
   "bom": "krs_post",
   "qty": 1,
   "dims": [
-   26.8,
+   19.0,
    25.0,
-   18.5
+   14.7
   ],
   "fits": true,
-  "vol": 1411.0,
-  "mass": 1.8,
+  "vol": 1318.0,
+  "mass": 1.7,
   "first": "key return bar post -1",
   "names": [
    "key return bar post -1"
   ],
-  "number_on": "side",
+  "number_on": "top",
   "bodies": 1
  },
  {
@@ -1385,18 +1365,18 @@
   "bom": "trip_lever",
   "qty": 1,
   "dims": [
-   13.2,
-   13.1,
-   3.8
+   23.3,
+   23.2,
+   13.6
   ],
   "fits": true,
-  "vol": 121.0,
-  "mass": 0.2,
+  "vol": 504.0,
+  "mass": 0.6,
   "first": "cycle trip lever",
   "names": [
    "cycle trip lever"
   ],
-  "number_on": null,
+  "number_on": "top",
   "bodies": 1
  },
  {
@@ -1425,18 +1405,18 @@
   "bom": "lock_guide",
   "qty": 1,
   "dims": [
-   44.5,
-   27.9,
-   19.9
+   40.0,
+   40.3,
+   20.4
   ],
   "fits": true,
-  "vol": 2733.0,
-  "mass": 3.5,
+  "vol": 2803.0,
+  "mass": 3.6,
   "first": "lock bail guide +1",
   "names": [
    "lock bail guide +1"
   ],
-  "number_on": "top",
+  "number_on": "side",
   "bodies": 1
  },
  {
@@ -1446,11 +1426,11 @@
   "qty": 1,
   "dims": [
    44.5,
-   27.9,
-   19.9
+   24.9,
+   13.0
   ],
   "fits": true,
-  "vol": 2912.0,
+  "vol": 2917.0,
   "mass": 3.7,
   "first": "lock bail guide -1",
   "names": [
@@ -1611,8 +1591,8 @@
    3.0
   ],
   "fits": true,
-  "vol": 6915.0,
-  "mass": 8.8,
+  "vol": 7388.0,
+  "mass": 9.4,
   "first": "lever space4",
   "names": [
    "lever space4"
@@ -1802,8 +1782,8 @@
    3.0
   ],
   "fits": true,
-  "vol": 6084.0,
-  "mass": 7.7,
+  "vol": 6640.0,
+  "mass": 8.4,
   "first": "lever shift",
   "names": [
    "lever shift"
@@ -1838,12 +1818,12 @@
   "qty": 1,
   "dims": [
    29.0,
-   20.3,
-   18.0
+   23.0,
+   20.3
   ],
   "fits": true,
-  "vol": 1194.0,
-  "mass": 1.5,
+  "vol": 1592.0,
+  "mass": 2.0,
   "first": "W latch wire post",
   "names": [
    "W latch wire post"
@@ -1882,13 +1862,115 @@
    3.0
   ],
   "fits": true,
-  "vol": 6915.0,
-  "mass": 8.8,
+  "vol": 7388.0,
+  "mass": 9.4,
   "first": "lever space6",
   "names": [
    "lever space6"
   ],
   "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0327",
+  "file": "0327_idle_arms__idle_wire_arms.stl",
+  "bom": "idle_arms",
+  "qty": 1,
+  "dims": [
+   12.0,
+   19.4,
+   9.0
+  ],
+  "fits": true,
+  "vol": 729.0,
+  "mass": 0.9,
+  "first": "idle wire arms",
+  "names": [
+   "idle wire arms"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0328",
+  "file": "0328_idle_crank__idle_crank_-1_x2.stl",
+  "bom": "idle_crank",
+  "qty": 2,
+  "dims": [
+   17.5,
+   17.5,
+   3.0
+  ],
+  "fits": true,
+  "vol": 313.0,
+  "mass": 0.4,
+  "first": "idle crank -1",
+  "names": [
+   "idle crank -1",
+   "idle crank +1"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0329",
+  "file": "0329_idle_post__idle_shaft_post_0_x2.stl",
+  "bom": "idle_post",
+  "qty": 2,
+  "dims": [
+   24.0,
+   22.0,
+   9.0
+  ],
+  "fits": true,
+  "vol": 1824.0,
+  "mass": 2.3,
+  "first": "idle shaft post 0",
+  "names": [
+   "idle shaft post 0",
+   "idle shaft post 1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0330",
+  "file": "0330_idle_post__idle_shaft_post_2.stl",
+  "bom": "idle_post",
+  "qty": 1,
+  "dims": [
+   22.4,
+   22.0,
+   11.7
+  ],
+  "fits": true,
+  "vol": 1758.0,
+  "mass": 2.2,
+  "first": "idle shaft post 2",
+  "names": [
+   "idle shaft post 2"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0331",
+  "file": "0331_idle_wire_block__idle_wire_block.stl",
+  "bom": "idle_wire_block",
+  "qty": 1,
+  "dims": [
+   26.9,
+   26.9,
+   9.0
+  ],
+  "fits": true,
+  "vol": 1350.0,
+  "mass": 1.7,
+  "first": "idle wire block",
+  "names": [
+   "idle wire block"
+  ],
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -2166,7 +2248,7 @@
    7.2
   ],
   "fits": true,
-  "vol": 30471.0,
+  "vol": 30461.0,
   "mass": 38.7,
   "first": "key comb",
   "names": [
@@ -3262,12 +3344,12 @@
   "bom": "o_follower",
   "qty": 1,
   "dims": [
-   25.1,
-   25.2,
+   29.8,
+   31.4,
    15.0
   ],
   "fits": true,
-  "vol": 556.0,
+  "vol": 576.0,
   "mass": 0.7,
   "first": "O follower",
   "names": [
@@ -3302,12 +3384,12 @@
   "bom": "sleeve_R",
   "qty": 1,
   "dims": [
-   51.5,
-   51.3,
-   7.5
+   54.9,
+   55.2,
+   8.5
   ],
   "fits": true,
-  "vol": 511.0,
+  "vol": 497.0,
   "mass": 0.6,
   "first": "memory sleeve R",
   "names": [
@@ -3362,13 +3444,13 @@
   "bom": "pawl_lifter",
   "qty": 1,
   "dims": [
-   16.3,
-   16.1,
-   8.5
+   18.3,
+   18.3,
+   17.2
   ],
   "fits": true,
-  "vol": 196.0,
-  "mass": 0.2,
+  "vol": 312.0,
+  "mass": 0.4,
   "first": "memory pawl lifter",
   "names": [
    "memory pawl lifter"
@@ -3403,12 +3485,12 @@
   "qty": 1,
   "dims": [
    28.0,
-   28.0,
+   28.1,
    8.0
   ],
   "fits": true,
-  "vol": 517.0,
-  "mass": 0.7,
+  "vol": 428.0,
+  "mass": 0.5,
   "first": "memory trip hub R",
   "names": [
    "memory trip hub R"
@@ -3424,11 +3506,11 @@
   "dims": [
    51.6,
    51.6,
-   5.8
+   8.4
   ],
   "fits": true,
-  "vol": 2001.0,
-  "mass": 2.5,
+  "vol": 2173.0,
+  "mass": 2.8,
   "first": "sector bracket",
   "names": [
    "sector bracket"
@@ -3447,8 +3529,8 @@
    7.5
   ],
   "fits": true,
-  "vol": 1223.0,
-  "mass": 1.6,
+  "vol": 1175.0,
+  "mass": 1.5,
   "first": "stop carrier",
   "names": [
    "stop carrier"
@@ -3464,16 +3546,16 @@
   "dims": [
    49.6,
    49.7,
-   6.0
+   9.9
   ],
   "fits": true,
-  "vol": 526.0,
+  "vol": 583.0,
   "mass": 0.7,
   "first": "stop finger",
   "names": [
    "stop finger"
   ],
-  "number_on": "side",
+  "number_on": null,
   "bodies": 1
  },
  {
@@ -3487,7 +3569,7 @@
    19.5
   ],
   "fits": true,
-  "vol": 570.0,
+  "vol": 558.0,
   "mass": 0.7,
   "first": "stop selector lever",
   "names": [
@@ -3527,8 +3609,8 @@
    20.7
   ],
   "fits": true,
-  "vol": 956.0,
-  "mass": 1.2,
+  "vol": 902.0,
+  "mass": 1.1,
   "first": "W follower",
   "names": [
    "W follower"
@@ -3627,13 +3709,13 @@
    15.5
   ],
   "fits": true,
-  "vol": 2528.0,
-  "mass": 3.2,
+  "vol": 2580.0,
+  "mass": 3.3,
   "first": "W wire bracket",
   "names": [
    "W wire bracket"
   ],
-  "number_on": "side",
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -3757,43 +3839,41 @@
   "bodies": 1
  },
  {
-  "num": "0601",
-  "file": "0601_bail_plate_O__bail_O_plate_-1_x2.stl",
-  "bom": "bail_plate_O",
-  "qty": 2,
+  "num": "0531",
+  "file": "0531_reset_dog__reset_dog.stl",
+  "bom": "reset_dog",
+  "qty": 1,
   "dims": [
-   114.6,
-   114.6,
-   6.0
+   9.3,
+   9.3,
+   1.9
   ],
   "fits": true,
-  "vol": 3470.0,
-  "mass": 4.4,
-  "first": "bail O plate -1",
+  "vol": 39.0,
+  "mass": 0.0,
+  "first": "reset dog",
   "names": [
-   "bail O plate -1",
-   "bail O plate +1"
+   "reset dog"
   ],
-  "number_on": "top",
+  "number_on": null,
   "bodies": 1
  },
  {
-  "num": "0602",
-  "file": "0602_bail_plate_R__bail_R_plate_-1_x2.stl",
-  "bom": "bail_plate_R",
-  "qty": 2,
+  "num": "0601",
+  "file": "0601_bail_plate_O__bail_O_plate_+1.stl",
+  "bom": "bail_plate_O",
+  "qty": 1,
   "dims": [
-   116.3,
-   117.9,
+   114.6,
+   114.6,
    6.0
   ],
   "fits": true,
   "vol": 3470.0,
   "mass": 4.4,
-  "first": "bail R plate -1",
+  "first": "bail O plate +1",
   "names": [
-   "bail R plate -1",
-   "bail R plate +1"
+   "bail O plate +1"
   ],
   "number_on": "top",
   "bodies": 1
@@ -3821,9 +3901,9 @@
  },
  {
   "num": "0604",
-  "file": "0604_bail_plate_W__bail_W_plate_-1_x2.stl",
+  "file": "0604_bail_plate_W__bail_W_plate_+1.stl",
   "bom": "bail_plate_W",
-  "qty": 2,
+  "qty": 1,
   "dims": [
    114.6,
    114.6,
@@ -3832,9 +3912,8 @@
   "fits": true,
   "vol": 3470.0,
   "mass": 4.4,
-  "first": "bail W plate -1",
+  "first": "bail W plate +1",
   "names": [
-   "bail W plate -1",
    "bail W plate +1"
   ],
   "number_on": "top",
@@ -3846,13 +3925,13 @@
   "bom": "tier_carriage",
   "qty": 1,
   "dims": [
-   127.3,
-   127.8,
+   138.0,
+   137.3,
    53.0
   ],
   "fits": true,
-  "vol": 8250.0,
-  "mass": 10.5,
+  "vol": 8672.0,
+  "mass": 11.0,
   "first": "tier carriage +1",
   "names": [
    "tier carriage +1"
@@ -3866,18 +3945,138 @@
   "bom": "tier_carriage",
   "qty": 1,
   "dims": [
-   127.3,
-   127.8,
+   138.0,
+   137.3,
    53.0
   ],
   "fits": true,
-  "vol": 8250.0,
-  "mass": 10.5,
+  "vol": 8672.0,
+  "mass": 11.0,
   "first": "tier carriage -1",
   "names": [
    "tier carriage -1"
   ],
   "number_on": "side",
+  "bodies": 1
+ },
+ {
+  "num": "0607",
+  "file": "0607_bail_plate_O_l__bail_O_plate_-1.stl",
+  "bom": "bail_plate_O_l",
+  "qty": 1,
+  "dims": [
+   114.6,
+   114.6,
+   6.0
+  ],
+  "fits": true,
+  "vol": 3401.0,
+  "mass": 4.3,
+  "first": "bail O plate -1",
+  "names": [
+   "bail O plate -1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0608",
+  "file": "0608_bail_plate_W_l__bail_W_plate_-1.stl",
+  "bom": "bail_plate_W_l",
+  "qty": 1,
+  "dims": [
+   114.6,
+   114.6,
+   6.2
+  ],
+  "fits": true,
+  "vol": 3585.0,
+  "mass": 4.6,
+  "first": "bail W plate -1",
+  "names": [
+   "bail W plate -1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0609",
+  "file": "0609_tier_arm__tier_arm.stl",
+  "bom": "tier_arm",
+  "qty": 1,
+  "dims": [
+   14.0,
+   13.9,
+   2.8
+  ],
+  "fits": true,
+  "vol": 200.0,
+  "mass": 0.3,
+  "first": "tier arm",
+  "names": [
+   "tier arm"
+  ],
+  "number_on": null,
+  "bodies": 1
+ },
+ {
+  "num": "0610",
+  "file": "0610_tier_crank__tier_crank.stl",
+  "bom": "tier_crank",
+  "qty": 1,
+  "dims": [
+   24.3,
+   24.4,
+   2.8
+  ],
+  "fits": true,
+  "vol": 486.0,
+  "mass": 0.6,
+  "first": "tier crank",
+  "names": [
+   "tier crank"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0611",
+  "file": "0611_bail_plate_R_r__bail_R_plate_+1.stl",
+  "bom": "bail_plate_R_r",
+  "qty": 1,
+  "dims": [
+   116.3,
+   117.9,
+   6.0
+  ],
+  "fits": true,
+  "vol": 3511.0,
+  "mass": 4.5,
+  "first": "bail R plate +1",
+  "names": [
+   "bail R plate +1"
+  ],
+  "number_on": "top",
+  "bodies": 1
+ },
+ {
+  "num": "0612",
+  "file": "0612_bail_plate_R__bail_R_plate_-1.stl",
+  "bom": "bail_plate_R",
+  "qty": 1,
+  "dims": [
+   116.3,
+   117.9,
+   6.0
+  ],
+  "fits": true,
+  "vol": 3470.0,
+  "mass": 4.4,
+  "first": "bail R plate -1",
+  "names": [
+   "bail R plate -1"
+  ],
+  "number_on": "top",
   "bodies": 1
  },
  {
@@ -5133,8 +5332,8 @@
   "bom": "bell_lever",
   "qty": 1,
   "dims": [
-   13.7,
-   13.7,
+   14.0,
+   14.1,
    2.7
   ],
   "fits": true,
@@ -5273,12 +5472,12 @@
   "bom": "bell_finger_tab",
   "qty": 1,
   "dims": [
-   3.1,
-   3.1,
+   3.6,
+   3.6,
    1.0
   ],
   "fits": true,
-  "vol": 5.0,
+  "vol": 6.0,
   "mass": 0.0,
   "first": "bell finger tab",
   "names": [
@@ -6464,18 +6663,18 @@
   "bom": "hammer_lock_guide",
   "qty": 1,
   "dims": [
-   23.5,
-   23.5,
-   16.5
+   26.8,
+   26.7,
+   19.6
   ],
   "fits": true,
-  "vol": 1153.0,
-  "mass": 1.5,
+  "vol": 1380.0,
+  "mass": 1.8,
   "first": "hammer lock guide",
   "names": [
    "hammer lock guide"
   ],
-  "number_on": "side",
+  "number_on": "bottom",
   "bodies": 1
  },
  {
@@ -6484,12 +6683,12 @@
   "bom": "lock_lever",
   "qty": 1,
   "dims": [
-   15.8,
-   15.8,
+   13.0,
+   13.1,
    3.6
   ],
   "fits": true,
-  "vol": 188.0,
+  "vol": 194.0,
   "mass": 0.2,
   "first": "hammer lock lever",
   "names": [
@@ -6780,43 +6979,23 @@
   "bodies": 1
  },
  {
-  "num": "1201",
-  "file": "1201_reset_clip__reset_wire_clip.stl",
-  "bom": "reset_clip",
-  "qty": 1,
-  "dims": [
-   11.2,
-   11.1,
-   1.8
-  ],
-  "fits": true,
-  "vol": 73.0,
-  "mass": 0.1,
-  "first": "reset wire clip",
-  "names": [
-   "reset wire clip"
-  ],
-  "number_on": null,
-  "bodies": 1
- },
- {
   "num": "1204",
   "file": "1204_o_wire_clip__O_wire_clip.stl",
   "bom": "o_wire_clip",
   "qty": 1,
   "dims": [
    18.9,
-   19.0,
-   12.0
+   21.0,
+   14.0
   ],
   "fits": true,
-  "vol": 432.0,
-  "mass": 0.5,
+  "vol": 503.0,
+  "mass": 0.6,
   "first": "O wire clip",
   "names": [
    "O wire clip"
   ],
-  "number_on": null,
+  "number_on": "side",
   "bodies": 1
  },
  {
@@ -6830,8 +7009,8 @@
    44.4
   ],
   "fits": true,
-  "vol": 56924.0,
-  "mass": 72.3,
+  "vol": 57139.0,
+  "mass": 72.6,
   "first": "H bracket",
   "names": [
    "H bracket"
@@ -6885,12 +7064,12 @@
   "bom": "h_lifter",
   "qty": 1,
   "dims": [
-   14.8,
-   14.9,
+   10.8,
+   10.9,
    8.0
   ],
   "fits": true,
-  "vol": 147.0,
+  "vol": 124.0,
   "mass": 0.2,
   "first": "H pawl lifter",
   "names": [
@@ -6947,10 +7126,10 @@
   "dims": [
    15.8,
    15.7,
-   4.5
+   5.3
   ],
   "fits": true,
-  "vol": 410.0,
+  "vol": 432.0,
   "mass": 0.5,
   "first": "N wire housing block",
   "names": [
@@ -7910,8 +8089,8 @@
    116.0
   ],
   "fits": true,
-  "vol": 141544.0,
-  "mass": 179.8,
+  "vol": 141386.0,
+  "mass": 179.6,
   "first": "carriage end plate +1",
   "names": [
    "carriage end plate +1"

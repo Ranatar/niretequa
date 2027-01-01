@@ -31,6 +31,7 @@ SPRINGS = {
     'back pawl spring': (0.3, ['back pawl'], ['back lever B']),
     'carriage release key spring': (0.3, ['carriage release key'], ['carriage release bracket']),
     'cycle stop latch spring': (0.35, ['cycle stop latch'], ['cycle stop latch post']),
+    'tier spring': (0.8, ['tier crank'], ['key return bar post -1']),                       # rev. 0.27
     'winding click spring': (0.6, ['winding click'], ['rear cheek right']),
     'W latch spring': (0.3, ['W latch pawl'], ['W wire bracket']),
     'margin lock spring': (0.3, ['margin lock bellcrank'], ['escapement bracket']),

@@ -210,7 +210,9 @@ CAPTIVE = []                     # (the shuttle over its collar's keeper, till 0
 # its side between the shuttle's web and the keeper's hooks; then the fork's arms with their pins close on them
 def shuttle_unit(W, steps, rep):
     ix = {n: i for i, n in enumerate(W.names)}
-    take = [ix[n] for n in ('lift collar keeper', 'screw M2 0489', 'screw M2 0490', 'lift collar half +1', 'lift collar half -1') if n in ix]
+    with open(os.path.join(ROOT, 'data', 'fasteners.json'), encoding='utf-8') as f:      # rev. 0.27: by what they hold: their numbers move
+        own = [f'screw {e["size"]} {k + 1:04d}' for k, e in enumerate(json.load(f)['fasteners']) if e.get('a') == 'lift collar keeper']
+    take = [ix[n] for n in ('lift collar keeper', *own, 'lift collar half +1', 'lift collar half -1') if n in ix]
     pins = []
     q = next((k for k, s in enumerate(steps) if s['t'] != 'part' and ix['shuttle'] in s['parts']), None)
     if q is None or ix['lift collar half +1'] in steps[q]['parts']:
@@ -283,6 +285,22 @@ def side_first(W, steps, rep):
         S = [steps[at[i]] for i in I]; q = min(at[i] for i in I)
         steps = [s for s in steps if s not in S]; steps[q:q] = S
         rep['units'].append('order: ' + ' > '.join((first, *rest)))
+    return steps
+
+
+# rev. 0.27: (part, its way, after what): the wheel is screwed to the barrel's bottom from outside, the barrel does not go in past it
+AFTER = [('winding gear', [1.0, 0.0, 0.0], 'rear barrel')]
+
+
+def part_after(W, steps, rep):
+    ix = {n: i for i, n in enumerate(W.names)}
+    for n, d, other in AFTER:
+        a = next((k for k, s in enumerate(steps) if s['t'] == 'part' and s['i'] == ix.get(n)), None)
+        b = next((k for k, s in enumerate(steps) if ix.get(other) in members(s)), None)
+        if a is None or b is None or a > b:
+            continue
+        s = steps.pop(a); s['d'] = d; s['how'] = 'path'; steps.insert(b, s)
+        rep['units'].append(f'after: {n} > {other}')
     return steps
 
 
@@ -456,7 +474,7 @@ def work(W, steps, rep, top=True):
         else:
             way, L = w
             if st['t'] != 'part':                    # put together aside, then brought in: from farther off, if it is free
-                u = unit(way[0]); M, h = W.clear(mem, u, 180.0, pres, o0=way[0])
+                u = unit(way[0] - way[1]); M, h = W.clear(mem, u, 180.0, pres, o0=way[0])      # along its last piece: the bend stays where it is
                 way[0] = way[0] + u * M
             st['way'] = [[round(float(x), 3) for x in p] for p in way]
         k += 1
@@ -469,9 +487,9 @@ def main():
     src, dst = [a for a in sys.argv[1:] if not a.startswith('-')][:2]
     t0 = time.time()
     plan = json.load(open(src, encoding='utf-8'))
-    W = World(os.path.join(ROOT, 'gen', 'web'))
+    W = World(os.environ.get('TPM_WEB') or os.path.join(ROOT, 'gen', 'web'))        # rev. 0.27: trial.py's own
     rep = dict(earlier=[], later=[], units=[], captive=[], place=[], blocked=[])
-    plan['steps'] = work(W, loose_units(W, bench_units(W, side_first(W, shuttle_unit(W, plan['steps'], rep), rep), rep), rep), rep)
+    plan['steps'] = work(W, loose_units(W, bench_units(W, part_after(W, side_first(W, shuttle_unit(W, plan['steps'], rep), rep), rep), rep), rep), rep)
     plan['ways'] = rep
     n = dict(ok=0, bend=0, captive=0, base=0)
 

@@ -17,22 +17,22 @@
 [
 "f",
 "gen/model/model.json",
-"d9e52a03fe61865abdafd691cb57dc48"
+"9fb2f85a34cd4c9764e50d2070f68d4e"
 ],
 [
 "f",
 "gen/model/printable.json",
-"9c093ee4972ba0445d1d5416f47e4217"
+"95df9f854c74df041beec1e35d4ec6c4"
 ],
 [
 "f",
 "gen/model/motor.json",
-"1097d2fbc7b82d8243ed0336ba9bfd8b"
+"ebd86c0898474eae74723a84d46ab5a1"
 ],
 [
 "f",
 "gen/model/links.json",
-"f1646ff9392af512e8c2dd77b0c6214e"
+"c11b68a6cfd8c378238eb97748348b85"
 ],
 [
 "f",
@@ -47,7 +47,7 @@
 [
 "f",
 "tools/model/sheaths.py",
-"f809f2df778bb06bfc29b0b16382a596"
+"206d3bf0b4a53e4a3c623bf466859ef1"
 ],
 [
 "f",
@@ -57,7 +57,7 @@
 [
 "f",
 "data/sheaths.json",
-"7a38313c9ca76c3e542d45dbba86fded"
+"24061de6d489b08dd3d0a7a789fe41d0"
 ],
 [
 "f",
@@ -82,17 +82,17 @@ true
 [
 "f",
 "gen/model/visibility.json",
-"e358d694bc7a473477393fa533d7741d"
+"c70afd0dde90ee77d7d5525a0ea0e80b"
 ],
 [
 "f",
 "gen/model/stock_parts.json",
-"725f2b6f528bfc1aad9859fc3c09427a"
+"cae3b9df600fa960e9b21f4a97a51736"
 ],
 [
 "f",
 "data/fasteners.json",
-"ff008d2dc92bb66521d86a7c1e0312d8"
+"4a06a999fa89e4f737debf5d97cb1b4b"
 ],
 [
 "f",
@@ -102,7 +102,7 @@ true
 [
 "f",
 "gen/model/bores.json",
-"f792f9177ad759d3391df15284822177"
+"24cbb409ca158e882b14172f3eb83f3b"
 ],
 [
 "f",
@@ -112,22 +112,37 @@ true
 [
 "f",
 "tools/model/supports.py",
-"695121b5dc01b1c91c8de69398aba57b"
+"6f06c46952460f9f151dd406182f776d"
 ],
 [
 "f",
 "data/feet.json",
-"140871ef5da0bd65d2e2fc48a3481280"
+"19c05c1d30950c46282b759ce173de99"
 ],
 [
 "f",
 "tools/model/parts.py",
-"f02d88f60a0a8d17cee988c199c73d4d"
+"8a00ecf8ae45bf1ae79efe4c5bc11017"
 ],
 [
 "f",
 "tools/model/links.py",
-"73c5aa59df66c490f95d35e5a1cc92b0"
+"4ad6715fb08b51f0107783e8444386e1"
+],
+[
+"f",
+"tools/model/resets.py",
+"e1483ce9691cd0de8afda794980f655c"
+],
+[
+"f",
+"tools/model/shiftdrive.py",
+"52dac38158ca1925f25e5bc80e5ab85a"
+],
+[
+"f",
+"tools/model/trip.py",
+"c9d27e40c368cc609b85783944ffc7d7"
 ],
 [
 "f",
@@ -202,7 +217,7 @@ false
 [
 "l",
 "tools/model",
-"c311d1051c4c01942712223c7adec640"
+"bc27f3db89ce3e4115aa50196e73c897"
 ],
 [
 "f",
@@ -367,7 +382,7 @@ true
 [
 "f",
 "tools/model/fasteners.py",
-"741a193b9c7005bb4f81fffa635f6c2b"
+"e3c28de03a2237c91ebff1d484848c80"
 ],
 [
 "e",
@@ -487,7 +502,7 @@ true
 [
 "f",
 "tools/model/heightblock.py",
-"38f1d0a9e2ee51faa40bbc0af9615c9e"
+"864ea3ef2a38f7c8d6e067d98c06da82"
 ],
 [
 "e",
@@ -542,7 +557,7 @@ true
 [
 "f",
 "tools/model/feet.py",
-"4013dd58cafdba08bde6e30f8839844b"
+"5f670516c5ed77fd4b7ce1b19b2f79a8"
 ],
 [
 "e",
@@ -622,12 +637,12 @@ true
 [
 "f",
 "tools/model/checks.py",
-"4b9cd746238ae19d032ed407501a82e6"
+"ed35d0e848e440e8d1c2118dd628465a"
 ],
 [
 "f",
 "tools/model/springlegs.py",
-"79a90746e367f0bac44e0a790b00c8de"
+"dbc0ee3568ce1a6c501a76158d959c34"
 ],
 [
 "e",
@@ -637,7 +652,7 @@ true
 [
 "f",
 "data/spring_legs.json",
-"fb1a2cd4883273d1f606534a3b8ebcd5"
+"a9807d0a9ce63ae9fb1af72b45efb290"
 ],
 [
 "e",
@@ -647,7 +662,7 @@ true
 [
 "f",
 "data/stock.json",
-"c7256352e87ea4870d55da008513bcbb"
+"6d42ac74b8b478641efd5a639198b7da"
 ],
 [
 "f",
@@ -912,22 +927,22 @@ true
 ],
 "outputs": {
 "docs/src/gen/fig_cycle.tex": "ad1b7a28edb8e19ec85506a02a3b145f",
-"docs/src/gen/model_num.tex": "84aa64829ff991b7bd4f23ba5663aa5d",
+"docs/src/gen/model_num.tex": "6f8300b2ac7224b2a334181474a9ade7",
 "docs/src/gen/tab_comb_notches.tex": "46eaad32dcbbf22965e496d485c70b31",
-"docs/src/gen/tab_cords.tex": "96429fb4437696250ddb6b1db42fdfe7",
+"docs/src/gen/tab_cords.tex": "ff54c5c2a7b1e96fa5c1d89638b4d4cd",
 "docs/src/gen/tab_fast_fails.tex": "d41d8cd98f00b204e9800998ecf8427e",
 "docs/src/gen/tab_hooks.tex": "410d8bd9e983a4712c56d300c6ed31a2",
-"docs/src/gen/tab_links_frames.tex": "39f3f20b026dedd9203b8f236914b210",
+"docs/src/gen/tab_links_frames.tex": "11692b46b9bda20b3f6073e982edbde9",
 "docs/src/gen/tab_links_sel.tex": "67744bbcddbfda0703edf2b1705edd38",
-"docs/src/gen/tab_model_buy.tex": "42ab415e3caa31bd5f33daf00c758df8",
+"docs/src/gen/tab_model_buy.tex": "750d13cca512bb4a0aef2bb228e2d104",
 "docs/src/gen/tab_model_checks.tex": "ae7176a0590e4dacf40c615f6542de5c",
-"docs/src/gen/tab_model_print.tex": "c074a4f522ed1c9d87a683c7752f5dd9",
+"docs/src/gen/tab_model_print.tex": "ffade93e0c058b5422c22ced0efcf312",
 "docs/src/gen/tab_motor_I.tex": "97886f8d36f6197bd6b32aed370568cd",
-"docs/src/gen/tab_motor_sim.tex": "a7a94f4839c286879444135de8b487c9",
+"docs/src/gen/tab_motor_sim.tex": "d1e55c3b2cc50276b01cf55c8296aaa8",
 "docs/src/gen/tab_motor_spring.tex": "a5534711c12ae7c5d9df2caf4e52711a",
 "docs/src/gen/tab_stops.tex": "661f4cfc707df5681ed94e23a37150e2",
 "docs/src/gen/tab_visibility.tex": "61a39f1ff74332fb151abc8b29ddbc57",
 "docs/src/gen/tab_whiffle.tex": "450274953fbe5c1026a9dc1e228bde0a"
 },
-"time": 1798672587.467127
+"time": 1798788783.0035813
 }

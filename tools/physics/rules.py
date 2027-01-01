@@ -335,6 +335,10 @@ def rule(pa, pb):
                         note='деталь на основании без своего винта: места под вставку и лапку нет (feet.py)')
         return dict(type='rigid', fastener='screw M3 + insert', status='described', doc=R14,
                     note='деталь на основании: винт М3 снизу во вставку (основание к профилю — М5 с Т-гайками)')
+    if any(n.startswith(('tier shaft clip', 'idle shaft clip')) for n in both):          # rev. 0.27: on a turning shaft: against the post beside it
+        if any(n in ('tier shaft', 'idle shaft') for n in both):
+            return dict(type='rigid', fastener='E-clip', status='described', doc='shiftdrive.py (ред. 0.27)', override=True, note='стопорное кольцо DIN 6799 в канавке вала')
+        return dict(type='contact_only', status='described', doc='shiftdrive.py (ред. 0.27)', override=True, note='стопорное кольцо вала у щеки стойки')
     if any('clip' in n and _bom(pp).startswith('eclip') for n, pp in ((a, pa), (b, pb))):
         return dict(type='rigid', fastener='E-clip', status='described', doc=R14, note='стопорное кольцо DIN 6799 в канавке')
     # --- rev. 0.16b: parts made separate so that the machine can be put together (main.tex, «Порядок сборки»)
